@@ -24,3 +24,20 @@ fpga/**/vivado*/
 *.swp
 .idea/
 .vscode/
+# competition media: copyrighted audio + render intermediates never go in the public repo
+*.mp3
+*.wav
+competition/video/tmp/
+competition/video/*.mp4
+competition/**/*.aux
+competition/**/*.log
+competition/**/*.out
+competition/**/*.toc
+competition/**/*.nav
+competition/**/*.snm
+competition/**/*.vrb
+competition/**/*.synctex.gz
+competition/**/*.bbl
+competition/**/*.blg
+competition/**/*.run.xml
+competition/**/*.bcf

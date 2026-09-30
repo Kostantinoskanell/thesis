@@ -1,0 +1,189 @@
+% =====================================================================
+\section{Αρχιτεκτονική συστήματος}
+\label{sec:arch}
+% =====================================================================
+
+\subsection{Διστρωματικός έλεγχος σε κλειστό βρόχο}
+
+Το σύστημα (Σχήμα~\ref{fig:arch}) χωρίζει τον έλεγχο σε δύο στρώματα, όπως και ο
+πραγματικός Go2, που δέχεται εντολές ταχύτητας $[v_x, v_y, \omega]$:
+\begin{itemize}
+  \item Ο \textbf{πλοηγός} αποφασίζει \emph{πού} θα πάει το ρομπότ. Δέχεται 37 τιμές
+  (32 αποστάσεις LiDAR, σχετική θέση στόχου, σφάλμα προσανατολισμού, $v$, $\omega$) και
+  επιλέγει μία από τέσσερις διακριτές ενέργειες (εμπρός, αριστερά, δεξιά, φρένο) με ρυθμό
+  25\,Hz. Είναι είτε MLP είτε SNN με νευρώνες LIF/ALIF και αποκωδικοποίηση με «ψηφοφορία
+  πληθυσμών».
+  \item Η \textbf{πολιτική βάδισης} μετατρέπει την εντολή ταχύτητας σε ροπές/στόχους για τις
+  12 αρθρώσεις (50\,Hz πολιτική, 250\,Hz φυσική). Είναι ένα MLP εκπαιδευμένο με PPO ή — στο
+  L-track — ένας actor παλμών τύπου PopSAN.
+\end{itemize}
+Η R-STDP δοκιμάζεται \emph{και στα δύο} σημεία εισαγωγής, απέναντι στην ίδια παγωμένη βάση
+αναφοράς. Κάτω από το λογισμικό βρίσκεται ο σχεδιαζόμενος συνεπεξεργαστής FPGA, που θα
+εκτελεί την παράλληλη ενημέρωση συνάψεων.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+   box/.style={draw=#1, fill=#1!7, rounded corners=4pt, thick, align=center, font=\footnotesize, inner sep=4pt},
+   tag/.style={draw=nmred, fill=nmred!8, rounded corners=2pt, font=\scriptsize\bfseries, text=nmred, inner sep=2pt},
+   arr/.style={-{Stealth[length=2.6mm]}, thick, nmblue}]
+  \node[box=nmblue, text width=2.55cm, minimum height=1.6cm] (sens) {\textbf{Αισθητήρες}\\LiDAR 32 ακτίνων\\ταχύτητα, στόχος};
+  \node[box=nmblue, text width=2.5cm, minimum height=1.6cm, right=0.4cm of sens] (enc) {\textbf{Κωδικοποιητής}\\ρυθμός (απόσταση)\\TTFS (επείγον)\\{\scriptsize\itshape (όχι για το MLP)}};
+  \node[box=nmblue, text width=2.9cm, minimum height=2.3cm, right=0.4cm of enc] (nav) {\textbf{Πλοηγός}\\MLP ή LIF/ALIF-SNN\\ψηφοφορία πληθυσμών\\{\scriptsize εμπρός/αριστ./\\δεξ./φρένο}\\[13pt]\mbox{}};
+  \node[tag, above=3pt] at (nav.south) {M-track: R-STDP εδώ};
+  \node[box=nmgray, text width=1.45cm, right=0.4cm of nav] (cmd) {εντολή\\$[v_x,v_y,\omega]$};
+  \node[box=nmgreen, text width=3.0cm, minimum height=2.3cm, right=0.4cm of cmd] (loco) {\textbf{Πολιτική βάδισης}\\MLP (PPO) ή actor\\παλμών PopSAN\\{\scriptsize 12 αρθρώσεις, 50\,Hz}\\[13pt]\mbox{}};
+  \node[tag, above=3pt] at (loco.south) {L-track: R-STDP εδώ};
+  \node[box=nmblue, text width=3.0cm, below=1.2cm of loco] (go2) {\textbf{Go2 σε MuJoCo}\\πλήρης δυναμική\\στερεού σώματος};
+  \node[box=nmorange, text width=4.1cm, below=1.2cm of sens.south east, anchor=north] (env) {\textbf{Περιβάλλον + μετατόπιση}\\νεκρές ακτίνες / πάγος / άμμος\\πόλωση / εμβέλεια / πυξίδα};
+  \node[box=nmpurple, dashed, text width=5.0cm, fill=nmpurple!4] at ($(env.east)!0.5!(go2.west)+(0,-0.05)$) (fpga) {\textbf{Συνεπεξεργαστής FPGA} (M7/M8)\\παράλληλη ενημέρωση R-STDP,\\δομικά ανάλογη με crossbar\\{\scriptsize\itshape στόχος: 20.8× φθηνότερη από την πυκνή (M6)}};
+  \draw[arr] (sens) -- (enc);
+  \draw[arr] (enc) -- (nav);
+  \draw[arr] (nav) -- (cmd);
+  \draw[arr] (cmd) -- (loco);
+  \draw[arr] (loco) -- node[right, font=\scriptsize]{ροπές} (go2);
+  \draw[arr, nmorange] (go2.west) -- (fpga.east -| go2.west) -- (fpga.east);
+  \draw[arr, nmorange] (fpga.west) -- (env.east |- fpga.west);
+  \draw[arr, nmorange] (env.north) -- node[left, font=\scriptsize]{παρατήρηση} (sens.south -| env.north);
+  \draw[-{Stealth}, dashed, nmpurple, thick] (fpga.north) to[out=90,in=-90] (nav.south);
+  \draw[-{Stealth}, dashed, nmpurple, thick] (fpga.north east) to[out=60,in=-120] (loco.south west);
+\end{tikzpicture}
+\caption{Αρχιτεκτονική διστρωματικού ελέγχου σε κλειστό βρόχο υπό μετατόπιση κατανομής. Η
+R-STDP εξετάζεται στον πλοηγό (M-track) και στην πολιτική βάδισης (L-track)· ο συνεπεξεργαστής
+FPGA (σχεδιασμός) θα φιλοξενεί την ενημέρωση βαρών και των δύο. Πρωτότυπο σχήμα (ελληνική
+απόδοση του διαγράμματος της πρότασης).}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Τρεις κλάδοι εργασίας: D, M, L}
+
+Η εργασία οργανώθηκε σε τρεις κλάδους (Σχήμα~\ref{fig:timeline}):
+\begin{description}[font=\bfseries]
+  \item[\textcolor{nmblue}{D — θεμέλιο δυναμικής.}] Το Go2 στέκεται και περπατά με πλήρη
+  φυσική πριν τρέξει οποιοδήποτε πείραμα πλαστικότητας. Δεν υπήρχε έτοιμη πολιτική βάδισης,
+  οπότε εκπαιδεύτηκε μία από το μηδέν και εξήχθη σε περιβάλλον Windows με πλήρη αριθμητική
+  ισοδυναμία.
+  \item[\textcolor{nmorange}{M — στρώμα πλοήγησης.}] Ο πυρήνας της επιστημονικής σύγκρισης:
+  έξι βασικοί ελεγκτές πλοήγησης (και δύο πρόσθετοι) υπό μετατόπιση, ενέργεια, θόρυβος.
+  \item[\textcolor{nmgreen}{L — στρώμα βάδισης.}] Επειδή μια φυσική βλάβη (π.χ.\ πάγος)
+  βρίσκεται \emph{κάτω} από τη διεπαφή του πλοηγού, το δίκτυο παλμών και η πλαστικότητα
+  μεταφέρθηκαν στην ίδια την πολιτική βάδισης.
+\end{description}
+Η κρίσιμη αρχή σχεδιασμού, «πρώτα το λογισμικό», σημαίνει ότι καμία ώρα δεν δαπανάται σε
+HDL πριν υπάρξει το αποτέλεσμα ανάκαμψης σε προσομοίωση. Ο πιλότος M4 ορίστηκε ως
+\emph{πύλη απόφασης}.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,
+   ms/.style={circle, fill=#1, draw=white, thick, minimum size=0.28cm, inner sep=0},
+   lab/.style={font=\scriptsize, align=center, text width=1.9cm}]
+  \draw[nmgray!60, line width=2pt, -{Stealth[length=3mm]}] (0,0) -- (15.4,0);
+  % month ticks
+  \foreach \x/\m in {0.3/{17 Ιουλ.},3.3/{18 Ιουλ.},5.0/{21--23 Ιουλ.},9.2/{5 Σεπτ.},11.2/{17 Σεπτ.},13.3/{23--24 Σεπτ.},15.0/{επόμενο}}{
+    \draw[nmgray] (\x,-0.12) -- (\x,0.12); \node[below=3pt, text=nmgray] at (\x,-0.1) {\m};
+  }
+  % D track
+  \node[ms=nmblue] at (0.3,0) {}; \node[lab, text=nmblue, above] at (0.3,0.25) {\textbf{D1--D3}\\στάση, βάδιση PPO,\\περιβάλλον πλοήγησης};
+  % M track
+  \node[ms=nmorange] at (2.0,0) {}; \node[lab, text=nmorange, below] at (2.0,-0.55) {\textbf{M0--M3}\\πρότυπο STDP,\\MLP, SNN (ALIF)};
+  \node[ms=nmorange] at (3.3,0) {}; \node[lab, text=nmorange, above] at (3.3,0.25) {\textbf{M4}\\πιλότος: «GO»\\(ύποπτο δείγμα)};
+  % L track
+  \node[ms=nmgreen] at (5.0,0) {}; \node[lab, text=nmgreen, below] at (5.3,-0.55) {\textbf{L0--L5}\\Isaac Lab, PopSAN,\\βάδιση με SNN,\\ενέργεια 1.04×};
+  \node[ms=nmorange] at (9.2,0) {}; \node[lab, text=nmorange, above] at (9.2,0.25) {\textbf{M5}\\10 σπόροι × 30 επ.:\\η R-STDP \emph{δεν} αναπαράγεται};
+  \node[ms=nmorange] at (11.2,0) {}; \node[lab, text=nmorange, below] at (11.2,-0.55) {\textbf{M6 / M4b}\\ενέργεια 10.4×,\\ALIF +10\,μον.,\\H4 διαψεύδεται};
+  \node[ms=nmorange] at (13.3,0) {}; \node[lab, text=nmorange, above] at (13.3,0.25) {\textbf{D18--D20}\\έδαφος, e-prop,\\6 τύποι μετατόπισης:\\0 νίκες};
+  \node[ms=nmpurple] at (15.0,0) {}; \node[lab, text=nmpurple, below, text width=1.7cm] at (14.75,-0.55) {\textbf{M7/M8}\\FPGA,\\υλικό στον\\βρόχο (H3)};
+\end{tikzpicture}}
+\caption{Χρονολόγιο των τριών κλάδων (2026). Μπλε: θεμέλιο δυναμικής (D)· πορτοκαλί: στρώμα
+πλοήγησης (M)· πράσινο: στρώμα βάδισης (L)· μωβ: υλικό (σχεδιασμός). Πρωτότυπο σχήμα με
+ημερομηνίες από το αρχείο αποφάσεων.}
+\label{fig:timeline}
+\end{figure}
+
+\subsection{Οι ελεγκτές της σύγκρισης}
+\label{sec:controllers}
+
+Η αρχή που διέπει τις βάσεις αναφοράς είναι «\emph{ισχυρές και δίκαιες}, όχι μέγιστες»:
+μια αναβάθμιση γίνεται δεκτή μόνο αν είναι αιχμής \emph{και} διατηρεί ή βελτιώνει τη
+συμμετρία της σύγκρισης. Απορρίφθηκαν ως άδικες αναβαθμίσεις που θα έδιναν σε μια βάση
+προνομιακή πληροφορία ή μνήμη που το SNN δεν έχει. Ο Πίνακας~\ref{tab:controllers}
+παρουσιάζει τους ελεγκτές.
+
+\begin{table}[H]
+\centering\small
+\caption{Οι ελεγκτές πλοήγησης. Όλα τα SNN μοιράζονται την ίδια προεκπαιδευμένη αρχιτεκτονική
+$73\to512\to512\to64$ (4 πληθυσμοί × 16 νευρώνες εξόδου, 1088 νευρώνες, $T=20$).}
+\label{tab:controllers}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Ελεγκτής} & \textbf{Προσαρμογή} & \textbf{Περιγραφή / ρόλος}\\
+\midrule
+\ctrl{Frozen MLP} & καμία & $512\times512$ + LayerNorm, BC + DAgger· ισοδύναμη χωρητικότητα με το SNN\\
+\ctrl{Online MLP} & TD($\lambda$), backprop & actor--critic με ίχνη επιλεξιμότητας· ο «δίκαιος» ανταγωνιστής της R-STDP\\
+\ctrl{Frozen SNN} & καμία & ALIF-SNN με υποκατάστατες κλίσεις· απομονώνει τη δυναμική από την πλαστικότητα\\
+\ctrl{Pure-STDP SNN} & STDP (Hebb) & ίδιο δίκτυο χωρίς τρίτο παράγοντα· ανάλυση αφαίρεσης\\
+\ctrl{R-STDP SNN} & R-STDP & \textbf{ο προτεινόμενος}: είσοδος + έξοδος πλαστικές, TD error, αγκύρωση\\
+\ctrl{TM-NORM SNN} & κατώφλι (χωρίς ανταμοιβή) & επαναβαθμονόμηση κατωφλίου από στατιστικά μεμβράνης~\cite{zhao2025tta}\\
+\ctrl{e-prop SNN} & e-prop & δεύτερος κανόνας τριών παραγόντων, από το μηδέν (D19)\\
+\ctrl{PopEnc SNN} & καμία & ντετερμινιστικός, μαθαινόμενος πληθυσμιακός κωδικοποιητής (D4)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Σχεδιασμός του συνεπεξεργαστή FPGA}
+\label{sec:fpga_design}
+
+Ο συνεπεξεργαστής στοχεύει σε Xilinx Zynq-7020 (π.χ.\ Digilent Arty Z7-20, συμβατό με PyNQ)
+και αποτελείται από (Σχήμα~\ref{fig:fpga}): καταχωρητές χρονοσήμων παλμών (16 bit, ανάλυση
+0.1\,ms), συστοιχία υπολογισμού $\Delta t$, πίνακα αναζήτησης (LUT) του εκθετικού πυρήνα STDP
+σε BRAM με 64 θέσεις \emph{λογαριθμικής} κβάντισης του $|\Delta t|$ (στόχος σφάλματος $<2\%$
+έναντι του πυρήνα κινητής υποδιαστολής), μονάδες επεξεργασίας (PE) που εφαρμόζουν LTP/LTD,
+ενημέρωση επιλεξιμότητας, πολλαπλασιασμό με τον τρίτο παράγοντα και κορεσμό, καθώς και
+διεπαφή AXI4-Stream/DMA.
+
+\begin{honestbox}[Περιορισμός πόρων: όχι αληθινό $O(1)$]
+Ένα πλήρως συνδεδεμένο στρώμα $512\times512$ απαιτεί $\sim2.6\times10^5$ παράλληλους
+MAC για ενημέρωση σε έναν κύκλο, ενώ το Zynq-7020 έχει 220 DSP. Ο σχεδιασμός επομένως
+\emph{πολυπλέκει χρονικά} μια ομάδα PE πάνω σε πλακίδια συνάψεων· δεν είναι αληθινό crossbar
+$O(1)$. Επιπλέον, η καθυστέρηση του DMA ανά βήμα μπορεί να κυριαρχεί σε μικρά δίκτυα. Γι' αυτό
+η H3 διατυπώνεται ως \emph{εύρεση του σημείου διασταύρωσης}: σάρωση μεγέθους δικτύου
+(64--512) με χρόνο πυρήνα και χρόνο από άκρο σε άκρο για CPU και FPGA. Αν η CPU κερδίζει σε
+μικρά μεγέθη, αυτό είναι έγκυρο εύρημα.
+\end{honestbox}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  b/.style={draw=#1, fill=#1!8, thick, rounded corners=3pt, minimum height=0.95cm, align=center, font=\small, inner sep=4pt},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, nmgray}]
+  \node[b=nmgray, minimum width=2.2cm] (ps) {ARM (PS)\\PyNQ, SNN\\forward};
+  \node[b=nmblue, right=1.3cm of ps, minimum width=2.0cm] (dma) {AXI4-Stream\\DMA};
+  \node[b=nmblue, right=0.7cm of dma, minimum width=2.3cm] (ts) {καταχωρητές\\χρονοσήμων\\(16 bit, 0.1\,ms)};
+  \node[b=nmorange, right=0.7cm of ts, minimum width=2.0cm] (dt) {συστοιχία\\$\Delta t_{ij}$};
+  \node[b=nmgreen, below=0.8cm of dt, minimum width=2.3cm] (lut) {LUT πυρήνα STDP\\64 λογαρ. θέσεις\\(BRAM)};
+  \node[b=nmpurple, left=0.7cm of lut, minimum width=3.0cm] (pe) {ομάδα PE (πολυπλεξία)\\$e_{ij}$, $\times r(t)$, αγκύρωση,\\κορεσμός $[w_{\min},w_{\max}]$};
+  \node[b=nmblue, left=0.7cm of pe, minimum width=2.0cm] (bram) {βάρη $W$, $W_0$\\(BRAM)};
+  \draw[arr] (ps) -- node[above, font=\scriptsize]{παλμοί, $r$} (dma);
+  \draw[arr] (dma) -- (ts);
+  \draw[arr] (ts) -- (dt);
+  \draw[arr] (dt) -- (lut);
+  \draw[arr] (lut) -- (pe);
+  \draw[arr] (pe) -- (bram);
+  \draw[arr] (bram.west) -| node[pos=0.75, left, font=\scriptsize]{νέα βάρη} (ps.south);
+  \begin{scope}[on background layer]
+    \node[draw=nmpurple, dashed, rounded corners, fit=(dma)(dt)(lut)(bram), inner sep=6pt, label={[font=\scriptsize\bfseries, text=nmpurple]above right:προγραμματιζόμενη λογική (PL)}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Διάγραμμα βαθμίδων του σχεδιαζόμενου συνεπεξεργαστή ενημέρωσης R-STDP. Η ίδια
+διαδρομή δεδομένων (καταχωρητής επιλεξιμότητας × τρίτος παράγοντας) εξυπηρετεί STDP, R-STDP
+και e-prop χωρίς ανασχεδιασμό. Πρωτότυπο σχήμα.}
+\label{fig:fpga}
+\end{figure}
+
+Ως συμπληρωματική μελέτη εξετάστηκε και η χρήση πραγματικών memristors. Εμπορικά διαθέσιμες
+είναι μόνο μικρές διακριτές συσκευές και crossbars έως $32\times32$ (1024 συνάψεις), με
+μεγάλη στοχαστικότητα και ολίσθηση — ακατάλληλες για να \emph{είναι} ο ελεγκτής, αλλά
+ιδανικές για μέτρηση πραγματικών καμπυλών STDP και φόρτωση των μετρημένων παραμέτρων στον
+κανόνα του FPGA. Η επιλογή καταγράφεται ως προαιρετική επέκταση χαρακτηρισμού συσκευής.

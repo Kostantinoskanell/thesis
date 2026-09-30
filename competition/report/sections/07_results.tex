@@ -1,0 +1,581 @@
+% =====================================================================
+\section{Αποτελέσματα}
+\label{sec:results}
+% =====================================================================
+
+Όλοι οι αριθμοί της ενότητας προέρχονται από τα αρχεία αποτελεσμάτων του έργου
+(\texttt{archive/<ορόσημο>}) και από το αρχείο αποφάσεων. Εκτός αν αναφέρεται διαφορετικά,
+τα ποσοστά είναι μέσος όρος $\pm$ τυπική απόκλιση ανά σπόρο (10 σπόροι × 30 επεισόδια) και οι
+τιμές $p$ είναι διορθωμένες κατά Holm.
+
+% ---------------------------------------------------------------------
+\subsection{Ικανότητα πριν από τη μετατόπιση}
+Πριν από οποιαδήποτε σύγκριση ανάκαμψης, οι ελεγκτές πρέπει να είναι ικανοί στην αρχική
+κατανομή (Πίνακας~\ref{tab:preshift}). Το SNN με ALIF ισοφαρίζει/ξεπερνά το MLP (41\% έναντι
+37\%), παρότι η offline ακρίβειά του είναι πολύ χαμηλότερη, και πυροδοτεί εξαιρετικά αραιά
+(1.4\%, $\sim$312 παλμοί ανά απόφαση).
+
+\begin{table}[H]
+\centering\small
+\caption{Ικανότητα πριν από τη μετατόπιση (αρχική κατανομή, ξεχωριστοί σπόροι αξιολόγησης).}
+\label{tab:preshift}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+\textbf{Ελεγκτής} & \textbf{Επιτυχία} & \textbf{Wilson 95\%} & \textbf{SPL} & \textbf{Πυροδότηση}\\
+\midrule
+Δάσκαλος A* (προνομιούχος) & 62\% & — & — & —\\
+Frozen MLP (5 σπόροι × 30) & 37\% & [29, 45] & 0.346 & πυκνό\\
+\rowcolor{nmblue!6} ALIF-SNN (3 σπόροι × 30) & \textbf{41\%} & [32, 51] & 0.318 & \textbf{1.4\%}\\
+LIF-SNN (αναφορά, 1 σπόρος × 30) & 37\% & [22, 54] & 0.330 & 1.9\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Ο πιλότος M4: ένα σήμα που δεν επιβίωσε}
+Ο πιλότος (ένας σπόρος, 30 επεισόδια, νεκρές ακτίνες 30\%) χρειάστηκε τρεις κρίσιμες
+διορθώσεις: (i)~μετατόπιση που \emph{απαιτεί} επαναμάθηση (οι νεκρές ακτίνες και όχι ο
+διπλασιασμός εμποδίων), (ii)~τρίτος παράγοντας TD error αντί για ακατέργαστη ανταμοιβή (που
+είναι σχεδόν πάντα θετική και απλώς «σπρώχνει» όλα τα βάρη), και (iii)~πλαστικότητα στο
+στρώμα εισόδου με αγκύρωση, που ανέβασε την R-STDP από 7\% σε 30\%. Το αποτέλεσμα
+(Σχήμα~\ref{fig:pilot}) έμοιαζε ιδανικό: η R-STDP ήταν ο μόνος ελεγκτής που και
+προσαρμοζόταν (30\%) και διατηρούσε τη βασική εργασία (43\%), ενώ ο online MLP ανέκαμπτε
+στιγμιαία και έπειτα \emph{ξεχνούσε καταστροφικά} (διατήρηση 7\%).
+
+\begin{honestbox}
+Η ίδια η αναφορά του M4 σημείωνε ότι τα διαστήματα εμπιστοσύνης επικαλύπτονταν ([17, 48] έναντι
+[7, 34]) — «θετικό \emph{σήμα}, όχι αποδεδειγμένο αποτέλεσμα». Το M5 σχεδιάστηκε ακριβώς για να
+το ελέγξει, και το σήμα δεν επιβίωσε. Το σχήμα παρατίθεται ως ιστορικό τεκμήριο της πορείας.
+\end{honestbox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_pilot_sensor.png}
+\caption{Ο πιλότος M4 (ιστορικός, ένας σπόρος): αριστερά, κυλιόμενη επιτυχία υπό τη μετατόπιση·
+δεξιά, προσαρμογή έναντι διατήρησης. Το συμπέρασμα \emph{δεν} αναπαράχθηκε σε 10 σπόρους
+(§\ref{sec:res_m5}). Από το αρχείο του έργου (\texttt{archive/M4\_pilot\_go2}).}
+\label{fig:pilot}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Η κύρια σύγκριση M5: νεκρές ακτίνες LiDAR}
+\label{sec:res_m5}
+
+Αφού διορθώθηκαν δύο σφάλματα (§\ref{sec:method_lessons}), η πλήρης σύγκριση έξι ελεγκτών
+(Πίνακας~\ref{tab:m5}, Σχήμα~\ref{fig:m5bars}) έδειξε ότι \textbf{η R-STDP δεν ξεπερνά το
+παγωμένο SNN} σε καμία από τις δύο σοβαρότητες. Ο έλεγχος σοβαρότητας έδειξε ότι η αρχική
+επιλογή 0.30 του πιλότου ήταν ήδη «στο πάτωμα» (0.25--0.40: 2.7--11\% επιτυχία, 75--85\%
+συγκρούσεις)· στη διορθωμένη σοβαρότητα 0.20, με πραγματικό περιθώριο (βάση 42.7\% →
+$\sim$20\%), το αποτέλεσμα δεν αλλάζει.
+
+\begin{table}[H]
+\centering\small
+\caption{Σύγκριση M5 υπό νεκρές ακτίνες LiDAR (10 σπόροι × 30 επεισόδια). Επιτυχία (μέσος $\pm$ SD
+ανά σπόρο), χρόνος ανάκαμψης σε επεισόδια, και διορθωμένο $p$ έναντι R-STDP.}
+\label{tab:m5}
+\begin{tabular}{@{}l ccc ccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{σοβαρότητα 0.30}} & \multicolumn{3}{c}{\textbf{σοβαρότητα 0.20 (διορθωμένη)}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Ελεγκτής} & επιτυχία & ανάκ. & $p$ & επιτυχία & ανάκ. & $p$\\
+\midrule
+Frozen MLP     & $30.3\pm7.7$  & 4.2  & $1.9{\times}10^{-5}$ & $34.0\pm9.5$  & 6.4  & $3.6{\times}10^{-3}$\\
+Online MLP     & $21.0\pm12.5$ & 9.2  & 0.050 & $24.0\pm13.4$ & 6.3  & 0.70\\
+Frozen SNN     & $11.0\pm2.6$  & 20.3 & 0.14  & $21.3\pm7.2$  & 7.7  & 0.70\\
+Pure-STDP SNN  & $5.0\pm3.4$   & 28.9 & 0.086 & $8.7\pm4.5$   & 20.9 & $1.0{\times}10^{-3}$\\
+\rowcolor{nmorange!8} \textbf{R-STDP SNN} & $\mathbf{8.7\pm3.7}$ & 18.4 & — & $\mathbf{19.3\pm5.3}$ & 11.8 & —\\
+TM-NORM SNN    & $1.3\pm2.2$   & 30.0 & $5.7{\times}10^{-4}$ & $1.7\pm2.2$ & 30.0 & $4.4{\times}10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.95\linewidth, height=5.6cm, bar width=15pt, ymin=0, ymax=50,
+   ylabel={επιτυχία (\%)}, xtick={1,...,6}, enlarge x limits=0.1,
+   xticklabels={Frozen MLP, Online MLP, Frozen SNN, Pure-STDP, R-STDP, TM-NORM},
+   tick label style={font=\small}, ylabel style={font=\small}, ymajorgrids, grid style={gray!20}]
+  \addplot+[draw=none, fill=nmblue!75, error bars/.cd, y dir=both, y explicit, error bar style={black, thick}]
+    coordinates {(1,34.0) +- (0,9.5) (2,24.0) +- (0,13.4) (3,21.3) +- (0,7.2) (4,8.7) +- (0,4.5) (5,19.3) +- (0,5.3) (6,1.7) +- (0,2.2)};
+  \draw[dashed, nmred, thick] (axis cs:0.4,21.3) -- (axis cs:6.6,21.3);
+  \node[font=\scriptsize, text=nmred, anchor=south east] at (axis cs:4.72,21.8) {επίπεδο παγωμένου SNN};
+  \node[font=\scriptsize, anchor=south] at (axis cs:1,44) {34.0};
+  \node[font=\scriptsize, anchor=south] at (axis cs:2,37.9) {24.0};
+  \node[font=\scriptsize, anchor=south] at (axis cs:3,29) {21.3};
+  \node[font=\scriptsize, anchor=south] at (axis cs:4,13.7) {8.7};
+  \node[font=\scriptsize, anchor=south] at (axis cs:5,25.1) {19.3};
+  \node[font=\scriptsize, anchor=south] at (axis cs:6,4.4) {1.7};
+\end{axis}
+\end{tikzpicture}
+\caption{Επιτυχία υπό νεκρές ακτίνες 0.20 (μέσος $\pm$ SD ανά σπόρο). Η R-STDP ισοφαρίζει το
+παγωμένο SNN ($p=0.70$) αλλά ξεπερνά σημαντικά την καθαρή STDP — η διαμόρφωση ανταμοιβής
+κάνει πραγματική δουλειά, απλώς όχι αρκετή ώστε να ξεπεράσει τη μη-προσαρμογή. Πρωτότυπο σχήμα.}
+\label{fig:m5bars}
+\end{figure}
+
+Η διερεύνηση κάθε εύλογου συγχυτικού παράγοντα ενίσχυσε το αρνητικό αποτέλεσμα:
+\begin{itemize}
+  \item \textbf{Υπερπαράμετροι}: ο «νικητής» της χονδρικής σάρωσης υποχώρησε στον θόρυβο
+  (§\ref{sec:method_lessons}).
+  \item \textbf{Εμβέλεια πλαστικότητας και τρίτος παράγοντας} (0.20, 10 × 30): όλα τα
+  στρώματα ή είσοδος+έξοδος, TD ή RPE — όλες οι παραλλαγές στο 19.3--21.7\%, εντός θορύβου
+  από το παγωμένο SNN (21.3\%).
+  \item \textbf{Σοβαρότητα} (Σχήμα~\ref{fig:severity}): σε κανένα παράθυρο 0.10--0.30 η R-STDP
+  δεν ξεπερνά σημαντικά το παγωμένο SNN (διαφορές $+6/-6/-8/0$\,μον., όλα $p>0.38$).
+  \item \textbf{Μάσκα νεκρών ακτίνων}: σε τέσσερις θέσεις καμία διαφορά δεν είναι σημαντική·
+  συγκεντρωτικά 24.0\% (R-STDP) έναντι 22.0\% (παγωμένο) — η τίμια εκτίμηση του πραγματικού
+  αποτελέσματος είναι $\sim$0, όχι αρνητικό. Η πλαστικότητα προσθέτει διασπορά (15.9\% έναντι
+  9.2\% μεταξύ μασκών).
+  \item \textbf{Αιτίες αποτυχίας}: οι πτώσεις είναι σπάνιες (1--6\%) — η πολιτική βάδισης δεν
+  καταρρέει ποτέ· η κυρίαρχη αποτυχία είναι η σύγκρουση (79--94\% για όλη την οικογένεια SNN
+  έναντι $\sim$60\% για τα MLP), σταθερή ανεξάρτητα από την πλαστικότητα.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{fig_severity_sweep.png}
+\caption{Σάρωση σοβαρότητας και για τους έξι ελεγκτές (5 σπόροι × 10 επεισόδια, 95\% CI). Κανένα
+παράθυρο σοβαρότητας δεν ευνοεί σημαντικά την R-STDP· η καθαρή STDP και το TM-NORM αποτυγχάνουν
+σε κάθε σοβαρότητα. Από το αρχείο του έργου (\texttt{archive/M4b\_extras}).}
+\label{fig:severity}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Ανάλυση αφαίρεσης νευρώνα: η ανθεκτικότητα ανήκει στον ALIF}
+\label{sec:res_ablation}
+
+Η ανάλυση ήταν \emph{προκαταχωρημένη} με ρητό κανόνα απόφασης: αν το παγωμένο LIF πέσει κοντά
+στο παγωμένο ALIF, η ανάκαμψη οφείλεται στην R-STDP· αν υπάρχει μεγάλο χάσμα, ο ίδιος ο ALIF
+κάνει μέρος της δουλειάς. Προέκυψε το μεγάλο χάσμα (Σχήμα~\ref{fig:ablation}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.66\linewidth, height=5.8cm, bar width=30pt, ymin=0, ymax=38, bar shift=0pt,
+   ylabel={επιτυχία (\%)}, xtick={1,2,3}, enlarge x limits=0.25,
+   xticklabels={παγωμένο LIF, παγωμένο ALIF, R-STDP + ALIF},
+   tick label style={font=\small}, ylabel style={font=\small}, ymajorgrids, grid style={gray!20}]
+  \addplot+[draw=none, fill=mlpgray, error bars/.cd, y dir=both, y explicit, error bar style={black, thick}]
+    coordinates {(1,7.0) +- (0,5.9)};
+  \addplot+[draw=none, fill=nmblue, error bars/.cd, y dir=both, y explicit, error bar style={black, thick}]
+    coordinates {(2,17.0) +- (0,9.0)};
+  \addplot+[draw=none, fill=nmorange, error bars/.cd, y dir=both, y explicit, error bar style={black, thick}]
+    coordinates {(3,12.0) +- (0,5.6)};
+  \node[font=\small, text=nmgreen!60!black, align=center, anchor=south] at (axis cs:2,26.5) {$+10$\,μον. έναντι LIF\\($p=0.051$)};
+  \node[font=\small, text=nmred, align=center, anchor=south] at (axis cs:3,18.2) {$-5$\,μον. έναντι ALIF\\($p=0.30$)};
+  \node[font=\small, text=nmgray, anchor=south] at (axis cs:1,13.4) {7.0\%};
+\end{axis}
+\end{tikzpicture}
+\caption{Ανάλυση αφαίρεσης νευρώνα (νεκρές ακτίνες 0.20, 10 σπόροι × 10 επεισόδια, 95\% CI). Η
+αλλαγή μόνο του μοντέλου νευρώνα (LIF → ALIF, χωρίς καμία πλαστικότητα) πάνω από διπλασιάζει την
+επιτυχία υπό μετατόπιση· η R-STDP πάνω στον ALIF δεν προσθέτει τίποτα. Πρωτότυπο σχήμα.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{findbox}
+Η ανθεκτικότητα που ο πιλότος απέδιδε στην R-STDP είναι \textbf{ιδιότητα του προσαρμοστικού
+κατωφλίου του νευρώνα ALIF} — μιας επιλογής που είχε υιοθετηθεί νωρίς ως αναβάθμιση αιχμής και
+ποτέ δεν είχε πιστωθεί χωριστά. Το εύρημα \emph{διαφωνεί} με τον Πίνακα VII των Zhao~κ.ά.~\cite{zhao2025tta},
+όπου οι νευρώνες προσαρμοστικού κατωφλίου μόνοι τους δεν διασώζουν την απόδοση εκτός κατανομής·
+η διαφωνία δηλώνεται ρητά. Σημειώνεται ότι το $p=0.051$ βρίσκεται οριακά πάνω από το συμβατικό
+κατώφλι, οπότε το εύρημα διατυπώνεται ως ισχυρή ένδειξη.
+\end{findbox}
+
+% ---------------------------------------------------------------------
+\subsection{Μετατόπιση εδάφους: άμμος και πάγος}
+Ο πάγος και η άμμος αλλάζουν τη \emph{φυσική} και όχι την είσοδο: ο πλοηγός τα αντιλαμβάνεται μόνο
+μέσω των $v,\omega$. Τα αρχικά αποτελέσματα ($n=15$) έδειχναν ότι η R-STDP «κλείνει το χάσμα» στην
+άμμο και «νικά και τους δύο» στον πάγο. Στο πλήρες πρωτόκολλο (Πίνακας~\ref{tab:terrain}) κανένα
+δεν αναπαράγεται, και στην άμμο το αποτέλεσμα \emph{αντιστρέφεται}.
+
+\begin{table}[H]
+\centering\small
+\caption{Μετατόπιση εδάφους (10 σπόροι × 30 επεισόδια, 15 επεισόδια προθέρμανσης για την R-STDP).}
+\label{tab:terrain}
+\begin{tabular}{@{}l ccc cc@{}}
+\toprule
+\textbf{Έδαφος} & \textbf{Frozen MLP} & \textbf{Frozen SNN} & \textbf{R-STDP} & \textbf{R-STDP vs SNN} & \textbf{R-STDP vs MLP}\\
+\midrule
+Πάγος ($\mu=0.28$) & $44.7\pm10.7$ & $29.0\pm10.8$ & $34.0\pm13.3$ & $+5.0$, $p=0.393$ & $-10.7$, $p=0.156$\\
+Άμμος ($\mu=1.20$) & $55.0\pm10.2$ & $42.7\pm8.7$ & $40.3\pm11.1$ & $-2.3$, $p=0.626$ & \cellcolor{nmred!12}$\mathbf{-14.7}$, $\mathbf{p=0.019}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Στην άμμο — τη συνθήκη πάνω στην οποία στηριζόταν ο αρχικός ισχυρισμός — η R-STDP είναι
+\textbf{σημαντικά χειρότερη} από το MLP. Είναι το ισχυρότερο μεμονωμένο τεκμήριο της εργασίας ότι
+μια «νίκη» μικρού δείγματος ήταν θόρυβος: όχι απλώς μη σημαντική, αλλά σημαντικά αντεστραμμένη.
+
+% ---------------------------------------------------------------------
+\subsection{Η πλήρης ταξινομία μετατοπίσεων}
+Τρεις τύποι μετατόπισης (\eng{sensor\_bias}, \eng{sensor\_range}, \eng{goal\_drift}) είχαν
+υλοποιηθεί αλλά δεν είχαν ποτέ δοκιμαστεί. Πέρασαν από το ίδιο πρωτόκολλο δύο σταδίων — το οποίο
+επιβίωσε ακόμη και από επανεκκίνηση του υπολογιστή στη μέση της εκτέλεσης. Το Σχήμα~\ref{fig:taxonomy}
+συνοψίζει και τις επτά συνθήκες (έξι τύποι, δύο σοβαρότητες για τις νεκρές ακτίνες).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=6.4cm, bar width=8.5pt, ymin=0, ymax=72,
+   ylabel={επιτυχία (\%)}, xtick={1,...,7}, enlarge x limits=0.07,
+   xticklabels={{νεκρές 0.30},{νεκρές 0.20},{άμμος},{πάγος},{bias},{range},{goal drift}},
+   tick label style={font=\small}, ylabel style={font=\small}, ymajorgrids, grid style={gray!20},
+   legend style={font=\small, at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none},
+   legend image code/.code={\draw[#1, draw=none] (0cm,-0.1cm) rectangle (0.3cm,0.12cm);}]
+  \addplot+[draw=none, fill=mlpgray, error bars/.cd, y dir=both, y explicit, error bar style={black!70}]
+   coordinates {(1,30.3) +- (0,7.7) (2,34.0) +- (0,9.5) (3,55.0) +- (0,10.2) (4,44.7) +- (0,10.7) (5,1.7) +- (0,2.2) (6,45.0) +- (0,10.1) (7,38.3) +- (0,9.8)};
+  \addplot+[draw=none, fill=nmblue, error bars/.cd, y dir=both, y explicit, error bar style={black!70}]
+   coordinates {(1,11.0) +- (0,2.6) (2,21.3) +- (0,7.2) (3,42.7) +- (0,8.7) (4,29.0) +- (0,10.8) (5,17.7) +- (0,5.2) (6,32.3) +- (0,10.5) (7,37.0) +- (0,10.4)};
+  \addplot+[draw=none, fill=nmorange, error bars/.cd, y dir=both, y explicit, error bar style={black!70}]
+   coordinates {(1,8.7) +- (0,3.7) (2,19.3) +- (0,5.3) (3,40.3) +- (0,11.1) (4,34.0) +- (0,13.3) (5,21.3) +- (0,5.8) (6,25.0) +- (0,8.6) (7,38.3) +- (0,11.0)};
+  \legend{Frozen MLP, Frozen SNN, R-STDP SNN}
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:1,66) {$p{=}0.14$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:2,66) {$p{=}0.70$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:3,66) {$p{=}0.63$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:4,66) {$p{=}0.39$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:5,66) {$p{=}0.18$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:6,66) {$p{=}0.12$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:7,66) {$p{=}1.00$};
+\end{axis}
+\end{tikzpicture}
+\caption{Επιτυχία ανά τύπο μετατόπισης (μέσος $\pm$ SD ανά σπόρο, 10 σπόροι × 30 επεισόδια). Πάνω
+από κάθε ομάδα: διορθωμένο $p$ της R-STDP έναντι του παγωμένου SNN. \textbf{Σε καμία συνθήκη η
+R-STDP δεν έχει σημαντικό πλεονέκτημα.} Πρωτότυπο σχήμα.}
+\label{fig:taxonomy}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Οι τρεις νέοι τύποι μετατόπισης (αυτόματα επιλεγμένη σοβαρότητα, 10 σπόροι × 30).}
+\label{tab:taxonomy}
+\begin{tabular}{@{}l c ccc c@{}}
+\toprule
+\textbf{Τύπος} & \textbf{Σοβαρότητα} & \textbf{Frozen MLP} & \textbf{Frozen SNN} & \textbf{R-STDP} & \textbf{$p$ (R-STDP vs SNN)}\\
+\midrule
+\eng{sensor\_bias}  & 3.0\,m   & $1.7\pm2.2$   & $17.7\pm5.2$  & $21.3\pm5.8$  & 0.175\\
+\eng{sensor\_range} & 2.0\,m   & $45.0\pm10.1$ & $32.3\pm10.5$ & $25.0\pm8.6$  & 0.124\\
+\eng{goal\_drift}   & 0.9\,rad & $38.3\pm9.8$  & $37.0\pm10.4$ & $38.3\pm11.0$ & 1.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Δύο πρόσθετες παρατηρήσεις αναφέρονται για πληρότητα. Πρώτον, στο \eng{sensor\_bias} η
+\emph{δευτερεύουσα} μετρική του χρόνου ανάκαμψης διαφέρει σημαντικά (R-STDP 6.1 έναντι 14.6
+επεισοδίων, Holm $p=0.034$), ενώ η πρωτεύουσα μετρική επιτυχίας όχι· η εργασία δεν το μετρά ως
+«νίκη», αλλά το καταγράφει ως τη μοναδική ένδειξη υπέρ της πλαστικότητας σε όλη την ταξινομία.
+Δεύτερον, στο ίδιο \eng{sensor\_bias} ολόκληρη η οικογένεια SNN είναι πολύ ανθεκτικότερη από τα
+MLP (17.7--21.3\% έναντι 1.7\%) — ένα εύρημα για το μοντέλο νευρώνα/κωδικοποίησης, όχι για την
+πλαστικότητα.
+
+% ---------------------------------------------------------------------
+\subsection{e-prop: ο κανόνας ή το πρόβλημα;}
+\label{sec:res_eprop}
+Αν η R-STDP αποτυγχάνει επειδή είναι πολύ «χονδροειδής» (ίχνος Hebb, ένα καθολικό βαθμωτό σήμα),
+ένας κανόνας με ίχνος από τη δυναμική του νευρώνα και πίστωση ανά νευρώνα θα έπρεπε να τα
+καταφέρνει καλύτερα. Το e-prop δοκιμάστηκε στο ίδιο πρωτόκολλο, με το παγωμένο SNN και την R-STDP
+να ξανατρέχουν \emph{στην ίδια εκτέλεση με τους ίδιους σπόρους} για πραγματικά ταιριασμένη σύγκριση
+(Πίνακας~\ref{tab:eprop}).
+
+\begin{table}[H]
+\centering\small
+\caption{e-prop έναντι παγωμένου SNN και R-STDP (νεκρές ακτίνες, 10 σπόροι × 30, ταιριασμένα
+δεδομένα, Holm σε 4 συγκρίσεις).}
+\label{tab:eprop}
+\begin{tabular}{@{}c l c c c c@{}}
+\toprule
+\textbf{Σοβαρότητα} & \textbf{e-prop έναντι} & \textbf{e-prop} & \textbf{Διαφορά} & \textbf{ακατέργαστο $p$} & \textbf{Holm $p$}\\
+\midrule
+0.30 & Frozen SNN ($11.0\pm2.7$) & \multirow{2}{*}{$11.3\pm7.9$} & $+0.3$ & 0.902 & 0.902\\
+0.30 & R-STDP ($8.7\pm3.9$)      &                                & $+2.7$ & 0.355 & 0.711\\
+0.20 & Frozen SNN ($21.3\pm7.6$) & \multirow{2}{*}{$28.7\pm9.7$} & $+7.3$ & 0.077 & 0.231\\
+0.20 & R-STDP ($19.3\pm5.6$)     &                                & $+9.3$ & 0.019 & 0.078\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findbox}
+Δύο δομικά διαφορετικοί κανόνες τριών παραγόντων αποτυγχάνουν και οι δύο να ξεπεράσουν σημαντικά
+ένα μη-πλαστικό δίκτυο. Το αρνητικό αποτέλεσμα \textbf{γενικεύεται πέρα από την R-STDP}: μαζί με την
+ανάλυση αφαίρεσης νευρώνα, η πιο υπερασπίσιμη ανάγνωση είναι ότι \emph{το μοντέλο νευρώνα, και όχι
+η online συναπτική πλαστικότητα}, κάνει τη δουλειά της ανθεκτικότητας σε αυτή τη διάταξη. Το
+e-prop είναι αριθμητικά το καλύτερο SNN στο 0.20 (28.7\%) — ένα σήμα που αξίζει μελλοντική
+διερεύνηση, όχι ισχυρισμός.
+\end{findbox}
+
+% ---------------------------------------------------------------------
+\subsection{Ντετερμινιστικός χάρτης: ένας στοχευμένος έλεγχος}
+Επειδή το 70--73\% των συγκρούσεων στον τυχαίο χάρτη ήταν με κινούμενα εμπόδια — άσχετα με τη
+μετατόπιση — σχεδιάστηκε ένας ντετερμινιστικός χάρτης: σταθερή αφετηρία και στόχος, ένας τοίχος 6
+κυλίνδρων και ένα περιπολούν εμπόδιο. Το μοναδικό κενό του τοίχου απαιτεί στροφή δεξιά
+\emph{ακριβώς μέσα από τον τομέα των νεκρών ακτίνων}: το σενάριο για το οποίο η R-STDP θα έπρεπε να
+βοηθά (Πίνακας~\ref{tab:custommap}, Σχήμα~\ref{fig:custommap}).
+
+\begin{table}[H]
+\centering\small
+\caption{Ντετερμινιστικός χάρτης (5 σπόροι × 20 επεισόδια = 100 ανά ελεγκτή, νεκρές ακτίνες 0.20).
+Χονδρικός έλεγχος, όχι πλήρης αυστηρότητα.}
+\label{tab:custommap}
+\begin{tabular}{@{}l ccccc@{}}
+\toprule
+\textbf{Ελεγκτής} & \textbf{Επιτυχία} & \textbf{Σύγκρ. τοίχος} & \textbf{Σύγκρ. κινούμενο} & \textbf{Πτώση} & \textbf{Λήξη χρόνου}\\
+\midrule
+Frozen MLP & 0\% & 100\% & 0\% & 0\% & 0\%\\
+Online MLP & 0\% & 0\% & 0\% & 5\% & 95\%\\
+\rowcolor{nmblue!6} Frozen SNN & \textbf{84\%} & 0\% & 1\% & 6\% & 9\%\\
+Pure-STDP SNN & 1\% & 82\% & 0\% & 2\% & 15\%\\
+R-STDP SNN & 72\% & 0\% & 2\% & 8\% & 18\%\\
+TM-NORM SNN & 0\% & 98\% & 0\% & 2\% & 0\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{frames_custom_map.png}
+\caption{Ντετερμινιστικός χάρτης. Πάνω: παγωμένο SNN — περνά από το κενό του τοίχου και φτάνει στον
+στόχο (πράσινος δίσκος). Κάτω: παγωμένο MLP — κατευθύνεται στον τοίχο (100\% συγκρούσεις με τον
+τοίχο σε αυτόν τον χάρτη). Καρέ από \texttt{archive/custom\_map\_demo}, ελεγμένα οπτικά.}
+\label{fig:custommap}
+\end{figure}
+
+Και εδώ η R-STDP (72\%) δεν ξεπερνά το παγωμένο SNN (84\%, $p=0.112$). Εντυπωσιακό, ωστόσο, είναι
+ότι το \emph{παγωμένο} SNN πετυχαίνει 84\% εκεί όπου το MLP συγκρούεται πάντα με τον τοίχο. Μια
+εύλογη εξήγηση είναι ότι το MLP εκπαιδεύτηκε μόνο σε σκόρπια εμπόδια και γενικεύει άσχημα σε έναν
+σχηματισμό τοίχου· το φαινόμενο καταγράφεται αλλά δεν διερευνήθηκε περαιτέρω.
+
+% ---------------------------------------------------------------------
+\subsection{Ενέργεια στο στρώμα πλοήγησης (H2)}
+\label{sec:res_energy}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=0.9\linewidth, height=5.6cm, bar width=12pt, xmin=0, xmax=1500,
+   xlabel={nJ ανά απόφαση (45\,nm)}, ytick={1,...,5}, y dir=reverse,
+   yticklabels={Frozen MLP, Frozen SNN, TM-NORM SNN, Pure-STDP (event), R-STDP (event)},
+   tick label style={font=\small}, label style={font=\small}, xmajorgrids, grid style={gray!20},
+   legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none},
+   enlarge y limits=0.14]
+  \addplot+[draw=none, fill=nmblue] coordinates {(1321.7,1) (125.6,2) (223.9,3) (59.0,4) (125.1,5)};
+  \addplot+[draw=none, fill=nmblue!45] coordinates {(0,1) (420.0,2) (420.0,3) (420.0,4) (420.0,5)};
+  \addplot+[draw=none, fill=nmpurple] coordinates {(0,1) (4.2,2) (4.2,3) (4.2,4) (4.2,5)};
+  \addplot+[draw=none, fill=nmred!80] coordinates {(0,1) (0,2) (133.7,3) (587.5,4) (747.3,5)};
+  \legend{συνάψεις/συμπερασμός, κατάσταση νευρώνων, κωδικοποιητής, κανόνας μάθησης}
+  \node[font=\scriptsize, anchor=west] at (axis cs:1330,1) {1321.7};
+  \node[font=\scriptsize, anchor=west] at (axis cs:560,2) {549.7 (2.40×)};
+  \node[font=\scriptsize, anchor=west] at (axis cs:790,3) {781.8};
+  \node[font=\scriptsize, anchor=west] at (axis cs:1080,4) {1070.6};
+  \node[font=\scriptsize, anchor=west] at (axis cs:1305,5) {1296.5};
+\end{axis}
+\end{tikzpicture}
+\caption{Ανάλυση ενέργειας ανά απόφαση (πλήρης λογιστική). Στο 1.5\% πυροδότησης οι ενημερώσεις
+κατάστασης νευρώνων (420\,nJ) κοστίζουν 3.4× τις συνάψεις (126\,nJ) — κάτι που η συνήθης μετρική
+SynOps κρύβει εντελώς. Οι παραλλαγές «event» είναι το κάτω όριο με οδήγηση από γεγονότα. Πρωτότυπο
+σχήμα με δεδομένα του M6.}
+\label{fig:energy_stack}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.8\linewidth, height=5.0cm, bar width=10pt, xmode=log, xmin=80, xmax=60000,
+   xlabel={κόστος του κανόνα μάθησης, nJ ανά απόφαση (λογαριθμική κλίμακα)}, ytick={1,...,5}, y dir=reverse,
+   yticklabels={R-STDP πυκνή, Online MLP (backprop), R-STDP event-driven, Pure-STDP event-driven, TM-NORM},
+   tick label style={font=\small}, label style={font=\small}, xmajorgrids, grid style={gray!20}, enlarge y limits=0.15,
+   nodes near coords, nodes near coords style={font=\scriptsize, anchor=west},
+   point meta=explicit symbolic]
+  \addplot+[draw=none, fill=nmred!80] coordinates {(15538.5,1) [15538.5] (7586.7,2) [7586.7] (747.3,3) [747.3] (587.5,4) [587.5] (133.7,5) [133.7]};
+\end{axis}
+\end{tikzpicture}
+\caption{Η online μάθηση δεν είναι δωρεάν. Η πυκνή ενημέρωση R-STDP κοστίζει 15.5\,μJ ανά απόφαση — 28×
+τον δικό της συμπερασμό και 12× ολόκληρο το εμπρός πέρασμα του MLP. Η διατύπωση με οδήγηση από γεγονότα
+είναι \textbf{20.8× φθηνότερη} (747\,nJ) και \textbf{10.2× φθηνότερη από τη μάθηση με backprop}. Πρωτότυπο σχήμα.}
+\label{fig:energy_learn}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Δύο οπτικές της ενέργειας: η συνήθης (μόνο SynOps/MAC) και η ενέργεια ανά \emph{επιτυχημένη}
+πλοήγηση (Εξ.~\ref{eq:esucc}), με επιτυχία από το M5 στη σοβαρότητα 0.20.}
+\label{tab:energy}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Ελεγκτής} & \textbf{SynOps / MAC} & \textbf{nJ (συνήθης)} & \textbf{nJ/απόφαση} & \textbf{αποφάσεις/επ.} & \textbf{μJ/επιτυχία}\\
+\midrule
+Frozen MLP & 283{,}648 MAC & 1304.8 & 1321.7 & 586 & 2279.8\\
+\rowcolor{nmblue!6} Frozen SNN & 139{,}463 & 125.5 (\textbf{10.4×}) & 549.7 & 882 & \textbf{2276.4}\\
+R-STDP SNN (πυκνή) & 138{,}929 & 125.0 & 16087.7 & 770 & 64203.6\\
+Online MLP & 283{,}648 MAC & 1304.8 & 8908.4 & 663 & 24624.2\\
+TM-NORM SNN & 248{,}750 & 223.9 & 781.8 & 331 & 15232.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findbox}[Βασικό εύρημα: η ενέργεια στο στρώμα πλοήγησης]
+\begin{itemize}[leftmargin=*]
+  \item Η H2 \textbf{επιβεβαιώνεται} στο στρώμα πλοήγησης: 10.4× (SynOps) και 2.4× (πλήρης λογιστική).
+  \item Αλλά η απόδοση ανά απόφαση \textbf{δεν} μεταφέρεται σε απόδοση ανά εργασία: 2276 έναντι 2280\,μJ
+  ανά επιτυχημένη πλοήγηση — ισοπαλία, επειδή το SNN πετυχαίνει λιγότερο και κάνει μακρύτερες διαδρομές.
+  \item Η online πλαστικότητα είναι ακριβή στο λογισμικό· σε crossbar/FPGA με οδήγηση από γεγονότα φτάνει
+  σε ισοτιμία με ένα \emph{παγωμένο} MLP ενώ συνεχίζει να μαθαίνει — ο ποσοτικός στόχος των M7/M8.
+\end{itemize}
+\end{findbox}
+
+Τέλος, η μετατόπιση σχεδόν δεν αλλάζει τα στατιστικά πυροδότησης του παγωμένου δικτύου (1.52\% →
+1.51\%) και η R-STDP \emph{δεν} τα επαναφέρει προς την καθαρή αναφορά (απόσταση Wasserstein
+$3.06\times10^{-4}$ έναντι $2.45\times10^{-4}$ του παγωμένου). Αυτό εξηγεί ανεξάρτητα γιατί η
+επαναβαθμονόμηση κατωφλίου (TM-NORM) δεν θα μπορούσε να διασώσει αυτή τη μετατόπιση: δεν υπάρχει
+στατιστική παραμόρφωση να αναιρεθεί.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_m6_energy.png}
+\caption{Αριστερά: ανάλυση ενέργειας ανά απόφαση για όλους τους ελεγκτές (λογαριθμική κλίμακα).
+Δεξιά: κατανομή ρυθμών πυροδότησης ανά απόφαση — καθαρό, μετατοπισμένο παγωμένο δίκτυο και R-STDP.
+Από το αρχείο του έργου (\texttt{archive/M6\_energy}).}
+\label{fig:m6}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Ανθεκτικότητα σε θόρυβο (H4): διαψεύστηκε}
+Προστέθηκε γκαουσιανός θόρυβος στο LiDAR στην αρχική κατανομή (χωρίς μετατόπιση), ώστε η ανθεκτικότητα
+σε θόρυβο να απομονωθεί από την ανάκαμψη. Για $\sigma\le0.2$ τίποτα δεν διαχωρίζεται. Όταν ο θόρυβος
+«δαγκώνει», η σειρά είναι η \emph{αντίθετη} της υπόθεσης (Σχήμα~\ref{fig:noise}): το παγωμένο MLP είναι
+ουσιαστικά ανεπηρέαστο (42\% → 38\% στο $\sigma=0.8$, κλίση $-1.3$\,μον./0.1$\sigma$), ενώ το παγωμένο SNN
+χάνει πάνω από το μισό (45\% → 18\%, κλίση $-4.2$).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+  \includegraphics[width=\linewidth]{fig_h4_noise_full.png}
+  \caption{Όλοι οι ελεγκτές, 5 σπόροι × 10 επ. (\texttt{M6\_energy}).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+  \includegraphics[width=\linewidth]{fig_h4_popenc.png}
+  \caption{Με ντετερμινιστικό πληθυσμιακό κωδικοποιητή, 3 σπόροι × 15 επ. (\texttt{D4\_popenc\_snn}).}
+\end{subfigure}
+\caption{Επιτυχία έναντι έντασης θορύβου LiDAR (95\% CI ανά σπόρο). Από το αρχείο του έργου.}
+\label{fig:noise}
+\end{figure}
+
+Ο μηχανισμός είναι συνεκτικός: το SNN δεν «διαβάζει» την τιμή του LiDAR, αλλά τη
+\emph{δειγματοληπτεί} με κωδικοποίηση ρυθμού Poisson σε $T=20$ βήματα· ο θόρυβος εισόδου
+\emph{προστίθεται} στον θόρυβο δειγματοληψίας αντί να εξομαλύνεται. Ο ντετερμινιστικός πληθυσμιακός
+κωδικοποιητής (D4) βοήθησε σε μέτριο θόρυβο (π.χ.\ 55.6\% στο $\sigma=0.2$) αλλά \emph{δεν} διόρθωσε την
+κλίση (\textminus4.1 έναντι \textminus3.8 του SNN με ρυθμό και \textminus2.1 του MLP σε αυτό το πείραμα) —
+άρα η ευαισθησία δεν οφείλεται μόνο στη στοχαστική κωδικοποίηση.
+
+% ---------------------------------------------------------------------
+\subsection{Στρώμα βάδισης: περπάτημα, ενέργεια και πλαστικότητα}
+\label{sec:res_l}
+
+\paragraph{Βάδιση.} Το Go2 περπατά με actor παλμών (Σχήμα~\ref{fig:walker}): 3/3 επεισόδια × 1000
+βήματα χωρίς πτώση υπό παρατεταμένη εντολή, ύψος 0.338\,m, $v_x=0.523$\,m/s (εντολή 0.5), διαδρομή
+20.5\,m. Απ' όσο εντόπισε η βιβλιογραφική μας αναζήτηση, είναι το πρώτο Go2 που βαδίζει με δίκτυο
+παλμών.
+
+\paragraph{Ενέργεια (H2 για τη βάδιση).} Αντίθετα με την πλοήγηση, ο αποσταγμένος actor πυροδοτεί
+\emph{πυκνά} (62.7\% έναντι 1.4\% του πλοηγού): το BC ταιριάζει μόνο ενέργειες, τίποτα δεν ανταμείβει την
+αραιότητα, ενώ η πληθυσμιακή κωδικοποίηση ($48\to480$) και τα $T$ βήματα πολλαπλασιάζουν το κόστος. Δύο
+μοχλοί ανέκτησαν την H2 (Σχήμα~\ref{fig:l5}): μια διαφορίσιμη ποινή ρυθμού πυροδότησης στην απόσταξη και,
+κυρίως, η μείωση του $T$. Το $T=5$ είναι το ελάχιστο που διατηρεί το βάδισμα· το $T=4$ είναι 1.36× φθηνότερο
+αλλά \emph{σπάει} το περπάτημα (ξάπλωμα, διαδρομή 2.6\,m).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.8\linewidth, height=5.6cm, bar width=26pt, ymin=0, ymax=400, bar shift=0pt,
+   ylabel={nJ ανά απόφαση (45\,nm)}, xtick={1,2,3,4}, enlarge x limits=0.18,
+   xticklabels={{πυκνό, $T{=}8$},{+ποινή, $T{=}8$},{+ποινή, $T{=}5$},{+ποινή, $T{=}4$}},
+   tick label style={font=\small}, ylabel style={font=\small}, ymajorgrids, grid style={gray!20}]
+  \addplot+[draw=none, fill=nmgreen] coordinates {(1,328.9) (2,266.9) (3,178.1)};
+  \addplot+[draw=none, fill=nmred!60] coordinates {(4,136.8)};
+  \draw[dashed, nmblue, very thick] (axis cs:0.4,186.1) -- (axis cs:4.6,186.1);
+  \node[font=\small, text=nmblue, anchor=south] at (axis cs:2.5,187) {MLP: 186.1\,nJ};
+  \node[font=\scriptsize, anchor=south] at (axis cs:1,330) {328.9 (0.57×)};
+  \node[font=\scriptsize, anchor=south] at (axis cs:2,268) {266.9 (0.70×)};
+  \node[font=\scriptsize, anchor=south, yshift=12pt] at (axis cs:3,179) {\textbf{178.1 (1.04×)}};
+  \node[font=\scriptsize, anchor=south, yshift=12pt] at (axis cs:4,138) {136.8 (1.36×)};
+  \node[font=\small, text=nmgreen!60!black] at (axis cs:2,372) {$\surd$ περπατούν};
+  \node[font=\small, text=nmred] at (axis cs:4,372) {$\times$ δεν περπατά};
+\end{axis}
+\end{tikzpicture}
+\caption{Ενέργεια του actor βάδισης παλμών έναντι MLP. Οι τρεις πρώτες ρυθμίσεις περπατούν (επαλήθευση με
+τροχιά)· μόνο με ποινή πυροδότησης \emph{και} $T=5$ το SNN γίνεται (οριακά) φθηνότερο. Πρωτότυπο σχήμα με
+δεδομένα του L5.}
+\label{fig:l5}
+\end{figure}
+
+Το αποτέλεσμα επανεπαληθεύτηκε δύο φορές, μετά από κάθε διόρθωση του δασκάλου (Πίνακας~\ref{tab:l5}): το
+περιθώριο μένει σταθερό και λεπτό.
+
+\begin{table}[H]
+\centering\small
+\caption{Ο βέλτιστος actor παλμών ($T=5$ με ποινή πυροδότησης) μετά από κάθε διόρθωση του δασκάλου.}
+\label{tab:l5}
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+\textbf{Έκδοση δασκάλου} & \textbf{Ύψος σώματος} & \textbf{Πυροδότηση} & \textbf{Ενέργεια} & \textbf{έναντι MLP} & \textbf{Βάδιση}\\
+\midrule
+αρχική (χαμηλή στάση) & 0.190\,m & 47.7\% & 178.1\,nJ & 1.04× & διαδρομή 18.3\,m\\
+όρθια (όρος ύψους) & 0.302\,m & 49.2\% & 178.5\,nJ & 1.04× & 3/3, 19.8\,m\\
+\rowcolor{nmgreen!7} όρθια + \texttt{feet\_slide} & 0.338\,m & 48.3\% & 181.0\,nJ & 1.03× & 3/3, 20.5\,m\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{frames_sparse_t5.png}
+\caption{Ο αραιός actor παλμών με $T=5$ (ενεργειακά θετικός) σε βάδισμα. Καρέ από
+\texttt{sparse\_t5\_v3\_walk.gif} (\texttt{archive/L5\_energy}), ελεγμένα οπτικά.}
+\label{fig:sparse}
+\end{figure}
+
+\paragraph{R-STDP στο ίδιο το βάδισμα.} Το αρχικό κίνητρο του L-track ήταν ότι ο πλοηγός δεν μπορεί να
+διορθώσει την ολίσθηση στον πάγο, αφού αυτή βρίσκεται κάτω από τη διεπαφή του. Το παγωμένο βάδισμα
+αποδείχθηκε αρκετά ανθεκτικό στον πάγο από μόνο του (τριβή 0.06: 0/6 πτώσεις, $v_x$ 0.30 → 0.26 λόγω
+ολίσθησης). Η απελευθέρωσή του σε R-STDP το έκανε \emph{χειρότερο} σε όλες τις ρυθμίσεις (Πίνακας~\ref{tab:lrstdp}).
+
+\begin{table}[H]
+\centering\small
+\caption{R-STDP στον actor βάδισης υπό πάγο (τριβή 0.06, συνεχής προσαρμογή σε 6 επεισόδια).}
+\label{tab:lrstdp}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{7.2cm} X@{}}
+\toprule
+\textbf{Ρύθμιση} & \textbf{Αποτέλεσμα}\\
+\midrule
+παγωμένο (χωρίς πλαστικότητα) & 0/6 πτώσεις, μέση επιστροφή $\sim$7.6\\
+R-STDP, $\eta=0.01$, μόνο έξοδος, αγκύρωση 0.01 & πτώσεις (διάρκειες 73, 852 βημάτων), αρνητικές επιστροφές\\
+R-STDP, $\eta=0.003$, μόνο έξοδος, αγκύρωση 0.02 (ηπιότερη) & επ.\ 1--2 αντέχουν, \textbf{επ.\ 3--6 καταρρέουν} (διάρκεια 85)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ακόμη και η ηπιότερη R-STDP μετακινεί τα βάρη μέχρι το βάδισμα να καταρρεύσει και να μείνει
+κατεστραμμένο. Στον συνεχή, λεπτά ισορροπημένο έλεγχο αρθρώσεων, μικρές αλλαγές βαρών τύπου Hebb
+διαταράσσουν το βάδισμα ταχύτερα απ' ό,τι το προσαρμόζουν.\footnote{Ένα προγενέστερο πείραμα R-STDP στο
+βάδισμα (με αύξηση ποσοστού πτώσεων από 25\% σε 47--53\%) είχε γίνει πάνω στην πολιτική PPO που, όπως
+αποδείχθηκε, δεν περπατούσε· κρίθηκε κακώς τεθειμένο και δεν χρησιμοποιείται ως τεκμήριο εδώ. Η ποιοτική
+του ένδειξη (αποσταθεροποίηση χωρίς καταστροφική λήθη της βασικής εργασίας) είναι πάντως συνεπής.}
+
+% ---------------------------------------------------------------------
+\subsection{Σύνοψη: ο πίνακας των υποθέσεων}
+
+\begin{table}[H]
+\centering\small
+\caption{Η τελική κατάσταση κάθε υπόθεσης.}
+\label{tab:scorecard}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Υπόθεση} & \textbf{Κατάσταση} & \textbf{Τεκμήρια}\\
+\midrule
+H1 Προσαρμογή & \cellcolor{mlpgray!25}\textbf{Δεν υποστηρίζεται} & 0/6 τύποι μετατόπισης, 2 κανόνες (R-STDP, e-prop), σοβαρότητες, μάσκες, εμβέλειες, τρίτοι παράγοντες· η R-STDP ξεπερνά πάντα την καθαρή STDP\\
+H2 Ενέργεια & \cellcolor{nmgreen!18}\textbf{Υποστηρίζεται (με όρους)} & πλοήγηση 10.4× / 2.4×· βάδιση 1.04×· ισοπαλία ανά επιτυχία\\
+H3 Καθυστέρηση FPGA & \cellcolor{nmpurple!12}\textbf{Εκκρεμεί} & M7/M8· στόχος: ενημέρωση με οδήγηση από γεγονότα 747\,nJ (20.8×)\\
+H4 Θόρυβος & \cellcolor{nmred!15}\textbf{Διαψεύστηκε} & MLP 38\% έναντι SNN 18\% στο $\sigma=0.8$· ο πληθυσμιακός κωδικοποιητής δεν διορθώνει την κλίση\\
+\emph{Νέο} Μοντέλο νευρώνα & \cellcolor{nmgreen!18}\textbf{Ισχυρή ένδειξη} & ALIF έναντι LIF: $+10$\,μον., $p=0.051$\\
+\bottomrule
+\end{tabularx}
+\end{table}

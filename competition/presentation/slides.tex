@@ -1,0 +1,708 @@
+% =====================================================================
+%  Νευρομορφικός έλεγχος ρομπότ -- παρουσίαση για τον
+%  Διαγωνισμό Τεχνητής Νοημοσύνης AI-Hub 2026, Πανεπιστήμιο Πατρών
+%  Compile:  xelatex slides.tex   (x2, για τα TikZ overlays)
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction,sectionpage=none,block=fill]{metropolis}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{greek}
+\setotherlanguage{english}
+
+% ---- fonts (Windows system fonts, full Greek coverage) --------------
+\defaultfontfeatures{Ligatures=TeX}
+\newcommand{\winfonts}{C:/Windows/Fonts/}
+\setmainfont{Calibri}[Path=\winfonts, Extension=.ttf,
+  UprightFont=calibri, BoldFont=calibrib, ItalicFont=calibrii, BoldItalicFont=calibriz]
+\setsansfont{Calibri}[Path=\winfonts, Extension=.ttf,
+  UprightFont=calibri, BoldFont=calibrib, ItalicFont=calibrii, BoldItalicFont=calibriz]
+\newfontfamily\greekfont{Calibri}[Path=\winfonts, Extension=.ttf,
+  UprightFont=calibri, BoldFont=calibrib, ItalicFont=calibrii, BoldItalicFont=calibriz]
+\newfontfamily\greekfontsf{Calibri}[Path=\winfonts, Extension=.ttf,
+  UprightFont=calibri, BoldFont=calibrib, ItalicFont=calibrii, BoldItalicFont=calibriz]
+\newfontfamily\headfont{Segoe UI Semibold}[Path=\winfonts, Extension=.ttf,
+  UprightFont=seguisb, BoldFont=seguibl]
+\newfontfamily\numfont{Segoe UI Black}[Path=\winfonts, Extension=.ttf, UprightFont=seguibl]
+\newfontfamily\lightfont{Calibri Light}[Path=\winfonts, Extension=.ttf,
+  UprightFont=calibril, ItalicFont=calibrili]
+\newfontfamily\symfont{Segoe UI Symbol}[Path=\winfonts, Extension=.ttf, UprightFont=seguisym]
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,fadings,shapes.misc,shadows,decorations.pathmorphing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{graphicx}
+\usepackage{qrcode}
+\graphicspath{{figures/}}
+
+% ---- palette -------------------------------------------------------
+\definecolor{pblue}{HTML}{1950A0}
+\definecolor{pgreen}{HTML}{0F9D6B}
+\definecolor{porange}{HTML}{D9720B}
+\definecolor{ppurple}{HTML}{7C3AED}
+\definecolor{pnavy}{HTML}{0B1D3F}
+\definecolor{ptext}{HTML}{1F2937}
+\definecolor{pgray}{HTML}{6B7280}
+\definecolor{plight}{HTML}{EEF3FA}
+\definecolor{pline}{HTML}{D6DEEA}
+\definecolor{psky}{HTML}{8FB4EA}
+
+\setbeamercolor{normal text}{fg=ptext,bg=white}
+\setbeamercolor{alerted text}{fg=porange}
+\setbeamercolor{frametitle}{fg=pnavy,bg=white}
+\setbeamercolor{progress bar}{fg=pblue,bg=plight}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{page number in head/foot}{fg=pgray}
+\setbeamerfont{frametitle}{family=\headfont,size=\Large}
+\setbeamerfont{page number in head/foot}{size=\scriptsize}
+\setbeamertemplate{navigation symbols}{}
+
+% ---- helpers -------------------------------------------------------
+% absolute canvas: (0,0) = bottom-left, (16,9) = top-right of the slide
+\newenvironment{canvas}{%
+  \begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},
+    x=1cm,y=1cm]}{\end{tikzpicture}}
+\newcommand{\bignum}[2]{{\color{#1}\numfont #2}}
+\newcommand{\tagline}[1]{{\headfont\color{pgray}\footnotesize #1}}
+
+\tikzset{
+  card/.style={rounded corners=6pt, fill=plight, draw=none},
+  pill/.style={rounded corners=8pt, inner xsep=6pt, inner ysep=3pt, font=\scriptsize},
+  box/.style={rounded corners=5pt, draw=#1, line width=1pt, fill=white, align=center,
+              font=\footnotesize, inner sep=4pt},
+  arr/.style={-{Stealth[length=2.4mm]}, line width=1.2pt, color=#1},
+  arr/.default=pblue,
+}
+
+% ---- pictograms (drawn in a [-1,1]^2 box; place with a scope) --------
+\newcommand{\IconBattery}{%
+  \draw[line width=1.6pt, rounded corners=2pt, pnavy] (-0.9,-0.5) rectangle (0.72,0.5);
+  \fill[pnavy] (0.75,-0.2) rectangle (0.92,0.2);
+  \fill[porange, rounded corners=1pt] (-0.78,-0.38) rectangle (-0.4,0.38);
+  \draw[porange, line width=1.2pt] (0.05,0.3) -- (-0.12,0) -- (0.12,0) -- (-0.05,-0.3);}
+\newcommand{\IconDog}[1]{%
+  \fill[#1, rounded corners=3pt] (-0.75,0.0) rectangle (0.5,0.35);
+  \fill[#1, rounded corners=2pt] (0.42,0.2) rectangle (0.9,0.52);
+  \draw[#1, line width=2pt, line cap=round, line join=round]
+    (-0.6,0.05) -- (-0.75,-0.3) -- (-0.6,-0.65)
+    (-0.35,0.05) -- (-0.5,-0.3) -- (-0.35,-0.65)
+    (0.15,0.05) -- (0.0,-0.3) -- (0.15,-0.65)
+    (0.38,0.05) -- (0.23,-0.3) -- (0.38,-0.65);}
+\newcommand{\IconDrone}[1]{%
+  \draw[#1, line width=2pt] (-0.55,-0.55) -- (0.55,0.55) (-0.55,0.55) -- (0.55,-0.55);
+  \fill[#1, rounded corners=2pt] (-0.22,-0.22) rectangle (0.22,0.22);
+  \foreach \sx/\sy in {1/1,1/-1,-1/1,-1/-1}{
+    \draw[#1, line width=1.3pt, fill=#1!20] (0.6*\sx,0.6*\sy) circle (0.3);}}
+\newcommand{\IconRover}[1]{%
+  \draw[#1!60, line width=1.2pt] (-1,-0.62) .. controls (0,-0.5) .. (1,-0.66);
+  \fill[#1, rounded corners=2pt] (-0.72,-0.25) rectangle (0.6,0.15);
+  \fill[#1!45] (-0.8,0.2) -- (0.3,0.2) -- (0.2,0.32) -- (-0.9,0.32) -- cycle;
+  \draw[#1, line width=1.5pt] (0.42,0.15) -- (0.42,0.62);
+  \fill[#1, rounded corners=1pt] (0.3,0.6) rectangle (0.62,0.78);
+  \foreach \x in {-0.55,0,0.48}{\fill[white] (\x,-0.38) circle (0.2);
+    \fill[#1] (\x,-0.38) circle (0.16);}}
+\newcommand{\IconLeg}[1]{%
+  \fill[#1!45, rounded corners=2pt] (-0.3,0.9) -- (0.3,0.9) -- (0.17,0.32) -- (-0.17,0.32) -- cycle;
+  \draw[#1, line width=3pt, line cap=round] (0,0.2) -- (0,-0.58);
+  \fill[#1] (0,0.22) circle (0.14);
+  \fill[#1, rounded corners=3pt] (-0.15,-0.56) -- (0.12,-0.56) -- (0.62,-0.72) -- (0.6,-0.84) -- (-0.15,-0.84) -- cycle;}
+\newcommand{\IconRescue}[1]{%
+  \begin{scope}[shift={(-0.15,-0.2)},scale=0.72]\IconDog{#1}\end{scope}
+  \fill[porange] (0.62,0.62) circle (0.33);
+  \fill[white] (0.62-0.06,0.62-0.2) rectangle (0.62+0.06,0.62+0.2);
+  \fill[white] (0.62-0.2,0.62-0.06) rectangle (0.62+0.2,0.62+0.06);
+  \fill[#1!35] (-1,-0.85) -- (-0.7,-0.62) -- (-0.45,-0.85) -- cycle;
+  \fill[#1!35] (0.35,-0.85) -- (0.7,-0.58) -- (1.0,-0.85) -- cycle;}
+\newcommand{\IconWatch}[1]{%
+  \fill[#1!40, rounded corners=2pt] (-0.28,-0.95) rectangle (0.28,0.95);
+  \fill[#1, rounded corners=5pt] (-0.5,-0.55) rectangle (0.5,0.55);
+  \draw[white, line width=1.4pt, line join=round]
+    (-0.38,0) -- (-0.14,0) -- (-0.05,0.3) -- (0.06,-0.3) -- (0.14,0) -- (0.38,0);}
+\newcommand{\IconChip}[1]{%
+  \foreach \t in {-0.3,0,0.3}{
+    \draw[#1, line width=1.4pt] (\t,0.5) -- (\t,0.78) (\t,-0.5) -- (\t,-0.78)
+                                 (0.5,\t) -- (0.78,\t) (-0.5,\t) -- (-0.78,\t);}
+  \fill[#1, rounded corners=3pt] (-0.52,-0.52) rectangle (0.52,0.52);
+  \draw[white, line width=1.2pt] (-0.3,-0.12) -- (-0.18,-0.12) -- (-0.12,0.18) -- (-0.04,-0.28)
+    -- (0.02,-0.12) -- (0.3,-0.12);}
+\newcommand{\IconEdge}[1]{%
+  \begin{scope}[shift={(-0.18,-0.2)},scale=0.72]\IconChip{#1}\end{scope}
+  \foreach \r in {0.3,0.52,0.74}{
+    \draw[#1, line width=1.4pt, line cap=round] ([shift={(45-38:\r)}]0.45,0.45) arc (45-38:45+38:\r);}
+  \fill[#1] (0.45,0.45) circle (0.07);}
+\newcommand{\IconSpikes}[1]{%
+  \draw[#1!50, line width=1pt] (-0.95,-0.5) -- (0.95,-0.5);
+  \foreach \x/\h in {-0.75/0.9,-0.52/0.9,-0.1/0.9,0.08/0.9,0.52/0.9,0.8/0.9}{
+    \draw[#1, line width=2pt, line cap=round] (\x,-0.5) -- (\x,-0.5+\h);}}
+\newcommand{\IconNeuron}[1]{%
+  \draw[#1, line width=1.5pt, line cap=round]
+    (-0.45,0) -- (-0.9,0.45) (-0.45,0) -- (-0.95,0) (-0.45,0) -- (-0.9,-0.45)
+    (-0.25,0) -- (0.7,0) (0.7,0) -- (0.92,0.28) (0.7,0) -- (0.95,0) (0.7,0) -- (0.92,-0.28);
+  \fill[#1] (-0.4,0) circle (0.28);
+  \fill[#1] (0.92,0.28) circle (0.07) (0.95,0) circle (0.07) (0.92,-0.28) circle (0.07);}
+\newcommand{\IconCrossbar}[1]{%
+  \foreach \y in {-0.5,0,0.5}{\draw[#1!55, line width=1.3pt] (-0.9,\y) -- (0.9,\y);}
+  \foreach \x in {-0.5,0,0.5}{\draw[#1!55, line width=1.3pt] (\x,-0.9) -- (\x,0.9);}
+  \foreach \x/\y/\o in {-0.5/-0.5/30,0/-0.5/90,0.5/-0.5/55,-0.5/0/70,0/0/25,0.5/0/100,
+                        -0.5/0.5/100,0/0.5/45,0.5/0.5/65}{
+    \fill[#1!\o, draw=#1, line width=0.6pt] (\x-0.13,\y-0.13) rectangle (\x+0.13,\y+0.13);}}
+\newcommand{\IconLearn}[1]{% loop arrow + reward star
+  \draw[#1, line width=2.2pt, -{Stealth[length=2.6mm]}] (0.55,0.35) arc (40:320:0.62);
+  \fill[porange] (0.55,-0.02) -- ++(0.1,0.22) -- ++(0.22,0.02) -- ++(-0.17,0.15) -- ++(0.06,0.23)
+    -- ++(-0.21,-0.12) -- ++(-0.21,0.12) -- ++(0.06,-0.23) -- ++(-0.17,-0.15) -- ++(0.22,-0.02) -- cycle;}
+% shift-type pictograms
+\newcommand{\ShiftDropout}[1]{%
+  \foreach \a in {20,40,...,160}{\draw[#1, line width=1.2pt] (0,-0.6) -- ++(\a:1.2);}
+  \foreach \a in {60,80,100}{\draw[pgray!50, line width=1.2pt, dashed] (0,-0.6) -- ++(\a:1.2);}
+  \foreach \a in {20,40,...,160}{} \fill[pnavy] (0,-0.6) circle (0.14);
+  \draw[porange, line width=2pt] (-0.2,0.35) -- (0.2,0.0) (-0.2,0.0) -- (0.2,0.35);}
+\newcommand{\ShiftIce}[1]{%
+  \foreach \a in {0,60,120}{\draw[#1, line width=1.8pt, line cap=round] (\a:0.85) -- (\a+180:0.85);}
+  \foreach \a in {0,60,...,300}{\draw[#1, line width=1.3pt, line cap=round]
+    (\a:0.5) -- ++(\a+40:0.28) (\a:0.5) -- ++(\a-40:0.28);}}
+\newcommand{\ShiftSand}[1]{%
+  \fill[#1!25] (-0.95,-0.7) .. controls (-0.4,-0.1) and (0.2,-0.2) .. (0.95,0.1) -- (0.95,-0.7) -- cycle;
+  \foreach \x/\y in {-0.6/-0.5,-0.3/-0.35,0/-0.55,0.3/-0.3,0.6/-0.45,0.8/-0.15,-0.1/-0.25,0.45/-0.6,-0.45/-0.62}{
+    \fill[#1] (\x,\y) circle (0.06);}}
+\newcommand{\ShiftBias}[1]{%
+  \draw[#1!40, line width=1.2pt] (-0.85,0) arc (180:0:0.85);
+  \draw[pgray!60, line width=1.5pt, dashed] (0,-0.25) -- (90:0.7);
+  \draw[#1, line width=2.2pt, -{Stealth[length=2.2mm]}] (0,-0.25) -- (55:0.8);
+  \fill[pnavy] (0,-0.25) circle (0.12);}
+\newcommand{\ShiftRange}[1]{%
+  \foreach \a in {30,60,...,150}{\draw[pgray!50, line width=1.2pt, dashed] (0,-0.6) -- ++(\a:1.3);
+    \draw[#1, line width=1.8pt] (0,-0.6) -- ++(\a:0.6);}
+  \fill[pnavy] (0,-0.6) circle (0.14);}
+\newcommand{\ShiftGoal}[1]{%
+  \draw[pgray!60, line width=1pt, dashed] (-0.45,-0.2) circle (0.35);
+  \draw[#1, line width=1.3pt] (0.45,0.25) circle (0.45) (0.45,0.25) circle (0.25);
+  \fill[#1] (0.45,0.25) circle (0.09);
+  \draw[porange, line width=1.6pt, -{Stealth[length=2mm]}] (-0.3,-0.05) -- (0.1,0.1);}
+
+\newcommand{\spikeband}[4]{% x0 y0 width color   (5 rows of random spikes)
+  \begin{scope}
+  \pgfmathsetseed{42}
+  \foreach \r in {0,...,4}{
+    \foreach \k in {1,...,22}{
+      \pgfmathsetmacro{\xx}{#1+rnd*#3}
+      \pgfmathsetmacro{\op}{0.25+0.75*rnd}
+      \draw[#4, opacity=\op, line width=0.9pt] (\xx,#2+\r*0.2) -- ++(0,0.12);}}
+  \end{scope}}
+
+% no hyphenation anywhere (short, designed text blocks)
+\AtBeginDocument{\hyphenpenalty=10000 \exhyphenpenalty=10000 \righthyphenmin=62 \lefthyphenmin=62}
+\pgfplotsset{/pgf/number format/.cd, use comma, 1000 sep={.}}
+
+\newsavebox{\chartbox}
+\newsavebox{\chartboxb}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+{\setbeamercolor{background canvas}{bg=pnavy}
+\begin{frame}[plain]
+\begin{canvas}
+  \begin{scope}
+    \clip (5.8,0) rectangle (16,9);
+    \node[anchor=center, inner sep=0] at (11.4,4.5) {\includegraphics[height=9cm]{hero_walk}};
+  \end{scope}
+  \fill[pnavy, path fading=east] (5.79,0) rectangle (10.2,9);
+  \fill[pnavy, opacity=0.35] (5.8,0) rectangle (16,9);
+  \spikeband{0.8}{0.55}{5.2}{psky}
+  \node[anchor=north west, text=psky, font=\headfont\footnotesize] at (0.8,8.3)
+    {ΔΙΑΓΩΝΙΣΜΟΣ ΤΕΧΝΗΤΗΣ ΝΟΗΜΟΣΥΝΗΣ AI-HUB 2026};
+  \fill[porange] (0.8,7.55) rectangle (2.0,7.63);
+  \node[anchor=north west, text=white, align=left, font=\headfont\fontsize{26}{31}\selectfont,
+        text width=10cm] at (0.72,7.3)
+    {Ρομπότ με «εγκέφαλο»\\ από ακίδες};
+  \node[anchor=north west, text=white!85!psky, align=left, font=\lightfont\large,
+        text width=7.6cm] at (0.8,4.75)
+    {Νευρομορφικός έλεγχος εμπνευσμένος από τα memristors, σε ένα τετράποδο Unitree Go2};
+  \node[anchor=north west, text=white, align=left, font=\normalsize] at (0.8,2.55)
+    {\textbf{Κωνσταντίνος Κανελλόπουλος}};
+  \node[anchor=north west, text=psky, align=left, font=\footnotesize] at (0.8,2.05)
+    {Τμήμα ΗΜ\&ΤΥ, Πανεπιστήμιο Πατρών};
+  \node[anchor=south east, text=white!70, font=\scriptsize\itshape] at (15.8,0.25)
+    {\foreignlanguage{english}{Memristor-Inspired Neuromorphic Control for Robotics}};
+\end{canvas}
+\end{frame}
+}
+
+% ---------------------------------------------------------------- 2
+\begin{frame}{Το πρόβλημα: η ΤΝ στα ρομπότ τρώει μπαταρία}
+\begin{canvas}
+  % column 1
+  \fill[plight, rounded corners=8pt] (0.7,1.5) rectangle (5.4,7.5);
+  \begin{scope}[shift={(3.05,6.2)},scale=0.95]\IconBattery\end{scope}
+  \begin{scope}[shift={(3.05,4.75)},scale=0.75]\IconDog{pblue}\end{scope}
+  \node[align=center, font=\headfont\large, text=pnavy] at (3.05,3.5) {Ρομπότ του πεδίου};
+  \node[align=center, font=\small, text=pgray, text width=4.2cm, anchor=north] at (3.05,3.05)
+    {δουλεύουν με μπαταρία: κάθε υπολογισμός κοστίζει αυτονομία};
+  % column 2
+  \fill[plight, rounded corners=8pt] (5.65,1.5) rectangle (10.35,7.5);
+  \node[font=\numfont\fontsize{38}{40}\selectfont, text=pblue] at (8.0,5.75) {40.448};
+  \node[align=center, font=\scriptsize, text=pgray] at (8.0,4.6) {όλα υπολογίζονται, πάντα};
+  \node[align=center, font=\headfont\large, text=pnavy] at (8.0,3.5) {πολλαπλασιασμοί};
+  \node[align=center, font=\small, text=pgray, text width=4.2cm, anchor=north] at (8.0,3.05)
+    {σε \emph{κάθε} απόφαση του MLP που κάνει το Go2 να περπατά};
+  % column 3
+  \fill[plight, rounded corners=8pt] (10.6,1.5) rectangle (15.3,7.5);
+  \node[inner sep=0] at (11.85,6.2) {\includegraphics[width=2.1cm,height=1.6cm]{ice}};
+  \node[inner sep=0] at (14.05,6.2) {\includegraphics[width=2.1cm,height=1.6cm]{sand}};
+  \node[font=\scriptsize\bfseries, text=white, fill=pblue, rounded corners=2pt, inner sep=2pt] at (11.85,5.55) {πάγος};
+  \node[font=\scriptsize\bfseries, text=white, fill=porange, rounded corners=2pt, inner sep=2pt] at (14.05,5.55) {άμμος};
+  \begin{scope}[shift={(12.95,4.45)},scale=0.5]\ShiftDropout{pblue}\end{scope}
+  \node[align=center, font=\headfont\large, text=pnavy] at (12.95,3.5) {Ο κόσμος αλλάζει};
+  \node[align=center, font=\small, text=pgray, text width=4.2cm, anchor=north] at (12.95,3.05)
+    {έδαφος, αισθητήρες, στόχοι: όλα αλλάζουν μετά την εκπαίδευση};
+  % takeaway
+  \node[font=\headfont\normalsize, text=pnavy] at (8,0.9)
+    {Θέλουμε ελεγκτές που \textcolor{pgreen}{ξοδεύουν ελάχιστα} και \textcolor{porange}{προσαρμόζονται μόνοι τους}.};
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 3
+\begin{frame}{Η ιδέα: μάθε από τον εγκέφαλο}
+\begin{canvas}
+  \foreach \cx/\col/\title/\sub [count=\i] in
+    {2.95/pblue/Νευρώνες με ακίδες/{Υπολογίζουν μόνο όταν «πυροδοτούν». Σιωπή = μηδενική ενέργεια.},
+     8.0/pgreen/Μάθηση πάνω στο τσιπ/{Τοπικός κανόνας R-STDP + σήμα ανταμοιβής: προσαρμογή εν κινήσει.},
+     13.05/ppurple/Αναλογία memristor/{Η αγωγιμότητα \emph{είναι} το συναπτικό βάρος: μνήμη και υπολογισμός μαζί.}}{
+    \fill[plight, rounded corners=8pt] (\cx-2.3,1.8) rectangle (\cx+2.3,7.5);
+    \fill[\col] (\cx-2.3,7.3) rectangle (\cx+2.3,7.5);
+    \fill[white] (\cx,5.6) circle (1.1);
+    \node[font=\headfont\normalsize, text=pnavy] at (\cx,3.95) {\title};
+    \node[align=center, font=\small, text=pgray, text width=4.1cm, anchor=north] at (\cx,3.55) {\sub};
+  }
+  \begin{scope}[shift={(2.95,5.6)},scale=0.62]\IconSpikes{pblue}\end{scope}
+  \begin{scope}[shift={(8.0,5.6)},scale=0.62]\IconLearn{pgreen}\end{scope}
+  \begin{scope}[shift={(13.05,5.6)},scale=0.62]\IconCrossbar{ppurple}\end{scope}
+  \node[font=\numfont\Large, text=pgray!50] at (5.475,5.6) {+};
+  \node[font=\numfont\Large, text=pgray!50] at (10.525,5.6) {+};
+  % evidence strip
+  \node[font=\footnotesize, text=pgray, align=center] at (8,1.0)
+    {Νευρομορφικά τσιπ ήδη υπάρχουν: \textbf{TrueNorth}, 1 εκατ. νευρώνες στα \textbf{70 mW} (Merolla 2014)\\
+     \textbf{PopSAN} σε Loihi: \textbf{140×} λιγότερη ενέργεια (Tang 2020)};
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 4
+\begin{frame}{Αρχιτεκτονική: δύο επίπεδα ελέγχου, κλειστός βρόχος}
+\begin{canvas}
+  \node[box=pblue, text width=2.4cm] (sens) at (1.6,6.0)
+    {\textbf{\color{pblue}Αισθητήρες}\\ LiDAR 32 ακτίνων,\\ ταχύτητα, κατεύθυνση};
+  \node[box=pblue, text width=2.1cm] (enc) at (4.35,6.0)
+    {\textbf{\color{pblue}Κωδικοποιητής}\\ τιμές $\rightarrow$ ακίδες};
+  \node[box=pgreen, line width=1.6pt, text width=2.7cm, minimum height=2.1cm] (nav) at (7.45,6.0)
+    {\textbf{\color{pgreen}Πλοηγός}\\ «πού πάω;»\\ MLP \emph{ή} SNN (LIF/ALIF)};
+  \node[box=pgray, fill=plight, text width=1.7cm] (cmd) at (10.3,6.0)
+    {εντολή\\ ταχύτητας};
+  \node[box=porange, line width=1.6pt, text width=2.9cm, minimum height=2.1cm] (loco) at (13.5,6.0)
+    {\textbf{\color{porange}Πολιτική βάδισης}\\ «πώς περπατώ;»\\ MLP \emph{ή} spiking PopSAN};
+  \node[box=pnavy, fill=pnavy, text=white, text width=2.6cm] (go2) at (13.5,2.75)
+    {\textbf{Go2 σε MuJoCo}\\ πλήρης δυναμική};
+  \node[box=porange, fill=porange!10, text width=3.0cm] (env) at (2.1,2.75)
+    {\textbf{\color{porange}Περιβάλλον + μετατόπιση}\\ στη μέση του επεισοδίου};
+  \draw[arr] (sens) -- (enc);
+  \draw[arr] (enc) -- (nav);
+  \draw[arr] (nav) -- (cmd);
+  \draw[arr] (cmd) -- (loco);
+  \draw[arr] (loco) -- (go2);
+  \draw[arr=porange] (go2) -- (env);
+  \draw[arr=pgray] (env) -- (sens);
+  % R-STDP insertion badges
+  \node[pill, fill=pgreen, text=white, font=\scriptsize\bfseries] at (7.45,4.55) {R-STDP εδώ · άξονας M};
+  \node[pill, fill=porange, text=white, font=\scriptsize\bfseries] at (13.5,4.55) {R-STDP εδώ · άξονας L};
+  % FPGA
+  \node[box=ppurple, dashed, fill=ppurple!6, text width=5.6cm] (fpga) at (7.9,1.25)
+    {\textbf{\color{ppurple}FPGA συνεπεξεργαστής · επόμενο βήμα}\\ παράλληλη ενημέρωση βαρών, δομικά ανάλογος με crossbar memristor};
+  \draw[ppurple, dashed, line width=1pt, -{Stealth}] (fpga.north) ++(-0.6,0) to[out=90,in=-90] (7.45,4.33);
+  \draw[ppurple, dashed, line width=1pt, -{Stealth}] (fpga.north) ++(0.9,0) to[out=60,in=-120] (13.2,4.33);
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+\begin{frame}{Το ρομπότ και ο κόσμος του}
+\begin{canvas}
+  \foreach \img/\x/\y/\lab/\col in
+    {nav_goal/2.95/5.65/{φτάσε στον στόχο}/pgreen,
+     custom_map/7.4/5.65/{τοίχοι \& κινούμενα εμπόδια}/pblue,
+     ice/2.95/2.35/{πάγος}/pblue,
+     sand/7.4/2.35/{άμμος}/porange}{
+    \node[inner sep=0] at (\x,\y) {\includegraphics[width=4.3cm,height=3.1cm]{\img}};
+    \node[anchor=south west, fill=\col, text=white, font=\scriptsize\bfseries,
+          rounded corners=2pt, inner sep=2.5pt] at (\x-2.1,\y-1.5) {\lab};
+  }
+  \node[anchor=north west, font=\headfont\normalsize, text=pnavy] at (9.95,7.55)
+    {6 τύποι μετατόπισης};
+  \node[anchor=north west, font=\footnotesize, text=pgray] at (9.95,7.05)
+    {\emph{ξαφνικά}, στη μέση του επεισοδίου};
+  \foreach \ic/\lab [count=\i from 0] in
+    {ShiftDropout/{Νεκρές ακτίνες LiDAR},
+     ShiftIce/{Πάγος (ολισθηρό έδαφος)},
+     ShiftSand/{Άμμος (βαρύ έδαφος)},
+     ShiftBias/{Μεροληψία αισθητήρα},
+     ShiftRange/{Μειωμένη εμβέλεια},
+     ShiftGoal/{Ο στόχος μετακινείται}}{
+    \pgfmathsetmacro{\yy}{6.15-\i*0.9}
+    \fill[plight] (10.45,\yy) circle (0.38);
+    \begin{scope}[shift={(10.45,\yy)},scale=0.34]\csname\ic\endcsname{pblue}\end{scope}
+    \node[anchor=west, font=\small, text=ptext] at (11.0,\yy) {\lab};
+  }
+  \node[font=\scriptsize, text=pgray, anchor=west] at (0.8,0.55)
+    {Unitree Go2 · 12 αρθρώσεις · πλήρης δυναμική στερεών σωμάτων (MuJoCo) · \~{}20× ταχύτερα από πραγματικό χρόνο};
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+\begin{frame}{Πώς μαθαίνει ένα δίκτυο με ακίδες}
+\begin{canvas}
+  % four panels
+  \foreach \cx/\col/\ttl/\cap [count=\i] in
+    {2.3/pblue/{LIF / ALIF}/{Ολοκληρώνει, διαρρέει, πυροδοτεί. ALIF: προσαρμοζόμενο κατώφλι.},
+     6.1/ppurple/{STDP}/{«Πριν» $\rightarrow$ «μετά»: ενίσχυση. Αντίστροφα: εξασθένηση.},
+     9.9/pgreen/{R-STDP}/{Ίχνος $\times$ ανταμοιβή = αλλαγή βάρους\\ $\Delta w=\eta\, r\, e$},
+     13.7/porange/{e-prop}/{Ίχνος από τη δυναμική του νευρώνα + σήμα μάθησης ανά νευρώνα.}}{
+    \fill[plight, rounded corners=8pt] (\cx-1.75,1.45) rectangle (\cx+1.75,7.55);
+    \node[font=\headfont\large, text=\col] at (\cx,7.05) {\ttl};
+    \node[align=center, font=\footnotesize, text=pgray, text width=3.2cm, anchor=north] at (\cx,3.35) {\cap};
+  }
+  \foreach \x in {4.2,8.0,11.8}{\draw[arr=pgray!70] (\x-0.12,4.9) -- (\x+0.12,4.9);}
+  % --- LIF membrane trace
+  \begin{scope}[shift={(0.8,3.6)}]
+    \draw[pgray, line width=0.6pt] (0,0) -- (3.0,0);
+    \draw[pgray, line width=0.6pt] (0,0) -- (0,2.6);
+    \draw[porange, dashed, line width=0.9pt] (0,1.7) -- (3.0,1.7);
+    \node[font=\tiny, text=porange, anchor=south west, inner sep=1pt] at (0.03,1.73) {κατώφλι};
+    \draw[pblue, line width=1.3pt] (0,0.1) .. controls (0.35,1.0) and (0.55,1.5) .. (0.7,1.7) -- (0.7,0.1)
+      .. controls (1.0,0.9) and (1.3,1.3) .. (1.4,1.35) .. controls (1.55,1.4) and (1.7,1.5) .. (1.85,1.7) -- (1.85,0.1)
+      .. controls (2.2,1.0) and (2.4,1.5) .. (2.55,1.7) -- (2.55,0.1) -- (2.9,0.6);
+    \foreach \x in {0.7,1.85,2.55}{\draw[pblue, line width=1.6pt] (\x,1.95) -- (\x,2.5);}
+    \node[font=\tiny, text=pgray, rotate=90] at (-0.15,0.9) {δυναμικό};
+  \end{scope}
+  % --- STDP kernel
+  \begin{scope}[shift={(6.1,4.85)}]
+    \draw[pgray, line width=0.6pt, -{Stealth[length=1.5mm]}] (-1.5,0) -- (1.55,0);
+    \draw[pgray, line width=0.6pt, -{Stealth[length=1.5mm]}] (0,-1.2) -- (0,1.3);
+    \draw[pgreen, line width=1.5pt, domain=0.05:1.45, samples=40] plot (\x,{1.05*exp(-\x/0.4)});
+    \draw[porange, line width=1.5pt, domain=-1.45:-0.05, samples=40] plot (\x,{-0.85*exp(\x/0.45)});
+    \node[font=\tiny, text=pgray, anchor=north] at (1.25,-0.05) {$\Delta t$};
+    \node[font=\tiny, text=pgray, anchor=west] at (0.05,1.2) {$\Delta w$};
+    \node[font=\tiny, text=pgreen, anchor=west] at (0.35,0.65) {LTP};
+    \node[font=\tiny, text=porange, anchor=east] at (-0.3,-0.65) {LTD};
+  \end{scope}
+  % --- R-STDP: eligibility x reward
+  \begin{scope}[shift={(8.45,3.65)}]
+    \node[font=\tiny, text=pgray, anchor=east] at (0.3,2.25) {$e$};
+    \draw[ppurple, line width=1.2pt] (0.35,1.95) -- (0.7,1.95) -- (0.75,2.55) .. controls (1.0,2.1) .. (1.5,1.98)
+      -- (1.6,2.45) .. controls (1.9,2.05) .. (2.6,1.96);
+    \node[font=\tiny, text=pgray, anchor=east] at (0.3,1.25) {$r$};
+    \draw[porange, line width=1.2pt] (0.35,1.0) -- (1.75,1.0) -- (1.75,1.55) -- (2.0,1.55) -- (2.0,1.0) -- (2.6,1.0);
+    \node[font=\tiny, text=pgray, anchor=east] at (0.3,0.3) {$w$};
+    \draw[pgreen, line width=1.5pt] (0.35,0.15) -- (1.75,0.15) -- (2.0,0.55) -- (2.6,0.55);
+    \draw[pgray!60, dashed] (1.75,0.0) -- (1.75,2.6);
+  \end{scope}
+  % --- e-prop: neurons with per-neuron learning signals
+  \begin{scope}[shift={(13.7,4.75)}]
+    \foreach \x in {-0.9,0,0.9}{
+      \draw[porange!60, line width=1pt, -{Stealth[length=1.3mm]}] (\x+0.18,-0.2) arc (-60:240:0.28);
+      \fill[porange] (\x,-0.5) circle (0.22);
+      \draw[pnavy, dashed, line width=0.9pt, -{Stealth[length=1.5mm]}] (\x,1.35) -- (\x,0.25);}
+    \draw[pnavy, line width=1pt] (-1.2,1.35) -- (1.2,1.35);
+    \node[font=\tiny, text=pnavy, anchor=south] at (0,1.37) {σήμα μάθησης $L_j$};
+    \draw[pgray, line width=0.8pt] (-0.9,-0.5) -- (0,-0.5) -- (0.9,-0.5);
+  \end{scope}
+  \node[font=\headfont\normalsize, text=pnavy] at (8,0.85)
+    {Όλοι οι κανόνες είναι \textcolor{pgreen}{τοπικοί} $\rightarrow$ μπορούν να τρέξουν \textcolor{pgreen}{μέσα στο υλικό (on-chip)}.};
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 7
+\begin{frame}{Τι φτιάξαμε: τρεις άξονες, από το μηδέν}
+\begin{canvas}
+  \foreach \y/\col/\tag/\name/\img in
+    {6.35/pblue/D/{Θεμέλια}/stand,
+     4.35/pgreen/M/{Πλοήγηση}/custom_map,
+     2.35/porange/L/{Βάδιση}/walk_1}{
+    \fill[\col] (0.95,\y) circle (0.42);
+    \node[font=\numfont\large, text=white] at (0.95,\y) {\tag};
+    \node[font=\headfont\small, text=\col, anchor=north] at (0.95,\y-0.45) {\name};
+    \draw[\col!35, line width=3pt, line cap=round] (1.6,\y) -- (12.9,\y);
+    \node[inner sep=0] at (14.3,\y) {\includegraphics[width=2.2cm,height=1.6cm]{\img}};
+  }
+  % D milestones
+  \foreach \x/\lab in {2.4/{Στάση\\(PD)}, 5.0/{Βάδιση με PPO\\από το μηδέν}, 8.0/{Εξαγωγή\\bit-exact}, 11.2/{Περιβάλλον πλοήγησης\\LiDAR + εμπόδια}}{
+    \fill[pblue] (\x,6.35) circle (0.13);
+    \node[font=\scriptsize, align=center, text=ptext, anchor=south] at (\x,6.5) {\lab};}
+  % M milestones
+  \foreach \x/\lab in {2.4/{Χρυσή αναφορά\\STDP}, 4.1/{Βασικά\\MLP}, 5.7/{SNN\\ALIF}, 7.3/{R-STDP\\πιλότος}, 8.95/{10 seeds\\× 30 επεισ.}, 10.6/{Ενέργεια\\45 nm}, 12.1/{e-prop,\\6 shifts}}{
+    \fill[pgreen] (\x,4.35) circle (0.13);
+    \node[font=\scriptsize, align=center, text=ptext, anchor=south] at (\x,4.5) {\lab};}
+  % L milestones
+  \foreach \x/\lab in {2.6/{Spiking actor\\PopSAN}, 5.4/{Διάγνωση:\\σέρνεται}, 8.2/{Απόσταξη + DAgger:\\\textbf{περπατά}}, 10.5/{R-STDP\\στο βάδισμα}, 12.2/{Ενέργεια\\T=5}}{
+    \fill[porange] (\x,2.35) circle (0.13);
+    \node[font=\scriptsize, align=center, text=ptext, anchor=south] at (\x,2.5) {\lab};}
+  % stats strip
+  \foreach \x/\n/\l in {0.7/6/{ελεγκτές}, 3.3/6/{τύποι μετατόπισης}, 6.9/{10×30}/{seeds × επεισόδια}, 10.8/20/{δημόσιες αποφάσεις}}{
+    \node[anchor=west, inner sep=0, text=pgray, font=\footnotesize] at (\x,0.72)
+      {{\numfont\normalsize\color{pnavy}\n}\ \ \l};}
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 8
+\begin{lrbox}{\chartbox}
+\begin{tikzpicture}
+\begin{axis}[
+  xbar stacked, y dir=reverse,
+  width=9.6cm, height=5.0cm, bar width=0.62cm,
+  xmin=0, xmax=1650, ymin=-0.6, ymax=2.6,
+  ytick={0,1,2}, yticklabels={{Κλασικό MLP}, {SNN (παγωμένο)}, {SNN + R-STDP\\(event-driven)}},
+  yticklabel style={align=right, font=\footnotesize, text=ptext},
+  axis x line*=bottom, axis y line*=left, x axis line style={pgray!60}, y axis line style={draw=none},
+  xtick={0,500,1000,1500}, xticklabel style={font=\scriptsize, text=pgray},
+  major tick length=0pt,
+  xlabel={nJ ανά απόφαση (μοντέλο 45 nm)}, xlabel style={font=\scriptsize, text=pgray},
+  xmajorgrids, grid style={pline},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\scriptsize,
+                /tikz/every even column/.append style={column sep=6pt}},
+  legend cell align=left,
+]
+\addplot[fill=pblue, draw=none]   coordinates {(1321.7,0) (125.6,1) (125.1,2)};
+\addplot[fill=pgreen, draw=none]  coordinates {(0,0) (420.0,1) (420.0,2)};
+\addplot[fill=pgray!70, draw=none] coordinates {(0,0) (4.2,1) (4.2,2)};
+\addplot[fill=ppurple, draw=none] coordinates {(0,0) (0,1) (747.3,2)};
+\legend{Συνάψεις, Νευρώνες, Κωδικοπ., Μάθηση}
+\node[anchor=west, font=\footnotesize\bfseries, text=pnavy] at (axis cs:1321.7,0) {1321,7};
+\node[anchor=west, font=\footnotesize\bfseries, text=pgreen] at (axis cs:549.8,1) {549,7};
+\node[anchor=west, font=\footnotesize\bfseries, text=pnavy] at (axis cs:1296.6,2) {1296,5};
+\end{axis}
+\end{tikzpicture}
+\end{lrbox}
+\begin{frame}{Αποτέλεσμα 1: πολύ λιγότερη ενέργεια}
+\begin{canvas}
+  \node[font=\numfont\fontsize{46}{48}\selectfont, text=pgreen, anchor=west] at (0.7,6.3) {10,4×};
+  \node[font=\headfont\normalsize, text=pnavy, anchor=west, align=left] at (0.8,5.05)
+    {λιγότερες συναπτικές\\ πράξεις (SynOps)};
+  \node[font=\numfont\fontsize{30}{32}\selectfont, text=pblue, anchor=west] at (0.7,3.55) {2,4×};
+  \node[font=\headfont\normalsize, text=pnavy, anchor=west, align=left] at (0.8,2.5)
+    {λιγότερη ενέργεια, με\\ πλήρη λογιστική};
+  \node[inner sep=0, anchor=center] at (10.9,4.85) {\usebox{\chartbox}};
+  \node[font=\scriptsize, text=pgray, align=left, anchor=north west, text width=9.0cm] at (6.6,1.75)
+    {Η online μάθηση είναι το ακριβό κομμάτι: πυκνή υλοποίηση 12× ακριβότερη από το MLP,
+     event-driven (στόχος FPGA) $\approx$ ισοβαρής. Τίμια: ανά \emph{επιτυχημένη} πλοήγηση, ισοπαλία (2276 vs 2280 μJ).\\
+     {\tiny Άξονας M (πλοηγός) · μοντέλο ενέργειας 45 nm (Horowitz 2014)}};
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 9
+\begin{frame}{Αποτέλεσμα 2: το πρώτο SNN που περπατά το Go2}
+\begin{canvas}
+  \foreach \k in {0,1,2,3}{
+    \node[inner sep=0] at (2.55+\k*3.65,5.35) {\includegraphics[width=3.5cm,height=2.92cm]{walk_\k}};
+    \node[anchor=north west, font=\tiny\bfseries, text=white, fill=pnavy!80, inner sep=2pt] at (0.85+\k*3.65,6.76) {t\textsubscript{\the\numexpr\k+1\relax}};
+  }
+  \node[anchor=south east, pill, fill=porange, text=white, font=\scriptsize\bfseries] at (15.3,7.1)
+    {πρώτο στη βιβλιογραφική μας αναζήτηση};
+  % recipe
+  \node[pill, fill=plight, text=pgray, anchor=west] (a) at (1.0,3.1) {Μόνο PPO: \textcolor{porange}{\textbf{σέρνεται}} {\symfont ✗}};
+  \node[pill, fill=plight, text=ptext, right=5mm of a] (b) {Απόσταξη από «δάσκαλο» MLP};
+  \node[pill, fill=plight, text=ptext, right=5mm of b] (c) {DAgger: διορθώνει τα λάθη του};
+  \node[pill, fill=pgreen, text=white, right=5mm of c] (d) {\textbf{Περπατά} {\symfont ✓}};
+  \draw[arr=pgray] (a) -- (b); \draw[arr=pgray] (b) -- (c); \draw[arr=pgray] (c) -- (d);
+  % stats
+  \foreach \x/\n/\l/\col in {2.1/{0}/{πτώσεις σε 3×1000 βήματα}/pgreen, 6.0/{0,34 m}/{ύψος σώματος (όρθιο)}/pblue,
+                             9.9/{20,5 m}/{απόσταση ανά επεισόδιο}/pblue, 13.6/{1,03×}/{φθηνότερο από MLP (T=5)}/pgreen}{
+    \node[font=\numfont\Large, text=\col] at (\x,1.75) {\n};
+    \node[font=\scriptsize, text=pgray] at (\x,1.05) {\l};}
+  \node[font=\tiny, text=pgray, anchor=south west] at (0.8,0.3) {Καρέ από το επαναλαμβανόμενο επεισόδιο της spiking πολιτικής (MuJoCo) · το ενεργειακό όφελος στο βάδισμα είναι μικρό, όχι 10×};
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 10
+\begin{lrbox}{\chartbox}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=0.27cm, width=10.2cm, height=5.3cm,
+  ymin=0, ymax=56, enlarge x limits=0.1,
+  symbolic x coords={drop,ice,sand,bias,range,goal}, xtick=data,
+  xticklabels={{Νεκρές\\ακτίνες}, Πάγος, Άμμος, {Μεροληψία\\αισθητήρα}, {Μειωμένη\\εμβέλεια}, {Μετακίνηση\\στόχου}},
+  xticklabel style={align=center, font=\scriptsize, text=ptext},
+  ytick={0,20,40}, yticklabel style={font=\scriptsize, text=pgray},
+  ylabel={επιτυχία (\%)}, ylabel style={font=\scriptsize, text=pgray},
+  axis x line*=bottom, axis y line*=left, x axis line style={pgray!60}, y axis line style={draw=none},
+  major tick length=0pt, ymajorgrids, grid style={pline},
+  legend style={at={(0.5,1.01)}, anchor=south, legend columns=2, draw=none, fill=none, font=\scriptsize,
+                /tikz/every even column/.append style={column sep=6pt}},
+  legend image code/.code={\draw[#1, draw=none] (0cm,-0.1cm) rectangle (0.3cm,0.12cm);},
+]
+\addplot[fill=pblue, draw=none]   coordinates {(drop,21.3) (ice,29.0) (sand,42.7) (bias,17.7) (range,32.3) (goal,37.0)};
+\addplot[fill=porange, draw=none] coordinates {(drop,19.3) (ice,34.0) (sand,40.3) (bias,21.3) (range,25.0) (goal,38.3)};
+\legend{Παγωμένο SNN, SNN + R-STDP}
+\node[font=\tiny, text=pgray] at (axis cs:drop,48.5) {p=0,70};
+\node[font=\tiny, text=pgray] at (axis cs:ice,48.5) {p=0,39};
+\node[font=\tiny, text=pgray] at (axis cs:sand,48.5) {p=0,63};
+\node[font=\tiny, text=pgray] at (axis cs:bias,48.5) {p=0,18};
+\node[font=\tiny, text=pgray] at (axis cs:range,48.5) {p=0,12};
+\node[font=\tiny, text=pgray] at (axis cs:goal,48.5) {p=1,00};
+\end{axis}
+\end{tikzpicture}
+\end{lrbox}
+\begin{lrbox}{\chartboxb}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=0.62cm, width=5.6cm, height=5.3cm,
+  ymin=0, ymax=26, enlarge x limits=0.28, clip=false,
+  symbolic x coords={LIF,ALIF,RS}, xtick=data,
+  xticklabels={LIF, ALIF, {ALIF +\\R-STDP}},
+  xticklabel style={align=center, font=\scriptsize, text=ptext},
+  xtick={LIF,ALIF,RS},
+  ytick=\empty, axis x line*=bottom, axis y line=none, x axis line style={pgray!60},
+  major tick length=0pt,
+  nodes near coords, nodes near coords style={font=\scriptsize\bfseries, text=ptext},
+  point meta=explicit symbolic,
+]
+\addplot[fill=pgray!55, draw=none, bar shift=0pt] coordinates {(LIF,7.0) [7\%]};
+\addplot[fill=pgreen, draw=none, bar shift=0pt] coordinates {(ALIF,17.0) [17\%]};
+\addplot[fill=porange, draw=none, bar shift=0pt] coordinates {(RS,12.0) [12\%]};
+\draw[pgreen, line width=1.1pt, -{Stealth[length=1.8mm]}] (axis cs:LIF,9.8) to[out=90,in=180] (axis cs:ALIF,21.6);
+\node[font=\scriptsize\bfseries, text=pgreen, anchor=south] at (axis cs:ALIF,22.2) {+10 μον.};
+\end{axis}
+\end{tikzpicture}
+\end{lrbox}
+\begin{frame}{Αποτέλεσμα 3: η τίμια απάντηση}
+\begin{canvas}
+  \node[anchor=north west, font=\headfont\normalsize, text=pnavy] at (0.7,7.7)
+    {Πλαστικότητα R-STDP: \textcolor{porange}{0 νίκες σε 6 τύπους μετατόπισης}};
+  \node[anchor=north west, font=\headfont\normalsize, text=pnavy] at (11.0,7.7)
+    {Μετράει \textcolor{pgreen}{ο νευρώνας}};
+  \node[inner sep=0, anchor=north west] at (0.45,6.95) {\usebox{\chartbox}};
+  \node[inner sep=0, anchor=north west] at (10.9,6.95) {\usebox{\chartboxb}};
+  \draw[pline, line width=0.8pt] (10.75,1.6) -- (10.75,7.4);
+  \node[anchor=north west, font=\scriptsize, text=pgray, text width=9.6cm] at (0.8,1.55)
+    {Καμία διαφορά στατιστικά σημαντική (10 seeds × 30 επεισόδια, διόρθωση Holm). Και το \textbf{e-prop}, γραμμένο από το μηδέν:
+     επίσης καμία (p $\geq$ 0,078). Στο βάδισμα η R-STDP \emph{αποσταθεροποιεί}: παγωμένο 0/6 πτώσεις, με R-STDP καταρρέει.};
+  \node[anchor=north west, font=\scriptsize, text=pgray, text width=4.6cm] at (11.0,1.55)
+    {Το ALIF μόνο του: +10 μονάδες (p=0,051). Η πλαστικότητα από πάνω: τίποτα επιπλέον.};
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 11
+\begin{frame}{Επιστημονική αυστηρότητα: πιάσαμε τα δικά μας λάθη}
+\begin{canvas}
+  \node[font=\headfont\scriptsize, text=porange] at (3.15,7.4) {ΑΡΧΙΚΟ ΕΥΡΗΜΑ};
+  \node[font=\headfont\scriptsize, text=pblue] at (8.48,7.4) {ΜΕ ΑΥΣΤΗΡΟ ΕΛΕΓΧΟ};
+  \foreach \i/\bef/\aft in
+    {0/{R-STDP ανακάμπτει: 30\% vs 17\%\\\scriptsize (1 seed)}/{8,7\% vs 11,0\%: καμία διαφορά\\\scriptsize (10 seeds × 30 επεισόδια)},
+     1/{Άμμος: «κλείνει το χάσμα» με το MLP\\\scriptsize (n=15)}/{Σημαντικά \textbf{χειρότερο} από το MLP\\\scriptsize (−14,7 μονάδες, p=0,019)},
+     2/{«Όριο χωρητικότητας»\\\scriptsize (ανταμοιβή $\approx$ 8)}/{Βίντεο: το ρομπότ \textbf{σέρνεται}\\\scriptsize (βελτιστοποίηση, όχι χωρητικότητα)},
+     3/{GIF «ανάκαμψης» στην άμμο\\\scriptsize (δημοσιευμένο)}/{Ήταν καταγεγραμμένη \textbf{αποτυχία}\\\scriptsize (αντικαταστάθηκε με επαληθευμένη)}}{
+    \pgfmathsetmacro{\yy}{6.55-\i*1.3}
+    \node[fill=porange!10, rounded corners=6pt, text width=4.6cm, minimum height=1.08cm,
+          align=center, font=\footnotesize, text=ptext] at (3.15,\yy) {\bef};
+    \draw[arr=pgray] (5.62,\yy) -- (6.0,\yy);
+    \node[fill=pblue!10, rounded corners=6pt, text width=4.6cm, minimum height=1.08cm,
+          align=center, font=\footnotesize, text=ptext] at (8.48,\yy) {\aft};
+  }
+  % image of the belly-flop
+  \node[inner sep=0] (img) at (13.3,5.55) {\includegraphics[width=4.1cm,height=2.31cm]{crouch}};
+  \node[anchor=north west, fill=porange, text=white, font=\scriptsize\bfseries, rounded corners=2pt, inner sep=2.5pt]
+    at (11.3,6.65) {«όριο χωρητικότητας»;};
+  \node[font=\scriptsize, text=pgray, align=center, text width=4.3cm] at (13.3,4.05)
+    {Κανόνας: \textbf{κοίτα το ρομπότ}, όχι μόνο τον αριθμό.};
+  \node[fill=plight, rounded corners=6pt, text width=4.0cm, align=center, font=\scriptsize, text=ptext] at (13.3,2.4)
+    {Διαψεύσαμε και δική μας υπόθεση: με θόρυβο σ=0,8 το \textbf{MLP} (38\%) αντέχει περισσότερο από το SNN (18\%).};
+  \node[font=\footnotesize, text=pnavy, anchor=west] at (0.9,0.85)
+    {\textbf{10 seeds} · \textbf{διόρθωση Holm} · \textbf{επανέλεγχος} κάθε θετικού · \textbf{δημόσιο ημερολόγιο} αποφάσεων D1–D20};
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 12
+{\setbeamercolor{background canvas}{bg=pnavy}
+\begin{frame}[plain]
+\begin{canvas}
+  \node[anchor=north west, font=\headfont\fontsize{24}{28}\selectfont, text=white] at (0.8,8.2) {Γιατί έχει σημασία};
+  \fill[porange] (0.85,7.0) rectangle (2.05,7.08);
+  \foreach \x/\n/\col/\h/\t in
+    {2.75/{10×}/pgreen/{Αυτονομία}/{Λιγότερες πράξεις στην πλοήγηση (10,4× SynOps, 2,4× ενέργεια): βήμα προς μεγαλύτερη αυτονομία.},
+     8.0/{6/6}/psky/{Ένας χάρτης για άλλους}/{Ξέρουμε πού η πλαστικότητα \emph{δεν} βοηθά και τι μετράει (ALIF): γλιτώνει χρόνο σε όλη την κοινότητα.},
+     13.25/{1ο}/porange/{Τετράποδα με SNN}/{Το πρώτο στη βιβλιογραφική μας αναζήτηση: spiking δίκτυο που περπατά ρομπότ με πλήρη δυναμική.}}{
+    \node[font=\numfont\fontsize{40}{42}\selectfont, text=\col] at (\x,5.3) {\n};
+    \node[font=\headfont\large, text=white] at (\x,3.85) {\h};
+    \node[font=\small, text=white!75, align=center, text width=4.5cm, anchor=north] at (\x,3.4) {\t};
+  }
+  \node[font=\footnotesize, text=psky] at (8,0.75)
+    {Ανοιχτός κώδικας, δεδομένα, βίντεο και κάθε απόφαση — αναπαραγώγιμα από οποιονδήποτε.};
+\end{canvas}
+\end{frame}
+}
+
+% ---------------------------------------------------------------- 13
+\begin{frame}{Πού μπορεί να χρησιμοποιηθεί}
+\begin{canvas}
+  \foreach \i/\ic/\col/\ttl/\sub in
+    {0/IconLeg/pblue/{Προσθετικά \& εξωσκελετοί}/{προσαρμογή στο βάδισμα του χρήστη},
+     1/IconDrone/ppurple/{Drones}/{κάθε mW υπολογισμού = χρόνος πτήσης},
+     2/IconRover/porange/{Πλανητικά ρόβερ}/{άγνωστο έδαφος, καμία βοήθεια από τη Γη},
+     3/IconRescue/pgreen/{Έρευνα \& διάσωση}/{τετράποδα σε ερείπια που αλλάζουν},
+     4/IconWatch/pblue/{Φορετές συσκευές}/{συνεχής λειτουργία με μικρή μπαταρία},
+     5/IconEdge/ppurple/{Συσκευές edge}/{νοημοσύνη χωρίς cloud, στα milliwatt}}{
+    \pgfmathsetmacro{\cx}{2.95+mod(\i,3)*5.05}
+    \pgfmathsetmacro{\cy}{5.85-floor(\i/3)*3.15}
+    \fill[plight, rounded corners=8pt] (\cx-2.35,\cy-1.35) rectangle (\cx+2.35,\cy+1.4);
+    \fill[white] (\cx-1.45,\cy) circle (0.8);
+    \begin{scope}[shift={(\cx-1.45,\cy)},scale=0.52]\csname\ic\endcsname{\col}\end{scope}
+    \node[anchor=south west, font=\headfont\normalsize, text=pnavy, text width=2.85cm, align=left] at (\cx-0.5,\cy+0.02) {\ttl};
+    \node[anchor=north west, font=\scriptsize, text=pgray, text width=2.85cm, align=left] at (\cx-0.5,\cy-0.08) {\sub};
+  }
+  \node[font=\scriptsize, text=pgray] at (8,0.8)
+    {Κοινό γνώρισμα: ρομπότ που \textbf{πρέπει να κρατήσουν τη μπαταρία τους} και \textbf{να αντέξουν έναν κόσμο που αλλάζει}.};
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 14
+\begin{frame}{Ο μακροπρόθεσμος στόχος}
+\begin{canvas}
+  \draw[pline, line width=6pt, line cap=round] (1.6,5.3) -- (14.4,5.3);
+  \draw[pgreen, line width=6pt, line cap=round] (1.6,5.3) -- (3.0,5.3);
+  \foreach \x/\ic/\col/\step/\ttl/\sub in
+    {2.3/IconChip/pgreen/{ΣΗΜΕΡΑ}/{Προσομοίωση}/{SNN + R-STDP σε Python, Go2 σε MuJoCo. \textbf{Ολοκληρώθηκε.}},
+     6.1/IconChip/ppurple/{ΕΠΟΜΕΝΟ}/{FPGA}/{Συνεπεξεργαστής με event-driven R-STDP: 20,8× φθηνότερη ενημέρωση βαρών.},
+     9.9/IconCrossbar/ppurple/{ΜΕΤΑ}/{Memristors}/{Crossbar: αγωγιμότητα = βάρος, η μάθηση γίνεται μέσα στη μνήμη.},
+     13.7/IconDog/porange/{ΟΡΑΜΑ}/{Ρομπότ στο πεδίο}/{Μαθαίνουν και προσαρμόζονται επί τόπου, με ισχύ milliwatt.}}{
+    \fill[white] (\x,5.3) circle (0.95);
+    \draw[\col, line width=2pt] (\x,5.3) circle (0.95);
+    \begin{scope}[shift={(\x,5.3)},scale=0.55]\csname\ic\endcsname{\col}\end{scope}
+    \node[font=\headfont\scriptsize, text=\col] at (\x,7.0) {\step};
+    \node[font=\headfont\normalsize, text=pnavy, align=center, text width=3.6cm, anchor=south] at (\x,3.55) {\ttl};
+    \node[font=\scriptsize, text=pgray, align=center, text width=3.4cm, anchor=north] at (\x,3.45) {\sub};
+  }
+  \node[font=\scriptsize, text=pgray, align=center] at (7.7,0.95)
+    {Και με πραγματικά memristors (Knowm, έως 32×32): μέτρηση αληθινών καμπυλών STDP και φόρτωσή τους στο FPGA.\\
+     Η αναλογία είναι \emph{δομική} (μνήμη κατάστασης, κορεσμός, τοπικότητα), όχι αναπαραγωγή της φυσικής της διάταξης.};
+\end{canvas}
+\end{frame}
+
+% ---------------------------------------------------------------- 15
+{\setbeamercolor{background canvas}{bg=pnavy}
+\begin{frame}[plain]
+\begin{canvas}
+  \spikeband{0.8}{0.5}{8.5}{psky}
+  \node[anchor=north west, font=\headfont\fontsize{40}{44}\selectfont, text=white] at (0.7,7.6) {Ευχαριστώ!};
+  \fill[porange] (0.85,5.65) rectangle (2.05,5.73);
+  \node[anchor=north west, font=\large, text=white] at (0.8,5.2) {\textbf{Κωνσταντίνος Κανελλόπουλος}};
+  \node[anchor=north west, font=\small, text=psky] at (0.8,4.55) {Τμήμα ΗΜ\&ΤΥ, Πανεπιστήμιο Πατρών};
+  \node[anchor=north west, font=\small, text=white, align=left] at (0.8,3.5)
+    {\foreignlanguage{english}{kostantinoskanell.github.io/thesis}\\[2pt]
+     {\color{psky}\footnotesize\foreignlanguage{english}{github.com/Kostantinoskanell/thesis}}};
+  \node[fill=white, rounded corners=8pt, inner sep=8pt] at (12.6,4.7)
+    {\qrcode[height=4.2cm]{https://kostantinoskanell.github.io/thesis/}};
+  \node[font=\footnotesize, text=psky] at (12.6,1.95) {Σκανάρετε: αποτελέσματα, βίντεο, κώδικας};
+\end{canvas}
+\end{frame}
+}
+
+\end{document}

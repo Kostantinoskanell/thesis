@@ -245,15 +245,17 @@ puts the spiking network in charge of the gait itself.
 | + firing-rate penalty | 266.9 nJ, 0.70x (still costlier) |
 | + penalty, T=5 (best) | 178.1-181.0 nJ, **1.04x cheaper**, still walks |
 | T=4 | 136.8 nJ, 1.36x cheaper, but **breaks walking** |
-| R-STDP on the gait (icy shift) | fall rate rises 25% &rarr; 53% &mdash; **destabilizes**, does not recover |
+| R-STDP on the gait (icy shift, DAgger walker) | frozen walker 0/6 falls; with R-STDP it progressively collapses (episodes 3&ndash;6 fall) &mdash; **destabilizes**, does not recover |
 
 <a id="l-rstdp"></a>The M-track found R-STDP has no surviving significant recovery advantage on
 any nav-layer shift; here, released directly onto the gait itself under icy
-terrain, it does not merely fail to help &mdash; **it actively destabilizes an
-otherwise-robust walker** (fall rate 25% &rarr; 53%), while never catastrophically
-forgetting the base task (anchor holds, ~77% retention). A meaningful
+terrain (friction 0.06), it does not merely fail to help &mdash; **it actively
+destabilizes an otherwise-robust walker**: frozen, the DAgger walker does not
+fall (0/6 episodes); with R-STDP switched on (eta 0.01 and 0.003, readout-only,
+anchored) it progressively collapses from episode 3 onward. A meaningful
 nav-vs-locomotion contrast: reward-modulated plasticity's failure mode is
-different at each layer.
+different at each layer. (An earlier "25% &rarr; 53% falls" figure came from the
+superseded non-walking policy and is not used.)
 
 Full write-ups: [`L4_gait_check`](https://github.com/Kostantinoskanell/thesis/tree/main/archive/L4_gait_check), [`L5_energy`](https://github.com/Kostantinoskanell/thesis/tree/main/archive/L5_energy)
 

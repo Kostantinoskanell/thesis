@@ -1,0 +1,271 @@
+% =====================================================================
+%  Νευρομορφικός έλεγχος εμπνευσμένος από memristors για τη ρομποτική
+%  Τεχνική αναφορά — Διαγωνισμός Τεχνητής Νοημοσύνης AI-Hub 2026
+%  Compile: xelatex report.tex (x2-3)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Fonts & language ----------
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{greek}
+\setotherlanguage{english}
+\setmainfont{Cambria}
+\setsansfont{Calibri}
+\setmonofont[Scale=0.92]{Consolas}
+\newfontfamily\greekfont[Ligatures=TeX]{Cambria}
+\newfontfamily\greekfontsf[Ligatures=TeX]{Calibri}
+\newfontfamily\greekfonttt[Scale=0.92]{Consolas}
+\newfontfamily\englishfont[Ligatures=TeX]{Cambria}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+
+% ---------- Layout ----------
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.4cm,right=2.4cm,headheight=22pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[expansion=false]{microtype}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,fillbetween}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,fit,backgrounds,calc,decorations.pathreplacing,shadows,matrix}
+
+% ---------- Palette (project colours) ----------
+\definecolor{nmblue}{HTML}{1950A0}
+\definecolor{nmgreen}{HTML}{0F9D6B}
+\definecolor{nmorange}{HTML}{D9720B}
+\definecolor{nmpurple}{HTML}{7C3AED}
+\definecolor{nmred}{HTML}{C0392B}
+\definecolor{nmgray}{HTML}{5A5F69}
+\definecolor{nmlight}{HTML}{EEF3FB}
+\definecolor{mlpgray}{HTML}{9AA0A6}
+
+\usepackage[colorlinks=true,linkcolor=nmblue,citecolor=nmgreen,urlcolor=nmpurple,
+            pdftitle={Νευρομορφικός έλεγχος εμπνευσμένος από memristors για τη ρομποτική},
+            pdfauthor={Κωνσταντίνος Κανελλόπουλος}]{hyperref}
+
+% ---------- Headings ----------
+\titleformat{\section}{\Large\bfseries\sffamily\color{nmblue}}
+  {\thesection}{0.6em}{}[{\color{nmblue}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries\sffamily\color{nmgray}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\sffamily\color{nmgray}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex}{1.4ex}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{nmgray}Νευρομορφικός έλεγχος για ρομποτική}
+\fancyhead[R]{\small\sffamily\color{nmgray}AI-Hub 2026}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{nmblue!60}\leaders\hrule height \headrulewidth\hfill}}
+
+\captionsetup{font=small,labelfont={bf,color=nmblue},labelsep=period,margin=0.5cm}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\tolerance=1200
+\hbadness=10000
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{12pt}\makeatother
+\renewcommand{\arraystretch}{1.18}
+
+% ---------- Boxes ----------
+\tcbset{nmbase/.style={enhanced,breakable,arc=3pt,boxrule=0.7pt,left=7pt,right=7pt,top=5pt,bottom=5pt,
+        fonttitle=\bfseries\sffamily,coltitle=white}}
+\newtcolorbox{defbox}[1]{nmbase,colback=nmblue!4,colframe=nmblue,colbacktitle=nmblue,title={Ορισμός: #1}}
+\newtcolorbox{findbox}[1][Βασικό εύρημα]{nmbase,colback=nmgreen!5,colframe=nmgreen,colbacktitle=nmgreen,title={#1}}
+\newtcolorbox{didbox}[1][Τι κάναμε]{nmbase,colback=nmorange!5,colframe=nmorange,colbacktitle=nmorange,title={#1}}
+\newtcolorbox{honestbox}[1][Έντιμη σημείωση]{nmbase,colback=nmpurple!4,colframe=nmpurple,colbacktitle=nmpurple,title={#1}}
+\newtcolorbox{keybox}[1]{nmbase,colback=nmlight,colframe=nmblue!80!black,colbacktitle=nmblue!80!black,title={#1}}
+
+% ---------- Macros ----------
+\newcommand{\eng}[1]{\textenglish{#1}}
+\newcommand{\vth}{V_{\mathrm{th}}}
+\newcommand{\pts}{\,μον.}
+\newcommand{\figpath}{figures/}
+\newcommand{\ctrl}[1]{\textsf{#1}}
+\graphicspath{{figures/}}
+
+% =====================================================================
+\begin{document}
+
+% ------------------------- TITLE PAGE --------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[nmblue] (current page.north west) rectangle ([yshift=-7.2cm]current page.north east);
+  \fill[nmblue!85!black] ([yshift=-7.2cm]current page.north west) rectangle ([yshift=-7.5cm]current page.north east);
+  \fill[nmgreen]  ([yshift=-7.5cm]current page.north west) rectangle ([yshift=-7.62cm,xshift=7cm]current page.north west);
+  \fill[nmorange] ([yshift=-7.5cm,xshift=7cm]current page.north west) rectangle ([yshift=-7.62cm,xshift=14cm]current page.north west);
+  \fill[nmpurple] ([yshift=-7.5cm,xshift=14cm]current page.north west) rectangle ([yshift=-7.62cm]current page.north east);
+  % decorative spike raster
+  \foreach \row/\ts in {0/{0.4,1.3,1.9,3.1,4.6,5.2}, 1/{0.8,2.2,2.6,3.9,5.8}, 2/{0.2,1.6,3.4,4.1,4.9,6.3}, 3/{1.1,2.9,4.4,5.5}}{
+    \foreach \t in \ts {
+      \draw[white,opacity=0.35,line width=1.1pt] ([xshift=11.3cm+\t cm,yshift=-1.4cm-\row*0.55cm]current page.north west) -- ++(0,-0.38);
+    }
+  }
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.2cm,yshift=-1.3cm]current page.north west)
+    {ΠΑΝΕΠΙΣΤΗΜΙΟ ΠΑΤΡΩΝ};
+  \node[anchor=north west,text=white!85!nmblue,font=\sffamily\small,align=left] at ([xshift=2.2cm,yshift=-1.85cm]current page.north west)
+    {Τμήμα Ηλεκτρολόγων Μηχανικών\\και Τεχνολογίας Υπολογιστών};
+  \node[anchor=south west,text=white,font=\sffamily\large\bfseries] at ([xshift=2.2cm,yshift=-6.6cm]current page.north west)
+    {Διαγωνισμός Τεχνητής Νοημοσύνης AI-Hub 2026};
+  \node[anchor=south west,text=white!80!nmblue,font=\sffamily\small] at ([xshift=2.2cm,yshift=-7.05cm]current page.north west)
+    {Τεχνική αναφορά υποβολής};
+\end{tikzpicture}
+
+\vspace*{6.2cm}
+\noindent
+{\sffamily\bfseries\fontsize{24}{30}\selectfont\color{nmblue}
+Νευρομορφικός έλεγχος εμπνευσμένος\\[2pt] από memristors για τη ρομποτική\par}
+\vspace{0.6cm}
+\noindent{\sffamily\Large\color{nmgray}
+Νευρωνικά δίκτυα παλμών με ενισχυτική πλαστικότητα STDP\\
+έναντι βαθιών δικτύων σε τετράποδο Unitree Go2\\
+υπό μετατόπιση κατανομής, με σχεδιασμό συνεπεξεργαστή FPGA\par}
+\vspace{0.7cm}
+\noindent{\color{nmblue}\rule{\linewidth}{1.2pt}}\\[0.25cm]
+\begin{english}%
+\noindent{\sffamily\large\itshape\color{nmgray}
+Memristor-Inspired Neuromorphic Control for Robotics:\\
+Spiking Neural Networks with Reward-Modulated STDP versus Deep Networks\\
+on a Unitree Go2 Quadruped under Distribution Shift\par}
+\end{english}
+\noindent{\color{nmblue}\rule{\linewidth}{1.2pt}}
+
+\vfill
+
+\noindent\begin{tikzpicture}[inner sep=0pt]
+  \node[anchor=west,font=\sffamily] (a) at (0,0) {\begin{tabular}{@{}l@{}}
+    {\large\bfseries Κωνσταντίνος Κανελλόπουλος}\\[2pt]
+    {\small\color{nmgray} Προπτυχιακή διπλωματική εργασία (5ο έτος)}\\
+    {\small\color{nmgray} Τμήμα Ηλεκτρολόγων Μηχανικών και Τεχνολογίας Υπολογιστών}\\
+    {\small\color{nmgray} Πανεπιστήμιο Πατρών}
+  \end{tabular}};
+  \node[anchor=east,font=\sffamily,align=right] at (\linewidth,0) {\begin{tabular}{@{}r@{}}
+    {\large\bfseries Σεπτέμβριος 2026}\\[2pt]
+    {\small\color{nmgray} Κώδικας \& αρχείο πειραμάτων:}\\
+    {\small\ttfamily\color{nmblue} github.com/Kostantinoskanell/thesis}\\
+    \phantom{x}
+  \end{tabular}};
+\end{tikzpicture}
+
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\sffamily\footnotesize,text=white,rounded corners=2pt,inner sep=4pt}]
+  \node[fill=nmblue]   (d) {D · θεμέλιο δυναμικής};
+  \node[fill=nmorange,right=0.3cm of d] (m) {M · στρώμα πλοήγησης};
+  \node[fill=nmgreen, right=0.3cm of m] (l) {L · στρώμα βάδισης};
+  \node[fill=nmpurple,right=0.3cm of l] (f) {FPGA · συνεπεξεργαστής (σχεδιασμός)};
+\end{tikzpicture}
+\end{center}
+\end{titlepage}
+
+% ------------------------- ABSTRACTS ---------------------------------
+\pagenumbering{roman}
+\setcounter{page}{2}
+\section*{Περίληψη}
+\addcontentsline{toc}{section}{Περίληψη}
+
+Τα σημερινά ρομποτικά συστήματα ελέγχου βασίζονται σχεδόν αποκλειστικά σε βαθιά
+νευρωνικά δίκτυα (DNN) που εκπαιδεύονται εκτός γραμμής και έπειτα «παγώνουν»· κάθε
+μεταβολή του περιβάλλοντος απαιτεί επανεκπαίδευση, ενώ η κατανάλωση ενέργειας
+περιορίζει τη χρήση τους σε αυτόνομες, ενεργειακά περιορισμένες πλατφόρμες. Η εργασία
+εξετάζει, με πειραματική αυστηρότητα, αν τα \emph{νευρωνικά δίκτυα παλμών} (SNN) με
+\emph{τοπική, ενισχυτικά διαμορφωμένη πλαστικότητα εξαρτώμενη από τον χρονισμό των
+παλμών} (R-STDP) μπορούν να προσφέρουν (α) ταχύτερη ανάκαμψη μετά από απότομη
+μετατόπιση κατανομής και (β) χαμηλότερο ενεργειακό κόστος, στον έλεγχο ενός
+πραγματικού μοντέλου τετράποδου Unitree Go2 με πλήρη δυναμική στερεού σώματος
+(MuJoCo). Η αρχιτεκτονική είναι διστρωματική: ένας πλοηγός (MLP ή SNN με νευρώνες
+ALIF) αποφασίζει \emph{πού} θα κινηθεί το ρομπότ από δεδομένα LiDAR, και μια πολιτική
+βάδισης, που εκπαιδεύτηκε από το μηδέν με PPO, το κάνει να περπατήσει. Σχεδιάστηκε
+επίσης ένας συνεπεξεργαστής FPGA δομικά ανάλογος με μια διάταξη memristor
+(\eng{crossbar}).
+
+Με πρωτόκολλο 10 ανεξάρτητων σπόρων × 30 επεισοδίων και διόρθωση
+Holm--Bonferroni, τα αποτελέσματα είναι σαφή και εν μέρει αρνητικά: (1)~Ενέργεια — το
+παγωμένο SNN είναι \textbf{10.4× φθηνότερο} από το MLP σε συναπτικές πράξεις και
+\textbf{2.4×} σε πλήρη λογιστική 45\,nm, αλλά ανά \emph{επιτυχημένη} πλοήγηση το
+πλεονέκτημα μηδενίζεται· η ενεργειακά οδηγούμενη (\eng{event-driven}) ενημέρωση R-STDP
+είναι \textbf{20.8×} φθηνότερη από την πυκνή. (2)~Ο νευρώνας ALIF μόνος του προσθέτει
+περίπου \textbf{+10 ποσοστιαίες μονάδες} ανθεκτικότητας σε σχέση με τον LIF, ενώ η
+πλαστικότητα δεν προσθέτει τίποτα. (3)~Η R-STDP \textbf{δεν} δίνει στατιστικά σημαντικό
+πλεονέκτημα ανάκαμψης σε \emph{κανέναν} από έξι τύπους μετατόπισης· το ίδιο ισχύει για
+τον κανόνα e-prop, που υλοποιήθηκε από το μηδέν και ελέγχθηκε για πλήρη αριθμητική
+ισοδυναμία. (4)~Στο στρώμα βάδισης επιτεύχθηκε, απ' όσο βρήκαμε στη βιβλιογραφία, το
+πρώτο Go2 που περπατά με έλεγχο από δίκτυο παλμών (απόσταξη γνώσης + DAgger), οριακά
+ενεργειακά θετικό (1.04×). Πολλαπλά ψευδώς θετικά αποτελέσματα μικρών δειγμάτων
+εντοπίστηκαν και διορθώθηκαν. Η συνεισφορά είναι ένα αναπαραγώγιμο, πλήρως
+τεκμηριωμένο πλαίσιο και ένα έντιμο, αυστηρά θεμελιωμένο χάρτη του πού βοηθούν —
+και πού όχι — οι νευρομορφικές μέθοδοι στον ρομποτικό έλεγχο.
+
+\medskip
+\noindent\textbf{Λέξεις-κλειδιά:} νευρωνικά δίκτυα παλμών, R-STDP, e-prop, ALIF,
+νευρομορφική ρομποτική, memristor, FPGA, τετράποδο Go2, μετατόπιση κατανομής,
+ενεργειακή απόδοση.
+
+\clearpage
+\begin{english}
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+Robotic controllers are dominated by deep neural networks that are trained offline and
+then frozen. This work asks, with statistical rigour, whether spiking neural networks
+(SNNs) with local reward-modulated spike-timing-dependent plasticity (R-STDP) can recover
+faster after an abrupt mid-episode distribution shift, and at lower energy, when
+controlling a Unitree Go2 quadruped simulated with full rigid-body dynamics (MuJoCo). A
+two-layer architecture is used: an MLP or adaptive-LIF (ALIF) SNN navigator decides
+\emph{where} to go from LiDAR, and a PPO locomotion policy trained from scratch walks the
+robot there; an FPGA co-processor structurally analogous to a memristive crossbar is
+designed as the hardware back end. Using 10 seeds × 30 episodes with Holm--Bonferroni
+correction: the frozen SNN is 10.4× cheaper than the MLP on synaptic operations and 2.4×
+on full 45\,nm accounting, yet energy per \emph{successful} navigation is a dead heat;
+event-driven R-STDP updates are 20.8× cheaper than dense ones; the ALIF neuron alone adds
+about +10 points of shift robustness over LIF, while plasticity adds nothing; R-STDP
+shows no significant recovery advantage on any of six shift types, and neither does
+e-prop, implemented from scratch and parity-checked bit-exactly. On the locomotion
+layer, the first spiking-network-controlled walking Go2 found in our literature search
+was obtained via distillation and DAgger, marginally energy-positive (1.04×). Several
+small-sample false positives were caught and corrected along the way. The contribution
+is a reproducible pipeline and an honest, rigorously established map of where
+neuromorphic methods help robot control, and where they do not.
+
+\medskip
+\noindent\textbf{Keywords:} spiking neural networks, R-STDP, e-prop, neuromorphic
+robotics, memristive crossbar, FPGA, quadruped locomotion, distribution shift, energy.
+\end{english}
+
+\clearpage
+{\hypersetup{linkcolor=black}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{sections/01_intro}
+\input{sections/02_theory}
+\input{sections/03_related}
+\input{sections/04_architecture}
+\input{sections/05_implementation}
+\input{sections/06_methodology}
+\input{sections/07_results}
+\input{sections/08_discussion}
+\input{sections/09_impact}
+\input{sections/10_future}
+\input{sections/11_conclusions}
+\input{sections/bibliography}
+
+\end{document}
