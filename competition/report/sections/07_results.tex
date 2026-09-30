@@ -19,7 +19,7 @@
 \centering\small
 \caption{Ικανότητα πριν από τη μετατόπιση (αρχική κατανομή, ξεχωριστοί σπόροι αξιολόγησης).}
 \label{tab:preshift}
-\begin{tabular}{@{}l c c c c@{}}
+\begin{tabular}{l c c c c}
 \toprule
 \textbf{Ελεγκτής} & \textbf{Επιτυχία} & \textbf{Wilson 95\%} & \textbf{SPL} & \textbf{Πυροδότηση}\\
 \midrule
@@ -48,7 +48,7 @@ LIF-SNN (αναφορά, 1 σπόρος × 30) & 37\% & [22, 54] & 0.330 & 1.9\%
 το ελέγξει, και το σήμα δεν επιβίωσε. Το σχήμα παρατίθεται ως ιστορικό τεκμήριο της πορείας.
 \end{honestbox}
 
-\begin{figure}[H]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=0.95\linewidth]{fig_pilot_sensor.png}
 \caption{Ο πιλότος M4 (ιστορικός, ένας σπόρος): αριστερά, κυλιόμενη επιτυχία υπό τη μετατόπιση·
@@ -73,7 +73,7 @@ $\sim$20\%), το αποτέλεσμα δεν αλλάζει.
 \caption{Σύγκριση M5 υπό νεκρές ακτίνες LiDAR (10 σπόροι × 30 επεισόδια). Επιτυχία (μέσος $\pm$ SD
 ανά σπόρο), χρόνος ανάκαμψης σε επεισόδια, και διορθωμένο $p$ έναντι R-STDP.}
 \label{tab:m5}
-\begin{tabular}{@{}l ccc ccc@{}}
+\begin{tabular}{l ccc ccc}
 \toprule
 & \multicolumn{3}{c}{\textbf{σοβαρότητα 0.30}} & \multicolumn{3}{c}{\textbf{σοβαρότητα 0.20 (διορθωμένη)}}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
@@ -217,7 +217,7 @@ TM-NORM SNN    & $1.3\pm2.2$   & 30.0 & $5.7{\times}10^{-4}$ & $1.7\pm2.2$ & 30.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[ybar, width=\linewidth, height=6.4cm, bar width=8.5pt, ymin=0, ymax=72,
+\begin{axis}[ybar, width=\linewidth, height=6.4cm, bar width=8.5pt, ymin=0, ymax=80, xticklabel style={text height=1.6ex, text depth=0.3ex},
    ylabel={επιτυχία (\%)}, xtick={1,...,7}, enlarge x limits=0.07,
    xticklabels={{νεκρές 0.30},{νεκρές 0.20},{άμμος},{πάγος},{bias},{range},{goal drift}},
    tick label style={font=\small}, ylabel style={font=\small}, ymajorgrids, grid style={gray!20},
@@ -230,13 +230,13 @@ TM-NORM SNN    & $1.3\pm2.2$   & 30.0 & $5.7{\times}10^{-4}$ & $1.7\pm2.2$ & 30.
   \addplot+[draw=none, fill=nmorange, error bars/.cd, y dir=both, y explicit, error bar style={black!70}]
    coordinates {(1,8.7) +- (0,3.7) (2,19.3) +- (0,5.3) (3,40.3) +- (0,11.1) (4,34.0) +- (0,13.3) (5,21.3) +- (0,5.8) (6,25.0) +- (0,8.6) (7,38.3) +- (0,11.0)};
   \legend{Frozen MLP, Frozen SNN, R-STDP SNN}
-  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:1,66) {$p{=}0.14$};
-  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:2,66) {$p{=}0.70$};
-  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:3,66) {$p{=}0.63$};
-  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:4,66) {$p{=}0.39$};
-  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:5,66) {$p{=}0.18$};
-  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:6,66) {$p{=}0.12$};
-  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:7,66) {$p{=}1.00$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:1,74.5) {$p{=}0.14$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:2,74.5) {$p{=}0.70$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:3,74.5) {$p{=}0.63$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:4,74.5) {$p{=}0.39$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:5,74.5) {$p{=}0.18$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:6,74.5) {$p{=}0.12$};
+  \node[font=\scriptsize, text=nmorange!80!black] at (axis cs:7,74.5) {$p{=}1.00$};
 \end{axis}
 \end{tikzpicture}
 \caption{Επιτυχία ανά τύπο μετατόπισης (μέσος $\pm$ SD ανά σπόρο, 10 σπόροι × 30 επεισόδια). Πάνω
@@ -316,7 +316,7 @@ e-prop είναι αριθμητικά το καλύτερο SNN στο 0.20 (28
 \caption{Ντετερμινιστικός χάρτης (5 σπόροι × 20 επεισόδια = 100 ανά ελεγκτή, νεκρές ακτίνες 0.20).
 Χονδρικός έλεγχος, όχι πλήρης αυστηρότητα.}
 \label{tab:custommap}
-\begin{tabular}{@{}l ccccc@{}}
+\begin{tabular}{l ccccc}
 \toprule
 \textbf{Ελεγκτής} & \textbf{Επιτυχία} & \textbf{Σύγκρ. τοίχος} & \textbf{Σύγκρ. κινούμενο} & \textbf{Πτώση} & \textbf{Λήξη χρόνου}\\
 \midrule
@@ -348,6 +348,10 @@ TM-NORM SNN & 0\% & 98\% & 0\% & 2\% & 0\%\\
 \subsection{Ενέργεια στο στρώμα πλοήγησης (H2)}
 \label{sec:res_energy}
 
+Η ενέργεια ανά απόφαση μετρήθηκε με ρυθμούς πυροδότησης από πραγματικές εκτελέσεις κλειστού βρόχου
+(3 σπόροι × 10 επεισόδια, νεκρές ακτίνες 0.20) και το μοντέλο της §\ref{sec:energy_model}. Το
+Σχήμα~\ref{fig:energy_stack} δείχνει την πλήρη λογιστική ανά συνιστώσα.
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -376,7 +380,7 @@ SynOps κρύβει εντελώς. Οι παραλλαγές «event» είνα
 \label{fig:energy_stack}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!t]
 \centering
 \begin{tikzpicture}
 \begin{axis}[xbar, width=0.8\linewidth, height=5.0cm, bar width=10pt, xmode=log, xmin=80, xmax=60000,
@@ -399,7 +403,8 @@ SynOps κρύβει εντελώς. Οι παραλλαγές «event» είνα
 \caption{Δύο οπτικές της ενέργειας: η συνήθης (μόνο SynOps/MAC) και η ενέργεια ανά \emph{επιτυχημένη}
 πλοήγηση (Εξ.~\ref{eq:esucc}), με επιτυχία από το M5 στη σοβαρότητα 0.20.}
 \label{tab:energy}
-\begin{tabular}{@{}l r r r r r@{}}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l r r r r r}
 \toprule
 \textbf{Ελεγκτής} & \textbf{SynOps / MAC} & \textbf{nJ (συνήθης)} & \textbf{nJ/απόφαση} & \textbf{αποφάσεις/επ.} & \textbf{μJ/επιτυχία}\\
 \midrule
@@ -495,8 +500,8 @@ $3.06\times10^{-4}$ έναντι $2.45\times10^{-4}$ του παγωμένου).
   \node[font=\small, text=nmblue, anchor=south] at (axis cs:2.5,187) {MLP: 186.1\,nJ};
   \node[font=\scriptsize, anchor=south] at (axis cs:1,330) {328.9 (0.57×)};
   \node[font=\scriptsize, anchor=south] at (axis cs:2,268) {266.9 (0.70×)};
-  \node[font=\scriptsize, anchor=south, yshift=12pt] at (axis cs:3,179) {\textbf{178.1 (1.04×)}};
-  \node[font=\scriptsize, anchor=south, yshift=12pt] at (axis cs:4,138) {136.8 (1.36×)};
+  \node[font=\scriptsize\bfseries, text=white, align=center] at (axis cs:3,120) {178.1\\(1.04×)};
+  \node[font=\scriptsize, text=white, align=center] at (axis cs:4,95) {136.8\\(1.36×)};
   \node[font=\small, text=nmgreen!60!black] at (axis cs:2,372) {$\surd$ περπατούν};
   \node[font=\small, text=nmred] at (axis cs:4,372) {$\times$ δεν περπατά};
 \end{axis}
@@ -514,7 +519,8 @@ $3.06\times10^{-4}$ έναντι $2.45\times10^{-4}$ του παγωμένου).
 \centering\small
 \caption{Ο βέλτιστος actor παλμών ($T=5$ με ποινή πυροδότησης) μετά από κάθε διόρθωση του δασκάλου.}
 \label{tab:l5}
-\begin{tabular}{@{}l c c c c c@{}}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l c c c c c}
 \toprule
 \textbf{Έκδοση δασκάλου} & \textbf{Ύψος σώματος} & \textbf{Πυροδότηση} & \textbf{Ενέργεια} & \textbf{έναντι MLP} & \textbf{Βάδιση}\\
 \midrule
@@ -527,9 +533,10 @@ $3.06\times10^{-4}$ έναντι $2.45\times10^{-4}$ του παγωμένου).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{frames_sparse_t5.png}
-\caption{Ο αραιός actor παλμών με $T=5$ (ενεργειακά θετικός) σε βάδισμα. Καρέ από
-\texttt{sparse\_t5\_v3\_walk.gif} (\texttt{archive/L5\_energy}), ελεγμένα οπτικά.}
+\includegraphics[width=\linewidth]{frames_sparse_t5.jpg}
+\caption{Ο αραιός actor παλμών με $T=5$ της τελικής έκδοσης (όρθια + \texttt{feet\_slide}, 1.03× φθηνότερος
+από το MLP, τελευταία γραμμή του Πίνακα~\ref{tab:l5}) σε βάδισμα. Καρέ από αναπαραγωγή σε υψηλή ανάλυση της
+ίδιας τροχιάς με το \texttt{sparse\_t5\_v3\_walk.gif} (\texttt{archive/L5\_energy}), ελεγμένα οπτικά.}
 \label{fig:sparse}
 \end{figure}
 
@@ -567,12 +574,12 @@ R-STDP, $\eta=0.003$, μόνο έξοδος, αγκύρωση 0.02 (ηπιότε
 \centering\small
 \caption{Η τελική κατάσταση κάθε υπόθεσης.}
 \label{tab:scorecard}
-\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\begin{tabularx}{\linewidth}{@{}l l L@{}}
 \toprule
 \textbf{Υπόθεση} & \textbf{Κατάσταση} & \textbf{Τεκμήρια}\\
 \midrule
 H1 Προσαρμογή & \cellcolor{mlpgray!25}\textbf{Δεν υποστηρίζεται} & 0/6 τύποι μετατόπισης, 2 κανόνες (R-STDP, e-prop), σοβαρότητες, μάσκες, εμβέλειες, τρίτοι παράγοντες· η R-STDP ξεπερνά πάντα την καθαρή STDP\\
-H2 Ενέργεια & \cellcolor{nmgreen!18}\textbf{Υποστηρίζεται (με όρους)} & πλοήγηση 10.4× / 2.4×· βάδιση 1.04×· ισοπαλία ανά επιτυχία\\
+H2 Ενέργεια & \cellcolor{nmgreen!18}\textbf{Υποστηρίζεται (με όρους)} & πλοήγηση 10.4× / 2.4×· βάδιση 1.03--1.04×· ισοπαλία ανά επιτυχία\\
 H3 Καθυστέρηση FPGA & \cellcolor{nmpurple!12}\textbf{Εκκρεμεί} & M7/M8· στόχος: ενημέρωση με οδήγηση από γεγονότα 747\,nJ (20.8×)\\
 H4 Θόρυβος & \cellcolor{nmred!15}\textbf{Διαψεύστηκε} & MLP 38\% έναντι SNN 18\% στο $\sigma=0.8$· ο πληθυσμιακός κωδικοποιητής δεν διορθώνει την κλίση\\
 \emph{Νέο} Μοντέλο νευρώνα & \cellcolor{nmgreen!18}\textbf{Ισχυρή ένδειξη} & ALIF έναντι LIF: $+10$\,μον., $p=0.051$\\

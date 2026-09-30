@@ -83,6 +83,9 @@
 \hbadness=10000
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{12pt}\makeatother
 \renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\widowpenalty=10000
+\clubpenalty=10000
 
 % ---------- Boxes ----------
 \tcbset{nmbase/.style={enhanced,breakable,arc=3pt,boxrule=0.7pt,left=7pt,right=7pt,top=5pt,bottom=5pt,
@@ -209,7 +212,7 @@ Holm--Bonferroni, τα αποτελέσματα είναι σαφή και εν 
 τον κανόνα e-prop, που υλοποιήθηκε από το μηδέν και ελέγχθηκε για πλήρη αριθμητική
 ισοδυναμία. (4)~Στο στρώμα βάδισης επιτεύχθηκε, απ' όσο βρήκαμε στη βιβλιογραφία, το
 πρώτο Go2 που περπατά με έλεγχο από δίκτυο παλμών (απόσταξη γνώσης + DAgger), οριακά
-ενεργειακά θετικό (1.04×). Πολλαπλά ψευδώς θετικά αποτελέσματα μικρών δειγμάτων
+ενεργειακά θετικό (1.03--1.04×). Πολλαπλά ψευδώς θετικά αποτελέσματα μικρών δειγμάτων
 εντοπίστηκαν και διορθώθηκαν. Η συνεισφορά είναι ένα αναπαραγώγιμο, πλήρως
 τεκμηριωμένο πλαίσιο και ένα έντιμο, αυστηρά θεμελιωμένο χάρτη του πού βοηθούν —
 και πού όχι — οι νευρομορφικές μέθοδοι στον ρομποτικό έλεγχο.
@@ -239,7 +242,7 @@ about +10 points of shift robustness over LIF, while plasticity adds nothing; R-
 shows no significant recovery advantage on any of six shift types, and neither does
 e-prop, implemented from scratch and parity-checked bit-exactly. On the locomotion
 layer, the first spiking-network-controlled walking Go2 found in our literature search
-was obtained via distillation and DAgger, marginally energy-positive (1.04×). Several
+was obtained via distillation and DAgger, marginally energy-positive (1.03--1.04×). Several
 small-sample false positives were caught and corrected along the way. The contribution
 is a reproducible pipeline and an honest, rigorously established map of where
 neuromorphic methods help robot control, and where they do not.

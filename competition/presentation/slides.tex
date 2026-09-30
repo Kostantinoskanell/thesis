@@ -207,26 +207,26 @@
 \begin{frame}[plain]
 \begin{canvas}
   \begin{scope}
-    \clip (5.8,0) rectangle (16,9);
-    \node[anchor=center, inner sep=0] at (11.4,4.5) {\includegraphics[height=9cm]{hero_walk}};
+    \clip (6.6,0) rectangle (16,9);
+    \node[anchor=center, inner sep=0] at (12.3,4.5) {\includegraphics[height=9cm]{hero_walk}};
   \end{scope}
-  \fill[pnavy, path fading=east] (5.79,0) rectangle (10.2,9);
-  \fill[pnavy, opacity=0.35] (5.8,0) rectangle (16,9);
-  \spikeband{0.8}{0.55}{5.2}{psky}
+  \fill[pnavy, path fading=east] (6.59,0) rectangle (9.6,9);
+  \fill[pnavy, opacity=0.12] (6.6,0) rectangle (16,9);
+  \spikeband{0.8}{0.25}{5.4}{psky}
   \node[anchor=north west, text=psky, font=\headfont\footnotesize] at (0.8,8.3)
     {ΔΙΑΓΩΝΙΣΜΟΣ ΤΕΧΝΗΤΗΣ ΝΟΗΜΟΣΥΝΗΣ AI-HUB 2026};
   \fill[porange] (0.8,7.55) rectangle (2.0,7.63);
-  \node[anchor=north west, text=white, align=left, font=\headfont\fontsize{26}{31}\selectfont,
-        text width=10cm] at (0.72,7.3)
-    {Ρομπότ με «εγκέφαλο»\\ από ακίδες};
-  \node[anchor=north west, text=white!85!psky, align=left, font=\lightfont\large,
-        text width=7.6cm] at (0.8,4.75)
+  \node[anchor=north west, text=white, align=left, font=\headfont\fontsize{25}{28}\selectfont,
+        text width=7.5cm] at (0.72,7.3)
+    {Ρομπότ με\\ «εγκέφαλο»\\ από ακίδες};
+  \node[anchor=north west, text=white!85!psky, align=left, font=\lightfont\normalsize,
+        text width=7.6cm] at (0.8,3.9)
     {Νευρομορφικός έλεγχος εμπνευσμένος από τα memristors, σε ένα τετράποδο Unitree Go2};
-  \node[anchor=north west, text=white, align=left, font=\normalsize] at (0.8,2.55)
+  \node[anchor=north west, text=white, align=left, font=\normalsize] at (0.8,2.6)
     {\textbf{Κωνσταντίνος Κανελλόπουλος}};
-  \node[anchor=north west, text=psky, align=left, font=\footnotesize] at (0.8,2.05)
+  \node[anchor=north west, text=psky, align=left, font=\footnotesize] at (0.8,2.1)
     {Τμήμα ΗΜ\&ΤΥ, Πανεπιστήμιο Πατρών};
-  \node[anchor=south east, text=white!70, font=\scriptsize\itshape] at (15.8,0.25)
+  \node[anchor=north west, text=white!60, font=\scriptsize\itshape] at (0.8,1.65)
     {\foreignlanguage{english}{Memristor-Inspired Neuromorphic Control for Robotics}};
 \end{canvas}
 \end{frame}
@@ -245,7 +245,7 @@
   % column 2
   \fill[plight, rounded corners=8pt] (5.65,1.5) rectangle (10.35,7.5);
   \node[font=\numfont\fontsize{38}{40}\selectfont, text=pblue] at (8.0,5.75) {40.448};
-  \node[align=center, font=\scriptsize, text=pgray] at (8.0,4.6) {όλα υπολογίζονται, πάντα};
+  \node[align=center, font=\footnotesize, text=pgray] at (8.0,4.6) {όλα υπολογίζονται, πάντα};
   \node[align=center, font=\headfont\large, text=pnavy] at (8.0,3.5) {πολλαπλασιασμοί};
   \node[align=center, font=\small, text=pgray, text width=4.2cm, anchor=north] at (8.0,3.05)
     {σε \emph{κάθε} απόφαση του MLP που κάνει το Go2 να περπατά};
@@ -494,7 +494,7 @@
   \node[font=\scriptsize, text=pgray, align=left, anchor=north west, text width=9.0cm] at (6.6,1.75)
     {Η online μάθηση είναι το ακριβό κομμάτι: πυκνή υλοποίηση 12× ακριβότερη από το MLP,
      event-driven (στόχος FPGA) $\approx$ ισοβαρής. Τίμια: ανά \emph{επιτυχημένη} πλοήγηση, ισοπαλία (2276 vs 2280 μJ).\\
-     {\tiny Άξονας M (πλοηγός) · μοντέλο ενέργειας 45 nm (Horowitz 2014)}};
+     {\color{pgray!80}Άξονας M (πλοηγός) · μοντέλο ενέργειας 45 nm (Horowitz 2014)}};
 \end{canvas}
 \end{frame}
 
@@ -517,8 +517,8 @@
   \foreach \x/\n/\l/\col in {2.1/{0}/{πτώσεις σε 3×1000 βήματα}/pgreen, 6.0/{0,34 m}/{ύψος σώματος (όρθιο)}/pblue,
                              9.9/{20,5 m}/{απόσταση ανά επεισόδιο}/pblue, 13.6/{1,03×}/{φθηνότερο από MLP (T=5)}/pgreen}{
     \node[font=\numfont\Large, text=\col] at (\x,1.75) {\n};
-    \node[font=\scriptsize, text=pgray] at (\x,1.05) {\l};}
-  \node[font=\tiny, text=pgray, anchor=south west] at (0.8,0.3) {Καρέ από το επαναλαμβανόμενο επεισόδιο της spiking πολιτικής (MuJoCo) · το ενεργειακό όφελος στο βάδισμα είναι μικρό, όχι 10×};
+    \node[font=\footnotesize, text=pgray] at (\x,1.1) {\l};}
+  \node[font=\scriptsize, text=pgray, anchor=south west] at (0.8,0.3) {Καρέ της spiking πολιτικής (MuJoCo) · στο βάδισμα το ενεργειακό όφελος είναι μικρό, όχι 10×};
 \end{canvas}
 \end{frame}
 
@@ -582,10 +582,10 @@
   \node[inner sep=0, anchor=north west] at (0.45,6.95) {\usebox{\chartbox}};
   \node[inner sep=0, anchor=north west] at (10.9,6.95) {\usebox{\chartboxb}};
   \draw[pline, line width=0.8pt] (10.75,1.6) -- (10.75,7.4);
-  \node[anchor=north west, font=\scriptsize, text=pgray, text width=9.6cm] at (0.8,1.55)
-    {Καμία διαφορά στατιστικά σημαντική (10 seeds × 30 επεισόδια, διόρθωση Holm). Και το \textbf{e-prop}, γραμμένο από το μηδέν:
-     επίσης καμία (p $\geq$ 0,078). Στο βάδισμα η R-STDP \emph{αποσταθεροποιεί}: παγωμένο 0/6 πτώσεις, με R-STDP καταρρέει.};
-  \node[anchor=north west, font=\scriptsize, text=pgray, text width=4.6cm] at (11.0,1.55)
+  \node[anchor=north west, font=\scriptsize, text=pgray, text width=9.7cm] at (0.8,1.6)
+    {Καμία σημαντική διαφορά (10 seeds × 30 επεισόδια, διόρθωση Holm). Ούτε με \textbf{e-prop}, γραμμένο από το μηδέν (p $\geq$ 0,078).\\
+     Στο βάδισμα: παγωμένο 0/6 πτώσεις, με R-STDP \emph{καταρρέει}.};
+  \node[anchor=north west, font=\scriptsize, text=pgray, text width=4.6cm] at (11.0,1.6)
     {Το ALIF μόνο του: +10 μονάδες (p=0,051). Η πλαστικότητα από πάνω: τίποτα επιπλέον.};
 \end{canvas}
 \end{frame}
@@ -614,7 +614,7 @@
   \node[font=\scriptsize, text=pgray, align=center, text width=4.3cm] at (13.3,4.05)
     {Κανόνας: \textbf{κοίτα το ρομπότ}, όχι μόνο τον αριθμό.};
   \node[fill=plight, rounded corners=6pt, text width=4.0cm, align=center, font=\scriptsize, text=ptext] at (13.3,2.4)
-    {Διαψεύσαμε και δική μας υπόθεση: με θόρυβο σ=0,8 το \textbf{MLP} (38\%) αντέχει περισσότερο από το SNN (18\%).};
+    {Διαψεύσαμε και δική μας υπόθεση\\ (αντοχή σε θόρυβο, σ=0,8):\\[2pt] {\footnotesize\bfseries MLP 38\% \quad vs \quad SNN 18\%}};
   \node[font=\footnotesize, text=pnavy, anchor=west] at (0.9,0.85)
     {\textbf{10 seeds} · \textbf{διόρθωση Holm} · \textbf{επανέλεγχος} κάθε θετικού · \textbf{δημόσιο ημερολόγιο} αποφάσεων D1–D20};
 \end{canvas}
@@ -645,8 +645,8 @@
 \begin{canvas}
   \foreach \i/\ic/\col/\ttl/\sub in
     {0/IconLeg/pblue/{Προσθετικά \& εξωσκελετοί}/{προσαρμογή στο βάδισμα του χρήστη},
-     1/IconDrone/ppurple/{Drones}/{κάθε mW υπολογισμού = χρόνος πτήσης},
-     2/IconRover/porange/{Πλανητικά ρόβερ}/{άγνωστο έδαφος, καμία βοήθεια από τη Γη},
+     1/IconDrone/ppurple/{Drones}/{κάθε mW = χρόνος πτήσης},
+     2/IconRover/porange/{Πλανητικά ρόβερ}/{άγνωστο έδαφος, μακριά από τη Γη},
      3/IconRescue/pgreen/{Έρευνα \& διάσωση}/{τετράποδα σε ερείπια που αλλάζουν},
      4/IconWatch/pblue/{Φορετές συσκευές}/{συνεχής λειτουργία με μικρή μπαταρία},
      5/IconEdge/ppurple/{Συσκευές edge}/{νοημοσύνη χωρίς cloud, στα milliwatt}}{
@@ -655,8 +655,8 @@
     \fill[plight, rounded corners=8pt] (\cx-2.35,\cy-1.35) rectangle (\cx+2.35,\cy+1.4);
     \fill[white] (\cx-1.45,\cy) circle (0.8);
     \begin{scope}[shift={(\cx-1.45,\cy)},scale=0.52]\csname\ic\endcsname{\col}\end{scope}
-    \node[anchor=south west, font=\headfont\normalsize, text=pnavy, text width=2.85cm, align=left] at (\cx-0.5,\cy+0.02) {\ttl};
-    \node[anchor=north west, font=\scriptsize, text=pgray, text width=2.85cm, align=left] at (\cx-0.5,\cy-0.08) {\sub};
+    \node[anchor=south west, font=\headfont\normalsize, text=pnavy, text width=2.95cm, align=left] at (\cx-0.55,\cy+0.02) {\ttl};
+    \node[anchor=north west, font=\footnotesize, text=pgray, text width=2.95cm, align=left] at (\cx-0.55,\cy-0.08) {\sub};
   }
   \node[font=\scriptsize, text=pgray] at (8,0.8)
     {Κοινό γνώρισμα: ρομπότ που \textbf{πρέπει να κρατήσουν τη μπαταρία τους} και \textbf{να αντέξουν έναν κόσμο που αλλάζει}.};

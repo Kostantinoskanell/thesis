@@ -64,7 +64,7 @@ $(0.3,0,\pm1.0)$, φρένο $(0,0,0)$.
 \caption{Οι έξι τύποι μετατόπισης που εισάγονται στα $t=30$\,s χωρίς επαναφορά του επεισοδίου.
 Η σοβαρότητα επιλέγεται αυτόματα με το πρωτόκολλο της §\ref{sec:method}.}
 \label{tab:shifts}
-\begin{tabularx}{\linewidth}{@{}l l X l@{}}
+\begin{tabularx}{\linewidth}{@{}l l L l@{}}
 \toprule
 \textbf{Τύπος} & \textbf{Κατηγορία} & \textbf{Τι αλλάζει} & \textbf{Σοβαρότητα}\\
 \midrule
@@ -209,12 +209,12 @@ $v_x$ 0.028\,m/s}. Η λεπτορύθμιση με PPO μετά το BC \emph{�
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{frames_walker_vs_crouch.png}
+\includegraphics[width=\linewidth]{frames_walker_vs_crouch.jpg}
 \caption{Πάνω: το τελικό Go2 που περπατά με δίκτυο παλμών (απόσταξη + DAgger, διορθωμένος
 δάσκαλος), διαδοχικά καρέ βήματος. Κάτω: η πρώιμη πολιτική PPO παλμών, που είχε ανταμοιβή
-$\sim$8 αλλά στην πραγματικότητα κατέρρεε σε «ξάπλωμα» μέσα σε μισό δευτερόλεπτο. Καρέ
-εξαγμένα από \texttt{dagger\_walk\_forward\_v3.gif} και \texttt{walk\_crouch.gif}
-(\texttt{archive/L4\_gait\_check}), ελεγμένα οπτικά.}
+$\sim$8 αλλά στην πραγματικότητα κατέρρεε σε «ξάπλωμα» μέσα σε μισό δευτερόλεπτο. Καρέ από
+αναπαραγωγή σε υψηλή ανάλυση των ίδιων καταγεγραμμένων τροχιών με τα \texttt{dagger\_walk\_forward\_v3.gif}
+και \texttt{walk\_crouch.gif} (\texttt{archive/L4\_gait\_check}), ελεγμένα οπτικά.}
 \label{fig:walker}
 \end{figure}
 
@@ -231,7 +231,7 @@ $\sim$8 αλλά στην πραγματικότητα κατέρρεε σε «�
 \centering\small
 \caption{Τρία απομονωμένα περιβάλλοντα υπολογισμού, ώστε μια αλλαγή σε ένα να μη σπάει τα άλλα.}
 \label{tab:envs}
-\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\begin{tabularx}{\linewidth}{@{}l l L@{}}
 \toprule
 \textbf{Περιβάλλον} & \textbf{Πού} & \textbf{Χρήση}\\
 \midrule

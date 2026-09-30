@@ -50,8 +50,31 @@ def font(path, size):
 
 
 # ---------------------------------------------------------------- assets
+class JpegDir:
+    """Lazily-loaded frame folder (the native 1080p walker renders), so the
+    compositor doesn't hold ~750 full-HD frames in RAM."""
+    def __init__(self, d):
+        self.files = sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith(".jpg"))
+
+    def __len__(self):
+        return len(self.files)
+
+    def __getitem__(self, i):
+        return _jpeg(self.files[i])
+
+
+@lru_cache(maxsize=64)
+def _jpeg(path):
+    return Image.open(path).convert("RGB")
+
+
+HI = lambda n: os.path.join(TMP, "hires", n)
+
+
 @lru_cache(None)
 def frames_of(src):
+    if os.path.isdir(src):
+        return JpegDir(src)
     if src.endswith(".npz"):
         return [Image.fromarray(a) for a in np.load(src)["frames"]]
     im = Image.open(src)
@@ -152,7 +175,7 @@ def anim_alif(p, u, dur, seg):
     ax.set_xlabel("χρόνος (ms)"); ax.set_ylabel("v")
     ax.legend(loc="lower right", frameon=True, facecolor="#0c1018", edgecolor="#30363d", fontsize=24)
     ax.set_yticks(np.arange(0, top * 0.95, 0.5))
-    ax.text(len(vs) * 1.01, top * 1.06, "παλμοί", ha="left", va="center", fontsize=22, color="white")
+    ax.text(len(vs) * 0.995, top * 1.06, "παλμοί", ha="right", va="center", fontsize=22, color="white")
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     return fig_to_img(fig)
@@ -323,6 +346,73 @@ def chart_shift():
 
 
 @lru_cache(None)
+def chart_m5():
+    # docs/index.md, core comparison at the corrected dropout=0.20 (10 seeds x 30 eps)
+    names = ["Frozen\nMLP", "Online\nMLP", "Frozen\nSNN", "Pure-STDP\nSNN", "R-STDP\nSNN", "TM-NORM\nSNN"]
+    m = [34.0, 24.0, 21.3, 8.7, 19.3, 1.7]
+    sd = [9.5, 13.4, 7.2, 4.5, 5.3, 2.2]
+    cols = ["#8b949e", "#8b949e", "#58a6ff", "#8b949e", "#f0883e", "#8b949e"]
+    fig = new_fig()
+    ax = fig.add_axes([0.10, 0.30, 0.82, 0.48])
+    ax.bar(range(6), m, yerr=sd, color=cols, width=0.6, capsize=8, error_kw=dict(ecolor="#e6edf3", lw=2))
+    ax.axhline(21.3, color="#58a6ff", ls="--", lw=2)
+    for i, v in enumerate(m):
+        ax.text(i, v + sd[i] + 1.2, f"{v:.1f}%", ha="center", fontsize=24)
+    ax.set_xticks(range(6)); ax.set_xticklabels(names, fontsize=21)
+    ax.set_ylabel("επιτυχία (%)"); ax.set_ylim(0, 50)
+    fig.text(0.5, 0.86, "R-STDP 19.3%  vs  παγωμένο SNN 21.3%   ·   p = 0.70", ha="center", fontsize=38,
+             color="#f0883e", weight="bold")
+    fig.text(0.5, 0.815, "νεκρές δέσμες LiDAR (0.20), 10 seeds × 30 επεισόδια, διόρθωση Holm", ha="center", fontsize=24)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    return fig_to_img(fig)
+
+
+@lru_cache(None)
+def chart_severity():
+    # docs/index.md severity sweep (5 seeds x 10 eps)
+    x = [0.10, 0.15, 0.20, 0.30]
+    rows = {"Frozen MLP": ([50, 34, 22, 22], "#8b949e", 2.5), "Online MLP": ([44, 32, 16, 30], "#6e7681", 2.5),
+            "Frozen SNN": ([42, 30, 20, 12], "#58a6ff", 4.5), "Pure-STDP SNN": ([10, 8, 4, 2], "#484f58", 2.5),
+            "R-STDP SNN": ([48, 24, 12, 12], "#f0883e", 4.5), "TM-NORM SNN": ([2, 0, 2, 2], "#30363d", 2.5)}
+    fig = new_fig()
+    ax = fig.add_axes([0.10, 0.30, 0.66, 0.50])
+    for name, (y, c, lw) in rows.items():
+        ax.plot(x, y, marker="o", ms=10, lw=lw, color=c, label=name)
+    ax.set_xticks(x); ax.set_xlabel("ποσοστό νεκρών δεσμών LiDAR"); ax.set_ylabel("επιτυχία (%)")
+    ax.set_ylim(0, 55)
+    ax.legend(frameon=False, fontsize=22, loc="center left", bbox_to_anchor=(1.02, 0.5))
+    fig.text(0.5, 0.86, "Σε καμία ένταση η R-STDP δεν ξεπερνά το παγωμένο SNN", ha="center", fontsize=38,
+             color="#f0883e", weight="bold")
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    return fig_to_img(fig)
+
+
+@lru_cache(None)
+def chart_energy_small():
+    # docs/index.md energy-per-decision table (45 nm), nJ
+    labels = ["MLP", "SNN (παγωμένο)", "SNN + R-STDP\n(event-driven)"]
+    parts = {"συνάψεις": ([1321.7, 125.6, 125.1], "#1f6feb"), "νευρώνες": ([0, 420.0, 420.0], "#3fb950"),
+             "κωδικοποιητής": ([0, 4.2, 4.2], "#8b949e"), "μάθηση": ([0, 0, 747.3], "#a371f7")}
+    fig = plt.figure(figsize=(7.4, 5.2), dpi=100)
+    ax = fig.add_axes([0.33, 0.20, 0.58, 0.58])
+    left = np.zeros(3)
+    for name, (v, c) in parts.items():
+        ax.barh(range(3), v, left=left, color=c, label=name, height=0.6)
+        left += np.array(v)
+    for i, tot in enumerate(left):
+        ax.text(tot + 25, i, f"{tot:.0f}", va="center", fontsize=20)
+    ax.set_yticks(range(3)); ax.set_yticklabels(labels, fontsize=19); ax.invert_yaxis()
+    ax.set_xlim(0, 1650); ax.set_xlabel("nJ ανά απόφαση (45 nm)", fontsize=19)
+    ax.tick_params(labelsize=17)
+    ax.legend(frameon=False, fontsize=17, ncol=2, loc="lower center", bbox_to_anchor=(0.30, 1.02))
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    return fig_to_img(fig)
+
+
+@lru_cache(None)
 def chart_alif():
     fig = new_fig()
     ax = fig.add_axes([0.18, 0.28, 0.64, 0.50])
@@ -352,12 +442,12 @@ def card_energy():
     d.text((130, 490), "λιγότερες συναπτικές πράξεις", font=font(FONT_B, 58), fill=(230, 237, 243))
     d.text((130, 560), "από το MLP (SynOps)", font=font(FONT_R, 52), fill=(200, 208, 216))
     d.text((130, 660), "2.4× στην πλήρη ενεργειακή λογιστική (45 nm)", font=font(FONT_R, 40), fill=(139, 148, 158))
-    fig = still(A("M6_energy", "fig_m6_energy.png"))
+    fig = chart_energy_small()
     iw, ih = fig.size
-    s = min(840 / iw, 620 / ih)
+    s = min(860 / iw, 620 / ih)
     nw, nh = int(iw * s), int(ih * s)
-    x, y = 990, 200 + (560 - nh) // 2
-    d.rounded_rectangle((x - 16, y - 16, x + nw + 16, y + nh + 16), 18, fill=(255, 255, 255))
+    x, y = 980, 170 + (600 - nh) // 2
+    d.rounded_rectangle((x - 16, y - 16, x + nw + 16, y + nh + 16), 18, outline=(48, 54, 61), width=2)
     c.paste(fig.resize((nw, nh), Image.BICUBIC), (x, y))
     return c
 
@@ -428,9 +518,8 @@ def overlay_common(img, t, seg, u):
     d = ImageDraw.Draw(img)
     r = 8 + 12 * pl
     d.ellipse((W - 70 - r, 58 - r, W - 70 + r, 58 + r), fill=(255, 255, 255, int(80 + 170 * pl)))
-    flash = seg.get("flash", 0.0) * math.exp(-u / 0.07)
-    if flash > 0.01:
-        img = Image.blend(img, Image.new("RGBA", (W, H), (255, 255, 255, 255)), min(0.6, flash))
+    # no full-screen white flash on cuts (harsh, and rapid full-frame flashing is a
+    # photosensitivity risk); the beat is carried by the punch-in zoom instead
     return img.convert("RGB")
 
 
@@ -440,7 +529,8 @@ def render_clip(seg, u, dur, p):
     a, b = seg["range"]
     b = min(b, len(fr) - 1)
     img = fr[int(round(a + (b - a) * p))]
-    zoom = seg.get("zoom", 1.0) * (1 + seg.get("punch", 0.05) * math.exp(-u / 0.12))
+    # beat punch-in on the cut + a slow continuous push so held shots never look frozen
+    zoom = seg.get("zoom", 1.0) * (1 + seg.get("punch", 0.05) * math.exp(-u / 0.12)) * (1 + 0.04 * p)
     return place(cover_blur(img), img, zoom=zoom)
 
 
@@ -468,8 +558,8 @@ def render_static(seg, u, dur, p):
 
 
 def render_arch(seg, u, dur, p):
-    img = still(os.path.join(TMP, "architecture_2x.png"))
-    return card(img, zoom=1.0 + 0.10 * p + 0.04 * math.exp(-u / 0.12), pan=(60 - 120 * p, 0), margin=90)
+    img = still(os.path.join(TMP, "architecture_el.png"))   # Greek version (from the deck's TikZ diagram)
+    return card(img, zoom=1.0 + 0.06 * p + 0.04 * math.exp(-u / 0.12), pan=(40 - 80 * p, 0), margin=110)
 
 
 @lru_cache(None)
@@ -488,9 +578,10 @@ def render_title(seg, u, dur, p):
         for s in row[(row > t - 4.0) & (row <= t)]:
             x = W - 90 - (t - s) * 430
             a = int(90 + 165 * math.exp(-(t - s) / 0.35))
-            d.line((x, y, x, y + 7), fill=(88, 166, 255, a), width=3)
-    if pl > 0.02:
-        d.rectangle((0, 752, W, 1052), fill=(255, 211, 61, int(40 * pl)))
+            # on each drum hit the whole raster flares warm, then cools back to blue
+            q = 0.45 * pl   # gentle warm tint on each drum hit, no strobing
+            col = (int(88 + 167 * q), int(166 + 45 * q), int(255 - 194 * q), min(255, int(a + 40 * pl)))
+            d.line((x, y, x, y + 7), fill=col, width=3)
 
     def appear(beat_idx):
         return max(0.0, min(1.0, (t - BEATS[beat_idx]) / 0.35)) if t >= BEATS[beat_idx] else 0.0
@@ -556,7 +647,7 @@ def build_timeline():
     F = dict(flash=0.45, punch=0.07)
     b = B_FAIL
     b = add(b, 2, render=render_fail_title, **F)
-    b = add(b, 4, render=render_clip, src=A("L4_gait_check", "walk_crouch.gif"), range=(0, 60), kind="fail",
+    b = add(b, 4, render=render_clip, src=HI("crouch"), range=(0, 60), kind="fail",
             cap="Τοπικό βέλτιστο: αντί να περπατήσει, «σωριάζεται»", **F)
     b = add(b, 4, render=render_anim, fn=anim_alif, kind="arch", cap="Νευρώνας ALIF: το κατώφλι ανεβαίνει μετά από κάθε παλμό", **F)
     b = add(b, 2, render=render_clip, src=A("M5_full_comparison", "tm-norm_snn.gif"), range=(70, 100), kind="fail",
@@ -575,23 +666,23 @@ def build_timeline():
     b = add(b, 2, render=render_clip, src=A("custom_map_demo", "custom_map_frozen_mlp.gif"), range=(40, 85), kind="fail",
             cap="MLP στον χάρτη-τοίχο: σύγκρουση", **F)
     b = add(b, 4, render=render_anim, fn=anim_eprop, kind="arch", cap="e-prop: σήμα μάθησης ανά νευρώνα, όχι ένα καθολικό", **F)
-    b = add(b, 4, render=render_still, src=A("M4b_extras", "fig_severity_sweep.png"), kind="fail",
-            cap="Σάρωση σοβαρότητας: η R-STDP δεν ξεπερνά το παγωμένο δίκτυο", **F)
-    b = add(b, 4, render=render_still, src=A("M4b_extras", "fig_trajectory_overlay.png"), kind="fail",
-            cap="Διάγνωση αποτυχιών: τροχιές και σημεία σύγκρουσης", **F)
+    b = add(b, 4, render=render_static, fn=chart_m5, kind="fail",
+            cap="Κύρια σύγκριση: η R-STDP δεν ξεπερνά το παγωμένο δίκτυο", **F)
+    b = add(b, 4, render=render_static, fn=chart_severity, kind="fail",
+            cap="Σάρωση σοβαρότητας: το ίδιο σε κάθε ένταση της μετατόπισης", **F)
     b = add(b, 4, render=render_static, fn=chart_shift, kind="fail",
             cap="Η τίμια απάντηση: καμία σημαντική νίκη σε 6 τύπους μετατόπισης", **F)
-    montage_f = [(A("L4_gait_check", "walk_crouch.gif"), (40, 55)), (A("M5_full_comparison", "tm-norm_snn.gif"), (90, 100)),
+    montage_f = [(HI("crouch"), (40, 55)), (A("M5_full_comparison", "tm-norm_snn.gif"), (90, 100)),
                  (A("M5_full_comparison", "r-stdp_snn.gif"), (130, 144)), (A("M4b_terrain_walk_compare", "snn_frozen_ice.gif"), (40, 46)),
                  (NEW("purestdp_collision.npz"), (170, 184)), (A("custom_map_demo", "custom_map_frozen_mlp.gif"), (75, 85)),
-                 (A("L4_gait_check", "walk_crouch.gif"), (5, 20)), (NEW("purestdp_collision.npz"), (150, 165))]
+                 (HI("crouch"), (5, 20)), (NEW("purestdp_collision.npz"), (150, 165))]
     for src, rg in montage_f:
         b = add(b, 1, render=render_clip, src=src, range=rg, kind="fail", cap="", flash=0.55, punch=0.10)
     assert b == B_TURN, b
 
     S = dict(flash=0.15, punch=0.035)
     b = B_TURN
-    b = add(b, 8, render=render_clip, src=A("L4_gait_check", "dagger_walk_forward_v3.gif"), range=(0, 93), kind="succ",
+    b = add(b, 8, render=render_clip, src=HI("dagger_v3"), range=(0, 93), kind="succ",
             cap="Βάδισμα του Go2 με spiking δίκτυο: το πρώτο που βρήκαμε στη βιβλιογραφία", big="ΑΠΟΤΕΛΕΣΜΑΤΑ", flash=0.5, punch=0.08)
     b = add(b, 4, render=render_clip, src=A("P1_go2_mujoco", "stand.gif"), range=(0, 29), kind="succ", zoom=1.0,
             cap="Θεμέλια: το Go2 σε πλήρη δυναμική MuJoCo", **S)
@@ -617,7 +708,7 @@ def build_timeline():
             cap="MLP baseline στην άμμο: στόχος", **S)
     b = add(b, 8, render=render_static, fn=card_energy, kind="res",
             cap="Ενέργεια: 10.4× λιγότερες συναπτικές πράξεις από το MLP", **S)
-    b = add(b, 8, render=render_clip, src=A("L5_energy", "sparse_t5_v3_walk.gif"), range=(0, 93), kind="succ",
+    b = add(b, 8, render=render_clip, src=HI("sparse_t5_v3"), range=(0, 93), kind="succ",
             cap="Αραιό SNN βάδισης (T=5): 1.03× αποδοτικότερο από το MLP", **S)
     b = add(b, 8, render=render_static, fn=chart_alif, kind="res",
             cap="Η ανθεκτικότητα προέρχεται από τον νευρώνα ALIF", **S)
@@ -625,10 +716,10 @@ def build_timeline():
             cap="e-prop υλοποιημένο από το μηδέν, ελεγμένο αριθμητικά", **S)
     b = add(b, 8, render=render_static, fn=lambda: card_text("rigor"), kind="res",
             cap="Αυστηρή μεθοδολογία: κάθε ισχυρισμός ελέγχεται", **S)
-    montage_s = [(A("L4_gait_check", "dagger_walk_forward_v3.gif"), (100, 123)), (NEW("frozensnn_reached_hires.npz"), (216, 239)),
+    montage_s = [(HI("dagger_v3"), (100, 123)), (NEW("frozensnn_reached_hires.npz"), (216, 239)),
                  (A("M4b_terrain_walk_compare", "snn_rstdp_sand.gif"), (102, 125)), (A("D3a_policy_export_windows", "walk_windows.gif"), (60, 73)),
-                 (A("D3_go2_nav_env", "nav_episode.gif"), (120, 142)), (A("L5_energy", "sparse_t5_v3_walk.gif"), (100, 123)),
-                 (A("M3_snn_pretrain_go2", "snn_episode.gif"), (228, 251)), (A("L4_gait_check", "dagger_walk_forward_v3.gif"), (150, 173))]
+                 (A("D3_go2_nav_env", "nav_episode.gif"), (120, 142)), (HI("sparse_t5_v3"), (100, 123)),
+                 (A("M3_snn_pretrain_go2", "snn_episode.gif"), (228, 251)), (HI("dagger_v3"), (150, 173))]
     for src, rg in montage_s:
         b = add(b, 2, render=render_clip, src=src, range=rg, kind="succ", cap="", flash=0.3, punch=0.06)
     assert b == B_SUCC_END, b
