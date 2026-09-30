@@ -92,8 +92,8 @@
         fonttitle=\bfseries\sffamily,coltitle=white}}
 \newtcolorbox{defbox}[1]{nmbase,colback=nmblue!4,colframe=nmblue,colbacktitle=nmblue,title={Ορισμός: #1}}
 \newtcolorbox{findbox}[1][Βασικό εύρημα]{nmbase,colback=nmgreen!5,colframe=nmgreen,colbacktitle=nmgreen,title={#1}}
-\newtcolorbox{didbox}[1][Τι κάναμε]{nmbase,colback=nmorange!5,colframe=nmorange,colbacktitle=nmorange,title={#1}}
-\newtcolorbox{honestbox}[1][Έντιμη σημείωση]{nmbase,colback=nmpurple!4,colframe=nmpurple,colbacktitle=nmpurple,title={#1}}
+\newtcolorbox{didbox}[1][Βήματα υλοποίησης]{nmbase,colback=nmorange!5,colframe=nmorange,colbacktitle=nmorange,title={#1}}
+\newtcolorbox{honestbox}[1][Σημείωση]{nmbase,colback=nmpurple!4,colframe=nmpurple,colbacktitle=nmpurple,title={#1}}
 \newtcolorbox{keybox}[1]{nmbase,colback=nmlight,colframe=nmblue!80!black,colbacktitle=nmblue!80!black,title={#1}}
 
 % ---------- Macros ----------
@@ -138,9 +138,9 @@
 Νευρομορφικός έλεγχος εμπνευσμένος\\[2pt] από memristors για τη ρομποτική\par}
 \vspace{0.6cm}
 \noindent{\sffamily\Large\color{nmgray}
-Νευρωνικά δίκτυα παλμών με ενισχυτική πλαστικότητα STDP\\
+Spiking νευρωνικά δίκτυα με reward-modulated STDP\\
 έναντι βαθιών δικτύων σε τετράποδο Unitree Go2\\
-υπό μετατόπιση κατανομής, με σχεδιασμό συνεπεξεργαστή FPGA\par}
+υπό distribution shift, με σχεδιασμό συνεπεξεργαστή FPGA\par}
 \vspace{0.7cm}
 \noindent{\color{nmblue}\rule{\linewidth}{1.2pt}}\\[0.25cm]
 \begin{english}%
@@ -185,67 +185,65 @@ on a Unitree Go2 Quadruped under Distribution Shift\par}
 \section*{Περίληψη}
 \addcontentsline{toc}{section}{Περίληψη}
 
-Τα σημερινά ρομποτικά συστήματα ελέγχου βασίζονται σχεδόν αποκλειστικά σε βαθιά
-νευρωνικά δίκτυα (DNN) που εκπαιδεύονται εκτός γραμμής και έπειτα «παγώνουν»· κάθε
-μεταβολή του περιβάλλοντος απαιτεί επανεκπαίδευση, ενώ η κατανάλωση ενέργειας
-περιορίζει τη χρήση τους σε αυτόνομες, ενεργειακά περιορισμένες πλατφόρμες. Η εργασία
-εξετάζει, με πειραματική αυστηρότητα, αν τα \emph{νευρωνικά δίκτυα παλμών} (SNN) με
-\emph{τοπική, ενισχυτικά διαμορφωμένη πλαστικότητα εξαρτώμενη από τον χρονισμό των
-παλμών} (R-STDP) μπορούν να προσφέρουν (α) ταχύτερη ανάκαμψη μετά από απότομη
-μετατόπιση κατανομής και (β) χαμηλότερο ενεργειακό κόστος, στον έλεγχο ενός
-πραγματικού μοντέλου τετράποδου Unitree Go2 με πλήρη δυναμική στερεού σώματος
-(MuJoCo). Η αρχιτεκτονική είναι διστρωματική: ένας πλοηγός (MLP ή SNN με νευρώνες
-ALIF) αποφασίζει \emph{πού} θα κινηθεί το ρομπότ από δεδομένα LiDAR, και μια πολιτική
-βάδισης, που εκπαιδεύτηκε από το μηδέν με PPO, το κάνει να περπατήσει. Σχεδιάστηκε
-επίσης ένας συνεπεξεργαστής FPGA δομικά ανάλογος με μια διάταξη memristor
-(\eng{crossbar}).
+Τα ρομποτικά συστήματα ελέγχου βασίζονται σήμερα κυρίως σε βαθιά νευρωνικά δίκτυα (DNN) που
+εκπαιδεύονται offline και αναπτύσσονται με frozen βάρη, οπότε κάθε αλλαγή του περιβάλλοντος
+απαιτεί επανεκπαίδευση. Η εργασία εξετάζει πειραματικά αν τα spiking νευρωνικά δίκτυα (SNN) με
+τοπική, reward-modulated πλαστικότητα εξαρτώμενη από τον χρονισμό των spikes (R-STDP)
+ανακάμπτουν ταχύτερα από ένα frozen δίκτυο μετά από distribution shift στη μέση ενός επεισοδίου,
+και αν απαιτούν λιγότερη ενέργεια για τον υπολογισμό. Ο έλεγχος αφορά ένα μοντέλο του
+τετράποδου Unitree Go2 με πλήρη δυναμική στερεού σώματος (MuJoCo). Η αρχιτεκτονική έχει δύο
+στρώματα: ένας navigator (MLP ή SNN με νευρώνες ALIF) αποφασίζει προς τα πού θα κινηθεί το
+ρομπότ με βάση μετρήσεις LiDAR, και μια πολιτική βάδισης, που εκπαιδεύτηκε από το μηδέν με PPO,
+εκτελεί την κίνηση. Σχεδιάστηκε επίσης ένας συνεπεξεργαστής FPGA με δομή ανάλογη μιας διάταξης
+crossbar από memristors.
 
-Με πρωτόκολλο 10 ανεξάρτητων σπόρων × 30 επεισοδίων και διόρθωση
-Holm--Bonferroni, τα αποτελέσματα είναι σαφή και εν μέρει αρνητικά: (1)~Ενέργεια — το
-παγωμένο SNN είναι \textbf{10.4× φθηνότερο} από το MLP σε συναπτικές πράξεις και
-\textbf{2.4×} σε πλήρη λογιστική 45\,nm, αλλά ανά \emph{επιτυχημένη} πλοήγηση το
-πλεονέκτημα μηδενίζεται· η ενεργειακά οδηγούμενη (\eng{event-driven}) ενημέρωση R-STDP
-είναι \textbf{20.8×} φθηνότερη από την πυκνή. (2)~Ο νευρώνας ALIF μόνος του προσθέτει
-περίπου \textbf{+10 ποσοστιαίες μονάδες} ανθεκτικότητας σε σχέση με τον LIF, ενώ η
-πλαστικότητα δεν προσθέτει τίποτα. (3)~Η R-STDP \textbf{δεν} δίνει στατιστικά σημαντικό
-πλεονέκτημα ανάκαμψης σε \emph{κανέναν} από έξι τύπους μετατόπισης· το ίδιο ισχύει για
-τον κανόνα e-prop, που υλοποιήθηκε από το μηδέν και ελέγχθηκε για πλήρη αριθμητική
-ισοδυναμία. (4)~Στο στρώμα βάδισης επιτεύχθηκε, απ' όσο βρήκαμε στη βιβλιογραφία, το
-πρώτο Go2 που περπατά με έλεγχο από δίκτυο παλμών (απόσταξη γνώσης + DAgger), οριακά
-ενεργειακά θετικό (1.03--1.04×). Πολλαπλά ψευδώς θετικά αποτελέσματα μικρών δειγμάτων
-εντοπίστηκαν και διορθώθηκαν. Η συνεισφορά είναι ένα αναπαραγώγιμο, πλήρως
-τεκμηριωμένο πλαίσιο και ένα έντιμο, αυστηρά θεμελιωμένο χάρτη του πού βοηθούν —
-και πού όχι — οι νευρομορφικές μέθοδοι στον ρομποτικό έλεγχο.
+Τα αποτελέσματα προέρχονται από 10 seeds αξιολόγησης × 30 επεισόδια ανά συνθήκη, με διόρθωση
+Holm--Bonferroni, πάνω σε ένα εκπαιδευμένο δίκτυο ανά ελεγκτή, και είναι εν μέρει αρνητικά.
+(1)~Το frozen SNN χρειάζεται 10.4× λιγότερη ενέργεια από το MLP σε συναπτικές πράξεις και 2.4×
+σε πλήρη λογιστική 45\,nm (μόνο για τον υπολογισμό του ελεγκτή)· ανά επιτυχημένη πλοήγηση το
+ενεργειακό κόστος των δύο είναι ίδιο. Η event-driven ενημέρωση της R-STDP είναι 20.8×
+φθηνότερη από την πυκνή. (2)~Ο νευρώνας ALIF προσθέτει μόνος του περίπου 10 ποσοστιαίες
+μονάδες επιτυχίας υπό shift σε σχέση με τον LIF, ενώ η πλαστικότητα δεν προσθέτει κάτι.
+(3)~Η R-STDP δεν εμφανίζει στατιστικά σημαντικό πλεονέκτημα ανάκαμψης σε κανέναν από έξι τύπους
+shift, και το ίδιο ισχύει για το e-prop, που υλοποιήθηκε από το μηδέν και ελέγχθηκε για
+αριθμητική ισοδυναμία με το δίκτυο PyTorch. (4)~Στο στρώμα βάδισης, με distillation και DAgger,
+προέκυψε spiking πολιτική που περπατά και, απ' όσο γνωρίζουμε από τη βιβλιογραφική αναζήτηση,
+είναι η πρώτη για το Go2· το ενεργειακό της όφελος ως προς το MLP είναι 1.03--1.04×. Κατά την
+πορεία εντοπίστηκαν και διορθώθηκαν αρκετά ψευδώς θετικά αποτελέσματα από μικρά δείγματα. Η
+εργασία παραδίδει ένα αναπαραγώγιμο πειραματικό πλαίσιο και μια τεκμηριωμένη καταγραφή του πού
+οι νευρομορφικές μέθοδοι ωφελούν τον ρομποτικό έλεγχο και πού όχι.
 
 \medskip
-\noindent\textbf{Λέξεις-κλειδιά:} νευρωνικά δίκτυα παλμών, R-STDP, e-prop, ALIF,
-νευρομορφική ρομποτική, memristor, FPGA, τετράποδο Go2, μετατόπιση κατανομής,
+\noindent\textbf{Λέξεις-κλειδιά:} spiking νευρωνικά δίκτυα, R-STDP, e-prop, ALIF,
+νευρομορφική ρομποτική, memristor, FPGA, τετράποδο Go2, distribution shift,
 ενεργειακή απόδοση.
 
 \clearpage
 \begin{english}
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
-Robotic controllers are dominated by deep neural networks that are trained offline and
-then frozen. This work asks, with statistical rigour, whether spiking neural networks
-(SNNs) with local reward-modulated spike-timing-dependent plasticity (R-STDP) can recover
-faster after an abrupt mid-episode distribution shift, and at lower energy, when
-controlling a Unitree Go2 quadruped simulated with full rigid-body dynamics (MuJoCo). A
-two-layer architecture is used: an MLP or adaptive-LIF (ALIF) SNN navigator decides
-\emph{where} to go from LiDAR, and a PPO locomotion policy trained from scratch walks the
-robot there; an FPGA co-processor structurally analogous to a memristive crossbar is
-designed as the hardware back end. Using 10 seeds × 30 episodes with Holm--Bonferroni
-correction: the frozen SNN is 10.4× cheaper than the MLP on synaptic operations and 2.4×
-on full 45\,nm accounting, yet energy per \emph{successful} navigation is a dead heat;
-event-driven R-STDP updates are 20.8× cheaper than dense ones; the ALIF neuron alone adds
-about +10 points of shift robustness over LIF, while plasticity adds nothing; R-STDP
-shows no significant recovery advantage on any of six shift types, and neither does
-e-prop, implemented from scratch and parity-checked bit-exactly. On the locomotion
-layer, the first spiking-network-controlled walking Go2 found in our literature search
-was obtained via distillation and DAgger, marginally energy-positive (1.03--1.04×). Several
-small-sample false positives were caught and corrected along the way. The contribution
-is a reproducible pipeline and an honest, rigorously established map of where
-neuromorphic methods help robot control, and where they do not.
+Robotic controllers are mostly deep neural networks that are trained offline and deployed with
+frozen weights. This work tests whether spiking neural networks (SNNs) with local
+reward-modulated spike-timing-dependent plasticity (R-STDP) recover faster than a frozen network
+after a mid-episode distribution shift, and whether they need less energy for computation. The
+controllers drive a Unitree Go2 quadruped simulated with full rigid-body dynamics in MuJoCo. A
+navigator (an MLP or an SNN with adaptive-LIF (ALIF) neurons) chooses where to go from LiDAR
+readings, and a locomotion policy trained from scratch with PPO executes the motion. An FPGA
+co-processor whose structure is analogous to a memristive crossbar is designed but not yet built.
+
+The results come from 10 evaluation seeds $\times$ 30 episodes per condition, with
+Holm--Bonferroni correction, on one trained network per controller. The frozen SNN needs
+10.4$\times$ less energy than the MLP on synaptic operations and 2.4$\times$ on a fuller 45\,nm
+accounting of the controller's computation; per successful navigation the two are equal. An
+event-driven R-STDP update is 20.8$\times$ cheaper than the dense one. The ALIF neuron alone
+adds about 10 percentage points of success under shift compared with LIF, while plasticity adds
+nothing on top of it. R-STDP shows no significant recovery advantage on any of six shift types,
+and neither does e-prop, which was implemented from scratch and checked for numerical
+equivalence with the PyTorch network. On the locomotion layer, distillation and DAgger produced
+a spiking policy that walks, which to our knowledge, based on a literature search, is the first
+for the Go2; its energy advantage over the MLP is 1.03--1.04$\times$. Several small-sample false
+positives were found and corrected during the work. The report provides a reproducible pipeline
+and a documented account of where neuromorphic methods help robot control and where they do not.
 
 \medskip
 \noindent\textbf{Keywords:} spiking neural networks, R-STDP, e-prop, neuromorphic

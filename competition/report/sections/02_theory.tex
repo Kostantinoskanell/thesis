@@ -3,39 +3,38 @@
 \label{sec:theory}
 % =====================================================================
 
-Η ενότητα αυτή παρουσιάζει τους μηχανισμούς που χρησιμοποιούνται στην εργασία. Όπου
-είναι δυνατόν, δίνονται \emph{οι ακριβείς διακριτές εξισώσεις και οι τιμές παραμέτρων
-που υλοποιεί ο κώδικας}, ώστε η θεωρία να αντιστοιχεί ένα προς ένα στα πειράματα.
+Η ενότητα παρουσιάζει τους μηχανισμούς που χρησιμοποιούνται στην εργασία. Όπου είναι δυνατό,
+δίνονται οι διακριτές εξισώσεις και οι τιμές παραμέτρων που υλοποιεί ο κώδικας, ώστε η θεωρία
+να αντιστοιχεί απευθείας στα πειράματα.
 
-\subsection{Νευρωνικά δίκτυα παλμών και ο νευρώνας LIF}
+\subsection{Spiking νευρωνικά δίκτυα και ο νευρώνας LIF}
 
-Σε ένα SNN κάθε νευρώνας διατηρεί ένα \emph{δυναμικό μεμβράνης} που ενσωματώνει την
-είσοδο και εκπέμπει έναν δυαδικό παλμό όταν υπερβεί ένα κατώφλι. Το κλασικό συνεχές
-μοντέλο «διαρρέουσας ολοκλήρωσης και πυροδότησης» (\eng{Leaky Integrate-and-Fire}, LIF)
-είναι
+Σε ένα SNN κάθε νευρώνας διατηρεί ένα δυναμικό μεμβράνης που ενσωματώνει την είσοδο και
+εκπέμπει ένα δυαδικό spike όταν υπερβεί ένα κατώφλι. Το συνεχές μοντέλο leaky
+integrate-and-fire (LIF) είναι
 \begin{equation}
   \tau_m \frac{dV(t)}{dt} = -V(t) + R_m\, I_{\mathrm{syn}}(t),
   \qquad s(t) = \mathbb{1}\!\left[V(t)\geq \vth\right].
   \label{eq:lif_cont}
 \end{equation}
-Στην πράξη χρησιμοποιείται η διακριτή μορφή με συντελεστή διαρροής
-$\beta = e^{-\Delta t/\tau_m}$ και \emph{αφαιρετική επαναφορά}:
+Στην πράξη χρησιμοποιείται η διακριτή μορφή με συντελεστή διαρροής $\beta = e^{-\Delta t/\tau_m}$
+και αφαιρετική επαναφορά (subtractive reset):
 \begin{equation}
   V[t] = \beta\, V[t-1] + \mathbf{W}\mathbf{x}[t], \qquad
   s[t] = H\!\left(V[t]-\vth\right), \qquad
   V[t] \leftarrow V[t] - s[t]\,\vth ,
   \label{eq:lif}
 \end{equation}
-όπου $H$ η βηματική συνάρτηση Heaviside. Στον κώδικα $\beta=0.95$ και $\vth=1$. Η
-ενέργεια που απαιτεί ένα SNN σε ψηφιακό υλικό είναι ανάλογη του αριθμού των παλμών: ένας
-παλμός προκαλεί απλές \emph{προσθέσεις} (AC) στους μεταγενέστερους νευρώνες, αντί για
-τους πυκνούς πολλαπλασιασμούς με συσσώρευση (MAC) ενός DNN.
+όπου $H$ η βηματική συνάρτηση Heaviside. Στον κώδικα $\beta=0.95$ και $\vth=1$. Η ενέργεια που
+απαιτεί ένα SNN σε ψηφιακό υλικό είναι ανάλογη του αριθμού των spikes: κάθε spike προκαλεί απλές
+προσθέσεις (AC) στους νευρώνες του επόμενου στρώματος, αντί για τους πυκνούς πολλαπλασιασμούς με
+συσσώρευση (MAC) ενός DNN.
 
-\subsection{Ο προσαρμοστικός νευρώνας ALIF}
-Ο \emph{προσαρμοστικός} LIF (ALIF), που χρησιμοποιείται στα αποτελέσματα αιχμής του
-e-prop~\cite{bellec2020}, προσθέτει μια δεύτερη μεταβλητή κατάστασης, το ίχνος
-προσαρμογής $a$, που αυξάνεται με κάθε παλμό και φθίνει αργά. Το ίχνος προστίθεται στο
-κατώφλι, οπότε ένας νευρώνας που πυροδότησε πρόσφατα γίνεται δυσκολότερο να ξαναπυροδοτήσει:
+\subsection{Ο adaptive νευρώνας ALIF}
+Ο adaptive LIF (ALIF), που χρησιμοποιείται στο e-prop~\cite{bellec2020}, προσθέτει μια δεύτερη
+μεταβλητή κατάστασης, το ίχνος προσαρμογής $a$, που αυξάνεται με κάθε spike και φθίνει αργά. Το
+ίχνος προστίθεται στο κατώφλι, οπότε ένας νευρώνας που εξέπεμψε πρόσφατα spike δυσκολεύεται να
+εκπέμψει ξανά:
 \begin{equation}
 \begin{gathered}
   \vartheta[t] = \vth + \beta_a\, a[t], \qquad
@@ -45,12 +44,11 @@ e-prop~\cite{bellec2020}, προσθέτει μια δεύτερη μεταβλ�
 \end{gathered}
   \label{eq:alif}
 \end{equation}
-με $\rho=0.98$ και $\beta_a=1.5$ στον κώδικα. Επειδή το snnTorch~\cite{eshraghian2023}
-δεν διαθέτει ALIF, υλοποιήθηκε ως προσαρμοσμένο κύτταρο. Ο όρος αυτός δίνει στον
-νευρώνα μνήμη πολύ μεγαλύτερη από τη σταθερά της μεμβράνης ($1/(1-\rho)=50$ βήματα έναντι
-$1/(1-\beta)=20$) — και, όπως θα φανεί στην §\ref{sec:res_ablation}, αποδείχθηκε η
-πραγματική πηγή ανθεκτικότητας στη μετατόπιση. Το Σχήμα~\ref{fig:lif_alif} δείχνει τη
-διαφορά για την ίδια σταθερή είσοδο.
+με $\rho=0.98$ και $\beta_a=1.5$ στον κώδικα. Το snnTorch~\cite{eshraghian2023} δεν διαθέτει ALIF,
+οπότε υλοποιήθηκε ως custom κύτταρο. Ο όρος προσαρμογής δίνει στον νευρώνα μνήμη μεγαλύτερη από
+τη σταθερά της μεμβράνης ($1/(1-\rho)=50$ βήματα έναντι $1/(1-\beta)=20$). Στην
+§\ref{sec:res_ablation} φαίνεται ότι η αλλαγή από LIF σε ALIF συνδέεται με την αύξηση της
+επιτυχίας υπό shift. Το Σχήμα~\ref{fig:lif_alif} δείχνει τη διαφορά για την ίδια σταθερή είσοδο.
 
 \begin{figure}[t]
 \centering
@@ -66,75 +64,71 @@ $1/(1-\beta)=20$) — και, όπως θα φανεί στην §\ref{sec:res_a
   \addplot[nmred, dashed, thick] table[x=t,y=thr]{figures/data/lif.dat};
   \addlegendentry{κατώφλι $\vth$\quad}
   \addplot[only marks, mark=|, mark size=5pt, black, thick] table[x=t, y expr=3.85]{figures/data/lif_spk.dat};
-  \addlegendentry{παλμοί (10)}
+  \addlegendentry{spikes (10)}
 \nextgroupplot[ylabel={ALIF}]
   \fill[nmgreen!10] (axis cs:15,-0.1) rectangle (axis cs:140,4.3);
   \addplot[nmblue, thick] table[x=t,y=mem]{figures/data/alif.dat};
   \addlegendentry{δυναμικό $V[t]$\quad}
   \addplot[nmred, dashed, thick] table[x=t,y=thr]{figures/data/alif.dat};
-  \addlegendentry{προσαρμοστικό κατώφλι $\vartheta[t]$\quad}
+  \addlegendentry{adaptive κατώφλι $\vartheta[t]$\quad}
   \addplot[only marks, mark=|, mark size=5pt, black, thick] table[x=t, y expr=3.85]{figures/data/alif_spk.dat};
-  \addlegendentry{παλμοί (3)}
+  \addlegendentry{spikes (3)}
 \end{groupplot}
 \end{tikzpicture}
-\caption{Προσομοίωση LIF έναντι ALIF με τις \emph{ακριβείς} παραμέτρους του κώδικα
-($\beta=0.95$, $\vth=1$, $\rho=0.98$, $\beta_a=1.5$) για σταθερό ρεύμα εισόδου $0.11$ στο
-διάστημα που σκιάζεται. Ο LIF πυροδοτεί περιοδικά· στον ALIF κάθε παλμός ανεβάζει το
-κατώφλι κατά $1.5$, που φθίνει αργά, οπότε ο νευρώνας «θυμάται» τη δική του πρόσφατη
-δραστηριότητα και πυροδοτεί αραιότερα (3 έναντι 10 παλμών). Πρωτότυπο σχήμα.}
+\caption{Προσομοίωση LIF και ALIF με τις παραμέτρους του κώδικα ($\beta=0.95$, $\vth=1$,
+$\rho=0.98$, $\beta_a=1.5$) για σταθερό ρεύμα εισόδου $0.11$ στο σκιασμένο διάστημα. Ο LIF
+εκπέμπει spikes περιοδικά. Στον ALIF κάθε spike ανεβάζει το κατώφλι κατά $1.5$ και το κατώφλι
+φθίνει αργά, οπότε ο νευρώνας εκπέμπει πιο αραιά (3 έναντι 10 spikes). Πρωτότυπο σχήμα.}
 \label{fig:lif_alif}
 \end{figure}
 
-\subsection{Εκπαίδευση με υποκατάστατες κλίσεις}
-Η συνάρτηση $H$ έχει μηδενική παράγωγο σχεδόν παντού, οπότε η οπισθοδιάδοση δεν
-εφαρμόζεται απευθείας. Η μέθοδος των \emph{υποκατάστατων κλίσεων} (\eng{surrogate
-gradients})~\cite{neftci2019,lee2016} διατηρεί το $H$ στο εμπρός πέρασμα αλλά αντικαθιστά
-την παράγωγό του στο πίσω πέρασμα με μια ομαλή ψευδοπαράγωγο. Εδώ χρησιμοποιείται η
-«γρήγορη σιγμοειδής»:
+\subsection{Εκπαίδευση με surrogate gradients}
+Η συνάρτηση $H$ έχει μηδενική παράγωγο σχεδόν παντού, οπότε δεν μπορεί να εφαρμοστεί άμεσα
+οπισθοδιάδοση. Η μέθοδος των surrogate gradients~\cite{neftci2019,lee2016} διατηρεί το $H$ στο
+εμπρός πέρασμα και το αντικαθιστά στο πίσω πέρασμα με μια ομαλή ψευδοπαράγωγο. Εδώ
+χρησιμοποιείται η fast sigmoid:
 \begin{equation}
   \frac{\partial s}{\partial V} \;\approx\; h(V-\vartheta) = \frac{1}{\left(k\,|V-\vartheta| + 1\right)^2},
   \qquad k=25,
   \label{eq:surrogate}
 \end{equation}
-και το δίκτυο «ξετυλίγεται» στον χρόνο (\eng{backpropagation through time}, BPTT) πάνω
-στα $T$ βήματα κάθε απόφασης. Η ίδια ακριβώς συνάρτηση $h$ επαναχρησιμοποιείται στο ίχνος
-επιλεξιμότητας του e-prop (§\ref{sec:eprop}), ώστε η offline εκπαίδευση και η online
-μάθηση να χρησιμοποιούν την ίδια προσέγγιση κλίσης.
+και το δίκτυο ξετυλίγεται στον χρόνο (backpropagation through time, BPTT) πάνω στα $T$ βήματα
+κάθε απόφασης. Η ίδια συνάρτηση $h$ χρησιμοποιείται στο eligibility trace του e-prop
+(§\ref{sec:eprop}), ώστε η offline εκπαίδευση και η online μάθηση να βασίζονται στην ίδια
+προσέγγιση της κλίσης.
 
-\subsection{Κωδικοποίηση συνεχών σημάτων σε παλμούς}
+\subsection{Κωδικοποίηση συνεχών σημάτων σε spikes}
 \label{sec:encoding}
-Ένα SNN χρειάζεται παλμούς στην είσοδο. Χρησιμοποιούνται τρεις κωδικοποιήσεις
+Ένα SNN χρειάζεται spikes στην είσοδο. Χρησιμοποιούνται τρεις κωδικοποιήσεις
 (Σχήμα~\ref{fig:encodings}):
 \begin{itemize}
-  \item \textbf{Κωδικοποίηση ρυθμού} (\eng{rate coding}): η ένταση $x\in[0,1]$ ορίζει
-  πιθανότητα παλμού ανά βήμα $p=0.2\,x$ (μέγιστος ρυθμός 200\,Hz με $\Delta t=1$\,ms), και
-  οι παλμοί \emph{δειγματοληπτούνται} στοχαστικά (Poisson). Χρησιμοποιείται για τις 32
-  αποστάσεις LiDAR (ως «εγγύτητα» $1-d/d_{\max}$) και για τα βαθμωτά μεγέθη στόχου,
-  προσανατολισμού και ταχύτητας.
-  \item \textbf{Χρόνος-έως-πρώτο-παλμό} (\eng{time-to-first-spike}, TTFS): κάθε κανάλι
-  εκπέμπει ακριβώς έναν παλμό, με καθυστέρηση $\mathrm{round}((1-x)(T-1))$ — κοντινό
-  εμπόδιο σημαίνει πρώιμο παλμό, δηλαδή σήμα «επείγοντος».
-  \item \textbf{Πληθυσμιακή κωδικοποίηση} (\eng{population coding}, τύπου
-  PopSAN~\cite{tang2020popsan}): κάθε διάσταση $s$ αναπαρίσταται από $P$ νευρώνες με
-  γκαουσιανά πεδία υποδοχής, $A_k = \exp\!\big(-\tfrac12((s-\mu_k)/\sigma_k)^2\big)$, όπου
-  τα $\mu_k,\sigma_k$ \emph{μαθαίνονται}. Η διέγερση είναι ντετερμινιστική — δεν υπάρχει
-  βήμα δειγματοληψίας.
+  \item \textbf{Rate coding:} η ένταση $x\in[0,1]$ ορίζει την πιθανότητα spike ανά βήμα
+  $p=0.2\,x$ (μέγιστος ρυθμός 200\,Hz με $\Delta t=1$\,ms) και τα spikes δειγματοληπτούνται
+  στοχαστικά (Poisson). Χρησιμοποιείται για τις 32 αποστάσεις LiDAR (ως «εγγύτητα»
+  $1-d/d_{\max}$) και για τα βαθμωτά μεγέθη στόχου, προσανατολισμού και ταχύτητας.
+  \item \textbf{Time-to-first-spike (TTFS):} κάθε κανάλι εκπέμπει ακριβώς ένα spike, με
+  καθυστέρηση $\mathrm{round}((1-x)(T-1))$. Όσο πιο κοντά είναι το εμπόδιο, τόσο νωρίτερα
+  εμφανίζεται το spike, οπότε η καθυστέρηση λειτουργεί ως ένδειξη επείγοντος.
+  \item \textbf{Population coding} (τύπου PopSAN~\cite{tang2020popsan}): κάθε διάσταση $s$
+  αναπαρίσταται από $P$ νευρώνες με γκαουσιανά πεδία υποδοχής,
+  $A_k = \exp\!\big(-\tfrac12((s-\mu_k)/\sigma_k)^2\big)$, όπου τα $\mu_k,\sigma_k$ μαθαίνονται.
+  Η διέγερση είναι ντετερμινιστική και δεν υπάρχει βήμα δειγματοληψίας.
 \end{itemize}
-Η είσοδος του πλοηγού είναι 73 κανάλια ($32$ ρυθμού + $32$ TTFS + $9$ βαθμωτά σε
-διάταξη on/off) για $T=20$ βήματα ανά απόφαση.
+Η είσοδος του navigator είναι 73 κανάλια ($32$ rate coding, $32$ TTFS και $9$ βαθμωτά σε διάταξη
+on/off) για $T=20$ βήματα ανά απόφαση.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=3 by 1, horizontal sep=1.25cm},
    width=5.6cm, height=4.3cm, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small\bfseries}]
-\nextgroupplot[title={(α) ρυθμός (Poisson)}, xmin=-0.5, xmax=19.5, ymin=-0.6, ymax=3.6,
+\nextgroupplot[title={(α) rate coding}, xmin=-0.5, xmax=19.5, ymin=-0.6, ymax=3.6,
     ytick={0,1,2,3}, yticklabels={$x{=}0.9$,$x{=}0.6$,$x{=}0.3$,$x{=}0.1$}, xlabel={βήμα $t$}, y dir=reverse]
   \addplot[only marks, mark=|, mark size=6pt, nmblue, line width=1.4pt] table[x=t,y=ch]{figures/data/enc_rate.dat};
 \nextgroupplot[title={(β) TTFS}, xmin=-0.5, xmax=19.5, ymin=-0.6, ymax=3.6,
     ytick={0,1,2,3}, yticklabels={,,,}, xlabel={βήμα $t$}, y dir=reverse]
   \addplot[only marks, mark=|, mark size=6pt, nmorange, line width=1.4pt] table[x=t,y=ch]{figures/data/enc_ttfs.dat};
-\nextgroupplot[title={(γ) πληθυσμιακή}, xmin=-3.4, xmax=3.4, ymin=0, ymax=1.15, xlabel={τιμή εισόδου $s$}, ylabel={διέγερση $A_k$}, samples=120, domain=-3.4:3.4]
+\nextgroupplot[title={(γ) population coding}, xmin=-3.4, xmax=3.4, ymin=0, ymax=1.15, xlabel={τιμή εισόδου $s$}, ylabel={διέγερση $A_k$}, samples=120, domain=-3.4:3.4]
   \pgfplotsinvokeforeach{-3,-2.333,-1.667,-1,-0.333,0.333,1,1.667,2.333,3}{
     \addplot[nmgreen!70!black, thin] {exp(-0.5*((x-(#1))/0.387)^2)};
   }
@@ -142,20 +136,19 @@ gradients})~\cite{neftci2019,lee2016} διατηρεί το $H$ στο εμπρ�
   \node[font=\scriptsize, nmred, anchor=south] at (axis cs:0.8,1.08) {$s=0.8$};
 \end{groupplot}
 \end{tikzpicture}
-\caption{Οι τρεις κωδικοποιήσεις. (α)--(β): πραγματικές έξοδοι των συναρτήσεων
-\texttt{rate\_encode} και \texttt{ttfs\_encode} του κώδικα για τέσσερις εντάσεις και $T=20$.
-Η κωδικοποίηση ρυθμού είναι στοχαστική και αραιή· η TTFS δίνει έναν παλμό τόσο νωρίτερα
-όσο εγγύτερο το εμπόδιο. (γ): γκαουσιανά πεδία υποδοχής 10 νευρώνων με την αρχική τιμή
-$\sigma=\sqrt{0.15}\approx0.387$ του PopSAN· μια είσοδος διεγείρει ντετερμινιστικά τους
-γειτονικούς νευρώνες. Πρωτότυπο σχήμα.}
+\caption{Οι τρεις κωδικοποιήσεις. (α)--(β): έξοδοι των συναρτήσεων \texttt{rate\_encode} και
+\texttt{ttfs\_encode} του κώδικα για τέσσερις εντάσεις και $T=20$. Το rate coding είναι
+στοχαστικό και αραιό· στο TTFS το spike εμφανίζεται τόσο νωρίτερα όσο πιο κοντά είναι το
+εμπόδιο. (γ): γκαουσιανά πεδία υποδοχής 10 νευρώνων με αρχική τιμή $\sigma=\sqrt{0.15}\approx0.387$
+(όπως στο PopSAN)· μια είσοδος διεγείρει ντετερμινιστικά τους γειτονικούς νευρώνες. Πρωτότυπο
+σχήμα.}
 \label{fig:encodings}
 \end{figure}
 
-\subsection{Πλαστικότητα εξαρτώμενη από τον χρονισμό των παλμών (STDP)}
-Η STDP~\cite{bi1998} ενισχύει μια σύναψη όταν ο προσυναπτικός νευρώνας πυροδοτεί λίγο
-\emph{πριν} από τον μετασυναπτικό (μακροχρόνια ενδυνάμωση, LTP) και την εξασθενεί για
-την αντίστροφη σειρά (μακροχρόνια αποδυνάμωση, LTD). Με $\Delta t = t_{\mathrm{post}} -
-t_{\mathrm{pre}}$:
+\subsection{Πλαστικότητα εξαρτώμενη από τον χρονισμό των spikes (STDP)}
+Η STDP~\cite{bi1998} ενισχύει μια σύναψη όταν ο προσυναπτικός νευρώνας εκπέμπει spike λίγο πριν
+από τον μετασυναπτικό (long-term potentiation, LTP) και την εξασθενεί για την αντίστροφη σειρά
+(long-term depression, LTD). Με $\Delta t = t_{\mathrm{post}} - t_{\mathrm{pre}}$:
 \begin{equation}
   \Delta w = \begin{cases}
      +A_+\, e^{-\Delta t/\tau_+}, & \Delta t>0 \quad\text{(LTP)}\\[2pt]
@@ -165,9 +158,9 @@ t_{\mathrm{pre}}$:
   \label{eq:stdp}
 \end{equation}
 με $A_+=0.008$, $A_-=0.009$, $\tau_\pm=20$\,ms και $w\in[0,1]$ στην υλοποίηση αναφοράς
-(Σχήμα~\ref{fig:stdp}). Ο κανόνας είναι \emph{κατά Hebb} (\eng{Hebbian}): συσχετίζει χρονισμούς
-χωρίς καμία πληροφορία για το αν η συμπεριφορά ήταν καλή ή κακή. Στην εργασία η καθαρή
-STDP χρησιμοποιείται ως \emph{ανάλυση αφαίρεσης}, όχι ως κύριος κανόνας.
+(Σχήμα~\ref{fig:stdp}). Ο κανόνας είναι Hebbian: συσχετίζει χρονισμούς χωρίς πληροφορία για το αν
+η συμπεριφορά ήταν καλή ή κακή. Στην εργασία η καθαρή STDP χρησιμοποιείται ως ablation και όχι
+ως κύριος κανόνας.
 
 \begin{figure}[t]
 \centering
@@ -185,20 +178,19 @@ STDP χρησιμοποιείται ως \emph{ανάλυση αφαίρεσης
   \node[font=\small, nmred, align=left, anchor=west] at (axis cs:-76,6) {LTD: post πριν από pre\\$-A_-e^{\Delta t/\tau_-}$};
 \end{axis}
 \end{tikzpicture}
-\caption{Το παράθυρο STDP της υλοποίησης αναφοράς (\texttt{stdp.py}, «χρυσό πρότυπο» για
-το FPGA): $A_+=0.008$, $A_-=0.009$, $\tau_\pm=20$\,ms. Πρωτότυπο σχήμα.}
+\caption{Το παράθυρο STDP της υλοποίησης αναφοράς (\texttt{stdp.py}, golden reference για το
+FPGA): $A_+=0.008$, $A_-=0.009$, $\tau_\pm=20$\,ms. Πρωτότυπο σχήμα.}
 \label{fig:stdp}
 \end{figure}
 
-\subsection{Κανόνες τριών παραγόντων: R-STDP}
+\subsection{Three-factor κανόνες: R-STDP}
 \label{sec:rstdp}
-Για να συνδεθεί η πλαστικότητα με την επίδοση στην εργασία, η \emph{ενισχυτικά
-διαμορφωμένη} STDP (R-STDP) προσθέτει έναν \emph{τρίτο παράγοντα}~\cite{juarez2022,lobov2020}.
-Ο όρος STDP δεν εφαρμόζεται απευθείας, αλλά συσσωρεύεται σε ένα \emph{ίχνος
-επιλεξιμότητας} (\eng{eligibility trace}) $e_{ij}$ ανά σύναψη — μια βραχύχρονη μνήμη του
-«αυτή η σύναψη συσχετίστηκε πρόσφατα με αυτό το μοτίβο». Μόνο όταν φτάσει ένα σήμα
-ανταμοιβής $r(t)$, το ίχνος παγιώνεται σε αλλαγή βάρους, και \emph{το ίδιο βαθμωτό σήμα}
-διαμορφώνει όλες τις συνάψεις:
+Για να συνδεθεί η πλαστικότητα με την επίδοση του ελεγκτή, η reward-modulated STDP (R-STDP)
+προσθέτει έναν τρίτο παράγοντα~\cite{juarez2022,lobov2020}. Ο όρος STDP δεν εφαρμόζεται
+απευθείας στο βάρος, αλλά συσσωρεύεται σε ένα eligibility trace $e_{ij}$ ανά σύναψη, δηλαδή σε μια
+βραχύχρονη μνήμη του ότι η σύναψη συσχετίστηκε πρόσφατα με ένα μοτίβο. Όταν φτάσει ένα σήμα
+reward $r(t)$, το trace μετατρέπεται σε αλλαγή βάρους, και το ίδιο βαθμωτό σήμα διαμορφώνει όλες
+τις συνάψεις:
 \begin{equation}
   e_{ij}[t] = e^{-\Delta t/\tau_e}\, e_{ij}[t-1] + \Delta w^{\mathrm{STDP}}_{ij}[t],
   \qquad
@@ -206,32 +198,30 @@ STDP χρησιμοποιείται ως \emph{ανάλυση αφαίρεσης
   \qquad \tau_e = 200\text{\,ms}.
   \label{eq:rstdp}
 \end{equation}
-Στην εργασία ο τρίτος παράγοντας είναι το σφάλμα χρονικής διαφοράς (TD error)
-$r(t)=\delta_t$ ενός γραμμικού κριτή — ένα σήμα μηδενικής μέσης τιμής, ανάλογο της
-ντοπαμίνης ως σφάλματος πρόβλεψης ανταμοιβής. Δύο πρόσθετοι μηχανισμοί προήλθαν από
-τον πιλότο M4: πλαστικότητα \emph{και} στο στρώμα εισόδου (όχι μόνο στην έξοδο) και
-\emph{ελαστική αγκύρωση} προς τα προεκπαιδευμένα βάρη $\mathbf{W}_0$,
+Στην εργασία ο τρίτος παράγοντας είναι το TD error $r(t)=\delta_t$ ενός γραμμικού critic, ένα
+σήμα μηδενικής μέσης τιμής, ανάλογο του reward prediction error της ντοπαμίνης. Από τον πιλότο M4
+προήλθαν δύο πρόσθετοι μηχανισμοί: πλαστικότητα και στο στρώμα εισόδου (όχι μόνο στην έξοδο) και
+elastic anchoring προς τα προεκπαιδευμένα βάρη $\mathbf{W}_0$,
 \begin{equation}
   \mathbf{W} \leftarrow \mathrm{clip}\!\left(\mathbf{W} + \eta\,\delta_t\,\mathbf{E} + \kappa\,(\mathbf{W}_0-\mathbf{W}),\; w_{\min},\, w_{\max}\right),
   \qquad \eta=0.05,\ \kappa=0.005,
   \label{eq:anchor}
 \end{equation}
-που αντιμετωπίζει το δίλημμα σταθερότητας--πλαστικότητας (\eng{stability--plasticity
-dilemma}) με μια τοπική, φθηνή σε υλικό πράξη.
+που αντιμετωπίζει το δίλημμα stability--plasticity με μια τοπική πράξη χαμηλού κόστους σε υλικό.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
    blk/.style={draw=#1, fill=#1!8, rounded corners=3pt, thick, minimum height=1.0cm, align=center, font=\small},
    arr/.style={-{Stealth[length=2.6mm]}, thick, nmgray}]
-  \node[blk=nmblue, text width=2.35cm] (pre) {προσυναπτικοί\\παλμοί $s_j$};
-  \node[blk=nmblue, text width=2.35cm, below=0.55cm of pre] (post) {μετασυναπτικοί\\παλμοί $s_i$};
+  \node[blk=nmblue, text width=2.35cm] (pre) {προσυναπτικά\\spikes $s_j$};
+  \node[blk=nmblue, text width=2.35cm, below=0.55cm of pre] (post) {μετασυναπτικά\\spikes $s_i$};
   \coordinate (mid) at ($(pre.east)!0.5!(post.east)$);
   \node[blk=nmgreen, text width=2.1cm, right=0.7cm of mid, anchor=west] (stdp) {όρος STDP\\$\Delta w^{\mathrm{STDP}}_{ij}$\\{\scriptsize (Εξ.~\ref{eq:stdp})}};
-  \node[blk=nmorange, text width=2.6cm, right=1.15cm of stdp] (elig) {ίχνος\\επιλεξιμότητας\\$e_{ij}$, $\tau_e{=}200$\,ms};
+  \node[blk=nmorange, text width=2.6cm, right=1.15cm of stdp] (elig) {eligibility\\trace\\$e_{ij}$, $\tau_e{=}200$\,ms};
   \node[circle, draw=nmgray, thick, fill=white, minimum size=0.8cm, font=\large, right=0.7cm of elig] (mul) {$\times$};
   \node[blk=nmpurple, text width=3.4cm, above=0.8cm of mul] (rew) {3ος παράγοντας $r(t)$\\{\scriptsize TD error, καθολικός}};
-  \node[blk=nmred, text width=2.3cm, right=0.7cm of mul] (dw) {$\Delta w_{ij}$\\{\scriptsize + αγκύρωση, clip}};
+  \node[blk=nmred, text width=2.3cm, right=0.7cm of mul] (dw) {$\Delta w_{ij}$\\{\scriptsize + anchoring, clip}};
   \node[blk=nmgray, text width=2.6cm, below=0.9cm of dw] (w) {βάρος $w_{ij}$\\{\scriptsize (αγωγιμότητα $g_{ij}$)}};
   \draw[arr] (pre.east) -- (pre.east -| stdp.west);
   \draw[arr] (post.east) -- (post.east -| stdp.west);
@@ -240,50 +230,50 @@ dilemma}) με μια τοπική, φθηνή σε υλικό πράξη.
   \draw[arr] (rew) -- node[right, font=\scriptsize]{σπάνια} (mul);
   \draw[arr] (mul) -- (dw);
   \draw[arr] (dw) -- (w);
-  \draw[arr, dashed] (w.west) -| node[pos=0.25, below, font=\scriptsize]{επηρεάζει τους επόμενους παλμούς} (post.south);
+  \draw[arr, dashed] (w.west) -| node[pos=0.25, below, font=\scriptsize]{επηρεάζει τα επόμενα spikes} (post.south);
 \end{tikzpicture}
-\caption{Ο κανόνας τριών παραγόντων R-STDP. Οι δύο τοπικοί παράγοντες (pre/post) τρέφουν
-\emph{σε κάθε βήμα} ένα ίχνος επιλεξιμότητας ανά σύναψη· ο τρίτος, καθολικός παράγοντας αποφασίζει \emph{αν}
-και \emph{προς ποια κατεύθυνση} θα παγιωθεί. Σε ένα crossbar αυτό αντιστοιχεί σε έναν
-καταχωρητή επιλεξιμότητας ανά σύναψη και ένα μόνο καλώδιο εκπομπής. Πρωτότυπο σχήμα.}
+\caption{Ο three-factor κανόνας R-STDP. Οι δύο τοπικοί παράγοντες (pre/post) τροφοδοτούν σε κάθε
+βήμα ένα eligibility trace ανά σύναψη. Ο τρίτος, καθολικός παράγοντας καθορίζει αν και προς ποια
+κατεύθυνση το trace θα μετατραπεί σε αλλαγή βάρους. Σε ένα crossbar αυτό αντιστοιχεί σε έναν
+καταχωρητή eligibility ανά σύναψη και ένα κοινό καλώδιο εκπομπής. Πρωτότυπο σχήμα.}
 \label{fig:threefactor}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.46\linewidth]{fig_rstdp_demo.png}
-\caption{Επαλήθευση της υλοποίησης αναφοράς R-STDP (μοναδιαίος έλεγχος M0): το ίχνος
-επιλεξιμότητας συσσωρεύεται με κάθε ζεύγος παλμών και φθίνει· μόνο όταν φτάσει ανταμοιβή
-$r=1$ (διακεκομμένη) η συσσωρευμένη πληροφορία γίνεται μόνιμη αλλαγή βάρους. Από το αρχείο
-του έργου (\texttt{archive/M0\_scaffold}).}
+\caption{Επαλήθευση της υλοποίησης αναφοράς R-STDP (unit test του M0): το eligibility trace
+συσσωρεύεται με κάθε ζεύγος spikes και φθίνει. Μόνο όταν φτάσει reward $r=1$ (διακεκομμένη
+γραμμή) η συσσωρευμένη πληροφορία γίνεται μόνιμη αλλαγή βάρους. Από το αρχείο του έργου
+(\texttt{archive/M0\_scaffold}).}
 \label{fig:rstdp_demo}
 \end{figure}
 
-\subsection{e-prop: ίχνος από τη δυναμική του νευρώνα και ανατροφοδότηση ανά νευρώνα}
+\subsection{e-prop: eligibility trace από τη δυναμική του νευρώνα και feedback ανά νευρώνα}
 \label{sec:eprop}
-Το e-prop~\cite{bellec2020} είναι επίσης κανόνας τριών παραγόντων, αλλά διαφέρει σε δύο
-θεμελιώδη σημεία (Σχήμα~\ref{fig:eprop}). Πρώτον, το ίχνος επιλεξιμότητας δεν είναι
-συσχέτιση Hebb, αλλά μια online προσέγγιση της πραγματικής κλίσης BPTT, που προκύπτει από
-τη δυναμική μεμβράνης και προσαρμογής κάθε νευρώνα ALIF:
+Το e-prop~\cite{bellec2020} είναι επίσης three-factor κανόνας, αλλά διαφέρει σε δύο σημεία
+(Σχήμα~\ref{fig:eprop}). Πρώτον, το eligibility trace δεν είναι συσχέτιση Hebb αλλά online
+προσέγγιση της κλίσης BPTT, που προκύπτει από τη δυναμική μεμβράνης και κατωφλίου κάθε νευρώνα
+ALIF:
 \begin{align}
   h[t] &= h\!\left(V[t]-\vartheta[t]\right) \quad\text{(Εξ.~\ref{eq:surrogate})},\\
   \epsilon^{a}_{ij}[t] &= h[t-1]\,\bar z_j[t-1] + \left(\rho - h[t-1]\,\beta_a\right)\epsilon^{a}_{ij}[t-1],\\
   e_{ij}[t] &= h[t]\left(\bar z_j[t] - \beta_a\,\epsilon^{a}_{ij}[t]\right),
 \end{align}
-όπου $\bar z_j$ το χαμηλοπερατά φιλτραρισμένο προσυναπτικό σήμα. Δεύτερον, ο τρίτος
-παράγοντας είναι \emph{ανά νευρώνα}: στην έξοδο υπολογίζεται μια αντιθετική πίστωση τύπου
-REINFORCE (ο πληθυσμός της επιλεγμένης ενέργειας λαμβάνει $\delta_t$, οι υπόλοιποι
-$-\delta_t/(n_{\mathrm{pops}}-1)$), η οποία προβάλλεται προς τα πίσω μέσω των τρεχόντων
-βαρών (\eng{symmetric feedback}):
+όπου $\bar z_j$ το low-pass φιλτραρισμένο προσυναπτικό σήμα. Δεύτερον, ο τρίτος παράγοντας είναι
+διαφορετικός για κάθε νευρώνα. Στην έξοδο υπολογίζεται ένα contrastive credit τύπου REINFORCE (ο
+πληθυσμός της επιλεγμένης ενέργειας λαμβάνει $\delta_t$ και οι υπόλοιποι
+$-\delta_t/(n_{\mathrm{pops}}-1)$), το οποίο προβάλλεται προς τα πίσω μέσω των τρεχόντων βαρών
+(symmetric feedback):
 \begin{equation}
   \mathbf{L}^{(\ell)} = \mathbf{W}^{(\ell+1)\top}\mathbf{L}^{(\ell+1)}, \qquad
   \Delta\mathbf{W}^{(\ell)} = \eta\; \mathbf{L}^{(\ell)} \odot \mathbf{E}^{(\ell)} .
 \end{equation}
-\begin{honestbox}[Σημείωση εμβέλειας]
-Οι Bellec~κ.ά.\ παράγουν το e-prop για επιβλεπόμενη μάθηση ακολουθιών με γνωστό στόχο ανά
-βήμα. Εδώ το πρόβλημα είναι ενισχυτική μάθηση κλειστού βρόχου με μόνο ένα βαθμωτό TD
-error, οπότε το σήμα μάθησης ανά νευρώνα είναι η φυσική προσαρμογή για RL και όχι ισχυρισμός
-ακριβούς πιστότητας στο άρθρο. Η επισήμανση αυτή υπάρχει και στον κώδικα.
+\begin{honestbox}[Εύρος της υλοποίησης]
+Οι Bellec~κ.ά.\ διατυπώνουν το e-prop για supervised μάθηση ακολουθιών με γνωστό στόχο σε κάθε
+βήμα. Εδώ το πρόβλημα είναι reinforcement learning κλειστού βρόχου με μόνο ένα βαθμωτό TD error,
+οπότε το σήμα μάθησης ανά νευρώνα είναι προσαρμογή για RL και δεν ισχυριζόμαστε ακριβή πιστότητα
+ως προς το άρθρο. Η επισήμανση υπάρχει και στον κώδικα.
 \end{honestbox}
 
 \begin{figure}[t]
@@ -302,10 +292,10 @@ error, οπότε το σήμα μάθησης ανά νευρώνα είναι 
     \foreach \k in {1,...,4}{\foreach \m in {1,...,5}{\draw[syn] (a0\k) -- (a1\m);}}
     \foreach \k in {1,...,5}{\foreach \m in {1,...,5}{\draw[syn] (a1\k) -- (a2\m);}}
     \foreach \k in {1,...,5}{\foreach \m in {1,...,3}{\draw[syn] (a2\k) -- (a3\m);}}
-    \node[draw=nmorange, fill=nmorange!15, thick, rounded corners, font=\small] (r) at (2.0,2.35) {$r(t)$: \emph{ένα} βαθμωτό σήμα};
+    \node[draw=nmorange, fill=nmorange!15, thick, rounded corners, font=\small] (r) at (2.0,2.35) {$r(t)$: ένα βαθμωτό σήμα};
     \foreach \x in {0.67,2.02,3.37}{\draw[-{Stealth}, nmorange, thick, dashed] (r.south -| \x,0) -- (\x,1.45);}
     \node[font=\small\bfseries, nmorange] at (2.0,-2.15) {R-STDP: καθολική εκπομπή};
-    \node[font=\scriptsize, align=center, text=nmgray] at (2.0,-2.65) {ίχνος Hebb (pre × post) ανά σύναψη};
+    \node[font=\scriptsize, align=center, text=nmgray] at (2.0,-2.65) {Hebbian trace (pre × post) ανά σύναψη};
   \end{scope}
   % ---------- e-prop panel ----------
   \begin{scope}[xshift=7.4cm]
@@ -317,37 +307,37 @@ error, οπότε το σήμα μάθησης ανά νευρώνα είναι 
     \foreach \k in {1,...,4}{\foreach \m in {1,...,5}{\draw[syn] (b0\k) -- (b1\m);}}
     \foreach \k in {1,...,5}{\foreach \m in {1,...,5}{\draw[syn] (b1\k) -- (b2\m);}}
     \foreach \k in {1,...,5}{\foreach \m in {1,...,3}{\draw[syn] (b2\k) -- (b3\m);}}
-    \node[draw=nmpurple, fill=nmpurple!10, thick, rounded corners, font=\scriptsize, align=center] (err) at (5.75,0) {πίστωση εξόδου\\$+\delta_t$ / $-\tfrac{\delta_t}{n-1}$};
+    \node[draw=nmpurple, fill=nmpurple!10, thick, rounded corners, font=\scriptsize, align=center] (err) at (5.75,0) {credit εξόδου\\$+\delta_t$ / $-\tfrac{\delta_t}{n-1}$};
     \foreach \k in {1,2,3}{\draw[{Stealth}-, nmpurple, thick] (b3\k) -- (err.west);}
     \draw[-{Stealth}, nmpurple, very thick] (4.05,1.25) to[bend right=25] node[above, font=\scriptsize]{$\mathbf{W}_3^{\top}\mathbf{L}$} (2.75,1.75);
     \draw[-{Stealth}, nmpurple, very thick] (2.7,1.75) to[bend right=25] node[above, font=\scriptsize]{$\mathbf{W}_2^{\top}\mathbf{L}$} (1.4,1.75);
     \foreach \k in {1,...,5}{\node[font=\tiny, nmpurple, anchor=west] at ($(b2\k)+(0.18,0.1)$) {$L_{\k}$};}
     \node[font=\small\bfseries, nmpurple] at (2.4,-2.15) {e-prop: σήμα μάθησης ανά νευρώνα};
-    \node[font=\scriptsize, align=center, text=nmgray] at (2.4,-2.65) {ίχνος από τη δυναμική μεμβράνης/κατωφλίου (online BPTT)};
+    \node[font=\scriptsize, align=center, text=nmgray] at (2.4,-2.65) {trace από τη δυναμική μεμβράνης/κατωφλίου (online BPTT)};
   \end{scope}
 \end{tikzpicture}
-\caption{Ροή πίστωσης (\eng{credit assignment}): στην R-STDP ένα καθολικό βαθμωτό $r(t)$
-διαμορφώνει όλες τις συνάψεις εξίσου· στο e-prop κάθε νευρώνας λαμβάνει το δικό του
-σήμα μάθησης $L_j$, που προβάλλεται προς τα πίσω μέσω των βαρών. Και οι δύο έχουν το ίδιο
-σχήμα υλικού: καταχωρητής επιλεξιμότητας ανά σύναψη × τρίτος παράγοντας. Πρωτότυπο σχήμα.}
+\caption{Ροή του credit assignment: στην R-STDP ένα καθολικό βαθμωτό $r(t)$ διαμορφώνει όλες τις
+συνάψεις με τον ίδιο τρόπο· στο e-prop κάθε νευρώνας λαμβάνει το δικό του σήμα μάθησης $L_j$, που
+προβάλλεται προς τα πίσω μέσω των βαρών. Και οι δύο κανόνες έχουν το ίδιο σχήμα υλικού:
+καταχωρητής eligibility ανά σύναψη και τρίτος παράγοντας. Πρωτότυπο σχήμα.}
 \label{fig:eprop}
 \end{figure}
 
-\subsection{Memristors και η αναλογία της διάταξης crossbar}
+\subsection{Memristors και η αναλογία με τη διάταξη crossbar}
 \label{sec:memristor}
-Ο memristor~\cite{strukov2008} είναι παθητικό στοιχείο δύο ακροδεκτών του οποίου η αγωγιμότητα
+Ο memristor~\cite{strukov2008} είναι παθητικό στοιχείο δύο ακροδεκτών, του οποίου η αγωγιμότητα
 $g=1/R$ εξαρτάται από το ιστορικό του ρεύματος. Ένα απλό μοντέλο φραγμένης ενημέρωσης είναι
 \begin{equation}
   \frac{dg}{dt} = \alpha\,V(t)\,[g_{\max}-g]\,\mathbb{1}_{V>0} \;-\; \beta\,V(t)\,[g-g_{\min}]\,\mathbb{1}_{V<0},
   \label{eq:memristor}
 \end{equation}
-ενώ πιο ρεαλιστικά μοντέλα χρησιμοποιούν συναρτήσεις παραθύρου~\cite{biolek2009}. Σε μια
-διάταξη crossbar (Σχήμα~\ref{fig:crossbar}) οι τάσεις των γραμμών $V_i$ και οι αγωγιμότητες
-$g_{ij}$ παράγουν στις στήλες ρεύματα $I_j=\sum_i g_{ij}V_i$ (νόμοι Ohm και Kirchhoff): ένας
-πολλαπλασιασμός πίνακα-διανύσματος \emph{μέσα στη μνήμη}, όπου και η ενημέρωση βάρους είναι
-τοπική. Η εργασία είναι \emph{εμπνευσμένη} από memristors~\cite{shooshtari2025}: το FPGA
-αναπαράγει τη \emph{δομή} (διατήρηση κατάστασης, κορεσμός στα όρια, τοπικότητα ενημέρωσης),
-όχι τη φυσική της συσκευής.
+ενώ πιο ρεαλιστικά μοντέλα χρησιμοποιούν συναρτήσεις παραθύρου~\cite{biolek2009}. Σε μια διάταξη
+crossbar (Σχήμα~\ref{fig:crossbar}) οι τάσεις των γραμμών $V_i$ και οι αγωγιμότητες $g_{ij}$
+παράγουν στις στήλες ρεύματα $I_j=\sum_i g_{ij}V_i$ (νόμοι Ohm και Kirchhoff), δηλαδή έναν
+πολλαπλασιασμό πίνακα με διάνυσμα μέσα στη μνήμη, όπου και η ενημέρωση του βάρους είναι τοπική. Η
+εργασία είναι εμπνευσμένη από memristors~\cite{shooshtari2025}: το FPGA αναπαράγει τη δομή
+(διατήρηση κατάστασης, κορεσμός στα όρια, τοπικότητα της ενημέρωσης) και όχι τη φυσική της
+συσκευής.
 
 \begin{figure}[t]
 \centering
@@ -379,50 +369,50 @@ $g_{ij}$ παράγουν στις στήλες ρεύματα $I_j=\sum_i g_{ij
    \bottomrule
    \end{tabular}};
 \end{tikzpicture}}
-\caption{Αριστερά: διάταξη crossbar $4\times4$· κάθε κόμβος είναι μια αγωγιμότητα $g_{ij}$
-(= συναπτικό βάρος), οι γραμμές φέρουν προσυναπτικούς παλμούς ως τάσεις και οι στήλες
-αθροίζουν ρεύματα. Δεξιά: πώς αντιστοιχούν οι ιδιότητες του memristor στο μοντέλο λογισμικού
-και στην υλοποίηση FPGA. Πρωτότυπο σχήμα.}
+\caption{Αριστερά: διάταξη crossbar $4\times4$. Κάθε κόμβος είναι μια αγωγιμότητα $g_{ij}$
+(συναπτικό βάρος), οι γραμμές φέρουν τα προσυναπτικά spikes ως τάσεις και οι στήλες αθροίζουν
+ρεύματα. Δεξιά: αντιστοίχιση των ιδιοτήτων του memristor με το μοντέλο λογισμικού και την
+υλοποίηση FPGA. Πρωτότυπο σχήμα.}
 \label{fig:crossbar}
 \end{figure}
 
-\subsection{Ενισχυτική μάθηση: PPO και TD(\texorpdfstring{$\lambda$}{λ})}
-Η πολιτική βάδισης εκπαιδεύεται με \emph{Proximal Policy Optimization} (PPO)~\cite{schulman2017},
-που μεγιστοποιεί τον αποκομμένο αντικαταστάτη στόχο
+\subsection{Reinforcement learning: PPO και TD(\texorpdfstring{$\lambda$}{λ})}
+Η πολιτική βάδισης εκπαιδεύεται με Proximal Policy Optimization (PPO)~\cite{schulman2017}, που
+μεγιστοποιεί τον clipped surrogate στόχο
 \begin{equation}
   L^{\mathrm{CLIP}}(\theta) = \mathbb{E}_t\!\left[\min\!\big(\varrho_t(\theta)\hat A_t,\;
   \mathrm{clip}(\varrho_t(\theta),1-\varepsilon,1+\varepsilon)\hat A_t\big)\right],
   \qquad \varrho_t=\frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{\mathrm{old}}}(a_t|s_t)} .
 \end{equation}
-Ο online-MLP ελεγκτής αναφοράς είναι actor--critic με ίχνη επιλεξιμότητας TD($\lambda$),
-$\lambda=0.9$:
+Ο online MLP baseline είναι actor--critic με eligibility traces TD($\lambda$), $\lambda=0.9$:
 \begin{equation}
   \delta_t = r_t + \gamma V(s_{t+1}) - V(s_t), \qquad
   \mathbf z \leftarrow \gamma\lambda\,\mathbf z + \nabla_\theta\log\pi_\theta(a_t|s_t), \qquad
   \theta \leftarrow \theta + \alpha\,\delta_t\,\mathbf z .
 \end{equation}
-Η επιλογή είναι σκόπιμη: όπως η R-STDP, συσσωρεύει ένα ίχνος ανά παράμετρο και το παγιώνει
-με ένα σήμα ανταμοιβής· οι δύο προσαρμοστικοί ελεγκτές διαφέρουν μόνο στο υπόστρωμα
-(κλίσεις έναντι τοπικής πλαστικότητας). Για $\lambda=0$ ανακτάται ο απλός ελεγκτής ενός βήματος.
+Η επιλογή είναι σκόπιμη: όπως η R-STDP, ο ελεγκτής αυτός συσσωρεύει ένα trace ανά παράμετρο και
+το μετατρέπει σε ενημέρωση με ένα σήμα reward, οπότε οι δύο προσαρμοστικοί ελεγκτές διαφέρουν μόνο
+στο υπόστρωμα (gradients έναντι τοπικής πλαστικότητας). Για $\lambda=0$ προκύπτει ο απλός
+ελεγκτής ενός βήματος.
 
-\subsection{Μάθηση από μίμηση, μετατόπιση συμμεταβλητών και DAgger}
-Οι ελεγκτές πλοήγησης προεκπαιδεύονται με μίμηση ενός προνομιούχου δασκάλου A*
-(\eng{behaviour cloning}, BC). Το BC πάσχει από \emph{μετατόπιση συμμεταβλητών}
-(\eng{covariate shift}): μικρά λάθη οδηγούν τον μαθητή σε καταστάσεις που ο δάσκαλος δεν
-επισκέφθηκε ποτέ. Στην εργασία αυτό φάνηκε δραματικά: 86\% ακρίβεια ανά βήμα εκτός γραμμής,
-αλλά μόλις 23\% επιτυχία σε κλειστό βρόχο. Η λύση είναι ο αλγόριθμος DAgger (\eng{Dataset
-Aggregation}): ο \emph{μαθητής} οδηγεί, ο \emph{δάσκαλος} επισημαίνει τις καταστάσεις που
-επισκέπτεται, τα δεδομένα συσσωρεύονται και ο μαθητής επανεκπαιδεύεται. Η ίδια συνταγή
-χρησιμοποιήθηκε αργότερα για την \emph{απόσταξη} (\eng{distillation}) μιας πολιτικής βάδισης
-MLP σε δίκτυο παλμών (§\ref{sec:impl_ltrack}).
+\subsection{Imitation learning, covariate shift και DAgger}
+Οι ελεγκτές πλοήγησης προεκπαιδεύονται με μίμηση ενός δασκάλου A* με προνομιακή πληροφορία
+(behaviour cloning, BC). Το BC πάσχει από covariate shift: μικρά λάθη οδηγούν τον μαθητή σε
+καταστάσεις που ο δάσκαλος δεν επισκέφθηκε ποτέ. Στην εργασία η διαφορά ήταν μεγάλη: 86\%
+ακρίβεια ανά βήμα εκτός γραμμής, αλλά μόλις 23\% επιτυχία σε κλειστό βρόχο. Η λύση είναι ο
+αλγόριθμος DAgger (Dataset Aggregation): ο μαθητής οδηγεί, ο δάσκαλος επισημαίνει τις καταστάσεις
+που επισκέπτεται ο μαθητής, τα δεδομένα συσσωρεύονται και ο μαθητής επανεκπαιδεύεται. Η ίδια
+προσέγγιση χρησιμοποιήθηκε αργότερα για το distillation μιας πολιτικής βάδισης MLP σε spiking
+δίκτυο (§\ref{sec:impl_ltrack}).
 
 \subsection{Μοντέλο ενέργειας 45\,nm}
 \label{sec:energy_model}
-Η ενέργεια εκτιμάται με το ευρέως χρησιμοποιούμενο μοντέλο κόστους ανά πράξη σε ψηφιακό
-CMOS 45\,nm~\cite{horowitz2014}, με τη μεθοδολογία των Zhao~κ.ά.~\cite{zhao2025tta}:
-$E_{\mathrm{AC}}=0.9$\,pJ, $E_{\mathrm{MUL}}=3.7$\,pJ, $E_{\mathrm{MAC}}=4.6$\,pJ. Για ένα
-MLP, $E=N_{\mathrm{MAC}}\,E_{\mathrm{MAC}}$. Για ένα SNN με ρυθμούς πυροδότησης $f_\ell$ που
-\emph{μετρώνται σε πραγματικές εκτελέσεις κλειστού βρόχου},
+Η ενέργεια εκτιμάται με το ευρέως χρησιμοποιούμενο μοντέλο κόστους ανά πράξη σε ψηφιακό CMOS
+45\,nm~\cite{horowitz2014}, με τη μεθοδολογία των Zhao~κ.ά.~\cite{zhao2025tta}:
+$E_{\mathrm{AC}}=0.9$\,pJ, $E_{\mathrm{MUL}}=3.7$\,pJ, $E_{\mathrm{MAC}}=4.6$\,pJ. Οι τιμές
+αντιστοιχούν σε αριθμητική κινητής υποδιαστολής 32 bit (fp32) και χρησιμοποιούνται και για τα δύο
+δίκτυα. Για ένα MLP, $E=N_{\mathrm{MAC}}\,E_{\mathrm{MAC}}$. Για ένα SNN με firing rates $f_\ell$
+που μετρώνται σε πραγματικές εκτελέσεις κλειστού βρόχου,
 \begin{equation}
   \mathrm{SynOps} = \sum_{\ell} n^{\mathrm{in}}_\ell\, n^{\mathrm{out}}_\ell\, f^{\mathrm{pre}}_\ell\, T, \qquad
   E_{\mathrm{SNN}} = \underbrace{\mathrm{SynOps}\cdot E_{\mathrm{AC}}}_{\text{συνάψεις}}
@@ -431,31 +421,33 @@ MLP, $E=N_{\mathrm{MAC}}\,E_{\mathrm{MAC}}$. Για ένα SNN με ρυθμού
    \;+\; \underbrace{E_{\mathrm{learn}}}_{\text{μάθηση}} .
   \label{eq:energy}
 \end{equation}
-Η συνήθης βιβλιογραφία αναφέρει μόνο τον πρώτο όρο. Η εργασία προσθέτει σκόπιμα τους
-υπόλοιπους τρεις, επειδή το απλό μοντέλο ευνοεί τα SNN, και ορίζει επιπλέον την
-\emph{ενέργεια ανά επιτυχημένη πλοήγηση},
+Η βιβλιογραφία αναφέρει συνήθως μόνο τον πρώτο όρο. Εδώ προστίθενται και οι άλλοι τρεις, επειδή
+το απλό μοντέλο ευνοεί τα SNN. Ορίζεται επίσης η ενέργεια ανά επιτυχημένη πλοήγηση,
 \begin{equation}
   E_{\mathrm{succ}} = \frac{E_{\mathrm{dec}}\times \bar N_{\mathrm{dec/ep}}}{\text{ποσοστό επιτυχίας}},
   \label{eq:esucc}
 \end{equation}
-γιατί ένας ελεγκτής που είναι φθηνός αλλά αποτυγχάνει δεν είναι αποδοτικός.
+γιατί ένας ελεγκτής με χαμηλό κόστος ανά απόφαση που αποτυγχάνει συχνά δεν είναι αποδοτικός ως
+προς την εργασία. Οι εκτιμήσεις αφορούν μόνο τον υπολογισμό του ελεγκτή και όχι τους κινητήρες ή
+τους αισθητήρες του ρομπότ.
 
 \subsection{Στατιστική: Welch, Holm--Bonferroni, Wilson}
 \label{sec:stats}
-Η μονάδα ανάλυσης είναι ο \emph{σπόρος}: για κάθε ελεγκτή και σπόρο μετράται το ποσοστό
-επιτυχίας σε 30 επεισόδια. Δύο ελεγκτές συγκρίνονται με το τεστ $t$ του Welch, που δεν
-υποθέτει ίσες διασπορές:
+Η μονάδα ανάλυσης είναι το seed: για κάθε ελεγκτή και seed μετράται το ποσοστό επιτυχίας σε 30
+επεισόδια. Τα seeds είναι seeds αξιολόγησης (διάταξη περιβάλλοντος και τυχαιότητα του ελεγκτή)
+και όχι ανεξάρτητες εκπαιδεύσεις δικτύου (βλ.\ §\ref{sec:validity}). Δύο ελεγκτές συγκρίνονται με
+το t-test του Welch, που δεν υποθέτει ίσες διασπορές:
 \begin{equation}
   t = \frac{\bar x_1-\bar x_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}, \qquad
   \nu \approx \frac{\left(s_1^2/n_1+s_2^2/n_2\right)^2}{\frac{(s_1^2/n_1)^2}{n_1-1}+\frac{(s_2^2/n_2)^2}{n_2-1}} .
 \end{equation}
-Επειδή σε κάθε πείραμα γίνονται $m$ συγκρίσεις, οι τιμές $p$ διορθώνονται με τη διαδοχική
-μέθοδο Holm--Bonferroni: αν $p_{(1)}\le\dots\le p_{(m)}$,
+Επειδή σε κάθε πείραμα γίνονται $m$ συγκρίσεις, οι τιμές $p$ διορθώνονται με τη διαδοχική μέθοδο
+Holm--Bonferroni: αν $p_{(1)}\le\dots\le p_{(m)}$,
 \begin{equation}
   \tilde p_{(i)} = \max_{j\le i}\;\min\!\big(1,\,(m-j+1)\,p_{(j)}\big),
 \end{equation}
-και σημαντικό θεωρείται ένα αποτέλεσμα με $\tilde p<0.05$. Για το συνολικό ποσοστό
-επιτυχίας ενός μεμονωμένου ελεγκτή αναφέρεται το διάστημα εμπιστοσύνης Wilson 95\%,
+και ένα αποτέλεσμα θεωρείται σημαντικό όταν $\tilde p<0.05$. Για το συνολικό ποσοστό επιτυχίας
+ενός μεμονωμένου ελεγκτή αναφέρεται το διάστημα εμπιστοσύνης Wilson 95\%,
 \begin{equation}
   \frac{\hat p + \frac{z^2}{2n} \pm z\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}}{1+\frac{z^2}{n}}, \qquad z=1.96 .
 \end{equation}

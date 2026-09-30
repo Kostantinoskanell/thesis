@@ -175,7 +175,7 @@ def anim_alif(p, u, dur, seg):
     ax.set_xlabel("χρόνος (ms)"); ax.set_ylabel("v")
     ax.legend(loc="lower right", frameon=True, facecolor="#0c1018", edgecolor="#30363d", fontsize=24)
     ax.set_yticks(np.arange(0, top * 0.95, 0.5))
-    ax.text(len(vs) * 0.995, top * 1.06, "παλμοί", ha="right", va="center", fontsize=22, color="white")
+    ax.text(len(vs) * 0.995, top * 1.06, "spikes", ha="right", va="center", fontsize=22, color="white")
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     return fig_to_img(fig)
@@ -221,7 +221,7 @@ def anim_encoding(p, u, dur, seg):
         ts = ts[ts <= p]
         ax2.scatter(ts, np.full_like(ts, i), marker="|", s=380, linewidths=3.2, color="#58a6ff")
     ax2.set_xlim(0, 1); ax2.set_ylim(-0.6, 7.6); ax2.set_yticks([]); ax2.set_xticks([])
-    ax2.set_xlabel("παλμοί (rate coding): πιο κοντά → πιο συχνά")
+    ax2.set_xlabel("spikes (rate coding): πιο κοντά → πιο συχνά")
     for ax in (ax1, ax2):
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
@@ -465,7 +465,7 @@ def card_text(key):
         text_center(d, 160, "10 × 30", font(FONT_B, 190), (88, 166, 255))
         text_center(d, 385, "seeds × επεισόδια ανά σύγκριση", font(FONT_B, 58))
         text_center(d, 480, "διόρθωση Holm–Bonferroni για πολλαπλές συγκρίσεις", font(FONT_R, 50), (200, 208, 216))
-        text_center(d, 560, "τα ψευδώς θετικά εντοπίστηκαν και διορθώθηκαν πριν τα πιστέψουμε", font(FONT_R, 42), (139, 148, 158))
+        text_center(d, 560, "ψευδώς θετικά αποτελέσματα εντοπίστηκαν και διορθώθηκαν", font(FONT_R, 42), (139, 148, 158))
     return c
 
 
@@ -594,7 +594,7 @@ def render_title(seg, u, dur, p):
         w_ = dl.textlength(txt, font=ft)
         dl.text(((W - w_) / 2, y + 20 * (1 - a)), txt, font=ft, fill=(255, 255, 255, int(255 * a)))
     fs = font(FONT_R, 44)
-    txt = "Spiking νευρωνικά δίκτυα και online μάθηση στο τετράποδο Unitree Go2"
+    txt = "Spiking neural networks και online learning στο τετράποδο Unitree Go2"
     w_ = dl.textlength(txt, font=fs)
     dl.text(((W - w_) / 2, 470), txt, font=fs, fill=(88, 166, 255, int(255 * a3)))
     fn_ = font(FONT_R, 38)
@@ -623,7 +623,7 @@ def render_fail_title(seg, u, dur, p):
 def render_end(seg, u, dur, p):
     c = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(c)
-    text_center(d, 250, "Όλη η δουλειά, ανοιχτά:", font(FONT_R, 56), (200, 208, 216))
+    text_center(d, 250, "Κώδικας και αποτελέσματα:", font(FONT_R, 56), (200, 208, 216))
     text_center(d, 340, "kostantinoskanell.github.io/thesis", font(FONT_B, 92), (88, 166, 255))
     text_center(d, 520, "Κωνσταντίνος Κανελλόπουλος", font(FONT_B, 64), (255, 255, 255))
     text_center(d, 610, "ΗΜΤΥ, Πανεπιστήμιο Πατρών  ·  Διαγωνισμός ΤΝ AI-Hub 2026", font(FONT_R, 44), (139, 148, 158))
@@ -649,14 +649,14 @@ def build_timeline():
     b = add(b, 2, render=render_fail_title, **F)
     b = add(b, 4, render=render_clip, src=HI("crouch"), range=(0, 60), kind="fail",
             cap="Τοπικό βέλτιστο: αντί να περπατήσει, «σωριάζεται»", **F)
-    b = add(b, 4, render=render_anim, fn=anim_alif, kind="arch", cap="Νευρώνας ALIF: το κατώφλι ανεβαίνει μετά από κάθε παλμό", **F)
+    b = add(b, 4, render=render_anim, fn=anim_alif, kind="arch", cap="Νευρώνας ALIF: το κατώφλι ανεβαίνει μετά από κάθε spike", **F)
     b = add(b, 2, render=render_clip, src=A("M5_full_comparison", "tm-norm_snn.gif"), range=(70, 100), kind="fail",
             cap="TM-NORM: σύγκρουση με εμπόδιο", **F)
-    b = add(b, 2, render=render_anim, fn=anim_raster, kind="arch", cap="Η πληροφορία ταξιδεύει ως παλμοί (spikes)", **F)
-    b = add(b, 4, render=render_anim, fn=anim_encoding, kind="arch", cap="Κωδικοποίηση LiDAR σε παλμούς", **F)
+    b = add(b, 2, render=render_anim, fn=anim_raster, kind="arch", cap="Η πληροφορία μεταφέρεται ως spikes", **F)
+    b = add(b, 4, render=render_anim, fn=anim_encoding, kind="arch", cap="Κωδικοποίηση LiDAR σε spikes", **F)
     b = add(b, 4, render=render_clip, src=A("M5_full_comparison", "r-stdp_snn.gif"), range=(70, 144), kind="fail",
             cap="R-STDP με νεκρές δέσμες LiDAR: κολλάει στον τοίχο", **F)
-    b = add(b, 2, render=render_anim, fn=anim_stdp, kind="arch", cap="STDP: ο χρονισμός των παλμών αλλάζει τις συνάψεις", **F)
+    b = add(b, 2, render=render_anim, fn=anim_stdp, kind="arch", cap="STDP: ο χρονισμός των spikes αλλάζει τις συνάψεις", **F)
     b = add(b, 2, render=render_clip, src=A("M4b_terrain_walk_compare", "snn_frozen_ice.gif"), range=(20, 46), kind="fail",
             cap="Frozen SNN: αποτυχία στον πάγο", **F)
     b = add(b, 4, render=render_anim, fn=anim_threefactor, kind="arch", cap="R-STDP: ίχνος επιλεξιμότητας × ανταμοιβή", **F)
@@ -671,7 +671,7 @@ def build_timeline():
     b = add(b, 4, render=render_static, fn=chart_severity, kind="fail",
             cap="Σάρωση σοβαρότητας: το ίδιο σε κάθε ένταση της μετατόπισης", **F)
     b = add(b, 4, render=render_static, fn=chart_shift, kind="fail",
-            cap="Η τίμια απάντηση: καμία σημαντική νίκη σε 6 τύπους μετατόπισης", **F)
+            cap="Αποτέλεσμα: καμία σημαντική νίκη σε 6 τύπους μετατόπισης", **F)
     montage_f = [(HI("crouch"), (40, 55)), (A("M5_full_comparison", "tm-norm_snn.gif"), (90, 100)),
                  (A("M5_full_comparison", "r-stdp_snn.gif"), (130, 144)), (A("M4b_terrain_walk_compare", "snn_frozen_ice.gif"), (40, 46)),
                  (NEW("purestdp_collision.npz"), (170, 184)), (A("custom_map_demo", "custom_map_frozen_mlp.gif"), (75, 85)),
@@ -715,7 +715,7 @@ def build_timeline():
     b = add(b, 8, render=render_static, fn=lambda: card_text("eprop"), kind="res",
             cap="e-prop υλοποιημένο από το μηδέν, ελεγμένο αριθμητικά", **S)
     b = add(b, 8, render=render_static, fn=lambda: card_text("rigor"), kind="res",
-            cap="Αυστηρή μεθοδολογία: κάθε ισχυρισμός ελέγχεται", **S)
+            cap="Μεθοδολογία: 10 seeds × 30 επεισόδια, διόρθωση Holm", **S)
     montage_s = [(HI("dagger_v3"), (100, 123)), (NEW("frozensnn_reached_hires.npz"), (216, 239)),
                  (A("M4b_terrain_walk_compare", "snn_rstdp_sand.gif"), (102, 125)), (A("D3a_policy_export_windows", "walk_windows.gif"), (60, 73)),
                  (A("D3_go2_nav_env", "nav_episode.gif"), (120, 142)), (HI("sparse_t5_v3"), (100, 123)),
