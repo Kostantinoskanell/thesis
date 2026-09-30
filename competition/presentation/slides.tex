@@ -39,22 +39,23 @@
 \graphicspath{{figures/}}
 
 % ---- palette -------------------------------------------------------
-\definecolor{pblue}{HTML}{1950A0}
-\definecolor{pgreen}{HTML}{0F9D6B}
-\definecolor{porange}{HTML}{D9720B}
-\definecolor{ppurple}{HTML}{7C3AED}
-\definecolor{pnavy}{HTML}{0B1D3F}
-\definecolor{ptext}{HTML}{1F2937}
-\definecolor{pgray}{HTML}{6B7280}
-\definecolor{plight}{HTML}{EEF3FA}
-\definecolor{pline}{HTML}{D6DEEA}
+\definecolor{pbg}{HTML}{0A1224}
+\definecolor{pblue}{HTML}{5B9BFF}
+\definecolor{pgreen}{HTML}{2DD4A0}
+\definecolor{porange}{HTML}{FB923C}
+\definecolor{ppurple}{HTML}{A78BFA}
+\definecolor{pnavy}{HTML}{F1F5F9}
+\definecolor{ptext}{HTML}{E5E7EB}
+\definecolor{pgray}{HTML}{9CA3AF}
+\definecolor{plight}{HTML}{131F3A}
+\definecolor{pline}{HTML}{2A3958}
 \definecolor{psky}{HTML}{8FB4EA}
 
-\setbeamercolor{normal text}{fg=ptext,bg=white}
+\setbeamercolor{normal text}{fg=ptext,bg=pbg}
 \setbeamercolor{alerted text}{fg=porange}
-\setbeamercolor{frametitle}{fg=pnavy,bg=white}
-\setbeamercolor{progress bar}{fg=pblue,bg=plight}
-\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=pnavy,bg=pbg}
+\setbeamercolor{progress bar}{fg=pblue,bg=pline}
+\setbeamercolor{background canvas}{bg=pbg}
 \setbeamercolor{page number in head/foot}{fg=pgray}
 \setbeamerfont{frametitle}{family=\headfont,size=\Large}
 \setbeamerfont{page number in head/foot}{size=\scriptsize}
@@ -71,7 +72,7 @@
 \tikzset{
   card/.style={rounded corners=6pt, fill=plight, draw=none},
   pill/.style={rounded corners=8pt, inner xsep=6pt, inner ysep=3pt, font=\scriptsize},
-  box/.style={rounded corners=5pt, draw=#1, line width=1pt, fill=white, align=center,
+  box/.style={rounded corners=5pt, draw=#1, line width=1pt, fill=plight, align=center,
               font=\footnotesize, inner sep=4pt},
   arr/.style={-{Stealth[length=2.4mm]}, line width=1.2pt, color=#1},
   arr/.default=pblue,
@@ -110,7 +111,7 @@
   major tick length=0pt,
   xlabel={nJ ανά απόφαση (μοντέλο 45 nm)}, xlabel style={font=\scriptsize, text=pgray},
   xmajorgrids, grid style={pline},
-  legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, font=\scriptsize,
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none, fill=none, text=ptext, font=\scriptsize,
                 /tikz/every even column/.append style={column sep=6pt}},
   legend cell align=left,
 ]
@@ -180,41 +181,46 @@
 % ---------------------------------------------------------------- 1
 \begin{frame}[plain]
 \begin{canvas}
-  \fill[pblue] (0,0) rectangle (0.45,9);
-  \node[anchor=north west, text=pblue, font=\headfont\footnotesize] at (1.4,8.3)
-    {Διαγωνισμός Τεχνητής Νοημοσύνης AI-Hub 2026 · Πανεπιστήμιο Πατρών};
-  \node[anchor=north west, text=pnavy, align=left, font=\headfont\fontsize{23}{29}\selectfont,
-        text width=13.6cm] at (1.4,7.5)
+  \fill[pbg] (0,0) rectangle (16,9);
+  \node[anchor=south east, inner sep=0] at (16,0)
+    {\includegraphics[height=9cm,trim=324bp 0 284bp 0,clip]{hero_walk}};
+  \fill[pbg, path fading=east] (7.6,0) rectangle (10.0,9);
+  \fill[pblue] (0,0) rectangle (0.3,9);
+  \node[anchor=north west, text=pblue, font=\headfont\footnotesize, text width=7.4cm, align=left] at (1.0,8.5)
+    {Διαγωνισμός Τεχνητής Νοημοσύνης AI-Hub 2026\\ Πανεπιστήμιο Πατρών};
+  \node[anchor=north west, text=pnavy, align=left, font=\headfont\fontsize{18}{22}\selectfont,
+        text width=7.3cm] at (1.0,7.6)
     {Νευρομορφικός έλεγχος τετράποδου ρομπότ με spiking neural networks και online learning};
-  \node[anchor=north west, text=pgray, font=\itshape\normalsize] at (1.4,3.7)
+  \node[anchor=north west, text=pgray, font=\itshape\small, text width=7.3cm, align=left] at (1.0,3.25)
     {\foreignlanguage{english}{Memristor-Inspired Neuromorphic Control for Robotics}};
-  \node[anchor=north west, text=ptext, font=\large\bfseries] at (1.4,2.8) {Κωνσταντίνος Κανελλόπουλος};
-  \node[anchor=north west, text=pgray, align=left, font=\normalsize] at (1.4,2.2)
-    {Τμήμα Ηλεκτρολόγων Μηχανικών και Τεχνολογίας Υπολογιστών\\
-     Πανεπιστήμιο Πατρών · Διπλωματική εργασία};
+  \node[anchor=north west, text=ptext, font=\large\bfseries] at (1.0,1.95) {Κωνσταντίνος Κανελλόπουλος};
+  \node[anchor=north west, text=pgray, align=left, font=\small, text width=7.3cm] at (1.0,1.4)
+    {Τμήμα Ηλεκτρολόγων Μηχανικών και Τεχνολογίας Υπολογιστών, Πανεπιστήμιο Πατρών};
 \end{canvas}
 \end{frame}
 
 % ---------------------------------------------------------------- 2
 \begin{frame}[t]{Κίνητρο και ερωτήματα}
-\footnotesize\raggedright
+\small\raggedright
 \begin{columns}[T]
-\begin{column}{0.60\textwidth}
-\begin{itemize}\setlength{\itemsep}{1pt}
-  \item Οι ελεγκτές ρομπότ βασίζονται συνήθως σε πυκνά νευρωνικά δίκτυα (MLP) που εκτελούν όλες τις πράξεις σε κάθε απόφαση.
-  \item Τα spiking neural networks (SNN) κάνουν συναπτικές πράξεις μόνο όταν φτάνει spike. Οι κανόνες μάθησής τους είναι τοπικοί, άρα υλοποιήσιμοι σε hardware (FPGA, memristor crossbar).
-  \item Μετά την εκπαίδευση το περιβάλλον μπορεί να αλλάξει (distribution shift): έδαφος, αισθητήρες, στόχος.
+\begin{column}{0.56\textwidth}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item Οι ελεγκτές ρομπότ είναι συνήθως πυκνά MLP: όλες οι πράξεις, σε κάθε απόφαση.
+  \item Τα spiking neural networks (SNN) κάνουν πράξεις μόνο όταν φτάνει spike και μαθαίνουν με τοπικούς κανόνες.
+  \item Μετά την εκπαίδευση το περιβάλλον αλλάζει (distribution shift).
 \end{itemize}
-\vspace{1pt}
-\textbf{Ερωτήματα της εργασίας}
-\begin{enumerate}\setlength{\itemsep}{1pt}
-  \item Πόσο λιγότερο υπολογισμό χρειάζεται ένα SNN από ένα MLP;
-  \item Βοηθά η online plasticity (R-STDP, e-prop) στην ανάκαμψη μετά από distribution shift;
-  \item Μπορεί ένα SNN να ελέγξει το βάδισμα τετράποδου;
+\vspace{6pt}
+\textbf{\color{pblue}Ερωτήματα}
+\begin{enumerate}\setlength{\itemsep}{3pt}
+  \item Πόση ενέργεια υπολογισμού γλιτώνει ένα SNN;
+  \item Βοηθά η online plasticity μετά από shift;
+  \item Μπορεί ένα SNN να ελέγξει τετράποδο;
 \end{enumerate}
 \end{column}
-\begin{column}{0.36\textwidth}
-\textbf{Τάξη μεγέθους της ενέργειας}\\[3pt]
+\begin{column}{0.40\textwidth}
+\centering
+\includegraphics[width=0.78\textwidth]{nav_goal}\\[4pt]
+\footnotesize
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Πλοήγηση & ανά απόφαση & στα 25 Hz \\
@@ -222,35 +228,42 @@
 Frozen MLP & 1,32 µJ & ≈ 33 µW \\
 Frozen SNN & 0,55 µJ & ≈ 14 µW \\
 \bottomrule
-\end{tabular}
-\vspace{6pt}
-
-Οι τιμές αφορούν μόνο τον υπολογισμό του ελεγκτή (αναλυτικό μοντέλο). Οι κινητήρες ενός ρομπότ όπως το Go2 καταναλώνουν κατά τάξεις μεγέθους περισσότερη ισχύ, άρα η διαφορά δεν αλλάζει ουσιαστικά τη διάρκεια της μπαταρίας.
+\end{tabular}\\[3pt]
+\figcap{Μόνο ο υπολογισμός του ελεγκτή. Οι κινητήρες του Go2 καταναλώνουν πολύ περισσότερο, άρα η μπαταρία δεν επηρεάζεται.}
 \end{column}
 \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------- 3
-\begin{frame}[t]{Spiking neural networks και αναλογία με memristors}
-\footnotesize\raggedright
+\begin{frame}[t]{Spiking νευρώνες και αναλογία με memristors}
+\small\raggedright
 \begin{columns}[T]
-\begin{column}{0.52\textwidth}
-\textbf{Spiking neural networks}
-\begin{itemize}\setlength{\itemsep}{2pt}
-  \item Ο νευρώνας (LIF) ολοκληρώνει την είσοδο σε ένα membrane potential και εκπέμπει spike όταν αυτό περάσει ένα κατώφλι.
-  \item Στον SNN πλοήγησης το firing rate είναι περίπου 1,5\%, οπότε οι περισσότερες συνάψεις δεν κάνουν πράξη σε κάθε βήμα.
-  \item Βιβλιογραφία: TrueNorth (Merolla et al., 2014), 1 εκατ. νευρώνες στα 70 mW. PopSAN (Tang et al., 2020), spiking actor με population coding, με αναφερόμενη ενέργεια περίπου 140× χαμηλότερη από GPU σε Loihi.
-\end{itemize}
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw[pgray, line width=0.6pt] (0,0) -- (3.4,0);
+  \draw[pgray, line width=0.6pt] (0,0) -- (0,2.8);
+  \draw[porange, dashed, line width=0.9pt] (0,1.7) -- (3.4,1.7);
+  \node[font=\scriptsize, text=porange, anchor=south west, inner sep=1pt] at (0.03,1.73) {κατώφλι};
+  \draw[pblue, line width=1.4pt] (0,0.1) .. controls (0.35,1.0) and (0.55,1.5) .. (0.7,1.7) -- (0.7,0.1)
+    .. controls (1.0,0.9) and (1.3,1.3) .. (1.4,1.35) .. controls (1.55,1.4) and (1.7,1.5) .. (1.85,1.7) -- (1.85,0.1)
+    .. controls (2.2,1.0) and (2.4,1.5) .. (2.55,1.7) -- (2.55,0.1) -- (2.9,0.6);
+  \foreach \x in {0.7,1.85,2.55}{\draw[pgreen, line width=1.8pt] (\x,1.95) -- (\x,2.55);}
+  \node[font=\scriptsize, text=pgray, anchor=north] at (1.7,-0.05) {χρόνος};
+  \node[font=\scriptsize, text=pgray, rotate=90, anchor=south] at (-0.05,1.0) {membrane potential};
+\end{tikzpicture}\\[2pt]
+\figcap{LIF νευρώνας: κάθε φορά που το membrane potential περνά το κατώφλι εκπέμπεται spike.}
 \end{column}
-\begin{column}{0.45\textwidth}
-\textbf{Αναλογία με memristor}
-\begin{itemize}\setlength{\itemsep}{2pt}
-  \item Στο memristor η αγωγιμότητα $g \in [g_{\min}, g_{\max}]$ παίζει τον ρόλο του συναπτικού βάρους και ενημερώνεται τοπικά.
-  \item Ο FPGA co-processor (επόμενο βήμα) αναπαράγει τη \emph{δομή} (διατήρηση κατάστασης, κορεσμός, τοπική ενημέρωση), όχι τη φυσική της διάταξης.
+\begin{column}{0.60\textwidth}
+\begin{itemize}\setlength{\itemsep}{4pt}
+  \item Η πληροφορία μεταφέρεται με spikes. Στον SNN πλοήγησης το firing rate είναι περίπου 1,5\%.
+  \item Memristor: η αγωγιμότητα $g \in [g_{\min}, g_{\max}]$ παίζει τον ρόλο του συναπτικού βάρους και ενημερώνεται τοπικά.
+  \item Ο FPGA co-processor (επόμενο βήμα) αναπαράγει τη δομή αυτή, όχι τη φυσική της διάταξης.
+  \item Βιβλιογραφία: TrueNorth (2014), PopSAN (2020).
 \end{itemize}
-\vspace{3pt}
-\textbf{Πού χρησιμοποιούνται εδώ}\\
-Navigator: SNN με LIF/ALIF νευρώνες και rate coding. Πολιτική βάδισης: PopSAN spiking actor με population coding.
+\vspace{4pt}
+\textbf{\color{pblue}Πού χρησιμοποιούνται}\\
+Navigator: SNN (LIF/ALIF, rate coding). Πολιτική βάδισης: PopSAN actor (population coding).
 \end{column}
 \end{columns}
 \end{frame}
@@ -268,9 +281,9 @@ Navigator: SNN με LIF/ALIF νευρώνες και rate coding. Πολιτικ
     {εντολή\\ ταχύτητας};
   \node[box=porange, line width=1.6pt, text width=2.9cm, minimum height=2.1cm] (loco) at (13.5,6.0)
     {\textbf{\color{porange}Πολιτική βάδισης}\\ MLP ή spiking\\ PopSAN actor};
-  \node[box=pnavy, fill=pnavy, text=white, text width=2.6cm] (go2) at (13.5,2.75)
+  \node[box=pblue!45!black, fill=pblue!45!black, text=white, text width=2.6cm] (go2) at (13.5,2.75)
     {\textbf{Go2 σε MuJoCo}\\ πλήρης δυναμική};
-  \node[box=porange, fill=porange!10, text width=3.0cm] (env) at (2.1,2.75)
+  \node[box=porange, fill=porange!14!pbg, text width=3.0cm] (env) at (2.1,2.75)
     {\textbf{\color{porange}Περιβάλλον + distribution shift}\\ στη μέση του επεισοδίου};
   \draw[arr] (sens) -- (enc);
   \draw[arr] (enc) -- (nav);
@@ -281,7 +294,7 @@ Navigator: SNN με LIF/ALIF νευρώνες και rate coding. Πολιτικ
   \draw[arr=pgray] (env) -- (sens);
   \node[pill, fill=pgreen, text=white, font=\scriptsize\bfseries] at (7.45,4.55) {R-STDP εδώ (track M)};
   \node[pill, fill=porange, text=white, font=\scriptsize\bfseries] at (13.5,4.55) {R-STDP εδώ (track L)};
-  \node[box=ppurple, dashed, fill=ppurple!6, text width=5.6cm] (fpga) at (7.9,1.75)
+  \node[box=ppurple, dashed, fill=ppurple!12!pbg, text width=5.6cm] (fpga) at (7.9,1.75)
     {\textbf{\color{ppurple}FPGA co-processor (επόμενο βήμα)}\\ παράλληλη ενημέρωση βαρών, δομικά ανάλογη με memristor crossbar};
   \draw[ppurple, dashed, line width=1pt, -{Stealth}] (fpga.north) ++(-0.6,0) to[out=90,in=-90] (7.45,4.33);
   \draw[ppurple, dashed, line width=1pt, -{Stealth}] (fpga.north) ++(0.9,0) to[out=60,in=-120] (13.2,4.33);
@@ -294,84 +307,72 @@ Navigator: SNN με LIF/ALIF νευρώνες και rate coding. Πολιτικ
 \begin{frame}[t]{Περιβάλλον και distribution shifts}
 \footnotesize\raggedright
 \begin{columns}[T]
-\begin{column}{0.34\textwidth}
-\includegraphics[width=0.92\textwidth]{custom_map}\\[2pt]
-\figcap{Navigation task (MuJoCo): στόχος, τοίχος και κινούμενο εμπόδιο.}
-\vspace{2pt}
-\begin{itemize}\setlength{\itemsep}{1pt}
-  \item Unitree Go2, 12 αρθρώσεις, πλήρης rigid-body dynamics, περίπου 20× ταχύτερα από real time.
-  \item Πλοήγηση στα 25 Hz, βάδισμα στα 50 Hz.
-\end{itemize}
+\begin{column}{0.47\textwidth}
+\begin{tabular}{@{}c@{\hspace{4pt}}c@{}}
+\includegraphics[width=0.485\textwidth]{nav_goal} & \includegraphics[width=0.485\textwidth]{custom_map}\\[-1pt]
+\figcap{στόχος} & \figcap{τοίχος, κινούμενο εμπόδιο}\\[3pt]
+\includegraphics[width=0.485\textwidth]{ice} & \includegraphics[width=0.485\textwidth]{sand}\\[-1pt]
+\figcap{πάγος} & \figcap{άμμος}
+\end{tabular}
 \end{column}
-\begin{column}{0.63\textwidth}
-Το distribution shift εφαρμόζεται στη μέση του επεισοδίου. Δοκιμάστηκαν έξι τύποι:\\[4pt]
-\begin{tabular}{@{}lll@{}}
+\begin{column}{0.50\textwidth}
+Go2 σε MuJoCo, 12 αρθρώσεις, πλήρης rigid-body dynamics. Το shift εφαρμόζεται στη μέση του επεισοδίου:\\[5pt]
+\begin{tabular}{@{}ll@{}}
 \toprule
-Shift & Τι αλλάζει & Τιμή \\
+Shift & Τιμή \\
 \midrule
-sensor dropout & νεκρές ακτίνες LiDAR & 0,20 (και 0,30) \\
-sensor bias & μετατόπιση μετρήσεων LiDAR & 3,0 m \\
-sensor range & μικρότερη εμβέλεια LiDAR & 2,0 m \\
-goal drift & περιστροφή του στόχου & 0,9 rad \\
-terrain ice & χαμηλή τριβή εδάφους & μ = 0,28 \\
-terrain sand & υψηλή τριβή εδάφους & μ = 1,20 \\
+sensor dropout (νεκρές ακτίνες) & 0,20 και 0,30 \\
+sensor bias & 3,0 m \\
+sensor range & 2,0 m \\
+goal drift & 0,9 rad \\
+terrain ice & μ = 0,28 \\
+terrain sand & μ = 1,20 \\
 \bottomrule
 \end{tabular}
-\vspace{6pt}
+\vspace{5pt}
 
-Σε κάθε shift συγκρίνονται έξι ελεγκτές: Frozen MLP, Online MLP, Frozen SNN, Pure-STDP SNN, R-STDP SNN και TM-NORM SNN. Η ένταση κάθε shift επιλέχθηκε με severity screen, ώστε το Frozen SNN να έχει περιθώριο πτώσης (όχι μηδενική επιτυχία).
+6 ελεγκτές ανά shift: Frozen MLP, Online MLP, Frozen SNN, Pure-STDP, R-STDP, TM-NORM.
 \end{column}
 \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------- 6
-\begin{frame}[t]{Κανόνες μάθησης και νευρώνες}
+\begin{frame}[t]{Κανόνες μάθησης}
 \footnotesize\raggedright
-\begin{columns}[T]
-\begin{column}{0.66\textwidth}
-\begin{itemize}\setlength{\itemsep}{2pt}
-  \item \hl{LIF}: $\mathrm{mem}[t]=\beta\,\mathrm{mem}[t\!-\!1]+W x[t]$, spike όταν $\mathrm{mem}>v_{th}$, με αφαίρεση $v_{th}$ μετά το spike.\\
-  \hl{ALIF}: το κατώφλι αυξάνεται με κάθε spike, $thr=v_{th}+\beta_{adapt}\,a$, και η προσαρμογή $a$ φθίνει αργά.
-  \item \hl{STDP}: $\Delta w=+A_+e^{-\Delta t/\tau}$ αν το pre-synaptic spike προηγείται, $-A_-e^{\Delta t/\tau}$ αν έπεται. Δεν χρησιμοποιεί reward.
-  \item \hl{R-STDP}: η STDP ενημέρωση συσσωρεύεται σε eligibility trace $e_{ij}$ και εφαρμόζεται όταν φτάνει reward ή TD error: $\Delta w_{ij}=\eta\, r(t)\, e_{ij}$. Το ίδιο $r(t)$ ισχύει για όλες τις συνάψεις.
-  \item \hl{e-prop} (Bellec et al., 2020): το eligibility trace προκύπτει από τη δυναμική του νευρώνα (online προσέγγιση του gradient) και κάθε νευρώνας έχει δικό του learning signal.
-  \item Είσοδος: rate coding (Poisson, T=20) στον navigator, population coding στο PopSAN actor.
-\end{itemize}
-\end{column}
-\begin{column}{0.32\textwidth}
-\centering
-\begin{tikzpicture}[scale=0.92]
-  \draw[pgray, line width=0.6pt] (0,0) -- (3.2,0);
-  \draw[pgray, line width=0.6pt] (0,0) -- (0,2.7);
-  \draw[porange, dashed, line width=0.9pt] (0,1.7) -- (3.2,1.7);
-  \node[font=\scriptsize, text=porange, anchor=south west, inner sep=1pt] at (0.03,1.73) {κατώφλι};
-  \draw[pblue, line width=1.3pt] (0,0.1) .. controls (0.35,1.0) and (0.55,1.5) .. (0.7,1.7) -- (0.7,0.1)
-    .. controls (1.0,0.9) and (1.3,1.3) .. (1.4,1.35) .. controls (1.55,1.4) and (1.7,1.5) .. (1.85,1.7) -- (1.85,0.1)
-    .. controls (2.2,1.0) and (2.4,1.5) .. (2.55,1.7) -- (2.55,0.1) -- (2.9,0.6);
-  \foreach \x in {0.7,1.85,2.55}{\draw[pblue, line width=1.6pt] (\x,1.95) -- (\x,2.5);}
-  \node[font=\scriptsize, text=pgray, anchor=north] at (1.6,-0.05) {χρόνος};
-  \node[font=\scriptsize, text=pgray, rotate=90, anchor=south] at (-0.05,1.0) {membrane potential};
-\end{tikzpicture}\\[2pt]
-\figcap{LIF νευρώνας: το membrane potential διαρρέει, και κάθε φορά που περνά το κατώφλι εκπέμπεται spike.}
-\end{column}
-\end{columns}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\color{pblue}\bfseries}l>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Κανόνας & Ενημέρωση βάρους & Σήμα \\
+\midrule
+STDP & $\Delta w = +A_+e^{-\Delta t/\tau}$ αν το pre spike προηγείται, αλλιώς $-A_-e^{\Delta t/\tau}$ & καθόλου reward \\[3pt]
+R-STDP & $\Delta w_{ij} = \eta\, r(t)\, e_{ij}$, με eligibility trace $e_{ij}$ & ένα καθολικό reward ή TD error \\[3pt]
+e-prop & trace από τη δυναμική του νευρώνα (Bellec et al., 2020) & learning signal ανά νευρώνα \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{@{}>{\color{pblue}\bfseries}l>{\raggedright\arraybackslash}p{12cm}@{}}
+LIF & $\mathrm{mem}[t]=\beta\,\mathrm{mem}[t\!-\!1]+Wx[t]$, spike όταν $\mathrm{mem}>v_{th}$ \\[2pt]
+ALIF & το κατώφλι ανεβαίνει με κάθε spike: $thr=v_{th}+\beta_{adapt}\,a$ \\[2pt]
+Είσοδος & rate coding (T=20) στον navigator, population coding στο PopSAN actor \\
+\end{tabular}
 \end{frame}
 
 % ---------------------------------------------------------------- 7
 \begin{frame}[t]{Αποτελέσματα: κατανάλωση ενέργειας}
-\footnotesize\raggedright
+\small\raggedright
 \begin{columns}[T]
-\begin{column}{0.53\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \usebox{\chartA}\\[2pt]
-\figcap{Navigation, ενέργεια ανά απόφαση. Μοντέλο 45 nm (Horowitz 2014), μόνο ο υπολογισμός του ελεγκτή.}
+\figcap{Navigation, ενέργεια ανά απόφαση (45 nm, Horowitz 2014), μόνο ο υπολογισμός του ελεγκτή.}
 \end{column}
-\begin{column}{0.45\textwidth}
-\begin{itemize}\setlength{\itemsep}{3pt}
-  \item Frozen SNN: 549,7 nJ έναντι 1321,7 nJ για το Frozen MLP (2,4× λιγότερη ενέργεια). Μετρώντας μόνο SynOps η διαφορά είναι 10,4×.
-  \item Οι ενημερώσεις κατάστασης των νευρώνων (420 nJ) κοστίζουν περισσότερο από τις συνάψεις (126 nJ).
-  \item R-STDP με πυκνή ενημέρωση βαρών: 16087,7 nJ (12× το MLP). Event-driven: 1296,5 nJ, δηλαδή 20,8× φθηνότερη ενημέρωση.
-  \item Ανά \emph{επιτυχημένη} πλοήγηση: 2276 µJ (Frozen SNN), 2280 µJ (Frozen MLP), επειδή το SNN πετυχαίνει λιγότερο συχνά και κάνει μακρύτερες διαδρομές.
+\begin{column}{0.43\textwidth}
+\begin{itemize}\setlength{\itemsep}{5pt}
+  \item Frozen SNN: 2,4× λιγότερη ενέργεια από το Frozen MLP (10,4× στα SynOps).
+  \item Οι ενημερώσεις των νευρώνων (420 nJ) κοστίζουν περισσότερο από τις συνάψεις (126 nJ).
+  \item R-STDP: η πυκνή ενημέρωση κοστίζει 12× το MLP, η event-driven 20,8× λιγότερο.
+  \item Ανά \emph{επιτυχημένη} πλοήγηση: 2276 µJ (SNN) έναντι 2280 µJ (MLP).
 \end{itemize}
 \end{column}
 \end{columns}
@@ -380,41 +381,35 @@ terrain sand & υψηλή τριβή εδάφους & μ = 1,20 \\
 % ---------------------------------------------------------------- 8
 \begin{frame}[t]{Αποτελέσματα: spiking πολιτική βάδισης για το Go2}
 \footnotesize\raggedright
+\begin{center}
+\includegraphics[width=0.205\textwidth]{walk_0}\hfill
+\includegraphics[width=0.205\textwidth]{walk_1}\hfill
+\includegraphics[width=0.205\textwidth]{walk_2}\hfill
+\includegraphics[width=0.205\textwidth]{walk_3}\\[1pt]
+\figcap{Τελική spiking πολιτική (MuJoCo replay): 3/3 επεισόδια × 1000 βήματα, 0 πτώσεις, 0,52 m/s.}
+\end{center}
+\vspace{-2pt}
 \begin{columns}[T]
-\begin{column}{0.44\textwidth}
-\includegraphics[width=0.485\textwidth]{walk_0}\hfill
-\includegraphics[width=0.485\textwidth]{walk_2}\\[2pt]
-\figcap{Καρέ από την τελική spiking πολιτική (MuJoCo replay).}
-\vspace{4pt}
-\begin{itemize}\setlength{\itemsep}{2pt}
-  \item Έως όπου βρήκε η βιβλιογραφική μας αναζήτηση, είναι η πρώτη spiking πολιτική βάδισης για το Go2.
-  \item 3/3 επεισόδια × 1000 βήματα, 0 πτώσεις. Ύψος σώματος 0,34 m, ταχύτητα 0,52 m/s, διαδρομή 20,5 m.
+\begin{column}{0.30\textwidth}
+\includegraphics[width=0.92\textwidth]{crouch}\\[1pt]
+\figcap{PPO απευθείας: belly-flop.}
+\end{column}
+\begin{column}{0.36\textwidth}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item Λύση: distillation από MLP teacher και DAgger.
+  \item Έως όπου βρήκε η αναζήτησή μας, η πρώτη spiking πολιτική βάδισης για το Go2.
 \end{itemize}
 \end{column}
-\begin{column}{0.54\textwidth}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\begin{column}{0.30\textwidth}
+\begin{tabular}{@{}lr@{}}
 \toprule
-Μέθοδος & Αποτέλεσμα \\
+Ενέργεια (MLP 186,1 nJ) & \\
 \midrule
-PPO απευθείας στο PopSAN actor & το ρομπότ κάθεται (belly-flop), reward ≈ 8 \\
-Distillation από MLP teacher + DAgger & περπατά και αντέχει διατηρούμενες εντολές \\
+T=8, dense & 0,54× \\
+T=8, penalty & 0,74× \\
+T=5, penalty & 1,03× \\
 \bottomrule
 \end{tabular}
-
-\vspace{5pt}
-\textbf{Ενέργεια ανά απόφαση} (45 nm), MLP: 186,1 nJ\\[2pt]
-\begin{tabular}{@{}lrr@{}}
-\toprule
-SNN (T = timesteps) & nJ & σε σχέση με MLP \\
-\midrule
-T=8, dense firing & 344,8 & 0,54× \\
-T=8, με firing-rate penalty & 252,1 & 0,74× \\
-T=5, με firing-rate penalty & 181,0 & 1,03× \\
-\bottomrule
-\end{tabular}
-
-\vspace{3pt}
-Με T=4: 1,36× φθηνότερο, αλλά το ρομπότ δεν περπατά (παλαιότερο checkpoint).
 \end{column}
 \end{columns}
 \end{frame}
@@ -426,7 +421,7 @@ T=5, με firing-rate penalty & 181,0 & 1,03× \\
 \begin{column}{0.64\textwidth}
 \centering
 \usebox{\chartB}\\[0pt]
-\figcap{Επιτυχία σε έξι shifts, 10 seeds × 30 επεισόδια. p: Holm-corrected, R-STDP έναντι Frozen SNN.}
+\figcap{Επιτυχία σε έξι shifts, 10 seeds × 30 επεισόδια. p: Holm, R-STDP έναντι Frozen SNN.}
 \end{column}
 \begin{column}{0.34\textwidth}
 \centering
@@ -435,102 +430,107 @@ T=5, με firing-rate penalty & 181,0 & 1,03× \\
 \end{column}
 \end{columns}
 \vspace{4pt}
-\begin{itemize}\setlength{\itemsep}{2pt}
-  \item Η R-STDP δεν έχει στατιστικά σημαντικό πλεονέκτημα έναντι του Frozen SNN σε κανένα από τα 6 shifts. Στο terrain sand είναι σημαντικά χειρότερη από το Frozen MLP (−14,7 μονάδες, p=0,019). Το e-prop (sensor dropout) επίσης δεν δείχνει σημαντική διαφορά (Holm p ≥ 0,078).
-  \item Frozen ALIF έναντι Frozen LIF: +10 μονάδες (p=0,051, οριακά πάνω από 0,05). Η R-STDP πάνω στο ALIF δεν προσθέτει κάτι (12\%, p=0,30).
-  \item Στο βάδισμα, σε πάγο (τριβή 0,06, 6 επεισόδια): Frozen 0/6 πτώσεις. Με R-STDP το βάδισμα αποσταθεροποιείται και τα επεισόδια 3--6 καταλήγουν σε πτώση.
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item R-STDP: καμία στατιστικά σημαντική νίκη σε 6 shifts. Στο terrain sand είναι χειρότερη από το Frozen MLP (p=0,019). Το e-prop επίσης όχι (Holm p ≥ 0,078).
+  \item ALIF έναντι LIF: +10 μονάδες (p=0,051). Η R-STDP πάνω στο ALIF δεν προσθέτει κάτι.
+  \item Βάδισμα σε πάγο (6 επεισόδια): Frozen 0/6 πτώσεις, με R-STDP πτώσεις από το 3ο επεισόδιο.
 \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------------- 10
 \begin{frame}[t]{Μεθοδολογία: πρώτα αποτελέσματα και διορθώσεις}
-\scriptsize\raggedright
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{8.6cm}@{}}
+\footnotesize\raggedright
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{8.4cm}@{}}
 \toprule
-Αρχικό αποτέλεσμα & Μετά από αυστηρότερο έλεγχο \\
+Αρχικά & Μετά από έλεγχο με 10 seeds × 30 επεισόδια \\
 \midrule
-R-STDP: 30\% έναντι 17\% του Frozen SNN στο sensor dropout (ένα seed) & 10 seeds × 30 επεισόδια: R-STDP 8,7\% έναντι 11,0\% (p=0,14). Το dropout 0,30 ήταν ήδη πολύ δύσκολο, οπότε επαναλήφθηκε στο 0,20: 19,3\% έναντι 21,3\% (p=0,70) \\
-Terrain sand: η R-STDP «φτάνει» το MLP (n=15) & Στο μ=1,20 με 10 seeds: R-STDP 40,3\%, MLP 55,0\%. Η R-STDP είναι σημαντικά χειρότερη από το MLP (p=0,019) \\
-GIF «ανάκαμψης» στην άμμο & Ήταν καταγεγραμμένη αποτυχία (το script αποθήκευε το επεισόδιο 0 χωρίς έλεγχο επιτυχίας). Αντικαταστάθηκε με επαληθευμένη επιτυχία \\
-Reward ≈ 8 στο locomotion: όριο χωρητικότητας του SNN & Το rendering του rollout έδειξε belly-flop. Ήταν πρόβλημα βελτιστοποίησης και λύθηκε με distillation \\
-Υπόθεση H4: ο SNN είναι πιο ανθεκτικός σε θόρυβο LiDAR & Διαψεύστηκε. Στο σ=0,8: MLP 38\%, SNN 18\% (το rate coding δειγματοληπτεί την είσοδο) \\
+R-STDP 30\% έναντι 17\% στο sensor dropout (1 seed) & 8,7\% έναντι 11,0\% (p=0,14). Στο πιο εύκολο dropout 0,20: 19,3\% έναντι 21,3\% (p=0,70) \\[3pt]
+Sand: η R-STDP «φτάνει» το MLP (n=15) & R-STDP 40,3\%, MLP 55,0\%: σημαντικά χειρότερη (p=0,019) \\[3pt]
+GIF «ανάκαμψης» στην άμμο & ήταν αποτυχία, αντικαταστάθηκε με επαληθευμένη επιτυχία \\[3pt]
+Reward ≈ 8: «όριο χωρητικότητας» στο βάδισμα & το ρομπότ καθόταν (belly-flop), λύθηκε με distillation \\[3pt]
+H4: ο SNN αντέχει καλύτερα θόρυβο & διαψεύστηκε (σ=0,8: MLP 38\%, SNN 18\%) \\
 \bottomrule
 \end{tabular}
 
 \vspace{6pt}
-\footnotesize
-Πρωτόκολλο: 10 seeds × 30 επεισόδια, 95\% CI, Welch t-test με διόρθωση Holm. Οι αποφάσεις καταγράφονται στο decision log (D1--D20).
+Πρωτόκολλο: 95\% CI, Welch t-test με διόρθωση Holm. Decision log: D1--D20.
 \end{frame}
 
 % ---------------------------------------------------------------- 11
 \begin{frame}[t]{Συμπεράσματα}
-\footnotesize\raggedright
+\small\raggedright
+\begin{columns}[T]
+\begin{column}{0.66\textwidth}
 \begin{itemize}\setlength{\itemsep}{3pt}
-  \item \hl{Ενέργεια}: το Frozen SNN χρειάζεται 2,4× λιγότερη ενέργεια υπολογισμού από το Frozen MLP στην πλοήγηση (10,4× στα SynOps). Ανά επιτυχημένη πλοήγηση η διαφορά μηδενίζεται. Στο βάδισμα είναι 1,03×.
-  \item \hl{Online learning}: η R-STDP και το e-prop δεν ανακτούν επιτυχία καλύτερα από το Frozen SNN σε κανένα shift. Η R-STDP ξεπερνά την Pure STDP (19,3\% έναντι 8,7\% στο dropout 0,20).
-  \item \hl{Μοντέλο νευρώνα}: το ALIF δίνει +10 μονάδες έναντι του LIF χωρίς plasticity (p=0,051), περισσότερο από οποιονδήποτε κανόνα μάθησης που δοκιμάστηκε.
-  \item \hl{Κόστος plasticity}: η πυκνή ενημέρωση βαρών κοστίζει 12× το MLP. Η event-driven μορφή (crossbar-style) είναι 20,8× φθηνότερη.
-  \item \hl{Βάδισμα}: spiking πολιτική για το Go2 με distillation και DAgger, 0 πτώσεις στα επεισόδια που δοκιμάστηκαν.
-  \item \hl{Θόρυβος}: η υπόθεση ότι ο SNN αντέχει καλύτερα το θόρυβο LiDAR διαψεύστηκε (σ=0,8: MLP 38\%, SNN 18\%).
+  \item \hl{Ενέργεια}: 2,4× λιγότερη στην πλοήγηση (10,4× στα SynOps). Ανά επιτυχημένη πλοήγηση ίδια. Στο βάδισμα 1,03×.
+  \item \hl{Online learning}: R-STDP και e-prop δεν ανακτούν επιτυχία καλύτερα από το Frozen SNN σε κανένα shift.
+  \item \hl{Νευρώνας}: το ALIF δίνει +10 μονάδες έναντι του LIF χωρίς plasticity.
+  \item \hl{Κόστος plasticity}: η πυκνή ενημέρωση κοστίζει 12× το MLP, η event-driven 20,8× λιγότερο.
+  \item \hl{Βάδισμα}: spiking πολιτική για το Go2, 0 πτώσεις στα επεισόδια που δοκιμάστηκαν.
+  \item \hl{Θόρυβος}: ο SNN δεν αντέχει καλύτερα το θόρυβο LiDAR (σ=0,8: MLP 38\%, SNN 18\%).
 \end{itemize}
+\end{column}
+\begin{column}{0.31\textwidth}
+\includegraphics[width=\textwidth]{walk_3}\\[6pt]
+\includegraphics[width=\textwidth]{sand}
+\end{column}
+\end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------- 12
 \begin{frame}[t]{Περιορισμοί}
 \small\raggedright
-\begin{itemize}
-  \item Η ενέργεια είναι αναλυτική μέτρηση πράξεων του ελεγκτή (45 nm, fp32 και για τα δύο δίκτυα, χωρίς κόστος μετακίνησης μνήμης). Δεν έγινε μέτρηση σε hardware.
-  \item Δεν δοκιμάστηκε MLP με int8 quantization, που θα μπορούσε να μικρύνει τη διαφορά ενέργειας.
+\begin{itemize}\setlength{\itemsep}{6pt}
+  \item Η ενέργεια είναι αναλυτική μέτρηση πράξεων (45 nm, fp32 και για τα δύο δίκτυα, χωρίς μνήμη, χωρίς hardware). MLP με int8 δεν δοκιμάστηκε.
   \item Οι κύριες εκτελέσεις πλοήγησης χρησιμοποίησαν ένα εκπαιδευμένο SNN (snn\_seed0).
-  \item Τα 10 seeds × 30 επεισόδια ανιχνεύουν μόνο μεγάλες διαφορές. Ένα μικρότερο όφελος της plasticity δεν αποκλείεται, και τα null results ισχύουν για τα hyperparameters και τις ρυθμίσεις που δοκιμάστηκαν.
-  \item Η plasticity στο locomotion δοκιμάστηκε μόνο σε πάγο, σε 6 επεισόδια, σε πολιτική που δεν έπεφτε χωρίς plasticity.
-  \item Όλα τα αποτελέσματα προέρχονται από προσομοίωση (MuJoCo). Δεν έχει γίνει δοκιμή σε πραγματικό Go2.
-  \item Ο FPGA co-processor και η σύνδεση με memristors δεν έχουν υλοποιηθεί ακόμη.
+  \item Τα 10 seeds × 30 επεισόδια ανιχνεύουν μόνο μεγάλες διαφορές. Ένα μικρό όφελος της plasticity δεν αποκλείεται.
+  \item Plasticity στο βάδισμα: μόνο πάγος, 6 επεισόδια, βάδισμα που δεν έπεφτε και χωρίς plasticity.
+  \item Όλα από προσομοίωση (MuJoCo), όχι πραγματικό Go2. Ο FPGA co-processor δεν έχει υλοποιηθεί.
 \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------------- 13
 \begin{frame}[t]{Πιθανές εφαρμογές (δεν έχουν δοκιμαστεί)}
 \small\raggedright
-\begin{itemize}
-  \item Στο Go2 η ενέργεια του ελεγκτή (≈ 14--33 µW στους υπολογισμούς μας) είναι αμελητέα μπροστά στην κατανάλωση των κινητήρων. Τα αποτελέσματα ενέργειας δεν μεταφέρονται άμεσα σε ρομπότ αυτού του τύπου.
-  \item Πιθανό ενδιαφέρον υπάρχει σε:
-  \begin{itemize}
-    \item πλατφόρμες με περιορισμένο υπολογισμό, όπως υλικό επιπέδου microcontroller,
-    \item always-on sensing, όπου ο ελεγκτής τρέχει συνεχώς,
-    \item on-chip learning σε neuromorphic hardware, FPGA ή memristor crossbar, όπου η ενημέρωση βαρών γίνεται τοπικά.
+\begin{itemize}\setlength{\itemsep}{7pt}
+  \item Στο Go2 ο υπολογισμός του ελεγκτή (≈ 14--33 µW) είναι αμελητέος μπροστά στους κινητήρες, άρα τα αποτελέσματα ενέργειας δεν μεταφέρονται άμεσα σε τέτοια ρομπότ.
+  \item Πιθανό ενδιαφέρον:
+  \begin{itemize}\setlength{\itemsep}{3pt}
+    \item πλατφόρμες με περιορισμένο υπολογισμό (υλικό τάξης microcontroller),
+    \item always-on sensing,
+    \item on-chip learning σε neuromorphic hardware, FPGA ή memristor crossbar.
   \end{itemize}
-  \item Καμία από αυτές τις χρήσεις δεν δοκιμάστηκε στην εργασία. Η εκτίμηση βασίζεται στα αναλυτικά νούμερα ενέργειας και θα χρειαζόταν μέτρηση σε hardware.
+  \item Καμία από τις χρήσεις αυτές δεν δοκιμάστηκε. Θα χρειαζόταν μέτρηση σε hardware.
 \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------------- 14
 \begin{frame}[t]{Επόμενα βήματα}
 \small\raggedright
-\begin{itemize}
-  \item M7: FPGA datapath για STDP/R-STDP, με look-up table επαληθευμένο απέναντι στον golden reference του κώδικα (στόχος σφάλματος <2\%).
-  \item M8: hardware-in-the-loop και μέτρηση speedup έναντι CPU/GPU. Στο μοντέλο ενέργειας, η event-driven ενημέρωση βαρών είναι 747 nJ έναντι 15,5 µJ για την πυκνή ενημέρωση.
-  \item Προαιρετικά: μέτρηση πραγματικών memristors (Knowm, έως 32×32) για καμπύλες STDP και φόρτωση των παραμέτρων στον FPGA.
-  \item Σύγκριση με int8 MLP και μέτρηση ενέργειας σε hardware, ώστε να αντικατασταθεί το αναλυτικό μοντέλο.
-  \item Περισσότερα εκπαιδευμένα δίκτυα ανά ελεγκτή και plasticity στο locomotion σε περισσότερα shifts, με περισσότερα επεισόδια.
+\begin{itemize}\setlength{\itemsep}{7pt}
+  \item M7: FPGA datapath για STDP/R-STDP, επαληθευμένο απέναντι στον golden reference του κώδικα.
+  \item M8: hardware-in-the-loop και μέτρηση speedup. Στο μοντέλο: 747 nJ (event-driven) έναντι 15,5 µJ (πυκνή ενημέρωση).
+  \item Προαιρετικά: μέτρηση πραγματικών memristors (Knowm, έως 32×32).
+  \item Σύγκριση με int8 MLP και μέτρηση ενέργειας σε hardware.
+  \item Περισσότερα εκπαιδευμένα δίκτυα ανά ελεγκτή και plasticity στο βάδισμα σε περισσότερα shifts.
 \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------------- 15
 \begin{frame}[plain]
 \begin{canvas}
-  \fill[pblue] (0,0) rectangle (0.45,9);
-  \node[anchor=north west, text=pnavy, font=\headfont\fontsize{32}{36}\selectfont] at (1.4,7.6) {Ευχαριστώ};
-  \node[anchor=north west, text=ptext, font=\large\bfseries] at (1.4,5.9) {Κωνσταντίνος Κανελλόπουλος};
-  \node[anchor=north west, text=pgray, align=left, font=\normalsize, text width=8.6cm] at (1.4,5.25)
+  \fill[pbg] (0,0) rectangle (16,9);
+  \fill[pblue] (0,0) rectangle (0.3,9);
+  \node[anchor=north west, text=pnavy, font=\headfont\fontsize{32}{36}\selectfont] at (1.2,7.6) {Ευχαριστώ};
+  \node[anchor=north west, text=ptext, font=\large\bfseries] at (1.2,5.9) {Κωνσταντίνος Κανελλόπουλος};
+  \node[anchor=north west, text=pgray, align=left, font=\normalsize, text width=8.4cm] at (1.2,5.25)
     {Τμήμα Ηλεκτρολόγων Μηχανικών και Τεχνολογίας Υπολογιστών, Πανεπιστήμιο Πατρών};
-  \node[anchor=north west, text=ptext, align=left, font=\normalsize] at (1.4,4.0)
+  \node[anchor=north west, text=ptext, align=left, font=\normalsize] at (1.2,3.7)
     {Αποτελέσματα, κώδικας και decision log (D1--D20):\\[3pt]
      \foreignlanguage{english}{kostantinoskanell.github.io/thesis}\\
      \foreignlanguage{english}{github.com/Kostantinoskanell/thesis}};
-  \node[draw=pline, line width=1pt, inner sep=8pt] at (12.6,4.6)
-    {\qrcode[height=4.2cm]{https://kostantinoskanell.github.io/thesis/}};
+  \node[fill=white, inner sep=9pt] at (12.6,4.6)
+    {\color{black}\qrcode[height=4.0cm]{https://kostantinoskanell.github.io/thesis/}};
 \end{canvas}
 \end{frame}
-
 \end{document}
