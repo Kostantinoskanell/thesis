@@ -63,8 +63,10 @@ stationary optimum survives.
    WALKS** — 5/5 episodes full 1000 steps, ZERO falls, return 26–41 (matches/beats the MLP
    baseline's 13–36 under the same reward), tracks the commanded velocity, upright
    quadruped stance with a stepping gait (verified by eye in the MuJoCo replay — legs
-   underneath, body off the ground, stepping + translating across frames). This is, as far
-   as the literature search found, the first spiking Go2 locomotion policy that walks.
+   underneath, body off the ground, stepping + translating across frames). This is a
+   spiking Go2 locomotion policy that walks. It gets there by imitating a walking MLP teacher
+   (distillation + DAgger); training it directly with PPO failed. Earlier work (Wang/Wu et al.
+   2023) trained spiking actors for quadrupeds with RL, so this is not a novelty claim.
 
 **Covariate-shift limitation — then FIXED with DAgger.** The BC-distilled net fell ~5 s
 into an *artificially sustained constant* command (vx held at 0.3/0.5 for 20 s) — the MLP

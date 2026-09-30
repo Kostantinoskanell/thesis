@@ -66,7 +66,7 @@ Full equations, code pointers, and how e-prop and population coding fit in: [**H
 <tr><td>M (navigation)</td><td><a href="#m-noise">Noise robustness (H4)</a></td><td>success at sigma=0.8</td><td>MLP 38% vs SNN 18% &mdash; refuted</td></tr>
 <tr><td>L (locomotion)</td><td><a href="#l-energy">Energy vs MLP</a></td><td>best config (T=5, sparsity-regularized)</td><td>1.04x cheaper</td></tr>
 <tr><td>L (locomotion)</td><td><a href="#l-rstdp">R-STDP on the gait</a></td><td>icy terrain</td><td>destabilizes it (honest negative)</td></tr>
-<tr><td>L (locomotion)</td><td><a href="#l-walking">Walking policy</a></td><td>spiking-network-controlled Go2</td><td>first working one found in lit. search</td></tr>
+<tr><td>L (locomotion)</td><td><a href="#l-walking">Walking policy</a></td><td>spiking-network-controlled Go2</td><td>walks, by imitating an MLP teacher (direct PPO training failed)</td></tr>
 <tr><td>D (foundation)</td><td><a href="#d-policy">Locomotion policy</a></td><td>trained from scratch, PPO</td><td>bit-exact sim-to-Windows parity</td></tr>
 </tbody>
 </table>

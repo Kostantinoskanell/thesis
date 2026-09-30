@@ -207,8 +207,9 @@ Holm--Bonferroni, πάνω σε ένα εκπαιδευμένο δίκτυο α�
 (3)~Η R-STDP δεν εμφανίζει στατιστικά σημαντικό πλεονέκτημα ανάκαμψης σε κανέναν από έξι τύπους
 shift, και το ίδιο ισχύει για το e-prop, που υλοποιήθηκε από το μηδέν και ελέγχθηκε για
 αριθμητική ισοδυναμία με το δίκτυο PyTorch. (4)~Στο στρώμα βάδισης, με distillation και DAgger,
-προέκυψε spiking πολιτική που περπατά και, απ' όσο γνωρίζουμε από τη βιβλιογραφική αναζήτηση,
-είναι η πρώτη για το Go2· το ενεργειακό της όφελος ως προς το MLP είναι 1.03--1.04×. Κατά την
+προέκυψε spiking πολιτική που περπατά. Η εκπαίδευση απευθείας με PPO απέτυχε, και η πολιτική
+αντιγράφει έναν MLP-δάσκαλο που είχε εκπαιδευτεί με PPO, άρα δεν ανακάλυψε μόνη της το βάδισμα·
+το ενεργειακό της όφελος ως προς το MLP είναι 1.03--1.04×. Κατά την
 πορεία εντοπίστηκαν και διορθώθηκαν αρκετά ψευδώς θετικά αποτελέσματα από μικρά δείγματα. Η
 εργασία παραδίδει ένα αναπαραγώγιμο πειραματικό πλαίσιο και μια τεκμηριωμένη καταγραφή του πού
 οι νευρομορφικές μέθοδοι ωφελούν τον ρομποτικό έλεγχο και πού όχι.
@@ -240,8 +241,9 @@ adds about 10 percentage points of success under shift compared with LIF, while 
 nothing on top of it. R-STDP shows no significant recovery advantage on any of six shift types,
 and neither does e-prop, which was implemented from scratch and checked for numerical
 equivalence with the PyTorch network. On the locomotion layer, distillation and DAgger produced
-a spiking policy that walks, which to our knowledge, based on a literature search, is the first
-for the Go2; its energy advantage over the MLP is 1.03--1.04$\times$. Several small-sample false
+a spiking policy that walks. Training it directly with PPO failed, so it copies an MLP teacher
+that was itself trained with PPO and did not discover the gait on its own; its energy advantage
+over the MLP is 1.03--1.04$\times$. Several small-sample false
 positives were found and corrected during the work. The report provides a reproducible pipeline
 and a documented account of where neuromorphic methods help robot control and where they do not.
 

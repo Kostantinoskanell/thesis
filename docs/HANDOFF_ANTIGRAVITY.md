@@ -52,8 +52,8 @@ Two tracks:
   in Isaac Lab; hit a real architectural-looking ceiling (reward~8) that turned out to
   be a **belly-flop local optimum**, not a capacity limit (caught by rendering video,
   not trusting the reward scalar — reinforced our verification protocol, see §5).
-  Fixed via **distillation from a walking MLP teacher + DAgger** → first working
-  spiking Go2 locomotion policy found in the lit search, robust to sustained commands.
+  Fixed via **distillation from a walking MLP teacher + DAgger** → a working
+  spiking Go2 locomotion policy (imitates the MLP teacher; direct RL failed), robust to sustained commands.
   Then fixed two more issues purely by *watching the video* the user flagged: too
   crouched (retrained teacher with base-height reward) and a dragging rear leg
   (`feet_slide` reward term, weight -0.1 — Isaac Lab's own humanoid-config value after

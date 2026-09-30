@@ -50,8 +50,8 @@ Two structural reasons the spiking policy starts out *more expensive*:
   jumps to 0.049) sends it back into the belly-flop (base 0.167 m, vx 0.007, path 2.6 m).
 - **T=5 is the minimum T that preserves the gait** → **1.04× cheaper than the MLP while
   still walking** (base 0.190 m, vx 0.476, path 18.3 m; `sparse_t5_walk.gif`). This is the
-  sweet spot: **the first walking spiking Go2 locomotion policy that is also (marginally)
-  more energy-efficient than its dense-MLP equivalent at 45 nm digital.**
+  sweet spot: **a walking spiking Go2 locomotion policy (distilled from an MLP teacher) that is also
+  (marginally) more energy-efficient than its dense-MLP equivalent at 45 nm digital.**
 
 ## Honest framing
 - The 1.04× margin is **thin** at 45 nm digital — locomotion does not get the nav layer's

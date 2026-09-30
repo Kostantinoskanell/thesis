@@ -683,7 +683,7 @@ def build_timeline():
     S = dict(flash=0.15, punch=0.035)
     b = B_TURN
     b = add(b, 8, render=render_clip, src=HI("dagger_v3"), range=(0, 93), kind="succ",
-            cap="Βάδισμα του Go2 με spiking δίκτυο: το πρώτο που βρήκαμε στη βιβλιογραφία", big="ΑΠΟΤΕΛΕΣΜΑΤΑ", flash=0.5, punch=0.08)
+            cap="Spiking δίκτυο που εκτελεί το βάδισμα του Go2 (αντιγράφει MLP teacher)", big="ΑΠΟΤΕΛΕΣΜΑΤΑ", flash=0.5, punch=0.08)
     b = add(b, 4, render=render_clip, src=A("P1_go2_mujoco", "stand.gif"), range=(0, 29), kind="succ", zoom=1.0,
             cap="Θεμέλια: το Go2 σε πλήρη δυναμική MuJoCo", **S)
     b = add(b, 4, render=render_clip, src=A("D3a_policy_export_windows", "walk_windows.gif"), range=(20, 40), kind="succ",

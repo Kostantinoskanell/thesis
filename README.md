@@ -41,7 +41,7 @@ insertion points (M-track and L-track) against the same frozen baseline.
 | M (navigation) | Noise robustness (H4) | success at sigma=0.8 | MLP 38% vs SNN 18% &mdash; refuted |
 | L (locomotion) | Energy vs MLP | best config (T=5, sparsity-regularized) | 1.04x cheaper |
 | L (locomotion) | R-STDP on the gait | icy terrain | destabilizes it (honest negative) |
-| L (locomotion) | Walking policy | spiking-network-controlled Go2 | first working one found in lit. search |
+| L (locomotion) | Walking policy | spiking-network-controlled Go2 | walks, by imitating an MLP teacher (direct PPO training failed) |
 | D (foundation) | Locomotion policy | trained from scratch, PPO | bit-exact sim-to-Windows parity |
 
 ---

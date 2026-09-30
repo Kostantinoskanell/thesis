@@ -398,7 +398,7 @@ ALIF & το κατώφλι ανεβαίνει με κάθε spike: $thr=v_{th}+\
 \begin{column}{0.36\textwidth}
 \begin{itemize}\setlength{\itemsep}{3pt}
   \item Λύση: distillation από MLP teacher και DAgger.
-  \item Έως όπου βρήκε η αναζήτησή μας, η πρώτη spiking πολιτική βάδισης για το Go2.
+  \item Το spiking δίκτυο αντιγράφει έναν MLP που είχε μάθει με PPO. Δεν ανακάλυψε μόνο του το βάδισμα.
 \end{itemize}
 \end{column}
 \begin{column}{0.30\textwidth}
@@ -462,12 +462,12 @@ H4: ο SNN αντέχει καλύτερα θόρυβο & διαψεύστηκε
 \small\raggedright
 \begin{columns}[T]
 \begin{column}{0.66\textwidth}
-\begin{itemize}\setlength{\itemsep}{3pt}
+\begin{itemize}\setlength{\itemsep}{1.5pt}
   \item \hl{Ενέργεια}: 2,4× λιγότερη στην πλοήγηση (10,4× στα SynOps). Ανά επιτυχημένη πλοήγηση ίδια. Στο βάδισμα 1,03×.
   \item \hl{Online learning}: R-STDP και e-prop δεν ανακτούν επιτυχία καλύτερα από το Frozen SNN σε κανένα shift.
   \item \hl{Νευρώνας}: το ALIF δίνει +10 μονάδες έναντι του LIF χωρίς plasticity.
   \item \hl{Κόστος plasticity}: η πυκνή ενημέρωση κοστίζει 12× το MLP, η event-driven 20,8× λιγότερο.
-  \item \hl{Βάδισμα}: spiking πολιτική για το Go2, 0 πτώσεις στα επεισόδια που δοκιμάστηκαν.
+  \item \hl{Βάδισμα}: ένα SNN εκτελεί το βάδισμα του Go2 (0 πτώσεις), αλλά το αντιγράφει από MLP. Το PPO απευθείας απέτυχε.
   \item \hl{Θόρυβος}: ο SNN δεν αντέχει καλύτερα το θόρυβο LiDAR (σ=0,8: MLP 38\%, SNN 18\%).
 \end{itemize}
 \end{column}
