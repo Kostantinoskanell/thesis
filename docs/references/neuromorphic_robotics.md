@@ -15,7 +15,7 @@
   learnable population output decoder; integrates with PPO/TD3/SAC/DDPG; 140× less energy on
   Loihi. Its RateSAN ablation = why we can't use a plain rate readout. Code:
   https://github.com/combra-lab/pop-spiking-deep-rl · https://arxiv.org/abs/2010.09635
-- **Fully Spiking NN for Legged Robots — Wang/Wu et al. (2023)**, arXiv:2310.05022 — PopSAN on
+- **Fully Spiking NN for Legged Robots — Jiang, Zhang, Sun, Cao, Ma & Xu (2023)**, arXiv:2310.05022 — PopSAN on
   A1/Cassie/MIT-Humanoid in Isaac Gym (RMA+AMP); nearest prior work to the L-track; SNN ≈ ANN
   across terrains. https://arxiv.org/abs/2310.05022
 - **MDC-SAN (AAAI 2022)** — population coding + 2nd-order dynamic neurons; SOTA upgrade option

@@ -1,0 +1,7 @@
+dataset 183246 steps | in_dim 73 | T 20 | class weights [0.51 0.37 0.34 2.78]
+neuron model: ALIF
+epoch   0: loss 1.1893  val_acc 0.553  [338s]
+epoch   5: loss 0.8811  val_acc 0.594  [937s]
+epoch   8: loss 0.8524  val_acc 0.625  [1051s]
+saved -> assets/snn_dr/snn_dr_ho-dropout_seed0.pt  (final val_acc 0.625)
+wrote /mnt/c/Users/hapos/Desktop/thesis/archive/M11_dr_alif/train_ho-dropout/fig_snn_training_seed0.png

@@ -96,6 +96,7 @@ def main():
                     help="alif = adaptive-LIF (D2 SOTA upgrade, default); lif = vanilla")
     ap.add_argument("--max-samples", type=int, default=0, help="0 = all (probe with e.g. 4000)")
     ap.add_argument("--probe", action="store_true", help="time 1 epoch on a subset and exit")
+    ap.add_argument("--device", default="cpu", help="cpu or cuda (WSL env); weights are saved on CPU")
     args = ap.parse_args()
 
     torch.manual_seed(args.seed)
@@ -119,8 +120,10 @@ def main():
     print(f"dataset {n} steps | in_dim {in_dim} | T {args.tsteps} | class weights {w.numpy().round(2)}",
           flush=True)
 
+    dev = torch.device(args.device)
+    w = w.to(dev)
     net = LIFNet(in_dim=in_dim, hidden=(512, 512), n_pops=4, pop_size=16,
-                 neuron=args.neuron)
+                 neuron=args.neuron).to(dev)
     print(f"neuron model: {args.neuron.upper()}", flush=True)
     opt = torch.optim.Adam(net.parameters(), lr=args.lr)
 
@@ -132,8 +135,8 @@ def main():
         for k in range(0, len(Xs), args.batch):
             b = order[k:k + args.batch]
             raster = _encode_batch(Xs[b], args.tsteps, rng)          # (T,B,F)
-            x_seq = torch.from_numpy(raster)
-            yb = torch.from_numpy(Ys[b])
+            x_seq = torch.from_numpy(raster).to(dev)
+            yb = torch.from_numpy(Ys[b]).to(dev)
             if train:
                 logits = logits_from_net(net, x_seq)
                 loss = F.cross_entropy(logits, yb, weight=w)
@@ -164,7 +167,7 @@ def main():
 
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"state_dict": net.state_dict(), "in_dim": in_dim,
+    torch.save({"state_dict": {k: v.detach().cpu() for k, v in net.state_dict().items()}, "in_dim": in_dim,
                 "hidden": [512, 512], "n_pops": 4, "pop_size": 16,
                 "tsteps": args.tsteps, "neuron": args.neuron}, out)
     print(f"saved -> {args.out}  (final val_acc {hist['val_acc'][-1]:.3f})", flush=True)

@@ -65,7 +65,7 @@ stationary optimum survives.
    quadruped stance with a stepping gait (verified by eye in the MuJoCo replay — legs
    underneath, body off the ground, stepping + translating across frames). This is a
    spiking Go2 locomotion policy that walks. It gets there by imitating a walking MLP teacher
-   (distillation + DAgger); training it directly with PPO failed. Earlier work (Wang/Wu et al.
+   (distillation + DAgger); training it directly with PPO failed. Earlier work (Jiang et al.
    2023) trained spiking actors for quadrupeds with RL, so this is not a novelty claim.
 
 **Covariate-shift limitation — then FIXED with DAgger.** The BC-distilled net fell ~5 s

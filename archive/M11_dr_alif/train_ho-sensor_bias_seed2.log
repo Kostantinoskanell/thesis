@@ -1,0 +1,7 @@
+dataset 183246 steps | in_dim 73 | T 20 | class weights [0.51 0.37 0.34 2.78]
+neuron model: ALIF
+epoch   0: loss 1.1993  val_acc 0.544  [41s]
+epoch   5: loss 0.8864  val_acc 0.608  [232s]
+epoch   8: loss 0.8598  val_acc 0.599  [516s]
+saved -> assets/snn_dr/snn_dr_ho-sensor_bias_seed2.pt  (final val_acc 0.599)
+wrote /mnt/c/Users/hapos/Desktop/thesis/archive/M11_dr_alif/train_ho-sensor_bias/fig_snn_training_seed2.png

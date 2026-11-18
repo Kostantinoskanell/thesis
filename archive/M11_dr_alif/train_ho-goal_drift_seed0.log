@@ -1,0 +1,7 @@
+dataset 183246 steps | in_dim 73 | T 20 | class weights [0.51 0.37 0.34 2.78]
+neuron model: ALIF
+epoch   0: loss 1.2277  val_acc 0.527  [41s]
+epoch   5: loss 0.9523  val_acc 0.585  [232s]
+epoch   8: loss 0.9425  val_acc 0.587  [353s]
+saved -> assets/snn_dr/snn_dr_ho-goal_drift_seed0.pt  (final val_acc 0.587)
+wrote /mnt/c/Users/hapos/Desktop/thesis/archive/M11_dr_alif/train_ho-goal_drift/fig_snn_training_seed0.png

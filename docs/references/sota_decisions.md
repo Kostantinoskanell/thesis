@@ -355,7 +355,7 @@ used a plain firing-rate readout over the last hidden layer.
   rate-coded, i.e. **exactly our L2 v1** — *failed to match* the deep actor even at T=25
   (5× more timesteps), due to limited single-neuron representation capacity. Learnable
   population encoders measurably increased separation between observation encodings.
-- **Fully Spiking NN for Legged Robots** (Wang/Wu et al. 2023, arXiv:2310.05022): applies
+- **Fully Spiking NN for Legged Robots** (Jiang et al. 2023, arXiv:2310.05022): applies
   PopSAN to A1 quadruped / Cassie / MIT Humanoid in Isaac Gym (RMA+AMP), current-based LIF,
   surrogate-grad; SNN ≈ ANN (humanoid sometimes better) across pyramids/stairs/stones. The
   closest prior work to the L-track.
@@ -995,6 +995,46 @@ in this setup comes from the **neuron model** (ALIF's adaptive threshold), not f
 online synaptic plasticity of any rule tested — checked thoroughly across shift class,
 plasticity rule, and severity, not asserted from a single result. Full record:
 `archive/shift_taxonomy/README.md`.
+
+---
+
+## D21. Thesis review R1: hand-designed rules → meta-learned plasticity; fix the statistics and the energy model; FPGA reframed (OPEN — experiments running)
+
+**Question:** after D16–D20 (no hand-designed rule beats a frozen network), is the thesis
+premise still good, does the FPGA plan still hold, and what does the 2024–2026 literature
+say we should do next? Full review: `archive/R1_thesis_review/README.md`; references:
+`docs/references/sota_review_2026-11.md`.
+
+**Findings.**
+1. **Literature:** every 2024–2026 online-adaptation success uses a *meta-learned* rule
+   (FireFly-P 2026; Hebbian Attractor Networks on a Go1, 2026; Najarro & Risi 2020), a
+   *vector* learning signal (SMA 2023), or adaptation through neuron state (Subramoney et
+   al. 2024 — our ALIF result). None shows a hand-designed rule beating R-STDP/e-prop in
+   closed-loop control. Our null is the expected outcome, not an anomaly.
+2. **Our methodology:** (a) every M5/D16–D20 comparison used ONE trained network
+   (`snn_seed0.pt`); (b) episodes were paired across controllers but tested unpaired (D19
+   e-prop vs frozen at 0.20: Welch p=0.077 → paired p=0.024, uncorrected; Holm 0.072);
+   (c) no power analysis (per-row MDE 4–16 pts); (d) no per-episode logs, so learning curves
+   were impossible; (e) `shift_taxonomy.py`'s recovery time is an absolute 0.30 threshold,
+   confounded with success level; (f) the energy model has no memory term and an fp32 MLP.
+3. **What the old nulls can still claim:** R-STDP's 95% upper bounds are +0.7 (dropout
+   0.30), +4.0 (dropout 0.20), +1.7 (sensor range) points — no large gain there; ice, sand,
+   goal drift were too noisy to conclude anything.
+4. **FPGA:** keep it, but put forward pass + plasticity in PL (all recent designs do),
+   drop speed claims (nothing is speed-limited at 10–50 Hz), measure dynamic energy per
+   decision with an INA228 at the DC input (Arty Z7 has no rail sensing), int8 weights are
+   mandatory to fit BRAM, the plasticity engine runs a meta-learned ABCD rule (R-STDP is a
+   special case). `unitree_sdk2` is aarch64/x86_64 only → on-robot use goes through the
+   Go2 EDU Jetson.
+5. **Citation:** arXiv 2310.05022 is Jiang et al. (not "Wang/Wu"); fixed in docs.
+
+**Decision.** (i) P1 powered paired re-test (3 trained nets × 40 seeds, per-episode logs,
+paired tests, TOST, learning-curve DiD) — running. (ii) E1 energy model v2 (memory,
+int8/int16, T sweep, NeuroBench metrics, int8 closed-loop check) — running. (iii) M11
+leave-one-family-out domain-randomised frozen ALIF — the mandatory control. (iv) M10
+meta-learned three-factor rule (OpenAI-ES, 21 shared parameters, held-out shift family =
+sensor dropout so results compare with the ceiling test) — the new H1. (v) L7/L8 locomotion
+RL fine-tune with decaying BC + temporal shrinking. (vi) FPGA per the revised plan.
 
 ---
 
