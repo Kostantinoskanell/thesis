@@ -143,7 +143,8 @@ class FusedALIF(torch.autograd.Function):
 
 
 def fused_lifnet_ticks(net, x, period: int, state=None, slope: float = 25.0,
-                       gperiod: int = 0, detach_reset: bool = False, aperiod: int = 0):
+                       gperiod: int = 0, detach_reset: bool = False, aperiod: int = 0,
+                       return_hidden: bool = False):
     """Run LIFNet(neuron='alif') over a continuous tick sequence x (S, B, in_dim).
 
     period = T resets the state at every decision (old behaviour); period = 0 carries it
@@ -153,11 +154,15 @@ def fused_lifnet_ticks(net, x, period: int, state=None, slope: float = 25.0,
     final state list). Training-gradient options (forward unchanged): gperiod = T cuts the
     BPTT at every decision boundary while the state is still carried forward; detach_reset
     treats the spike as a constant in the reset and adaptation updates (Zenke & Vogels 2021
-    style), leaving only the leak / threshold paths for gradients through time."""
+    style), leaving only the leak / threshold paths for gradients through time.
+    return_hidden=True additionally returns the list of hidden-layer spike trains
+    [(S, B, N_l), ...] (with their surrogate gradients), e.g. for feature distillation;
+    the default return value is unchanged."""
     assert net.neuron == "alif"
     n_t, B, _ = x.shape
     cur = x
     new_state = []
+    hidden = []
     for li, (fc, cell) in enumerate(zip(net.fc, net.lif)):
         N = fc.out_features
         I = fc(cur.reshape(n_t * B, -1)).view(n_t, B * N)
@@ -171,6 +176,7 @@ def fused_lifnet_ticks(net, x, period: int, state=None, slope: float = 25.0,
                                     cell.v_th, slope, int(gperiod), int(bool(detach_reset)),
                                     int(aperiod))
         cur = S.view(n_t, B, N)
+        hidden.append(cur)
         new_state.append((mT.view(B, N), aT.view(B, N)))
     if getattr(net, "readout", "vote") == "membrane":
         # non-spiking leaky-integrator readout: m_t = beta * m_{t-1} + W h_t (reset with
@@ -187,6 +193,8 @@ def fused_lifnet_ticks(net, x, period: int, state=None, slope: float = 25.0,
                 mem = mem + g0[:, None] * m0.detach().to(I.dtype).reshape(1, -1)
         cur = mem.view(n_t, B, -1)
         new_state.append(cur[-1])
+    if return_hidden:
+        return cur, new_state, hidden[:-1] if getattr(net, "readout", "vote") != "membrane" else hidden
     return cur, new_state
 
 

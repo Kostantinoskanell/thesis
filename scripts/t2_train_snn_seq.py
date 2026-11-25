@@ -22,6 +22,14 @@ Validation reports two accuracies on the held-out episodes: `val_reset` (every d
 rest, = t2_train_snn.py's val_acc) and `val_carry` (each whole episode run from its first
 decision with the state carried throughout, = what the carry evaluator does closed loop).
 
+Optional MLP-feature distillation (--kd-teacher, R3 S1 last arm, BKDSNN-style; off by
+default, default path unchanged): an MSE term between each SNN hidden layer's time-averaged
+spike rate, mapped by a learned linear projection (512 -> 512, training-only, saved as
+"kd_proj"), and the frozen MLP teacher's post-ReLU hidden activations. The MLP takes its own
+input (t2_data with motion=True if the teacher was trained with motion channels; same
+samples, asserted identical in the first 37 columns), the SNN keeps its own (no-motion)
+input. Loss = KL + 0.1 CE + kd_weight * mean_l MSE_l.
+
 Usage (WSL):  python scripts/t2_train_snn_seq.py --rounds 0,1,2,3,4,5,6,7,8,9 --tsteps 10 \
                   --carry --out assets/t2/carry/snn_T10_carry_seed0.pt --device cuda
 """
@@ -144,8 +152,10 @@ FUSED = False          # set in main(): Triton time loop (nmc.controllers.alif_f
 GRAD_OPTS = {}         # set in main(): gperiod / detach_reset (training gradients only)
 
 
-def run_windows(net, xg, idx, T, motion, carry, gen=None):
-    """idx (B, L) long tensor on device. Returns logits (B, L, 4)."""
+def run_windows(net, xg, idx, T, motion, carry, gen=None, return_hidden=False):
+    """idx (B, L) long tensor on device. Returns logits (B, L, 4). return_hidden=True
+    (fused only, for --kd-teacher) appends the hidden layers' per-decision time-averaged
+    spike rates [(B, L, N_l), ...]."""
     B, L = idx.shape
     valid = (idx >= 0)
     flat = xg[idx.clamp(min=0).reshape(-1)]
@@ -154,15 +164,22 @@ def run_windows(net, xg, idx, T, motion, carry, gen=None):
         from nmc.controllers.alif_fused import fused_lifnet_ticks
         # (T, B*L, F) -> continuous tick stream (L*T, B, F); decision l = ticks l*T..l*T+T-1
         ticks = enc.view(T, B, L, -1).permute(2, 0, 1, 3).reshape(L * T, B, -1)
-        spk, _ = fused_lifnet_ticks(net, ticks, period=0 if carry else T,
-                                    gperiod=T if GRAD_OPTS.get("cut") else 0,
-                                    detach_reset=GRAD_OPTS.get("detach_reset", False),
-                                    aperiod=T if (carry and not GRAD_OPTS.get("carry_adapt", True)) else 0)
+        res = fused_lifnet_ticks(net, ticks, period=0 if carry else T,
+                                 gperiod=T if GRAD_OPTS.get("cut") else 0,
+                                 detach_reset=GRAD_OPTS.get("detach_reset", False),
+                                 aperiod=T if (carry and not GRAD_OPTS.get("carry_adapt", True)) else 0,
+                                 return_hidden=return_hidden)
+        spk = res[0]
         out = spk.view(L, T, B, -1).sum(1)                           # (L, B, 64|4)
         lg = logits_of(net, out.reshape(L * B, -1), T).view(L, B, -1).transpose(0, 1)
         ticks = (spk.view(L, T, B, -1).permute(2, 0, 1, 3)            # (B, L, T, 4) per-tick
                  if getattr(net, "readout", "vote") == "membrane" else None)
+        if return_hidden:
+            hid = [h.view(L, T, B, -1).mean(1).transpose(0, 1) for h in res[2]]   # (B, L, N)
+            return lg, out.mean(-1).T / T, ticks, hid
         return lg, out.mean(-1).T / T, ticks                          # (B, L) output rate
+    if return_hidden:
+        raise SystemExit("--kd-teacher needs the fused (CUDA) path")
     if not carry:
         out, _ = net(enc)
         return logits_of(net, out, T).view(B, L, -1), out.view(B, L, -1).mean(-1) / T, None
@@ -269,6 +286,10 @@ def main():
                     help="surrogate gradient not propagated through the reset/adaptation spike terms")
     ap.add_argument("--select", choices=["best", "last"], default="best",
                     help="saved weights: best validation epoch (in the run's own mode) or last")
+    ap.add_argument("--kd-teacher", default="",
+                    help="MLP checkpoint for hidden-feature distillation (off if empty), e.g. "
+                         "assets/t2/mlp_r9_motion.pt")
+    ap.add_argument("--kd-weight", type=float, default=1.0, help="weight of the feature-KD MSE")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--fused", action=argparse.BooleanOptionalAction, default=True,
@@ -292,17 +313,34 @@ def main():
     fams = tuple(args.families.split(","))
     # optional cache of the (deterministic) dataset build: NMC_T2_CACHE=<dir>
     cdir = os.environ.get("NMC_T2_CACHE", "")
-    cfile = (Path(cdir) / f"t2_r{args.rounds.replace(',', '')}_f{int(args.faults)}_m{int(args.motion)}"
-             f"_s{args.seed}_{'-'.join(fams)}.npz") if cdir else None
-    if cfile is not None and cfile.exists():
-        z = np.load(cfile)
-        X, yh, ys, E, R = z["X"], z["yh"], z["ys"], z["E"], z["R"]
-    else:
-        X, yh, ys, E, R = t2_data.build([int(r) for r in args.rounds.split(",")], faults=args.faults,
-                                        motion=args.motion, seed=args.seed, families=fams)
+
+    def load_data(motion):
+        cfile = (Path(cdir) / f"t2_r{args.rounds.replace(',', '')}_f{int(args.faults)}_m{int(motion)}"
+                 f"_s{args.seed}_{'-'.join(fams)}.npz") if cdir else None
+        if cfile is not None and cfile.exists():
+            z = np.load(cfile)
+            return z["X"], z["yh"], z["ys"], z["E"], z["R"]
+        out = t2_data.build([int(r) for r in args.rounds.split(",")], faults=args.faults,
+                            motion=motion, seed=args.seed, families=fams)
         if cfile is not None:
             cfile.parent.mkdir(parents=True, exist_ok=True)
-            np.savez(cfile, X=X, yh=yh, ys=ys, E=E, R=R)
+            np.savez(cfile, X=out[0], yh=out[1], ys=out[2], E=out[3], R=out[4])
+        return out
+
+    X, yh, ys, E, R = load_data(args.motion)
+    kd = None
+    if args.kd_teacher:
+        from nmc.controllers.mlp import MLPPolicy
+        tck = torch.load(ROOT / args.kd_teacher, weights_only=False)
+        t_motion = bool(tck.get("motion", False))
+        Xt_ = X if t_motion == args.motion else load_data(t_motion)[0]
+        assert len(Xt_) == len(X) and np.array_equal(Xt_[:, :37], X[:, :37]), \
+            "teacher and student datasets must hold the same samples"
+        kd = {"teacher": MLPPolicy(tck["obs_dim"], 4, hidden=tuple(tck.get("hidden", (512, 512)))),
+              "X": Xt_, "motion": t_motion}
+        kd["teacher"].load_state_dict(tck["state_dict"]); kd["teacher"].eval()
+        for p_ in kd["teacher"].parameters():
+            p_.requires_grad_(False)
     eps = np.unique(E)
     # identical validation split to t2_train_snn.py (first draw of rng after build)
     val_eps = set(rng.choice(eps, max(1, len(eps) // 10), replace=False).tolist())
@@ -330,6 +368,25 @@ def main():
     if args.init:
         net.load_state_dict(torch.load(ROOT / args.init, weights_only=False)["state_dict"])
     opt = torch.optim.Adam(net.parameters(), lr=args.lr)
+    if kd is not None:
+        if not FUSED:
+            raise SystemExit("--kd-teacher needs the fused (CUDA) path")
+        kd["teacher"] = kd["teacher"].to(dev)
+        kd["xg"] = torch.from_numpy(kd["X"]).to(dev)
+        t_hidden = [m.out_features for m in kd["teacher"].body if isinstance(m, torch.nn.Linear)]
+        # learned linear projections: SNN hidden rate (N_l) -> MLP hidden (H_l), training only
+        kd["proj"] = torch.nn.ModuleList(torch.nn.Linear(net.fc[i].out_features, h_l)
+                                         for i, h_l in enumerate(t_hidden)).to(dev)
+        opt.add_param_group({"params": kd["proj"].parameters()})
+
+        def teacher_hidden(x):
+            """post-ReLU hidden activations of the frozen MLP (Linear-LN-ReLU-Dropout blocks)."""
+            hs, z = [], x
+            for m in kd["teacher"].body:
+                z = m(z)
+                if isinstance(m, torch.nn.ReLU):
+                    hs.append(z)
+            return hs
 
     def lr_at(ep_float):
         if args.warmup and ep_float < args.warmup:
@@ -355,13 +412,18 @@ def main():
         W = W[rng.permutation(len(W))]
         nsteps = math.ceil(len(W) / args.batch)
         tot, nl = 0.0, 0
+        kd_tot = 0.0
         run_l, run_n = 0.0, 0
         for k in range(nsteps):
             for g_ in opt.param_groups:
                 g_["lr"] = lr_at(ep + k / nsteps)
             idx = torch.as_tensor(W[k * args.batch:(k + 1) * args.batch], device=dev)
-            logits, orate, ticks = run_windows(net, xg, idx, args.tsteps, args.motion, args.carry,
-                                               gen=gen)
+            if kd is None:
+                logits, orate, ticks = run_windows(net, xg, idx, args.tsteps, args.motion, args.carry,
+                                                   gen=gen)
+            else:
+                logits, orate, ticks, hid = run_windows(net, xg, idx, args.tsteps, args.motion,
+                                                        args.carry, gen=gen, return_hidden=True)
             lm = (idx >= 0)
             lm[:, :burnin] = False
             sel = idx[lm]
@@ -379,6 +441,12 @@ def main():
                 loss = loss + args.tet * F.kl_div(F.log_softmax(tl_, -1).reshape(-1, tl_.shape[-1]),
                                                   tgt.reshape(-1, tl_.shape[-1]),
                                                   reduction="batchmean")
+            if kd is not None:
+                with torch.no_grad():
+                    th = teacher_hidden(kd["xg"][sel])
+                kd_l = sum(F.mse_loss(pj(h[lm]), t_) for pj, h, t_ in zip(kd["proj"], hid, th)) / len(th)
+                loss = loss + args.kd_weight * kd_l
+                kd_tot += float(kd_l) * len(sel)
             if args.out_floor > 0:
                 # output-activity floor: squared hinge on the per-decision output-layer rate
                 loss = loss + args.out_floor_lambda * (
@@ -399,8 +467,11 @@ def main():
         acc_r, acc_c = validate(net, xg, yh_g, va_starts, va_lens, args.tsteps, args.motion, gen)
         hist["epoch"].append(ep); hist["loss"].append(tot / nl); hist["val_reset"].append(acc_r)
         hist["val_carry"].append(acc_c); hist["lr"].append(lr_at(ep + 1)); hist["time"].append(time.time() - t0)
+        if kd is not None:
+            hist.setdefault("kd_mse", []).append(kd_tot / nl)
         print(f"epoch {ep:3d}: loss {tot / nl:.4f}  val_reset {acc_r:.3f}  val_carry {acc_c:.3f}  "
-              f"[{time.time() - t0:.0f}s]", flush=True)
+              + (f"kd_mse {kd_tot / nl:.4f}  " if kd is not None else "")
+              + f"[{time.time() - t0:.0f}s]", flush=True)
         v_mode = acc_c if args.carry else acc_r
         if v_mode > best[0]:
             best = (v_mode, ep, {k: v.detach().cpu().clone() for k, v in net.state_dict().items()})
@@ -417,7 +488,10 @@ def main():
                 "carry": bool(args.carry), "carry_adapt": bool(args.carry_adapt),
                 "K": args.K, "burnin": burnin,
                 "labels": args.labels, "faults": args.faults, "families": list(fams),
-                "rounds": args.rounds, "args": vars(args), "val_acc": val_acc, "hist": hist}, out)
+                "rounds": args.rounds, "args": vars(args), "val_acc": val_acc, "hist": hist,
+                **({"kd_teacher": args.kd_teacher, "kd_weight": args.kd_weight,
+                    "kd_proj": {k: v.detach().cpu() for k, v in kd["proj"].state_dict().items()}}
+                   if kd is not None else {})}, out)
     print(json.dumps({"out": args.out, "selected_epoch": sel_ep, "val_acc": val_acc,
                       "val_reset": hist["val_reset"][sel_ep], "val_carry": hist["val_carry"][sel_ep]}),
           flush=True)

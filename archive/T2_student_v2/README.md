@@ -1,8 +1,9 @@
 # T2 — Student v2: fault-aware DAgger from the MPC teacher
 
 **Date:** 2026-11-25 · **Status:** MLP student done (81% under faults). SNN student raised
-from 54% to **74–76% (T = 20) and 68–79% (T = 1)** by direct input + membrane readout
-(`carry/`, R3 S1). Membrane carry across decisions failed closed loop.
+from 54% to **≈ 73% at every T from 20 to 1** (3 training seeds each, ≈ −8 pts vs the MLP) by
+direct input + membrane readout (`carry/`, `seeds_energy/`, R3 S1). Membrane carry across
+decisions failed closed loop.
 
 ## Why
 
@@ -102,8 +103,32 @@ Same data, same paired 150 faulted seeds. Full table with CIs in `carry/results.
    * The principled remedy is DAgger collected with the carry student driving (R3 S5). Not
      tried yet.
 4. **Weakest fault family for the new SNN: compass drift** (61–82% vs 93% for the MLP).
-5. **Caveats.**
-   * Two training seeds only for the T = 20 and T = 1 cells; at T = 1 they differ by 11 pts.
+5. **Seed replication (`seeds_energy/README.md`): 3 training seeds per T.**
+
+   | T | mean ± SD | per seed | Δ vs MLP r9 [paired 95% CI] |
+   |---|---|---|---|
+   | 20 | 73.6 ± 2.7% | 74.0 / 76.0 / 70.7 | −7.8 [−13.8, −1.6] |
+   | 10 | 72.7 ± 7.3% | 72.7 / 65.3 / 80.0 | −8.7 [−14.2, −2.9] |
+   | 5 | 73.6 ± 9.5% | 65.3 / 71.3 / 84.0 | −7.8 [−13.3, −2.2] |
+   | 1 | 72.9 ± 5.4% | 78.7 / 68.0 / 72.0 | −8.4 [−14.0, −2.7] |
+
+   * **T does not matter** (all contrasts within ±1 pt).
+   * **The seed spread (65–84%) is as large as the remaining gap.**
+   * **The earlier "T = 1 matches the MLP" (78.7%) was a lucky seed and does not replicate.**
+   * Compass drift accounts for about half of the remaining gap.
+   * MLP-feature KD (λ = 1) did not help and made the net fire more; TET did not help either.
+     S1 = direct input + membrane readout only.
+6. **Energy** (`seeds_energy/energy.md`).
+   * The direct input is constant across ticks (verified bitwise), so the layer-1 current can be
+     computed once per decision and held.
+   * With the hold, the SNN costs 935 / 800 / 801 / 365 nJ per decision at T = 20 / 10 / 5 / 1.
+     The dense int8 MLP costs 2037 nJ and the sparse MLP / QNN twin about 951–980 nJ, so
+     T ≤ 10 is 1.2–2.7× cheaper.
+   * Without the hold the SNN loses at T ≥ 10.
+   * **Honest limit:** an equally sparse quantised twin of the same network is cheaper at every T
+     (0.54–0.98×). The saving comes from activation sparsity (70–89% of layer-1 units silent),
+     not from spiking itself.
+7. **Caveats.**
    * At T = 1 with reset there are no temporal dynamics: it is a binary-activation network.
    * The analog first layer is a dense multiply-accumulate (41 × 512), so E1 energy must be
      re-costed before any energy claim.

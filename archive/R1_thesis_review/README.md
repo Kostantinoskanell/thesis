@@ -263,7 +263,7 @@ literature in §4.
   | new MLP, round 3 + ON/OFF motion channels | **70%** |
 
   | new MLP, round 9 + motion | **81%** |
-  | new SNN (direct input + membrane readout, T = 20 / T = 1) | **74–76% / 68–79%** |
+  | new SNN (direct input + membrane readout, 3 seeds, any T from 20 to 1) | **≈ 73%** |
 
 * Details: `archive/T1_teacher_v2/README.md`, `archive/T2_student_v2/` (+ `carry/`).
 

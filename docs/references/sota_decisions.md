@@ -1132,7 +1132,15 @@ Goal: SNN ≥ 81% at T ≤ 10, with energy below the sparse QNN twin (E1c).
 * **S1 passed its gate** (offline ≥ 0.72 missed narrowly at 0.71, closed loop ≥ 70% met). Direct input + membrane readout: 74 / 76% at T = 20 (two seeds), 73% at T = 10, 79 / 68% at T = 1, against 54% for the old SNN student. The best T = 1 seed is −2.7 pts [−8.8, +3.5] vs the MLP.
 * TET (per-tick KL) did not help (66.7%). MLP-feature KD is not yet tried.
 * **S2 as specified failed.** Full carry silences the vote readout (13 / 5 / 0%). Membrane-only and direct + membrane carry lose 19–43 pts closed loop against reset, a copycat effect that offline accuracy hides.
-* Revised order: seed replication + E1 re-cost of the direct-input layer → S5 on-policy DAgger with the SNN driving (also the principled test for carry, with a learned α initialised at 0) → S3 event input (the SNN still has no motion channels; compass drift is its weakest family).
+* **Seed replication (3 seeds per T, 2026-11-26, `archive/T2_student_v2/seeds_energy/`).**
+  * ≈ 73% at T = 20 / 10 / 5 / 1 (73.6 / 72.7 / 73.6 / 72.9%), ≈ −8 pts vs the MLP at every T [CIs exclude 0].
+  * The single-seed T = 1 78.7% did not replicate.
+  * MLP-feature KD did not help (dropped).
+* **Energy.**
+  * With the layer-1 current computed once and held (exact), T ≤ 10 is 1.2–2.7× below the sparse MLP / QNN-twin rows. That meets the energy part of the goal.
+  * An equally sparse quantised twin is still cheaper (0.54–0.98×). The thesis claim must therefore be "sparse event-driven computation", not "spikes beat quantised ANNs".
+* **Next:** S5 (SNN-driven DAgger, collector ready) and S3 (event input; compass drift is about half of the remaining gap).
+* Original revised order (kept for the record): seed replication + E1 re-cost of the direct-input layer → S5 on-policy DAgger with the SNN driving (also the principled test for carry, with a learned α initialised at 0) → S3 event input (the SNN still has no motion channels; compass drift is its weakest family).
 
 ---
 

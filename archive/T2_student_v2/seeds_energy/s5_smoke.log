@@ -1,0 +1,7 @@
+[1/2] seed 119000 fault [1.       1.751857] steps 232 reached True coll  student_rate 0.09175  25s
+[2/2] seed 119001 fault [-1.  0.] steps 342 reached True coll  student_rate 0.08716  37s
+round 99: 2 eps, 574 steps, reached 2/2, collisions 0
+fields ['a_exec', 'a_teacher', 'beta', 'collision', 'ep', 'fault', 'obs', 'q', 'reached', 'seeds', 'step', 'student']
+student snn:assets/t2/carry/seq_T1_reset_dm.pt beta 0.0
+ep 0 seed 119000 fault sensor_bias steps 232 replay==a_exec True student-teacher agreement 0.737 q finite True soft-label rows sum 1.000
+ep 1 seed 119001 fault none steps 342 replay==a_exec True student-teacher agreement 0.635 q finite True soft-label rows sum 1.000

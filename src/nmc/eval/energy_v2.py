@@ -278,6 +278,62 @@ def yan_breakeven(T, **kw) -> float:
     return 0.5 * (lo + hi)
 
 
+def snn_direct_energy(in_dim, hidden, n_out, spikes, T, sc: Scenario, *,
+                      hold_input: bool = False, n_state_hidden: int = 2) -> Result:
+    """Per-decision energy of the T2 direct-input + membrane-readout spiking student
+    (archive/T2_student_v2/seeds_energy; added 2026-11-25, existing functions untouched).
+
+    Network: in_dim analog features -> hidden[0] ALIF -> hidden[1] ALIF -> n_out non-spiking
+    leaky integrators (LIFNet readout='membrane', no biases).
+    spikes   measured spikes per DECISION (summed over the T ticks) of hidden layers 0 and 1.
+    Pricing, same conventions as snn_energy / mlp_energy:
+      * layer 0 is a DENSE analog MAC (in_dim x hidden[0]) at w_prec x w_prec + acc_prec, one
+        weight fetch per MAC. hold_input=False: recomputed every tick (T x). hold_input=True:
+        the input is constant across the decision's ticks (encode_nav_obs_direct repeats one
+        feature vector), so the current I = W x is computed ONCE and held; the hold costs one
+        write + T reads of hidden[0] values at state precision unless state_in_regs.
+      * feature normalisation (clip / scale of the raw observation): 1 MUL + 1 ADD per input
+        at state precision; input values written + read once per MAC pass (8 KB buffer).
+      * layers 1..2 are event-driven: SynOps = spikes[0] * hidden[1] + spikes[1] * n_out,
+        each an accumulate at acc_prec + one weight fetch (+ accumulator RMW if acc_in_sram).
+      * ALIF state update for every hidden neuron and tick: 4 MUL + 5 ADD (snn_energy), state
+        (v, a) read + written per tick from SRAM unless state_in_regs.
+      * readout: per output and tick m = beta m + I (1 MUL + 1 ADD) and the running sum for the
+        time average (1 ADD), 2 values (m, sum) read + written per tick unless state_in_regs;
+        argmax = n_out - 1 compares (ADDs). No encoder / RNG.
+    Weights are fetched from one SRAM sized to the whole network (int8), as in snn_energy."""
+    add_w, mul_w = ARITH[sc.w_prec]
+    add_a, _ = ARITH[sc.acc_prec]
+    s_add, s_mul = ARITH[sc.state_prec]
+    h0, h1 = hidden
+    bits = BITS[sc.w_prec]
+    st_bits = BITS[sc.state_prec]
+    n_w = in_dim * h0 + h0 * h1 + h1 * n_out
+    w_mem = mem_pj_per_value(n_w * bits / 8, bits, sc.dram_weights) if sc.memory else 0.0
+    passes = 1 if hold_input else T
+    mac0 = in_dim * h0 * passes
+    synops = spikes[0] * h1 + spikes[1] * n_out
+    compute = mac0 * (mul_w + add_a)
+    compute += in_dim * (s_mul + s_add)                                   # normalisation
+    compute += synops * add_a
+    compute += (h0 + h1) * T * (4 * s_mul + 5 * s_add)                    # ALIF updates
+    compute += n_out * T * (s_mul + 2 * s_add) + (n_out - 1) * s_add      # readout + argmax
+    mem = 0.0
+    if sc.memory:
+        mem += mac0 * w_mem + synops * w_mem
+        mem += (1 + passes) * in_dim * mem_pj_per_value(8 * 1024, bits)   # input buffer
+        if sc.acc_in_sram:
+            mem += 2 * synops * mem_pj_per_value(8 * 1024, BITS[sc.acc_prec])
+        if not sc.state_in_regs:
+            st_size = ((h0 + h1) * n_state_hidden + 2 * n_out + (h0 if hold_input else 0)) * st_bits / 8
+            pv = mem_pj_per_value(st_size, st_bits)
+            mem += (h0 + h1) * T * n_state_hidden * 2 * pv                 # ALIF v, a
+            mem += n_out * T * 2 * 2 * pv                                   # readout m, sum
+            if hold_input:
+                mem += (1 + T) * h0 * pv                                    # held current
+    return Result(compute, mem)
+
+
 DEFAULT_SCENARIOS = [
     Scenario("v1: fp32 arithmetic only (published M6)", memory=False),
     Scenario("fp32 + SRAM weights + state in SRAM"),

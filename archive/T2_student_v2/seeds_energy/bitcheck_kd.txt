@@ -1,0 +1,63 @@
+# Default-path bit-identity check of the --kd-teacher edit (2026-11-26)
+# scripts/t2_train_snn_seq.py + src/nmc/controllers/alif_fused.py at git HEAD (802ac2a), run twice
+# (head, head2 = determinism control), vs the working tree (new). WSL RTX 4060, 1 epoch on round 0, seed 0, T = 5.
+# dm  = --no-carry --lr 5e-4 --clip 1.0 --detach-reset --select best --encoding direct --readout membrane
+# def = pure defaults (rate encoder, vote readout, carry, K 16, burn-in 20)
+# eq() = (all state_dict tensors torch.equal, hist loss/val/step_loss lists identical)
+# Then a KD smoke run of the working tree (dm + --kd-teacher assets/t2/mlp_r9_motion.pt).
+
+== head
+{"out": "out_dm.pt", "selected_epoch": 0, "val_acc": 0.9271257857290875, "val_reset": 0.9271257857290875, "val_carry": 0.8648200594045727}
+{"out": "out_def.pt", "selected_epoch": 0, "val_acc": 0.8062443876493749, "val_reset": 0.8062443876493749, "val_carry": 0.8062443876493749}
+== head2
+{"out": "out_dm.pt", "selected_epoch": 0, "val_acc": 0.9271257857290875, "val_reset": 0.9271257857290875, "val_carry": 0.8648200594045727}
+{"out": "out_def.pt", "selected_epoch": 0, "val_acc": 0.8062443876493749, "val_reset": 0.8062443876493749, "val_carry": 0.8062443876493749}
+== new
+{"out": "out_dm.pt", "selected_epoch": 0, "val_acc": 0.9271257857290875, "val_reset": 0.9271257857290875, "val_carry": 0.8648200594045727}
+{"out": "out_def.pt", "selected_epoch": 0, "val_acc": 0.8062443876493749, "val_reset": 0.8062443876493749, "val_carry": 0.8062443876493749}
+dm head vs head2 (determinism): (True, True)
+dm head vs new (default path): (True, True)
+def head vs head2 (determinism): (True, True)
+def head vs new (default path): (True, True)
+  ep 0 step 200/269: loss(last 200) 0.2479
+epoch   0: loss 0.2408  val_reset 0.927  val_carry 0.868  kd_mse 0.0720  [16s]
+{"out": "out_kd.pt", "selected_epoch": 0, "val_acc": 0.9265041099675347, "val_reset": 0.9265041099675347, "val_carry": 0.8675830627892519}
+kd keys /mnt/c/Users/hapos/Desktop/thesis/assets/t2/mlp_r9_motion.pt 1.0 ['0.weight', '0.bias', '1.weight', '1.bias'] [0.07197216901325179]
+
+# driver script:
+#!/usr/bin/env bash
+# default-path bit-identity check of the KD edit: HEAD tree (twice, determinism control) vs
+# working tree, 1 epoch on round 0, for the dm recipe and the pure defaults (rate/vote carry)
+set -u
+PY=~/miniconda3/envs/isaac/bin/python
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 KMP_DUPLICATE_LIB_OK=TRUE NMC_T2_DATA=$HOME/t2data
+unset NMC_T2_CACHE
+S=/mnt/c/Users/hapos/AppData/Local/Temp/claude/8270eb8aa767d2b0/0546974b-9f75-44cc-9ca4-0881df9b5f69/scratchpad
+rm -rf ~/bitcheck && mkdir -p ~/bitcheck/head ~/bitcheck/new ~/bitcheck/head2
+tar -xf $S/head.tar -C ~/bitcheck/head; tar -xf $S/head.tar -C ~/bitcheck/head2; tar -xf $S/new.tar -C ~/bitcheck/new
+DM="--rounds 0 --epochs 1 --seed 0 --tsteps 5 --no-carry --lr 5e-4 --clip 1.0 --detach-reset --select best --encoding direct --readout membrane"
+DEF="--rounds 0 --epochs 1 --seed 0 --tsteps 5"
+for t in head head2 new; do
+  cd ~/bitcheck/$t
+  $PY -W ignore scripts/t2_train_snn_seq.py $DM --out out_dm.pt > log_dm.txt 2>&1
+  $PY -W ignore scripts/t2_train_snn_seq.py $DEF --out out_def.pt > log_def.txt 2>&1
+  echo "== $t"; tail -n 1 log_dm.txt; tail -n 1 log_def.txt
+done
+cd ~/bitcheck
+$PY - <<'PY'
+import torch
+def eq(a, b):
+    A = torch.load(a, weights_only=False); B = torch.load(b, weights_only=False)
+    sd = all(torch.equal(A["state_dict"][k], B["state_dict"][k]) for k in A["state_dict"])
+    h = A["hist"]["loss"] == B["hist"]["loss"] and A["hist"]["val_reset"] == B["hist"]["val_reset"] \
+        and A["hist"]["val_carry"] == B["hist"]["val_carry"] and A["hist"]["step_loss"] == B["hist"]["step_loss"]
+    return sd, h
+for cfg in ("dm", "def"):
+    print(cfg, "head vs head2 (determinism):", eq(f"head/out_{cfg}.pt", f"head2/out_{cfg}.pt"))
+    print(cfg, "head vs new (default path):", eq(f"head/out_{cfg}.pt", f"new/out_{cfg}.pt"))
+PY
+# KD path smoke test (working tree, round 0, 1 epoch, T = 5)
+cd ~/bitcheck/new
+$PY -W ignore scripts/t2_train_snn_seq.py $DM --kd-teacher /mnt/c/Users/hapos/Desktop/thesis/assets/t2/mlp_r9_motion.pt --out out_kd.pt > log_kd.txt 2>&1
+tail -n 3 log_kd.txt
+$PY -c "import torch; c=torch.load('out_kd.pt',weights_only=False); print('kd keys', c['kd_teacher'], c['kd_weight'], list(c['kd_proj']), c['hist'].get('kd_mse'))"

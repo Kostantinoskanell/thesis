@@ -1,0 +1,442 @@
+{
+ "n_decisions": 44442,
+ "students": {
+  "snn:assets/t2/carry/seq_T20_reset_dm.pt": {
+   "T": 20,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    123.1963882446289,
+    70.61405944824219
+   ],
+   "spikes_p95": [
+    195.0,
+    98.0
+   ],
+   "silent_frac": [
+    0.8291055560112,
+    0.8654686212539673
+   ],
+   "rate_per_tick": [
+    0.012030897289514541,
+    0.006895904242992401
+   ]
+  },
+  "snn:assets/t2/carry/seq_T20_reset_dm_seed1.pt": {
+   "T": 20,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    141.18995666503906,
+    64.8787841796875
+   ],
+   "spikes_p95": [
+    200.0,
+    91.0
+   ],
+   "silent_frac": [
+    0.8093491196632385,
+    0.8754486441612244
+   ],
+   "rate_per_tick": [
+    0.013788081705570221,
+    0.006335818767547607
+   ]
+  },
+  "snn:assets/t2/carry/seq_T20_reset_dm_seed2.pt": {
+   "T": 20,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    141.66140747070312,
+    67.52637481689453
+   ],
+   "spikes_p95": [
+    201.0,
+    93.0
+   ],
+   "silent_frac": [
+    0.807817816734314,
+    0.8708359599113464
+   ],
+   "rate_per_tick": [
+    0.013834121823310851,
+    0.006594372540712356
+   ]
+  },
+  "snn:assets/t2/carry/seq_T10_reset_dm.pt": {
+   "T": 10,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    138.2178192138672,
+    75.09423828125
+   ],
+   "spikes_p95": [
+    176.0,
+    95.0
+   ],
+   "silent_frac": [
+    0.7731126546859741,
+    0.8552364706993103
+   ],
+   "rate_per_tick": [
+    0.026995667815208436,
+    0.01466684341430664
+   ]
+  },
+  "snn:assets/t2/carry/seq_T10_reset_dm_seed1.pt": {
+   "T": 10,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    157.15057373046875,
+    65.1628189086914
+   ],
+   "spikes_p95": [
+    191.0,
+    86.0
+   ],
+   "silent_frac": [
+    0.7468948364257812,
+    0.8742381930351257
+   ],
+   "rate_per_tick": [
+    0.030693471431732178,
+    0.01272711306810379
+   ]
+  },
+  "snn:assets/t2/carry/seq_T10_reset_dm_seed2.pt": {
+   "T": 10,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    124.08248901367188,
+    69.03217315673828
+   ],
+   "spikes_p95": [
+    161.0,
+    91.0
+   ],
+   "silent_frac": [
+    0.7926720380783081,
+    0.8663784861564636
+   ],
+   "rate_per_tick": [
+    0.024234861135482788,
+    0.013482846319675446
+   ]
+  },
+  "snn:assets/t2/carry/seq_T5_reset_dm.pt": {
+   "T": 5,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    171.51321411132812,
+    90.12629699707031
+   ],
+   "spikes_p95": [
+    215.0,
+    109.0
+   ],
+   "silent_frac": [
+    0.683519721031189,
+    0.8256692290306091
+   ],
+   "rate_per_tick": [
+    0.06699734926223755,
+    0.03520558476448059
+   ]
+  },
+  "snn:assets/t2/carry/seq_T5_reset_dm_seed1.pt": {
+   "T": 5,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    157.15052795410156,
+    76.38805389404297
+   ],
+   "spikes_p95": [
+    197.0,
+    96.0
+   ],
+   "silent_frac": [
+    0.7116660475730896,
+    0.8532202839851379
+   ],
+   "rate_per_tick": [
+    0.06138692498207092,
+    0.029839083552360535
+   ]
+  },
+  "snn:assets/t2/carry/seq_T5_reset_dm_seed2.pt": {
+   "T": 5,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    155.4946746826172,
+    85.35432434082031
+   ],
+   "spikes_p95": [
+    194.0,
+    107.0
+   ],
+   "silent_frac": [
+    0.7110680341720581,
+    0.8344770073890686
+   ],
+   "rate_per_tick": [
+    0.06074010729789734,
+    0.03334153294563293
+   ]
+  },
+  "snn:assets/t2/carry/seq_T2_reset_dm.pt": {
+   "T": 2,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    101.15082550048828,
+    106.97421264648438
+   ],
+   "spikes_p95": [
+    151.0,
+    137.0
+   ],
+   "silent_frac": [
+    0.8027430772781372,
+    0.7915778756141663
+   ],
+   "rate_per_tick": [
+    0.09878010302782059,
+    0.1044670045375824
+   ]
+  },
+  "snn:assets/t2/carry/seq_T1_reset_dm.pt": {
+   "T": 1,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    57.23291015625,
+    47.46928405761719
+   ],
+   "spikes_p95": [
+    104.0,
+    62.0
+   ],
+   "silent_frac": [
+    0.888217031955719,
+    0.9072864651679993
+   ],
+   "rate_per_tick": [
+    0.11178302764892578,
+    0.09271344542503357
+   ]
+  },
+  "snn:assets/t2/carry/seq_T1_reset_dm_seed1.pt": {
+   "T": 1,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    53.48744583129883,
+    40.23720932006836
+   ],
+   "spikes_p95": [
+    95.0,
+    51.0
+   ],
+   "silent_frac": [
+    0.8955323696136475,
+    0.9214116334915161
+   ],
+   "rate_per_tick": [
+    0.10446766763925552,
+    0.07858829945325851
+   ]
+  },
+  "snn:assets/t2/carry/seq_T1_reset_dm_seed2.pt": {
+   "T": 1,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    56.21040725708008,
+    39.16470718383789
+   ],
+   "spikes_p95": [
+    102.0,
+    52.0
+   ],
+   "silent_frac": [
+    0.8902140259742737,
+    0.9235064387321472
+   ],
+   "rate_per_tick": [
+    0.10978595167398453,
+    0.07649356871843338
+   ]
+  },
+  "snn:assets/t2/carry/seq_T20_reset_dm_kd.pt": {
+   "T": 20,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    342.23809814453125,
+    138.56564331054688
+   ],
+   "spikes_p95": [
+    411.0,
+    179.0
+   ],
+   "silent_frac": [
+    0.5763241052627563,
+    0.7893456816673279
+   ],
+   "rate_per_tick": [
+    0.03342168927192688,
+    0.013531801104545594
+   ]
+  },
+  "snn:assets/t2/carry/seq_T5_reset_dm_kd.pt": {
+   "T": 5,
+   "encoding": "direct",
+   "readout": "membrane",
+   "in_dim": 41,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    217.00537109375,
+    123.59957122802734
+   ],
+   "spikes_p95": [
+    275.0,
+    151.0
+   ],
+   "silent_frac": [
+    0.5904397964477539,
+    0.762194812297821
+   ],
+   "rate_per_tick": [
+    0.08476772308349609,
+    0.04828108251094818
+   ]
+  },
+  "snn:assets/t2/snn_nomotion_seed0.pt": {
+   "T": 20,
+   "encoding": "rate",
+   "readout": "vote",
+   "in_dim": 73,
+   "hidden": [
+    512,
+    512
+   ],
+   "spikes_per_decision": [
+    496.2270812988281,
+    53.56998062133789,
+    4.720849514007568
+   ],
+   "spikes_p95": [
+    583.0,
+    71.0,
+    10.0
+   ],
+   "silent_frac": [
+    0.4721203148365021,
+    0.9607871770858765,
+    0.9262367486953735
+   ],
+   "rate_per_tick": [
+    0.04845967590808868,
+    0.005231443420052528,
+    0.003688163682818413
+   ],
+   "enc_spikes_per_decision": 104.04902648925781,
+   "enc_rate_per_tick": 0.07126645649949165
+  }
+ },
+ "exactness": {
+  "encode_nav_obs_direct_T20_all_ticks_equal": true,
+  "encode_nav_obs_direct_T5_all_ticks_equal": true,
+  "layer1_current_bitwise_equal_across_ticks_256obs": true,
+  "layer1_has_bias": false,
+  "trainer_vs_eval_direct_features_maxabs": 5.960464477539063e-08
+ },
+ "mlp_r9": {
+  "obs_dim": 101,
+  "relu_zero_frac": [
+   0.6254667639732361,
+   0.5626813173294067
+  ],
+  "gamma": 0.5940740406513214
+ }
+}
