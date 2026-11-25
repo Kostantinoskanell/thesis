@@ -1,0 +1,101 @@
+[1/100] seed 123002 fault [0.         0.20004752] steps 240 reached True coll  student_rate 0.05159  12s
+[2/100] seed 123003 fault [-1.  0.] steps 237 reached True coll  student_rate 0.05311  17s
+[3/100] seed 123000 fault [-1.  0.] steps 473 reached True coll  student_rate 0.05763  18s
+[4/100] seed 123001 fault [1.        0.9448669] steps 517 reached True coll  student_rate 0.06231  19s
+[5/100] seed 123005 fault [0.         0.13224782] steps 275 reached True coll  student_rate 0.05295  25s
+[6/100] seed 123006 fault [2.       5.595074] steps 321 reached True coll  student_rate 0.05291  26s
+[7/100] seed 123004 fault [-1.  0.] steps 399 reached True coll  student_rate 0.05793  27s
+[8/100] seed 123008 fault [-1.  0.] steps 71 reached False coll static student_rate 0.06351  28s
+[9/100] seed 123007 fault [2.       5.186147] steps 235 reached False coll dynamic student_rate 0.04909  30s
+[10/100] seed 123010 fault [1.        1.6771535] steps 195 reached True coll  student_rate 0.0596  33s
+[11/100] seed 123009 fault [0.         0.17725128] steps 457 reached False coll dynamic student_rate 0.05391  36s
+[12/100] seed 123011 fault [0.         0.10541905] steps 409 reached True coll  student_rate 0.05225  39s
+[13/100] seed 123012 fault [0.        0.2768231] steps 347 reached True coll  student_rate 0.05357  41s
+[14/100] seed 123014 fault [3.         0.17352314] steps 242 reached True coll  student_rate 0.05054  44s
+[15/100] seed 123015 fault [2.        5.7490263] steps 243 reached True coll  student_rate 0.04833  46s
+[16/100] seed 123016 fault [1.        2.8948305] steps 348 reached True coll  student_rate 0.06992  52s
+[17/100] seed 123013 fault [-1.  0.] steps 737 reached True coll  student_rate 0.05513  54s
+[18/100] seed 123017 fault [-1.  0.] steps 331 reached True coll  student_rate 0.04901  55s
+[19/100] seed 123019 fault [3.        1.1955484] steps 207 reached True coll  student_rate 0.05247  59s
+[20/100] seed 123018 fault [1.       2.806267] steps 402 reached True coll  student_rate 0.05498  62s
+[21/100] seed 123020 fault [0.        0.1975328] steps 314 reached True coll  student_rate 0.05229  62s
+[22/100] seed 123023 fault [2.        2.2499223] steps 304 reached True coll  student_rate 0.05456  68s
+[23/100] seed 123021 fault [-1.  0.] steps 495 reached True coll  student_rate 0.05552  69s
+[24/100] seed 123022 fault [3.        0.8690025] steps 456 reached True coll  student_rate 0.04948  72s
+[25/100] seed 123026 fault [1.        2.0109453] steps 145 reached False coll dynamic student_rate 0.06161  75s
+[26/100] seed 123024 fault [3.         0.17523345] steps 328 reached True coll  student_rate 0.05429  75s
+[27/100] seed 123025 fault [-1.  0.] steps 465 reached True coll  student_rate 0.0526  79s
+[28/100] seed 123028 fault [2.        2.0146847] steps 227 reached True coll  student_rate 0.04566  80s
+[29/100] seed 123030 fault [2.       4.512225] steps 115 reached False coll static student_rate 0.05225  83s
+[30/100] seed 123027 fault [0.         0.12997861] steps 419 reached True coll  student_rate 0.05352  84s
+[31/100] seed 123029 fault [-1.  0.] steps 279 reached True coll  student_rate 0.04926  85s
+[32/100] seed 123031 fault [1.        2.5707514] steps 297 reached True coll  student_rate 0.05154  89s
+[33/100] seed 123032 fault [1.       2.608501] steps 358 reached True coll  student_rate 0.05957  92s
+[34/100] seed 123033 fault [-1.  0.] steps 297 reached True coll  student_rate 0.04889  92s
+[35/100] seed 123035 fault [-1.  0.] steps 263 reached True coll  student_rate 0.04648  97s
+[36/100] seed 123034 fault [3.         0.61629725] steps 445 reached True coll  student_rate 0.04726  98s
+[37/100] seed 123036 fault [-1.  0.] steps 286 reached True coll  student_rate 0.04922  98s
+[38/100] seed 123037 fault [2.        2.6144555] steps 270 reached True coll  student_rate 0.03236  103s
+[39/100] seed 123039 fault [0.         0.21679354] steps 307 reached True coll  student_rate 0.05086  106s
+[40/100] seed 123038 fault [-1.  0.] steps 414 reached True coll  student_rate 0.05663  108s
+[41/100] seed 123040 fault [2.      5.95589] steps 372 reached True coll  student_rate 0.0502  111s
+[42/100] seed 123041 fault [2.       3.302996] steps 253 reached False coll static student_rate 0.05146  111s
+[43/100] seed 123042 fault [3.         0.73077196] steps 202 reached True coll  student_rate 0.04155  112s
+[44/100] seed 123043 fault [0.         0.25406495] steps 341 reached True coll  student_rate 0.05387  119s
+[45/100] seed 123044 fault [1.        2.0470169] steps 360 reached True coll  student_rate 0.05963  119s
+[46/100] seed 123045 fault [3.        1.1084598] steps 593 reached False coll static student_rate 0.05579  125s
+[47/100] seed 123046 fault [3.        0.3020685] steps 396 reached True coll  student_rate 0.05598  128s
+[48/100] seed 123048 fault [-1.  0.] steps 210 reached False coll dynamic student_rate 0.05448  130s
+[49/100] seed 123050 fault [3.         0.50663066] steps 174 reached True coll  student_rate 0.04283  134s
+[50/100] seed 123049 fault [1.         0.81795776] steps 445 reached True coll  student_rate 0.06592  138s
+[51/100] seed 123051 fault [-1.  0.] steps 319 reached True coll  student_rate 0.05006  141s
+[52/100] seed 123052 fault [3.         0.51711994] steps 268 reached True coll  student_rate 0.05995  144s
+[53/100] seed 123047 fault [-1.  0.] steps 1045 reached True coll  student_rate 0.05655  144s
+[54/100] seed 123053 fault [-1.  0.] steps 201 reached False coll dynamic student_rate 0.05735  145s
+[55/100] seed 123054 fault [1.       1.330777] steps 310 reached True coll  student_rate 0.06152  151s
+[56/100] seed 123056 fault [-1.  0.] steps 338 reached False coll dynamic student_rate 0.05499  153s
+[57/100] seed 123055 fault [0.         0.11353201] steps 526 reached True coll  student_rate 0.05198  155s
+[58/100] seed 123057 fault [3.         0.45063803] steps 260 reached True coll  student_rate 0.05555  156s
+[59/100] seed 123058 fault [-1.  0.] steps 220 reached True coll  student_rate 0.05398  157s
+[60/100] seed 123059 fault [2.      4.17681] steps 363 reached True coll  student_rate 0.05897  163s
+[61/100] seed 123060 fault [2.        2.8719964] steps 348 reached True coll  student_rate 0.05421  164s
+[62/100] seed 123062 fault [1.        1.7501374] steps 176 reached True coll  student_rate 0.05254  167s
+[63/100] seed 123061 fault [1.       0.910606] steps 435 reached True coll  student_rate 0.0572  168s
+[64/100] seed 123065 fault [1.         0.62837076] steps 41 reached False coll static student_rate 0.06314  169s
+[65/100] seed 123064 fault [-1.  0.] steps 241 reached True coll  student_rate 0.04909  173s
+[66/100] seed 123063 fault [1.        2.8172326] steps 396 reached True coll  student_rate 0.06637  173s
+[67/100] seed 123067 fault [1.        2.7291424] steps 164 reached False coll dynamic student_rate 0.06905  177s
+[68/100] seed 123066 fault [1.        2.8933227] steps 395 reached True coll  student_rate 0.05333  178s
+[69/100] seed 123068 fault [-1.  0.] steps 389 reached True coll  student_rate 0.05226  182s
+[70/100] seed 123070 fault [3.        0.7484281] steps 200 reached False coll dynamic student_rate 0.05179  183s
+[71/100] seed 123069 fault [1.        0.9632664] steps 345 reached True coll  student_rate 0.04887  184s
+[72/100] seed 123071 fault [0.         0.33841053] steps 210 reached True coll  student_rate 0.05208  187s
+[73/100] seed 123073 fault [1.       2.357276] steps 288 reached True coll  student_rate 0.04985  191s
+[74/100] seed 123072 fault [3.        0.7366754] steps 357 reached True coll  student_rate 0.06069  192s
+[75/100] seed 123074 fault [0.         0.18569525] steps 288 reached True coll  student_rate 0.05468  194s
+[76/100] seed 123076 fault [0.         0.16354279] steps 248 reached False coll dynamic student_rate 0.06197  199s
+[77/100] seed 123075 fault [1.        1.8146716] steps 364 reached True coll  student_rate 0.04806  200s
+[78/100] seed 123078 fault [-1.  0.] steps 221 reached True coll  student_rate 0.04891  205s
+[79/100] seed 123077 fault [-1.  0.] steps 585 reached True coll  student_rate 0.05899  210s
+[80/100] seed 123080 fault [1.        0.8780086] steps 253 reached True coll  student_rate 0.05718  211s
+[81/100] seed 123079 fault [-1.  0.] steps 459 reached True coll  student_rate 0.05284  213s
+[82/100] seed 123083 fault [2.       5.994879] steps 82 reached False coll dynamic student_rate 0.05837  216s
+[83/100] seed 123081 fault [-1.  0.] steps 306 reached True coll  student_rate 0.05147  219s
+[84/100] seed 123082 fault [-1.  0.] steps 291 reached True coll  student_rate 0.04838  219s
+[85/100] seed 123084 fault [-1.  0.] steps 332 reached True coll  student_rate 0.0544  224s
+[86/100] seed 123086 fault [0.         0.15825711] steps 229 reached True coll  student_rate 0.04636  226s
+[87/100] seed 123088 fault [-1.  0.] steps 94 reached False coll dynamic student_rate 0.06359  228s
+[88/100] seed 123085 fault [2.        2.0294032] steps 357 reached False coll dynamic student_rate 0.04741  229s
+[89/100] seed 123087 fault [3.        1.0486704] steps 229 reached True coll  student_rate 0.05084  231s
+[90/100] seed 123090 fault [0.        0.1184816] steps 188 reached True coll  student_rate 0.0457  234s
+[91/100] seed 123092 fault [1.        1.9584721] steps 134 reached False coll dynamic student_rate 0.05105  238s
+[92/100] seed 123091 fault [1.        1.1903534] steps 414 reached True coll  student_rate 0.0623  242s
+[93/100] seed 123089 fault [-1.  0.] steps 504 reached True coll  student_rate 0.0532  242s
+[94/100] seed 123094 fault [1.        2.0621686] steps 324 reached True coll  student_rate 0.05803  250s
+[95/100] seed 123093 fault [0.        0.1880762] steps 441 reached True coll  student_rate 0.05369  251s
+[96/100] seed 123095 fault [-1.  0.] steps 360 reached True coll  student_rate 0.05226  251s
+[97/100] seed 123096 fault [0.         0.16515179] steps 413 reached True coll  student_rate 0.05375  262s
+[98/100] seed 123097 fault [3.         0.23830958] steps 429 reached True coll  student_rate 0.05654  263s
+[99/100] seed 123098 fault [3.         0.89450616] steps 469 reached True coll  student_rate 0.05725  264s
+[100/100] seed 123099 fault [3.         0.37527046] steps 513 reached True coll  student_rate 0.05872  275s
+round 103: 100 eps, 32878 steps, reached 82/100, collisions 18

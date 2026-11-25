@@ -290,6 +290,10 @@ def main():
                     help="MLP checkpoint for hidden-feature distillation (off if empty), e.g. "
                          "assets/t2/mlp_r9_motion.pt")
     ap.add_argument("--kd-weight", type=float, default=1.0, help="weight of the feature-KD MSE")
+    ap.add_argument("--val-base-rounds", default="",
+                    help="R3 S5 fine-tuning (off if empty): validation split of these leading "
+                         "rounds identical to a run on them alone (e.g. 0,...,9), plus 10%% of the "
+                         "added rounds' episodes")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--fused", action=argparse.BooleanOptionalAction, default=True,
@@ -342,8 +346,22 @@ def main():
         for p_ in kd["teacher"].parameters():
             p_.requires_grad_(False)
     eps = np.unique(E)
-    # identical validation split to t2_train_snn.py (first draw of rng after build)
-    val_eps = set(rng.choice(eps, max(1, len(eps) // 10), replace=False).tolist())
+    if not args.val_base_rounds:
+        # identical validation split to t2_train_snn.py (first draw of rng after build)
+        val_eps = set(rng.choice(eps, max(1, len(eps) // 10), replace=False).tolist())
+    else:
+        # R3 S5 fine-tuning: keep the ORIGINAL split of the base rounds (same first rng draw
+        # over the same episode ids, so the init checkpoint's train episodes stay out of val),
+        # then hold out 10% of the added rounds' episodes with a second draw.
+        base = set(int(r) for r in args.val_base_rounds.split(","))
+        in_base = np.isin(R, list(base))
+        eps_base = np.unique(E[in_base])
+        eps_new = np.unique(E[~in_base])
+        assert np.array_equal(eps_base, np.arange(len(eps_base))), \
+            "--val-base-rounds must be the leading rounds of --rounds"
+        val_eps = set(rng.choice(eps_base, max(1, len(eps_base) // 10), replace=False).tolist())
+        if len(eps_new):
+            val_eps |= set(rng.choice(eps_new, max(1, len(eps_new) // 10), replace=False).tolist())
     ep_ids, starts, lens = np.unique(E, return_index=True, return_counts=True)
     assert np.all(np.diff(starts) > 0) and np.array_equal(starts + lens, np.r_[starts[1:], len(E)]), \
         "episodes must be contiguous in t2_data.build output"

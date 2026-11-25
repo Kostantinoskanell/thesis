@@ -1,0 +1,45 @@
+# Default-path bit-identity check for scripts/t2_train_snn_seq.py (--val-base-rounds added, R3 S5)
+# git-HEAD trainer (copied to scripts/_head_t2_train_snn_seq.py, deleted afterwards) vs working tree, 1 epoch on round 0, RTX 4060
+# configs: dm recipe T=5 reset (head / wt / wt --val-base-rounds 0) and pure defaults (rate, vote, carry; head_def / wt_def)
+
+head vs wt: state_dict equal=True  hist(loss,val,step_loss,lr) equal=True  val_acc 0.927126 / 0.927126
+head vs wt_vb: state_dict equal=True  hist(loss,val,step_loss,lr) equal=True  val_acc 0.927126 / 0.927126
+head_def vs wt_def: state_dict equal=True  hist(loss,val,step_loss,lr) equal=True  val_acc 0.806244 / 0.806244
+/home/hapos/s5check/head.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 41 T 5 carry False K 16 burnin 0 batch 32 lr 0.0005 epochs 1 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init - encoding direct readout membrane tet 0.0
+/home/hapos/s5check/head.log:epoch   0: loss 0.1692  val_reset 0.927  val_carry 0.865  [23s]
+/home/hapos/s5check/wt.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 41 T 5 carry False K 16 burnin 0 batch 32 lr 0.0005 epochs 1 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init - encoding direct readout membrane tet 0.0
+/home/hapos/s5check/wt.log:epoch   0: loss 0.1692  val_reset 0.927  val_carry 0.865  [16s]
+/home/hapos/s5check/wt_vb.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 41 T 5 carry False K 16 burnin 0 batch 32 lr 0.0005 epochs 1 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init - encoding direct readout membrane tet 0.0
+/home/hapos/s5check/wt_vb.log:epoch   0: loss 0.1692  val_reset 0.927  val_carry 0.865  [20s]
+/home/hapos/s5check/head_def.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 73 T 20 carry True K 16 burnin 5 batch 32 lr 0.002 epochs 1 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset False out_floor 0.0 init - encoding rate readout vote tet 0.0
+/home/hapos/s5check/head_def.log:epoch   0: loss 0.3387  val_reset 0.806  val_carry 0.806  [21s]
+/home/hapos/s5check/wt_def.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 73 T 20 carry True K 16 burnin 5 batch 32 lr 0.002 epochs 1 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset False out_floor 0.0 init - encoding rate readout vote tet 0.0
+/home/hapos/s5check/wt_def.log:epoch   0: loss 0.3387  val_reset 0.806  val_carry 0.806  [20s]
+
+## driver
+#!/usr/bin/env bash
+set -u
+cd /mnt/c/Users/hapos/Desktop/thesis
+PY=~/miniconda3/envs/isaac/bin/python
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 KMP_DUPLICATE_LIB_OK=TRUE NMC_T2_DATA=$HOME/t2data NMC_T2_CACHE=$HOME/s5check/cache
+mkdir -p ~/s5check
+R="--rounds 0 --epochs 1 --tsteps 5 --lr 5e-4 --clip 1.0 --detach-reset --select best --encoding direct --readout membrane --no-carry --seed 0"
+$PY -W ignore -u scripts/_head_t2_train_snn_seq.py $R --out $HOME/s5check/head.pt > ~/s5check/head.log 2>&1
+$PY -W ignore -u scripts/t2_train_snn_seq.py $R --out $HOME/s5check/wt.pt > ~/s5check/wt.log 2>&1
+$PY -W ignore -u scripts/t2_train_snn_seq.py $R --val-base-rounds 0 --out $HOME/s5check/wt_vb.pt > ~/s5check/wt_vb.log 2>&1
+D="--rounds 0 --epochs 1 --seed 0"
+$PY -W ignore -u scripts/_head_t2_train_snn_seq.py $D --out $HOME/s5check/head_def.pt > ~/s5check/head_def.log 2>&1
+$PY -W ignore -u scripts/t2_train_snn_seq.py $D --out $HOME/s5check/wt_def.pt > ~/s5check/wt_def.log 2>&1
+echo done > ~/s5check/ALLDONE
+## comparison
+import torch, sys, os
+d = os.path.expanduser("~/s5check")
+def L(n): return torch.load(f"{d}/{n}.pt", weights_only=False, map_location="cpu")
+def cmp(a, b):
+    A, B = L(a), L(b)
+    sd = all(torch.equal(A["state_dict"][k], B["state_dict"][k]) for k in A["state_dict"])
+    keys = set(A["state_dict"]) == set(B["state_dict"])
+    h = all(A["hist"][k] == B["hist"][k] for k in A["hist"] if k != "time")
+    print(f"{a} vs {b}: state_dict equal={sd and keys}  hist(loss,val,step_loss,lr) equal={h}  "
+          f"val_acc {A['val_acc']:.6f} / {B['val_acc']:.6f}")
+cmp("head", "wt"); cmp("head", "wt_vb"); cmp("head_def", "wt_def")

@@ -1140,6 +1140,12 @@ Goal: SNN ≥ 81% at T ≤ 10, with energy below the sparse QNN twin (E1c).
   * With the layer-1 current computed once and held (exact), T ≤ 10 is 1.2–2.7× below the sparse MLP / QNN-twin rows. That meets the energy part of the goal.
   * An equally sparse quantised twin is still cheaper (0.54–0.98×). The thesis claim must therefore be "sparse event-driven computation", not "spikes beat quantised ANNs".
 * **Next:** S5 (SNN-driven DAgger, collector ready) and S3 (event input; compass drift is about half of the remaining gap).
+* **S5 result (2026-11-26, `archive/T2_student_v2/s5_dagger/`).** 3 SNN-driven DAgger rounds (β = 0, MPC labels, fine-tune per round), T = 5, 3 seeds.
+  * Mean 73.6 → 77.3% (+3.8 [−0.2, +7.8]). **The +5 criterion is not met**; round 2 reached +5.1, but that is post hoc.
+  * Against a same-epoch fine-tune without new data, the on-policy data adds only +2.0 [−1.6, +5.6].
+  * The seed SD falls from 9.5 to 2.4 pts, and the gap to the MLP is no longer significant (−4.0 [−9.6, +1.6]). Compass drift gains +13 but is still −17 vs the MLP.
+  * Carry with its own DAgger: 46 → 61% (+20 over its control; on-policy data is causal for the copycat collapse). It is still −17 vs reset after the same rounds, so carry stays out.
+  * **Next:** S3.
 * Original revised order (kept for the record): seed replication + E1 re-cost of the direct-input layer → S5 on-policy DAgger with the SNN driving (also the principled test for carry, with a learned α initialised at 0) → S3 event input (the SNN still has no motion channels; compass drift is its weakest family).
 
 ---

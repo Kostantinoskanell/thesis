@@ -1,0 +1,23 @@
+samples 436052 (train 394513, val 41539; 1215/135 episodes) in_dim 41 T 5 carry False K 16 burnin 0 batch 32 lr 0.0002 epochs 4 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init assets/t2/carry/seq_T5_reset_dm_seed2.pt encoding direct readout membrane tet 0.0
+  20 steps in 3.0s (807 steps/epoch)
+  ep 0 step 200/807: loss(last 200) 0.1977
+  ep 0 step 400/807: loss(last 200) 0.1986
+  ep 0 step 600/807: loss(last 200) 0.1973
+  ep 0 step 800/807: loss(last 200) 0.1972
+epoch   0: loss 0.1976  val_reset 0.711  val_carry 0.618  [13s]
+  ep 1 step 200/807: loss(last 200) 0.1952
+  ep 1 step 400/807: loss(last 200) 0.1929
+  ep 1 step 600/807: loss(last 200) 0.1940
+  ep 1 step 800/807: loss(last 200) 0.1944
+epoch   1: loss 0.1942  val_reset 0.715  val_carry 0.629  [22s]
+  ep 2 step 200/806: loss(last 200) 0.1908
+  ep 2 step 400/806: loss(last 200) 0.1939
+  ep 2 step 600/806: loss(last 200) 0.1906
+  ep 2 step 800/806: loss(last 200) 0.1892
+epoch   2: loss 0.1910  val_reset 0.715  val_carry 0.622  [31s]
+  ep 3 step 200/806: loss(last 200) 0.1881
+  ep 3 step 400/806: loss(last 200) 0.1898
+  ep 3 step 600/806: loss(last 200) 0.1903
+  ep 3 step 800/806: loss(last 200) 0.1870
+epoch   3: loss 0.1888  val_reset 0.713  val_carry 0.610  [41s]
+{"out": "assets/t2/s5/seq_T5_reset_dm_seed2_ctrl1.pt", "selected_epoch": 1, "val_acc": 0.7153999855557428, "val_reset": 0.7153999855557428, "val_carry": 0.6293603601434796}

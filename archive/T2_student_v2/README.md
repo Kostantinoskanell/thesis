@@ -133,6 +133,17 @@ Same data, same paired 150 faulted seeds. Full table with CIs in `carry/results.
    * The analog first layer is a dense multiply-accumulate (41 × 512), so E1 energy must be
      re-costed before any energy claim.
 
+## Update: S5, SNN-driven DAgger (`s5_dagger/README.md`)
+
+* Three DAgger rounds driven by the spiking student itself (T = 5, 3 seeds, MPC labels,
+  fine-tune per round) take the SNN from 73.6 ± 9.5% to **77.3 ± 2.4%** (round 2: 78.7 ± 1.3%).
+* The gain is +3.8 [−0.2, +7.8] pts, short of the plan's +5. About half of it is reproduced by
+  the same extra epochs without new data: S5 − control = +2.0 [−1.6, +5.6].
+* The gap to the MLP r9 is now −4.0 [−9.6, +1.6], no longer significant.
+* Compass drift 63 → 76%; sensor bias 80 → 70%.
+* The carry student driving its own rounds: 46 → 61%, +20 pts over its no-new-data control.
+  It is still 17 pts below reset.
+
 ## Reading (original run, before the S1 fix)
 
 1. **The teacher was the bottleneck.** Under faults, the same MLP architecture goes from 43% to
