@@ -13,6 +13,7 @@ labels.
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -50,7 +51,9 @@ def build(rounds, faults=True, motion=False, n_resample=2, temp=0.5, seed=0,
     Xs, Yh, Ys, E, R = [], [], [], [], []
     eid = 0
     for r in rounds:
-        d = np.load(ROOT / "data" / "t2" / f"round{r}.npz", allow_pickle=True)
+        # NMC_T2_DATA: optional local copy of data/t2 (WSL training reads /mnt/c slowly)
+        ddir = Path(os.environ.get("NMC_T2_DATA", ROOT / "data" / "t2"))
+        d = np.load(ddir / f"round{r}.npz", allow_pickle=True)
         teacher_driven = float(d["beta"]) >= 1.0
         for k in range(len(d["seeds"])):
             m = d["ep"] == k

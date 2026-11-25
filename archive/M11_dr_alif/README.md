@@ -89,3 +89,24 @@ python scripts/powered_retest.py --shift sensor --severity 0.20 --seeds 40 \
 * `train_ho-<family>/fig_snn_training_seed<k>.png`: per-run curves.
 * `fig_m11_val_acc.png`, `m11_val_acc.gif`: summary (`scripts/m11_summary_figure.py`).
 * Checkpoints: `assets/snn_dr/snn_dr_ho-<family>_seed<k>.pt`.
+
+## Closed-loop result on the held-out family (P1 protocol, 2026-11-25)
+
+Setup: sensor dropout 0.20, same 120 paired units as P1. Each DR net *k* (trained with
+dropout **held out**) is paired with frozen net *k*.
+
+| | success | Δ vs frozen | 95% CI | TOST ±5 |
+|---|---|---|---|---|
+| Frozen SNN | 17.5% | — | — | — |
+| DR SNN (dropout held out) | 19.5% | +2.0 pts | [−0.1, +4.1] (p = 0.064) | equivalent |
+
+Per net: −8.7, +11.5 and +3.2 pts, i.e. inconsistent.
+
+**Reading.**
+* Training on the *other* three fault families does not transfer reliably to an unseen fault
+  family.
+* This is the control the R1 review made mandatory. It makes the P1 e-prop gain
+  (+10.1 pts on the same units) **5× larger than what domain randomisation buys**.
+* e-prop's mechanism is still being dissected (P1 README).
+
+Analysis: `archive/P1_powered_retest/analysis_sensor_0.2_M13DR.md`.

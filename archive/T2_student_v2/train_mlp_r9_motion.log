@@ -1,0 +1,9 @@
+samples 436052 (train 391610, val 44442) in_dim 101 class counts [234738, 76250, 75593, 5029]
+C:\Users\hapos\Desktop\thesis\scripts\t2_train_mlp.py:75: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:823.)
+  tot += float(loss) * len(b)
+epoch 0: loss 0.2197 val_acc 0.700
+epoch 10: loss 0.1375 val_acc 0.696
+epoch 20: loss 0.1201 val_acc 0.700
+epoch 29: loss 0.1146 val_acc 0.698
+{"out": "assets/t2/mlp_r9_motion.pt", "val_acc": 0.6979883909225464, "n": 436052, "rounds": "0,1,2,3,4,5,6,7,8,9", "labels": "soft", "faults": true, "motion": true, "epochs": 30, "batch": 512, "lr": 0.001, "seed": 0, "threads": 3}

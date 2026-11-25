@@ -8,7 +8,11 @@ Students (name -> checkpoint):
   "old MLP"         assets/mlp_frozen_go2.pt         (A*-teacher DAgger MLP, M2)
   "old SNN"         assets/snn_seeds/snn_seed0.pt    (A*-teacher ALIF SNN, M3)
   "mlp:<path>"      a T2 MLP student (t2_train_mlp.py; obs_dim 37 or 101 with motion)
-  "snn:<path>"      a T2 SNN student (t2_train_snn.py; motion flag in the checkpoint)
+  "snn:<path>"      a T2 SNN student (t2_train_snn.py; motion flag in the checkpoint).
+                    Checkpoints from t2_train_snn_seq.py with "carry": True keep the
+                    membrane/adaptation state across act() calls (reset per episode:
+                    a fresh Student is built for every episode); all others reset the
+                    state at every decision, exactly as before.
 
 Writes archive/T2_student_v2/eval_<tag>.csv (resumable): student, seed, family,
 severity, onset, reached, collision, kind, fell, steps, t, rate (SNN mean hidden rate).
@@ -59,8 +63,11 @@ class Student:
                      pop_size=ck["pop_size"], neuron=ck.get("neuron", "lif"))
         net.load_state_dict(ck["state_dict"]); net.eval()
         self.kind, self.motion = "snn", bool(ck.get("motion", False))
-        self.snn = SNNNavController(net, n_steps=ck["tsteps"], plasticity_enabled=False, seed=seed)
+        self.carry = bool(ck.get("carry", False))
+        self.snn = SNNNavController(net, n_steps=ck["tsteps"], plasticity_enabled=False, seed=seed,
+                                    carry_state=self.carry)
         self.net, self.T, self.rng = net, ck["tsteps"], np.random.default_rng(seed)
+        self.state = None            # carried membrane state (motion path), episode start
 
     def act(self, o):
         import torch
@@ -79,7 +86,10 @@ class Student:
         mr = (self.rng.random((self.T, m.size)) < (m * MAX_RATE_P)[None]).astype(np.float32)
         x = torch.as_tensor(np.concatenate([r, mr], axis=1)).unsqueeze(1)
         with torch.no_grad():
-            out_sum, spikes = self.net(x)
+            if self.carry:
+                out_sum, spikes, self.state = self.net.step(x, self.state)
+            else:
+                out_sum, spikes = self.net(x)
         self.snn._account(np.concatenate([r, mr], axis=1), spikes)
         return self.net.decode(out_sum)
 

@@ -3,3 +3,7 @@ C:\Users\hapos\Desktop\thesis\scripts\t2_train_mlp.py:75: UserWarning: Convertin
 Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:823.)
   tot += float(loss) * len(b)
 epoch 0: loss 0.2000 val_acc 0.801
+epoch 10: loss 0.1242 val_acc 0.789
+epoch 20: loss 0.1094 val_acc 0.788
+epoch 29: loss 0.1047 val_acc 0.790
+{"out": "assets/t2/mlp_r4_motion.pt", "val_acc": 0.7898538112640381, "n": 270877, "rounds": "0,1,2,3,4", "labels": "soft", "faults": true, "motion": true, "epochs": 30, "batch": 512, "lr": 0.001, "seed": 0, "threads": 3}

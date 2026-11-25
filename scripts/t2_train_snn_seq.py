@@ -1,0 +1,321 @@
+"""T2 sequence trainer for the spiking student: truncated BPTT over windows of K consecutive
+decisions, with the ALIF membrane potential + threshold adaptation optionally CARRIED from
+one decision's last tick into the next decision's first tick (CRPI-style, Xu et al. ICML
+2026; the fix that let the L8 walker run at T = 1-3).
+
+Same network (ALIF 73->512->512->64, population vote), same data (data/t2/round*.npz via
+scripts/t2_data.py, faults re-corrupted the same way), same validation-episode split and
+the same loss (soft-label KL + 0.1 CE, or class-weighted hard CE) as scripts/t2_train_snn.py.
+What changes:
+
+  * samples are windows of `burnin + K` consecutive decisions of one episode (random phase
+    per epoch). Carry mode: the state starts at rest at the window's first decision (or at
+    the true episode start, if that is inside the window) and is carried through it; the
+    first `burnin` decisions only warm the state (no loss). No-carry mode: every decision
+    starts from rest (exactly what t2_train_snn.py / the evaluator do), burn-in unused.
+  * `--K 1 --no-carry` therefore reproduces the old per-decision trainer (shuffled single
+    decisions), used for the longer "improved-fidelity" reset baseline.
+  * the spike encoding runs on the GPU (torch_encode, same distribution as
+    train_snn_go2._encode_batch; the TTFS part is identical) to keep CPU use low.
+
+Validation reports two accuracies on the held-out episodes: `val_reset` (every decision from
+rest, = t2_train_snn.py's val_acc) and `val_carry` (each whole episode run from its first
+decision with the state carried throughout, = what the carry evaluator does closed loop).
+
+Usage (WSL):  python scripts/t2_train_snn_seq.py --rounds 0,1,2,3,4,5,6,7,8,9 --tsteps 10 \
+                  --carry --out assets/t2/carry/snn_T10_carry_seed0.pt --device cuda
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import sys
+import time
+from pathlib import Path
+
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+from nmc.controllers.snn import LIFNet
+from nmc.encoding.spike_encoding import encode_nav_obs_dim
+import t2_data
+
+N_LIDAR = 32
+MAX_RATE_P = 200.0 * 1.0 / 1000.0          # = train_snn_go2.MAX_RATE_P
+_ARENA_HALF_M, _V_MAX, _OMEGA_MAX = 5.0, 0.8, 1.5
+
+
+def torch_encode(xb: torch.Tensor, T: int, motion: bool, gen=None, uniforms=None):
+    """GPU twin of train_snn_go2._encode_batch (+ t2_train_snn motion channels).
+    xb (N, 37|101) -> (T, N, 73|137). `uniforms` (list of tensors) replaces torch.rand
+    for the exactness test against the numpy encoder."""
+    N = xb.shape[0]
+    u = list(uniforms) if uniforms is not None else None
+
+    def rnd(*shape):
+        if u is not None:
+            return u.pop(0)
+        return torch.rand(*shape, device=xb.device, generator=gen)
+
+    lidar = xb[:, :N_LIDAR]
+    near = (1.0 - lidar).clamp(0.0, 1.0)
+    rate_dist = (rnd(T, N, N_LIDAR) < (near * MAX_RATE_P)[None]).float()
+    lat = torch.round((1.0 - near) * (T - 1)).long()                 # half-to-even, as np
+    ttfs = (torch.arange(T, device=xb.device)[:, None, None] == lat[None]) & (near > 0)[None]
+    g = xb[:, N_LIDAR:N_LIDAR + 5]
+    gx = (g[:, 0] / _ARENA_HALF_M).clamp(-1, 1)
+    gy = (g[:, 1] / _ARENA_HALF_M).clamp(-1, 1)
+    h = (g[:, 2] / math.pi).clamp(-1, 1)
+    vn = (g[:, 3] / _V_MAX).clamp(0.0, 1.0)
+    w = (g[:, 4] / _OMEGA_MAX).clamp(-1, 1)
+    scal = torch.stack([gx.clamp(min=0), (-gx).clamp(min=0), gy.clamp(min=0), (-gy).clamp(min=0),
+                        h.clamp(min=0), (-h).clamp(min=0), vn, w.clamp(min=0), (-w).clamp(min=0)], 1)
+    rate_scal = (rnd(T, N, 9) < (scal * MAX_RATE_P)[None]).float()
+    parts = [rate_dist, ttfs.float(), rate_scal]
+    if motion:
+        p = xb[:, 37:] * MAX_RATE_P
+        parts.append((rnd(T, N, p.shape[1]) < p[None]).float())
+    return torch.cat(parts, 2)
+
+
+def logits_of(net, out_sum):
+    return out_sum.view(-1, net.n_pops, net.pop_size).sum(-1)
+
+
+def make_windows(starts, lens, K, burnin, rng, random_phase=True):
+    """Index matrix (Nw, burnin + K) into the flat sample arrays, -1 = padding. Loss
+    positions are columns >= burnin with index >= 0. Left padding (burn-in reaching before
+    the episode start) is fed as zero input from the resting state, which keeps the state
+    exactly at rest, i.e. it is the true episode start."""
+    rows = []
+    L = burnin + K
+    for s0, n in zip(starts, lens):
+        ph = int(rng.integers(K)) if (random_phase and K > 1) else 0
+        for ws in range(-ph, n, K):
+            a, b = max(ws, 0), min(ws + K, n)
+            if b <= a:
+                continue
+            row = np.full(L, -1, dtype=np.int64)
+            lo = max(0, a - burnin)                          # first decision fed (episode-relative)
+            seq = np.arange(lo, b)
+            off = burnin - (a - lo)                           # column where `lo` goes
+            row[off:off + len(seq)] = s0 + seq
+            rows.append(row)
+    return np.stack(rows)
+
+
+FUSED = False          # set in main(): Triton time loop (nmc.controllers.alif_fused)
+
+
+def run_windows(net, xg, idx, T, motion, carry, gen=None):
+    """idx (B, L) long tensor on device. Returns logits (B, L, 4)."""
+    B, L = idx.shape
+    valid = (idx >= 0)
+    flat = xg[idx.clamp(min=0).reshape(-1)]
+    enc = torch_encode(flat, T, motion, gen=gen) * valid.reshape(1, -1, 1).float()
+    if FUSED:
+        from nmc.controllers.alif_fused import fused_lifnet_ticks
+        # (T, B*L, F) -> continuous tick stream (L*T, B, F); decision l = ticks l*T..l*T+T-1
+        ticks = enc.view(T, B, L, -1).permute(2, 0, 1, 3).reshape(L * T, B, -1)
+        spk, _ = fused_lifnet_ticks(net, ticks, period=0 if carry else T)
+        out = spk.view(L, T, B, -1).sum(1)                           # (L, B, 64)
+        return logits_of(net, out.reshape(L * B, -1)).view(L, B, -1).transpose(0, 1)
+    if not carry:
+        out, _ = net(enc)
+        return logits_of(net, out).view(B, L, -1)
+    enc = enc.view(T, B, L, -1)
+    state = None
+    outs = []
+    for l in range(L):
+        out, _, state = net.step(enc[:, :, l], state)
+        outs.append(logits_of(net, out))
+    return torch.stack(outs, 1)
+
+
+@torch.no_grad()
+def validate(net, xg, yh_va, va_starts, va_lens, T, motion, gen, chunk_dec=2048):
+    """val_reset (each decision from rest) and val_carry (whole episodes, state carried)."""
+    net.eval()
+    dev = xg.device
+    # reset: all val decisions independent
+    allidx = np.concatenate([np.arange(s, s + n) for s, n in zip(va_starts, va_lens)])
+    correct = 0
+    for k in range(0, len(allidx), chunk_dec):
+        ii = torch.as_tensor(allidx[k:k + chunk_dec], device=dev)
+        x = torch_encode(xg[ii], T, motion, gen=gen)
+        if FUSED:
+            from nmc.controllers.alif_fused import fused_lifnet_ticks
+            spk, _ = fused_lifnet_ticks(net, x, period=T)
+            out = spk.sum(0)
+        else:
+            out, _ = net(x)
+        correct += int((logits_of(net, out).argmax(-1) == yh_va[ii]).sum())
+    acc_reset = correct / len(allidx)
+    # carry: episodes in parallel, padded to the longest, decisions in order
+    Lmax = int(max(va_lens))
+    idx = np.full((len(va_starts), Lmax), -1, dtype=np.int64)
+    for j, (s, n) in enumerate(zip(va_starts, va_lens)):
+        idx[j, :n] = np.arange(s, s + n)
+    idx = torch.as_tensor(idx, device=dev)
+    state = None
+    correct = 0
+    if FUSED:
+        from nmc.controllers.alif_fused import fused_lifnet_ticks
+        CH = 16                                                       # decisions per chunk
+        for l0 in range(0, Lmax, CH):
+            cols = idx[:, l0:l0 + CH]                                 # (Bv, c)
+            c = cols.shape[1]
+            v = (cols >= 0)
+            enc = torch_encode(xg[cols.clamp(min=0).reshape(-1)], T, motion, gen=gen)
+            enc = enc * v.reshape(1, -1, 1).float()                   # (T, Bv*c, F)
+            ticks = enc.view(T, len(cols), c, -1).permute(2, 0, 1, 3).reshape(c * T, len(cols), -1)
+            spk, state = fused_lifnet_ticks(net, ticks, period=0, state=state)
+            out = spk.view(c, T, len(cols), -1).sum(1)                # (c, Bv, 64)
+            pred = logits_of(net, out.reshape(c * len(cols), -1)).view(c, len(cols), -1).argmax(-1).T
+            correct += int(((pred == yh_va[cols.clamp(min=0)]) & v).sum())
+    else:
+        for l in range(Lmax):
+            col = idx[:, l]
+            v = (col >= 0)
+            x = torch_encode(xg[col.clamp(min=0)], T, motion, gen=gen) * v[None, :, None].float()
+            out, _, state = net.step(x, state)
+            pred = logits_of(net, out).argmax(-1)
+            correct += int(((pred == yh_va[col.clamp(min=0)]) & v).sum())
+    acc_carry = correct / len(allidx)
+    return acc_reset, acc_carry
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rounds", default="0,1,2,3,4,5,6,7,8,9")
+    ap.add_argument("--labels", choices=["hard", "soft"], default="soft")
+    ap.add_argument("--faults", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--motion", action="store_true")
+    ap.add_argument("--families", default="dropout,sensor_bias,sensor_range,goal_drift")
+    ap.add_argument("--carry", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--K", type=int, default=16, help="loss decisions per window")
+    ap.add_argument("--burnin", type=int, default=-1,
+                    help="warm-up decisions without loss; -1 = auto ceil(100 ticks / T) "
+                         "with carry, 0 without")
+    ap.add_argument("--epochs", type=int, default=12)
+    ap.add_argument("--batch", type=int, default=32, help="windows per optimiser step")
+    ap.add_argument("--tsteps", type=int, default=20)
+    ap.add_argument("--lr", type=float, default=2e-3)
+    ap.add_argument("--lr-min", type=float, default=0.0, help="cosine floor")
+    ap.add_argument("--warmup", type=int, default=0, help="linear warm-up epochs")
+    ap.add_argument("--clip", type=float, default=0.0, help="grad-norm clip (0 = off)")
+    ap.add_argument("--init", default="", help="warm-start checkpoint (optional)")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--fused", action=argparse.BooleanOptionalAction, default=True,
+                    help="Triton fused ALIF time loop (CUDA only; verified against LIFNet.step)")
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+    torch.set_num_threads(1)
+    global FUSED
+    FUSED = bool(args.fused and args.device.startswith("cuda"))
+    burnin = args.burnin if args.burnin >= 0 else (math.ceil(100 / args.tsteps) if args.carry else 0)
+    if not args.carry:
+        burnin = 0
+    torch.manual_seed(args.seed)
+    rng = np.random.default_rng(args.seed)
+    fams = tuple(args.families.split(","))
+    X, yh, ys, E, R = t2_data.build([int(r) for r in args.rounds.split(",")], faults=args.faults,
+                                    motion=args.motion, seed=args.seed, families=fams)
+    eps = np.unique(E)
+    # identical validation split to t2_train_snn.py (first draw of rng after build)
+    val_eps = set(rng.choice(eps, max(1, len(eps) // 10), replace=False).tolist())
+    ep_ids, starts, lens = np.unique(E, return_index=True, return_counts=True)
+    assert np.all(np.diff(starts) > 0) and np.array_equal(starts + lens, np.r_[starts[1:], len(E)]), \
+        "episodes must be contiguous in t2_data.build output"
+    is_va = np.array([e in val_eps for e in ep_ids])
+    tr_starts, tr_lens = starts[~is_va], lens[~is_va]
+    va_starts, va_lens = starts[is_va], lens[is_va]
+    dev = torch.device(args.device)
+    gen = torch.Generator(device=dev); gen.manual_seed(args.seed)
+    xg = torch.from_numpy(X).to(dev)
+    yh_g = torch.from_numpy(yh).to(dev)
+    ys_g = torch.from_numpy(ys).to(dev)
+    tr_mask = np.zeros(len(E), bool)
+    for s, n in zip(tr_starts, tr_lens):
+        tr_mask[s:s + n] = True
+    counts = np.bincount(yh[tr_mask], minlength=4)
+    w = torch.as_tensor(counts.sum() / np.maximum(counts, 1), dtype=torch.float32)
+    w = (w / w.mean()).to(dev)
+    in_dim = encode_nav_obs_dim(N_LIDAR) + (64 if args.motion else 0)
+    net = LIFNet(in_dim=in_dim, hidden=(512, 512), n_pops=4, pop_size=16, neuron="alif").to(dev)
+    if args.init:
+        net.load_state_dict(torch.load(ROOT / args.init, weights_only=False)["state_dict"])
+    opt = torch.optim.Adam(net.parameters(), lr=args.lr)
+
+    def lr_at(ep_float):
+        if args.warmup and ep_float < args.warmup:
+            return args.lr * (ep_float + 1e-3) / args.warmup
+        p = (ep_float - args.warmup) / max(1e-9, args.epochs - args.warmup)
+        return args.lr_min + 0.5 * (args.lr - args.lr_min) * (1 + math.cos(math.pi * min(1.0, p)))
+
+    print(f"samples {len(X)} (train {int(tr_mask.sum())}, val {int((~tr_mask).sum())}; "
+          f"{len(tr_starts)}/{len(va_starts)} episodes) in_dim {in_dim} T {args.tsteps} "
+          f"carry {args.carry} K {args.K} burnin {burnin} batch {args.batch} lr {args.lr} "
+          f"epochs {args.epochs} labels {args.labels} faults {args.faults} motion {args.motion} "
+          f"fused {FUSED}",
+          flush=True)
+    hist = {"epoch": [], "loss": [], "val_reset": [], "val_carry": [], "lr": [], "time": []}
+    t0 = time.time()
+    for ep in range(args.epochs):
+        net.train()
+        W = make_windows(tr_starts, tr_lens, args.K, burnin, rng)
+        W = W[rng.permutation(len(W))]
+        nsteps = math.ceil(len(W) / args.batch)
+        tot, nl = 0.0, 0
+        for k in range(nsteps):
+            for g_ in opt.param_groups:
+                g_["lr"] = lr_at(ep + k / nsteps)
+            idx = torch.as_tensor(W[k * args.batch:(k + 1) * args.batch], device=dev)
+            logits = run_windows(net, xg, idx, args.tsteps, args.motion, args.carry, gen=gen)
+            lm = (idx >= 0)
+            lm[:, :burnin] = False
+            sel = idx[lm]
+            lg = logits[lm]
+            yb = yh_g[sel]
+            if args.labels == "soft":
+                loss = F.kl_div(F.log_softmax(lg, -1), ys_g[sel], reduction="batchmean") \
+                    + 0.1 * F.cross_entropy(lg, yb)
+            else:
+                loss = F.cross_entropy(lg, yb, weight=w)
+            opt.zero_grad()
+            loss.backward()
+            if args.clip > 0:
+                torch.nn.utils.clip_grad_norm_(net.parameters(), args.clip)
+            opt.step()
+            tot += float(loss) * len(sel); nl += len(sel)
+            if ep == 0 and k == 19:
+                print(f"  20 steps in {time.time() - t0:.1f}s ({nsteps} steps/epoch)", flush=True)
+        acc_r, acc_c = validate(net, xg, yh_g, va_starts, va_lens, args.tsteps, args.motion, gen)
+        hist["epoch"].append(ep); hist["loss"].append(tot / nl); hist["val_reset"].append(acc_r)
+        hist["val_carry"].append(acc_c); hist["lr"].append(lr_at(ep + 1)); hist["time"].append(time.time() - t0)
+        print(f"epoch {ep:3d}: loss {tot / nl:.4f}  val_reset {acc_r:.3f}  val_carry {acc_c:.3f}  "
+              f"[{time.time() - t0:.0f}s]", flush=True)
+    out = ROOT / args.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    val_acc = hist["val_carry"][-1] if args.carry else hist["val_reset"][-1]
+    torch.save({"state_dict": {k: v.detach().cpu() for k, v in net.state_dict().items()},
+                "in_dim": in_dim, "hidden": [512, 512], "n_pops": 4, "pop_size": 16,
+                "tsteps": args.tsteps, "neuron": "alif", "motion": args.motion,
+                "carry": bool(args.carry), "K": args.K, "burnin": burnin,
+                "labels": args.labels, "faults": args.faults, "families": list(fams),
+                "rounds": args.rounds, "args": vars(args), "val_acc": val_acc, "hist": hist}, out)
+    print(json.dumps({"out": args.out, "val_acc": val_acc, "val_reset": hist["val_reset"][-1],
+                      "val_carry": hist["val_carry"][-1]}), flush=True)
+
+
+if __name__ == "__main__":
+    main()

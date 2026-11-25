@@ -1,0 +1,67 @@
+episodes_sensor_0.2.csv: 720 tasks already done, 240 to run (7200 episodes, 16 workers)
+  [1/240] e-prop epreset SNN net0 seed7001: 0.53  elapsed 16.1 min, eta 3838.3 min
+  [2/240] e-prop epreset SNN net1 seed7001: 0.27  elapsed 16.2 min, eta 1928.2 min
+  [3/240] e-prop shufTD SNN net2 seed7000: 0.17  elapsed 18.1 min, eta 1433.6 min
+  [4/240] e-prop shufTD SNN net2 seed7001: 0.37  elapsed 18.5 min, eta 1092.6 min
+  [5/240] e-prop epreset SNN net0 seed7000: 0.20  elapsed 18.7 min, eta 881.1 min
+  [6/240] e-prop shufTD SNN net0 seed7001: 0.37  elapsed 19.9 min, eta 777.9 min
+  [7/240] e-prop shufTD SNN net0 seed7000: 0.10  elapsed 20.0 min, eta 665.4 min
+  [8/240] e-prop shufTD SNN net1 seed7001: 0.30  elapsed 20.0 min, eta 581.4 min
+  [9/240] e-prop epreset SNN net2 seed7001: 0.43  elapsed 20.1 min, eta 515.5 min
+  [10/240] e-prop epreset SNN net0 seed7002: 0.27  elapsed 21.7 min, eta 500.0 min
+  [11/240] e-prop epreset SNN net2 seed7000: 0.07  elapsed 21.9 min, eta 456.5 min
+  [12/240] e-prop shufTD SNN net1 seed7000: 0.17  elapsed 22.4 min, eta 425.1 min
+  [13/240] e-prop epreset SNN net1 seed7000: 0.07  elapsed 22.4 min, eta 391.8 min
+  [14/240] e-prop shufTD SNN net0 seed7002: 0.13  elapsed 22.7 min, eta 365.9 min
+  [15/240] e-prop epreset SNN net1 seed7002: 0.33  elapsed 25.0 min, eta 375.5 min
+  [16/240] e-prop shufTD SNN net1 seed7002: 0.20  elapsed 27.2 min, eta 380.3 min
+  [17/240] e-prop shufTD SNN net2 seed7002: 0.23  elapsed 34.7 min, eta 455.5 min
+  [18/240] e-prop shufTD SNN net0 seed7003: 0.20  elapsed 37.1 min, eta 458.0 min
+  [19/240] e-prop epreset SNN net0 seed7004: 0.27  elapsed 38.5 min, eta 447.9 min
+  [20/240] e-prop epreset SNN net0 seed7003: 0.23  elapsed 39.4 min, eta 433.6 min
+  [21/240] e-prop epreset SNN net2 seed7002: 0.37  elapsed 40.2 min, eta 418.7 min
+  [22/240] e-prop shufTD SNN net2 seed7003: 0.13  elapsed 41.2 min, eta 408.6 min
+  [23/240] e-prop shufTD SNN net1 seed7003: 0.13  elapsed 41.7 min, eta 393.8 min
+  [24/240] e-prop shufTD SNN net2 seed7004: 0.20  elapsed 42.4 min, eta 381.2 min
+  [25/240] e-prop epreset SNN net2 seed7004: 0.23  elapsed 42.6 min, eta 366.5 min
+  [26/240] e-prop shufTD SNN net1 seed7004: 0.20  elapsed 42.7 min, eta 351.6 min
+  [27/240] e-prop epreset SNN net1 seed7003: 0.13  elapsed 44.5 min, eta 351.3 min
+  [28/240] e-prop shufTD SNN net0 seed7004: 0.17  elapsed 44.9 min, eta 339.7 min
+  [29/240] e-prop epreset SNN net1 seed7004: 0.17  elapsed 45.2 min, eta 328.8 min
+  [30/240] e-prop epreset SNN net2 seed7003: 0.07  elapsed 46.0 min, eta 321.7 min
+  [31/240] e-prop shufTD SNN net0 seed7005: 0.27  elapsed 48.5 min, eta 327.2 min
+  [32/240] e-prop epreset SNN net0 seed7005: 0.20  elapsed 52.7 min, eta 342.5 min
+C:\Users\hapos\Desktop\thesis\src\nmc\rl\numpy_policy.py:19: RuntimeWarning: overflow encountered in exp
+  return x / (1.0 + np.exp(-x))
+WARNING: Nan, Inf or huge value in QACC at DOF 3. The simulation is unstable. Time = 10.2640.
+
+  [33/240] e-prop shufTD SNN net1 seed7005: 0.07  elapsed 57.7 min, eta 361.9 min
+  [34/240] e-prop epreset SNN net2 seed7005: 0.27  elapsed 58.5 min, eta 354.4 min
+  [35/240] e-prop shufTD SNN net2 seed7005: 0.13  elapsed 59.7 min, eta 349.8 min
+  [36/240] e-prop epreset SNN net1 seed7005: 0.23  elapsed 60.1 min, eta 340.4 min
+  [37/240] e-prop shufTD SNN net1 seed7006: 0.10  elapsed 61.3 min, eta 336.3 min
+  [38/240] e-prop epreset SNN net0 seed7006: 0.33  elapsed 61.9 min, eta 328.8 min
+  [39/240] e-prop shufTD SNN net0 seed7007: 0.27  elapsed 61.9 min, eta 318.8 min
+  [40/240] e-prop shufTD SNN net0 seed7006: 0.13  elapsed 62.7 min, eta 313.3 min
+  [41/240] e-prop epreset SNN net1 seed7006: 0.23  elapsed 64.5 min, eta 312.8 min
+  [42/240] e-prop epreset SNN net0 seed7007: 0.27  elapsed 65.9 min, eta 310.6 min
+  [43/240] e-prop epreset SNN net1 seed7007: 0.20  elapsed 65.9 min, eta 302.1 min
+  [44/240] e-prop shufTD SNN net1 seed7007: 0.20  elapsed 66.9 min, eta 298.0 min
+  [45/240] e-prop epreset SNN net2 seed7006: 0.17  elapsed 67.5 min, eta 292.5 min
+  [46/240] e-prop shufTD SNN net2 seed7006: 0.20  elapsed 67.6 min, eta 285.2 min
+  [47/240] e-prop epreset SNN net2 seed7007: 0.23  elapsed 70.7 min, eta 290.1 min
+  [48/240] e-prop shufTD SNN net2 seed7007: 0.20  elapsed 71.7 min, eta 286.7 min
+  [49/240] e-prop epreset SNN net0 seed7008: 0.20  elapsed 75.2 min, eta 293.0 min
+  [50/240] e-prop shufTD SNN net0 seed7008: 0.17  elapsed 80.3 min, eta 305.0 min
+  [51/240] e-prop epreset SNN net2 seed7008: 0.13  elapsed 81.6 min, eta 302.5 min
+  [52/240] e-prop epreset SNN net1 seed7008: 0.27  elapsed 83.3 min, eta 301.0 min
+  [53/240] e-prop shufTD SNN net1 seed7008: 0.23  elapsed 84.5 min, eta 298.0 min
+  [54/240] e-prop shufTD SNN net0 seed7009: 0.27  elapsed 84.7 min, eta 291.6 min
+  [55/240] e-prop shufTD SNN net2 seed7008: 0.10  elapsed 85.4 min, eta 287.4 min
+  [56/240] e-prop epreset SNN net0 seed7010: 0.30  elapsed 85.6 min, eta 281.2 min
+  [57/240] e-prop shufTD SNN net2 seed7009: 0.20  elapsed 85.7 min, eta 275.3 min
+  [58/240] e-prop shufTD SNN net1 seed7009: 0.23  elapsed 86.2 min, eta 270.4 min
+  [59/240] e-prop epreset SNN net0 seed7009: 0.30  elapsed 86.4 min, eta 265.0 min
+  [60/240] e-prop epreset SNN net2 seed7009: 0.30  elapsed 87.9 min, eta 263.7 min
+  [61/240] e-prop shufTD SNN net0 seed7010: 0.30  elapsed 90.1 min, eta 264.3 min
+  [62/240] e-prop epreset SNN net1 seed7010: 0.13  elapsed 91.5 min, eta 262.8 min

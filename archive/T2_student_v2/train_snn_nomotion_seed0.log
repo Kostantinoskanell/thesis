@@ -1,0 +1,14 @@
+samples 436052 (train 391610, val 44442) in_dim 73 T 20 labels soft faults True motion False families ('dropout', 'sensor_bias', 'sensor_range', 'goal_drift')
+epoch   0: loss 0.2867  val_acc 0.634  [252s]
+epoch   1: loss 0.2699  val_acc 0.623  [443s]
+epoch   2: loss 0.2712  val_acc 0.638  [540s]
+epoch   3: loss 0.2749  val_acc 0.630  [623s]
+epoch   4: loss 0.2799  val_acc 0.626  [939s]
+epoch   5: loss 0.2923  val_acc 0.626  [1419s]
+epoch   6: loss 0.3016  val_acc 0.599  [1886s]
+epoch   7: loss 0.3004  val_acc 0.623  [2353s]
+epoch   8: loss 0.2954  val_acc 0.628  [2823s]
+epoch   9: loss 0.2901  val_acc 0.631  [3284s]
+epoch  10: loss 0.2877  val_acc 0.630  [3739s]
+epoch  11: loss 0.2877  val_acc 0.629  [4195s]
+{"out": "assets/t2/snn_nomotion_seed0.pt", "val_acc": 0.6294496197290851}

@@ -1,0 +1,101 @@
+[1/100] seed 27002 fault [-1.  0.] steps 210 reached True coll   15s
+[2/100] seed 27001 fault [2.        5.3296905] steps 268 reached True coll   17s
+[3/100] seed 27000 fault [3.        1.0417264] steps 262 reached False coll dynamic  17s
+[4/100] seed 27003 fault [-1.  0.] steps 152 reached False coll dynamic  21s
+[5/100] seed 27004 fault [2.        3.3505304] steps 203 reached True coll   24s
+[6/100] seed 27005 fault [3.        0.3108527] steps 284 reached True coll   26s
+[7/100] seed 27007 fault [1.        2.8659284] steps 213 reached True coll   30s
+[8/100] seed 27006 fault [1.        1.1094621] steps 350 reached True coll   31s
+[9/100] seed 27008 fault [0.         0.25314963] steps 290 reached False coll dynamic  36s
+[10/100] seed 27009 fault [0.         0.21799676] steps 272 reached False coll dynamic  39s
+[11/100] seed 27010 fault [2.        1.6387165] steps 537 reached True coll   47s
+[12/100] seed 27012 fault [3.        0.8363808] steps 248 reached True coll   48s
+[13/100] seed 27013 fault [0.         0.18580529] steps 102 reached False coll static  51s
+[14/100] seed 27011 fault [1.        2.5069654] steps 497 reached True coll   52s
+[15/100] seed 27015 fault [0.        0.2656512] steps 310 reached True coll   62s
+[16/100] seed 27014 fault [0.         0.11305551] steps 495 reached True coll   64s
+[17/100] seed 27018 fault [0.         0.13174947] steps 248 reached False coll dynamic  72s
+[18/100] seed 27017 fault [3.        1.1648482] steps 646 reached False coll static  81s
+[19/100] seed 27019 fault [2.       3.322062] steps 326 reached True coll   82s
+[20/100] seed 27020 fault [1.        1.9850184] steps 173 reached False coll dynamic  87s
+[21/100] seed 27016 fault [0.         0.34387606] steps 1152 reached False coll static  88s
+[22/100] seed 27021 fault [2.       4.179979] steps 332 reached True coll   94s
+[23/100] seed 27023 fault [-1.  0.] steps 299 reached True coll   97s
+[24/100] seed 27022 fault [-1.  0.] steps 398 reached True coll   100s
+[25/100] seed 27024 fault [1.       0.651624] steps 312 reached False coll dynamic  103s
+[26/100] seed 27026 fault [3.         0.17070061] steps 245 reached True coll   107s
+[27/100] seed 27025 fault [1.       1.419163] steps 381 reached True coll   109s
+[28/100] seed 27027 fault [3.       0.693267] steps 191 reached True coll   109s
+[29/100] seed 27030 fault [0.         0.27031747] steps 238 reached False coll static  117s
+[30/100] seed 27028 fault [2.       2.294114] steps 380 reached True coll   120s
+[31/100] seed 27029 fault [1.        2.9806638] steps 429 reached False coll static  121s
+[32/100] seed 27033 fault [1.        2.3894114] steps 139 reached False coll dynamic  126s
+[33/100] seed 27031 fault [-1.  0.] steps 411 reached True coll   129s
+[34/100] seed 27034 fault [2.        1.5590291] steps 219 reached True coll   133s
+[35/100] seed 27032 fault [-1.  0.] steps 426 reached True coll   134s
+[36/100] seed 27035 fault [-1.  0.] steps 338 reached True coll   141s
+[37/100] seed 27036 fault [0.         0.27526274] steps 296 reached True coll   141s
+[38/100] seed 27037 fault [3.        0.5651977] steps 252 reached True coll   142s
+[39/100] seed 27040 fault [1.       2.006999] steps 29 reached False coll dynamic  144s
+[40/100] seed 27038 fault [1.        1.5609436] steps 444 reached True coll   155s
+[41/100] seed 27041 fault [3.         0.28769895] steps 442 reached True coll   159s
+[42/100] seed 27042 fault [0.         0.13487932] steps 266 reached True coll   163s
+[43/100] seed 27039 fault [3.        0.7800087] steps 680 reached True coll   163s
+[44/100] seed 27043 fault [-1.  0.] steps 312 reached True coll   168s
+[45/100] seed 27045 fault [1.        2.7531936] steps 359 reached False coll static  174s
+[46/100] seed 27044 fault [0.         0.30551484] steps 438 reached True coll   176s
+[47/100] seed 27046 fault [2.        3.6711853] steps 385 reached False coll static  180s
+[48/100] seed 27048 fault [2.       3.315773] steps 175 reached False coll static  182s
+[49/100] seed 27047 fault [3.        0.5284122] steps 300 reached True coll   184s
+[50/100] seed 27051 fault [3.        1.1542891] steps 85 reached False coll static  186s
+[51/100] seed 27049 fault [-1.  0.] steps 207 reached True coll   186s
+[52/100] seed 27052 fault [1.       2.939734] steps 130 reached False coll dynamic  191s
+[53/100] seed 27050 fault [3.         0.81000787] steps 286 reached False coll dynamic  192s
+[54/100] seed 27053 fault [0.        0.2921128] steps 375 reached False coll dynamic  198s
+[55/100] seed 27054 fault [0.         0.21618944] steps 267 reached True coll   199s
+[56/100] seed 27055 fault [0.         0.32742777] steps 312 reached True coll   202s
+[57/100] seed 27056 fault [-1.  0.] steps 160 reached False coll dynamic  204s
+[58/100] seed 27057 fault [1.        1.1596437] steps 287 reached True coll   208s
+[59/100] seed 27058 fault [3.        0.5892197] steps 270 reached True coll   210s
+[60/100] seed 27059 fault [3.         0.26955155] steps 380 reached True coll   216s
+[61/100] seed 27062 fault [2.        1.6094123] steps 96 reached False coll dynamic  219s
+[62/100] seed 27061 fault [2.        5.9868274] steps 437 reached True coll   224s
+[63/100] seed 27063 fault [0.         0.34401187] steps 374 reached True coll   230s
+[64/100] seed 27064 fault [2.       2.791236] steps 334 reached True coll   234s
+[65/100] seed 27065 fault [1.       1.168668] steps 219 reached True coll   237s
+[66/100] seed 27066 fault [3.         0.60433936] steps 141 reached False coll static  238s
+[67/100] seed 27068 fault [1.        1.6199429] steps 193 reached False coll dynamic  244s
+[68/100] seed 27067 fault [1.        1.6147358] steps 240 reached True coll   245s
+[69/100] seed 27069 fault [1.        2.9319088] steps 250 reached True coll   252s
+[70/100] seed 27060 fault [2.        3.3940578] steps 1501 reached False coll   254s
+[71/100] seed 27070 fault [2.        2.2925923] steps 393 reached True coll   257s
+[72/100] seed 27073 fault [3.        1.0792321] steps 87 reached False coll dynamic  260s
+[73/100] seed 27072 fault [3.         0.28532323] steps 269 reached True coll   263s
+[74/100] seed 27071 fault [2.        3.2026727] steps 360 reached True coll   265s
+[75/100] seed 27076 fault [1.         0.89120907] steps 222 reached True coll   271s
+[76/100] seed 27074 fault [0.         0.16298875] steps 344 reached True coll   271s
+[77/100] seed 27075 fault [0.         0.20569365] steps 276 reached True coll   273s
+[78/100] seed 27078 fault [0.         0.24608241] steps 270 reached True coll   279s
+[79/100] seed 27079 fault [1.        2.4990075] steps 282 reached True coll   282s
+[80/100] seed 27077 fault [-1.  0.] steps 395 reached False coll dynamic  283s
+[81/100] seed 27080 fault [3.        0.8981843] steps 196 reached False coll dynamic  286s
+[82/100] seed 27083 fault [0.         0.23335311] steps 211 reached True coll   292s
+[83/100] seed 27081 fault [2.       2.146665] steps 330 reached True coll   292s
+[84/100] seed 27082 fault [3.         0.89202535] steps 360 reached True coll   294s
+[85/100] seed 27085 fault [1.        2.8753624] steps 205 reached False coll   299s
+[86/100] seed 27084 fault [3.         0.40768638] steps 311 reached True coll   302s
+[87/100] seed 27087 fault [1.        1.4944352] steps 268 reached True coll   308s
+[88/100] seed 27088 fault [-1.  0.] steps 407 reached True coll   315s
+[89/100] seed 27089 fault [-1.  0.] steps 291 reached False coll dynamic  319s
+[90/100] seed 27090 fault [2.        1.7132435] steps 294 reached True coll   324s
+[91/100] seed 27091 fault [3.        0.8738351] steps 198 reached True coll   326s
+[92/100] seed 27092 fault [3.         0.43797594] steps 89 reached False coll dynamic  327s
+[93/100] seed 27093 fault [3.         0.77310777] steps 170 reached False coll dynamic  331s
+[94/100] seed 27094 fault [-1.  0.] steps 284 reached False coll dynamic  336s
+[95/100] seed 27086 fault [2.       4.767733] steps 1501 reached False coll   342s
+[96/100] seed 27096 fault [-1.  0.] steps 283 reached True coll   345s
+[97/100] seed 27095 fault [3.        1.0197083] steps 415 reached False coll dynamic  345s
+[98/100] seed 27097 fault [3.         0.36771417] steps 475 reached True coll   357s
+[99/100] seed 27099 fault [2.        3.2651243] steps 402 reached True coll   358s
+[100/100] seed 27098 fault [1.        1.5741903] steps 569 reached False coll dynamic  363s
+round 7: 100 eps, 33055 steps, reached 63/100, collisions 34
