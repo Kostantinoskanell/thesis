@@ -1,0 +1,7 @@
+membrane readout T5 carry True carry_adapt True: max |out diff| 1.91e-06 grad rel err ['1.7e-05', '4.0e-06', '1.3e-07']
+membrane readout T5 carry False carry_adapt True: max |out diff| 9.54e-07 grad rel err ['1.2e-05', '2.0e-06', '1.1e-07']
+membrane readout T10 carry True carry_adapt False: max |out diff| 7.63e-06 grad rel err ['1.2e-05', '8.4e-06', '2.7e-07']
+membrane readout T20 carry True carry_adapt True: max |out diff| 1.91e-05 grad rel err ['1.5e-05', '4.6e-06', '2.6e-07']
+membrane forward == step(None): True
+direct features numpy vs torch max diff 5.9604645e-08
+chunked carry == continuous (membrane readout): 7.152557373046875e-07

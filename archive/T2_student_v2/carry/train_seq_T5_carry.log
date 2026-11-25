@@ -1,0 +1,63 @@
+samples 436052 (train 391610, val 44442; 1215/135 episodes) in_dim 73 T 5 carry True K 16 burnin 20 batch 32 lr 0.0005 epochs 12 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init -
+  20 steps in 7.4s (801 steps/epoch)
+  ep 0 step 200/801: loss(last 200) 0.3394
+  ep 0 step 400/801: loss(last 200) 0.3469
+  ep 0 step 600/801: loss(last 200) 0.3363
+  ep 0 step 800/801: loss(last 200) 0.3362
+epoch   0: loss 0.3395  val_reset 0.577  val_carry 0.577  [41s]
+  ep 1 step 200/801: loss(last 200) 0.3292
+  ep 1 step 400/801: loss(last 200) 0.3372
+  ep 1 step 600/801: loss(last 200) 0.3307
+  ep 1 step 800/801: loss(last 200) 0.3340
+epoch   1: loss 0.3327  val_reset 0.577  val_carry 0.577  [82s]
+  ep 2 step 200/801: loss(last 200) 0.3317
+  ep 2 step 400/801: loss(last 200) 0.3319
+  ep 2 step 600/801: loss(last 200) 0.3406
+  ep 2 step 800/801: loss(last 200) 0.3339
+epoch   2: loss 0.3344  val_reset 0.534  val_carry 0.577  [128s]
+  ep 3 step 200/801: loss(last 200) 0.3346
+  ep 3 step 400/801: loss(last 200) 0.3381
+  ep 3 step 600/801: loss(last 200) 0.3351
+  ep 3 step 800/801: loss(last 200) 0.3376
+epoch   3: loss 0.3364  val_reset 0.577  val_carry 0.577  [163s]
+  ep 4 step 200/801: loss(last 200) 0.3345
+  ep 4 step 400/801: loss(last 200) 0.3373
+  ep 4 step 600/801: loss(last 200) 0.3390
+  ep 4 step 800/801: loss(last 200) 0.3332
+epoch   4: loss 0.3361  val_reset 0.577  val_carry 0.577  [194s]
+  ep 5 step 200/801: loss(last 200) 0.3351
+  ep 5 step 400/801: loss(last 200) 0.3353
+  ep 5 step 600/801: loss(last 200) 0.3375
+  ep 5 step 800/801: loss(last 200) 0.3368
+epoch   5: loss 0.3362  val_reset 0.577  val_carry 0.577  [224s]
+  ep 6 step 200/801: loss(last 200) 0.3312
+  ep 6 step 400/801: loss(last 200) 0.3395
+  ep 6 step 600/801: loss(last 200) 0.3336
+  ep 6 step 800/801: loss(last 200) 0.3369
+epoch   6: loss 0.3353  val_reset 0.577  val_carry 0.578  [255s]
+  ep 7 step 200/801: loss(last 200) 0.3343
+  ep 7 step 400/801: loss(last 200) 0.3373
+  ep 7 step 600/801: loss(last 200) 0.3342
+  ep 7 step 800/801: loss(last 200) 0.3381
+epoch   7: loss 0.3360  val_reset 0.551  val_carry 0.578  [299s]
+  ep 8 step 200/801: loss(last 200) 0.3411
+  ep 8 step 400/801: loss(last 200) 0.3341
+  ep 8 step 600/801: loss(last 200) 0.3402
+  ep 8 step 800/801: loss(last 200) 0.3304
+epoch   8: loss 0.3366  val_reset 0.576  val_carry 0.578  [343s]
+  ep 9 step 200/801: loss(last 200) 0.3306
+  ep 9 step 400/801: loss(last 200) 0.3298
+  ep 9 step 600/801: loss(last 200) 0.3300
+  ep 9 step 800/801: loss(last 200) 0.3282
+epoch   9: loss 0.3297  val_reset 0.576  val_carry 0.579  [402s]
+  ep 10 step 200/800: loss(last 200) 0.3292
+  ep 10 step 400/800: loss(last 200) 0.3262
+  ep 10 step 600/800: loss(last 200) 0.3287
+  ep 10 step 800/800: loss(last 200) 0.3268
+epoch  10: loss 0.3278  val_reset 0.576  val_carry 0.579  [455s]
+  ep 11 step 200/802: loss(last 200) 0.3257
+  ep 11 step 400/802: loss(last 200) 0.3316
+  ep 11 step 600/802: loss(last 200) 0.3252
+  ep 11 step 800/802: loss(last 200) 0.3265
+epoch  11: loss 0.3273  val_reset 0.575  val_carry 0.579  [493s]
+{"out": "assets/t2/carry/seq_T5_carry.pt", "selected_epoch": 9, "val_acc": 0.5792043562395932, "val_reset": 0.5760091805049278, "val_carry": 0.5792043562395932}

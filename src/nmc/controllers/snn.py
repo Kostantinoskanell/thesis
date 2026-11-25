@@ -87,10 +87,18 @@ class LIFNet(nn.Module):
     neuron="lif"  -> vanilla leaky integrate-and-fire (snn.Leaky).
     neuron="alif" -> adaptive-LIF (D2 SOTA upgrade): adaptive threshold for
                      longer temporal memory. Same weights/decode; drop-in.
+
+    readout="vote"     (default) spiking output layer of n_pops x pop_size neurons,
+                       action = population with most spikes (unchanged behaviour).
+    readout="membrane" (optional, T2 readout study) n_pops NON-spiking leaky-integrator
+                       output neurons (mem = beta * mem + W h); out_sum = sum over ticks of
+                       their membrane potential, logits = out_sum / T (time-averaged
+                       membrane; Van den Berghe et al. NeurIPS 2025 style), action = argmax.
     """
 
     def __init__(self, in_dim: int, hidden=(512, 512), n_pops: int = 4,
-                 pop_size: int = 16, beta: float = 0.95, neuron: str = "lif"):
+                 pop_size: int = 16, beta: float = 0.95, neuron: str = "lif",
+                 readout: str = "vote"):
         super().__init__()
         if not _HAS_SNNTORCH:
             raise ImportError("snntorch is required to instantiate LIFNet")
@@ -99,10 +107,22 @@ class LIFNet(nn.Module):
         self.n_pops = n_pops
         self.pop_size = pop_size
         self.neuron = neuron
+        self.readout = readout
+        if readout == "membrane":
+            self.out_dim = n_pops
+            self.pop_size = 1
+            self.out_beta = beta
+            n_cells = len(hidden)               # spiking cells for the hidden layers only
+        elif readout == "vote":
+            n_cells = len(hidden) + 1
+        else:
+            raise ValueError(f"unknown readout {readout!r} (use 'vote' or 'membrane')")
 
         dims = [in_dim, *hidden, self.out_dim]
         self.fc = nn.ModuleList(nn.Linear(dims[i], dims[i + 1], bias=False)
                                 for i in range(len(dims) - 1))
+        if readout == "membrane":
+            dims = dims[:n_cells + 1]           # -> cell lists below cover hidden layers only
         if neuron == "alif":
             self.lif = nn.ModuleList(ALIFCell(beta=beta, spike_grad=spike_grad)
                                      for _ in range(len(dims) - 1))
@@ -117,6 +137,9 @@ class LIFNet(nn.Module):
         If return_mem=True, returns (out_sum, spikes, mems) where mems contains the
         membrane potentials at each layer for each timestep.
         """
+        if self.readout == "membrane":
+            out_sum, all_spikes, _ = self._run_membrane(x_seq, None, True)
+            return (out_sum, all_spikes, None) if return_mem else (out_sum, all_spikes)
         states = [cell.init_state() for cell in self.lif]
         out_sum = 0
         all_spikes = []
@@ -140,8 +163,78 @@ class LIFNet(nn.Module):
             return out_sum, all_spikes, all_mems
         return out_sum, all_spikes
 
+    # ---- optional membrane-state carry across decisions (CRPI-style, M13/T2 carry) ----
+    # forward() above always starts every decision from the resting state and is left
+    # untouched. step() runs the same T ticks but starts from a given state and returns
+    # the state after the last tick, so a caller can carry membrane potential (and the
+    # ALIF threshold adaptation) from one decision's last tick into the next decision's
+    # first tick, resetting only at episode start (state=None or zero_state()).
+
+    def zero_state(self, batch: int, device=None, dtype=torch.float32):
+        """Explicit resting state: per layer (mem, a) for ALIF, mem for LIF, all zeros."""
+        device = device if device is not None else self.fc[0].weight.device
+        st = []
+        for i, fc in enumerate(self.fc):
+            z = torch.zeros(batch, fc.out_features, device=device, dtype=dtype)
+            is_readout = self.readout == "membrane" and i == len(self.fc) - 1
+            st.append((z, z.clone()) if (self.neuron == "alif" and not is_readout) else z)
+        return st
+
+    def step(self, x_seq: torch.Tensor, state=None, carry_adapt: bool = True):
+        """Run one decision window x_seq (T, B, in_dim) from `state`.
+
+        state=None reproduces forward() exactly (same init, same op order).
+        carry_adapt=False (ablation, ALIF only): the membrane is carried but the threshold
+        adaptation restarts from 0 at every decision.
+        Returns (out_spike_sum (B, out_dim), spikes list [T][layer], new_state).
+        """
+        if self.readout == "membrane":
+            return self._run_membrane(x_seq, state, carry_adapt)
+        states = ([cell.init_state() for cell in self.lif] if state is None
+                  else list(state))
+        if state is not None and not carry_adapt and self.neuron == "alif":
+            states = [(s[0], 0.0) for s in states]
+        out_sum = 0
+        all_spikes = []
+        for t in range(x_seq.shape[0]):
+            cur = x_seq[t]
+            step_spikes = []
+            for i, (fc, cell) in enumerate(zip(self.fc, self.lif)):
+                cur, states[i] = cell.step(fc(cur), states[i])
+                step_spikes.append(cur)
+            out_sum = out_sum + cur
+            all_spikes.append(step_spikes)
+        return out_sum, all_spikes, states
+
+    def _run_membrane(self, x_seq, state, carry_adapt=True):
+        """readout='membrane': spiking hidden layers + leaky-integrator output layer.
+        The spikes list holds the hidden spikes and a zero tensor for the (non-spiking)
+        output layer, so spike accounting stays meaningful. State = hidden cell states +
+        output membrane (carried like the rest when the caller carries the state)."""
+        nh = len(self.lif)
+        if state is None:
+            states = [cell.init_state() for cell in self.lif] + [0.0]
+        else:
+            states = list(state)
+            if not carry_adapt and self.neuron == "alif":
+                states = [(s[0], 0.0) for s in states[:nh]] + [states[nh]]
+        out_sum = 0
+        all_spikes = []
+        for t in range(x_seq.shape[0]):
+            cur = x_seq[t]
+            step_spikes = []
+            for i in range(nh):
+                cur, states[i] = self.lif[i].step(self.fc[i](cur), states[i])
+                step_spikes.append(cur)
+            states[nh] = self.out_beta * states[nh] + self.fc[nh](cur)
+            step_spikes.append(torch.zeros_like(states[nh]))
+            out_sum = out_sum + states[nh]
+            all_spikes.append(step_spikes)
+        return out_sum, all_spikes, states
+
     def decode(self, out_sum: torch.Tensor) -> int:
-        """Population vote -> discrete action (proposal Sec. 3.2, step 3)."""
+        """Population vote -> discrete action (proposal Sec. 3.2, step 3).
+        (readout='membrane': pop_size = 1, i.e. argmax of the integrated membrane.)"""
         votes = out_sum.view(-1, self.n_pops, self.pop_size).sum(-1)
         return int(votes.argmax(-1).item())
 
@@ -303,9 +396,17 @@ class SNNNavController:
                  plasticity_enabled: bool = False, stdp_cfg: "STDPConfig | None" = None,
                  device: str = "cpu", seed: int = 0,
                  reward_mode: str = "raw", rpe_alpha: float = 0.02,
-                 gate_threshold: float = 0.0, plastic_layers=None, anchor: float = 0.0):
+                 gate_threshold: float = 0.0, plastic_layers=None, anchor: float = 0.0,
+                 carry_state: bool = False, carry_adapt: bool = True):
         import numpy as _np
         self.net = net.to(device)
+        # carry_state=True: membrane/adaptation state persists across act() calls
+        # (LIFNet.step); call reset_state() at episode start. Frozen nets only.
+        if carry_state and plasticity_enabled:
+            raise ValueError("carry_state is only implemented for the frozen controller")
+        self.carry_state = carry_state
+        self.carry_adapt = carry_adapt
+        self._state = None
         self.net.eval()
         self.device = device
         self.n_steps = n_steps
@@ -358,9 +459,17 @@ class SNNNavController:
             self._account(raster, self.core._last_spikes)
             return a
         with torch.no_grad():
-            out_sum, all_spikes = self.net(x_seq)
+            if self.carry_state:
+                out_sum, all_spikes, self._state = self.net.step(x_seq, self._state,
+                                                                 carry_adapt=self.carry_adapt)
+            else:
+                out_sum, all_spikes = self.net(x_seq)
         self._account(raster, all_spikes)
         return self.net.decode(out_sum)
+
+    def reset_state(self) -> None:
+        """Episode start: back to the resting membrane state (carry mode)."""
+        self._state = None
 
     def spike_stats(self) -> dict:
         """Sparsity / energy numbers over all decisions so far (H2 / M6).

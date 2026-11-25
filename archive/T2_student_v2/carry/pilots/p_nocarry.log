@@ -1,0 +1,5 @@
+samples 436052 (train 391610, val 44442; 1215/135 episodes) in_dim 73 T 20 carry False K 16 burnin 0 batch 32 lr 0.002 epochs 2 labels soft faults True motion False fused True
+  20 steps in 4.6s (801 steps/epoch)
+epoch   0: loss 0.2943  val_reset 0.620  val_carry 0.578  [37s]
+epoch   1: loss 0.2865  val_reset 0.625  val_carry 0.578  [72s]
+{"out": "/mnt/c/Users/hapos/AppData/Local/Temp/claude/8270eb8aa767d2b0/0546974b-9f75-44cc-9ca4-0881df9b5f69/scratchpad/p_nocarry.pt", "val_acc": 0.625354394491697, "val_reset": 0.625354394491697, "val_carry": 0.5779217856982134}

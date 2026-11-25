@@ -53,10 +53,35 @@ MAX_RATE_P = 200.0 * 1.0 / 1000.0          # = train_snn_go2.MAX_RATE_P
 _ARENA_HALF_M, _V_MAX, _OMEGA_MAX = 5.0, 0.8, 1.5
 
 
+ENCODING = "rate"       # set in main(): "rate" (spike encoder, default) or "direct"
+
+
+def direct_features(xb: torch.Tensor, motion: bool):
+    """Analog input (--encoding direct): nearness + the 9 ON/OFF scalars, i.e. exactly the
+    probabilities that drive the rate channels (= nmc.encoding.spike_encoding.
+    encode_nav_obs_direct), + raw motion-channel values. (N, 41|105)."""
+    near = (1.0 - xb[:, :N_LIDAR]).clamp(0.0, 1.0)
+    g = xb[:, N_LIDAR:N_LIDAR + 5]
+    gx = (g[:, 0] / _ARENA_HALF_M).clamp(-1, 1)
+    gy = (g[:, 1] / _ARENA_HALF_M).clamp(-1, 1)
+    h = (g[:, 2] / math.pi).clamp(-1, 1)
+    vn = (g[:, 3] / _V_MAX).clamp(0.0, 1.0)
+    w = (g[:, 4] / _OMEGA_MAX).clamp(-1, 1)
+    parts = [near, torch.stack([gx.clamp(min=0), (-gx).clamp(min=0), gy.clamp(min=0),
+                                (-gy).clamp(min=0), h.clamp(min=0), (-h).clamp(min=0), vn,
+                                w.clamp(min=0), (-w).clamp(min=0)], 1)]
+    if motion:
+        parts.append(xb[:, 37:])
+    return torch.cat(parts, 1)
+
+
 def torch_encode(xb: torch.Tensor, T: int, motion: bool, gen=None, uniforms=None):
     """GPU twin of train_snn_go2._encode_batch (+ t2_train_snn motion channels).
     xb (N, 37|101) -> (T, N, 73|137). `uniforms` (list of tensors) replaces torch.rand
-    for the exactness test against the numpy encoder."""
+    for the exactness test against the numpy encoder. With ENCODING == "direct" the analog
+    features are repeated at every tick instead: (T, N, 41|105)."""
+    if ENCODING == "direct" and uniforms is None:
+        return direct_features(xb, motion)[None].expand(T, -1, -1).contiguous()
     N = xb.shape[0]
     u = list(uniforms) if uniforms is not None else None
 
@@ -86,7 +111,10 @@ def torch_encode(xb: torch.Tensor, T: int, motion: bool, gen=None, uniforms=None
     return torch.cat(parts, 2)
 
 
-def logits_of(net, out_sum):
+def logits_of(net, out_sum, T):
+    """vote readout: population spike counts; membrane readout: time-averaged membrane."""
+    if getattr(net, "readout", "vote") == "membrane":
+        return out_sum / T
     return out_sum.view(-1, net.n_pops, net.pop_size).sum(-1)
 
 
@@ -113,6 +141,7 @@ def make_windows(starts, lens, K, burnin, rng, random_phase=True):
 
 
 FUSED = False          # set in main(): Triton time loop (nmc.controllers.alif_fused)
+GRAD_OPTS = {}         # set in main(): gperiod / detach_reset (training gradients only)
 
 
 def run_windows(net, xg, idx, T, motion, carry, gen=None):
@@ -125,19 +154,25 @@ def run_windows(net, xg, idx, T, motion, carry, gen=None):
         from nmc.controllers.alif_fused import fused_lifnet_ticks
         # (T, B*L, F) -> continuous tick stream (L*T, B, F); decision l = ticks l*T..l*T+T-1
         ticks = enc.view(T, B, L, -1).permute(2, 0, 1, 3).reshape(L * T, B, -1)
-        spk, _ = fused_lifnet_ticks(net, ticks, period=0 if carry else T)
-        out = spk.view(L, T, B, -1).sum(1)                           # (L, B, 64)
-        return logits_of(net, out.reshape(L * B, -1)).view(L, B, -1).transpose(0, 1)
+        spk, _ = fused_lifnet_ticks(net, ticks, period=0 if carry else T,
+                                    gperiod=T if GRAD_OPTS.get("cut") else 0,
+                                    detach_reset=GRAD_OPTS.get("detach_reset", False),
+                                    aperiod=T if (carry and not GRAD_OPTS.get("carry_adapt", True)) else 0)
+        out = spk.view(L, T, B, -1).sum(1)                           # (L, B, 64|4)
+        lg = logits_of(net, out.reshape(L * B, -1), T).view(L, B, -1).transpose(0, 1)
+        ticks = (spk.view(L, T, B, -1).permute(2, 0, 1, 3)            # (B, L, T, 4) per-tick
+                 if getattr(net, "readout", "vote") == "membrane" else None)
+        return lg, out.mean(-1).T / T, ticks                          # (B, L) output rate
     if not carry:
         out, _ = net(enc)
-        return logits_of(net, out).view(B, L, -1)
+        return logits_of(net, out, T).view(B, L, -1), out.view(B, L, -1).mean(-1) / T, None
     enc = enc.view(T, B, L, -1)
     state = None
-    outs = []
+    outs, rates = [], []
     for l in range(L):
-        out, _, state = net.step(enc[:, :, l], state)
-        outs.append(logits_of(net, out))
-    return torch.stack(outs, 1)
+        out, _, state = net.step(enc[:, :, l], state, carry_adapt=GRAD_OPTS.get("carry_adapt", True))
+        outs.append(logits_of(net, out, T)); rates.append(out.mean(-1) / T)
+    return torch.stack(outs, 1), torch.stack(rates, 1), None
 
 
 @torch.no_grad()
@@ -157,7 +192,7 @@ def validate(net, xg, yh_va, va_starts, va_lens, T, motion, gen, chunk_dec=2048)
             out = spk.sum(0)
         else:
             out, _ = net(x)
-        correct += int((logits_of(net, out).argmax(-1) == yh_va[ii]).sum())
+        correct += int((logits_of(net, out, T).argmax(-1) == yh_va[ii]).sum())
     acc_reset = correct / len(allidx)
     # carry: episodes in parallel, padded to the longest, decisions in order
     Lmax = int(max(va_lens))
@@ -177,17 +212,18 @@ def validate(net, xg, yh_va, va_starts, va_lens, T, motion, gen, chunk_dec=2048)
             enc = torch_encode(xg[cols.clamp(min=0).reshape(-1)], T, motion, gen=gen)
             enc = enc * v.reshape(1, -1, 1).float()                   # (T, Bv*c, F)
             ticks = enc.view(T, len(cols), c, -1).permute(2, 0, 1, 3).reshape(c * T, len(cols), -1)
-            spk, state = fused_lifnet_ticks(net, ticks, period=0, state=state)
+            spk, state = fused_lifnet_ticks(net, ticks, period=0, state=state,
+                                            aperiod=0 if GRAD_OPTS.get("carry_adapt", True) else T)
             out = spk.view(c, T, len(cols), -1).sum(1)                # (c, Bv, 64)
-            pred = logits_of(net, out.reshape(c * len(cols), -1)).view(c, len(cols), -1).argmax(-1).T
+            pred = logits_of(net, out.reshape(c * len(cols), -1), T).view(c, len(cols), -1).argmax(-1).T
             correct += int(((pred == yh_va[cols.clamp(min=0)]) & v).sum())
     else:
         for l in range(Lmax):
             col = idx[:, l]
             v = (col >= 0)
             x = torch_encode(xg[col.clamp(min=0)], T, motion, gen=gen) * v[None, :, None].float()
-            out, _, state = net.step(x, state)
-            pred = logits_of(net, out).argmax(-1)
+            out, _, state = net.step(x, state, carry_adapt=GRAD_OPTS.get("carry_adapt", True))
+            pred = logits_of(net, out, T).argmax(-1)
             correct += int(((pred == yh_va[col.clamp(min=0)]) & v).sum())
     acc_carry = correct / len(allidx)
     return acc_reset, acc_carry
@@ -213,6 +249,26 @@ def main():
     ap.add_argument("--warmup", type=int, default=0, help="linear warm-up epochs")
     ap.add_argument("--clip", type=float, default=0.0, help="grad-norm clip (0 = off)")
     ap.add_argument("--init", default="", help="warm-start checkpoint (optional)")
+    ap.add_argument("--encoding", choices=["rate", "direct"], default="rate",
+                    help="rate = Bernoulli rate + TTFS spike encoder (default); direct = the 41 "
+                         "normalised analog features as constant input current (DIET-SNN)")
+    ap.add_argument("--readout", choices=["vote", "membrane"], default="vote",
+                    help="vote = spiking population vote (default); membrane = 4 non-spiking "
+                         "leaky-integrator outputs, logits = time-averaged membrane")
+    ap.add_argument("--tet", type=float, default=0.0,
+                    help="weight of the per-tick soft-label KL (TET); membrane readout + fused only")
+    ap.add_argument("--out-floor", type=float, default=0.0,
+                    help="output-layer rate floor per neuron per tick (0 = off)")
+    ap.add_argument("--out-floor-lambda", type=float, default=0.1)
+    ap.add_argument("--carry-adapt", action=argparse.BooleanOptionalAction, default=True,
+                    help="carry the ALIF adaptation too (default); --no-carry-adapt = membrane-only "
+                         "carry ablation (adaptation restarts each decision)")
+    ap.add_argument("--grad-cut", action="store_true",
+                    help="carry: stop gradients at decision boundaries (state values still carried)")
+    ap.add_argument("--detach-reset", action="store_true",
+                    help="surrogate gradient not propagated through the reset/adaptation spike terms")
+    ap.add_argument("--select", choices=["best", "last"], default="best",
+                    help="saved weights: best validation epoch (in the run's own mode) or last")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--fused", action=argparse.BooleanOptionalAction, default=True,
@@ -220,16 +276,33 @@ def main():
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     torch.set_num_threads(1)
-    global FUSED
+    global FUSED, ENCODING
     FUSED = bool(args.fused and args.device.startswith("cuda"))
+    ENCODING = args.encoding
+    if args.tet > 0 and not (FUSED and args.readout == "membrane"):
+        raise SystemExit("--tet needs --readout membrane and the fused (CUDA) path")
+    GRAD_OPTS.update(cut=args.grad_cut, detach_reset=args.detach_reset, carry_adapt=args.carry_adapt)
+    if (args.grad_cut or args.detach_reset) and not FUSED:
+        raise SystemExit("--grad-cut / --detach-reset need the fused (CUDA) path")
     burnin = args.burnin if args.burnin >= 0 else (math.ceil(100 / args.tsteps) if args.carry else 0)
     if not args.carry:
         burnin = 0
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
     fams = tuple(args.families.split(","))
-    X, yh, ys, E, R = t2_data.build([int(r) for r in args.rounds.split(",")], faults=args.faults,
-                                    motion=args.motion, seed=args.seed, families=fams)
+    # optional cache of the (deterministic) dataset build: NMC_T2_CACHE=<dir>
+    cdir = os.environ.get("NMC_T2_CACHE", "")
+    cfile = (Path(cdir) / f"t2_r{args.rounds.replace(',', '')}_f{int(args.faults)}_m{int(args.motion)}"
+             f"_s{args.seed}_{'-'.join(fams)}.npz") if cdir else None
+    if cfile is not None and cfile.exists():
+        z = np.load(cfile)
+        X, yh, ys, E, R = z["X"], z["yh"], z["ys"], z["E"], z["R"]
+    else:
+        X, yh, ys, E, R = t2_data.build([int(r) for r in args.rounds.split(",")], faults=args.faults,
+                                        motion=args.motion, seed=args.seed, families=fams)
+        if cfile is not None:
+            cfile.parent.mkdir(parents=True, exist_ok=True)
+            np.savez(cfile, X=X, yh=yh, ys=ys, E=E, R=R)
     eps = np.unique(E)
     # identical validation split to t2_train_snn.py (first draw of rng after build)
     val_eps = set(rng.choice(eps, max(1, len(eps) // 10), replace=False).tolist())
@@ -250,8 +323,10 @@ def main():
     counts = np.bincount(yh[tr_mask], minlength=4)
     w = torch.as_tensor(counts.sum() / np.maximum(counts, 1), dtype=torch.float32)
     w = (w / w.mean()).to(dev)
-    in_dim = encode_nav_obs_dim(N_LIDAR) + (64 if args.motion else 0)
-    net = LIFNet(in_dim=in_dim, hidden=(512, 512), n_pops=4, pop_size=16, neuron="alif").to(dev)
+    in_dim = ((N_LIDAR + 9) if args.encoding == "direct" else encode_nav_obs_dim(N_LIDAR)) \
+        + (64 if args.motion else 0)
+    net = LIFNet(in_dim=in_dim, hidden=(512, 512), n_pops=4, pop_size=16, neuron="alif",
+                 readout=args.readout).to(dev)
     if args.init:
         net.load_state_dict(torch.load(ROOT / args.init, weights_only=False)["state_dict"])
     opt = torch.optim.Adam(net.parameters(), lr=args.lr)
@@ -266,21 +341,27 @@ def main():
           f"{len(tr_starts)}/{len(va_starts)} episodes) in_dim {in_dim} T {args.tsteps} "
           f"carry {args.carry} K {args.K} burnin {burnin} batch {args.batch} lr {args.lr} "
           f"epochs {args.epochs} labels {args.labels} faults {args.faults} motion {args.motion} "
-          f"fused {FUSED}",
+          f"fused {FUSED} carry_adapt {args.carry_adapt} grad_cut {args.grad_cut} detach_reset {args.detach_reset} "
+          f"out_floor {args.out_floor} init {args.init or '-'} encoding {args.encoding} "
+          f"readout {args.readout} tet {args.tet}",
           flush=True)
-    hist = {"epoch": [], "loss": [], "val_reset": [], "val_carry": [], "lr": [], "time": []}
+    hist = {"epoch": [], "loss": [], "val_reset": [], "val_carry": [], "lr": [], "time": [],
+            "step_loss": []}
     t0 = time.time()
+    best = (-1.0, -1, None)          # (val in the run mode, epoch, state_dict)
     for ep in range(args.epochs):
         net.train()
         W = make_windows(tr_starts, tr_lens, args.K, burnin, rng)
         W = W[rng.permutation(len(W))]
         nsteps = math.ceil(len(W) / args.batch)
         tot, nl = 0.0, 0
+        run_l, run_n = 0.0, 0
         for k in range(nsteps):
             for g_ in opt.param_groups:
                 g_["lr"] = lr_at(ep + k / nsteps)
             idx = torch.as_tensor(W[k * args.batch:(k + 1) * args.batch], device=dev)
-            logits = run_windows(net, xg, idx, args.tsteps, args.motion, args.carry, gen=gen)
+            logits, orate, ticks = run_windows(net, xg, idx, args.tsteps, args.motion, args.carry,
+                                               gen=gen)
             lm = (idx >= 0)
             lm[:, :burnin] = False
             sel = idx[lm]
@@ -291,12 +372,28 @@ def main():
                     + 0.1 * F.cross_entropy(lg, yb)
             else:
                 loss = F.cross_entropy(lg, yb, weight=w)
+            if args.tet > 0:
+                # TET (Deng et al. ICLR 2022): the same soft-label KL on every tick's logits
+                tl_ = ticks[lm]                                        # (n, T, 4)
+                tgt = ys_g[sel][:, None].expand_as(tl_)
+                loss = loss + args.tet * F.kl_div(F.log_softmax(tl_, -1).reshape(-1, tl_.shape[-1]),
+                                                  tgt.reshape(-1, tl_.shape[-1]),
+                                                  reduction="batchmean")
+            if args.out_floor > 0:
+                # output-activity floor: squared hinge on the per-decision output-layer rate
+                loss = loss + args.out_floor_lambda * (
+                    F.relu(args.out_floor - orate[lm]) / args.out_floor).pow(2).mean()
             opt.zero_grad()
             loss.backward()
             if args.clip > 0:
                 torch.nn.utils.clip_grad_norm_(net.parameters(), args.clip)
             opt.step()
             tot += float(loss) * len(sel); nl += len(sel)
+            run_l += float(loss); run_n += 1
+            if (k + 1) % 200 == 0:
+                hist["step_loss"].append((ep + (k + 1) / nsteps, run_l / run_n))
+                print(f"  ep {ep} step {k + 1}/{nsteps}: loss(last {run_n}) {run_l / run_n:.4f}", flush=True)
+                run_l, run_n = 0.0, 0
             if ep == 0 and k == 19:
                 print(f"  20 steps in {time.time() - t0:.1f}s ({nsteps} steps/epoch)", flush=True)
         acc_r, acc_c = validate(net, xg, yh_g, va_starts, va_lens, args.tsteps, args.motion, gen)
@@ -304,17 +401,26 @@ def main():
         hist["val_carry"].append(acc_c); hist["lr"].append(lr_at(ep + 1)); hist["time"].append(time.time() - t0)
         print(f"epoch {ep:3d}: loss {tot / nl:.4f}  val_reset {acc_r:.3f}  val_carry {acc_c:.3f}  "
               f"[{time.time() - t0:.0f}s]", flush=True)
+        v_mode = acc_c if args.carry else acc_r
+        if v_mode > best[0]:
+            best = (v_mode, ep, {k: v.detach().cpu().clone() for k, v in net.state_dict().items()})
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
-    val_acc = hist["val_carry"][-1] if args.carry else hist["val_reset"][-1]
-    torch.save({"state_dict": {k: v.detach().cpu() for k, v in net.state_dict().items()},
+    last_sd = {k: v.detach().cpu() for k, v in net.state_dict().items()}
+    sd, sel_ep = (best[2], best[1]) if args.select == "best" else (last_sd, args.epochs - 1)
+    vm = hist["val_carry"] if args.carry else hist["val_reset"]
+    val_acc = vm[sel_ep]
+    torch.save({"state_dict": sd, "selected_epoch": sel_ep, "select": args.select,
                 "in_dim": in_dim, "hidden": [512, 512], "n_pops": 4, "pop_size": 16,
                 "tsteps": args.tsteps, "neuron": "alif", "motion": args.motion,
-                "carry": bool(args.carry), "K": args.K, "burnin": burnin,
+                "encoding": args.encoding, "readout": args.readout, "tet": args.tet,
+                "carry": bool(args.carry), "carry_adapt": bool(args.carry_adapt),
+                "K": args.K, "burnin": burnin,
                 "labels": args.labels, "faults": args.faults, "families": list(fams),
                 "rounds": args.rounds, "args": vars(args), "val_acc": val_acc, "hist": hist}, out)
-    print(json.dumps({"out": args.out, "val_acc": val_acc, "val_reset": hist["val_reset"][-1],
-                      "val_carry": hist["val_carry"][-1]}), flush=True)
+    print(json.dumps({"out": args.out, "selected_epoch": sel_ep, "val_acc": val_acc,
+                      "val_reset": hist["val_reset"][sel_ep], "val_carry": hist["val_carry"][sel_ep]}),
+          flush=True)
 
 
 if __name__ == "__main__":

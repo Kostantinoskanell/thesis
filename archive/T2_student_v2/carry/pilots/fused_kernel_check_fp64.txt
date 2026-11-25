@@ -1,0 +1,4 @@
+hidden (64, 64) T 5 L 4 B 8 carry True: outputs identical True (max diff 0, rate 0.018); grad rel err per layer ['3.27e-06', '2.22e-06', '8.68e-07']; final-mem max diff 4.03e-07
+hidden (64, 64) T 5 L 4 B 8 carry False: outputs identical True (max diff 0, rate 0.043); grad rel err per layer ['1.81e-06', '1.47e-06', '3.81e-07']; final-mem max diff nan
+hidden (512, 512) T 20 L 6 B 16 carry True: outputs identical True (max diff 0, rate 0.004); grad rel err per layer ['3.16e-05', '5.46e-06', '1.23e-06']; final-mem max diff 3.14e-07
+hidden (512, 512) T 10 L 3 B 32 carry False: outputs identical True (max diff 0, rate 0.031); grad rel err per layer ['4.44e-06', '1.86e-06', '1.10e-06']; final-mem max diff nan

@@ -1098,7 +1098,7 @@ Exit: base ≥ 55%. P1/M10/M11 stay on the current networks for comparability. T
 
 Baselines: Spiker-LL and FireFly-P.
 
-## D23. Spiking student gap (R3): adopt the EfCo-LiDAR plan S1–S5 (OPEN — S1/S2 running)
+## D23. Spiking student gap (R3): adopt the EfCo-LiDAR plan S1–S5 (OPEN — S1 done, S2 failed as specified)
 
 **Question.** On identical MPC-teacher data, the SNN student reaches 54% under faults vs the MLP's 81% (offline 0.63 vs ≈0.76). T = 10 / 5 lose a further 6.6 / 13.6 pts closed-loop. Rate-coded motion channels help the MLP but not the SNN. Why, and what closes the gap?
 
@@ -1126,7 +1126,13 @@ Record: `archive/R3_snn_student_gap/README.md` (two independent literature revie
 | **S4** | per-ray homeostatic input gate (on-chip, gradient-free) |
 | **S5** | two-stage on-policy distillation (MPC → MLP → SNN-rollout DAgger) with an optional anchored RL fine-tune |
 
-Goal: SNN ≥ 81% at T ≤ 10, with energy below the sparse QNN twin (E1c). S1/S2 have been delegated to the running carry experiment (`archive/T2_student_v2/carry/`).
+Goal: SNN ≥ 81% at T ≤ 10, with energy below the sparse QNN twin (E1c).
+
+**Results 2026-11-25** (`archive/T2_student_v2/carry/`):
+* **S1 passed its gate** (offline ≥ 0.72 missed narrowly at 0.71, closed loop ≥ 70% met). Direct input + membrane readout: 74 / 76% at T = 20 (two seeds), 73% at T = 10, 79 / 68% at T = 1, against 54% for the old SNN student. The best T = 1 seed is −2.7 pts [−8.8, +3.5] vs the MLP.
+* TET (per-tick KL) did not help (66.7%). MLP-feature KD is not yet tried.
+* **S2 as specified failed.** Full carry silences the vote readout (13 / 5 / 0%). Membrane-only and direct + membrane carry lose 19–43 pts closed loop against reset, a copycat effect that offline accuracy hides.
+* Revised order: seed replication + E1 re-cost of the direct-input layer → S5 on-policy DAgger with the SNN driving (also the principled test for carry, with a learned α initialised at 0) → S3 event input (the SNN still has no motion channels; compass drift is its weakest family).
 
 ---
 

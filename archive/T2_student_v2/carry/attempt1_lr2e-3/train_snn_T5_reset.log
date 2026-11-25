@@ -1,0 +1,1 @@
+samples 436052 (train 391610, val 44442; 1215/135 episodes) in_dim 73 T 5 carry False K 16 burnin 0 batch 32 lr 0.002 epochs 12 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset False out_floor 0.0 init -

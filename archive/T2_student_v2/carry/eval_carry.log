@@ -1,0 +1,197 @@
+== seq_T20_carry episodes=75 Wed Nov 25 20:42:00 GTBST 2026
+1369 done, 75 to run
+[20/75] 108s
+[40/75] 246s
+[60/75] 341s
+== seq_T10_carry episodes=75 Wed Nov 25 20:49:32 GTBST 2026
+1444 done, 75 to run
+[20/75] 70s
+[40/75] 121s
+[60/75] 168s
+== seq_T5_carry episodes=75 Wed Nov 25 20:53:05 GTBST 2026
+1519 done, 75 to run
+[20/75] 36s
+[40/75] 59s
+[60/75] 81s
+== seq_T20_carrymem episodes=75 Wed Nov 25 20:54:52 GTBST 2026
+1594 done, 75 to run
+[20/75] 151s
+[40/75] 258s
+[60/75] 379s
+== seq_T10_carrymem episodes=75 Wed Nov 25 21:03:26 GTBST 2026
+1669 done, 75 to run
+[20/75] 70s
+[40/75] 125s
+[60/75] 203s
+== seq_T5_carrymem episodes=75 (have 0) Wed Nov 25 21:07:58 GTBST 2026
+1744 done, 75 to run
+[20/75] 62s
+[40/75] 94s
+[60/75] 140s
+== seq_T20_reset episodes=75 (have 0) Wed Nov 25 21:10:55 GTBST 2026
+1819 done, 75 to run
+[20/75] 138s
+[40/75] 313s
+[60/75] 485s
+== seq_T10_reset episodes=75 (have 0) Wed Nov 25 21:21:14 GTBST 2026
+1894 done, 75 to run
+[20/75] 122s
+[40/75] 220s
+[60/75] 309s
+== seq_T20_reset_dm episodes=75 (have 0) Wed Nov 25 21:27:51 GTBST 2026
+1969 done, 75 to run
+[20/75] 120s
+[40/75] 253s
+[60/75] 378s
+== seq_T20_carry_dm episodes=75 (have 0) Wed Nov 25 21:35:27 GTBST 2026
+2044 done, 75 to run
+[20/75] 113s
+[40/75] 214s
+[60/75] 313s
+== seq_T10_carry_dm episodes=75 (have 0) Wed Nov 25 21:41:44 GTBST 2026
+2119 done, 75 to run
+[20/75] 72s
+[40/75] 160s
+[60/75] 253s
+== seq_T5_reset episodes=75 (have 0) Wed Nov 25 21:46:58 GTBST 2026
+2194 done, 75 to run
+[20/75] 87s
+[40/75] 170s
+[60/75] 245s
+== seq_T5_carry_dm episodes=75 (have 0) Wed Nov 25 21:52:11 GTBST 2026
+2269 done, 75 to run
+[20/75] 59s
+[40/75] 129s
+[60/75] 181s
+== seq_T10_reset_dm episodes=75 (have 0) Wed Nov 25 21:55:48 GTBST 2026
+2344 done, 75 to run
+[20/75] 58s
+[40/75] 121s
+[60/75] 173s
+== seq_T5_reset_dm episodes=75 (have 0) Wed Nov 25 21:59:26 GTBST 2026
+2419 done, 75 to run
+[20/75] 52s
+[40/75] 102s
+[60/75] 143s
+== seq_T20_reset_dm_seed1 episodes=75 (have 0) Wed Nov 25 22:02:20 GTBST 2026
+2494 done, 75 to run
+[20/75] 112s
+[40/75] 236s
+[60/75] 331s
+== seq_T20_reset_dmtet episodes=75 (have 0) Wed Nov 25 22:09:17 GTBST 2026
+2569 done, 75 to run
+[20/75] 95s
+[40/75] 201s
+[60/75] 292s
+== seq_T2_reset_dm episodes=75 (have 0) Wed Nov 25 22:15:12 GTBST 2026
+2644 done, 75 to run
+[20/75] 37s
+[40/75] 66s
+[60/75] 94s
+== seq_T1_reset_dm episodes=75 (have 0) Wed Nov 25 22:17:09 GTBST 2026
+2719 done, 75 to run
+[20/75] 33s
+[40/75] 59s
+[60/75] 86s
+== seq_T20_reset_long episodes=75 (have 0) Wed Nov 25 22:18:58 GTBST 2026
+2794 done, 75 to run
+[20/75] 125s
+[40/75] 288s
+[60/75] 426s
+== seq_T1_reset_dm_seed1 episodes=75 (have 0) Wed Nov 25 22:29:02 GTBST 2026
+2869 done, 75 to run
+[20/75] 35s
+[40/75] 62s
+[60/75] 87s
+== seq_T1_carry_dm episodes=75 (have 0) Wed Nov 25 22:30:52 GTBST 2026
+2944 done, 75 to run
+[20/75] 40s
+[40/75] 72s
+[60/75] 102s
+== seq_T20_reset_dm episodes=150 (have 75) Wed Nov 25 22:33:10 GTBST 2026
+3019 done, 75 to run
+[20/75] 91s
+[40/75] 177s
+[60/75] 252s
+== seq_T20_reset_dm_seed1 episodes=150 (have 75) Wed Nov 25 22:38:23 GTBST 2026
+3094 done, 75 to run
+[20/75] 105s
+[40/75] 195s
+[60/75] 272s
+== seq_T10_reset_dm episodes=150 (have 75) Wed Nov 25 22:44:04 GTBST 2026
+3169 done, 75 to run
+[20/75] 60s
+[40/75] 113s
+[60/75] 156s
+== seq_T5_reset_dm episodes=150 (have 75) Wed Nov 25 22:47:23 GTBST 2026
+3244 done, 75 to run
+[20/75] 50s
+[40/75] 89s
+[60/75] 124s
+== seq_T20_carry_dm episodes=150 (have 75) Wed Nov 25 22:49:58 GTBST 2026
+3319 done, 75 to run
+[20/75] 104s
+[40/75] 193s
+[60/75] 272s
+== seq_T10_carry_dm episodes=150 (have 75) Wed Nov 25 22:55:30 GTBST 2026
+3394 done, 75 to run
+[20/75] 89s
+[40/75] 165s
+[60/75] 250s
+== seq_T5_carry_dm episodes=150 (have 75) Wed Nov 25 23:00:40 GTBST 2026
+3469 done, 75 to run
+[20/75] 72s
+[40/75] 126s
+[60/75] 179s
+== seq_T20_reset episodes=150 (have 75) Wed Nov 25 23:04:25 GTBST 2026
+3544 done, 75 to run
+[20/75] 128s
+[40/75] 265s
+[60/75] 377s
+== seq_T20_reset_long episodes=150 (have 75) Wed Nov 25 23:12:06 GTBST 2026
+3619 done, 75 to run
+[20/75] 136s
+[40/75] 283s
+[60/75] 422s
+== seq_T2_reset_dm episodes=150 (have 75) Wed Nov 25 23:21:58 GTBST 2026
+3694 done, 75 to run
+[20/75] 38s
+[40/75] 65s
+[60/75] 91s
+== seq_T1_reset_dm episodes=150 (have 75) Wed Nov 25 23:23:55 GTBST 2026
+3769 done, 75 to run
+[20/75] 37s
+[40/75] 60s
+[60/75] 82s
+== seq_T1_reset_dm_seed1 episodes=150 (have 75) Wed Nov 25 23:25:40 GTBST 2026
+3844 done, 75 to run
+[20/75] 37s
+[40/75] 63s
+[60/75] 88s
+== seq_T1_carry_dm episodes=150 (have 75) Wed Nov 25 23:27:32 GTBST 2026
+3919 done, 75 to run
+[20/75] 45s
+[40/75] 72s
+[60/75] 98s
+== seq_T10_carrymem episodes=150 (have 75) Wed Nov 25 23:29:37 GTBST 2026
+3994 done, 75 to run
+[20/75] 62s
+[40/75] 119s
+[60/75] 173s
+== seq_T20_reset_dmtet episodes=150 (have 75) Wed Nov 25 23:33:19 GTBST 2026
+4069 done, 75 to run
+[20/75] 88s
+[40/75] 158s
+[60/75] 218s
+== seq_T10_reset episodes=150 (have 75) Wed Nov 25 23:37:45 GTBST 2026
+4144 done, 75 to run
+[20/75] 75s
+[40/75] 127s
+[60/75] 161s
+== seq_T5_reset episodes=150 (have 75) Wed Nov 25 23:41:01 GTBST 2026
+4219 done, 75 to run
+[20/75] 37s
+[40/75] 69s
+[60/75] 91s
+== seq_T20_carrymem episodes=150 (have 75) Wed Nov 25 23:42:47 GTBST 2026
+4294 done, 75 to run

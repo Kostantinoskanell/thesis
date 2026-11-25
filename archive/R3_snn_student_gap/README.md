@@ -1,7 +1,7 @@
 # R3 — Why the spiking student lags, and our proposal: the EfCo-LiDAR spiking navigator
 
 **Date:** 2026-11-25 · **Part of:** T2 (student v2) · **Status:** literature done, plan adopted
-(D23); S1/S2 partly running (`archive/T2_student_v2/carry/`)
+(D23). **S1 done (54% → 74–79%); S2 carry failed closed loop** (`archive/T2_student_v2/carry/`)
 
 ![EfCo-LiDAR toy illustration](efco_lidar.gif)
 
@@ -310,9 +310,12 @@ Five pieces, each FPGA-cheap and each closing one diagnosed gap:
 * Fixed random delays, the plain rate-coded Δ, and post-hoc CRPI are the "not-new" controls
   each novel piece must beat.
 
-**Already running** (`archive/T2_student_v2/carry/`): the carry agent is training S2 (carry at
-T = 20/10/5). It has been asked to add S1's direct input, membrane readout and per-timestep KL
-as flags, and to run a T = 20 reset direct + membrane baseline first.
+**Outcome of S1/S2** (`archive/T2_student_v2/carry/README.md`):
+* S1 (direct input + membrane readout) took the SNN student from 54% to 74 / 76% at T = 20
+  and 68–79% at T = 1, within 3–7 pts of the 81% MLP.
+* TET did not help.
+* S2's carry hurt closed loop at every T (copycat). Carry will be retried only inside S5,
+  with a learned α initialised at 0 and DAgger data collected by the carry student itself.
 
 ## Files
 

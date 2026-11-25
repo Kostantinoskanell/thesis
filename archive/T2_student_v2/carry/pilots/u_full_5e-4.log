@@ -1,0 +1,23 @@
+samples 436052 (train 391610, val 44442; 1215/135 episodes) in_dim 73 T 20 carry True K 16 burnin 5 batch 32 lr 0.0005 epochs 12 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset False out_floor 0.0 init -
+  20 steps in 7.6s (801 steps/epoch)
+  ep 0 step 200/801: loss(last 200) 0.3619
+  ep 0 step 400/801: loss(last 200) 0.3818
+  ep 0 step 600/801: loss(last 200) 0.3832
+  ep 0 step 800/801: loss(last 200) 0.3862
+epoch   0: loss 0.3781  val_reset 0.623  val_carry 0.566  [42s]
+  ep 1 step 200/801: loss(last 200) 0.3839
+  ep 1 step 400/801: loss(last 200) 0.3935
+  ep 1 step 600/801: loss(last 200) 0.3836
+  ep 1 step 800/801: loss(last 200) 0.3897
+epoch   1: loss 0.3876  val_reset 0.607  val_carry 0.572  [80s]
+  ep 2 step 200/801: loss(last 200) 0.3888
+  ep 2 step 400/801: loss(last 200) 0.3916
+  ep 2 step 600/801: loss(last 200) 0.3993
+  ep 2 step 800/801: loss(last 200) 0.3962
+epoch   2: loss 0.3939  val_reset 0.578  val_carry 0.573  [128s]
+  ep 3 step 200/801: loss(last 200) 0.3942
+  ep 3 step 400/801: loss(last 200) 0.4024
+  ep 3 step 600/801: loss(last 200) 0.4009
+  ep 3 step 800/801: loss(last 200) 0.4039
+epoch   3: loss 0.4003  val_reset 0.564  val_carry 0.573  [171s]
+  ep 4 step 200/801: loss(last 200) 0.4058

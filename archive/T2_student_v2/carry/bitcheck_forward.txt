@@ -1,0 +1,36 @@
+alif_ck_T5_out (64, 64) bit-identical
+alif_ck_T5_out2 (64, 64) bit-identical
+alif_ck_T5_spk (5, 64, 1088) bit-identical
+alif_ck_T5_mem (5, 64, 1088) bit-identical
+alif_ck_T20_out (64, 64) bit-identical
+alif_ck_T20_out2 (64, 64) bit-identical
+alif_ck_T20_spk (20, 64, 1088) bit-identical
+alif_ck_T20_mem (20, 64, 1088) bit-identical
+lif_rand_T5_out (64, 64) bit-identical
+lif_rand_T5_out2 (64, 64) bit-identical
+lif_rand_T5_spk (5, 64, 192) bit-identical
+lif_rand_T5_mem (5, 64, 192) bit-identical
+lif_rand_T20_out (64, 64) bit-identical
+lif_rand_T20_out2 (64, 64) bit-identical
+lif_rand_T20_spk (20, 64, 192) bit-identical
+lif_rand_T20_mem (20, 64, 192) bit-identical
+alif_ck_T5_stepNone_out == forward
+alif_ck_T5_stepNone_spk == forward
+alif_ck_T5_stepZero_out == forward
+alif_ck_T5_chained_out == forward
+alif_ck_T20_stepNone_out == forward
+alif_ck_T20_stepNone_spk == forward
+alif_ck_T20_stepZero_out == forward
+alif_ck_T20_chained_out == forward
+lif_rand_T5_stepNone_out == forward
+lif_rand_T5_stepNone_spk == forward
+lif_rand_T5_stepZero_out == forward
+lif_rand_T5_chained_out == forward
+lif_rand_T20_stepNone_out == forward
+lif_rand_T20_stepNone_spk == forward
+lif_rand_T20_stepZero_out == forward
+lif_rand_T20_chained_out == forward
+ALL OK
+
+After the final snn.py edits (step API + carry_adapt + membrane readout), re-run of the same capture:
+forward bit-identical to pre-edit: True | step(None)/step(zero)/chained == forward: True (16 + 16 arrays)

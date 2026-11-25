@@ -133,3 +133,25 @@ def encode_nav_obs(obs: np.ndarray, n_steps: int, n_lidar: int = 32,
 def encode_nav_obs_dim(n_lidar: int = 32) -> int:
     """Input dimension produced by encode_nav_obs (for building the LIF-SNN)."""
     return 2 * n_lidar + 9
+
+
+def encode_nav_obs_direct(obs: np.ndarray, n_steps: int, n_lidar: int = 32) -> np.ndarray:
+    """Direct (analog) input, no spike encoder (DIET-SNN, Rathi & Roy 2023; PopSAN-style
+    deterministic first layer): the same normalised features that drive the Bernoulli
+    rate channels of encode_nav_obs -- nearness (n_lidar) + the 9 ON/OFF-split scalars --
+    fed as a constant input current at every tick. Returns (n_steps, n_lidar + 9)."""
+    obs = np.asarray(obs, dtype=np.float64)
+    lidar = obs[:n_lidar]
+    goal_dx, goal_dy, heading_err, v, omega = obs[n_lidar:n_lidar + 5]
+    nearness = np.clip(1.0 - lidar, 0.0, 1.0)
+    gx_on, gx_off = _on_off(np.clip(goal_dx / _ARENA_HALF_M, -1, 1))
+    gy_on, gy_off = _on_off(np.clip(goal_dy / _ARENA_HALF_M, -1, 1))
+    h_on, h_off = _on_off(np.clip(heading_err / np.pi, -1, 1))
+    w_on, w_off = _on_off(np.clip(omega / _OMEGA_MAX, -1, 1))
+    v_n = np.clip(v / _V_MAX, 0.0, 1.0)
+    feat = np.concatenate([nearness, [gx_on, gx_off, gy_on, gy_off, h_on, h_off, v_n, w_on, w_off]])
+    return np.repeat(feat[None].astype(np.float32), n_steps, axis=0)
+
+
+def encode_nav_obs_direct_dim(n_lidar: int = 32) -> int:
+    return n_lidar + 9

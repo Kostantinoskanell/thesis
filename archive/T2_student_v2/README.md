@@ -1,7 +1,8 @@
 # T2 — Student v2: fault-aware DAgger from the MPC teacher
 
-**Date:** 2026-11-25 · **Status:** MLP student done (81% under faults); SNN student 54%,
-fidelity / membrane-carry work in progress (`carry/`)
+**Date:** 2026-11-25 · **Status:** MLP student done (81% under faults). SNN student raised
+from 54% to **74–76% (T = 20) and 68–79% (T = 1)** by direct input + membrane readout
+(`carry/`, R3 S1). Membrane carry across decisions failed closed loop.
 
 ## Why
 
@@ -75,7 +76,39 @@ Spike rates (mean hidden-layer rate):
 New SNN vs old SNN on the same seeds: 43 episodes won where the old one failed, 22 lost
 (exact McNemar p ≈ 0.01).
 
-## Reading
+## Update: fixing the spiking student (`carry/README.md`)
+
+Same data, same paired 150 faulted seeds. Full table with CIs in `carry/results.md`.
+
+| SNN student (no motion input) | T | success | Δ vs old SNN 54% | Δ vs MLP r9 81% | hidden rate |
+|---|---|---|---|---|---|
+| old: Bernoulli rate input, spike-count vote | 20 | 54.0% | — | −27.3 | 0.028 |
+| **direct analog input + membrane readout, reset** (2 seeds) | 20 | **74.0 / 76.0%** | +20 / +22 | −7.3 [−15.0, +0.3] / −5.3 [−12.7, +2.0] | 0.009 |
+| same | 10 / 5 / 2 | 72.7 / 65.3 / 72.7% | +19 / +11 / +19 | −9 / −16 / −9 | 0.02 / 0.05 / 0.10 |
+| same (2 seeds) | **1** | **78.7 / 68.0%** | +25 / +14 | **−2.7 [−8.8, +3.5]** / −13.3 | 0.10 |
+| membrane + adaptation carried across decisions | 20 / 10 / 5 | 13 / 5 / 0% | −37 … −51 | | |
+| direct + membrane, carried | 20 / 10 / 5 / 1 | 53 / 49 / 46 / 35% | −1 … −19 | | |
+
+1. **The gap came from the encoder and the readout, not from too little training.** Training the
+   old recipe longer makes it worse (34%). Its loss was barely below a uniform output (0.29 vs
+   0.33), and its spike-count votes were tied in 36–59% of decisions.
+2. **Direct input + membrane readout** makes offline accuracy independent of T (0.71 at every T
+   from 20 to 1). So M13's "lower T costs 7–14 pts" was mostly Bernoulli encoder noise.
+3. **Carrying the state across decisions fails closed loop.**
+   * Carrying the ALIF adaptation silences the vote output (62–84% of decisions), and silence
+     decodes to "forward" into walls.
+   * Carrying the membrane only looks better offline but copies the previous action
+     (copycat / causal confusion): −19 to −43 pts closed loop.
+   * The principled remedy is DAgger collected with the carry student driving (R3 S5). Not
+     tried yet.
+4. **Weakest fault family for the new SNN: compass drift** (61–82% vs 93% for the MLP).
+5. **Caveats.**
+   * Two training seeds only for the T = 20 and T = 1 cells; at T = 1 they differ by 11 pts.
+   * At T = 1 with reset there are no temporal dynamics: it is a binary-activation network.
+   * The analog first layer is a dense multiply-accumulate (41 × 512), so E1 energy must be
+     re-costed before any energy claim.
+
+## Reading (original run, before the S1 fix)
 
 1. **The teacher was the bottleneck.** Under faults, the same MLP architecture goes from 43% to
    **81%** with the MPC teacher and fault-aware DAgger. Student-driven rounds contributed most

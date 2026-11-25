@@ -12,7 +12,9 @@ Students (name -> checkpoint):
                     Checkpoints from t2_train_snn_seq.py with "carry": True keep the
                     membrane/adaptation state across act() calls (reset per episode:
                     a fresh Student is built for every episode); all others reset the
-                    state at every decision, exactly as before.
+                    state at every decision, exactly as before. Optional checkpoint keys
+                    "encoding": "direct" (analog input, no spike encoder) and
+                    "readout": "membrane" (leaky-integrator outputs) are honoured too.
 
 Writes archive/T2_student_v2/eval_<tag>.csv (resumable): student, seed, family,
 severity, onset, reached, collision, kind, fell, steps, t, rate (SNN mean hidden rate).
@@ -60,12 +62,15 @@ class Student:
         path = ROOT / ("assets/snn_seeds/snn_seed0.pt" if spec == "old SNN" else spec[4:])
         ck = torch.load(path, weights_only=False)
         net = LIFNet(in_dim=ck["in_dim"], hidden=tuple(ck["hidden"]), n_pops=ck["n_pops"],
-                     pop_size=ck["pop_size"], neuron=ck.get("neuron", "lif"))
+                     pop_size=ck["pop_size"], neuron=ck.get("neuron", "lif"),
+                     readout=ck.get("readout", "vote"))
         net.load_state_dict(ck["state_dict"]); net.eval()
+        self.encoding = ck.get("encoding", "rate")      # "direct" = analog input current
         self.kind, self.motion = "snn", bool(ck.get("motion", False))
         self.carry = bool(ck.get("carry", False))
+        self.carry_adapt = bool(ck.get("carry_adapt", True))
         self.snn = SNNNavController(net, n_steps=ck["tsteps"], plasticity_enabled=False, seed=seed,
-                                    carry_state=self.carry)
+                                    carry_state=self.carry, carry_adapt=self.carry_adapt)
         self.net, self.T, self.rng = net, ck["tsteps"], np.random.default_rng(seed)
         self.state = None            # carried membrane state (motion path), episode start
 
@@ -77,20 +82,28 @@ class Student:
             x = o if not self.motion else np.concatenate([o, motion_channels(np.array(self.hist))])
             with torch.no_grad():
                 return int(self.pol(torch.as_tensor(x, dtype=torch.float32)[None])[0].argmax(-1))
-        if not self.motion:
+        if not self.motion and self.encoding == "rate":
             return self.snn.act(o)
-        from nmc.encoding.spike_encoding import encode_nav_obs
+        from nmc.encoding.spike_encoding import encode_nav_obs, encode_nav_obs_direct
         from train_snn_go2 import MAX_RATE_P
-        r = encode_nav_obs(o, self.T, rng=self.rng)
-        m = motion_channels(np.array(self.hist))
-        mr = (self.rng.random((self.T, m.size)) < (m * MAX_RATE_P)[None]).astype(np.float32)
-        x = torch.as_tensor(np.concatenate([r, mr], axis=1)).unsqueeze(1)
+        if self.encoding == "direct":
+            r = encode_nav_obs_direct(o, self.T)                  # constant analog current
+        else:
+            r = encode_nav_obs(o, self.T, rng=self.rng)
+        if self.motion:
+            m = motion_channels(np.array(self.hist))
+            if self.encoding == "direct":
+                mr = np.repeat(m[None].astype(np.float32), self.T, axis=0)
+            else:
+                mr = (self.rng.random((self.T, m.size)) < (m * MAX_RATE_P)[None]).astype(np.float32)
+            r = np.concatenate([r, mr], axis=1)
+        x = torch.as_tensor(r).unsqueeze(1)
         with torch.no_grad():
             if self.carry:
-                out_sum, spikes, self.state = self.net.step(x, self.state)
+                out_sum, spikes, self.state = self.net.step(x, self.state, carry_adapt=self.carry_adapt)
             else:
                 out_sum, spikes = self.net(x)
-        self.snn._account(np.concatenate([r, mr], axis=1), spikes)
+        self.snn._account(r, spikes)
         return self.net.decode(out_sum)
 
     def rate(self):

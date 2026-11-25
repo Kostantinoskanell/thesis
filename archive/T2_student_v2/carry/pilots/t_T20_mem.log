@@ -1,0 +1,13 @@
+samples 436052 (train 391610, val 44442; 1215/135 episodes) in_dim 73 T 20 carry True K 16 burnin 5 batch 32 lr 0.002 epochs 2 labels soft faults True motion False fused True carry_adapt False grad_cut False detach_reset False out_floor 0.0 init -
+  20 steps in 25.6s (801 steps/epoch)
+  ep 0 step 200/801: loss(last 200) 0.2871
+  ep 0 step 400/801: loss(last 200) 0.2735
+  ep 0 step 600/801: loss(last 200) 0.2664
+  ep 0 step 800/801: loss(last 200) 0.2681
+epoch   0: loss 0.2738  val_reset 0.611  val_carry 0.615  [62s]
+  ep 1 step 200/801: loss(last 200) 0.2679
+  ep 1 step 400/801: loss(last 200) 0.2721
+  ep 1 step 600/801: loss(last 200) 0.2685
+  ep 1 step 800/801: loss(last 200) 0.2697
+epoch   1: loss 0.2696  val_reset 0.611  val_carry 0.639  [96s]
+{"out": "/mnt/c/Users/hapos/AppData/Local/Temp/claude/8270eb8aa767d2b0/0546974b-9f75-44cc-9ca4-0881df9b5f69/scratchpad/t_T20_mem.pt", "val_acc": 0.63858512218172, "val_reset": 0.6108410962602944, "val_carry": 0.63858512218172}
