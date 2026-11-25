@@ -262,5 +262,15 @@ literature in §4.
   | new MLP, DAgger round 3 | 65% |
   | new MLP, round 3 + ON/OFF motion channels | **70%** |
 
-* DAgger is continuing.
-* Details: `archive/T1_teacher_v2/README.md`, `archive/T2_student_v2/`.
+  | new MLP, round 9 + motion | **81%** |
+  | new SNN (direct input + membrane readout, T = 20 / T = 1) | **74–76% / 68–79%** |
+
+* Details: `archive/T1_teacher_v2/README.md`, `archive/T2_student_v2/` (+ `carry/`).
+
+### 7.4 P1 mechanism controls (done 2026-11-25)
+
+* **TD-shuffled e-prop = frozen**: +0.2 pts, TOST-equivalent. The gain is credit assignment,
+  not update noise.
+* **e-prop reset at every episode end keeps +6.4 of the +10.1 pts**, all of it after the
+  fault. About two thirds of the gain is within-episode adaptation.
+* The no-fault arm is pending. Details: `archive/P1_powered_retest/README.md`.

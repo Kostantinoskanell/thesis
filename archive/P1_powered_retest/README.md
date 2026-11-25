@@ -1,7 +1,7 @@
 # P1 — Powered paired re-test of online plasticity (sensor dropout 0.20)
 
 **Date:** 2026-11-18 → 2026-11-25 · **Part of:** R1 review, Phase A · **Status:** core result done;
-mechanism controls queued
+mechanism controls done (TD-shuffle, per-episode reset); no-fault arm running
 
 ![learning curves](learning_curves_sensor_0.2_P1core.gif)
 
@@ -78,22 +78,48 @@ before any plasticity claim (positive or null) goes into the thesis.
    actions and identical layer rates** as the frozen PyTorch network, so the difference comes
    from the weight updates.
 
-## Mechanism controls (queued; run after M13/DR)
+## Mechanism controls (sensor dropout 0.20, same 120 paired units)
 
-| control | what it tests | command |
-|---|---|---|
-| `e-prop shufTD SNN` | TD error replaced by a random draw from its own recent history (same magnitude, no timing) → noise vs credit assignment | `--controllers "e-prop shufTD SNN"` |
-| `e-prop epreset SNN` | weights, traces and critic reset at every episode end → within-episode adaptation | `--controllers "e-prop epreset SNN"` |
-| no fault | Frozen + e-prop with `--shift none` → fault-specific vs generic | `--shift none --severity 0 --controllers "Frozen SNN,e-prop SNN"` |
-| readout-only e-prop | plasticity scope (M14) | `--controllers "e-prop readout SNN"` |
+Analysis: `analysis_sensor_0.2_mech.md`, figures `*_mech.*`. Snapshot CSV: `episodes_sensor_0.2_mech.csv` (5 arms, 18,000 episodes).
 
-Each control appends to the same CSV and pairs on the same units. The thesis claim is worded
-only after these four are in.
+| arm | what it removes | success | Δ vs Frozen [95% CI] | Δ vs full e-prop |
+|---|---|---|---|---|
+| Frozen SNN | everything | 17.5% | — | −10.1 |
+| e-prop SNN (full) | nothing | 27.6% | +10.1 [+8.3, +11.8] | — |
+| **e-prop shufTD SNN** | the *timing* of the TD error (each update uses a random TD from the last 512; same magnitudes, same weight-change statistics) | **17.7%** | **+0.2 [−1.2, +1.5]**, TOST ±5 equivalent (p < 1e-4) | −9.9 [−11.6, −8.3] |
+| **e-prop epreset SNN** | memory across episodes (weights, traces and critic reset at every episode end) | **24.0%** | **+6.4 [+5.2, +7.7]** | −3.7 [−1.9 … −5.5] |
+
+**What this establishes.**
+
+1. **Not noise.** Candidate (c), weight updates acting as stall-breaking perturbations, is ruled
+   out. Same-sized updates with scrambled credit give exactly frozen performance, timeouts
+   included (18.4% vs 19.4%). The gain requires TD-timed credit assignment.
+2. **About two thirds is within-episode adaptation.**
+   * With all learning wiped at every episode end, e-prop still gains +6.4 of the +10.1 pts.
+   * Almost no episode reaches the goal before the fault at 8 s (≤ 0.5%), and the epreset
+     arm's pre-fault failure rate equals frozen (11.2% vs 11.4%). So the gain arises after the
+     fault, inside the episode.
+3. **The remaining third (+3.7 pts) accumulates across episodes** but saturates quickly. The
+   block-level DiD is still not significant (e-prop +3.5 [−0.8, +7.6]).
+   * Small cost of carrying weights: full e-prop fails slightly more *before* the fault
+     (13.1% vs 11.4% frozen), a sign of mild drift from earlier episodes.
+4. **Still open:** fault-specific vs generic fine-tuning. The no-fault arm (Frozen + e-prop,
+   `--shift none`, 20 seeds) is running and will be added here.
+
+**Thesis wording (provisional, pending the no-fault arm).** *"Online e-prop with a TD third
+factor improves a frozen spiking navigator under LiDAR dropout by +10 pts (paired, 3 networks ×
+40 seeds). A TD-shuffle control shows that the gain depends on correctly timed credit
+assignment rather than on update noise. About two thirds of it is recovered within a single
+episode after the fault."*
+
+Readout-only e-prop (M14) remains queued.
 
 ## Files
 
 * `episodes_sensor_0.2_P1core.csv`: frozen snapshot of the 3-controller core (10,800 rows).
-* `episodes_sensor_0.2.csv`: the live file; new arms are appended here.
+* `episodes_sensor_0.2.csv`: the live file; new arms are appended here (it also holds the M13 T5/T10 and M11 DR arms).
+* `episodes_sensor_0.2_mech.csv`, `analysis_sensor_0.2_mech.md`, `fig_*_mech.png`, `learning_curves_sensor_0.2_mech.gif`: mechanism controls.
+* `run_sensor_eprop_controls.log`, `run_none.log`: control runs.
 * `analysis_sensor_0.2_P1core.md`: full statistics.
 * `fig_forest_sensor_0.2_P1core.png`, `fig_learning_curves_sensor_0.2_P1core.png`,
   `learning_curves_sensor_0.2_P1core.gif`.
