@@ -1098,6 +1098,36 @@ Exit: base ≥ 55%. P1/M10/M11 stay on the current networks for comparability. T
 
 Baselines: Spiker-LL and FireFly-P.
 
+## D23. Spiking student gap (R3): adopt the EfCo-LiDAR plan S1–S5 (OPEN — S1/S2 running)
+
+**Question.** On identical MPC-teacher data, the SNN student reaches 54% under faults vs the MLP's 81% (offline 0.63 vs ≈0.76). T = 10 / 5 lose a further 6.6 / 13.6 pts closed-loop. Rate-coded motion channels help the MLP but not the SNN. Why, and what closes the gap?
+
+Record: `archive/R3_snn_student_gap/README.md` (two independent literature reviews, ~70 references).
+
+**Findings.**
+1. **Input quantisation.** The Bernoulli rate code at ≤ 0.2 spikes/tick gives ≤ 4 spikes per ray per decision at T = 20. That is ~50–70% relative noise on mid-range nearness, and < 1 spike at T = 5. Small change signals are buried in it. Remedy: direct analog input (DIET-SNN, PopSAN, ACSF).
+2. **Readout.** Spike-count votes give quantised logits and a poor KL gradient. Strong control SNNs use non-spiking membrane readout (Proxy Target, Van den Berghe 2025, ILC-SAN).
+3. **Per-decision reset.** It turns errors into positively correlated drift (CRPI, ICML 2026). Stateful SNN policies win on real hardware (Van den Berghe, NeurIPS 2025). Our walker's T = 1–3 needed carry (L8).
+4. **Distillation.** Per-timestep and feature KD (Yu ICML 2025; BKDSNN; SeAl-KD 2026); on-policy distillation needs anchoring (SpikeOPD 2026).
+5. **Encoding.** Delta / sigma-delta input is the most noise-robust and sparse scheme (Bian 2024; O'Connor & Welling). Homeostatic thresholds recover blinded-LiDAR faults (BDETT: 70 → 84.5%).
+6. **Gaps (novelty):**
+   - no event/sigma-delta LiDAR input for a closed-loop SNN policy;
+   - no LiDAR-driven LGMD;
+   - no ray-fault + event-input SNN navigator;
+   - CRPI not learned and not tested on discrete actions or under faults.
+
+**Decision.** Adopt the **EfCo-LiDAR spiking navigator** plan. Each step is evaluated paired on the 150 faulted T2 seeds and kept only if it beats its "not-new" control.
+
+| step | content |
+|---|---|
+| **S1** | direct analog input + membrane readout + per-timestep KL + MLP-feature KD |
+| **S2** | carried ALIF state with a learnable power-of-two carry gain, trained in fault-injected DAgger |
+| **S3** | ego-motion-cancelled (efference-copy) sigma-delta LiDAR events + 8 LGMD looming sectors |
+| **S4** | per-ray homeostatic input gate (on-chip, gradient-free) |
+| **S5** | two-stage on-policy distillation (MPC → MLP → SNN-rollout DAgger) with an optional anchored RL fine-tune |
+
+Goal: SNN ≥ 81% at T ≤ 10, with energy below the sparse QNN twin (E1c). S1/S2 have been delegated to the running carry experiment (`archive/T2_student_v2/carry/`).
+
 ---
 
 _Update this log whenever a new SOTA option is identified. Every "we chose the simpler
