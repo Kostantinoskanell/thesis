@@ -150,7 +150,7 @@ domain-randomised frozen network.* Hand-designed R-STDP/e-prop are its motivatin
 
 | # | Milestone | Exit criterion | Status |
 |---|-----------|----------------|--------|
-| P1 | Powered paired re-test (Frozen / R-STDP / e-prop × 3 trained nets × 40 seeds × 30 eps; dropout 0.20, sensor bias 3.0) | paired CI, TOST ±5 pts, learning-curve DiD, MDE ≤ 4 pts | **dropout done**: e-prop +10.1 pts, R-STDP null (TOST); controls: TD-shuffle = frozen (not noise), per-episode reset keeps +6.4 (within-episode); no-fault arm running; sensor bias pending |
+| P1 | Powered paired re-test (Frozen / R-STDP / e-prop × 3 trained nets × 40 seeds × 30 eps; dropout 0.20, sensor bias 3.0) | paired CI, TOST ±5 pts, learning-curve DiD, MDE ≤ 4 pts | **dropout done**: e-prop +10.1 pts, R-STDP null (TOST); controls: TD-shuffle = frozen (not noise), per-episode reset keeps +6.4 (within-episode); no fault: +2.0, equivalent (fault-specific, DiD +7.6); sensor bias pending |
 | E1 | Energy model v2 (memory, int8/int16, T sweep, NeuroBench metrics) + int8 closed-loop check | MLP/SNN ratio under 7 accounting scenarios | **done**: int8 fair 1.53x (state in regs 1.84x; acc-in-SRAM 0.75x) |
 | M11 | Domain-randomised frozen ALIF, leave-one-family-out (4 nets) | held-out-family success vs frozen + ceiling, P1 protocol | trained (12 nets); eval pending |
 | M10 | Meta-learned three-factor rule (OpenAI-ES, 21 params; train on bias/range/drift, test on dropout) | significant paired gain over frozen AND over M11 on the held-out family | code ready (`m10_meta_es.py`) |

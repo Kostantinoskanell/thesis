@@ -1,7 +1,7 @@
 # P1 — Powered paired re-test of online plasticity (sensor dropout 0.20)
 
 **Date:** 2026-11-18 → 2026-11-25 · **Part of:** R1 review, Phase A · **Status:** core result done;
-mechanism controls done (TD-shuffle, per-episode reset); no-fault arm running
+mechanism controls done (TD-shuffle, per-episode reset, no-fault)
 
 ![learning curves](learning_curves_sensor_0.2_P1core.gif)
 
@@ -103,14 +103,26 @@ Analysis: `analysis_sensor_0.2_mech.md`, figures `*_mech.*`. Snapshot CSV: `epis
    block-level DiD is still not significant (e-prop +3.5 [−0.8, +7.6]).
    * Small cost of carrying weights: full e-prop fails slightly more *before* the fault
      (13.1% vs 11.4% frozen), a sign of mild drift from earlier episodes.
-4. **Still open:** fault-specific vs generic fine-tuning. The no-fault arm (Frozen + e-prop,
-   `--shift none`, 20 seeds) is running and will be added here.
+4. **The gain is fault-specific** (no-fault arm: `episodes_none_0.csv`, `analysis_none_0.md`;
+   3 nets × 20 seeds = 60 units, 3,600 episodes).
 
-**Thesis wording (provisional, pending the no-fault arm).** *"Online e-prop with a TD third
+   | | Frozen | e-prop | Δ [95% CI] |
+   |---|---|---|---|
+   | no fault | 49.6% | 51.6% | +2.0 [−0.9, +5.0], TOST ±5 **equivalent** (p = 0.028) |
+   | dropout 0.20, same 60 units | 18.2% | 27.8% | +9.6 |
+   | **difference (fault − no fault)** | | | **+7.6 [+4.0, +11.2]** |
+
+   * Without a fault, e-prop does not help on average. It does add variance between units
+     (SD 14.1 vs 8.6 pts), and on network 0 it is slightly worse (42.2% vs 46.3%).
+   * So the gain is not generic online fine-tuning: it appears when the sensor fails.
+   * Remaining caveat: one fault type (dropout 0.20). Sensor bias is still to be run.
+
+**Thesis wording.** *"Online e-prop with a TD third
 factor improves a frozen spiking navigator under LiDAR dropout by +10 pts (paired, 3 networks ×
 40 seeds). A TD-shuffle control shows that the gain depends on correctly timed credit
 assignment rather than on update noise. About two thirds of it is recovered within a single
-episode after the fault."*
+episode after the fault, and without a fault the rule is equivalent to no learning (±5 pts), so
+the benefit is specific to the sensor failure."*
 
 Readout-only e-prop (M14) remains queued.
 
@@ -120,6 +132,7 @@ Readout-only e-prop (M14) remains queued.
 * `episodes_sensor_0.2.csv`: the live file; new arms are appended here (it also holds the M13 T5/T10 and M11 DR arms).
 * `episodes_sensor_0.2_mech.csv`, `analysis_sensor_0.2_mech.md`, `fig_*_mech.png`, `learning_curves_sensor_0.2_mech.gif`: mechanism controls.
 * `run_sensor_eprop_controls.log`, `run_none.log`: control runs.
+* `episodes_none_0.csv`, `analysis_none_0.md`, `fig_*_none_0.png`, `learning_curves_none_0.gif`: no-fault arm.
 * `analysis_sensor_0.2_P1core.md`: full statistics.
 * `fig_forest_sensor_0.2_P1core.png`, `fig_learning_curves_sensor_0.2_P1core.png`,
   `learning_curves_sensor_0.2_P1core.gif`.

@@ -273,4 +273,6 @@ literature in §4.
   not update noise.
 * **e-prop reset at every episode end keeps +6.4 of the +10.1 pts**, all of it after the
   fault. About two thirds of the gain is within-episode adaptation.
-* The no-fault arm is pending. Details: `archive/P1_powered_retest/README.md`.
+* **No fault: e-prop +2.0 pts [−0.9, +5.0], equivalent to frozen.** On the same units the
+  fault-minus-no-fault difference is +7.6 [+4.0, +11.2], so the gain is fault-specific.
+* Details: `archive/P1_powered_retest/README.md`.
