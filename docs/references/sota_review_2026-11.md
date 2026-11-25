@@ -146,3 +146,76 @@ R-STDP on closed-loop continuous control.
 - **Lakens (2017)**, SPPS, doi:10.1177/1948550617697177 -- TOST equivalence testing.
 - **Kruschke (2018)**, AMPPS, doi:10.1177/2515245918771304 -- HDI + ROPE.
 - **Bolker et al. (2009)**, TREE, doi:10.1016/j.tree.2008.10.008 -- GLMMs. [U: not fetched]
+
+
+## Update 2026-11-25 (R2; full annotated list in `archive/R2_literature_2026-11-25/README.md`)
+
+**User-supplied paper.**
+- **Wang, Zhang, Chai, ..., Tang, Xu & Yu (2026)**, Nat Commun, doi:10.1038/s41467-026-72428-2.
+  - MoS2/graphene plateau-gate + threshold-switch neuron.
+  - Antagonistic 2(PG-TS) CPG drives 8 Go2 joints (hips fixed) via Gaussian-filtered spikes -> PD.
+  - 141.37 pJ/spike (device only); 0.15-0.4 m/s.
+  - Code (github.com/chaiqingao/go2_control) is open-loop table playback: no feedback, no neuron model, no data, no licence.
+  - Use: CPG prior for L7, related work with caveats. Not an energy comparator.
+
+**Teachers / imitation gap / dynamic navigation / faults.**
+- Trevisan et al. (2025) IROS, arXiv 2506.21205 -- DRA-MPPI among crowds.
+- Samavi et al. SICNav, arXiv 2310.10982 [venue U]; Xie & Dames DRL-VO, T-RO 2023, arXiv 2301.06512.
+- Qiu, Ciftci, Bansal (2025) MPC-SafeGIL, arXiv 2508.03129; Han et al. DR-MPC, RA-L 2025, arXiv 2410.10646;
+  Ghani et al. Dyna-LfLH, arXiv 2403.17231 [venue U].
+- Imitation gap / asymmetric teacher-student:
+  - Warrington et al. (2021) A2D, ICML, arXiv 2012.15566;
+  - Weihs et al. ADVISOR, NeurIPS 2021, arXiv 2007.12173;
+  - Swamy et al. (2022) NeurIPS, arXiv 2208.02225;
+  - Shenfeld et al. TGRL, ICML 2023, arXiv 2307.03186;
+  - Hu et al. Scaffolder, ICLR 2024, arXiv 2405.14853;
+  - Messikommer et al. Student-Informed Teacher, ICLR 2025, arXiv 2412.09149;
+  - Kim et al. (2025) arXiv 2505.09546;
+  - Li, Xie, Lu GPO, arXiv 2505.15418;
+  - Wang et al. CTS, arXiv 2405.10830 [venue U];
+  - Rusu et al. 2016 / Czarnecki et al. 2019 (arXiv 1902.02186) -- soft-label distillation.
+- Liu et al. Sensor Dropout, CoRL 2017, arXiv 1705.10422; Mahzarnia & Jamshidi (2026) arXiv 2611.03897
+  (32-ray LiDAR, DAgger vs VFH*).
+- Hart, Waltz, Okhrin, arXiv 2112.12465 (missing velocity); Gong et al. Falcon, ICRA 2025, arXiv 2409.13244;
+  Wang, Dong et al. EEM-SAN, ACM MM 2023, arXiv 2310.02361; Tang et al. SDDPG, IROS 2020, arXiv 2003.01157.
+- Recent legged / teacher-student navigation:
+  - Zhang et al. TAME-Nav (2026) arXiv 2610.12877;
+  - Wang, Liang et al. Omni-Perception, CoRL 2025, arXiv 2505.19214;
+  - Yuan et al. REASAN, arXiv 2512.09537;
+  - Fan et al. E2DRL, arXiv 2610.19627;
+  - Cai et al. NavDP, arXiv 2505.08712;
+  - He et al. ABS, RSS 2024, arXiv 2401.17583;
+  - Chen et al. SEA-Nav, arXiv 2603.09460.
+
+**Spiking control / plasticity / hardware / energy.**
+- CPG locomotion:
+  - Han & Sengupta (2026) arXiv 2605.09595 (EqProp PPO + CPG, A1 in MuJoCo);
+  - Bellegarda et al. AllGaits, arXiv 2411.04787 [venue U];
+  - Visual CPG-RL, ICRA 2024, arXiv 2212.14400;
+  - Zhang et al. online CPG optimisation, arXiv 2410.16417;
+  - Cao et al. GLSVLSI 2025, doi:10.1145/3716368.3735250 [partly U].
+- Spiking RL / control:
+  - Xu et al. Proxy Target, NeurIPS 2025, arXiv 2505.24161 (T=5 TD3);
+  - Xu et al. CRPI, ICML 2026 (openreview goVeG3ui1Y);
+  - Xiao et al. OT-SAN, IEEE TIP 2026 (T=1);
+  - Zhang et al. ES-Parkour, arXiv 2503.09985;
+  - Huebotter et al., arXiv 2509.05356;
+  - Stewart et al. Loihi 2 Astrobee, arXiv 2512.03911 (0.013 vs 0.217 J/inference, with an accuracy cost).
+- Plasticity and test-time adaptation:
+  - Ambrosini et al. (2026) arXiv 2601.21548 (readout-only e-prop on DYNAP-SE);
+  - Plastic Transformers, arXiv 2510.21908 [authors U];
+  - Maoutsa, NeurIPS 2025 WiML;
+  - SPACE, NeurIPS 2025, arXiv 2504.02298;
+  - threshold-modulation TTA, IJCNN 2025, arXiv 2505.05375;
+  - Nallani & Shah, arXiv 2509.14447;
+  - EvoPlaSNN, GECCO'26, doi:10.1145/3795101.3805324 [U];
+  - three-factor survey, arXiv 2504.05341.
+- Neuromorphic hardware:
+  - Caviglia et al. Spiker-LL, arXiv 2605.18003;
+  - Nesbit et al., arXiv 2609.32317;
+  - Arfa et al., ICONS 2025, arXiv 2507.23562;
+  - Hines et al. LENS, Sci Robot 2025, eads3968;
+  - Portner et al., Nat Mach Intell 2025, doi:10.1038/s42256-025-01149-w.
+- **Yan et al. (2026) IEEE TCAD, arXiv 2409.08290 v6** -- QNN twin with ceil(log2(T+1))-bit activations; break-even
+  spike rate 5.7% at T=5. Supersedes "Yan 2024" above.
+- Kranzlmuller et al., arXiv 2608.29869.

@@ -1,0 +1,751 @@
+student,seed,family,severity,onset,reached,collision,kind,fell,steps,t,rate
+mlp:assets/t2/mlp_r2.pt,30000,sensor_range,2.022,554,1,0,,0,259,10.36,
+mlp:assets/t2/mlp_r3.pt,30000,sensor_range,2.022,554,1,0,,0,339,13.56,
+mlp:assets/t2/mlp_r3_motion.pt,30000,sensor_range,2.022,554,1,0,,0,300,12.0,
+old MLP,30001,sensor_bias,1.763,772,0,1,static,0,197,7.88,
+old MLP,30000,sensor_range,2.022,554,0,1,dynamic,0,1459,58.36,
+mlp:assets/t2/mlp_r2.pt,30001,sensor_bias,1.763,772,0,1,dynamic,0,253,10.12,
+mlp:assets/t2/mlp_r3.pt,30001,sensor_bias,1.763,772,0,1,dynamic,0,139,5.56,
+mlp:assets/t2/mlp_r3_motion.pt,30001,sensor_bias,1.763,772,0,1,dynamic,0,149,5.96,
+old MLP,30002,goal_drift,0.6,887,0,1,dynamic,0,638,25.52,
+old SNN,30002,goal_drift,0.6,887,1,0,,0,599,23.96,0.01555
+mlp:assets/t2/mlp_r2.pt,30002,goal_drift,0.6,887,1,0,,0,504,20.16,
+mlp:assets/t2/mlp_r3.pt,30002,goal_drift,0.6,887,1,0,,0,393,15.72,
+mlp:assets/t2/mlp_r3_motion.pt,30002,goal_drift,0.6,887,1,0,,0,338,13.52,
+old MLP,30003,sensor_range,1.705,659,1,0,,0,243,9.72,
+old SNN,30001,sensor_bias,1.763,772,0,1,static,0,1213,48.52,0.01641
+mlp:assets/t2/mlp_r2.pt,30003,sensor_range,1.705,659,1,0,,0,256,10.24,
+old SNN,30000,sensor_range,2.022,554,0,0,,0,1501,60.04,0.01232
+mlp:assets/t2/mlp_r3.pt,30003,sensor_range,1.705,659,1,0,,0,258,10.32,
+mlp:assets/t2/mlp_r3_motion.pt,30003,sensor_range,1.705,659,1,0,,0,252,10.08,
+old MLP,30004,none,0.0,0,1,0,,0,415,16.6,
+old SNN,30003,sensor_range,1.705,659,1,0,,0,290,11.6,0.01545
+mlp:assets/t2/mlp_r3.pt,30004,none,0.0,0,0,1,dynamic,0,71,2.84,
+mlp:assets/t2/mlp_r2.pt,30004,none,0.0,0,1,0,,0,293,11.72,
+mlp:assets/t2/mlp_r3_motion.pt,30004,none,0.0,0,0,1,dynamic,0,83,3.32,
+old MLP,30005,sensor_range,3.331,882,1,0,,0,257,10.28,
+mlp:assets/t2/mlp_r2.pt,30005,sensor_range,3.331,882,1,0,,0,286,11.44,
+mlp:assets/t2/mlp_r3.pt,30005,sensor_range,3.331,882,0,1,dynamic,0,192,7.68,
+mlp:assets/t2/mlp_r3_motion.pt,30005,sensor_range,3.331,882,1,0,,0,257,10.28,
+old SNN,30005,sensor_range,3.331,882,0,1,dynamic,0,209,8.36,0.01503
+old MLP,30006,none,0.0,0,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30006,none,0.0,0,1,0,,0,406,16.24,
+mlp:assets/t2/mlp_r3.pt,30006,none,0.0,0,0,1,static,0,250,10.0,
+mlp:assets/t2/mlp_r3_motion.pt,30006,none,0.0,0,1,0,,0,407,16.28,
+old MLP,30007,sensor_bias,1.576,41,1,0,,0,505,20.2,
+old SNN,30004,none,0.0,0,1,0,,0,1286,51.44,0.01553
+old SNN,30007,sensor_bias,1.576,41,0,1,dynamic,0,395,15.8,0.0179
+mlp:assets/t2/mlp_r2.pt,30007,sensor_bias,1.576,41,1,0,,0,346,13.84,
+mlp:assets/t2/mlp_r3.pt,30007,sensor_bias,1.576,41,1,0,,0,367,14.68,
+mlp:assets/t2/mlp_r3_motion.pt,30007,sensor_bias,1.576,41,1,0,,0,347,13.88,
+old MLP,30008,sensor_bias,1.687,531,1,0,,0,498,19.92,
+mlp:assets/t2/mlp_r2.pt,30008,sensor_bias,1.687,531,0,1,static,0,146,5.84,
+mlp:assets/t2/mlp_r3.pt,30008,sensor_bias,1.687,531,0,1,dynamic,0,327,13.08,
+mlp:assets/t2/mlp_r3_motion.pt,30008,sensor_bias,1.687,531,0,1,static,0,181,7.24,
+old MLP,30009,dropout,0.1,360,0,1,static,0,318,12.72,
+old SNN,30006,none,0.0,0,0,0,,0,1501,60.04,0.01651
+mlp:assets/t2/mlp_r2.pt,30009,dropout,0.1,360,0,1,dynamic,0,152,6.08,
+mlp:assets/t2/mlp_r3.pt,30009,dropout,0.1,360,1,0,,0,603,24.12,
+mlp:assets/t2/mlp_r3_motion.pt,30009,dropout,0.1,360,0,1,static,0,416,16.64,
+old MLP,30010,sensor_bias,2.519,872,1,0,,0,306,12.24,
+old SNN,30008,sensor_bias,1.687,531,1,0,,0,876,35.04,0.01601
+mlp:assets/t2/mlp_r2.pt,30010,sensor_bias,2.519,872,1,0,,0,217,8.68,
+old SNN,30010,sensor_bias,2.519,872,1,0,,0,440,17.6,0.01529
+mlp:assets/t2/mlp_r3.pt,30010,sensor_bias,2.519,872,1,0,,0,224,8.96,
+mlp:assets/t2/mlp_r3_motion.pt,30010,sensor_bias,2.519,872,1,0,,0,229,9.16,
+old MLP,30011,sensor_bias,1.281,405,1,0,,0,244,9.76,
+mlp:assets/t2/mlp_r2.pt,30011,sensor_bias,1.281,405,1,0,,0,210,8.4,
+mlp:assets/t2/mlp_r3.pt,30011,sensor_bias,1.281,405,1,0,,0,200,8.0,
+mlp:assets/t2/mlp_r3_motion.pt,30011,sensor_bias,1.281,405,1,0,,0,214,8.56,
+old MLP,30012,sensor_bias,0.998,803,0,1,dynamic,0,552,22.08,
+old SNN,30009,dropout,0.1,360,0,0,,0,1501,60.04,0.01482
+mlp:assets/t2/mlp_r2.pt,30012,sensor_bias,0.998,803,0,1,dynamic,0,314,12.56,
+old SNN,30012,sensor_bias,0.998,803,0,0,,1,445,17.8,0.01595
+mlp:assets/t2/mlp_r3.pt,30012,sensor_bias,0.998,803,1,0,,0,577,23.08,
+old MLP,30013,none,0.0,0,0,1,dynamic,0,173,6.92,
+mlp:assets/t2/mlp_r3_motion.pt,30012,sensor_bias,0.998,803,1,0,,0,411,16.44,
+mlp:assets/t2/mlp_r2.pt,30013,none,0.0,0,0,1,dynamic,0,106,4.24,
+mlp:assets/t2/mlp_r3.pt,30013,none,0.0,0,1,0,,0,325,13.0,
+mlp:assets/t2/mlp_r3_motion.pt,30013,none,0.0,0,0,1,dynamic,0,104,4.16,
+old SNN,30013,none,0.0,0,0,1,dynamic,0,141,5.64,0.01676
+old SNN,30011,sensor_bias,1.281,405,1,0,,0,1221,48.84,0.01545
+mlp:assets/t2/mlp_r2.pt,30014,sensor_range,2.293,632,0,1,dynamic,0,150,6.0,
+mlp:assets/t2/mlp_r3.pt,30014,sensor_range,2.293,632,0,1,dynamic,0,443,17.72,
+old MLP,30014,sensor_range,2.293,632,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r3_motion.pt,30014,sensor_range,2.293,632,1,0,,0,679,27.16,
+old SNN,30015,sensor_range,5.104,508,0,1,dynamic,0,110,4.4,0.01636
+mlp:assets/t2/mlp_r2.pt,30015,sensor_range,5.104,508,0,1,dynamic,0,47,1.88,
+old SNN,30014,sensor_range,2.293,632,0,1,static,0,552,22.08,0.01593
+mlp:assets/t2/mlp_r3.pt,30015,sensor_range,5.104,508,1,0,,0,369,14.76,
+old MLP,30015,sensor_range,5.104,508,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r3_motion.pt,30015,sensor_range,5.104,508,1,0,,0,411,16.44,
+old MLP,30016,goal_drift,0.564,641,0,1,dynamic,0,470,18.8,
+mlp:assets/t2/mlp_r2.pt,30016,goal_drift,0.564,641,0,1,static,0,420,16.8,
+mlp:assets/t2/mlp_r3.pt,30016,goal_drift,0.564,641,1,0,,0,317,12.68,
+mlp:assets/t2/mlp_r3_motion.pt,30016,goal_drift,0.564,641,0,1,dynamic,0,376,15.04,
+old MLP,30017,sensor_bias,1.939,485,0,1,dynamic,0,1083,43.32,
+mlp:assets/t2/mlp_r2.pt,30017,sensor_bias,1.939,485,1,0,,0,412,16.48,
+mlp:assets/t2/mlp_r3.pt,30017,sensor_bias,1.939,485,1,0,,0,298,11.92,
+mlp:assets/t2/mlp_r3_motion.pt,30017,sensor_bias,1.939,485,1,0,,0,263,10.52,
+old MLP,30018,goal_drift,0.493,238,0,1,static,0,419,16.76,
+old SNN,30017,sensor_bias,1.939,485,0,1,dynamic,0,742,29.68,0.01585
+mlp:assets/t2/mlp_r2.pt,30018,goal_drift,0.493,238,0,1,static,0,441,17.64,
+old SNN,30018,goal_drift,0.493,238,0,1,dynamic,0,305,12.2,0.01626
+mlp:assets/t2/mlp_r3_motion.pt,30018,goal_drift,0.493,238,0,1,dynamic,0,172,6.88,
+mlp:assets/t2/mlp_r3.pt,30018,goal_drift,0.493,238,0,1,static,0,820,32.8,
+old MLP,30019,sensor_range,5.789,855,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30019,sensor_range,5.789,855,0,1,static,0,161,6.44,
+old SNN,30016,goal_drift,0.564,641,0,0,,0,1501,60.04,0.01563
+mlp:assets/t2/mlp_r3.pt,30019,sensor_range,5.789,855,1,0,,0,412,16.48,
+old MLP,30020,sensor_bias,1.183,523,1,0,,0,278,11.12,
+mlp:assets/t2/mlp_r3_motion.pt,30019,sensor_range,5.789,855,1,0,,0,411,16.44,
+old SNN,30019,sensor_range,5.789,855,1,0,,0,522,20.88,0.01532
+mlp:assets/t2/mlp_r2.pt,30020,sensor_bias,1.183,523,1,0,,0,509,20.36,
+mlp:assets/t2/mlp_r3.pt,30020,sensor_bias,1.183,523,1,0,,0,318,12.72,
+mlp:assets/t2/mlp_r3_motion.pt,30020,sensor_bias,1.183,523,1,0,,0,376,15.04,
+old MLP,30021,sensor_bias,0.792,789,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30021,sensor_bias,0.792,789,1,0,,0,1243,49.72,
+mlp:assets/t2/mlp_r3.pt,30021,sensor_bias,0.792,789,1,0,,0,518,20.72,
+mlp:assets/t2/mlp_r3_motion.pt,30021,sensor_bias,0.792,789,1,0,,0,504,20.16,
+old MLP,30022,dropout,0.137,716,0,1,dynamic,0,557,22.28,
+old SNN,30020,sensor_bias,1.183,523,0,0,,0,1501,60.04,0.01517
+mlp:assets/t2/mlp_r2.pt,30022,dropout,0.137,716,1,0,,0,669,26.76,
+mlp:assets/t2/mlp_r3.pt,30022,dropout,0.137,716,1,0,,0,441,17.64,
+old SNN,30022,dropout,0.137,716,1,0,,0,754,30.16,0.01587
+mlp:assets/t2/mlp_r3_motion.pt,30022,dropout,0.137,716,1,0,,0,520,20.8,
+old SNN,30021,sensor_bias,0.792,789,0,0,,0,1501,60.04,0.01538
+mlp:assets/t2/mlp_r2.pt,30023,dropout,0.285,357,0,1,dynamic,0,233,9.32,
+mlp:assets/t2/mlp_r3.pt,30023,dropout,0.285,357,0,1,dynamic,0,246,9.84,
+old MLP,30023,dropout,0.285,357,0,1,dynamic,0,1461,58.44,
+mlp:assets/t2/mlp_r3_motion.pt,30023,dropout,0.285,357,1,0,,0,320,12.8,
+old SNN,30023,dropout,0.285,357,0,1,dynamic,0,333,13.32,0.01449
+mlp:assets/t2/mlp_r2.pt,30024,none,0.0,0,0,1,static,0,55,2.2,
+mlp:assets/t2/mlp_r3.pt,30024,none,0.0,0,0,1,static,0,58,2.32,
+mlp:assets/t2/mlp_r3_motion.pt,30024,none,0.0,0,0,1,static,0,90,3.6,
+old MLP,30024,none,0.0,0,0,1,dynamic,0,1011,40.44,
+old MLP,30025,sensor_bias,2.996,812,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30025,sensor_bias,2.996,812,0,1,static,0,113,4.52,
+mlp:assets/t2/mlp_r3.pt,30025,sensor_bias,2.996,812,0,0,,0,1501,60.04,
+old SNN,30024,none,0.0,0,1,0,,0,802,32.08,0.01581
+mlp:assets/t2/mlp_r3_motion.pt,30025,sensor_bias,2.996,812,0,0,,0,1501,60.04,
+old MLP,30026,none,0.0,0,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30026,none,0.0,0,1,0,,0,433,17.32,
+mlp:assets/t2/mlp_r3.pt,30026,none,0.0,0,0,1,static,0,386,15.44,
+old SNN,30026,none,0.0,0,0,1,static,0,224,8.96,0.01758
+old SNN,30025,sensor_bias,2.996,812,1,0,,0,1134,45.36,0.01827
+mlp:assets/t2/mlp_r3_motion.pt,30026,none,0.0,0,0,1,dynamic,0,451,18.04,
+old MLP,30027,none,0.0,0,0,1,static,0,563,22.52,
+mlp:assets/t2/mlp_r3.pt,30027,none,0.0,0,0,1,dynamic,0,157,6.28,
+mlp:assets/t2/mlp_r3_motion.pt,30027,none,0.0,0,0,1,dynamic,0,132,5.28,
+mlp:assets/t2/mlp_r2.pt,30027,none,0.0,0,0,1,static,0,880,35.2,
+old MLP,30028,goal_drift,0.178,816,0,1,static,0,575,23.0,
+mlp:assets/t2/mlp_r2.pt,30028,goal_drift,0.178,816,0,1,dynamic,0,258,10.32,
+mlp:assets/t2/mlp_r3.pt,30028,goal_drift,0.178,816,0,1,dynamic,0,482,19.28,
+mlp:assets/t2/mlp_r3_motion.pt,30028,goal_drift,0.178,816,1,0,,0,842,33.68,
+old MLP,30029,sensor_bias,2.84,621,1,0,,0,509,20.36,
+old SNN,30027,none,0.0,0,1,0,,0,1376,55.04,0.01504
+mlp:assets/t2/mlp_r2.pt,30029,sensor_bias,2.84,621,0,1,static,0,197,7.88,
+mlp:assets/t2/mlp_r3.pt,30029,sensor_bias,2.84,621,0,1,static,0,177,7.08,
+mlp:assets/t2/mlp_r3_motion.pt,30029,sensor_bias,2.84,621,0,1,static,0,173,6.92,
+old MLP,30030,none,0.0,0,1,0,,0,279,11.16,
+old SNN,30029,sensor_bias,2.84,621,1,0,,0,1089,43.56,0.01708
+old SNN,30028,goal_drift,0.178,816,0,0,,0,1501,60.04,0.0161
+mlp:assets/t2/mlp_r2.pt,30030,none,0.0,0,0,1,static,0,277,11.08,
+mlp:assets/t2/mlp_r3.pt,30030,none,0.0,0,1,0,,0,273,10.92,
+mlp:assets/t2/mlp_r3_motion.pt,30030,none,0.0,0,1,0,,0,263,10.52,
+old MLP,30031,sensor_bias,0.521,337,0,1,static,0,668,26.72,
+mlp:assets/t2/mlp_r2.pt,30031,sensor_bias,0.521,337,1,0,,0,364,14.56,
+mlp:assets/t2/mlp_r3.pt,30031,sensor_bias,0.521,337,1,0,,0,363,14.52,
+mlp:assets/t2/mlp_r3_motion.pt,30031,sensor_bias,0.521,337,1,0,,0,339,13.56,
+old SNN,30031,sensor_bias,0.521,337,1,0,,0,416,16.64,0.01527
+old MLP,30032,none,0.0,0,1,0,,0,249,9.96,
+mlp:assets/t2/mlp_r2.pt,30032,none,0.0,0,1,0,,0,216,8.64,
+mlp:assets/t2/mlp_r3.pt,30032,none,0.0,0,1,0,,0,211,8.44,
+mlp:assets/t2/mlp_r3_motion.pt,30032,none,0.0,0,1,0,,0,219,8.76,
+old MLP,30033,dropout,0.147,197,0,0,,1,883,35.32,
+old SNN,30030,none,0.0,0,0,0,,0,1501,60.04,0.01525
+mlp:assets/t2/mlp_r2.pt,30033,dropout,0.147,197,1,0,,0,981,39.24,
+old SNN,30032,none,0.0,0,0,1,dynamic,0,959,38.36,0.0153
+mlp:assets/t2/mlp_r3_motion.pt,30033,dropout,0.147,197,0,1,dynamic,0,279,11.16,
+old MLP,30034,sensor_bias,0.818,561,0,1,dynamic,0,148,5.92,
+mlp:assets/t2/mlp_r3.pt,30033,dropout,0.147,197,1,0,,0,815,32.6,
+mlp:assets/t2/mlp_r2.pt,30034,sensor_bias,0.818,561,0,1,dynamic,0,107,4.28,
+old SNN,30033,dropout,0.147,197,1,0,,0,729,29.16,0.01517
+mlp:assets/t2/mlp_r3_motion.pt,30034,sensor_bias,0.818,561,0,1,dynamic,0,139,5.56,
+mlp:assets/t2/mlp_r3.pt,30034,sensor_bias,0.818,561,0,1,dynamic,0,198,7.92,
+old MLP,30035,dropout,0.152,719,0,1,static,0,134,5.36,
+mlp:assets/t2/mlp_r2.pt,30035,dropout,0.152,719,0,1,dynamic,0,94,3.76,
+mlp:assets/t2/mlp_r3.pt,30035,dropout,0.152,719,0,1,dynamic,0,106,4.24,
+mlp:assets/t2/mlp_r3_motion.pt,30035,dropout,0.152,719,0,1,dynamic,0,89,3.56,
+old MLP,30036,sensor_bias,2.806,233,0,1,static,0,876,35.04,
+old SNN,30035,dropout,0.152,719,0,1,dynamic,0,422,16.88,0.01579
+mlp:assets/t2/mlp_r2.pt,30036,sensor_bias,2.806,233,1,0,,0,380,15.2,
+mlp:assets/t2/mlp_r3.pt,30036,sensor_bias,2.806,233,0,0,,1,100,4.0,
+mlp:assets/t2/mlp_r3_motion.pt,30036,sensor_bias,2.806,233,1,0,,0,382,15.28,
+old MLP,30037,goal_drift,0.37,463,0,1,dynamic,0,224,8.96,
+old SNN,30036,sensor_bias,2.806,233,0,1,static,0,483,19.32,0.01661
+mlp:assets/t2/mlp_r2.pt,30037,goal_drift,0.37,463,0,1,dynamic,0,333,13.32,
+mlp:assets/t2/mlp_r3.pt,30037,goal_drift,0.37,463,1,0,,0,380,15.2,
+mlp:assets/t2/mlp_r3_motion.pt,30037,goal_drift,0.37,463,1,0,,0,370,14.8,
+old MLP,30038,dropout,0.199,851,0,1,dynamic,0,507,20.28,
+old SNN,30034,sensor_bias,0.818,561,0,0,,0,1501,60.04,0.01762
+old SNN,30037,goal_drift,0.37,463,0,1,dynamic,0,759,30.36,0.01757
+old SNN,30038,dropout,0.199,851,0,1,dynamic,0,338,13.52,0.01556
+mlp:assets/t2/mlp_r2.pt,30038,dropout,0.199,851,1,0,,0,311,12.44,
+mlp:assets/t2/mlp_r3.pt,30038,dropout,0.199,851,1,0,,0,308,12.32,
+mlp:assets/t2/mlp_r3_motion.pt,30038,dropout,0.199,851,1,0,,0,299,11.96,
+old MLP,30039,goal_drift,0.983,386,1,0,,0,316,12.64,
+mlp:assets/t2/mlp_r2.pt,30039,goal_drift,0.983,386,1,0,,0,254,10.16,
+mlp:assets/t2/mlp_r3.pt,30039,goal_drift,0.983,386,1,0,,0,245,9.8,
+old MLP,30040,goal_drift,0.221,822,1,0,,0,252,10.08,
+mlp:assets/t2/mlp_r3_motion.pt,30039,goal_drift,0.983,386,0,1,static,0,562,22.48,
+mlp:assets/t2/mlp_r2.pt,30040,goal_drift,0.221,822,1,0,,0,342,13.68,
+mlp:assets/t2/mlp_r3.pt,30040,goal_drift,0.221,822,0,1,static,0,74,2.96,
+mlp:assets/t2/mlp_r3_motion.pt,30040,goal_drift,0.221,822,1,0,,0,244,9.76,
+old SNN,30039,goal_drift,0.983,386,1,0,,0,321,12.84,0.01531
+old MLP,30041,goal_drift,0.162,82,0,1,dynamic,0,1310,52.4,
+mlp:assets/t2/mlp_r2.pt,30041,goal_drift,0.162,82,0,1,static,0,72,2.88,
+mlp:assets/t2/mlp_r3.pt,30041,goal_drift,0.162,82,0,1,static,0,231,9.24,
+mlp:assets/t2/mlp_r3_motion.pt,30041,goal_drift,0.162,82,0,1,dynamic,0,528,21.12,
+old SNN,30040,goal_drift,0.221,822,1,0,,0,669,26.76,0.01477
+old MLP,30042,goal_drift,0.263,656,0,1,dynamic,0,327,13.08,
+mlp:assets/t2/mlp_r2.pt,30042,goal_drift,0.263,656,1,0,,0,342,13.68,
+mlp:assets/t2/mlp_r3.pt,30042,goal_drift,0.263,656,1,0,,0,345,13.8,
+mlp:assets/t2/mlp_r3_motion.pt,30042,goal_drift,0.263,656,1,0,,0,326,13.04,
+old SNN,30042,goal_drift,0.263,656,1,0,,0,336,13.44,0.01553
+old MLP,30043,none,0.0,0,1,0,,0,231,9.24,
+old SNN,30041,goal_drift,0.162,82,0,1,dynamic,0,899,35.96,0.01649
+mlp:assets/t2/mlp_r2.pt,30043,none,0.0,0,1,0,,0,844,33.76,
+mlp:assets/t2/mlp_r3_motion.pt,30043,none,0.0,0,1,0,,0,300,12.0,
+old MLP,30044,goal_drift,0.876,723,1,0,,0,307,12.28,
+mlp:assets/t2/mlp_r3.pt,30043,none,0.0,0,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30044,goal_drift,0.876,723,1,0,,0,224,8.96,
+mlp:assets/t2/mlp_r3.pt,30044,goal_drift,0.876,723,1,0,,0,285,11.4,
+mlp:assets/t2/mlp_r3_motion.pt,30044,goal_drift,0.876,723,1,0,,0,472,18.88,
+old SNN,30044,goal_drift,0.876,723,1,0,,0,396,15.84,0.01578
+old MLP,30045,none,0.0,0,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30045,none,0.0,0,0,1,static,0,432,17.28,
+mlp:assets/t2/mlp_r3.pt,30045,none,0.0,0,0,1,static,0,449,17.96,
+old SNN,30045,none,0.0,0,0,1,static,0,569,22.76,0.01537
+mlp:assets/t2/mlp_r3_motion.pt,30045,none,0.0,0,0,1,static,0,451,18.04,
+old SNN,30043,none,0.0,0,0,1,dynamic,0,1366,54.64,0.01535
+mlp:assets/t2/mlp_r2.pt,30046,sensor_range,2.169,243,0,1,dynamic,0,242,9.68,
+mlp:assets/t2/mlp_r3.pt,30046,sensor_range,2.169,243,1,0,,0,426,17.04,
+mlp:assets/t2/mlp_r3_motion.pt,30046,sensor_range,2.169,243,0,1,dynamic,0,110,4.4,
+old MLP,30046,sensor_range,2.169,243,0,0,,0,1501,60.04,
+old MLP,30047,dropout,0.313,99,1,0,,0,246,9.84,
+mlp:assets/t2/mlp_r2.pt,30047,dropout,0.313,99,1,0,,0,294,11.76,
+mlp:assets/t2/mlp_r3.pt,30047,dropout,0.313,99,1,0,,0,233,9.32,
+mlp:assets/t2/mlp_r3_motion.pt,30047,dropout,0.313,99,1,0,,0,223,8.92,
+old SNN,30047,dropout,0.313,99,0,1,dynamic,0,165,6.6,0.01429
+old MLP,30048,goal_drift,0.2,507,1,0,,0,295,11.8,
+mlp:assets/t2/mlp_r2.pt,30048,goal_drift,0.2,507,1,0,,0,260,10.4,
+mlp:assets/t2/mlp_r3.pt,30048,goal_drift,0.2,507,1,0,,0,262,10.48,
+mlp:assets/t2/mlp_r3_motion.pt,30048,goal_drift,0.2,507,1,0,,0,278,11.12,
+old MLP,30049,goal_drift,0.881,214,1,0,,0,471,18.84,
+old SNN,30048,goal_drift,0.2,507,1,0,,0,361,14.44,0.01498
+mlp:assets/t2/mlp_r2.pt,30049,goal_drift,0.881,214,1,0,,0,302,12.08,
+mlp:assets/t2/mlp_r3.pt,30049,goal_drift,0.881,214,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r3_motion.pt,30049,goal_drift,0.881,214,1,0,,0,777,31.08,
+old MLP,30050,sensor_bias,2.124,654,1,0,,0,610,24.4,
+old SNN,30046,sensor_range,2.169,243,0,0,,0,1501,60.04,0.00998
+mlp:assets/t2/mlp_r2.pt,30050,sensor_bias,2.124,654,0,1,static,0,381,15.24,
+mlp:assets/t2/mlp_r3.pt,30050,sensor_bias,2.124,654,1,0,,0,478,19.12,
+mlp:assets/t2/mlp_r3_motion.pt,30050,sensor_bias,2.124,654,1,0,,0,305,12.2,
+old SNN,30050,sensor_bias,2.124,654,0,1,dynamic,0,450,18.0,0.01541
+old MLP,30051,dropout,0.173,610,0,1,dynamic,0,1433,57.32,
+old SNN,30049,goal_drift,0.881,214,1,0,,0,1282,51.28,0.01536
+mlp:assets/t2/mlp_r2.pt,30051,dropout,0.173,610,0,1,static,0,563,22.52,
+mlp:assets/t2/mlp_r3.pt,30051,dropout,0.173,610,1,0,,0,499,19.96,
+mlp:assets/t2/mlp_r3_motion.pt,30051,dropout,0.173,610,1,0,,0,409,16.36,
+old MLP,30052,none,0.0,0,0,1,dynamic,0,279,11.16,
+mlp:assets/t2/mlp_r2.pt,30052,none,0.0,0,1,0,,0,417,16.68,
+mlp:assets/t2/mlp_r3.pt,30052,none,0.0,0,1,0,,0,524,20.96,
+mlp:assets/t2/mlp_r3_motion.pt,30052,none,0.0,0,1,0,,0,417,16.68,
+old SNN,30052,none,0.0,0,0,1,dynamic,0,307,12.28,0.01592
+old MLP,30053,dropout,0.344,560,0,1,dynamic,0,594,23.76,
+old SNN,30051,dropout,0.173,610,0,1,dynamic,0,684,27.36,0.01576
+mlp:assets/t2/mlp_r2.pt,30053,dropout,0.344,560,1,0,,0,422,16.88,
+mlp:assets/t2/mlp_r3.pt,30053,dropout,0.344,560,1,0,,0,306,12.24,
+mlp:assets/t2/mlp_r3_motion.pt,30053,dropout,0.344,560,1,0,,0,298,11.92,
+old MLP,30054,dropout,0.192,812,0,1,static,0,816,32.64,
+mlp:assets/t2/mlp_r2.pt,30054,dropout,0.192,812,0,1,dynamic,0,357,14.28,
+mlp:assets/t2/mlp_r3.pt,30054,dropout,0.192,812,0,1,dynamic,0,323,12.92,
+old SNN,30053,dropout,0.344,560,0,1,dynamic,0,542,21.68,0.01458
+old MLP,30055,none,0.0,0,0,1,dynamic,0,144,5.76,
+mlp:assets/t2/mlp_r3_motion.pt,30054,dropout,0.192,812,0,1,dynamic,0,323,12.92,
+mlp:assets/t2/mlp_r2.pt,30055,none,0.0,0,0,1,static,0,135,5.4,
+mlp:assets/t2/mlp_r3.pt,30055,none,0.0,0,1,0,,0,453,18.12,
+mlp:assets/t2/mlp_r3_motion.pt,30055,none,0.0,0,0,1,dynamic,0,99,3.96,
+old MLP,30056,sensor_bias,2.554,734,0,0,,0,1501,60.04,
+old SNN,30054,dropout,0.192,812,0,1,static,0,918,36.72,0.01537
+mlp:assets/t2/mlp_r2.pt,30056,sensor_bias,2.554,734,0,1,dynamic,0,247,9.88,
+old SNN,30055,none,0.0,0,1,0,,0,712,28.48,0.01543
+mlp:assets/t2/mlp_r3.pt,30056,sensor_bias,2.554,734,0,1,dynamic,0,241,9.64,
+mlp:assets/t2/mlp_r3_motion.pt,30056,sensor_bias,2.554,734,1,0,,0,368,14.72,
+old SNN,30056,sensor_bias,2.554,734,0,0,,1,501,20.04,0.01579
+old MLP,30057,sensor_bias,2.88,23,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30057,sensor_bias,2.88,23,0,1,static,0,187,7.48,
+mlp:assets/t2/mlp_r3.pt,30057,sensor_bias,2.88,23,0,1,dynamic,0,167,6.68,
+old MLP,30058,none,0.0,0,0,1,static,0,367,14.68,
+mlp:assets/t2/mlp_r3_motion.pt,30057,sensor_bias,2.88,23,1,0,,0,843,33.72,
+mlp:assets/t2/mlp_r2.pt,30058,none,0.0,0,0,1,static,0,241,9.64,
+mlp:assets/t2/mlp_r3.pt,30058,none,0.0,0,0,1,dynamic,0,259,10.36,
+mlp:assets/t2/mlp_r3_motion.pt,30058,none,0.0,0,1,0,,0,636,25.44,
+old SNN,30058,none,0.0,0,0,1,dynamic,0,343,13.72,0.01665
+old MLP,30059,sensor_bias,1.914,34,0,1,dynamic,0,453,18.12,
+mlp:assets/t2/mlp_r2.pt,30059,sensor_bias,1.914,34,0,1,dynamic,0,331,13.24,
+mlp:assets/t2/mlp_r3.pt,30059,sensor_bias,1.914,34,0,1,dynamic,0,315,12.6,
+old SNN,30059,sensor_bias,1.914,34,0,1,dynamic,0,156,6.24,0.01773
+mlp:assets/t2/mlp_r3_motion.pt,30059,sensor_bias,1.914,34,0,1,dynamic,0,325,13.0,
+old MLP,30060,none,0.0,0,1,0,,0,922,36.88,
+old SNN,30057,sensor_bias,2.88,23,0,1,static,0,1102,44.08,0.01956
+mlp:assets/t2/mlp_r2.pt,30060,none,0.0,0,0,1,static,0,369,14.76,
+mlp:assets/t2/mlp_r3.pt,30060,none,0.0,0,0,1,dynamic,0,345,13.8,
+old MLP,30061,sensor_bias,1.224,247,0,1,dynamic,0,91,3.64,
+mlp:assets/t2/mlp_r3_motion.pt,30060,none,0.0,0,1,0,,0,606,24.24,
+mlp:assets/t2/mlp_r2.pt,30061,sensor_bias,1.224,247,0,1,dynamic,0,82,3.28,
+mlp:assets/t2/mlp_r3.pt,30061,sensor_bias,1.224,247,0,1,dynamic,0,82,3.28,
+old SNN,30061,sensor_bias,1.224,247,0,1,dynamic,0,95,3.8,0.01604
+mlp:assets/t2/mlp_r3_motion.pt,30061,sensor_bias,1.224,247,0,1,dynamic,0,82,3.28,
+old MLP,30062,sensor_range,5.754,0,1,0,,0,378,15.12,
+mlp:assets/t2/mlp_r2.pt,30062,sensor_range,5.754,0,0,1,dynamic,0,226,9.04,
+mlp:assets/t2/mlp_r3.pt,30062,sensor_range,5.754,0,1,0,,0,413,16.52,
+mlp:assets/t2/mlp_r3_motion.pt,30062,sensor_range,5.754,0,1,0,,0,338,13.52,
+old SNN,30062,sensor_range,5.754,0,0,1,dynamic,0,318,12.72,0.01457
+old MLP,30063,none,0.0,0,1,0,,0,250,10.0,
+mlp:assets/t2/mlp_r2.pt,30063,none,0.0,0,1,0,,0,584,23.36,
+old SNN,30060,none,0.0,0,0,1,dynamic,0,841,33.64,0.01666
+mlp:assets/t2/mlp_r3.pt,30063,none,0.0,0,1,0,,0,306,12.24,
+mlp:assets/t2/mlp_r3_motion.pt,30063,none,0.0,0,1,0,,0,273,10.92,
+old MLP,30064,sensor_bias,1.512,609,0,1,dynamic,0,224,8.96,
+mlp:assets/t2/mlp_r2.pt,30064,sensor_bias,1.512,609,0,1,dynamic,0,406,16.24,
+mlp:assets/t2/mlp_r3.pt,30064,sensor_bias,1.512,609,0,1,dynamic,0,283,11.32,
+mlp:assets/t2/mlp_r3_motion.pt,30064,sensor_bias,1.512,609,1,0,,0,232,9.28,
+old MLP,30065,goal_drift,1.098,249,1,0,,0,902,36.08,
+old SNN,30064,sensor_bias,1.512,609,0,1,dynamic,0,407,16.28,0.01498
+mlp:assets/t2/mlp_r2.pt,30065,goal_drift,1.098,249,0,1,dynamic,0,197,7.88,
+mlp:assets/t2/mlp_r3.pt,30065,goal_drift,1.098,249,0,1,dynamic,0,193,7.72,
+mlp:assets/t2/mlp_r3_motion.pt,30065,goal_drift,1.098,249,0,1,dynamic,0,192,7.68,
+old MLP,30066,dropout,0.133,425,1,0,,0,596,23.84,
+old SNN,30066,dropout,0.133,425,0,1,dynamic,0,325,13.0,0.01587
+mlp:assets/t2/mlp_r2.pt,30066,dropout,0.133,425,0,1,dynamic,0,156,6.24,
+mlp:assets/t2/mlp_r3.pt,30066,dropout,0.133,425,0,1,dynamic,0,175,7.0,
+mlp:assets/t2/mlp_r3_motion.pt,30066,dropout,0.133,425,0,1,dynamic,0,415,16.6,
+old MLP,30067,sensor_bias,2.822,287,0,1,dynamic,0,93,3.72,
+old SNN,30063,none,0.0,0,0,1,dynamic,0,1475,59.0,0.01574
+mlp:assets/t2/mlp_r2.pt,30067,sensor_bias,2.822,287,0,1,dynamic,0,90,3.6,
+mlp:assets/t2/mlp_r3.pt,30067,sensor_bias,2.822,287,0,1,dynamic,0,75,3.0,
+old SNN,30067,sensor_bias,2.822,287,0,1,dynamic,0,101,4.04,0.0171
+mlp:assets/t2/mlp_r3_motion.pt,30067,sensor_bias,2.822,287,1,0,,0,490,19.6,
+old MLP,30068,goal_drift,0.263,110,0,1,dynamic,0,646,25.84,
+mlp:assets/t2/mlp_r2.pt,30068,goal_drift,0.263,110,1,0,,0,686,27.44,
+mlp:assets/t2/mlp_r3.pt,30068,goal_drift,0.263,110,0,1,dynamic,0,142,5.68,
+old SNN,30068,goal_drift,0.263,110,0,1,dynamic,0,214,8.56,0.01702
+mlp:assets/t2/mlp_r3_motion.pt,30068,goal_drift,0.263,110,0,1,dynamic,0,151,6.04,
+old MLP,30069,dropout,0.126,708,1,0,,0,426,17.04,
+mlp:assets/t2/mlp_r2.pt,30069,dropout,0.126,708,1,0,,0,430,17.2,
+mlp:assets/t2/mlp_r3.pt,30069,dropout,0.126,708,1,0,,0,402,16.08,
+old SNN,30065,goal_drift,1.098,249,0,0,,0,1501,60.04,0.01585
+mlp:assets/t2/mlp_r3_motion.pt,30069,dropout,0.126,708,1,0,,0,385,15.4,
+old MLP,30070,none,0.0,0,1,0,,0,255,10.2,
+mlp:assets/t2/mlp_r2.pt,30070,none,0.0,0,1,0,,0,296,11.84,
+mlp:assets/t2/mlp_r3.pt,30070,none,0.0,0,1,0,,0,265,10.6,
+old SNN,30069,dropout,0.126,708,1,0,,0,444,17.76,0.01532
+mlp:assets/t2/mlp_r3_motion.pt,30070,none,0.0,0,1,0,,0,216,8.64,
+old SNN,30070,none,0.0,0,0,1,dynamic,0,254,10.16,0.01617
+mlp:assets/t2/mlp_r2.pt,30071,goal_drift,0.311,179,1,0,,0,601,24.04,
+old MLP,30071,goal_drift,0.311,179,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r3.pt,30071,goal_drift,0.311,179,1,0,,0,405,16.2,
+mlp:assets/t2/mlp_r3_motion.pt,30071,goal_drift,0.311,179,1,0,,0,327,13.08,
+old MLP,30072,sensor_bias,0.623,202,0,0,,1,283,11.32,
+mlp:assets/t2/mlp_r2.pt,30072,sensor_bias,0.623,202,1,0,,0,494,19.76,
+mlp:assets/t2/mlp_r3.pt,30072,sensor_bias,0.623,202,1,0,,0,455,18.2,
+mlp:assets/t2/mlp_r3_motion.pt,30072,sensor_bias,0.623,202,1,0,,0,503,20.12,
+old MLP,30073,dropout,0.178,129,1,0,,0,340,13.6,
+old SNN,30071,goal_drift,0.311,179,1,0,,0,1136,45.44,0.01584
+mlp:assets/t2/mlp_r2.pt,30073,dropout,0.178,129,1,0,,0,397,15.88,
+old SNN,30073,dropout,0.178,129,0,0,,1,552,22.08,0.01609
+mlp:assets/t2/mlp_r3.pt,30073,dropout,0.178,129,1,0,,0,290,11.6,
+mlp:assets/t2/mlp_r3_motion.pt,30073,dropout,0.178,129,1,0,,0,273,10.92,
+old MLP,30074,none,0.0,0,0,1,static,0,220,8.8,
+mlp:assets/t2/mlp_r2.pt,30074,none,0.0,0,0,1,dynamic,0,306,12.24,
+mlp:assets/t2/mlp_r3.pt,30074,none,0.0,0,0,1,static,0,311,12.44,
+mlp:assets/t2/mlp_r3_motion.pt,30074,none,0.0,0,1,0,,0,486,19.44,
+old MLP,30075,goal_drift,0.643,676,1,0,,0,202,8.08,
+old SNN,30072,sensor_bias,0.623,202,0,0,,0,1501,60.04,0.01631
+mlp:assets/t2/mlp_r2.pt,30075,goal_drift,0.643,676,1,0,,0,347,13.88,
+mlp:assets/t2/mlp_r3.pt,30075,goal_drift,0.643,676,1,0,,0,220,8.8,
+mlp:assets/t2/mlp_r3_motion.pt,30075,goal_drift,0.643,676,1,0,,0,200,8.0,
+old MLP,30076,goal_drift,0.733,354,1,0,,0,743,29.72,
+old SNN,30074,none,0.0,0,1,0,,0,861,34.44,0.01563
+mlp:assets/t2/mlp_r2.pt,30076,goal_drift,0.733,354,0,0,,1,1047,41.88,
+mlp:assets/t2/mlp_r3.pt,30076,goal_drift,0.733,354,0,1,static,0,171,6.84,
+mlp:assets/t2/mlp_r3_motion.pt,30076,goal_drift,0.733,354,0,1,dynamic,0,219,8.76,
+old MLP,30077,goal_drift,0.392,835,1,0,,0,966,38.64,
+old SNN,30075,goal_drift,0.643,676,0,0,,0,1501,60.04,0.0158
+old SNN,30077,goal_drift,0.392,835,1,0,,0,428,17.12,0.0156
+mlp:assets/t2/mlp_r3.pt,30077,goal_drift,0.392,835,1,0,,0,367,14.68,
+mlp:assets/t2/mlp_r2.pt,30077,goal_drift,0.392,835,1,0,,0,366,14.64,
+old SNN,30076,goal_drift,0.733,354,1,0,,0,1066,42.64,0.01579
+mlp:assets/t2/mlp_r3_motion.pt,30077,goal_drift,0.392,835,0,1,dynamic,0,270,10.8,
+mlp:assets/t2/mlp_r2.pt,30078,dropout,0.191,393,0,1,static,0,405,16.2,
+mlp:assets/t2/mlp_r3.pt,30078,dropout,0.191,393,1,0,,0,360,14.4,
+old MLP,30078,dropout,0.191,393,0,1,dynamic,0,1197,47.88,
+old MLP,30079,dropout,0.216,257,0,0,,1,222,8.88,
+mlp:assets/t2/mlp_r3_motion.pt,30078,dropout,0.191,393,0,1,static,0,271,10.84,
+mlp:assets/t2/mlp_r2.pt,30079,dropout,0.216,257,1,0,,0,215,8.6,
+mlp:assets/t2/mlp_r3.pt,30079,dropout,0.216,257,1,0,,0,295,11.8,
+mlp:assets/t2/mlp_r3_motion.pt,30079,dropout,0.216,257,1,0,,0,194,7.76,
+old MLP,30080,sensor_range,2.614,93,0,1,dynamic,0,182,7.28,
+old SNN,30079,dropout,0.216,257,1,0,,0,224,8.96,0.01467
+mlp:assets/t2/mlp_r2.pt,30080,sensor_range,2.614,93,1,0,,0,214,8.56,
+mlp:assets/t2/mlp_r3.pt,30080,sensor_range,2.614,93,1,0,,0,221,8.84,
+old SNN,30080,sensor_range,2.614,93,0,1,dynamic,0,151,6.04,0.01455
+mlp:assets/t2/mlp_r3_motion.pt,30080,sensor_range,2.614,93,1,0,,0,226,9.04,
+old MLP,30081,none,0.0,0,0,1,dynamic,0,378,15.12,
+mlp:assets/t2/mlp_r2.pt,30081,none,0.0,0,0,1,dynamic,0,141,5.64,
+mlp:assets/t2/mlp_r3.pt,30081,none,0.0,0,1,0,,0,361,14.44,
+mlp:assets/t2/mlp_r3_motion.pt,30081,none,0.0,0,0,1,static,0,263,10.52,
+old MLP,30082,sensor_range,4.29,871,0,0,,0,1501,60.04,
+old SNN,30078,dropout,0.191,393,0,1,dynamic,0,1354,54.16,0.01525
+mlp:assets/t2/mlp_r2.pt,30082,sensor_range,4.29,871,1,0,,0,336,13.44,
+mlp:assets/t2/mlp_r3.pt,30082,sensor_range,4.29,871,1,0,,0,403,16.12,
+mlp:assets/t2/mlp_r3_motion.pt,30082,sensor_range,4.29,871,0,1,dynamic,0,460,18.4,
+old MLP,30083,none,0.0,0,1,0,,0,257,10.28,
+old SNN,30083,none,0.0,0,1,0,,0,267,10.68,0.01487
+mlp:assets/t2/mlp_r2.pt,30083,none,0.0,0,1,0,,0,191,7.64,
+mlp:assets/t2/mlp_r3.pt,30083,none,0.0,0,1,0,,0,191,7.64,
+mlp:assets/t2/mlp_r3_motion.pt,30083,none,0.0,0,1,0,,0,199,7.96,
+old SNN,30081,none,0.0,0,0,0,,0,1501,60.04,0.01603
+old MLP,30084,goal_drift,0.587,486,1,0,,0,364,14.56,
+mlp:assets/t2/mlp_r2.pt,30084,goal_drift,0.587,486,0,0,,1,215,8.6,
+mlp:assets/t2/mlp_r3.pt,30084,goal_drift,0.587,486,1,0,,0,306,12.24,
+mlp:assets/t2/mlp_r3_motion.pt,30084,goal_drift,0.587,486,1,0,,0,328,13.12,
+old MLP,30085,dropout,0.241,360,0,1,dynamic,0,349,13.96,
+old SNN,30082,sensor_range,4.29,871,0,0,,0,1501,60.04,0.01454
+mlp:assets/t2/mlp_r2.pt,30085,dropout,0.241,360,0,1,static,0,76,3.04,
+mlp:assets/t2/mlp_r3.pt,30085,dropout,0.241,360,1,0,,0,344,13.76,
+mlp:assets/t2/mlp_r3_motion.pt,30085,dropout,0.241,360,0,1,static,0,100,4.0,
+old MLP,30086,goal_drift,0.346,665,0,1,dynamic,0,273,10.92,
+old SNN,30085,dropout,0.241,360,0,1,dynamic,0,476,19.04,0.01759
+mlp:assets/t2/mlp_r2.pt,30086,goal_drift,0.346,665,0,1,dynamic,0,131,5.24,
+mlp:assets/t2/mlp_r3.pt,30086,goal_drift,0.346,665,1,0,,0,268,10.72,
+mlp:assets/t2/mlp_r3_motion.pt,30086,goal_drift,0.346,665,1,0,,0,233,9.32,
+old MLP,30087,none,0.0,0,1,0,,0,382,15.28,
+old SNN,30086,goal_drift,0.346,665,0,1,dynamic,0,337,13.48,0.01531
+mlp:assets/t2/mlp_r2.pt,30087,none,0.0,0,1,0,,0,350,14.0,
+mlp:assets/t2/mlp_r3.pt,30087,none,0.0,0,0,1,dynamic,0,101,4.04,
+old SNN,30087,none,0.0,0,0,1,dynamic,0,103,4.12,0.01723
+mlp:assets/t2/mlp_r3_motion.pt,30087,none,0.0,0,1,0,,0,382,15.28,
+old SNN,30084,goal_drift,0.587,486,1,0,,0,1195,47.8,0.01599
+mlp:assets/t2/mlp_r2.pt,30088,none,0.0,0,1,0,,0,257,10.28,
+old MLP,30088,none,0.0,0,1,0,,0,838,33.52,
+mlp:assets/t2/mlp_r3.pt,30088,none,0.0,0,1,0,,0,183,7.32,
+mlp:assets/t2/mlp_r3_motion.pt,30088,none,0.0,0,1,0,,0,270,10.8,
+old MLP,30089,none,0.0,0,0,1,dynamic,0,431,17.24,
+mlp:assets/t2/mlp_r2.pt,30089,none,0.0,0,0,1,static,0,548,21.92,
+mlp:assets/t2/mlp_r3.pt,30089,none,0.0,0,1,0,,0,433,17.32,
+mlp:assets/t2/mlp_r3_motion.pt,30089,none,0.0,0,1,0,,0,414,16.56,
+old SNN,30088,none,0.0,0,1,0,,0,524,20.96,0.01538
+old MLP,30090,none,0.0,0,0,1,dynamic,0,430,17.2,
+mlp:assets/t2/mlp_r2.pt,30090,none,0.0,0,1,0,,0,312,12.48,
+mlp:assets/t2/mlp_r3.pt,30090,none,0.0,0,1,0,,0,352,14.08,
+mlp:assets/t2/mlp_r3_motion.pt,30090,none,0.0,0,1,0,,0,271,10.84,
+old MLP,30091,dropout,0.272,274,0,1,static,0,434,17.36,
+old SNN,30089,none,0.0,0,1,0,,0,813,32.52,0.01599
+mlp:assets/t2/mlp_r2.pt,30091,dropout,0.272,274,0,1,dynamic,0,451,18.04,
+old SNN,30090,none,0.0,0,1,0,,0,531,21.24,0.01597
+mlp:assets/t2/mlp_r3.pt,30091,dropout,0.272,274,1,0,,0,256,10.24,
+mlp:assets/t2/mlp_r3_motion.pt,30091,dropout,0.272,274,1,0,,0,236,9.44,
+old MLP,30092,sensor_bias,2.507,591,0,0,,1,143,5.72,
+mlp:assets/t2/mlp_r2.pt,30092,sensor_bias,2.507,591,1,0,,0,374,14.96,
+mlp:assets/t2/mlp_r3.pt,30092,sensor_bias,2.507,591,1,0,,0,378,15.12,
+mlp:assets/t2/mlp_r3_motion.pt,30092,sensor_bias,2.507,591,1,0,,0,412,16.48,
+old MLP,30093,none,0.0,0,1,0,,0,1283,51.32,
+old SNN,30092,sensor_bias,2.507,591,1,0,,0,499,19.96,0.01517
+mlp:assets/t2/mlp_r2.pt,30093,none,0.0,0,0,1,static,0,178,7.12,
+mlp:assets/t2/mlp_r3.pt,30093,none,0.0,0,1,0,,0,243,9.72,
+mlp:assets/t2/mlp_r3_motion.pt,30093,none,0.0,0,1,0,,0,233,9.32,
+old MLP,30094,sensor_range,2.486,518,0,1,static,0,350,14.0,
+old SNN,30091,dropout,0.272,274,0,0,,0,1501,60.04,0.01615
+mlp:assets/t2/mlp_r2.pt,30094,sensor_range,2.486,518,1,0,,0,590,23.6,
+old SNN,30093,none,0.0,0,0,1,dynamic,0,858,34.32,0.01701
+mlp:assets/t2/mlp_r3.pt,30094,sensor_range,2.486,518,0,1,dynamic,0,363,14.52,
+mlp:assets/t2/mlp_r3_motion.pt,30094,sensor_range,2.486,518,1,0,,0,406,16.24,
+old MLP,30095,dropout,0.109,289,0,1,dynamic,0,278,11.12,
+mlp:assets/t2/mlp_r2.pt,30095,dropout,0.109,289,1,0,,0,531,21.24,
+mlp:assets/t2/mlp_r3.pt,30095,dropout,0.109,289,1,0,,0,522,20.88,
+mlp:assets/t2/mlp_r3_motion.pt,30095,dropout,0.109,289,1,0,,0,557,22.28,
+old MLP,30096,sensor_bias,1.063,126,0,0,,0,1501,60.04,
+old SNN,30094,sensor_range,2.486,518,0,0,,0,1501,60.04,0.01559
+mlp:assets/t2/mlp_r2.pt,30096,sensor_bias,1.063,126,1,0,,0,359,14.36,
+mlp:assets/t2/mlp_r3.pt,30096,sensor_bias,1.063,126,1,0,,0,239,9.56,
+mlp:assets/t2/mlp_r3_motion.pt,30096,sensor_bias,1.063,126,1,0,,0,277,11.08,
+old SNN,30096,sensor_bias,1.063,126,0,1,dynamic,0,402,16.08,0.01622
+old MLP,30097,sensor_bias,0.512,744,0,1,dynamic,0,334,13.36,
+mlp:assets/t2/mlp_r2.pt,30097,sensor_bias,0.512,744,0,1,static,0,239,9.56,
+mlp:assets/t2/mlp_r3.pt,30097,sensor_bias,0.512,744,1,0,,0,279,11.16,
+old SNN,30095,dropout,0.109,289,1,0,,0,1203,48.12,0.01583
+mlp:assets/t2/mlp_r3_motion.pt,30097,sensor_bias,0.512,744,0,1,static,0,231,9.24,
+old MLP,30098,none,0.0,0,0,1,static,0,750,30.0,
+old SNN,30097,sensor_bias,0.512,744,0,1,dynamic,0,319,12.76,0.01592
+mlp:assets/t2/mlp_r2.pt,30098,none,0.0,0,0,1,static,0,145,5.8,
+mlp:assets/t2/mlp_r3.pt,30098,none,0.0,0,1,0,,0,286,11.44,
+mlp:assets/t2/mlp_r3_motion.pt,30098,none,0.0,0,0,1,static,0,121,4.84,
+old MLP,30099,none,0.0,0,0,1,dynamic,0,1093,43.72,
+mlp:assets/t2/mlp_r2.pt,30099,none,0.0,0,0,1,dynamic,0,283,11.32,
+mlp:assets/t2/mlp_r3.pt,30099,none,0.0,0,0,1,dynamic,0,295,11.8,
+mlp:assets/t2/mlp_r3_motion.pt,30099,none,0.0,0,0,1,dynamic,0,263,10.52,
+old MLP,30100,none,0.0,0,1,0,,0,277,11.08,
+old SNN,30098,none,0.0,0,1,0,,0,769,30.76,0.01619
+mlp:assets/t2/mlp_r2.pt,30100,none,0.0,0,1,0,,0,246,9.84,
+mlp:assets/t2/mlp_r3.pt,30100,none,0.0,0,1,0,,0,247,9.88,
+old SNN,30099,none,0.0,0,1,0,,0,703,28.12,0.0154
+mlp:assets/t2/mlp_r3_motion.pt,30100,none,0.0,0,1,0,,0,256,10.24,
+old MLP,30101,sensor_bias,2.848,46,0,1,dynamic,0,971,38.84,
+mlp:assets/t2/mlp_r2.pt,30101,sensor_bias,2.848,46,1,0,,0,355,14.2,
+old SNN,30100,none,0.0,0,0,1,dynamic,0,542,21.68,0.01561
+mlp:assets/t2/mlp_r3.pt,30101,sensor_bias,2.848,46,1,0,,0,385,15.4,
+mlp:assets/t2/mlp_r3_motion.pt,30101,sensor_bias,2.848,46,1,0,,0,394,15.76,
+old MLP,30102,dropout,0.244,610,1,0,,0,317,12.68,
+mlp:assets/t2/mlp_r2.pt,30102,dropout,0.244,610,1,0,,0,286,11.44,
+mlp:assets/t2/mlp_r3.pt,30102,dropout,0.244,610,1,0,,0,439,17.56,
+mlp:assets/t2/mlp_r3_motion.pt,30102,dropout,0.244,610,1,0,,0,357,14.28,
+old MLP,30103,dropout,0.264,602,0,1,static,0,661,26.44,
+old SNN,30103,dropout,0.264,602,0,1,dynamic,0,360,14.4,0.01534
+old SNN,30101,sensor_bias,2.848,46,0,1,static,0,1082,43.28,0.01841
+mlp:assets/t2/mlp_r3.pt,30103,dropout,0.264,602,0,1,static,0,263,10.52,
+mlp:assets/t2/mlp_r2.pt,30103,dropout,0.264,602,1,0,,0,327,13.08,
+old MLP,30104,dropout,0.252,655,1,0,,0,261,10.44,
+mlp:assets/t2/mlp_r3_motion.pt,30103,dropout,0.264,602,1,0,,0,356,14.24,
+mlp:assets/t2/mlp_r2.pt,30104,dropout,0.252,655,1,0,,0,259,10.36,
+mlp:assets/t2/mlp_r3.pt,30104,dropout,0.252,655,1,0,,0,232,9.28,
+old SNN,30102,dropout,0.244,610,1,0,,0,1065,42.6,0.014
+mlp:assets/t2/mlp_r3_motion.pt,30104,dropout,0.252,655,1,0,,0,245,9.8,
+old MLP,30105,sensor_range,1.569,291,0,1,dynamic,0,69,2.76,
+old SNN,30105,sensor_range,1.569,291,0,1,dynamic,0,56,2.24,0.01735
+old SNN,30104,dropout,0.252,655,1,0,,0,262,10.48,0.0146
+mlp:assets/t2/mlp_r2.pt,30105,sensor_range,1.569,291,1,0,,0,632,25.28,
+mlp:assets/t2/mlp_r3.pt,30105,sensor_range,1.569,291,1,0,,0,406,16.24,
+mlp:assets/t2/mlp_r3_motion.pt,30105,sensor_range,1.569,291,1,0,,0,416,16.64,
+old MLP,30106,none,0.0,0,0,1,dynamic,0,319,12.76,
+mlp:assets/t2/mlp_r2.pt,30106,none,0.0,0,1,0,,0,606,24.24,
+mlp:assets/t2/mlp_r3.pt,30106,none,0.0,0,1,0,,0,439,17.56,
+mlp:assets/t2/mlp_r3_motion.pt,30106,none,0.0,0,1,0,,0,432,17.28,
+old SNN,30106,none,0.0,0,0,1,dynamic,0,346,13.84,0.01609
+old MLP,30107,sensor_bias,1.446,615,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30107,sensor_bias,1.446,615,0,1,dynamic,0,337,13.48,
+mlp:assets/t2/mlp_r3.pt,30107,sensor_bias,1.446,615,0,1,dynamic,0,577,23.08,
+mlp:assets/t2/mlp_r3_motion.pt,30107,sensor_bias,1.446,615,1,0,,0,686,27.44,
+old MLP,30108,dropout,0.197,123,1,0,,0,345,13.8,
+old SNN,30107,sensor_bias,1.446,615,0,1,dynamic,0,381,15.24,0.01551
+mlp:assets/t2/mlp_r2.pt,30108,dropout,0.197,123,1,0,,0,327,13.08,
+mlp:assets/t2/mlp_r3.pt,30108,dropout,0.197,123,1,0,,0,360,14.4,
+old SNN,30108,dropout,0.197,123,0,1,dynamic,0,165,6.6,0.01436
+mlp:assets/t2/mlp_r3_motion.pt,30108,dropout,0.197,123,1,0,,0,334,13.36,
+old MLP,30109,dropout,0.132,483,1,0,,0,374,14.96,
+mlp:assets/t2/mlp_r2.pt,30109,dropout,0.132,483,1,0,,0,343,13.72,
+mlp:assets/t2/mlp_r3.pt,30109,dropout,0.132,483,1,0,,0,365,14.6,
+mlp:assets/t2/mlp_r3_motion.pt,30109,dropout,0.132,483,1,0,,0,370,14.8,
+old MLP,30110,none,0.0,0,1,0,,0,377,15.08,
+mlp:assets/t2/mlp_r2.pt,30110,none,0.0,0,1,0,,0,379,15.16,
+mlp:assets/t2/mlp_r3.pt,30110,none,0.0,0,1,0,,0,328,13.12,
+mlp:assets/t2/mlp_r3_motion.pt,30110,none,0.0,0,1,0,,0,420,16.8,
+old SNN,30110,none,0.0,0,1,0,,0,347,13.88,0.01491
+old MLP,30111,dropout,0.283,608,0,1,dynamic,0,988,39.52,
+mlp:assets/t2/mlp_r2.pt,30111,dropout,0.283,608,0,1,static,0,392,15.68,
+old SNN,30109,dropout,0.132,483,1,0,,0,776,31.04,0.01483
+mlp:assets/t2/mlp_r3.pt,30111,dropout,0.283,608,1,0,,0,399,15.96,
+old MLP,30112,goal_drift,0.673,479,1,0,,0,355,14.2,
+mlp:assets/t2/mlp_r3_motion.pt,30111,dropout,0.283,608,1,0,,0,396,15.84,
+mlp:assets/t2/mlp_r2.pt,30112,goal_drift,0.673,479,1,0,,0,413,16.52,
+mlp:assets/t2/mlp_r3.pt,30112,goal_drift,0.673,479,0,1,static,0,147,5.88,
+mlp:assets/t2/mlp_r3_motion.pt,30112,goal_drift,0.673,479,1,0,,0,270,10.8,
+old SNN,30112,goal_drift,0.673,479,1,0,,0,378,15.12,0.01527
+old SNN,30111,dropout,0.283,608,0,1,dynamic,0,741,29.64,0.01478
+mlp:assets/t2/mlp_r2.pt,30113,none,0.0,0,0,1,static,0,127,5.08,
+old MLP,30113,none,0.0,0,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r3.pt,30113,none,0.0,0,0,1,static,0,153,6.12,
+mlp:assets/t2/mlp_r3_motion.pt,30113,none,0.0,0,1,0,,0,389,15.56,
+old MLP,30114,sensor_range,5.747,235,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30114,sensor_range,5.747,235,0,1,static,0,459,18.36,
+mlp:assets/t2/mlp_r3.pt,30114,sensor_range,5.747,235,1,0,,0,490,19.6,
+old SNN,30113,none,0.0,0,0,1,dynamic,0,598,23.92,0.01553
+mlp:assets/t2/mlp_r3_motion.pt,30114,sensor_range,5.747,235,0,1,dynamic,0,323,12.92,
+old MLP,30115,dropout,0.191,611,1,0,,0,614,24.56,
+mlp:assets/t2/mlp_r2.pt,30115,dropout,0.191,611,1,0,,0,581,23.24,
+mlp:assets/t2/mlp_r3.pt,30115,dropout,0.191,611,1,0,,0,499,19.96,
+mlp:assets/t2/mlp_r3_motion.pt,30115,dropout,0.191,611,1,0,,0,513,20.52,
+old MLP,30116,sensor_bias,0.783,66,1,0,,0,676,27.04,
+old SNN,30115,dropout,0.191,611,0,1,dynamic,0,747,29.88,0.01616
+mlp:assets/t2/mlp_r2.pt,30116,sensor_bias,0.783,66,0,1,dynamic,0,322,12.88,
+mlp:assets/t2/mlp_r3.pt,30116,sensor_bias,0.783,66,0,1,dynamic,0,258,10.32,
+old SNN,30116,sensor_bias,0.783,66,0,1,dynamic,0,354,14.16,0.01602
+mlp:assets/t2/mlp_r3_motion.pt,30116,sensor_bias,0.783,66,0,1,dynamic,0,290,11.6,
+old SNN,30114,sensor_range,5.747,235,0,0,,0,1501,60.04,0.01572
+mlp:assets/t2/mlp_r2.pt,30117,sensor_bias,2.352,329,0,1,dynamic,0,92,3.68,
+mlp:assets/t2/mlp_r3.pt,30117,sensor_bias,2.352,329,1,0,,0,323,12.92,
+old MLP,30117,sensor_bias,2.352,329,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r3_motion.pt,30117,sensor_bias,2.352,329,1,0,,0,378,15.12,
+old MLP,30118,sensor_range,2.454,193,0,1,dynamic,0,667,26.68,
+mlp:assets/t2/mlp_r2.pt,30118,sensor_range,2.454,193,0,1,dynamic,0,142,5.68,
+mlp:assets/t2/mlp_r3.pt,30118,sensor_range,2.454,193,1,0,,0,286,11.44,
+mlp:assets/t2/mlp_r3_motion.pt,30118,sensor_range,2.454,193,0,1,dynamic,0,165,6.6,
+old MLP,30119,dropout,0.279,574,0,1,dynamic,0,38,1.52,
+old SNN,30117,sensor_bias,2.352,329,1,0,,0,572,22.88,0.01652
+old SNN,30119,dropout,0.279,574,0,1,dynamic,0,67,2.68,0.01682
+mlp:assets/t2/mlp_r3.pt,30119,dropout,0.279,574,0,1,dynamic,0,79,3.16,
+mlp:assets/t2/mlp_r2.pt,30119,dropout,0.279,574,1,0,,0,437,17.48,
+old SNN,30118,sensor_range,2.454,193,1,0,,0,459,18.36,0.01422
+mlp:assets/t2/mlp_r3_motion.pt,30119,dropout,0.279,574,1,0,,0,451,18.04,
+mlp:assets/t2/mlp_r2.pt,30120,sensor_bias,1.35,318,1,0,,0,238,9.52,
+mlp:assets/t2/mlp_r3.pt,30120,sensor_bias,1.35,318,1,0,,0,238,9.52,
+mlp:assets/t2/mlp_r3_motion.pt,30120,sensor_bias,1.35,318,1,0,,0,242,9.68,
+old MLP,30120,sensor_bias,1.35,318,0,1,dynamic,0,1446,57.84,
+old MLP,30121,goal_drift,0.544,834,1,0,,0,380,15.2,
+mlp:assets/t2/mlp_r2.pt,30121,goal_drift,0.544,834,0,1,static,0,314,12.56,
+mlp:assets/t2/mlp_r3.pt,30121,goal_drift,0.544,834,1,0,,0,300,12.0,
+mlp:assets/t2/mlp_r3_motion.pt,30121,goal_drift,0.544,834,1,0,,0,294,11.76,
+old MLP,30122,sensor_range,2.803,46,1,0,,0,451,18.04,
+old SNN,30121,goal_drift,0.544,834,1,0,,0,334,13.36,0.01547
+mlp:assets/t2/mlp_r2.pt,30122,sensor_range,2.803,46,1,0,,0,237,9.48,
+mlp:assets/t2/mlp_r3.pt,30122,sensor_range,2.803,46,1,0,,0,255,10.2,
+mlp:assets/t2/mlp_r3_motion.pt,30122,sensor_range,2.803,46,1,0,,0,244,9.76,
+old SNN,30122,sensor_range,2.803,46,0,1,dynamic,0,219,8.76,0.01305
+old MLP,30123,goal_drift,0.797,60,1,0,,0,362,14.48,
+mlp:assets/t2/mlp_r2.pt,30123,goal_drift,0.797,60,0,0,,1,795,31.8,
+mlp:assets/t2/mlp_r3.pt,30123,goal_drift,0.797,60,1,0,,0,445,17.8,
+old SNN,30123,goal_drift,0.797,60,1,0,,0,317,12.68,0.01567
+mlp:assets/t2/mlp_r3_motion.pt,30123,goal_drift,0.797,60,1,0,,0,387,15.48,
+old MLP,30124,dropout,0.261,721,1,0,,0,1347,53.88,
+mlp:assets/t2/mlp_r2.pt,30124,dropout,0.261,721,0,1,dynamic,0,197,7.88,
+mlp:assets/t2/mlp_r3.pt,30124,dropout,0.261,721,1,0,,0,457,18.28,
+old SNN,30120,sensor_bias,1.35,318,0,0,,0,1501,60.04,0.01831
+old MLP,30125,goal_drift,0.892,404,1,0,,0,274,10.96,
+mlp:assets/t2/mlp_r3_motion.pt,30124,dropout,0.261,721,1,0,,0,373,14.92,
+mlp:assets/t2/mlp_r2.pt,30125,goal_drift,0.892,404,0,1,dynamic,0,274,10.96,
+mlp:assets/t2/mlp_r3.pt,30125,goal_drift,0.892,404,1,0,,0,243,9.72,
+mlp:assets/t2/mlp_r3_motion.pt,30125,goal_drift,0.892,404,1,0,,0,233,9.32,
+old MLP,30126,sensor_range,2.323,645,1,0,,0,298,11.92,
+old SNN,30125,goal_drift,0.892,404,1,0,,0,246,9.84,0.01503
+mlp:assets/t2/mlp_r2.pt,30126,sensor_range,2.323,645,1,0,,0,293,11.72,
+mlp:assets/t2/mlp_r3.pt,30126,sensor_range,2.323,645,1,0,,0,396,15.84,
+mlp:assets/t2/mlp_r3_motion.pt,30126,sensor_range,2.323,645,1,0,,0,305,12.2,
+old SNN,30126,sensor_range,2.323,645,1,0,,0,399,15.96,0.01431
+old MLP,30127,dropout,0.152,832,0,1,dynamic,0,1021,40.84,
+mlp:assets/t2/mlp_r2.pt,30127,dropout,0.152,832,0,1,dynamic,0,557,22.28,
+mlp:assets/t2/mlp_r3.pt,30127,dropout,0.152,832,1,0,,0,1094,43.76,
+mlp:assets/t2/mlp_r3_motion.pt,30127,dropout,0.152,832,1,0,,0,406,16.24,
+old SNN,30124,dropout,0.261,721,0,0,,0,1501,60.04,0.01557
+old MLP,30128,goal_drift,1.19,859,1,0,,0,294,11.76,
+mlp:assets/t2/mlp_r2.pt,30128,goal_drift,1.19,859,1,0,,0,272,10.88,
+mlp:assets/t2/mlp_r3.pt,30128,goal_drift,1.19,859,1,0,,0,279,11.16,
+old SNN,30128,goal_drift,1.19,859,0,1,dynamic,0,147,5.88,0.01615
+mlp:assets/t2/mlp_r3_motion.pt,30128,goal_drift,1.19,859,1,0,,0,288,11.52,
+old MLP,30129,dropout,0.226,861,1,0,,0,452,18.08,
+mlp:assets/t2/mlp_r2.pt,30129,dropout,0.226,861,1,0,,0,234,9.36,
+mlp:assets/t2/mlp_r3.pt,30129,dropout,0.226,861,1,0,,0,242,9.68,
+old SNN,30127,dropout,0.152,832,0,1,static,0,861,34.44,0.01568
+mlp:assets/t2/mlp_r3_motion.pt,30129,dropout,0.226,861,1,0,,0,248,9.92,
+old MLP,30130,none,0.0,0,1,0,,0,340,13.6,
+mlp:assets/t2/mlp_r2.pt,30130,none,0.0,0,1,0,,0,472,18.88,
+old SNN,30129,dropout,0.226,861,1,0,,0,411,16.44,0.0152
+mlp:assets/t2/mlp_r3.pt,30130,none,0.0,0,1,0,,0,536,21.44,
+mlp:assets/t2/mlp_r3_motion.pt,30130,none,0.0,0,1,0,,0,330,13.2,
+old MLP,30131,goal_drift,0.619,75,0,1,dynamic,0,812,32.48,
+old SNN,30130,none,0.0,0,1,0,,0,387,15.48,0.01538
+mlp:assets/t2/mlp_r2.pt,30131,goal_drift,0.619,75,0,1,static,0,200,8.0,
+mlp:assets/t2/mlp_r3_motion.pt,30131,goal_drift,0.619,75,0,1,static,0,181,7.24,
+old MLP,30132,none,0.0,0,1,0,,0,337,13.48,
+mlp:assets/t2/mlp_r3.pt,30131,goal_drift,0.619,75,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r2.pt,30132,none,0.0,0,1,0,,0,270,10.8,
+mlp:assets/t2/mlp_r3.pt,30132,none,0.0,0,1,0,,0,278,11.12,
+mlp:assets/t2/mlp_r3_motion.pt,30132,none,0.0,0,1,0,,0,269,10.76,
+old MLP,30133,dropout,0.178,368,0,1,dynamic,0,539,21.56,
+old SNN,30132,none,0.0,0,1,0,,0,407,16.28,0.01477
+mlp:assets/t2/mlp_r2.pt,30133,dropout,0.178,368,0,1,static,0,213,8.52,
+mlp:assets/t2/mlp_r3.pt,30133,dropout,0.178,368,0,0,,1,408,16.32,
+mlp:assets/t2/mlp_r3_motion.pt,30133,dropout,0.178,368,1,0,,0,564,22.56,
+old MLP,30134,none,0.0,0,1,0,,0,344,13.76,
+old SNN,30133,dropout,0.178,368,0,1,dynamic,0,558,22.32,0.01638
+mlp:assets/t2/mlp_r2.pt,30134,none,0.0,0,0,1,static,0,248,9.92,
+mlp:assets/t2/mlp_r3.pt,30134,none,0.0,0,1,0,,0,304,12.16,
+mlp:assets/t2/mlp_r3_motion.pt,30134,none,0.0,0,1,0,,0,310,12.4,
+old SNN,30131,goal_drift,0.619,75,0,0,,0,1501,60.04,0.0158
+old MLP,30135,dropout,0.265,647,1,0,,0,322,12.88,
+mlp:assets/t2/mlp_r2.pt,30135,dropout,0.265,647,1,0,,0,282,11.28,
+mlp:assets/t2/mlp_r3.pt,30135,dropout,0.265,647,1,0,,0,232,9.28,
+mlp:assets/t2/mlp_r3_motion.pt,30135,dropout,0.265,647,1,0,,0,240,9.6,
+old SNN,30134,none,0.0,0,1,0,,0,693,27.72,0.01538
+old SNN,30135,dropout,0.265,647,1,0,,0,331,13.24,0.01463
+mlp:assets/t2/mlp_r2.pt,30136,sensor_range,2.805,325,0,1,static,0,589,23.56,
+old MLP,30136,sensor_range,2.805,325,0,0,,0,1501,60.04,
+mlp:assets/t2/mlp_r3.pt,30136,sensor_range,2.805,325,0,1,static,0,81,3.24,
+mlp:assets/t2/mlp_r3_motion.pt,30136,sensor_range,2.805,325,1,0,,0,443,17.72,
+old MLP,30137,sensor_bias,0.959,634,1,0,,0,557,22.28,
+mlp:assets/t2/mlp_r2.pt,30137,sensor_bias,0.959,634,1,0,,0,685,27.4,
+mlp:assets/t2/mlp_r3.pt,30137,sensor_bias,0.959,634,0,1,static,0,480,19.2,
+mlp:assets/t2/mlp_r3_motion.pt,30137,sensor_bias,0.959,634,0,1,static,0,360,14.4,
+old MLP,30138,sensor_bias,0.862,565,0,1,static,0,160,6.4,
+old SNN,30137,sensor_bias,0.959,634,0,1,dynamic,0,448,17.92,0.01508
+mlp:assets/t2/mlp_r2.pt,30138,sensor_bias,0.862,565,0,1,dynamic,0,121,4.84,
+mlp:assets/t2/mlp_r3.pt,30138,sensor_bias,0.862,565,0,1,dynamic,0,146,5.84,
+mlp:assets/t2/mlp_r3_motion.pt,30138,sensor_bias,0.862,565,0,1,dynamic,0,151,6.04,
+old MLP,30139,sensor_bias,1.626,431,1,0,,0,359,14.36,
+old SNN,30136,sensor_range,2.805,325,1,0,,0,1058,42.32,0.01343
+mlp:assets/t2/mlp_r2.pt,30139,sensor_bias,1.626,431,0,1,static,0,216,8.64,
+mlp:assets/t2/mlp_r3.pt,30139,sensor_bias,1.626,431,1,0,,0,270,10.8,
+mlp:assets/t2/mlp_r3_motion.pt,30139,sensor_bias,1.626,431,1,0,,0,288,11.52,
+old SNN,30138,sensor_bias,0.862,565,1,0,,0,638,25.52,0.01534
+old MLP,30140,sensor_bias,2.18,470,0,1,dynamic,0,775,31.0,
+old SNN,30139,sensor_bias,1.626,431,1,0,,0,363,14.52,0.01497
+mlp:assets/t2/mlp_r2.pt,30140,sensor_bias,2.18,470,0,1,static,0,143,5.72,
+mlp:assets/t2/mlp_r3.pt,30140,sensor_bias,2.18,470,1,0,,0,301,12.04,
+mlp:assets/t2/mlp_r3_motion.pt,30140,sensor_bias,2.18,470,1,0,,0,294,11.76,
+old MLP,30141,goal_drift,1.078,714,1,0,,0,1418,56.72,
+mlp:assets/t2/mlp_r2.pt,30141,goal_drift,1.078,714,1,0,,0,353,14.12,
+old SNN,30140,sensor_bias,2.18,470,1,0,,0,475,19.0,0.01496
+mlp:assets/t2/mlp_r3.pt,30141,goal_drift,1.078,714,1,0,,0,283,11.32,
+mlp:assets/t2/mlp_r3_motion.pt,30141,goal_drift,1.078,714,1,0,,0,249,9.96,
+old MLP,30142,sensor_bias,2.155,51,0,1,dynamic,0,1495,59.8,
+old SNN,30142,sensor_bias,2.155,51,0,1,dynamic,0,213,8.52,0.01837
+mlp:assets/t2/mlp_r2.pt,30142,sensor_bias,2.155,51,0,1,dynamic,0,154,6.16,
+mlp:assets/t2/mlp_r3.pt,30142,sensor_bias,2.155,51,1,0,,0,221,8.84,
+mlp:assets/t2/mlp_r3_motion.pt,30142,sensor_bias,2.155,51,1,0,,0,228,9.12,
+old MLP,30143,none,0.0,0,1,0,,0,354,14.16,
+mlp:assets/t2/mlp_r2.pt,30143,none,0.0,0,0,1,dynamic,0,166,6.64,
+mlp:assets/t2/mlp_r3.pt,30143,none,0.0,0,1,0,,0,326,13.04,
+mlp:assets/t2/mlp_r3_motion.pt,30143,none,0.0,0,0,1,static,0,201,8.04,
+old MLP,30144,dropout,0.182,318,1,0,,0,263,10.52,
+old SNN,30144,dropout,0.182,318,1,0,,0,411,16.44,0.01555
+mlp:assets/t2/mlp_r2.pt,30144,dropout,0.182,318,1,0,,0,274,10.96,
+old SNN,30141,goal_drift,1.078,714,0,0,,0,1501,60.04,0.01557
+mlp:assets/t2/mlp_r3.pt,30144,dropout,0.182,318,1,0,,0,266,10.64,
+mlp:assets/t2/mlp_r3_motion.pt,30144,dropout,0.182,318,1,0,,0,287,11.48,
+old MLP,30145,dropout,0.294,484,1,0,,0,408,16.32,
+mlp:assets/t2/mlp_r2.pt,30145,dropout,0.294,484,0,1,static,0,208,8.32,
+mlp:assets/t2/mlp_r3.pt,30145,dropout,0.294,484,1,0,,0,329,13.16,
+old SNN,30143,none,0.0,0,1,0,,0,1014,40.56,0.01583
+mlp:assets/t2/mlp_r3_motion.pt,30145,dropout,0.294,484,0,1,static,0,128,5.12,
+old MLP,30146,goal_drift,0.865,324,0,1,dynamic,0,285,11.4,
+mlp:assets/t2/mlp_r2.pt,30146,goal_drift,0.865,324,0,1,dynamic,0,176,7.04,
+mlp:assets/t2/mlp_r3.pt,30146,goal_drift,0.865,324,0,1,dynamic,0,196,7.84,
+mlp:assets/t2/mlp_r3_motion.pt,30146,goal_drift,0.865,324,0,1,dynamic,0,247,9.88,
+old MLP,30147,sensor_range,4.513,705,1,0,,0,436,17.44,
+old SNN,30146,goal_drift,0.865,324,0,1,dynamic,0,886,35.44,0.01561
+mlp:assets/t2/mlp_r2.pt,30147,sensor_range,4.513,705,1,0,,0,332,13.28,
+mlp:assets/t2/mlp_r3.pt,30147,sensor_range,4.513,705,1,0,,0,338,13.52,
+mlp:assets/t2/mlp_r3_motion.pt,30147,sensor_range,4.513,705,1,0,,0,356,14.24,
+old SNN,30147,sensor_range,4.513,705,1,0,,0,969,38.76,0.01566
+old MLP,30148,dropout,0.118,228,0,1,dynamic,0,860,34.4,
+old SNN,30145,dropout,0.294,484,0,0,,0,1501,60.04,0.01567
+mlp:assets/t2/mlp_r3.pt,30148,dropout,0.118,228,0,1,static,0,244,9.76,
+mlp:assets/t2/mlp_r2.pt,30148,dropout,0.118,228,0,1,dynamic,0,668,26.72,
+mlp:assets/t2/mlp_r3_motion.pt,30148,dropout,0.118,228,0,1,static,0,241,9.64,
+old MLP,30149,sensor_range,3.531,33,1,0,,0,436,17.44,
+mlp:assets/t2/mlp_r2.pt,30149,sensor_range,3.531,33,1,0,,0,295,11.8,
+mlp:assets/t2/mlp_r3.pt,30149,sensor_range,3.531,33,1,0,,0,309,12.36,
+mlp:assets/t2/mlp_r3_motion.pt,30149,sensor_range,3.531,33,1,0,,0,320,12.8,
+old SNN,30149,sensor_range,3.531,33,1,0,,0,605,24.2,0.01353
+old SNN,30148,dropout,0.118,228,0,1,dynamic,0,989,39.56,0.01625

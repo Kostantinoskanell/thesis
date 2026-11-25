@@ -49,16 +49,26 @@ from nmc.controllers.eprop_snn import EPropNavController
 from nmc.plasticity.stdp import STDPConfig
 from nmc.envs.go2_nav_env import Go2NavEnv, Go2NavConfig
 from nmc.controllers.meta_plastic import MetaPlasticSNNController
+from nmc.controllers.thresh_adapt import ThreshAdaptSNNController
 
 # Optional controllers (M10/M11), configured from the command line:
 #   "Meta SNN" -- meta-learned plasticity rule, theta read from --theta (JSON with "theta")
 #   "DR SNN"   -- frozen ALIF trained with domain randomisation, leave-one-family-out,
 #                 checkpoint assets/snn_dr/snn_dr_ho-<holdout>_seed<net>.pt (net index =
 #                 training seed, so units stay paired by (net, seed))
-EXTRA = {"theta": None, "dr_holdout": None}
+# M14 arms (archive/M14_new_arms/README.md), opt-in by name via --controllers only:
+#   "ThreshAdapt SNN"     -- frozen weights, homeostatic per-neuron ALIF threshold adaptation
+#   "e-prop readout SNN"  -- e-prop on the readout layer only (hidden core frozen), eta=0.005
+#   "Meta SNN eta0"       -- meta-learned theta (--theta) with eta=0 (control; == frozen path)
+#   "Meta SNN shufmod"    -- meta-learned theta, modulator fed a temporally shuffled reward
+# --weight-log additionally writes ||W-W0|| (or threshold-shift norms) per episode to
+# archive/P1_powered_retest/weightlog/<shift>_<sev><tag>/<controller>_net<n>_seed<s>.csv;
+# the episode CSV is unchanged.
+EXTRA = {"theta": None, "dr_holdout": None, "weight_log": False, "tag": ""}
 
 OUT = ROOT / "archive" / "P1_powered_retest"
 CONTROLLERS = ["Frozen SNN", "R-STDP SNN", "e-prop SNN"]
+M14_CONTROLLERS = ["ThreshAdapt SNN", "e-prop readout SNN", "Meta SNN eta0", "Meta SNN shufmod"]
 FIELDS = ["controller", "net", "seed", "ep", "reached", "collision", "collision_kind",
           "fell", "steps"]
 
@@ -82,6 +92,19 @@ def build(name: str, net: int, seed: int):
     if name == "Meta SNN":
         model, T = load_net(net)
         return MetaPlasticSNNController(model, np.asarray(EXTRA["theta"]), n_steps=T, seed=seed)
+    if name in ("Meta SNN eta0", "Meta SNN shufmod"):
+        if EXTRA["theta"] is None:
+            raise ValueError(f"{name!r} needs --theta")
+        model, T = load_net(net)
+        kw = {"eta_scale": 0.0} if name == "Meta SNN eta0" else {"mod_shuffle": "perm"}
+        return MetaPlasticSNNController(model, np.asarray(EXTRA["theta"]), n_steps=T, seed=seed,
+                                        log_weights=bool(EXTRA["weight_log"]), **kw)
+    if name == "ThreshAdapt SNN":
+        model, T = load_net(net)
+        return ThreshAdaptSNNController(model, n_steps=T, seed=seed)
+    if name == "e-prop readout SNN":
+        return EPropNavController(str(ckpt_path(net)), seed=seed, eta=0.005,
+                                  anchor=0.005, plastic_layers=(-1,))
     if name == "DR SNN":
         p = ROOT / "assets" / "snn_dr" / f"snn_dr_ho-{EXTRA['dr_holdout']}_seed{net}.pt"
         ck = torch.load(p, weights_only=True)
@@ -89,6 +112,21 @@ def build(name: str, net: int, seed: int):
                        pop_size=ck["pop_size"], neuron=ck.get("neuron", "lif"))
         model.load_state_dict(ck["state_dict"]); model.eval()
         return SNNNavController(model, n_steps=ck["tsteps"], plasticity_enabled=False, seed=seed)
+    if name in ("SNN T5", "SNN T10"):
+        # M13 timestep sweep: same ALIF recipe retrained at T=5 / T=10 (seed = net index),
+        # frozen; paired with the T=20 "Frozen SNN" rows on identical seeds/layouts.
+        t = name.split("T")[-1]
+        p = ROOT / "assets" / "snn_tsweep" / f"snn_T{t}_seed{net}.pt"
+        ck = torch.load(p, weights_only=True)
+        model = LIFNet(in_dim=ck["in_dim"], hidden=tuple(ck["hidden"]), n_pops=ck["n_pops"],
+                       pop_size=ck["pop_size"], neuron=ck.get("neuron", "lif"))
+        model.load_state_dict(ck["state_dict"]); model.eval()
+        return SNNNavController(model, n_steps=ck["tsteps"], plasticity_enabled=False, seed=seed)
+    if name in ("e-prop shufTD SNN", "e-prop epreset SNN"):
+        # mechanism controls for the P1 e-prop gain (src/nmc/controllers/eprop_controls.py)
+        from nmc.controllers.eprop_controls import EPropShufTD, EPropEpReset
+        cls = EPropShufTD if "shufTD" in name else EPropEpReset
+        return cls(str(ckpt_path(net)), seed=seed, eta=0.005, anchor=0.005, plastic_layers=(0, -1))
     if name == "e-prop SNN":
         return EPropNavController(str(ckpt_path(net)), seed=seed, eta=0.005,
                                   anchor=0.005, plastic_layers=(0, -1))
@@ -121,13 +159,30 @@ def env_cfg(shift: str, severity: float) -> Go2NavConfig:
     raise ValueError(shift)
 
 
+def plastic_norms(ctrl) -> dict:
+    """||W - W0||_F per plastic layer (or threshold-shift norms) for --weight-log."""
+    if hasattr(ctrl, "weight_norms"):                     # Meta*, ThreshAdapt
+        return ctrl.weight_norms()
+    pairs = []
+    if hasattr(ctrl, "W0") and hasattr(ctrl, "layers"):   # e-prop
+        pairs = [(i, ctrl.layers[i].W, W0) for i, W0 in ctrl.W0.items()]
+    elif getattr(ctrl, "core", None) is not None:         # R-STDP
+        pairs = [(i, L["W"], L["W0"]) for i, L in ctrl.core.layer.items()]
+    d = {}
+    for i, W, W0 in pairs:
+        n = float(np.linalg.norm(W - W0))
+        d[f"dW_L{i}"] = n
+        d[f"dWrel_L{i}"] = n / max(float(np.linalg.norm(W0)), 1e-12)
+    return d
+
+
 def run_task(name, net, seed, shift, severity, n_eps, extra=None):
     torch.set_num_threads(1)
     if extra:
         EXTRA.update(extra)
     env = Go2NavEnv(env_cfg(shift, severity))
     ctrl = build(name, net, seed)
-    rows = []
+    rows, wlog = [], []
     for ep in range(n_eps):
         # Episode layout depends on (seed, ep) only, so every controller and every
         # network sees exactly the same maps -> a paired design.
@@ -147,7 +202,16 @@ def run_task(name, net, seed, shift, severity, n_eps, extra=None):
                      "reached": int(info["reached"]), "collision": int(coll),
                      "collision_kind": kind, "fell": int(info.get("fell", False)),
                      "steps": steps})
+        if EXTRA.get("weight_log"):
+            wlog.append({"ep": ep, **plastic_norms(ctrl)})
     env.close()
+    if EXTRA.get("weight_log") and wlog and len(wlog[0]) > 1:
+        d = OUT / "weightlog" / f"{shift}_{severity:g}{EXTRA.get('tag', '')}"
+        d.mkdir(parents=True, exist_ok=True)
+        with open(d / f"{name.replace(' ', '_')}_net{net}_seed{seed}.csv", "w", newline="") as fh:
+            w = csv.DictWriter(fh, list(wlog[0].keys()))
+            w.writeheader()
+            w.writerows(wlog)
     return rows
 
 
@@ -164,6 +228,8 @@ def main():
     ap.add_argument("--tag", default="", help="suffix for the output CSV (smoke tests)")
     ap.add_argument("--theta", default="", help="JSON with key 'theta' for 'Meta SNN'")
     ap.add_argument("--dr-holdout", default="", help="held-out family of the 'DR SNN' nets")
+    ap.add_argument("--weight-log", action="store_true",
+                    help="also write per-episode ||W-W0|| side-car CSVs (episode CSV unchanged)")
     args = ap.parse_args()
 
     extra = {}
@@ -172,6 +238,9 @@ def main():
         extra["theta"] = json.loads(Path(args.theta).read_text())["theta"]
     if args.dr_holdout:
         extra["dr_holdout"] = args.dr_holdout
+    if args.weight_log:
+        extra["weight_log"] = True
+        extra["tag"] = args.tag
     nets = [int(x) for x in args.nets.split(",")]
     ctrls = args.controllers.split(",")
     seeds = list(range(args.seed0, args.seed0 + args.seeds))

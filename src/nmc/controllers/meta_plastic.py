@@ -23,8 +23,22 @@ With eta = 0 the controller is exactly the frozen SNN.
 
 theta layout (PARAM_NAMES): per-layer [a, b, c, d, log10_eta, logit_lam_e, log10_kappa,
 g0, g_r, g_d] for each plastic layer, then one shared logit_lam_tr. 21 numbers.
+
+M14 controls (all OFF by default; defaults reproduce the M10 controller exactly):
+  eta_scale    multiplies every layer's eta. eta_scale=0 -> "Meta SNN eta0": the
+               meta-learned theta is loaded but no weight ever moves (identical to
+               frozen=True, i.e. the M10 ES "frozen (eta=0)" reference).
+  mod_shuffle  "perm": the reward entering the modulator (and r_bar) is replaced by a
+               uniformly drawn sample of the last `shuffle_buf` rewards -- same marginal
+               reward distribution, temporal alignment with the eligibility destroyed.
+               "sign": the current reward with a random sign. -> "Meta SNN shufmod".
+               Uses its own RNG, so the encoder spike rasters are unchanged.
+  log_weights  append ||W - W0||_F (absolute and relative to ||W0||_F) of every plastic
+               layer to self.weight_log at the end of every episode.
 """
 from __future__ import annotations
+
+from collections import deque
 
 import numpy as np
 import torch
@@ -51,8 +65,14 @@ def _sig(x):
 
 class MetaPlasticSNNController(SNNNavController):
     def __init__(self, net: LIFNet, theta: np.ndarray, n_steps: int = 20, seed: int = 0,
-                 plastic_layers=(0, -1), rbar_alpha: float = 0.05, frozen: bool = False):
+                 plastic_layers=(0, -1), rbar_alpha: float = 0.05, frozen: bool = False,
+                 eta_scale: float = 1.0, mod_shuffle: str | None = None,
+                 shuffle_buf: int = 512, log_weights: bool = False):
         super().__init__(net, n_steps=n_steps, plasticity_enabled=False, seed=seed)
+        if mod_shuffle not in (None, "perm", "sign"):
+            raise ValueError(mod_shuffle)
+        if eta_scale == 0.0:      # eta = 0: weights can never move -> exact frozen path
+            frozen = True
         n = len(net.fc)
         self.pl = [i % n for i in plastic_layers]
         self.theta = np.asarray(theta, dtype=np.float64)
@@ -66,7 +86,7 @@ class MetaPlasticSNNController(SNNNavController):
                 "i": i, "W": W0.copy(), "W0": W0, "E": np.zeros_like(W0),
                 "bound": 2.0 * float(np.abs(W0).max()),
                 "a": p["a"], "b": p["b"], "c": p["c"], "d": p["d"],
-                "eta": 10.0 ** p["log10_eta"], "lam_e": float(_sig(p["logit_lam_e"])),
+                "eta": eta_scale * 10.0 ** p["log10_eta"], "lam_e": float(_sig(p["logit_lam_e"])),
                 "kappa": min(10.0 ** p["log10_kappa"], 1.0),
                 "g0": p["g0"], "g_r": p["g_r"], "g_d": p["g_d"],
             })
@@ -74,6 +94,13 @@ class MetaPlasticSNNController(SNNNavController):
         self.rbar_alpha = rbar_alpha
         self._win = None
         self.max_dw = 0.0
+        self.mod_shuffle = mod_shuffle
+        self._rbuf = deque(maxlen=shuffle_buf)
+        self._shuf_rng = np.random.default_rng([seed, 0x5F])   # separate from encoder RNG
+        self.log_weights = log_weights
+        self.weight_log: list[dict] = []
+        self._ep = 0
+        self._ep_steps = 0
 
     # ---- forward: run the net once, keep per-tick spikes of the plastic layers ----
     def act(self, obs) -> int:
@@ -104,9 +131,35 @@ class MetaPlasticSNNController(SNNNavController):
         return x
 
     # ---- plasticity: eligibility + neuromodulated consolidation ----
+    def _shuffled(self, reward: float) -> float:
+        if self.mod_shuffle == "perm":
+            self._rbuf.append(reward)
+            return float(self._rbuf[int(self._shuf_rng.integers(len(self._rbuf)))])
+        return float(reward) * (1.0 if self._shuf_rng.random() < 0.5 else -1.0)
+
     def observe(self, reward: float, next_obs, done: bool):
+        if self.log_weights:
+            self._ep_steps += 1
+        self._observe(reward, next_obs, done)
+        if self.log_weights and done:
+            self.weight_log.append({"ep": self._ep, "steps": self._ep_steps, **self.weight_norms()})
+            self._ep += 1
+            self._ep_steps = 0
+
+    def weight_norms(self) -> dict:
+        """||W - W0||_F per plastic layer, absolute and relative to ||W0||_F."""
+        d = {}
+        for L in self.L:
+            n = float(np.linalg.norm(L["W"] - L["W0"]))
+            d[f"dW_L{L['i']}"] = n
+            d[f"dWrel_L{L['i']}"] = n / max(float(np.linalg.norm(L["W0"])), 1e-12)
+        return d
+
+    def _observe(self, reward: float, next_obs, done: bool):
         if self.frozen or self._win is None:
             return
+        if self.mod_shuffle is not None:
+            reward = self._shuffled(reward)
         delta = reward - self.r_bar
         self.r_bar += self.rbar_alpha * (reward - self.r_bar)
         T = float(self.n_steps)

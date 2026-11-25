@@ -235,3 +235,32 @@ literature in §4.
   |Δ| ≤ 3.7 pts, n.s.).
 * T = 20 state updates dominate the SNN's cost → **M13** (T = 5/10 retrain) launched on GPU.
 * Details: `archive/E1_energy_v2/README.md`.
+
+### 7.2 P1 — powered paired re-test, sensor dropout 0.20 (done 2026-11-25)
+
+120 paired units (3 nets × 40 seeds) × 30 episodes; MDE 2.8 pts.
+
+* **R-STDP** +0.5 pts [−1.0, +1.9]: **equivalent to frozen** (TOST ±5).
+* **e-prop** **+10.1 pts** [+8.4, +11.9], p < 1e-10, on all 3 nets.
+* The e-prop gain is present from episode 0 and does not grow across episodes
+  (DiD +3.5, p = 0.11).
+* Forward-pass equivalence with the frozen network was verified, so the gain comes from the
+  updates.
+* Mechanism controls are queued: shuffled TD, per-episode reset, no-fault, readout-only.
+* Details: `archive/P1_powered_retest/README.md`.
+
+### 7.3 T1 — teacher v2 (done 2026-11-25)
+
+* The MPC teacher with exact obstacle prediction reaches the goal in **98%** of episodes,
+  vs **72%** for A* (paired, 100 episodes; discordant pairs 27 vs 1; p = 2e-7).
+* T2 students trained on it, evaluated under sensor faults (150 paired episodes):
+
+  | student | success |
+  |---|---|
+  | old MLP (A* teacher) | 43% |
+  | old SNN (A* teacher) | 40% |
+  | new MLP, DAgger round 3 | 65% |
+  | new MLP, round 3 + ON/OFF motion channels | **70%** |
+
+* DAgger is continuing.
+* Details: `archive/T1_teacher_v2/README.md`, `archive/T2_student_v2/`.

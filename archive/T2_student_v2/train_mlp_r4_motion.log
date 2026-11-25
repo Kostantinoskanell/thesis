@@ -1,0 +1,5 @@
+samples 270877 (train 242630, val 28247) in_dim 101 class counts [162789, 39077, 38667, 2097]
+C:\Users\hapos\Desktop\thesis\scripts\t2_train_mlp.py:75: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:823.)
+  tot += float(loss) * len(b)
+epoch 0: loss 0.2000 val_acc 0.801

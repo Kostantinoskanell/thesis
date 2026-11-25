@@ -1,0 +1,3 @@
+episodes_sensor_0.2.csv: 360 tasks already done, 360 to run (10800 episodes, 16 workers)
+  [1/360] SNN T5 net1 seed7000: 0.00  elapsed 3.1 min, eta 1121.8 min
+  [2/360] SNN T5 net0 seed7000: 0.00  elapsed 3.4 min, eta 609.0 min

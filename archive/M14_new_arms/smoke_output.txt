@@ -1,0 +1,36 @@
+net0 seed7000 env seed 700000; sensor dropout 0.20 (beams 8..) at decision ~60; <= 200 decisions; theta = default_theta() (no meta-trained theta yet)
+
+== ThreshAdapt SNN: 200 decisions, ended 'timeout', fault at decision 60, 6.1 s
+   hidden/readout rates pre-fault : L0 0.0160, L1 0.0141, L2 0.0073
+   hidden/readout rates post-fault: L0 0.0147, L1 0.0140, L2 0.0070
+   decisions differing from Frozen SNN replay: 4/60 pre-fault, 26/140 post-fault
+   at fault onset: dth_l2_L0=0.8591, dth_absmean_L0=0.02531, frac_saturated_L0=0, dth_l2_L1=0.9182, dth_absmean_L1=0.0241, frac_saturated_L1=0
+   at end        : dth_l2_L0=2.025, dth_absmean_L0=0.05917, frac_saturated_L0=0.01953, dth_l2_L1=1.468, dth_absmean_L1=0.04287, frac_saturated_L1=0
+   L0: clean target rate r* mean 0.0167 (sigma* mean 0.0500); final dth mean -0.0180, min -0.2500, max +0.2500, saturated 0.020
+   L1: clean target rate r* mean 0.0153 (sigma* mean 0.0500); final dth mean -0.0123, min -0.2323, max +0.2473, saturated 0.000
+
+== e-prop readout SNN: 200 decisions, ended 'timeout', fault at decision 60, 5.2 s
+   hidden/readout rates pre-fault : L0 0.0160, L1 0.0138, L2 0.0075
+   hidden/readout rates post-fault: L0 0.0149, L1 0.0140, L2 0.0076
+   decisions differing from Frozen SNN replay: 0/60 pre-fault, 0/140 post-fault
+   at fault onset: dW_L2=0.001671, dWrel_L2=6.761e-05
+   at end        : dW_L2=0.008308, dWrel_L2=0.0003362
+
+== Meta SNN eta0: 200 decisions, ended 'timeout', fault at decision 60, 4.4 s
+   hidden/readout rates pre-fault : L0 0.0160, L1 0.0138, L2 0.0075
+   hidden/readout rates post-fault: L0 0.0149, L1 0.0140, L2 0.0076
+   decisions differing from Frozen SNN replay: 0/60 pre-fault, 0/140 post-fault
+   at fault onset: dW_L0=0, dWrel_L0=0, dW_L2=0, dWrel_L2=0
+   at end        : dW_L0=0, dWrel_L0=0, dW_L2=0, dWrel_L2=0
+   bit-exact vs Frozen SNN (same obs): True; max|dW| 0
+
+== Meta SNN shufmod: 200 decisions, ended 'timeout', fault at decision 60, 6.8 s
+   hidden/readout rates pre-fault : L0 0.0160, L1 0.0138, L2 0.0075
+   hidden/readout rates post-fault: L0 0.0149, L1 0.0140, L2 0.0076
+   decisions differing from Frozen SNN replay: 0/60 pre-fault, 0/140 post-fault
+   at fault onset: dW_L0=0.0002091, dWrel_L0=6.16e-06, dW_L2=0.0001787, dWrel_L2=7.232e-06
+   at end        : dW_L0=0.0003038, dWrel_L0=8.948e-06, dW_L2=0.0002184, dWrel_L2=8.84e-06
+   reference (true modulator, open-loop replay) at end: dW_L0=0.0005017, dWrel_L0=1.478e-05, dW_L2=0.0002423, dWrel_L2=9.807e-06
+   weight_log (per-episode logger): [{'ep': 0, 'steps': 200, 'dW_L0': 0.0003037725400645286, 'dWrel_L0': 8.947654626331259e-06, 'dW_L2': 0.00021843546710442752, 'dWrel_L2': 8.839816553077688e-06}]
+
+saved C:\Users\hapos\Desktop\thesis\archive\M14_new_arms\smoke_trace.npz

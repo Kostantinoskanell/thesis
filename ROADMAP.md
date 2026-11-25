@@ -155,6 +155,8 @@ domain-randomised frozen network.* Hand-designed R-STDP/e-prop are its motivatin
 | M11 | Domain-randomised frozen ALIF, leave-one-family-out (4 nets) | held-out-family success vs frozen + ceiling, P1 protocol | trained (12 nets); eval pending |
 | M10 | Meta-learned three-factor rule (OpenAI-ES, 21 params; train on bias/range/drift, test on dropout) | significant paired gain over frozen AND over M11 on the held-out family | code ready (`m10_meta_es.py`) |
 | M13 | Navigator timestep sweep: ALIF retrained at T=5, 10 (vs 20) | closed-loop success vs measured energy per decision | training (GPU) |
+| T1 | Teacher v2: privileged sampling-MPC (Go2 sysid, exact obstacle prediction incl. wall bounces, 320+ sequences, Dijkstra cost-to-go, soft labels) | ≥ 85% base success, paired vs A* | **done**: 98/100 vs A* 72/100, McNemar p = 2.2e-7 (`archive/T1_teacher_v2/`) |
+| T2 | Student v2: fault-aware DAgger with clean MPC soft labels (KL), ΔLiDAR ON/OFF channel ablation, aux velocity/TTC head | base ≥ 55%; fault families vs current students (P1 protocol) | **next** |
 | M12 | Navigator base improvement (RL fine-tune + BC, dynamic-obstacle-aware teacher) | base success ≥ 55% | open |
 | L7 | Locomotion PPO fine-tune with decaying BC, asymmetric critic, scheduled surrogate slope | RL-improved walker, verified by video | open |
 | L8 | Temporal shrinking T 5→3→1 + energy v2 | energy ratio at the smallest walking T | open |

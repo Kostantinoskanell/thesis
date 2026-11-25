@@ -137,6 +137,147 @@ def snn_energy(fc_dims, pre_rates, layer_sizes, T, sc: Scenario, neuron="alif",
     return Result(compute, mem)
 
 
+# --------------------------------------------------------------------------------------
+# E1c -- the "QNN twin" baseline (Yan, Bai, Tang & Wong, "Reconsidering the Energy
+# Efficiency of Spiking Neural Networks Inference from Analytical Perspectives",
+# arXiv:2409.08290 v6, accepted IEEE TCAD).  Their Theorem 1 maps a rate-coded SNN with T
+# timesteps to a quantised ANN with B = ceil(log2(T+1))-bit activations and the SAME
+# weight precision; that QNN, not a full-precision ANN, is the fair baseline.
+# --------------------------------------------------------------------------------------
+
+def twin_bits(T: int) -> int:
+    """Activation bit-width of the QNN twin: ceil(log2(T+1)) (Yan et al., Theorem 1)."""
+    return int(np.ceil(np.log2(T + 1)))
+
+
+def mul_pj_bx8(b: int, scaling: str = "adder_rows") -> float:
+    """Energy of a b-bit (activation) x 8-bit (weight) integer multiply, 45 nm.
+
+    Horowitz gives only the 8x8 value (0.2 pJ). Assumption (ours, not Horowitz's):
+      "adder_rows" (default): an array multiplier for b x 8 has b rows of 8 AND gates and
+          (b - 1) rows of 8-bit adders; the adder rows dominate, so
+          E = 0.2 * (b - 1) / 7.  b = 1 -> 0: the "multiply" is an AND that selects the
+          weight, and the MAC degenerates into the accumulate (charged separately).
+      "partial_products": E = 0.2 * b / 8 (energy ~ number of partial-product bits).
+      "int8": no saving at all, E = 0.2 (upper bound; a QNN on an int8 MAC array).
+    """
+    b = int(b)
+    mul8 = ARITH["int8"][1]
+    if b >= 8:
+        return mul8
+    if scaling == "adder_rows":
+        return mul8 * (b - 1) / 7
+    if scaling == "partial_products":
+        return mul8 * b / 8
+    if scaling == "int8":
+        return mul8
+    raise ValueError(scaling)
+
+
+def qnn_twin_energy(fc_dims, T: int, sc: Scenario | None = None, *, a_bits: int | None = None,
+                    in_bits: int = 8, n_hidden: int = 2, gamma: float = 0.0,
+                    layernorm_dims=(512, 512), mul_scaling: str = "adder_rows") -> Result:
+    """Per-decision energy of the QNN twin of a T-step SNN (int8 weights, b-bit activations).
+
+    fc_dims   layer list as in `mlp_energy`; layers [0, n_hidden) produce b-bit hidden
+              activations, later layers are output heads (8-bit outputs).
+    a_bits    activation bits; default twin_bits(T).
+    in_bits   precision of the network input (layer 0 is an in_bits x 8 multiply; the SNN's
+              encoder is likewise fed raw sensor values). Default int8.
+    gamma     activation sparsity exploited by zero-skipping in layers >= 1 (Yan's Eq. 2/5
+              use (1 - gamma) on MACs and weight fetches; they fix gamma = 0.8 in the
+              sweep behind the 5.7% figure). gamma = 0 = dense, as our int8 MLP rows.
+    Pricing (same scenario conventions as `mlp_energy` int8 rows):
+      MAC = mul_pj_bx8(b) + accumulate at sc.acc_prec (int32 by default -- conservative:
+            b + 8 + log2(512) <= 22 bits would fit in an int24/int32 register);
+      bias add per output; LayerNorm at int16 (as mlp_energy); requantisation to b bits
+            per hidden neuron = 1 int16 MUL + 2 int16 ADD (scale, round/clip);
+      weights int8 from one SRAM sized to the whole model (charged once per used MAC);
+      activations: one write + one read per value at 8 KB SRAM cost, at its bit-width
+            (each layer input and output counted, exactly as mlp_energy does).
+    With a_bits = in_bits = 8 and mul_scaling = "int8" this reduces to the int8
+    mlp_energy row plus the (small) requantisation ops -- checked in energy_v2_qnn.py.
+    """
+    sc = sc or Scenario("qnn twin", w_prec="int8", acc_prec="int32", state_prec="int16")
+    b = twin_bits(T) if a_bits is None else int(a_bits)
+    add_a, _ = ARITH[sc.acc_prec]
+    a16, m16 = ARITH["int16"]
+    w_bits = BITS[sc.w_prec]
+    n_w_total = sum(i * o + o for i, o in fc_dims)
+    w_mem = mem_pj_per_value(n_w_total * w_bits / 8, w_bits, sc.dram_weights) if sc.memory else 0.0
+    act_mem = (lambda bits: mem_pj_per_value(8 * 1024, bits)) if sc.memory else (lambda bits: 0.0)
+    compute = mem = 0.0
+    for k, (i, o) in enumerate(fc_dims):
+        bin_ = in_bits if k == 0 else b
+        bout = b if k < n_hidden else 8
+        dens = 1.0 if k == 0 else (1.0 - gamma)
+        macs = i * o * dens
+        compute += macs * (mul_pj_bx8(bin_, mul_scaling) + add_a) + o * add_a
+        mem += (macs + o) * w_mem                      # weights (+ bias) fetched per used MAC
+        # one write + one read per activation value (same convention as mlp_energy)
+        mem += 2 * (i * act_mem(bin_) + o * act_mem(bout))
+        if k < n_hidden:
+            compute += o * (m16 + 2 * a16)             # requantise to b bits
+    for d in layernorm_dims:
+        compute += 5 * d * a16 + 3 * d * m16
+    return Result(compute, mem)
+
+
+def snn_breakeven_rate(target_pj: float, fc_dims, layer_sizes, T, sc: Scenario,
+                       neuron="alif") -> float:
+    """Uniform presynaptic spike rate s (same for encoder and hidden layers) at which
+    snn_energy == target. snn_energy is affine in s, so this is exact; returns nan if the
+    rate-independent part (state updates + encoder) alone already exceeds the target."""
+    e0 = snn_energy(fc_dims, [0.0] * len(fc_dims), layer_sizes, T, sc, neuron)
+    e1 = snn_energy(fc_dims, [1.0] * len(fc_dims), layer_sizes, T, sc, neuron)
+    a = e0.compute_pj + e0.memory_pj
+    slope = (e1.compute_pj + e1.memory_pj) - a
+    s = (target_pj - a) / slope
+    return float(s) if s >= 0 else float("nan")
+
+
+# --- Yan et al. per-output-neuron model, as we read it from arXiv:2409.08290 v6 ---------
+# Sec. III, Eqs. 2-3 (compute) and 5-8 (data movement; the cheaper of the sparse / dense
+# transfer modes is used); constants from Sec. IV-A / Fig. 3 (22 nm): E_ACC = E_CMP =
+# E_SUB = 0.05448 pJ, sparse move 3.0 pJ/bit/hop (Loihi-normalised), dense move
+# 0.25 pJ/bit/hop, k_hop = 1. E_MAC(B x w) (their Fig. 4) and E_weight (memory-compiler
+# SRAM) are not printed in the text; their own sensitivity study says they move the
+# T=5 crossover by <= 0.05 pp (MAC) and 5.4-6.1% (weight), so we use placeholders and
+# calibrate E_weight to reproduce the headline 5.7%.
+YAN = dict(e_acc=0.05448, e_move_sparse=3.0, e_move_dense=0.25, k_hop=1.0)
+
+
+def yan_neuron_energy(T, s, *, n_src=4096, gamma=0.8, e_weight=0.15, e_mac=None, e_v=None,
+                      e_acc=YAN["e_acc"], e_move_sparse=YAN["e_move_sparse"],
+                      e_move_dense=YAN["e_move_dense"], k_hop=YAN["k_hop"]):
+    """(E_snn, E_qnn) in pJ for one output neuron with n_src inputs (Yan Eqs. 2-3, 5-8)."""
+    B = twin_bits(T)
+    e_cmp = e_sub = e_acc
+    e_mac = 2 * e_acc if e_mac is None else e_mac          # placeholder, negligible
+    e_v = e_weight if e_v is None else e_v                # membrane read / write, negligible
+    snn_c = n_src * T * s * e_acc + T * (e_cmp + s * e_sub + 2 * e_v)
+    snn_d = min(n_src * T * s * (e_move_sparse * k_hop + e_weight),
+                n_src * T * (e_move_dense * k_hop + e_weight))
+    qnn_c = n_src * (1 - gamma) * e_mac + 2 * e_cmp
+    qnn_d = min(n_src * (1 - gamma) * (B * e_move_sparse * k_hop + e_weight),
+                n_src * (B * e_move_dense * k_hop + e_weight))
+    return snn_c + snn_d, qnn_c + qnn_d
+
+
+def yan_breakeven(T, **kw) -> float:
+    """Spike rate at which the SNN neuron costs the same as its QNN twin (bisection)."""
+    f = lambda s: yan_neuron_energy(T, s, **kw)[0] - yan_neuron_energy(T, s, **kw)[1]
+    lo, hi = 0.0, 1.0
+    if f(lo) > 0:
+        return float("nan")
+    if f(hi) < 0:
+        return 1.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if f(mid) < 0 else (lo, mid)
+    return 0.5 * (lo + hi)
+
+
 DEFAULT_SCENARIOS = [
     Scenario("v1: fp32 arithmetic only (published M6)", memory=False),
     Scenario("fp32 + SRAM weights + state in SRAM"),

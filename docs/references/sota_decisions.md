@@ -1036,6 +1036,68 @@ meta-learned three-factor rule (OpenAI-ES, 21 shared parameters, held-out shift 
 sensor dropout so results compare with the ceiling test) — the new H1. (v) L7/L8 locomotion
 RL fine-tune with decaying BC + temporal shrinking. (vi) FPGA per the revised plan.
 
+## D22. R2 literature update: teacher v2 (MPC) adopted; new controls/arms for adaptation; QNN-twin energy baseline; T sweep extended (T1 DONE: MPC teacher adopted; rest OPEN)
+
+**Question.**
+1. The A* teacher reaches the goal in only 62% of base episodes: 22% moving-obstacle collisions, 10% static, 7% timeouts (D3). Students are capped by it. Can a better teacher lift the floor, including under sensor faults?
+2. Does the user-supplied Wang et al. Nat Commun 2026 paper (plateau-neuron CPG on a Go2) change the plan?
+3. What do 2025–2026 papers add?
+
+Record: `archive/R2_literature_2026-11-25/README.md`. References: `sota_review_2026-11.md` § Update 2026-11-25.
+
+**Findings.**
+1. **Teachers.** Prediction-aware sampling MPC beats geometric planners + yield heuristics among moving obstacles (DRA-MPPI 2025, SICNav, DRL-VO, MPC-SafeGIL 2025). No paper distils such a teacher into a spiking LiDAR-only legged navigator, so this is an open niche.
+2. **Imitation gap** (A2D, Student-Informed 2025, GPO, Swamy 2022):
+   - keep on-policy DAgger;
+   - give the student memory and motion cues;
+   - keep the teacher imitable;
+   - soft-label (KL) distillation carries more information than one-hot labels.
+
+   Missing velocity is a known cause of dynamic-obstacle failures (Hart 2021), so the student gets an explicit motion channel.
+3. **Fault robustness.** Corrupt the student's input only, and label from clean ground truth (Sensor Dropout; TAME-Nav 2026). Contiguous LiDAR-sector dropout is unstudied, so our study is original.
+4. **Wang et al. 2026.** A device-level CPG (141 pJ/spike, device only). The published code is open-loop table playback, with no feedback and no neuron model. Useful as a CPG prior for L7 and as related work. Not an energy comparator. Does not change the core plan.
+5. **Energy.** Yan et al. TCAD 2026: the fair baseline at T timesteps is a ceil(log2(T+1))-bit activation QNN (break-even spike rate 5.7% at T=5). That is stronger than our int8 MLP.
+6. **Timesteps.** T=5 suffices at MuJoCo scale (Proxy Target, NeurIPS 2025; OT-SAN T=1, 2026). CRPI (ICML 2026): carry membrane potential across decisions instead of resetting.
+7. **Plasticity controls.**
+   - Freezing the modulator must remove the gain (Plastic Transformers 2025).
+   - Evolved weights may just relax to a fixed point (Najarro & Risi reviews).
+   - Threshold/gain test-time adaptation (SPACE 2025; IJCNN 2025) and readout-only e-prop (Ambrosini 2026) are cheap alternative arms.
+
+**Decision.**
+(i) **T1 teacher v2 adopted:** `src/nmc/controllers/mpc_teacher.py`.
+- Contents: Go2 sysid model; exact obstacle futures with wall bounce; 4^4 sequence lattice over 3.2 s + 64 random switch-time sequences + warm-started previous plan; Dijkstra cost-to-go; soft labels.
+- Exit: ≥ 85% base success, paired vs A* on identical seeds (`scripts/t1_eval_teacher.py`).
+- Ablation: teacher restricted to obstacles within LiDAR range/line of sight.
+- **T1 result (2026-11-25):** on 100 paired base episodes (seeds 1000–1099), MPC reached the goal 98/100 [93.0, 99.4] vs A* 72/100 [62.5, 79.9]. Discordant pairs 27 vs 1, exact McNemar p = 2.2e-7. Collisions: MPC 2 (moving obstacles) vs A* 25. Time to goal 13.2 s vs 18.5 s.
+  - The exit (≥ 85%) is met.
+  - The two MPC failures are (a) shadowing a moving obstacle at a few cm of predicted clearance with no margin for model error, so the margin should grow with the horizon in v2.1, and (b) an unavoidable spawn next to an approaching obstacle that both teachers hit.
+  - Archive: `archive/T1_teacher_v2/README.md`.
+
+(ii) **T2 student v2:**
+- fault-aware on-policy DAgger with clean labels;
+- KL on soft labels;
+- ΔLiDAR ON/OFF channel;
+- training-only velocity/TTC auxiliary head.
+
+Exit: base ≥ 55%. P1/M10/M11 stay on the current networks for comparability. The headline adaptation tests are re-run on v2 networks if time allows.
+
+(iii) **Adaptation arms.**
+- M10 controls added: η=0 at test, zeroed/shuffled third factor, M11 net, per-family weight trajectories.
+- M14 (new): neuromodulated ALIF threshold/gain adaptation arm.
+- Readout-only e-prop retest on the P1 protocol.
+
+(iv) **Energy and timesteps.** E1c: QNN-twin scenario in energy v2. M13: T ∈ {1, 2, 5, 10, 20}, membrane carry vs reset.
+
+(v) **L7 option:** CPG + residual spiking policy; report cost of transport.
+
+(vi) **FPGA reporting:**
+- static vs dynamic power;
+- with and without host I/O;
+- energy per inference, latency, EDP;
+- task-quality cost.
+
+Baselines: Spiker-LL and FireFly-P.
+
 ---
 
 _Update this log whenever a new SOTA option is identified. Every "we chose the simpler

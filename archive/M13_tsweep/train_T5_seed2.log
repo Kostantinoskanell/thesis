@@ -1,0 +1,10 @@
+dataset 61082 steps | in_dim 73 | T 5 | class weights [0.51 0.37 0.34 2.78]
+neuron model: ALIF
+epoch   0: loss 1.3612  val_acc 0.398  [10s]
+epoch   5: loss 1.0008  val_acc 0.526  [26s]
+epoch  10: loss 0.9320  val_acc 0.546  [47s]
+epoch  15: loss 0.8937  val_acc 0.570  [87s]
+epoch  20: loss 0.8709  val_acc 0.581  [138s]
+epoch  24: loss 0.8700  val_acc 0.564  [158s]
+saved -> assets/snn_tsweep/snn_T5_seed2.pt  (final val_acc 0.564)
+wrote /mnt/c/Users/hapos/Desktop/thesis/archive/M13_tsweep/train_T5_seed2/fig_snn_training_seed2.png

@@ -34,8 +34,14 @@ import matplotlib.pyplot as plt
 
 FROZEN = "Frozen SNN"
 COLORS = {"Frozen SNN": "#4C72B0", "R-STDP SNN": "#DD8452", "e-prop SNN": "#55A868",
-          "DR SNN": "#8172B3", "Meta SNN": "#C44E52"}
-ORDER = ["Frozen SNN", "R-STDP SNN", "e-prop SNN", "DR SNN", "Meta SNN"]
+          "DR SNN": "#8172B3", "Meta SNN": "#C44E52",
+          # M14 arms (archive/M14_new_arms/); only used when present in the CSV. Note they
+          # enlarge the Holm family -- analyse the primary arms' CSV on its own for the
+          # pre-registered P1 comparisons.
+          "ThreshAdapt SNN": "#937860", "e-prop readout SNN": "#DA8BC3",
+          "Meta SNN eta0": "#8C8C8C", "Meta SNN shufmod": "#CCB974"}
+ORDER = ["Frozen SNN", "R-STDP SNN", "e-prop SNN", "DR SNN", "Meta SNN",
+         "ThreshAdapt SNN", "e-prop readout SNN", "Meta SNN eta0", "Meta SNN shufmod"]
 MARGIN = 0.05
 RNG = np.random.default_rng(0)
 

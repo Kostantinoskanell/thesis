@@ -34,7 +34,7 @@ Corruptions (one family per sample, p_clean = 0.25):
 
 | family | corruption |
 |---|---|
-| dropout | contiguous ray block, fraction ~ U[0.10, 0.35], random start → 0 |
+| dropout | contiguous ray block, fraction ~ U[0.10, 0.35], random start → 1.0 (reads max range = "nothing there", as in the env) |
 | sensor_bias | b ~ U[0.5, 3] m: obs → max(obs − b/8, 0) |
 | sensor_range | r ~ U[1.5, 6] m: obs > r/8 → 1 |
 | goal_drift | δ ~ ±U[0.15, 1.2] rad added to the heading error (wrapped) |
