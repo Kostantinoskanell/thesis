@@ -1,0 +1,39 @@
+=== T=1 carry lambda=0.1 enc=0.1 ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l8_t1_carry.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.09972  act 0.834  val_mse 0.10653  (3s, 231 steps/epoch)
+epoch   5: train_mse 0.10422  act 0.716  val_mse 0.10761  (19s, 238 steps/epoch)
+epoch  10: train_mse 0.10464  act 0.643  val_mse 0.10803  (35s, 238 steps/epoch)
+epoch  15: train_mse 0.10316  act 0.589  val_mse 0.11212  (53s, 231 steps/epoch)
+epoch  20: train_mse 0.10384  act 0.544  val_mse 0.10773  (69s, 238 steps/epoch)
+epoch  25: train_mse 0.10327  act 0.508  val_mse 0.10803  (87s, 231 steps/epoch)
+epoch  30: train_mse 0.10286  act 0.480  val_mse 0.10714  (103s, 231 steps/epoch)
+epoch  35: train_mse 0.10207  act 0.456  val_mse 0.10863  (121s, 231 steps/epoch)
+epoch  40: train_mse 0.10182  act 0.439  val_mse 0.10727  (138s, 231 steps/epoch)
+epoch  45: train_mse 0.10056  act 0.422  val_mse 0.10581  (154s, 223 steps/epoch)
+epoch  50: train_mse 0.10055  act 0.407  val_mse 0.10783  (169s, 231 steps/epoch)
+epoch  55: train_mse 0.10146  act 0.396  val_mse 0.10668  (186s, 231 steps/epoch)
+epoch  59: train_mse 0.10135  act 0.387  val_mse 0.10676  (198s, 231 steps/epoch)
+saved -> data/l8_t1_carry_sp0.1.pt  (val_mse 0.10676, 199s)
+=== T=1 carry lambda=0.3 enc=0.3 ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l8_t1_carry.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.11211  act 0.746  val_mse 0.12261  (5s, 231 steps/epoch)
+epoch   5: train_mse 0.11674  act 0.510  val_mse 0.12281  (24s, 238 steps/epoch)
+epoch  10: train_mse 0.11663  act 0.412  val_mse 0.11926  (41s, 238 steps/epoch)
+epoch  15: train_mse 0.11347  act 0.354  val_mse 0.11867  (59s, 231 steps/epoch)
+epoch  20: train_mse 0.11345  act 0.317  val_mse 0.11936  (76s, 238 steps/epoch)
+epoch  25: train_mse 0.11106  act 0.290  val_mse 0.11651  (93s, 231 steps/epoch)
+epoch  30: train_mse 0.11028  act 0.269  val_mse 0.11654  (109s, 231 steps/epoch)
+epoch  35: train_mse 0.10821  act 0.248  val_mse 0.11558  (126s, 231 steps/epoch)
+epoch  40: train_mse 0.10877  act 0.234  val_mse 0.11649  (143s, 231 steps/epoch)
+epoch  45: train_mse 0.10813  act 0.223  val_mse 0.11787  (159s, 223 steps/epoch)
+epoch  50: train_mse 0.10734  act 0.214  val_mse 0.11697  (175s, 231 steps/epoch)
+epoch  55: train_mse 0.10934  act 0.206  val_mse 0.11773  (192s, 231 steps/epoch)
+epoch  59: train_mse 0.10899  act 0.201  val_mse 0.11958  (205s, 231 steps/epoch)
+saved -> data/l8_t1_carry_sp0.3.pt  (val_mse 0.11958, 205s)
+TRAIN_DONE

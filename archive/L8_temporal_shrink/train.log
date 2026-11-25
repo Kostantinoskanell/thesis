@@ -1,0 +1,187 @@
+=== T=8 reset ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l4_dagger_v3_spiking.pt
+reset mode: 254100 train pairs, T=8
+epoch   0: train_mse 0.02966  act 0.655  val_mse 0.02655  (2s, 496 steps/epoch)
+epoch   5: train_mse 0.02755  act 0.630  val_mse 0.02686  (10s, 496 steps/epoch)
+epoch  10: train_mse 0.02735  act 0.618  val_mse 0.02704  (18s, 496 steps/epoch)
+epoch  15: train_mse 0.02703  act 0.609  val_mse 0.02702  (26s, 496 steps/epoch)
+epoch  20: train_mse 0.02638  act 0.602  val_mse 0.02651  (34s, 496 steps/epoch)
+epoch  25: train_mse 0.02603  act 0.595  val_mse 0.02567  (41s, 496 steps/epoch)
+epoch  30: train_mse 0.02612  act 0.587  val_mse 0.02625  (49s, 496 steps/epoch)
+epoch  35: train_mse 0.02637  act 0.581  val_mse 0.02611  (60s, 496 steps/epoch)
+epoch  40: train_mse 0.02688  act 0.574  val_mse 0.02712  (73s, 496 steps/epoch)
+epoch  45: train_mse 0.02729  act 0.568  val_mse 0.02734  (84s, 496 steps/epoch)
+epoch  50: train_mse 0.02781  act 0.558  val_mse 0.02742  (95s, 496 steps/epoch)
+epoch  55: train_mse 0.02762  act 0.552  val_mse 0.02851  (104s, 496 steps/epoch)
+epoch  59: train_mse 0.02726  act 0.549  val_mse 0.02685  (113s, 496 steps/epoch)
+saved -> data/l8_t8.pt  (val_mse 0.02685, 114s)
+=== T=5 reset ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l4_dagger_v3_spiking.pt
+reset mode: 254100 train pairs, T=5
+epoch   0: train_mse 0.04542  act 0.629  val_mse 0.04228  (3s, 496 steps/epoch)
+epoch   5: train_mse 0.03943  act 0.618  val_mse 0.03918  (10s, 496 steps/epoch)
+epoch  10: train_mse 0.03759  act 0.610  val_mse 0.03838  (15s, 496 steps/epoch)
+epoch  15: train_mse 0.03668  act 0.603  val_mse 0.03785  (21s, 496 steps/epoch)
+epoch  20: train_mse 0.03667  act 0.598  val_mse 0.03681  (27s, 496 steps/epoch)
+epoch  25: train_mse 0.03717  act 0.593  val_mse 0.03721  (33s, 496 steps/epoch)
+epoch  30: train_mse 0.03741  act 0.589  val_mse 0.03789  (41s, 496 steps/epoch)
+epoch  35: train_mse 0.03795  act 0.585  val_mse 0.03761  (48s, 496 steps/epoch)
+epoch  40: train_mse 0.03760  act 0.579  val_mse 0.03888  (55s, 496 steps/epoch)
+epoch  45: train_mse 0.03674  act 0.574  val_mse 0.03727  (61s, 496 steps/epoch)
+epoch  50: train_mse 0.03703  act 0.570  val_mse 0.03707  (67s, 496 steps/epoch)
+epoch  55: train_mse 0.03727  act 0.568  val_mse 0.03711  (73s, 496 steps/epoch)
+epoch  59: train_mse 0.03739  act 0.567  val_mse 0.03681  (81s, 496 steps/epoch)
+saved -> data/l8_t5.pt  (val_mse 0.03681, 85s)
+=== T=4 reset ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l4_dagger_v3_spiking.pt
+reset mode: 254100 train pairs, T=4
+epoch   0: train_mse 0.05887  act 0.615  val_mse 0.05367  (1s, 496 steps/epoch)
+epoch   5: train_mse 0.04794  act 0.611  val_mse 0.04669  (6s, 496 steps/epoch)
+epoch  10: train_mse 0.04563  act 0.606  val_mse 0.04493  (12s, 496 steps/epoch)
+epoch  15: train_mse 0.04457  act 0.598  val_mse 0.04637  (17s, 496 steps/epoch)
+epoch  20: train_mse 0.04468  act 0.592  val_mse 0.04474  (22s, 496 steps/epoch)
+epoch  25: train_mse 0.04460  act 0.588  val_mse 0.04568  (26s, 496 steps/epoch)
+epoch  30: train_mse 0.04456  act 0.584  val_mse 0.04476  (32s, 496 steps/epoch)
+epoch  35: train_mse 0.04441  act 0.581  val_mse 0.04474  (37s, 496 steps/epoch)
+epoch  40: train_mse 0.04400  act 0.578  val_mse 0.04399  (43s, 496 steps/epoch)
+epoch  45: train_mse 0.04400  act 0.578  val_mse 0.04321  (49s, 496 steps/epoch)
+epoch  50: train_mse 0.04351  act 0.575  val_mse 0.04278  (55s, 496 steps/epoch)
+epoch  55: train_mse 0.04347  act 0.575  val_mse 0.04341  (61s, 496 steps/epoch)
+epoch  59: train_mse 0.04322  act 0.573  val_mse 0.04328  (65s, 496 steps/epoch)
+saved -> data/l8_t4.pt  (val_mse 0.04328, 65s)
+=== T=3 reset ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l4_dagger_v3_spiking.pt
+reset mode: 254100 train pairs, T=3
+epoch   0: train_mse 0.07964  act 0.596  val_mse 0.06885  (2s, 496 steps/epoch)
+epoch   5: train_mse 0.06270  act 0.600  val_mse 0.06224  (7s, 496 steps/epoch)
+epoch  10: train_mse 0.06032  act 0.596  val_mse 0.06034  (11s, 496 steps/epoch)
+epoch  15: train_mse 0.05934  act 0.592  val_mse 0.05888  (15s, 496 steps/epoch)
+epoch  20: train_mse 0.05872  act 0.589  val_mse 0.05907  (19s, 496 steps/epoch)
+epoch  25: train_mse 0.05788  act 0.588  val_mse 0.05734  (22s, 496 steps/epoch)
+epoch  30: train_mse 0.05704  act 0.587  val_mse 0.05681  (26s, 496 steps/epoch)
+epoch  35: train_mse 0.05643  act 0.589  val_mse 0.05638  (28s, 496 steps/epoch)
+epoch  40: train_mse 0.05508  act 0.589  val_mse 0.05548  (32s, 496 steps/epoch)
+epoch  45: train_mse 0.05508  act 0.588  val_mse 0.05569  (36s, 496 steps/epoch)
+epoch  50: train_mse 0.05586  act 0.590  val_mse 0.05621  (39s, 496 steps/epoch)
+epoch  55: train_mse 0.05483  act 0.588  val_mse 0.05581  (44s, 496 steps/epoch)
+epoch  59: train_mse 0.05450  act 0.588  val_mse 0.05534  (47s, 496 steps/epoch)
+saved -> data/l8_t3.pt  (val_mse 0.05534, 47s)
+=== T=2 reset ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l4_dagger_v3_spiking.pt
+reset mode: 254100 train pairs, T=2
+epoch   0: train_mse 0.13920  act 0.566  val_mse 0.12131  (1s, 496 steps/epoch)
+epoch   5: train_mse 0.09878  act 0.583  val_mse 0.09670  (5s, 496 steps/epoch)
+epoch  10: train_mse 0.09006  act 0.582  val_mse 0.08959  (9s, 496 steps/epoch)
+epoch  15: train_mse 0.08604  act 0.580  val_mse 0.08497  (13s, 496 steps/epoch)
+epoch  20: train_mse 0.08419  act 0.578  val_mse 0.08426  (16s, 496 steps/epoch)
+epoch  25: train_mse 0.08256  act 0.577  val_mse 0.08308  (19s, 496 steps/epoch)
+epoch  30: train_mse 0.08289  act 0.582  val_mse 0.08336  (21s, 496 steps/epoch)
+epoch  35: train_mse 0.08335  act 0.584  val_mse 0.08442  (25s, 496 steps/epoch)
+epoch  40: train_mse 0.08346  act 0.585  val_mse 0.08517  (28s, 496 steps/epoch)
+epoch  45: train_mse 0.08403  act 0.585  val_mse 0.08423  (30s, 496 steps/epoch)
+epoch  50: train_mse 0.08437  act 0.585  val_mse 0.08668  (32s, 496 steps/epoch)
+epoch  55: train_mse 0.08367  act 0.586  val_mse 0.08703  (36s, 496 steps/epoch)
+epoch  59: train_mse 0.08343  act 0.586  val_mse 0.08561  (39s, 496 steps/epoch)
+saved -> data/l8_t2.pt  (val_mse 0.08561, 39s)
+=== T=1 reset ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l4_dagger_v3_spiking.pt
+reset mode: 254100 train pairs, T=1
+epoch   0: train_mse 0.32381  act 0.462  val_mse 0.24985  (1s, 496 steps/epoch)
+epoch   5: train_mse 0.14756  act 0.430  val_mse 0.13983  (3s, 496 steps/epoch)
+epoch  10: train_mse 0.13545  act 0.410  val_mse 0.13190  (6s, 496 steps/epoch)
+epoch  15: train_mse 0.13044  act 0.398  val_mse 0.12978  (8s, 496 steps/epoch)
+epoch  20: train_mse 0.12972  act 0.392  val_mse 0.12967  (11s, 496 steps/epoch)
+epoch  25: train_mse 0.13134  act 0.386  val_mse 0.13169  (12s, 496 steps/epoch)
+epoch  30: train_mse 0.13351  act 0.380  val_mse 0.13450  (14s, 496 steps/epoch)
+epoch  35: train_mse 0.13270  act 0.377  val_mse 0.13315  (16s, 496 steps/epoch)
+epoch  40: train_mse 0.13482  act 0.374  val_mse 0.13482  (19s, 496 steps/epoch)
+epoch  45: train_mse 0.13513  act 0.373  val_mse 0.13602  (21s, 496 steps/epoch)
+epoch  50: train_mse 0.13554  act 0.370  val_mse 0.13675  (23s, 496 steps/epoch)
+epoch  55: train_mse 0.13532  act 0.369  val_mse 0.13786  (25s, 496 steps/epoch)
+epoch  59: train_mse 0.13622  act 0.367  val_mse 0.13767  (26s, 496 steps/epoch)
+saved -> data/l8_t1.pt  (val_mse 0.13767, 26s)
+=== T=1 carry ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l4_dagger_v3_spiking.pt
+epoch   0: train_mse 0.34617  act 0.662  val_mse 0.26588  (4s, 231 steps/epoch)
+epoch   5: train_mse 0.14498  act 0.619  val_mse 0.14161  (20s, 238 steps/epoch)
+epoch  10: train_mse 0.11871  act 0.610  val_mse 0.11894  (36s, 238 steps/epoch)
+epoch  15: train_mse 0.10977  act 0.604  val_mse 0.11337  (49s, 231 steps/epoch)
+epoch  20: train_mse 0.10600  act 0.599  val_mse 0.10842  (65s, 238 steps/epoch)
+epoch  25: train_mse 0.10411  act 0.595  val_mse 0.10787  (79s, 231 steps/epoch)
+epoch  30: train_mse 0.10173  act 0.593  val_mse 0.10626  (94s, 231 steps/epoch)
+epoch  35: train_mse 0.10216  act 0.589  val_mse 0.10983  (109s, 231 steps/epoch)
+epoch  40: train_mse 0.10148  act 0.586  val_mse 0.10593  (125s, 231 steps/epoch)
+epoch  45: train_mse 0.10139  act 0.582  val_mse 0.10403  (139s, 223 steps/epoch)
+epoch  50: train_mse 0.09899  act 0.579  val_mse 0.10545  (158s, 231 steps/epoch)
+epoch  55: train_mse 0.09835  act 0.577  val_mse 0.10383  (176s, 231 steps/epoch)
+epoch  59: train_mse 0.09752  act 0.575  val_mse 0.10232  (193s, 231 steps/epoch)
+saved -> data/l8_t1_carry.pt  (val_mse 0.10232, 193s)
+=== T=2 carry ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l4_dagger_v3_spiking.pt
+epoch   0: train_mse 0.13528  act 0.720  val_mse 0.09761  (7s, 231 steps/epoch)
+epoch   5: train_mse 0.07372  act 0.700  val_mse 0.07368  (37s, 238 steps/epoch)
+epoch  10: train_mse 0.06871  act 0.684  val_mse 0.06830  (69s, 238 steps/epoch)
+epoch  15: train_mse 0.06455  act 0.675  val_mse 0.06627  (104s, 231 steps/epoch)
+epoch  20: train_mse 0.06413  act 0.671  val_mse 0.06568  (135s, 238 steps/epoch)
+epoch  25: train_mse 0.06223  act 0.666  val_mse 0.06426  (161s, 231 steps/epoch)
+epoch  30: train_mse 0.06183  act 0.662  val_mse 0.06390  (188s, 231 steps/epoch)
+epoch  35: train_mse 0.06095  act 0.659  val_mse 0.06369  (215s, 231 steps/epoch)
+epoch  40: train_mse 0.06095  act 0.656  val_mse 0.06195  (242s, 231 steps/epoch)
+epoch  45: train_mse 0.05974  act 0.654  val_mse 0.06191  (269s, 223 steps/epoch)
+epoch  50: train_mse 0.05910  act 0.651  val_mse 0.06349  (295s, 231 steps/epoch)
+epoch  55: train_mse 0.05948  act 0.648  val_mse 0.06235  (322s, 231 steps/epoch)
+epoch  59: train_mse 0.05922  act 0.647  val_mse 0.06327  (347s, 231 steps/epoch)
+saved -> data/l8_t2_carry.pt  (val_mse 0.06327, 347s)
+=== T=3 carry ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l4_dagger_v3_spiking.pt
+epoch   0: train_mse 0.10699  act 0.721  val_mse 0.08042  (8s, 231 steps/epoch)
+epoch   5: train_mse 0.06478  act 0.696  val_mse 0.06618  (47s, 238 steps/epoch)
+epoch  10: train_mse 0.06041  act 0.683  val_mse 0.06382  (86s, 238 steps/epoch)
+epoch  15: train_mse 0.05671  act 0.674  val_mse 0.05989  (122s, 231 steps/epoch)
+epoch  20: train_mse 0.05703  act 0.667  val_mse 0.05677  (159s, 238 steps/epoch)
+epoch  25: train_mse 0.05463  act 0.663  val_mse 0.05712  (192s, 231 steps/epoch)
+epoch  30: train_mse 0.05483  act 0.656  val_mse 0.05677  (228s, 231 steps/epoch)
+epoch  35: train_mse 0.05389  act 0.652  val_mse 0.05587  (263s, 231 steps/epoch)
+epoch  40: train_mse 0.05390  act 0.647  val_mse 0.05708  (299s, 231 steps/epoch)
+epoch  45: train_mse 0.05358  act 0.641  val_mse 0.05496  (340s, 223 steps/epoch)
+epoch  50: train_mse 0.05329  act 0.638  val_mse 0.05570  (376s, 231 steps/epoch)
+epoch  55: train_mse 0.05384  act 0.635  val_mse 0.05549  (413s, 231 steps/epoch)
+epoch  59: train_mse 0.05390  act 0.631  val_mse 0.05561  (444s, 231 steps/epoch)
+saved -> data/l8_t3_carry.pt  (val_mse 0.05561, 444s)
+=== T=5 carry ===
+  data/l4_distill_data_v3.npz: 500 steps x 256 envs
+  data/l4_dagger_data_v3.npz: 600 steps x 256 envs
+warm-started from data/l4_dagger_v3_spiking.pt
+epoch   0: train_mse 0.07324  act 0.721  val_mse 0.05355  (12s, 231 steps/epoch)
+epoch   5: train_mse 0.04540  act 0.709  val_mse 0.04548  (71s, 238 steps/epoch)
+epoch  10: train_mse 0.04329  act 0.695  val_mse 0.04392  (135s, 238 steps/epoch)
+epoch  15: train_mse 0.04120  act 0.686  val_mse 0.04269  (196s, 231 steps/epoch)
+epoch  20: train_mse 0.04075  act 0.679  val_mse 0.04103  (264s, 238 steps/epoch)
+epoch  25: train_mse 0.04013  act 0.674  val_mse 0.04168  (328s, 231 steps/epoch)
+epoch  30: train_mse 0.03967  act 0.669  val_mse 0.04262  (389s, 231 steps/epoch)
+epoch  35: train_mse 0.03909  act 0.665  val_mse 0.04070  (444s, 231 steps/epoch)
+epoch  40: train_mse 0.03945  act 0.660  val_mse 0.04093  (500s, 231 steps/epoch)
+epoch  45: train_mse 0.03899  act 0.656  val_mse 0.04217  (560s, 223 steps/epoch)
+epoch  50: train_mse 0.03859  act 0.654  val_mse 0.04208  (622s, 231 steps/epoch)
+epoch  55: train_mse 0.03826  act 0.650  val_mse 0.04050  (677s, 231 steps/epoch)
+epoch  59: train_mse 0.03811  act 0.647  val_mse 0.04013  (726s, 231 steps/epoch)
+saved -> data/l8_t5_carry.pt  (val_mse 0.04013, 726s)
+TRAIN_DONE

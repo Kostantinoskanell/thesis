@@ -159,7 +159,7 @@ domain-randomised frozen network.* Hand-designed R-STDP/e-prop are its motivatin
 | T2 | Student v2: fault-aware DAgger with clean MPC soft labels (KL), ΔLiDAR ON/OFF channel ablation, aux velocity/TTC head | base ≥ 55%; fault families vs current students (P1 protocol) | **next** |
 | M12 | Navigator base improvement (RL fine-tune + BC, dynamic-obstacle-aware teacher) | base success ≥ 55% | open |
 | L7 | Locomotion PPO fine-tune with decaying BC, asymmetric critic, scheduled surrogate slope | RL-improved walker, verified by video | open |
-| L8 | Temporal shrinking T 5→3→1 + energy v2 | energy ratio at the smallest walking T | open |
+| L8 | Temporal shrinking T 5→3→1 + energy v2 | energy ratio at the smallest walking T | **done** (`archive/L8_temporal_shrink`): T=2-3 with membrane carry walks robustly; only sparse T=1 carry beats int8 MLP once memory is counted (79 vs 127 nJ, 1.61x); dense walkers fire 55-64% and lose |
 | M7' | FPGA: whole SNN + ABCD plasticity engine in PL (HLS), int8, UDP HIL, INA228 power rig, H3a–H3e | see review §5 | open |
 
 ## Open technical risks (revisit each milestone)

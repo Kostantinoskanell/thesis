@@ -145,8 +145,94 @@ class PopSpikingActorNet(nn.Module):
         ae = torch.exp(-0.5 * ((s - self.mu) / self.sigma) ** 2)  # (B, N, P_in)
         return ae.reshape(obs.shape[0], -1)                    # (B, N*P_in)
 
+    # ------------------------------------------------------------------------------
+    # L8: carried membrane state (CRPI-style, Xu et al. ICML 2026). By default every
+    # control step starts from zero membrane state (v_enc, cur, volt, spk_prev); with
+    # carry the residual state of the previous control step is kept, so the T inner
+    # steps continue integrating instead of restarting. At small T (1-3) this is what
+    # lets the rate code accumulate information across control steps.
+    # ------------------------------------------------------------------------------
+    def zero_state(self, B: int, device=None, dtype=None):
+        device = device or self.mu.device
+        dtype = dtype or self.mu.dtype
+        z = lambda n: torch.zeros(B, n, device=device, dtype=dtype)
+        return {"v_enc": z(self.obs_dim * self.in_pop),
+                "cur": [z(fc.out_features) for fc in self.fc],
+                "volt": [z(fc.out_features) for fc in self.fc],
+                "spk": [z(fc.out_features) for fc in self.fc]}
+
+    def step(self, obs: torch.Tensor, state=None, record: bool = False):
+        """One control step from an explicit membrane state (None = zeros).
+        Returns (action, new_state, mean_activity[, per-layer spike counts]).
+        mean_activity is differentiable via the surrogate (firing penalty).
+        record=True also returns hard spike counts per layer: [enc, fc0, fc1, ...]
+        summed over batch and the T inner steps (for SynOp/energy accounting)."""
+        B = obs.shape[0]
+        if state is None:
+            state = self.zero_state(B, obs.device, obs.dtype)
+        a_e = self._encode_currents(obs)
+        v_enc = state["v_enc"]
+        cur, volt, spk_prev = list(state["cur"]), list(state["volt"]), list(state["spk"])
+        out_spike_sum = torch.zeros(B, self.fc[-1].out_features, device=obs.device, dtype=obs.dtype)
+        spike_accum, spike_slots = 0.0, 0
+        enc_accum = 0.0
+        counts = [0.0] * (len(self.fc) + 1)
+        thr_enc = 1.0 - 0.01
+        for _t in range(self.T):
+            v_enc = v_enc + a_e
+            enc_spk = encoder_spike(v_enc - thr_enc)
+            v_enc = v_enc - enc_spk * thr_enc
+            x = enc_spk
+            enc_accum = enc_accum + enc_spk.mean()
+            if record:
+                counts[0] += float(enc_spk.detach().sum())
+            for k, fc in enumerate(self.fc):
+                cur[k] = self.d_c * cur[k] + fc(x) + self.bias[k]
+                volt[k] = self.d_v * volt[k] * (1.0 - spk_prev[k]) + cur[k]
+                s_k = rect_spike(volt[k] - self.v_th, self.surrogate_window)
+                spk_prev[k] = s_k
+                x = s_k
+                spike_accum = spike_accum + s_k.sum()
+                spike_slots += s_k.numel()
+                if record:
+                    counts[k + 1] += float(s_k.detach().sum())
+            out_spike_sum = out_spike_sum + x
+        fr = (out_spike_sum / float(self.T)).view(B, self.act_dim, self.out_pop)
+        action = (fr * self.dec_w).sum(-1) + self.dec_b
+        if self.decoder_tanh:
+            action = torch.tanh(action) * self.dec_out_scale
+        new_state = {"v_enc": v_enc, "cur": cur, "volt": volt, "spk": spk_prev}
+        activity = spike_accum / float(spike_slots)
+        # encoder firing (straight-through differentiable wrt mu/sigma); exposed for an
+        # optional encoder-sparsity penalty (L8), not part of `activity`
+        self._last_enc_activity = enc_accum / float(self.T)
+        if record:
+            return action, new_state, activity, counts
+        return action, new_state, activity
+
+    def reset_carry(self, mask: torch.Tensor | None = None):
+        """Zero the carried state (all envs, or only rows where mask is True)."""
+        st = getattr(self, "_carry", None)
+        if st is None or mask is None:
+            self._carry = None
+            return
+        keep = (~mask).to(st["v_enc"].dtype).unsqueeze(-1)
+        st["v_enc"] = st["v_enc"] * keep
+        for key in ("cur", "volt", "spk"):
+            st[key] = [s * keep for s in st[key]]
+
     def forward(self, obs: torch.Tensor) -> torch.Tensor:
         """obs (B, N) -> action mean (B, M)."""
+        if getattr(self, "carry_state", False):
+            st = getattr(self, "_carry", None)
+            if st is not None and st["v_enc"].shape[0] != obs.shape[0]:
+                st = None
+            action, new_state, _ = self.step(obs, st)
+            self._carry = {"v_enc": new_state["v_enc"].detach(),
+                           "cur": [s.detach() for s in new_state["cur"]],
+                           "volt": [s.detach() for s in new_state["volt"]],
+                           "spk": [s.detach() for s in new_state["spk"]]}
+            return action
         B = obs.shape[0]
         dev, dt = obs.device, obs.dtype
         a_e = self._encode_currents(obs)                       # (B, N*P_in) constant current

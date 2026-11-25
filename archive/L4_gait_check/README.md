@@ -169,3 +169,11 @@ NUM_ENVS=2048 MAX_ITER=1200 TARGET_H=0.30 HEIGHT_W=-10.0 MIN_H=0.18 \
 python scripts/l4_leg_amplitude.py data/l4_dagger_v3_walktest.npz
 python scripts/l4_frame_sequence.py data/l4_dagger_v3_walktest.npz archive/L4_gait_check/seq 300,312,324,336
 ```
+
+---
+**Erratum (2026-11-25, found during L8, `archive/L8_temporal_shrink/README.md` §1).** Every
+"path ≈ 19–20.5 m" figure in this file is **double-counted**. The saved trajectory includes the
+post-reset sample, a ~10 m jump back to the spawn point, which the path-length sum counted as
+walking. The true distance is ≈ 10.5 m per 20 s episode, consistent with vx ≈ 0.52 m/s. The
+walking verdicts (no falls, height, velocity error) are unaffected. The numbers above are left
+as originally recorded so the history stays auditable.
