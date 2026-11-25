@@ -206,7 +206,7 @@ def main():
     ax.set_yticklabels([f"{r['a']} - {r['b']}" for r in res[::-1]])
     ax.set_xlabel("paired difference in success rate (points), 95% bootstrap CI")
     ax.set_title(f"P1 powered re-test ({stem}, n={len(unit)} units)")
-    ax.legend(loc="lower right", fontsize=9)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), fontsize=9, frameon=False)
     fig.tight_layout()
     fig.savefig(out_dir / f"fig_forest_{stem}.png", dpi=150)
     plt.close(fig)
