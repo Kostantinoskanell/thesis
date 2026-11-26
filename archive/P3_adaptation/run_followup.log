@@ -1,0 +1,484 @@
+mech_e1: 60 units x 2 arms, 0 tasks done, 120 to run
+mech_cmd_latency: 120 units x 2 arms, 0 tasks done, 240 to run
+none: 60 units x 2 arms, 0 tasks done, 120 to run
+  [1/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31000: 0.07 (0.7 min)  elapsed 0.7 min, eta 346 min
+  [2/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31000: 0.23 (0.8 min)  elapsed 0.8 min, eta 193 min
+  [3/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31000: 0.33 (0.9 min)  elapsed 0.9 min, eta 145 min
+  [4/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31000: 0.40 (1.0 min)  elapsed 1.0 min, eta 118 min
+  [5/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31001: 0.37 (1.0 min)  elapsed 1.0 min, eta 95 min
+  [6/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31000: 0.47 (1.0 min)  elapsed 1.0 min, eta 80 min
+  [7/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31000: 0.50 (1.0 min)  elapsed 1.0 min, eta 69 min
+  [8/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31001: 0.50 (1.2 min)  elapsed 1.2 min, eta 69 min
+  [9/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31001: 0.77 (1.3 min)  elapsed 1.3 min, eta 69 min
+  [10/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31001: 0.47 (1.7 min)  elapsed 1.7 min, eta 78 min
+  [11/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31001: 0.70 (1.7 min)  elapsed 1.7 min, eta 74 min
+  [12/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31002: 0.13 (0.9 min)  elapsed 1.8 min, eta 71 min
+  [13/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31003: 0.30 (0.8 min)  elapsed 1.8 min, eta 66 min
+  [14/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31002: 0.40 (1.1 min)  elapsed 1.9 min, eta 62 min
+  [15/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31002: 0.37 (1.9 min)  elapsed 1.9 min, eta 60 min
+  [16/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31003: 0.03 (0.7 min)  elapsed 2.0 min, eta 57 min
+  [17/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31003: 0.57 (1.0 min)  elapsed 2.0 min, eta 56 min
+  [18/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31003: 0.50 (1.0 min)  elapsed 2.1 min, eta 53 min
+  [19/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31002: 0.20 (1.1 min)  elapsed 2.1 min, eta 50 min
+  [20/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31003: 0.43 (1.0 min)  elapsed 2.2 min, eta 50 min
+  [21/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31003: 0.00 (0.6 min)  elapsed 2.3 min, eta 50 min
+  [22/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31001: 0.47 (2.6 min)  elapsed 2.7 min, eta 55 min
+  [23/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31004: 0.03 (0.8 min)  elapsed 2.7 min, eta 54 min
+  [24/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31004: 0.00 (0.8 min)  elapsed 2.7 min, eta 52 min
+  [25/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31004: 0.37 (1.1 min)  elapsed 2.9 min, eta 53 min
+  [26/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31005: 0.17 (0.8 min)  elapsed 2.9 min, eta 51 min
+  [27/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31004: 0.10 (1.2 min)  elapsed 2.9 min, eta 49 min
+  [28/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31005: 0.03 (0.7 min)  elapsed 3.0 min, eta 48 min
+  [29/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31005: 0.27 (0.9 min)  elapsed 3.0 min, eta 46 min
+  [30/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31005: 0.27 (1.0 min)  elapsed 3.0 min, eta 45 min
+  [31/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31005: 0.30 (1.0 min)  elapsed 3.0 min, eta 44 min
+  [32/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31002: 0.30 (3.2 min)  elapsed 3.2 min, eta 44 min
+  [33/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31002: 0.30 (2.5 min)  elapsed 3.4 min, eta 45 min
+  [34/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31005: 0.00 (0.9 min)  elapsed 3.5 min, eta 46 min
+  [35/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31004: 0.40 (1.9 min)  elapsed 3.7 min, eta 48 min
+  [36/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31004: 0.13 (3.3 min)  elapsed 5.1 min, eta 63 min
+  [37/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31007: 0.53 (2.2 min)  elapsed 5.2 min, eta 63 min
+  [38/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31007: 0.80 (2.4 min)  elapsed 5.3 min, eta 62 min
+  [39/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31007: 0.83 (2.0 min)  elapsed 5.4 min, eta 61 min
+  [40/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31006: 0.63 (2.8 min)  elapsed 5.5 min, eta 61 min
+  [41/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31006: 0.77 (2.6 min)  elapsed 5.6 min, eta 59 min
+  [42/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31006: 0.90 (2.6 min)  elapsed 5.6 min, eta 58 min
+  [43/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31007: 0.73 (2.2 min)  elapsed 5.7 min, eta 58 min
+  [44/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31006: 0.87 (2.7 min)  elapsed 5.7 min, eta 56 min
+  [45/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31007: 0.47 (3.3 min)  elapsed 6.3 min, eta 61 min
+  [46/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31008: 0.00 (2.6 min)  elapsed 6.3 min, eta 60 min
+  [47/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31007: 0.07 (3.2 min)  elapsed 6.3 min, eta 58 min
+  [48/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31006: 0.03 (3.7 min)  elapsed 6.4 min, eta 58 min
+  [49/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31006: 0.17 (3.8 min)  elapsed 6.7 min, eta 59 min
+  [50/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31008: 0.20 (1.6 min)  elapsed 6.9 min, eta 59 min
+  [51/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31008: 0.10 (1.7 min)  elapsed 7.0 min, eta 59 min
+  [52/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31008: 0.00 (1.8 min)  elapsed 7.0 min, eta 58 min
+  [53/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31008: 0.03 (1.8 min)  elapsed 7.3 min, eta 59 min
+  [54/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31010: 0.00 (1.0 min)  elapsed 7.7 min, eta 61 min
+  [55/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31011: 0.50 (0.8 min)  elapsed 8.1 min, eta 63 min
+  [56/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31009: 0.60 (2.8 min)  elapsed 8.5 min, eta 64 min
+  [57/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31011: 0.47 (0.8 min)  elapsed 8.5 min, eta 63 min
+  [58/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31008: 0.13 (3.6 min)  elapsed 8.7 min, eta 63 min
+  [59/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31011: 0.30 (0.7 min)  elapsed 8.8 min, eta 63 min
+  [60/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31010: 0.37 (2.0 min)  elapsed 8.9 min, eta 62 min
+  [61/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31009: 0.67 (2.7 min)  elapsed 9.0 min, eta 62 min
+  [62/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31009: 0.33 (3.5 min)  elapsed 9.0 min, eta 61 min
+  [63/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31009: 0.57 (3.4 min)  elapsed 9.0 min, eta 60 min
+  [64/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31011: 0.37 (0.7 min)  elapsed 9.2 min, eta 60 min
+  [65/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31011: 0.37 (0.8 min)  elapsed 9.2 min, eta 59 min
+  [66/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31010: 0.20 (2.3 min)  elapsed 9.3 min, eta 59 min
+  [67/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31010: 0.03 (3.1 min)  elapsed 9.5 min, eta 58 min
+  [68/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31011: 0.40 (0.8 min)  elapsed 9.5 min, eta 57 min
+  [69/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31009: 0.00 (3.9 min)  elapsed 9.5 min, eta 57 min
+  [70/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31009: 0.10 (3.7 min)  elapsed 10.0 min, eta 59 min
+  [71/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31012: 0.40 (1.2 min)  elapsed 10.0 min, eta 58 min
+  [72/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31012: 0.40 (1.1 min)  elapsed 10.1 min, eta 57 min
+  [73/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31013: 0.23 (0.8 min)  elapsed 10.1 min, eta 56 min
+  [74/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31010: 0.00 (3.9 min)  elapsed 10.3 min, eta 57 min
+  [75/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31013: 0.37 (0.9 min)  elapsed 10.3 min, eta 56 min
+  [76/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31013: 0.23 (0.8 min)  elapsed 10.4 min, eta 55 min
+  [77/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31013: 0.37 (1.1 min)  elapsed 10.4 min, eta 54 min
+  [78/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31012: 0.53 (1.4 min)  elapsed 10.5 min, eta 54 min
+  [79/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31010: 0.13 (3.5 min)  elapsed 10.5 min, eta 53 min
+  [80/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31013: 0.27 (1.1 min)  elapsed 10.5 min, eta 53 min
+  [81/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31012: 0.47 (1.6 min)  elapsed 10.6 min, eta 52 min
+  [82/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31012: 0.43 (1.6 min)  elapsed 10.8 min, eta 52 min
+  [83/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31012: 0.37 (1.8 min)  elapsed 10.8 min, eta 52 min
+  [84/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31014: 0.57 (0.8 min)  elapsed 10.9 min, eta 51 min
+  [85/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31014: 0.57 (0.8 min)  elapsed 10.9 min, eta 51 min
+  [86/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31014: 0.40 (0.8 min)  elapsed 11.1 min, eta 51 min
+  [87/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31014: 0.43 (0.8 min)  elapsed 11.2 min, eta 50 min
+  [88/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31013: 0.27 (1.2 min)  elapsed 11.2 min, eta 50 min
+  [89/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31014: 0.47 (1.2 min)  elapsed 11.3 min, eta 50 min
+  [90/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31014: 0.33 (1.1 min)  elapsed 11.4 min, eta 49 min
+  [91/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31015: 0.57 (1.1 min)  elapsed 11.5 min, eta 49 min
+  [92/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31015: 0.47 (1.1 min)  elapsed 11.6 min, eta 49 min
+  [93/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31015: 0.23 (1.2 min)  elapsed 11.7 min, eta 49 min
+  [94/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31015: 0.70 (1.1 min)  elapsed 11.7 min, eta 48 min
+  [95/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31015: 0.57 (1.3 min)  elapsed 11.8 min, eta 48 min
+  [96/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31015: 0.57 (1.3 min)  elapsed 12.0 min, eta 48 min
+  [97/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31016: 0.00 (1.5 min)  elapsed 12.4 min, eta 49 min
+  [98/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31016: 0.00 (1.5 min)  elapsed 12.7 min, eta 49 min
+  [99/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31016: 0.00 (1.6 min)  elapsed 12.7 min, eta 49 min
+  [100/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31016: 0.17 (2.1 min)  elapsed 12.9 min, eta 49 min
+  [101/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31016: 0.10 (2.2 min)  elapsed 13.4 min, eta 50 min
+  [102/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31018: 0.07 (1.8 min)  elapsed 13.5 min, eta 50 min
+  [103/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31017: 0.20 (2.4 min)  elapsed 13.6 min, eta 50 min
+  [104/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31018: 0.23 (1.0 min)  elapsed 13.7 min, eta 50 min
+  [105/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31016: 0.20 (2.9 min)  elapsed 13.7 min, eta 49 min
+  [106/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31018: 0.60 (1.4 min)  elapsed 13.7 min, eta 48 min
+  [107/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31017: 0.07 (2.2 min)  elapsed 13.9 min, eta 48 min
+  [108/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31018: 0.30 (1.3 min)  elapsed 14.2 min, eta 49 min
+  [109/480] mech_e1 | ThreshAdapt epreset SNNv2 net0 seed31019: 0.30 (0.9 min)  elapsed 14.3 min, eta 49 min
+  [110/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31017: 0.70 (3.1 min)  elapsed 14.6 min, eta 49 min
+  [111/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31019: 0.43 (1.1 min)  elapsed 14.6 min, eta 49 min
+  [112/480] mech_e1 | ThreshAdapt epreset SNNv2 net1 seed31019: 0.43 (1.0 min)  elapsed 14.7 min, eta 48 min
+  [113/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31018: 0.63 (2.1 min)  elapsed 14.8 min, eta 48 min
+  [114/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31019: 0.40 (1.2 min)  elapsed 14.9 min, eta 48 min
+  [115/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net1 seed31017: 0.03 (3.3 min)  elapsed 14.9 min, eta 47 min
+  [116/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8000: 0.60 (1.1 min)  elapsed 15.0 min, eta 47 min
+  [117/480] mech_e1 | ThreshAdapt epreset SNNv2 net2 seed31019: 0.37 (1.3 min)  elapsed 15.1 min, eta 47 min
+  [118/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31017: 0.27 (3.8 min)  elapsed 15.2 min, eta 47 min
+  [119/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31017: 0.07 (3.5 min)  elapsed 15.3 min, eta 46 min
+  [120/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8000: 0.60 (1.0 min)  elapsed 15.3 min, eta 46 min
+  [121/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8000: 0.57 (1.3 min)  elapsed 15.5 min, eta 46 min
+  [122/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net0 seed31018: 0.17 (3.5 min)  elapsed 15.6 min, eta 46 min
+  [123/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8000: 0.53 (1.0 min)  elapsed 15.6 min, eta 45 min
+  [124/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8000: 0.57 (1.1 min)  elapsed 15.7 min, eta 45 min
+  [125/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8000: 0.43 (1.0 min)  elapsed 15.7 min, eta 45 min
+  [126/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8001: 0.53 (1.1 min)  elapsed 15.8 min, eta 44 min
+  [127/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8001: 0.47 (0.9 min)  elapsed 15.9 min, eta 44 min
+  [128/480] mech_e1 | ThreshAdapt shufneuron SNNv2 net2 seed31019: 0.47 (2.1 min)  elapsed 15.9 min, eta 44 min
+  [129/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8001: 0.50 (1.0 min)  elapsed 16.1 min, eta 44 min
+  [130/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8001: 0.57 (1.2 min)  elapsed 16.2 min, eta 44 min
+  [131/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8001: 0.47 (1.3 min)  elapsed 16.2 min, eta 43 min
+  [132/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8002: 0.37 (1.0 min)  elapsed 16.3 min, eta 43 min
+  [133/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8001: 0.50 (1.2 min)  elapsed 16.4 min, eta 43 min
+  [134/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8002: 0.33 (1.1 min)  elapsed 16.4 min, eta 42 min
+  [135/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8002: 0.40 (1.2 min)  elapsed 16.7 min, eta 43 min
+  [136/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8002: 0.37 (1.2 min)  elapsed 16.7 min, eta 42 min
+  [137/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8002: 0.47 (1.2 min)  elapsed 16.8 min, eta 42 min
+  [138/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8003: 0.63 (1.0 min)  elapsed 16.8 min, eta 42 min
+  [139/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8003: 0.63 (1.1 min)  elapsed 16.8 min, eta 41 min
+  [140/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8002: 0.40 (1.3 min)  elapsed 17.0 min, eta 41 min
+  [141/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8003: 0.63 (1.1 min)  elapsed 17.0 min, eta 41 min
+  [142/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8003: 0.53 (1.3 min)  elapsed 17.1 min, eta 41 min
+  [143/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8003: 0.57 (1.1 min)  elapsed 17.2 min, eta 40 min
+  [144/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8004: 0.73 (1.0 min)  elapsed 17.4 min, eta 41 min
+  [145/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8003: 0.60 (1.2 min)  elapsed 17.4 min, eta 40 min
+  [146/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8004: 0.73 (1.3 min)  elapsed 17.5 min, eta 40 min
+  [147/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8004: 0.67 (1.1 min)  elapsed 17.5 min, eta 40 min
+  [148/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8004: 0.50 (1.3 min)  elapsed 17.6 min, eta 40 min
+  [149/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8005: 0.60 (0.9 min)  elapsed 17.7 min, eta 39 min
+  [150/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8004: 0.57 (1.0 min)  elapsed 17.8 min, eta 39 min
+  [151/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8004: 0.67 (1.1 min)  elapsed 17.8 min, eta 39 min
+  [152/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8005: 0.67 (1.1 min)  elapsed 17.9 min, eta 39 min
+  [153/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8005: 0.57 (0.9 min)  elapsed 17.9 min, eta 38 min
+  [154/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8005: 0.60 (1.2 min)  elapsed 18.0 min, eta 38 min
+  [155/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8005: 0.57 (1.1 min)  elapsed 18.0 min, eta 38 min
+  [156/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8006: 0.53 (0.9 min)  elapsed 18.1 min, eta 38 min
+  [157/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8005: 0.63 (1.1 min)  elapsed 18.2 min, eta 38 min
+  [158/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8006: 0.63 (0.9 min)  elapsed 18.4 min, eta 37 min
+  [159/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8006: 0.60 (0.8 min)  elapsed 18.4 min, eta 37 min
+  [160/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8006: 0.57 (1.0 min)  elapsed 18.5 min, eta 37 min
+  [161/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8006: 0.53 (0.9 min)  elapsed 18.5 min, eta 37 min
+  [162/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8006: 0.53 (1.2 min)  elapsed 18.6 min, eta 37 min
+  [163/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8007: 0.53 (0.9 min)  elapsed 18.6 min, eta 36 min
+  [164/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8007: 0.50 (0.8 min)  elapsed 18.7 min, eta 36 min
+  [165/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8007: 0.43 (1.0 min)  elapsed 18.8 min, eta 36 min
+  [166/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8007: 0.47 (0.9 min)  elapsed 18.9 min, eta 36 min
+  [167/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8007: 0.47 (1.1 min)  elapsed 18.9 min, eta 35 min
+  [168/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8007: 0.40 (1.0 min)  elapsed 18.9 min, eta 35 min
+  [169/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8008: 0.53 (0.9 min)  elapsed 18.9 min, eta 35 min
+  [170/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8008: 0.43 (1.0 min)  elapsed 19.1 min, eta 35 min
+  [171/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8008: 0.37 (0.8 min)  elapsed 19.2 min, eta 35 min
+  [172/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8008: 0.53 (1.1 min)  elapsed 19.3 min, eta 35 min
+  [173/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8008: 0.57 (1.0 min)  elapsed 19.4 min, eta 34 min
+  [174/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8009: 0.43 (1.0 min)  elapsed 19.5 min, eta 34 min
+  [175/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8008: 0.53 (1.1 min)  elapsed 19.6 min, eta 34 min
+  [176/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8009: 0.53 (1.0 min)  elapsed 19.6 min, eta 34 min
+  [177/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8009: 0.63 (1.0 min)  elapsed 19.7 min, eta 34 min
+  [178/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8010: 0.37 (0.9 min)  elapsed 19.8 min, eta 34 min
+  [179/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8009: 0.53 (1.1 min)  elapsed 19.8 min, eta 33 min
+  [180/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8009: 0.53 (0.9 min)  elapsed 19.8 min, eta 33 min
+  [181/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8010: 0.60 (0.9 min)  elapsed 19.8 min, eta 33 min
+  [182/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8010: 0.60 (1.0 min)  elapsed 19.8 min, eta 32 min
+  [183/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8009: 0.43 (1.0 min)  elapsed 19.9 min, eta 32 min
+  [184/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8010: 0.50 (0.9 min)  elapsed 20.0 min, eta 32 min
+  [185/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8010: 0.53 (0.9 min)  elapsed 20.1 min, eta 32 min
+  [186/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8010: 0.53 (1.0 min)  elapsed 20.3 min, eta 32 min
+  [187/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8011: 0.53 (1.1 min)  elapsed 20.5 min, eta 32 min
+  [188/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8011: 0.53 (1.0 min)  elapsed 20.6 min, eta 32 min
+  [189/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8012: 0.57 (0.9 min)  elapsed 20.6 min, eta 32 min
+  [190/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8011: 0.40 (1.2 min)  elapsed 20.7 min, eta 32 min
+  [191/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8011: 0.53 (1.0 min)  elapsed 20.7 min, eta 31 min
+  [192/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8011: 0.47 (1.1 min)  elapsed 20.7 min, eta 31 min
+  [193/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8012: 0.53 (1.0 min)  elapsed 20.8 min, eta 31 min
+  [194/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8012: 0.53 (1.0 min)  elapsed 20.8 min, eta 31 min
+  [195/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8011: 0.47 (1.1 min)  elapsed 20.9 min, eta 31 min
+  [196/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8012: 0.43 (1.2 min)  elapsed 20.9 min, eta 30 min
+  [197/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8013: 0.73 (0.9 min)  elapsed 21.0 min, eta 30 min
+  [198/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8012: 0.70 (1.2 min)  elapsed 21.0 min, eta 30 min
+  [199/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8012: 0.43 (1.1 min)  elapsed 21.2 min, eta 30 min
+  [200/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8013: 0.70 (1.0 min)  elapsed 21.3 min, eta 30 min
+  [201/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8013: 0.73 (1.0 min)  elapsed 21.5 min, eta 30 min
+  [202/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8013: 0.70 (0.9 min)  elapsed 21.6 min, eta 30 min
+  [203/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8013: 0.60 (1.0 min)  elapsed 21.6 min, eta 29 min
+  [204/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8013: 0.63 (0.9 min)  elapsed 21.6 min, eta 29 min
+  [205/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8014: 0.53 (0.9 min)  elapsed 21.7 min, eta 29 min
+  [206/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8014: 0.43 (0.8 min)  elapsed 21.8 min, eta 29 min
+  [207/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8014: 0.63 (1.1 min)  elapsed 21.8 min, eta 29 min
+  [208/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8014: 0.43 (1.1 min)  elapsed 21.9 min, eta 29 min
+  [209/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8014: 0.57 (1.0 min)  elapsed 21.9 min, eta 28 min
+  [210/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8014: 0.53 (1.1 min)  elapsed 21.9 min, eta 28 min
+  [211/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8015: 0.60 (1.0 min)  elapsed 22.0 min, eta 28 min
+  [212/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8015: 0.60 (1.0 min)  elapsed 22.1 min, eta 28 min
+  [213/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8015: 0.63 (1.0 min)  elapsed 22.2 min, eta 28 min
+  [214/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8015: 0.53 (1.0 min)  elapsed 22.3 min, eta 28 min
+  [215/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8015: 0.50 (1.0 min)  elapsed 22.4 min, eta 28 min
+  [216/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8015: 0.57 (1.0 min)  elapsed 22.5 min, eta 28 min
+  [217/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8016: 0.47 (1.0 min)  elapsed 22.6 min, eta 27 min
+  [218/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8016: 0.43 (1.1 min)  elapsed 22.8 min, eta 27 min
+  [219/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8016: 0.47 (1.1 min)  elapsed 22.9 min, eta 27 min
+  [220/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8016: 0.53 (1.1 min)  elapsed 22.9 min, eta 27 min
+  [221/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8017: 0.57 (1.0 min)  elapsed 22.9 min, eta 27 min
+  [222/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8016: 0.53 (1.4 min)  elapsed 22.9 min, eta 27 min
+  [223/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8017: 0.57 (1.1 min)  elapsed 23.0 min, eta 27 min
+  [224/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8017: 0.63 (1.0 min)  elapsed 23.0 min, eta 26 min
+  [225/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8016: 0.47 (1.2 min)  elapsed 23.0 min, eta 26 min
+  [226/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8017: 0.60 (1.0 min)  elapsed 23.0 min, eta 26 min
+  [227/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8017: 0.57 (1.0 min)  elapsed 23.2 min, eta 26 min
+  [228/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8017: 0.53 (1.1 min)  elapsed 23.3 min, eta 26 min
+  [229/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8018: 0.57 (1.0 min)  elapsed 23.4 min, eta 26 min
+  [230/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8018: 0.67 (1.2 min)  elapsed 23.7 min, eta 26 min
+  [231/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8019: 0.43 (0.9 min)  elapsed 23.9 min, eta 26 min
+  [232/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8019: 0.43 (0.9 min)  elapsed 23.9 min, eta 26 min
+  [233/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8018: 0.67 (1.1 min)  elapsed 23.9 min, eta 25 min
+  [234/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8018: 0.60 (1.4 min)  elapsed 24.0 min, eta 25 min
+  [235/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8018: 0.67 (1.2 min)  elapsed 24.0 min, eta 25 min
+  [236/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8019: 0.57 (1.0 min)  elapsed 24.0 min, eta 25 min
+  [237/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8019: 0.37 (1.1 min)  elapsed 24.0 min, eta 25 min
+  [238/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8019: 0.53 (1.1 min)  elapsed 24.1 min, eta 24 min
+  [239/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8018: 0.60 (1.2 min)  elapsed 24.1 min, eta 24 min
+  [240/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8019: 0.53 (1.3 min)  elapsed 24.3 min, eta 24 min
+  [241/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8020: 0.47 (1.1 min)  elapsed 24.4 min, eta 24 min
+  [242/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8020: 0.70 (1.3 min)  elapsed 24.5 min, eta 24 min
+  [243/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8020: 0.53 (1.1 min)  elapsed 24.6 min, eta 24 min
+  [244/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8020: 0.53 (1.2 min)  elapsed 24.9 min, eta 24 min
+  [245/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8020: 0.50 (1.1 min)  elapsed 25.0 min, eta 24 min
+  [246/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8021: 0.43 (1.1 min)  elapsed 25.1 min, eta 24 min
+  [247/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8021: 0.53 (1.1 min)  elapsed 25.1 min, eta 24 min
+  [248/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8022: 0.47 (1.0 min)  elapsed 25.1 min, eta 23 min
+  [249/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8021: 0.40 (1.1 min)  elapsed 25.1 min, eta 23 min
+  [250/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8021: 0.40 (1.1 min)  elapsed 25.1 min, eta 23 min
+  [251/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8020: 0.57 (1.2 min)  elapsed 25.2 min, eta 23 min
+  [252/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8021: 0.37 (1.2 min)  elapsed 25.2 min, eta 23 min
+  [253/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8021: 0.37 (1.2 min)  elapsed 25.3 min, eta 23 min
+  [254/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8022: 0.37 (1.2 min)  elapsed 25.5 min, eta 23 min
+  [255/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8022: 0.57 (1.2 min)  elapsed 25.6 min, eta 23 min
+  [256/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8022: 0.47 (1.1 min)  elapsed 25.6 min, eta 22 min
+  [257/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8022: 0.57 (1.2 min)  elapsed 25.8 min, eta 22 min
+  [258/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8022: 0.40 (1.1 min)  elapsed 26.0 min, eta 22 min
+  [259/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8023: 0.47 (1.0 min)  elapsed 26.0 min, eta 22 min
+  [260/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8023: 0.50 (1.0 min)  elapsed 26.0 min, eta 22 min
+  [261/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8023: 0.47 (1.0 min)  elapsed 26.1 min, eta 22 min
+  [262/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8023: 0.50 (1.0 min)  elapsed 26.2 min, eta 22 min
+  [263/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8023: 0.47 (1.2 min)  elapsed 26.2 min, eta 22 min
+  [264/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8024: 0.60 (1.2 min)  elapsed 26.4 min, eta 22 min
+  [265/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8024: 0.50 (1.2 min)  elapsed 26.4 min, eta 21 min
+  [266/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8023: 0.40 (1.3 min)  elapsed 26.4 min, eta 21 min
+  [267/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8024: 0.57 (1.3 min)  elapsed 26.5 min, eta 21 min
+  [268/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8024: 0.60 (1.1 min)  elapsed 26.7 min, eta 21 min
+  [269/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8024: 0.53 (1.3 min)  elapsed 26.9 min, eta 21 min
+  [270/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8024: 0.60 (1.4 min)  elapsed 26.9 min, eta 21 min
+  [271/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8025: 0.60 (1.1 min)  elapsed 26.9 min, eta 21 min
+  [272/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8025: 0.50 (1.0 min)  elapsed 27.0 min, eta 21 min
+  [273/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8025: 0.53 (1.1 min)  elapsed 27.2 min, eta 21 min
+  [274/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8025: 0.60 (1.1 min)  elapsed 27.3 min, eta 21 min
+  [275/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8026: 0.43 (1.0 min)  elapsed 27.3 min, eta 20 min
+  [276/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8025: 0.60 (1.2 min)  elapsed 27.3 min, eta 20 min
+  [277/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8025: 0.50 (1.3 min)  elapsed 27.3 min, eta 20 min
+  [278/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8026: 0.43 (1.1 min)  elapsed 27.5 min, eta 20 min
+  [279/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8026: 0.33 (1.1 min)  elapsed 27.5 min, eta 20 min
+  [280/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8026: 0.50 (1.0 min)  elapsed 27.6 min, eta 20 min
+  [281/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8026: 0.47 (1.1 min)  elapsed 27.6 min, eta 20 min
+  [282/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8026: 0.40 (1.0 min)  elapsed 27.7 min, eta 19 min
+  [283/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8027: 0.57 (0.9 min)  elapsed 27.9 min, eta 19 min
+  [284/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8027: 0.40 (1.1 min)  elapsed 27.9 min, eta 19 min
+  [285/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8027: 0.47 (1.1 min)  elapsed 28.0 min, eta 19 min
+  [286/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8027: 0.53 (1.0 min)  elapsed 28.1 min, eta 19 min
+  [287/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8028: 0.37 (1.0 min)  elapsed 28.3 min, eta 19 min
+  [288/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8027: 0.60 (1.1 min)  elapsed 28.3 min, eta 19 min
+  [289/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8028: 0.43 (1.1 min)  elapsed 28.4 min, eta 19 min
+  [290/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8028: 0.37 (0.9 min)  elapsed 28.4 min, eta 19 min
+  [291/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8027: 0.60 (1.2 min)  elapsed 28.4 min, eta 18 min
+  [292/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8028: 0.37 (1.2 min)  elapsed 28.5 min, eta 18 min
+  [293/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8028: 0.40 (1.0 min)  elapsed 28.5 min, eta 18 min
+  [294/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8029: 0.50 (1.0 min)  elapsed 28.6 min, eta 18 min
+  [295/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8028: 0.43 (1.1 min)  elapsed 28.7 min, eta 18 min
+  [296/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8029: 0.47 (0.8 min)  elapsed 28.8 min, eta 18 min
+  [297/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8029: 0.50 (1.0 min)  elapsed 28.8 min, eta 18 min
+  [298/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8029: 0.53 (0.9 min)  elapsed 28.9 min, eta 18 min
+  [299/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8029: 0.43 (1.2 min)  elapsed 28.9 min, eta 17 min
+  [300/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8029: 0.50 (1.0 min)  elapsed 29.0 min, eta 17 min
+  [301/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8030: 0.50 (1.0 min)  elapsed 29.4 min, eta 17 min
+  [302/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8030: 0.57 (1.1 min)  elapsed 29.5 min, eta 17 min
+  [303/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8030: 0.57 (1.1 min)  elapsed 29.6 min, eta 17 min
+  [304/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8030: 0.53 (1.2 min)  elapsed 29.6 min, eta 17 min
+  [305/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8031: 0.60 (1.1 min)  elapsed 29.6 min, eta 17 min
+  [306/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8030: 0.60 (1.2 min)  elapsed 29.6 min, eta 17 min
+  [307/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8030: 0.53 (1.3 min)  elapsed 29.6 min, eta 17 min
+  [308/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8031: 0.50 (1.1 min)  elapsed 29.8 min, eta 17 min
+  [309/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8031: 0.57 (1.3 min)  elapsed 29.8 min, eta 17 min
+  [310/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8032: 0.40 (1.0 min)  elapsed 29.8 min, eta 16 min
+  [311/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8031: 0.50 (1.1 min)  elapsed 29.9 min, eta 16 min
+  [312/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8031: 0.67 (1.1 min)  elapsed 30.0 min, eta 16 min
+  [313/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8031: 0.60 (1.3 min)  elapsed 30.0 min, eta 16 min
+  [314/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8032: 0.37 (1.1 min)  elapsed 30.1 min, eta 16 min
+  [315/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8032: 0.33 (0.8 min)  elapsed 30.2 min, eta 16 min
+  [316/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8032: 0.33 (1.0 min)  elapsed 30.5 min, eta 16 min
+  [317/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8032: 0.33 (1.0 min)  elapsed 30.6 min, eta 16 min
+  [318/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8032: 0.40 (1.1 min)  elapsed 30.6 min, eta 16 min
+  [319/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8033: 0.50 (1.0 min)  elapsed 30.6 min, eta 15 min
+  [320/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8033: 0.33 (1.0 min)  elapsed 30.6 min, eta 15 min
+  [321/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8033: 0.47 (1.1 min)  elapsed 30.7 min, eta 15 min
+  [322/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8033: 0.43 (1.0 min)  elapsed 30.8 min, eta 15 min
+  [323/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8033: 0.47 (1.1 min)  elapsed 30.9 min, eta 15 min
+  [324/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8034: 0.50 (1.1 min)  elapsed 31.0 min, eta 15 min
+  [325/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8033: 0.30 (1.2 min)  elapsed 31.0 min, eta 15 min
+  [326/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8034: 0.43 (1.1 min)  elapsed 31.0 min, eta 15 min
+  [327/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8034: 0.50 (1.0 min)  elapsed 31.0 min, eta 15 min
+  [328/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8034: 0.47 (1.2 min)  elapsed 31.4 min, eta 15 min
+  [329/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8034: 0.63 (1.2 min)  elapsed 31.4 min, eta 14 min
+  [330/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8035: 0.53 (0.9 min)  elapsed 31.5 min, eta 14 min
+  [331/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8035: 0.60 (1.0 min)  elapsed 31.6 min, eta 14 min
+  [332/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8035: 0.50 (1.0 min)  elapsed 31.6 min, eta 14 min
+  [333/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8035: 0.57 (0.9 min)  elapsed 31.6 min, eta 14 min
+  [334/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8034: 0.43 (1.1 min)  elapsed 31.6 min, eta 14 min
+  [335/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8035: 0.53 (1.0 min)  elapsed 31.7 min, eta 14 min
+  [336/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8036: 0.57 (0.9 min)  elapsed 31.9 min, eta 14 min
+  [337/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8035: 0.60 (1.1 min)  elapsed 31.9 min, eta 14 min
+  [338/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8036: 0.43 (1.1 min)  elapsed 32.0 min, eta 13 min
+  [339/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8036: 0.50 (1.1 min)  elapsed 32.1 min, eta 13 min
+  [340/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8036: 0.60 (1.1 min)  elapsed 32.1 min, eta 13 min
+  [341/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8036: 0.57 (1.2 min)  elapsed 32.2 min, eta 13 min
+  [342/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8037: 0.50 (0.9 min)  elapsed 32.5 min, eta 13 min
+  [343/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8036: 0.53 (1.2 min)  elapsed 32.6 min, eta 13 min
+  [344/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8037: 0.53 (1.2 min)  elapsed 32.6 min, eta 13 min
+  [345/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8037: 0.53 (1.1 min)  elapsed 32.7 min, eta 13 min
+  [346/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8038: 0.57 (1.1 min)  elapsed 32.7 min, eta 13 min
+  [347/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8037: 0.50 (1.1 min)  elapsed 32.7 min, eta 13 min
+  [348/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8037: 0.60 (1.3 min)  elapsed 32.8 min, eta 12 min
+  [349/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8037: 0.57 (1.2 min)  elapsed 32.8 min, eta 12 min
+  [350/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8038: 0.37 (1.0 min)  elapsed 32.9 min, eta 12 min
+  [351/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8038: 0.37 (1.0 min)  elapsed 33.0 min, eta 12 min
+  [352/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8038: 0.50 (1.1 min)  elapsed 33.0 min, eta 12 min
+  [353/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8038: 0.47 (1.0 min)  elapsed 33.1 min, eta 12 min
+  [354/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net0 seed8039: 0.67 (0.9 min)  elapsed 33.1 min, eta 12 min
+  [355/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8038: 0.47 (1.0 min)  elapsed 33.1 min, eta 12 min
+  [356/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net1 seed8039: 0.60 (0.8 min)  elapsed 33.4 min, eta 12 min
+  [357/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net0 seed8039: 0.60 (1.0 min)  elapsed 33.4 min, eta 12 min
+  [358/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net1 seed8039: 0.57 (0.9 min)  elapsed 33.5 min, eta 11 min
+  [359/480] none | Frozen SNNv2 net0 seed8000: 0.87 (0.8 min)  elapsed 33.5 min, eta 11 min
+  [360/480] mech_cmd_latency | ThreshAdapt epreset SNNv2 net2 seed8039: 0.53 (0.9 min)  elapsed 33.6 min, eta 11 min
+  [361/480] none | ThreshAdapt SNNv2 net0 seed8000: 0.93 (0.8 min)  elapsed 33.6 min, eta 11 min
+  [362/480] none | Frozen SNNv2 net1 seed8000: 0.83 (0.8 min)  elapsed 33.6 min, eta 11 min
+  [363/480] mech_cmd_latency | ThreshAdapt shufneuron SNNv2 net2 seed8039: 0.63 (0.9 min)  elapsed 33.7 min, eta 11 min
+  [364/480] none | Frozen SNNv2 net2 seed8000: 0.90 (0.8 min)  elapsed 33.8 min, eta 11 min
+  [365/480] none | ThreshAdapt SNNv2 net1 seed8000: 0.87 (0.9 min)  elapsed 33.8 min, eta 11 min
+  [366/480] none | ThreshAdapt SNNv2 net2 seed8000: 0.87 (0.8 min)  elapsed 33.8 min, eta 11 min
+  [367/480] none | Frozen SNNv2 net0 seed8001: 0.77 (0.8 min)  elapsed 33.8 min, eta 10 min
+  [368/480] none | Frozen SNNv2 net1 seed8001: 0.77 (0.8 min)  elapsed 33.9 min, eta 10 min
+  [369/480] none | ThreshAdapt SNNv2 net0 seed8001: 0.83 (0.8 min)  elapsed 33.9 min, eta 10 min
+  [370/480] none | Frozen SNNv2 net2 seed8001: 0.80 (0.8 min)  elapsed 34.2 min, eta 10 min
+  [371/480] none | Frozen SNNv2 net0 seed8002: 0.63 (0.8 min)  elapsed 34.3 min, eta 10 min
+  [372/480] none | ThreshAdapt SNNv2 net2 seed8001: 0.77 (0.8 min)  elapsed 34.3 min, eta 10 min
+  [373/480] none | ThreshAdapt SNNv2 net1 seed8001: 0.83 (0.9 min)  elapsed 34.3 min, eta 10 min
+  [374/480] none | Frozen SNNv2 net1 seed8002: 0.70 (0.8 min)  elapsed 34.4 min, eta 10 min
+  [375/480] none | ThreshAdapt SNNv2 net1 seed8002: 0.57 (0.8 min)  elapsed 34.4 min, eta 10 min
+  [376/480] none | ThreshAdapt SNNv2 net0 seed8002: 0.73 (0.9 min)  elapsed 34.4 min, eta 10 min
+  [377/480] none | Frozen SNNv2 net2 seed8002: 0.73 (0.8 min)  elapsed 34.5 min, eta 9 min
+  [378/480] none | Frozen SNNv2 net1 seed8003: 0.77 (0.7 min)  elapsed 34.5 min, eta 9 min
+  [379/480] none | Frozen SNNv2 net0 seed8003: 0.80 (0.8 min)  elapsed 34.6 min, eta 9 min
+  [380/480] none | ThreshAdapt SNNv2 net2 seed8002: 0.67 (0.8 min)  elapsed 34.6 min, eta 9 min
+  [381/480] none | ThreshAdapt SNNv2 net0 seed8003: 0.83 (0.8 min)  elapsed 34.6 min, eta 9 min
+  [382/480] none | ThreshAdapt SNNv2 net1 seed8003: 0.83 (0.8 min)  elapsed 34.7 min, eta 9 min
+  [383/480] none | Frozen SNNv2 net2 seed8003: 0.83 (0.8 min)  elapsed 34.7 min, eta 9 min
+  [384/480] none | ThreshAdapt SNNv2 net2 seed8003: 0.80 (0.8 min)  elapsed 35.0 min, eta 9 min
+  [385/480] none | Frozen SNNv2 net0 seed8004: 0.80 (0.8 min)  elapsed 35.0 min, eta 9 min
+  [386/480] none | Frozen SNNv2 net1 seed8004: 0.80 (0.7 min)  elapsed 35.1 min, eta 9 min
+  [387/480] none | ThreshAdapt SNNv2 net0 seed8004: 0.83 (0.8 min)  elapsed 35.1 min, eta 8 min
+  [388/480] none | ThreshAdapt SNNv2 net1 seed8004: 0.83 (0.8 min)  elapsed 35.2 min, eta 8 min
+  [389/480] none | Frozen SNNv2 net2 seed8004: 0.90 (0.7 min)  elapsed 35.2 min, eta 8 min
+  [390/480] none | Frozen SNNv2 net0 seed8005: 0.80 (0.7 min)  elapsed 35.2 min, eta 8 min
+  [391/480] none | ThreshAdapt SNNv2 net2 seed8004: 0.80 (0.8 min)  elapsed 35.2 min, eta 8 min
+  [392/480] none | ThreshAdapt SNNv2 net0 seed8005: 0.87 (0.8 min)  elapsed 35.4 min, eta 8 min
+  [393/480] none | Frozen SNNv2 net2 seed8005: 0.77 (0.7 min)  elapsed 35.4 min, eta 8 min
+  [394/480] none | Frozen SNNv2 net0 seed8006: 0.77 (0.7 min)  elapsed 35.4 min, eta 8 min
+  [395/480] none | Frozen SNNv2 net1 seed8005: 0.73 (0.9 min)  elapsed 35.4 min, eta 8 min
+  [396/480] none | ThreshAdapt SNNv2 net1 seed8005: 0.77 (0.9 min)  elapsed 35.5 min, eta 8 min
+  [397/480] none | ThreshAdapt SNNv2 net2 seed8005: 0.77 (0.8 min)  elapsed 35.6 min, eta 7 min
+  [398/480] none | ThreshAdapt SNNv2 net0 seed8006: 0.77 (0.7 min)  elapsed 35.8 min, eta 7 min
+  [399/480] none | Frozen SNNv2 net1 seed8006: 0.93 (0.7 min)  elapsed 35.8 min, eta 7 min
+  [400/480] none | Frozen SNNv2 net2 seed8006: 0.87 (0.7 min)  elapsed 35.8 min, eta 7 min
+  [401/480] none | ThreshAdapt SNNv2 net1 seed8006: 0.83 (0.8 min)  elapsed 35.9 min, eta 7 min
+  [402/480] none | ThreshAdapt SNNv2 net2 seed8006: 0.80 (0.8 min)  elapsed 35.9 min, eta 7 min
+  [403/480] none | Frozen SNNv2 net0 seed8007: 0.80 (0.8 min)  elapsed 35.9 min, eta 7 min
+  [404/480] none | Frozen SNNv2 net1 seed8007: 0.83 (0.7 min)  elapsed 35.9 min, eta 7 min
+  [405/480] none | ThreshAdapt SNNv2 net0 seed8007: 0.80 (0.8 min)  elapsed 36.0 min, eta 7 min
+  [406/480] none | Frozen SNNv2 net2 seed8007: 0.83 (0.7 min)  elapsed 36.1 min, eta 7 min
+  [407/480] none | ThreshAdapt SNNv2 net2 seed8007: 0.83 (0.8 min)  elapsed 36.2 min, eta 6 min
+  [408/480] none | ThreshAdapt SNNv2 net1 seed8007: 0.80 (0.8 min)  elapsed 36.2 min, eta 6 min
+  [409/480] none | Frozen SNNv2 net0 seed8008: 0.80 (0.8 min)  elapsed 36.2 min, eta 6 min
+  [410/480] none | Frozen SNNv2 net1 seed8008: 0.77 (0.7 min)  elapsed 36.3 min, eta 6 min
+  [411/480] none | ThreshAdapt SNNv2 net0 seed8008: 0.77 (0.8 min)  elapsed 36.3 min, eta 6 min
+  [412/480] none | Frozen SNNv2 net2 seed8008: 0.70 (0.7 min)  elapsed 36.5 min, eta 6 min
+  [413/480] none | ThreshAdapt SNNv2 net1 seed8008: 0.73 (0.8 min)  elapsed 36.5 min, eta 6 min
+  [414/480] none | ThreshAdapt SNNv2 net2 seed8008: 0.77 (0.8 min)  elapsed 36.6 min, eta 6 min
+  [415/480] none | Frozen SNNv2 net0 seed8009: 0.80 (0.7 min)  elapsed 36.6 min, eta 6 min
+  [416/480] none | ThreshAdapt SNNv2 net0 seed8009: 0.83 (0.8 min)  elapsed 36.7 min, eta 6 min
+  [417/480] none | Frozen SNNv2 net1 seed8009: 0.80 (0.8 min)  elapsed 36.7 min, eta 6 min
+  [418/480] none | Frozen SNNv2 net2 seed8009: 0.87 (0.7 min)  elapsed 36.7 min, eta 5 min
+  [419/480] none | ThreshAdapt SNNv2 net1 seed8009: 0.90 (0.8 min)  elapsed 36.7 min, eta 5 min
+  [420/480] none | ThreshAdapt SNNv2 net2 seed8009: 0.90 (0.7 min)  elapsed 36.9 min, eta 5 min
+  [421/480] none | Frozen SNNv2 net1 seed8010: 0.70 (0.7 min)  elapsed 36.9 min, eta 5 min
+  [422/480] none | ThreshAdapt SNNv2 net0 seed8010: 0.73 (0.7 min)  elapsed 36.9 min, eta 5 min
+  [423/480] none | Frozen SNNv2 net0 seed8010: 0.77 (0.7 min)  elapsed 36.9 min, eta 5 min
+  [424/480] none | Frozen SNNv2 net2 seed8010: 0.63 (0.6 min)  elapsed 36.9 min, eta 5 min
+  [425/480] none | ThreshAdapt SNNv2 net1 seed8010: 0.70 (0.7 min)  elapsed 37.0 min, eta 5 min
+  [426/480] none | ThreshAdapt SNNv2 net2 seed8010: 0.63 (0.7 min)  elapsed 37.2 min, eta 5 min
+  [427/480] none | Frozen SNNv2 net0 seed8011: 0.80 (0.7 min)  elapsed 37.3 min, eta 5 min
+  [428/480] none | Frozen SNNv2 net1 seed8011: 0.80 (0.7 min)  elapsed 37.3 min, eta 5 min
+  [429/480] none | Frozen SNNv2 net2 seed8011: 0.80 (0.7 min)  elapsed 37.4 min, eta 4 min
+  [430/480] none | ThreshAdapt SNNv2 net0 seed8011: 0.90 (0.8 min)  elapsed 37.4 min, eta 4 min
+  [431/480] none | Frozen SNNv2 net0 seed8012: 0.83 (0.7 min)  elapsed 37.5 min, eta 4 min
+  [432/480] none | ThreshAdapt SNNv2 net2 seed8011: 0.90 (0.8 min)  elapsed 37.5 min, eta 4 min
+  [433/480] none | ThreshAdapt SNNv2 net1 seed8011: 0.87 (0.8 min)  elapsed 37.5 min, eta 4 min
+  [434/480] none | ThreshAdapt SNNv2 net0 seed8012: 0.83 (0.8 min)  elapsed 37.7 min, eta 4 min
+  [435/480] none | Frozen SNNv2 net2 seed8012: 0.87 (0.8 min)  elapsed 37.7 min, eta 4 min
+  [436/480] none | Frozen SNNv2 net1 seed8012: 0.87 (0.8 min)  elapsed 37.7 min, eta 4 min
+  [437/480] none | Frozen SNNv2 net0 seed8013: 0.83 (0.7 min)  elapsed 37.7 min, eta 4 min
+  [438/480] none | ThreshAdapt SNNv2 net2 seed8012: 0.90 (0.8 min)  elapsed 37.7 min, eta 4 min
+  [439/480] none | ThreshAdapt SNNv2 net1 seed8012: 0.90 (0.9 min)  elapsed 37.8 min, eta 4 min
+  [440/480] none | Frozen SNNv2 net1 seed8013: 0.87 (0.7 min)  elapsed 38.0 min, eta 3 min
+  [441/480] none | ThreshAdapt SNNv2 net0 seed8013: 0.87 (0.8 min)  elapsed 38.0 min, eta 3 min
+  [442/480] none | Frozen SNNv2 net2 seed8013: 0.83 (0.7 min)  elapsed 38.1 min, eta 3 min
+  [443/480] none | ThreshAdapt SNNv2 net1 seed8013: 0.90 (0.8 min)  elapsed 38.1 min, eta 3 min
+  [444/480] none | ThreshAdapt SNNv2 net2 seed8013: 0.83 (0.8 min)  elapsed 38.2 min, eta 3 min
+  [445/480] none | Frozen SNNv2 net0 seed8014: 0.83 (0.8 min)  elapsed 38.3 min, eta 3 min
+  [446/480] none | Frozen SNNv2 net1 seed8014: 0.80 (0.7 min)  elapsed 38.3 min, eta 3 min
+  [447/480] none | ThreshAdapt SNNv2 net0 seed8014: 0.83 (0.8 min)  elapsed 38.3 min, eta 3 min
+  [448/480] none | Frozen SNNv2 net2 seed8014: 0.90 (0.7 min)  elapsed 38.4 min, eta 3 min
+  [449/480] none | ThreshAdapt SNNv2 net2 seed8014: 0.77 (0.8 min)  elapsed 38.4 min, eta 3 min
+  [450/480] none | ThreshAdapt SNNv2 net1 seed8014: 0.80 (0.8 min)  elapsed 38.4 min, eta 3 min
+  [451/480] none | Frozen SNNv2 net0 seed8015: 0.90 (0.8 min)  elapsed 38.5 min, eta 2 min
+  [452/480] none | Frozen SNNv2 net1 seed8015: 0.90 (0.8 min)  elapsed 38.5 min, eta 2 min
+  [453/480] none | ThreshAdapt SNNv2 net0 seed8015: 0.90 (0.9 min)  elapsed 38.6 min, eta 2 min
+  [454/480] none | Frozen SNNv2 net2 seed8015: 0.90 (0.7 min)  elapsed 38.8 min, eta 2 min
+  [455/480] none | ThreshAdapt SNNv2 net1 seed8015: 0.93 (0.8 min)  elapsed 38.8 min, eta 2 min
+  [456/480] none | Frozen SNNv2 net0 seed8016: 0.83 (0.8 min)  elapsed 38.9 min, eta 2 min
+  [457/480] none | Frozen SNNv2 net1 seed8016: 0.70 (0.7 min)  elapsed 38.9 min, eta 2 min
+  [458/480] none | ThreshAdapt SNNv2 net2 seed8015: 0.90 (0.8 min)  elapsed 38.9 min, eta 2 min
+  [459/480] none | ThreshAdapt SNNv2 net0 seed8016: 0.77 (0.8 min)  elapsed 39.0 min, eta 2 min
+  [460/480] none | Frozen SNNv2 net2 seed8016: 0.67 (0.7 min)  elapsed 39.0 min, eta 2 min
+  [461/480] none | ThreshAdapt SNNv2 net1 seed8016: 0.77 (0.8 min)  elapsed 39.1 min, eta 2 min
+  [462/480] none | Frozen SNNv2 net0 seed8017: 0.83 (0.7 min)  elapsed 39.1 min, eta 2 min
+  [463/480] none | ThreshAdapt SNNv2 net2 seed8016: 0.80 (0.8 min)  elapsed 39.2 min, eta 1 min
+  [464/480] none | ThreshAdapt SNNv2 net0 seed8017: 0.83 (0.8 min)  elapsed 39.2 min, eta 1 min
+  [465/480] none | Frozen SNNv2 net1 seed8017: 0.90 (0.7 min)  elapsed 39.2 min, eta 1 min
+  [466/480] none | ThreshAdapt SNNv2 net1 seed8017: 0.80 (0.8 min)  elapsed 39.3 min, eta 1 min
+  [467/480] none | Frozen SNNv2 net2 seed8017: 0.90 (0.8 min)  elapsed 39.4 min, eta 1 min
+  [468/480] none | ThreshAdapt SNNv2 net2 seed8017: 0.83 (0.7 min)  elapsed 39.5 min, eta 1 min
+  [469/480] none | Frozen SNNv2 net0 seed8018: 0.77 (0.7 min)  elapsed 39.5 min, eta 1 min
+  [470/480] none | Frozen SNNv2 net1 seed8018: 0.73 (0.7 min)  elapsed 39.7 min, eta 1 min
+  [471/480] none | Frozen SNNv2 net2 seed8018: 0.83 (0.7 min)  elapsed 39.7 min, eta 1 min
+  [472/480] none | Frozen SNNv2 net0 seed8019: 0.70 (0.6 min)  elapsed 39.7 min, eta 1 min
+  [473/480] none | ThreshAdapt SNNv2 net0 seed8018: 0.93 (0.8 min)  elapsed 39.7 min, eta 1 min
+  [474/480] none | ThreshAdapt SNNv2 net2 seed8018: 0.83 (0.7 min)  elapsed 39.7 min, eta 1 min
+  [475/480] none | ThreshAdapt SNNv2 net1 seed8018: 0.87 (0.8 min)  elapsed 39.8 min, eta 0 min
+  [476/480] none | Frozen SNNv2 net1 seed8019: 0.77 (0.6 min)  elapsed 39.8 min, eta 0 min
+  [477/480] none | ThreshAdapt SNNv2 net0 seed8019: 0.83 (0.6 min)  elapsed 39.8 min, eta 0 min
+  [478/480] none | ThreshAdapt SNNv2 net1 seed8019: 0.83 (0.6 min)  elapsed 39.8 min, eta 0 min
+  [479/480] none | Frozen SNNv2 net2 seed8019: 0.83 (0.6 min)  elapsed 39.8 min, eta 0 min
+  [480/480] none | ThreshAdapt SNNv2 net2 seed8019: 0.83 (0.5 min)  elapsed 39.8 min, eta 0 min
+done in 39.8 min

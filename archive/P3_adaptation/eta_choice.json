@@ -1,0 +1,569 @@
+{
+ "status": "FROZEN before any evaluation episode: the same parameters for E1, E2 (steer_bias, cmd_latency), E3 (lidar_yaw), the no-shift pair and the mechanism controls",
+ "screening_units": {
+  "calib_trap": {
+   "layouts_net": [
+    [
+     12,
+     0
+    ],
+    [
+     119,
+     0
+    ],
+    [
+     122,
+     0
+    ],
+    [
+     128,
+     0
+    ],
+    [
+     118,
+     1
+    ],
+    [
+     80,
+     1
+    ],
+    [
+     39,
+     1
+    ],
+    [
+     82,
+     1
+    ],
+    [
+     123,
+     2
+    ],
+    [
+     124,
+     2
+    ],
+    [
+     55,
+     2
+    ],
+    [
+     102,
+     2
+    ]
+   ],
+   "unit_seeds": [
+    60000,
+    60011
+   ],
+   "env_seeds": "seed*100+ep (6,000,000-6,001,129)",
+   "note": "12 trap candidates NOT in E1_LAYOUTS, no signature duplicate of an E1 layout; one net per layout, 4 per net"
+  },
+  "calib_none": {
+   "nets": [
+    0,
+    1,
+    2
+   ],
+   "unit_seeds": [
+    50000,
+    50001,
+    50002,
+    50003
+   ],
+   "env_seeds": "seed*100+ep (5,000,000-5,000,329)"
+  },
+  "episodes_per_unit": 30
+ },
+ "grids": {
+  "Frozen SNNv2": {},
+  "e-prop SNNv2@P1": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 0.005,
+    "-1": 0.005
+   }
+  },
+  "e-prop SNNv2@t1": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 0.07719,
+    "-1": 0.002694
+   }
+  },
+  "e-prop SNNv2@t2": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 1.192,
+    "-1": 0.001451
+   }
+  },
+  "e-prop SNNv2@matched": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 18.4,
+    "-1": 0.000782
+   }
+  },
+  "R-STDP SNNv2@0.0005": {
+   "eta": 0.0005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "R-STDP SNNv2@0.005": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "R-STDP SNNv2@0.05": {
+   "eta": 0.05,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "R-STDP SNNv2@0.5": {
+   "eta": 0.5,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "ThreshAdapt SNNv2@2^-10": {
+   "eta": 0.0009765625
+  },
+  "ThreshAdapt SNNv2@2^-8": {
+   "eta": 0.00390625
+  },
+  "ThreshAdapt SNNv2@2^-6": {
+   "eta": 0.015625
+  },
+  "ThreshAdapt SNNv2@2^-4": {
+   "eta": 0.0625
+  }
+ },
+ "rule": [
+  "Stage A, per rule (e-prop, R-STDP, ThreshAdapt): exclude grid values whose calib_none success (pooled, 12 units x 30 eps) is more than 10 pts below Frozen on the same units ('destroys no-shift performance').",
+  "Among the remaining values pick the one with the highest pooled calib_trap success (12 units x 30 eps). Exact ties -> the smaller update (lower eta).",
+  "If every value is excluded the rule is 'unusable at any tested eta': it is run at its P1 value and flagged.",
+  "Stage B (e-prop, R-STDP only; the elastic anchor 0.005/decision erases weight changes within ~200 decisions = 8 s, which would preclude cross-episode memory by construction): at the stage-A eta, the anchor 0.0005 replaces 0.005 iff its calib_trap success is strictly higher and its calib_none success is not more than 10 pts below Frozen.",
+  "The chosen parameters are used unchanged for E1, E2 (steer_bias, cmd_latency), E3 (lidar_yaw), the no-shift pair and the mechanism controls."
+ ],
+ "evaluation_seeds_never_screened": {
+  "e1": "unit seeds 31000-31019 (env 3,100,000-3,101,929)",
+  "e2_e3": "unit seeds 8000-8039 (env 800,000-803,929)",
+  "none": "8000-8019"
+ },
+ "stage_a": {
+  "e-prop": {
+   "arm": "e-prop SNNv2@t1",
+   "params": {
+    "eta": 0.005,
+    "anchor": 0.005,
+    "plastic_layers": [
+     0,
+     -1
+    ],
+    "eta_layers": {
+     "0": 0.07719,
+     "-1": 0.002694
+    }
+   },
+   "status": "chosen",
+   "excluded": [
+    "e-prop SNNv2@matched"
+   ],
+   "rows": [
+    {
+     "arm": "e-prop SNNv2@P1",
+     "trap": 0.4666666666666666,
+     "trap_d": -0.03888888888888888,
+     "trap_ci": [
+      -0.09173611111111109,
+      0.008333333333333331
+     ],
+     "none": 0.8611111111111113,
+     "none_d": -0.011111111111111108,
+     "none_ci": [
+      -0.027777777777777773,
+      0.005555555555555554
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "L0=9.6e-06, L2=0.0027"
+    },
+    {
+     "arm": "e-prop SNNv2@t1",
+     "trap": 0.48055555555555557,
+     "trap_d": -0.024999999999999994,
+     "trap_ci": [
+      -0.06388888888888887,
+      0.013888888888888886
+     ],
+     "none": 0.8805555555555556,
+     "none_d": 0.008333333333333331,
+     "none_ci": [
+      -0.011111111111111108,
+      0.027777777777777773
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "L0=0.00014, L2=0.0016"
+    },
+    {
+     "arm": "e-prop SNNv2@t2",
+     "trap": 0.45,
+     "trap_d": -0.05555555555555555,
+     "trap_ci": [
+      -0.1361111111111111,
+      0.024999999999999994
+     ],
+     "none": 0.8583333333333334,
+     "none_d": -0.013888888888888886,
+     "none_ci": [
+      -0.0361111111111111,
+      0.008333333333333331
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "L0=0.0021, L2=0.00052"
+    },
+    {
+     "arm": "e-prop SNNv2@matched",
+     "trap": 0.28055555555555556,
+     "trap_d": -0.225,
+     "trap_ci": [
+      -0.36944444444444446,
+      -0.09444444444444444
+     ],
+     "none": 0.6972222222222221,
+     "none_d": -0.17500000000000004,
+     "none_ci": [
+      -0.2166666666666667,
+      -0.13333333333333344
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "L0=0.03, L2=0.0003"
+    }
+   ]
+  },
+  "R-STDP": {
+   "arm": "R-STDP SNNv2@0.005",
+   "params": {
+    "eta": 0.005,
+    "anchor": 0.005,
+    "plastic_layers": [
+     0,
+     -1
+    ]
+   },
+   "status": "chosen",
+   "excluded": [
+    "R-STDP SNNv2@0.05",
+    "R-STDP SNNv2@0.5"
+   ],
+   "rows": [
+    {
+     "arm": "R-STDP SNNv2@0.0005",
+     "trap": 0.44444444444444436,
+     "trap_d": -0.061111111111111116,
+     "trap_ci": [
+      -0.10833333333333332,
+      -0.024999999999999998
+     ],
+     "none": 0.863888888888889,
+     "none_d": -0.008333333333333331,
+     "none_ci": [
+      -0.030555555555555548,
+      0.011111111111111108
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "L0=0.0028, L2=0.00033"
+    },
+    {
+     "arm": "R-STDP SNNv2@0.005",
+     "trap": 0.4611111111111111,
+     "trap_d": -0.044444444444444446,
+     "trap_ci": [
+      -0.13888888888888887,
+      0.052777777777777785
+     ],
+     "none": 0.8583333333333334,
+     "none_d": -0.013888888888888886,
+     "none_ci": [
+      -0.0361111111111111,
+      0.013888888888888886
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "L0=0.016, L2=0.0024"
+    },
+    {
+     "arm": "R-STDP SNNv2@0.05",
+     "trap": 0.23333333333333336,
+     "trap_d": -0.27222222222222225,
+     "trap_ci": [
+      -0.39999999999999997,
+      -0.15555555555555559
+     ],
+     "none": 0.4333333333333333,
+     "none_d": -0.4388888888888889,
+     "none_ci": [
+      -0.5027777777777778,
+      -0.3805555555555556
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "L0=0.094, L2=0.015"
+    },
+    {
+     "arm": "R-STDP SNNv2@0.5",
+     "trap": 0.002777777777777778,
+     "trap_d": -0.5027777777777778,
+     "trap_ci": [
+      -0.5777777777777778,
+      -0.4305555555555556
+     ],
+     "none": 0.022222222222222223,
+     "none_d": -0.8500000000000001,
+     "none_ci": [
+      -0.8805555555555556,
+      -0.8194444444444446
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "L0=0.77, L2=0.075"
+    }
+   ]
+  },
+  "ThreshAdapt": {
+   "arm": "ThreshAdapt SNNv2@2^-10",
+   "params": {
+    "eta": 0.0009765625
+   },
+   "status": "chosen",
+   "excluded": [
+    "ThreshAdapt SNNv2@2^-8",
+    "ThreshAdapt SNNv2@2^-6",
+    "ThreshAdapt SNNv2@2^-4"
+   ],
+   "rows": [
+    {
+     "arm": "ThreshAdapt SNNv2@2^-10",
+     "trap": 0.6361111111111112,
+     "trap_d": 0.13055555555555556,
+     "trap_ci": [
+      -0.005555555555555559,
+      0.2805555555555556
+     ],
+     "none": 0.8666666666666667,
+     "none_d": -0.005555555555555554,
+     "none_ci": [
+      -0.0361111111111111,
+      0.024999999999999994
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "dth L0=0.028, dth L1=0.012"
+    },
+    {
+     "arm": "ThreshAdapt SNNv2@2^-8",
+     "trap": 0.5861111111111111,
+     "trap_d": 0.08055555555555557,
+     "trap_ci": [
+      -0.15,
+      0.30006944444444356
+     ],
+     "none": 0.7694444444444444,
+     "none_d": -0.1027777777777778,
+     "none_ci": [
+      -0.15833333333333335,
+      -0.05555555555555557
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "dth L0=0.099, dth L1=0.037"
+    },
+    {
+     "arm": "ThreshAdapt SNNv2@2^-6",
+     "trap": 0.4916666666666667,
+     "trap_d": -0.013888888888888886,
+     "trap_ci": [
+      -0.22499999999999998,
+      0.18333333333333332
+     ],
+     "none": 0.44999999999999996,
+     "none_d": -0.4222222222222222,
+     "none_ci": [
+      -0.4750694444444445,
+      -0.3666666666666667
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "dth L0=0.15, dth L1=0.068"
+    },
+    {
+     "arm": "ThreshAdapt SNNv2@2^-4",
+     "trap": 0.2111111111111111,
+     "trap_d": -0.29444444444444445,
+     "trap_ci": [
+      -0.41944444444444445,
+      -0.16944444444444443
+     ],
+     "none": 0.33055555555555555,
+     "none_d": -0.5416666666666666,
+     "none_ci": [
+      -0.5888888888888889,
+      -0.48888888888888893
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "dth L0=0.19, dth L1=0.096"
+    }
+   ]
+  }
+ },
+ "frozen_screen": {
+  "trap": 0.5055555555555555,
+  "none": 0.8722222222222222
+ },
+ "stage_b": {
+  "e-prop": {
+   "rows": [
+    {
+     "arm": "e-prop SNNv2@t1",
+     "trap": 0.48055555555555557,
+     "trap_d": -0.024999999999999994,
+     "trap_ci": [
+      -0.06388888888888887,
+      0.013888888888888886
+     ],
+     "none": 0.8805555555555556,
+     "none_d": 0.008333333333333331,
+     "none_ci": [
+      -0.011111111111111108,
+      0.027777777777777773
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "L0=0.00014, L2=0.0016"
+    },
+    {
+     "arm": "e-prop SNNv2@t1+anc0.0005",
+     "trap": 0.43333333333333335,
+     "trap_d": -0.07222222222222223,
+     "trap_ci": [
+      -0.11111111111111112,
+      -0.030555555555555555
+     ],
+     "none": 0.8722222222222223,
+     "none_d": 0.0,
+     "none_ci": [
+      -0.030555555555555548,
+      0.033333333333333326
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": ""
+    }
+   ],
+   "adopt_low_anchor": false
+  },
+  "R-STDP": {
+   "rows": [
+    {
+     "arm": "R-STDP SNNv2@0.005",
+     "trap": 0.4611111111111111,
+     "trap_d": -0.044444444444444446,
+     "trap_ci": [
+      -0.13888888888888887,
+      0.050000000000000024
+     ],
+     "none": 0.8583333333333334,
+     "none_d": -0.013888888888888886,
+     "none_ci": [
+      -0.0361111111111111,
+      0.013888888888888886
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": "L0=0.016, L2=0.0024"
+    },
+    {
+     "arm": "R-STDP SNNv2@0.005+anc0.0005",
+     "trap": 0.4055555555555556,
+     "trap_d": -0.10000000000000002,
+     "trap_ci": [
+      -0.2722222222222223,
+      0.08333333333333333
+     ],
+     "none": 0.775,
+     "none_d": -0.09722222222222225,
+     "none_ci": [
+      -0.12222222222222227,
+      -0.06666666666666668
+     ],
+     "n_trap": 360,
+     "n_none": 360,
+     "wlog_trap": ""
+    }
+   ],
+   "adopt_low_anchor": false
+  }
+ },
+ "chosen_params": {
+  "e-prop": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 0.07719,
+    "-1": 0.002694
+   }
+  },
+  "R-STDP": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "ThreshAdapt": {
+   "eta": 0.0009765625
+  }
+ }
+}

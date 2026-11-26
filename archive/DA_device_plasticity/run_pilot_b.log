@@ -22,3 +22,5 @@ episodes_pilot_b.csv: 0 tasks already done, 24 to run (720 episodes, 1 workers)
   [21/24] Frozen dev L8 nl3 s5 d5 SNN net0 seed7006: 0.13  elapsed 282.7 min, eta 40.4 min
   [22/24] Frozen SNN net0 seed7007: 0.20  elapsed 289.5 min, eta 26.3 min
   [23/24] Frozen dev L16 nl2 s2 d5 SNN net0 seed7007: 0.30  elapsed 295.7 min, eta 12.9 min
+  [24/24] Frozen dev L8 nl3 s5 d5 SNN net0 seed7007: 0.13  elapsed 300.5 min, eta 0.0 min
+done in 300.6 min -> C:\Users\hapos\Desktop\thesis\archive\DA_device_plasticity\episodes_pilot_b.csv

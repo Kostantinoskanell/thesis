@@ -1,0 +1,185 @@
+{
+ "experiment": "calib_trap",
+ "eps": 30,
+ "arms": {
+  "Frozen SNNv2": {},
+  "e-prop SNNv2@P1": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 0.005,
+    "-1": 0.005
+   }
+  },
+  "e-prop SNNv2@t1": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 0.07719,
+    "-1": 0.002694
+   }
+  },
+  "e-prop SNNv2@t2": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 1.192,
+    "-1": 0.001451
+   }
+  },
+  "e-prop SNNv2@matched": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 18.4,
+    "-1": 0.000782
+   }
+  },
+  "R-STDP SNNv2@0.0005": {
+   "eta": 0.0005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "R-STDP SNNv2@0.005": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "R-STDP SNNv2@0.05": {
+   "eta": 0.05,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "R-STDP SNNv2@0.5": {
+   "eta": 0.5,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "ThreshAdapt SNNv2@2^-10": {
+   "eta": 0.0009765625
+  },
+  "ThreshAdapt SNNv2@2^-8": {
+   "eta": 0.00390625
+  },
+  "ThreshAdapt SNNv2@2^-6": {
+   "eta": 0.015625
+  },
+  "ThreshAdapt SNNv2@2^-4": {
+   "eta": 0.0625
+  }
+ },
+ "units": [
+  [
+   0,
+   60000,
+   "trap",
+   12.0,
+   3.0
+  ],
+  [
+   0,
+   60001,
+   "trap",
+   119.0,
+   3.0
+  ],
+  [
+   0,
+   60002,
+   "trap",
+   122.0,
+   3.0
+  ],
+  [
+   0,
+   60003,
+   "trap",
+   128.0,
+   3.0
+  ],
+  [
+   1,
+   60004,
+   "trap",
+   118.0,
+   3.0
+  ],
+  [
+   1,
+   60005,
+   "trap",
+   80.0,
+   3.0
+  ],
+  [
+   1,
+   60006,
+   "trap",
+   39.0,
+   3.0
+  ],
+  [
+   1,
+   60007,
+   "trap",
+   82.0,
+   3.0
+  ],
+  [
+   2,
+   60008,
+   "trap",
+   123.0,
+   3.0
+  ],
+  [
+   2,
+   60009,
+   "trap",
+   124.0,
+   3.0
+  ],
+  [
+   2,
+   60010,
+   "trap",
+   55.0,
+   3.0
+  ],
+  [
+   2,
+   60011,
+   "trap",
+   102.0,
+   3.0
+  ]
+ ]
+}

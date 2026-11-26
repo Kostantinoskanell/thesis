@@ -1,0 +1,6 @@
+{
+ "_note": "Post-hoc follow-up choices, made AFTER seeing the main results (eta_choice.json stays frozen, sha256 in eta_choice.sha256). ThreshAdapt is the only arm meeting a criterion half: cmd_latency Delta +3.5, Holm p 1e-4 -> pre-registered control = per-episode reset (epreset); the neuron-shuffled control (shufneuron) is exploratory. mech_e1 is EXPLORATORY: ThreshAdapt did not meet the E1 'learns' criterion (DiD Holm p 0.16) but gave Delta +19.9 pts overall. No-shift pair (pre-registered 'if any arm wins'): Frozen vs ThreshAdapt on 3 nets x seeds 8000-8019.",
+ "none_arm": "ThreshAdapt SNNv2",
+ "mech": {"e1": ["ThreshAdapt epreset SNNv2", "ThreshAdapt shufneuron SNNv2"],
+          "cmd_latency": ["ThreshAdapt epreset SNNv2", "ThreshAdapt shufneuron SNNv2"]}
+}

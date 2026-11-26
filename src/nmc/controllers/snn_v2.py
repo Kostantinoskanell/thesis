@@ -578,8 +578,51 @@ class ThreshAdaptSNNv2(SNNv2Controller):
         return d
 
 
+class ThreshAdaptSNNv2EpReset(ThreshAdaptSNNv2):
+    """Control (archive/P3_adaptation): as ThreshAdaptSNNv2, but the threshold shifts and the
+    running rate estimates are reset to their initial values (dth = 0, rbar = r*) at every
+    episode end -> no memory across episodes. weight_norms() also reports the values reached
+    just before the last reset (keys pre_reset_*)."""
+
+    def _episode_end(self):
+        self._pre_reset = super().weight_norms()
+        for l in self.layers:
+            self.rbar[l] = self.r_star[l].copy()
+            self.dth[l] = np.zeros_like(self.r_star[l])
+        self._set_thresholds()
+
+    def weight_norms(self) -> dict:
+        d = super().weight_norms()
+        d.update({f"pre_reset_{k}": v for k, v in getattr(self, "_pre_reset", {}).items()})
+        return d
+
+
+class ThreshAdaptSNNv2ShufNeuron(ThreshAdaptSNNv2):
+    """Control (archive/P3_adaptation): the M14 rule runs unchanged, but the threshold shift
+    computed for neuron j is applied to neuron perm(j) (one fixed random permutation per layer,
+    drawn from `shuffle_seed`). Same magnitudes, same timing and the same coupling to overall
+    activity; the neuron-specific homeostatic mapping is destroyed (the threshold analogue of
+    e-prop's TD-shuffle)."""
+
+    def __init__(self, *a, shuffle_seed: int = 12345, **kw):
+        rng = np.random.default_rng(shuffle_seed)
+        self._perm = None
+        self._perm_rng = rng
+        super().__init__(*a, **kw)
+
+    def _set_thresholds(self):
+        if self._perm is None:
+            self._perm = {l: self._perm_rng.permutation(self.r_star[l].shape[0]) for l in self.layers}
+        for l in self.layers:
+            shifted = np.empty_like(self.dth[l])
+            shifted[self._perm[l]] = self.dth[l]
+            self.net.lif[l].v_th = torch.as_tensor(self.v0[l] + shifted, dtype=torch.float32)
+
+
 CONTROLLERS = {
     "Frozen SNNv2": SNNv2Controller,
+    "ThreshAdapt epreset SNNv2": ThreshAdaptSNNv2EpReset,
+    "ThreshAdapt shufneuron SNNv2": ThreshAdaptSNNv2ShufNeuron,
     "e-prop SNNv2": EPropSNNv2,
     "e-prop shufTD SNNv2": EPropSNNv2ShufTD,
     "e-prop epreset SNNv2": EPropSNNv2EpReset,
