@@ -1,0 +1,7 @@
+controller,net,seed,ep,reached,collision,collision_kind,fell,steps,shift,severity,onset_s,shift_params,layout,env_seed
+Frozen SNNv2,0,7000,0,1,0,,0,444,none,0.0,0.5,,fixed,123456
+Frozen SNNv2,0,7000,1,1,0,,0,444,none,0.0,0.5,,fixed,123456
+Frozen SNNv2,0,7000,2,1,0,,0,444,none,0.0,0.5,,fixed,123456
+e-prop SNNv2,0,7000,0,1,0,,0,444,none,0.0,0.5,,fixed,123456
+e-prop SNNv2,0,7000,1,1,0,,0,444,none,0.0,0.5,,fixed,123456
+e-prop SNNv2,0,7000,2,1,0,,0,444,none,0.0,0.5,,fixed,123456

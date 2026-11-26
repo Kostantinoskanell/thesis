@@ -1,0 +1,30 @@
+{
+ "spec": {
+  "shift": "none",
+  "severity": 0.0,
+  "onset_s": 0.5,
+  "params": {},
+  "layout": "fixed",
+  "layout_id": 123456,
+  "layout_map": null
+ },
+ "controllers": {
+  "Frozen SNNv2": {},
+  "e-prop SNNv2": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  }
+ },
+ "nets": [
+  0
+ ],
+ "seeds": [
+  7000,
+  7000
+ ],
+ "eps": 3
+}

@@ -1,0 +1,359 @@
+{
+ "name": "SNN v2 (frozen navigator, R4 phase 0)",
+ "frozen": "2026-11-26",
+ "recipe": "direct analog input (41) + sigma-delta LiDAR motion events (theta 0.01, 64 ch) -> ALIF 512 -> ALIF 512 -> 4 leaky-integrator outputs (membrane readout), T = 5, state reset per decision, 2 SNN-driven DAgger rounds",
+ "eval_source": "archive/T2_student_v2/eval_r3.csv",
+ "eval_protocol": "150 paired faulted seeds 30000-30149 (one sampled fault per seed, p_none 0.2), scripts/t2_eval_students.py",
+ "nets": [
+  {
+   "net": 0,
+   "path": "assets/snn_v2/snn_v2_seed0.pt",
+   "source": "assets/t2/s3/s5/seq_T5_reset_dm_sd_s5r2.pt",
+   "sha256_source": "a7dad956c5811eff0c9c6326ac61f7a27e7367f6e4069927d75422c348b20267",
+   "sha256": "a7dad956c5811eff0c9c6326ac61f7a27e7367f6e4069927d75422c348b20267",
+   "n_params": 317952,
+   "config": {
+    "selected_epoch": 3,
+    "select": "best",
+    "in_dim": 105,
+    "hidden": [
+     512,
+     512
+    ],
+    "n_pops": 4,
+    "pop_size": 16,
+    "tsteps": 5,
+    "neuron": "alif",
+    "motion": false,
+    "encoding": "direct",
+    "readout": "membrane",
+    "tet": 0.0,
+    "carry": false,
+    "carry_adapt": true,
+    "K": 16,
+    "burnin": 0,
+    "labels": "soft",
+    "faults": true,
+    "families": [
+     "dropout",
+     "sensor_bias",
+     "sensor_range",
+     "goal_drift"
+    ],
+    "rounds": "0,1,2,3,4,5,6,7,8,9,141,142",
+    "args": {
+     "rounds": "0,1,2,3,4,5,6,7,8,9,141,142",
+     "labels": "soft",
+     "faults": true,
+     "motion": false,
+     "families": "dropout,sensor_bias,sensor_range,goal_drift",
+     "carry": false,
+     "K": 16,
+     "burnin": -1,
+     "epochs": 4,
+     "batch": 32,
+     "tsteps": 5,
+     "lr": 0.0002,
+     "lr_min": 0.0,
+     "warmup": 0,
+     "clip": 1.0,
+     "init": "assets/t2/s3/s5/seq_T5_reset_dm_sd_s5r1.pt",
+     "encoding": "direct",
+     "readout": "membrane",
+     "tet": 0.0,
+     "out_floor": 0.0,
+     "out_floor_lambda": 0.1,
+     "carry_adapt": true,
+     "grad_cut": false,
+     "detach_reset": true,
+     "select": "best",
+     "kd_teacher": "",
+     "kd_weight": 1.0,
+     "events": "sd:theta=0.01,nmax=3,leak=1.0",
+     "val_base_rounds": "0,1,2,3,4,5,6,7,8,9",
+     "seed": 0,
+     "device": "cuda",
+     "fused": true,
+     "out": "assets/t2/s3/s5/seq_T5_reset_dm_sd_s5r2.pt"
+    },
+    "val_acc": 0.6919975492618139,
+    "events": "sd:theta=0.01,nmax=3,leak=1.0"
+   },
+   "eval_r3": {
+    "n": 150,
+    "success": 0.82,
+    "dynamic_collisions": 25,
+    "static_collisions": 2,
+    "mean_hidden_rate": 0.049503200000000004,
+    "by_family": {
+     "none": {
+      "n": 34,
+      "success": 0.8529411764705882
+     },
+     "dropout": {
+      "n": 34,
+      "success": 0.8235294117647058
+     },
+     "sensor_bias": {
+      "n": 35,
+      "success": 0.8
+     },
+     "sensor_range": {
+      "n": 19,
+      "success": 0.7368421052631579
+     },
+     "goal_drift": {
+      "n": 28,
+      "success": 0.8571428571428571
+     }
+    }
+   }
+  },
+  {
+   "net": 1,
+   "path": "assets/snn_v2/snn_v2_seed1.pt",
+   "source": "assets/t2/s3/s5/seq_T5_reset_dm_sd_seed1_s5r2.pt",
+   "sha256_source": "4fb0731958aff16425a988a398c26380cc4b42ff161b125e28723792a0ae9c49",
+   "sha256": "4fb0731958aff16425a988a398c26380cc4b42ff161b125e28723792a0ae9c49",
+   "n_params": 317952,
+   "config": {
+    "selected_epoch": 0,
+    "select": "best",
+    "in_dim": 105,
+    "hidden": [
+     512,
+     512
+    ],
+    "n_pops": 4,
+    "pop_size": 16,
+    "tsteps": 5,
+    "neuron": "alif",
+    "motion": false,
+    "encoding": "direct",
+    "readout": "membrane",
+    "tet": 0.0,
+    "carry": false,
+    "carry_adapt": true,
+    "K": 16,
+    "burnin": 0,
+    "labels": "soft",
+    "faults": true,
+    "families": [
+     "dropout",
+     "sensor_bias",
+     "sensor_range",
+     "goal_drift"
+    ],
+    "rounds": "0,1,2,3,4,5,6,7,8,9,151,152",
+    "args": {
+     "rounds": "0,1,2,3,4,5,6,7,8,9,151,152",
+     "labels": "soft",
+     "faults": true,
+     "motion": false,
+     "families": "dropout,sensor_bias,sensor_range,goal_drift",
+     "carry": false,
+     "K": 16,
+     "burnin": -1,
+     "epochs": 4,
+     "batch": 32,
+     "tsteps": 5,
+     "lr": 0.0002,
+     "lr_min": 0.0,
+     "warmup": 0,
+     "clip": 1.0,
+     "init": "assets/t2/s3/s5/seq_T5_reset_dm_sd_seed1_s5r1.pt",
+     "encoding": "direct",
+     "readout": "membrane",
+     "tet": 0.0,
+     "out_floor": 0.0,
+     "out_floor_lambda": 0.1,
+     "carry_adapt": true,
+     "grad_cut": false,
+     "detach_reset": true,
+     "select": "best",
+     "kd_teacher": "",
+     "kd_weight": 1.0,
+     "events": "sd:theta=0.01,nmax=3,leak=1.0",
+     "val_base_rounds": "0,1,2,3,4,5,6,7,8,9",
+     "seed": 1,
+     "device": "cuda",
+     "fused": true,
+     "out": "assets/t2/s3/s5/seq_T5_reset_dm_sd_seed1_s5r2.pt"
+    },
+    "val_acc": 0.6973769038601015,
+    "events": "sd:theta=0.01,nmax=3,leak=1.0"
+   },
+   "eval_r3": {
+    "n": 150,
+    "success": 0.7933333333333333,
+    "dynamic_collisions": 28,
+    "static_collisions": 2,
+    "mean_hidden_rate": 0.043590199999999996,
+    "by_family": {
+     "none": {
+      "n": 34,
+      "success": 0.8529411764705882
+     },
+     "dropout": {
+      "n": 34,
+      "success": 0.8235294117647058
+     },
+     "sensor_bias": {
+      "n": 35,
+      "success": 0.7714285714285715
+     },
+     "sensor_range": {
+      "n": 19,
+      "success": 0.6842105263157895
+     },
+     "goal_drift": {
+      "n": 28,
+      "success": 0.7857142857142857
+     }
+    }
+   }
+  },
+  {
+   "net": 2,
+   "path": "assets/snn_v2/snn_v2_seed2.pt",
+   "source": "assets/t2/s3/s5/seq_T5_reset_dm_sd_seed2_s5r2.pt",
+   "sha256_source": "6d42273c9c572be7e5ae81fb21f36aac19161d8f54670e14845208541539b8bb",
+   "sha256": "6d42273c9c572be7e5ae81fb21f36aac19161d8f54670e14845208541539b8bb",
+   "n_params": 317952,
+   "config": {
+    "selected_epoch": 2,
+    "select": "best",
+    "in_dim": 105,
+    "hidden": [
+     512,
+     512
+    ],
+    "n_pops": 4,
+    "pop_size": 16,
+    "tsteps": 5,
+    "neuron": "alif",
+    "motion": false,
+    "encoding": "direct",
+    "readout": "membrane",
+    "tet": 0.0,
+    "carry": false,
+    "carry_adapt": true,
+    "K": 16,
+    "burnin": 0,
+    "labels": "soft",
+    "faults": true,
+    "families": [
+     "dropout",
+     "sensor_bias",
+     "sensor_range",
+     "goal_drift"
+    ],
+    "rounds": "0,1,2,3,4,5,6,7,8,9,161,162",
+    "args": {
+     "rounds": "0,1,2,3,4,5,6,7,8,9,161,162",
+     "labels": "soft",
+     "faults": true,
+     "motion": false,
+     "families": "dropout,sensor_bias,sensor_range,goal_drift",
+     "carry": false,
+     "K": 16,
+     "burnin": -1,
+     "epochs": 4,
+     "batch": 32,
+     "tsteps": 5,
+     "lr": 0.0002,
+     "lr_min": 0.0,
+     "warmup": 0,
+     "clip": 1.0,
+     "init": "assets/t2/s3/s5/seq_T5_reset_dm_sd_seed2_s5r1.pt",
+     "encoding": "direct",
+     "readout": "membrane",
+     "tet": 0.0,
+     "out_floor": 0.0,
+     "out_floor_lambda": 0.1,
+     "carry_adapt": true,
+     "grad_cut": false,
+     "detach_reset": true,
+     "select": "best",
+     "kd_teacher": "",
+     "kd_weight": 1.0,
+     "events": "sd:theta=0.01,nmax=3,leak=1.0",
+     "val_base_rounds": "0,1,2,3,4,5,6,7,8,9",
+     "seed": 2,
+     "device": "cuda",
+     "fused": true,
+     "out": "assets/t2/s3/s5/seq_T5_reset_dm_sd_seed2_s5r2.pt"
+    },
+    "val_acc": 0.6946845915201655,
+    "events": "sd:theta=0.01,nmax=3,leak=1.0"
+   },
+   "eval_r3": {
+    "n": 150,
+    "success": 0.8133333333333334,
+    "dynamic_collisions": 24,
+    "static_collisions": 3,
+    "mean_hidden_rate": 0.04481893333333333,
+    "by_family": {
+     "none": {
+      "n": 34,
+      "success": 0.9117647058823529
+     },
+     "dropout": {
+      "n": 34,
+      "success": 0.7941176470588235
+     },
+     "sensor_bias": {
+      "n": 35,
+      "success": 0.7428571428571429
+     },
+     "sensor_range": {
+      "n": 19,
+      "success": 0.8947368421052632
+     },
+     "goal_drift": {
+      "n": 28,
+      "success": 0.75
+     }
+    }
+   }
+  }
+ ],
+ "eval_r3_mean": {
+  "success_mean": 0.8088888888888889,
+  "success_sd": 0.013877773329774202,
+  "per_net": [
+   0.82,
+   0.7933333333333333,
+   0.8133333333333334
+  ]
+ },
+ "mlp_r9_reference": {
+  "n": 150,
+  "success": 0.8133333333333334,
+  "dynamic_collisions": 21,
+  "static_collisions": 6,
+  "mean_hidden_rate": null,
+  "by_family": {
+   "none": {
+    "n": 34,
+    "success": 0.8529411764705882
+   },
+   "dropout": {
+    "n": 34,
+    "success": 0.7647058823529411
+   },
+   "sensor_bias": {
+    "n": 35,
+    "success": 0.8
+   },
+   "sensor_range": {
+    "n": 19,
+    "success": 0.6842105263157895
+   },
+   "goal_drift": {
+    "n": 28,
+    "success": 0.9285714285714286
+   }
+  }
+ }
+}

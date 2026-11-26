@@ -1,0 +1,8 @@
+# e-prop (EPropSNNv2) vs autograd BPTT of log pi(a) over one decision (float64, reset detached)
+# cos = cosine similarity of the flattened weight gradients, rel = ||g_eprop - g_bptt|| / ||g_bptt||
+net 0 | adapt_trace=True  | readout (leaky integrator)   | n 60 | cos median 1.000000 min 1.000000 | rel err median 1.55e-08 max 6.51e-08
+net 0 | adapt_trace=True  | hidden layer 2 (last ALIF)   | n 60 | cos median 1.000000 min 1.000000 | rel err median 1.60e-06 max 4.04e-06
+net 0 | adapt_trace=True  | hidden layer 1 (input ALIF)  | n 60 | cos median 0.959117 min 0.726309 | rel err median 3.48e-01 max 7.30e-01
+net 0 | adapt_trace=False | readout (leaky integrator)   | n 60 | cos median 1.000000 min 1.000000 | rel err median 1.55e-08 max 6.51e-08
+net 0 | adapt_trace=False | hidden layer 2 (last ALIF)   | n 60 | cos median 1.000000 min 1.000000 | rel err median 1.57e-06 max 3.99e-06
+net 0 | adapt_trace=False | hidden layer 1 (input ALIF)  | n 60 | cos median 0.956220 min 0.728203 | rel err median 3.63e-01 max 7.29e-01

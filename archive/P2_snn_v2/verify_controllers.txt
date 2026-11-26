@@ -1,0 +1,41 @@
+# SNN v2 controllers vs scripts/t2_eval_students.Student (learning rate 0)
+# observations: closed-loop Student episodes on faulted eval seeds; controllers keep ONE instance across episodes (encoder reset via observe(done=True) only)
+net 0: recorded episodes [(30000, 'sensor_range', 290), (30002, 'goal_drift', 613), (30003, 'sensor_range', 230)]
+net 0 | Frozen SNNv2           | 1133 obs (3 episodes, one instance) | actions identical 1133/1133 | logits bit-identical 1133/1133 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 1133 updates 0
+net 0 | e-prop SNNv2           | 1133 obs (3 episodes, one instance) | actions identical 1133/1133 | logits bit-identical 1133/1133 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 1133 updates 0
+net 0 | e-prop shufTD SNNv2    | 1133 obs (3 episodes, one instance) | actions identical 1133/1133 | logits bit-identical 1133/1133 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 1133 updates 0
+net 0 | e-prop epreset SNNv2   | 1133 obs (3 episodes, one instance) | actions identical 1133/1133 | logits bit-identical 1133/1133 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 1133 updates 0
+net 0 | R-STDP SNNv2           | 1133 obs (3 episodes, one instance) | actions identical 1133/1133 | logits bit-identical 1133/1133 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 1133 updates 0
+net 0 | ThreshAdapt SNNv2      | 1133 obs (3 episodes, one instance) | actions identical 1133/1133 | logits bit-identical 1133/1133 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 1133 updates 0
+net 0 | Frozen SNNv2           | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [86, 278, 430] vs Student [86, 278, 430] | reached [0, 1, 1]
+net 0 | e-prop SNNv2           | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [86, 278, 430] vs Student [86, 278, 430] | reached [0, 1, 1]
+net 0 | e-prop shufTD SNNv2    | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [86, 278, 430] vs Student [86, 278, 430] | reached [0, 1, 1]
+net 0 | e-prop epreset SNNv2   | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [86, 278, 430] vs Student [86, 278, 430] | reached [0, 1, 1]
+net 0 | R-STDP SNNv2           | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [86, 278, 430] vs Student [86, 278, 430] | reached [0, 1, 1]
+net 0 | ThreshAdapt SNNv2      | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [86, 278, 430] vs Student [86, 278, 430] | reached [0, 1, 1]
+net 1: recorded episodes [(30000, 'sensor_range', 249), (30002, 'goal_drift', 315), (30003, 'sensor_range', 233)]
+net 1 | Frozen SNNv2           | 797 obs (3 episodes, one instance) | actions identical 797/797 | logits bit-identical 797/797 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 797 updates 0
+net 1 | e-prop SNNv2           | 797 obs (3 episodes, one instance) | actions identical 797/797 | logits bit-identical 797/797 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 797 updates 0
+net 1 | e-prop shufTD SNNv2    | 797 obs (3 episodes, one instance) | actions identical 797/797 | logits bit-identical 797/797 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 797 updates 0
+net 1 | e-prop epreset SNNv2   | 797 obs (3 episodes, one instance) | actions identical 797/797 | logits bit-identical 797/797 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 797 updates 0
+net 1 | R-STDP SNNv2           | 797 obs (3 episodes, one instance) | actions identical 797/797 | logits bit-identical 797/797 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 797 updates 0
+net 1 | ThreshAdapt SNNv2      | 797 obs (3 episodes, one instance) | actions identical 797/797 | logits bit-identical 797/797 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 797 updates 0
+net 1 | Frozen SNNv2           | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [74, 252, 412] vs Student [74, 252, 412] | reached [0, 1, 1]
+net 1 | e-prop SNNv2           | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [74, 252, 412] vs Student [74, 252, 412] | reached [0, 1, 1]
+net 1 | e-prop shufTD SNNv2    | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [74, 252, 412] vs Student [74, 252, 412] | reached [0, 1, 1]
+net 1 | e-prop epreset SNNv2   | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [74, 252, 412] vs Student [74, 252, 412] | reached [0, 1, 1]
+net 1 | R-STDP SNNv2           | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [74, 252, 412] vs Student [74, 252, 412] | reached [0, 1, 1]
+net 1 | ThreshAdapt SNNv2      | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [74, 252, 412] vs Student [74, 252, 412] | reached [0, 1, 1]
+net 2: recorded episodes [(30000, 'sensor_range', 257), (30002, 'goal_drift', 172), (30003, 'sensor_range', 255)]
+net 2 | Frozen SNNv2           | 684 obs (3 episodes, one instance) | actions identical 684/684 | logits bit-identical 684/684 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 684 updates 0
+net 2 | e-prop SNNv2           | 684 obs (3 episodes, one instance) | actions identical 684/684 | logits bit-identical 684/684 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 684 updates 0
+net 2 | e-prop shufTD SNNv2    | 684 obs (3 episodes, one instance) | actions identical 684/684 | logits bit-identical 684/684 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 684 updates 0
+net 2 | e-prop epreset SNNv2   | 684 obs (3 episodes, one instance) | actions identical 684/684 | logits bit-identical 684/684 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 684 updates 0
+net 2 | R-STDP SNNv2           | 684 obs (3 episodes, one instance) | actions identical 684/684 | logits bit-identical 684/684 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 684 updates 0
+net 2 | ThreshAdapt SNNv2      | 684 obs (3 episodes, one instance) | actions identical 684/684 | logits bit-identical 684/684 | max |dlogit| 0 | max ||W-W0|| / ||dth|| after 684 updates 0
+net 2 | Frozen SNNv2           | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [95, 262, 418] vs Student [95, 262, 418] | reached [0, 1, 1]
+net 2 | e-prop SNNv2           | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [95, 262, 418] vs Student [95, 262, 418] | reached [0, 1, 1]
+net 2 | e-prop shufTD SNNv2    | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [95, 262, 418] vs Student [95, 262, 418] | reached [0, 1, 1]
+net 2 | e-prop epreset SNNv2   | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [95, 262, 418] vs Student [95, 262, 418] | reached [0, 1, 1]
+net 2 | R-STDP SNNv2           | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [95, 262, 418] vs Student [95, 262, 418] | reached [0, 1, 1]
+net 2 | ThreshAdapt SNNv2      | closed loop seeds [30004, 30005, 30006] | identical episodes 3/3 | steps [95, 262, 418] vs Student [95, 262, 418] | reached [0, 1, 1]

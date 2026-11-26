@@ -120,7 +120,7 @@ Added 2026-11-26 (after R5, `archive/R5_prodromakis_link/`):
 
 | phase | content | status |
 |---|---|---|
-| 0 | Freeze SNN v2 + final energy. Port e-prop / R-STDP / threshold adaptation to the SNN v2 architecture (verified forward equivalence). Generic P2 runner on SNN v2. | **started 2026-11-26** |
+| 0 | Freeze SNN v2 + final energy. Port e-prop / R-STDP / threshold adaptation to the SNN v2 architecture (verified forward equivalence). Generic P2 runner on SNN v2. | **done 2026-11-26** (`archive/P2_snn_v2/`): SNN v2 80.9%, 881 nJ/decision (2.7× below the dense and 1.37× below the sparse MLP r9; its own sparse 3-bit twin is 0.83×). Ports bit-identical at η = 0. **Pilot: e-prop on SNN v2 under dropout = frozen (−0.4, TOST) at P1's η, −14.4 with P1-matched update size** |
 | 0′ | Environment: E1 trap layouts, E2 body shifts, E3 miscalibration shifts, implemented and severity-screened with frozen SNN v2 | **started 2026-11-26** |
 | L-A | CPG + spiking residual walker | **started 2026-11-26** |
 | 1 | E1 + E2 with all arms | after 0 / 0′ |

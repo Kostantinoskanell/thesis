@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "shift": "sensor",
+  "severity": 0.2,
+  "onset_s": 0.5,
+  "params": {},
+  "layout": "random",
+  "layout_id": null,
+  "layout_map": null
+ },
+ "controllers": {
+  "Frozen SNNv2": {},
+  "e-prop SNNv2": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "e-prop SNNv2@matched": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 18.4,
+    "-1": 0.000782
+   }
+  }
+ },
+ "nets": [
+  0,
+  1,
+  2
+ ],
+ "seeds": [
+  7000,
+  7009
+ ],
+ "eps": 30
+}

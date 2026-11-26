@@ -347,3 +347,66 @@ DEFAULT_SCENARIOS = [
     Scenario("int8, weights streamed from DRAM (worst case)", w_prec="int8",
              acc_prec="int32", state_prec="int16", dram_weights=True),
 ]
+
+
+def snn_events_energy(in_analog, n_event_ch, hidden, n_out, spikes, events, T, sc: Scenario, *,
+                      hold_input: bool = True, n_state_hidden: int = 2, n_rays: int = 32,
+                      nmax: int = 3, encoder: bool = True) -> Result:
+    """Per-decision energy of SNN v2 (archive/P2_snn_v2; added 2026-11-26, existing functions
+    untouched): snn_direct_energy's direct-input + membrane-readout ALIF net, plus the
+    sigma-delta LiDAR event input (nmc.encoding.lidar_events, mode "sd").
+
+    in_analog   analog direct features (41), dense MAC as in snn_direct_energy.
+    n_event_ch  event input channels (64 = ON/OFF x 32 rays); only their WEIGHTS count toward
+                the weight-SRAM size -- they are processed event-driven.
+    events      measured input events per decision (integer counts summed over channels;
+                a channel value n/nmax with n > 1 counts n events). Each event = h0 accumulates
+                at acc_prec + h0 weight fetches (the 1/nmax scale is folded into the int8
+                quantisation scale of the event columns offline). The events are constant
+                over the decision's ticks, so with hold_input they are integrated once into the
+                held layer-1 current (T times otherwise). Event addresses: 1 write + 1 read per
+                pass at 8 KB cost.
+    encoder     the sigma-delta front end, per ray and decision at state precision:
+                nearness 1 - d (1 ADD), residual vs previous scan (1 ADD), accumulate (1 ADD),
+                magnitude comparisons against theta .. nmax*theta (nmax ADDs), conditional
+                re-anchor (1 ADD); state (previous nearness, accumulator) 2 values read +
+                written per ray unless state_in_regs.
+    spikes      measured hidden spikes per decision (layers 0, 1), as in snn_direct_energy.
+    With n_event_ch = 0, events = 0, encoder = False this equals snn_direct_energy exactly."""
+    add_w, mul_w = ARITH[sc.w_prec]
+    add_a, _ = ARITH[sc.acc_prec]
+    s_add, s_mul = ARITH[sc.state_prec]
+    h0, h1 = hidden
+    bits = BITS[sc.w_prec]
+    st_bits = BITS[sc.state_prec]
+    n_w = (in_analog + n_event_ch) * h0 + h0 * h1 + h1 * n_out
+    w_mem = mem_pj_per_value(n_w * bits / 8, bits, sc.dram_weights) if sc.memory else 0.0
+    passes = 1 if hold_input else T
+    mac0 = in_analog * h0 * passes
+    ev_ops = events * h0 * passes
+    synops = spikes[0] * h1 + spikes[1] * n_out
+    compute = mac0 * (mul_w + add_a)
+    compute += in_analog * (s_mul + s_add)                                # normalisation
+    compute += ev_ops * add_a
+    compute += synops * add_a
+    compute += (h0 + h1) * T * (4 * s_mul + 5 * s_add)                    # ALIF updates
+    compute += n_out * T * (s_mul + 2 * s_add) + (n_out - 1) * s_add      # readout + argmax
+    if encoder:
+        compute += n_rays * (4 + nmax) * s_add
+    mem = 0.0
+    if sc.memory:
+        mem += mac0 * w_mem + synops * w_mem + ev_ops * w_mem
+        mem += (1 + passes) * in_analog * mem_pj_per_value(8 * 1024, bits)   # input buffer
+        mem += (1 + passes) * events * mem_pj_per_value(8 * 1024, 16) if events else 0.0
+        if sc.acc_in_sram:
+            mem += 2 * (synops + ev_ops) * mem_pj_per_value(8 * 1024, BITS[sc.acc_prec])
+        if not sc.state_in_regs:
+            st_size = ((h0 + h1) * n_state_hidden + 2 * n_out + (h0 if hold_input else 0)) * st_bits / 8
+            pv = mem_pj_per_value(st_size, st_bits)
+            mem += (h0 + h1) * T * n_state_hidden * 2 * pv                 # ALIF v, a
+            mem += n_out * T * 2 * 2 * pv                                   # readout m, sum
+            if hold_input:
+                mem += (1 + T) * h0 * pv                                    # held current
+            if encoder:
+                mem += n_rays * 2 * 2 * mem_pj_per_value(n_rays * 2 * st_bits / 8, st_bits)
+    return Result(compute, mem)

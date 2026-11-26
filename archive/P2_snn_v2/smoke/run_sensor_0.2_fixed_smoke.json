@@ -1,0 +1,22 @@
+{
+ "spec": {
+  "shift": "sensor",
+  "severity": 0.2,
+  "onset_s": 0.5,
+  "params": {},
+  "layout": "fixed",
+  "layout_id": null,
+  "layout_map": null
+ },
+ "controllers": {
+  "Frozen SNNv2": {}
+ },
+ "nets": [
+  0
+ ],
+ "seeds": [
+  7000,
+  7000
+ ],
+ "eps": 3
+}

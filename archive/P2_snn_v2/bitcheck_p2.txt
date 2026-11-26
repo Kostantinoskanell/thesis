@@ -1,0 +1,6 @@
+# P2 default-path bit-identity check (2026-11-26)
+## src/nmc/eval/energy_v2.py: git HEAD vs working tree (only snn_events_energy appended)
+existing functions (mlp_energy, snn_energy, snn_direct_energy x2, qnn_twin_energy), 7 scenarios x 5 T: bit-identical 175/175
+## all other P2 code is in NEW files (src/nmc/controllers/snn_v2.py, scripts/p2_*.py); no existing default code path edited
+## SNN v2 controllers vs the evaluator Student: verify_controllers.txt (bitwise logits and actions)
+## frozen SNN v2 closed loop reproduces eval_r3.csv: measure.csv, column match_eval_r3 (450/450)

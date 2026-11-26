@@ -1,0 +1,4 @@
+controller,net,seed,ep,reached,collision,collision_kind,fell,steps,shift,severity,onset_s,shift_params,layout,env_seed
+Frozen SNNv2,0,7000,0,1,0,,0,377,sensor,0.2,0.5,,fixed,700000
+Frozen SNNv2,0,7000,1,1,0,,0,377,sensor,0.2,0.5,,fixed,700000
+Frozen SNNv2,0,7000,2,1,0,,0,377,sensor,0.2,0.5,,fixed,700000
