@@ -1,0 +1,10 @@
+episodes_pilot_c.csv: 0 tasks already done, 8 to run (240 episodes, 2 workers)
+  [1/8] Anchor dev L16 nl2 s2 d5 SNN net0 seed7001: 0.23  elapsed 8.9 min, eta 62.1 min
+  [2/8] Anchor dev L16 nl2 s2 d5 SNN net0 seed7000: 0.03  elapsed 10.9 min, eta 32.6 min
+  [3/8] Anchor dev L16 nl2 s2 d5 SNN net0 seed7002: 0.07  elapsed 27.4 min, eta 45.7 min
+  [4/8] Anchor dev L16 nl2 s2 d5 SNN net0 seed7003: 0.23  elapsed 29.6 min, eta 29.6 min
+  [5/8] Anchor dev L16 nl2 s2 d5 SNN net0 seed7004: 0.23  elapsed 162.5 min, eta 97.5 min
+  [6/8] Anchor dev L16 nl2 s2 d5 SNN net0 seed7005: 0.17  elapsed 167.9 min, eta 56.0 min
+  [7/8] Anchor dev L16 nl2 s2 d5 SNN net0 seed7006: 0.13  elapsed 176.1 min, eta 25.2 min
+  [8/8] Anchor dev L16 nl2 s2 d5 SNN net0 seed7007: 0.27  elapsed 178.7 min, eta 0.0 min
+done in 178.8 min -> C:\Users\hapos\Desktop\thesis\archive\DA_device_plasticity\episodes_pilot_c.csv

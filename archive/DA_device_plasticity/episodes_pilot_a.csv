@@ -1,0 +1,961 @@
+controller,net,seed,ep,reached,collision,collision_kind,fell,steps
+e-prop SNN,0,7000,0,0,0,,0,1501
+e-prop SNN,0,7000,1,0,1,dynamic,0,88
+e-prop SNN,0,7000,2,0,1,dynamic,0,744
+e-prop SNN,0,7000,3,0,0,,0,1501
+e-prop SNN,0,7000,4,0,1,dynamic,0,644
+e-prop SNN,0,7000,5,1,0,,0,875
+e-prop SNN,0,7000,6,1,0,,0,536
+e-prop SNN,0,7000,7,0,1,dynamic,0,406
+e-prop SNN,0,7000,8,0,1,dynamic,0,135
+e-prop SNN,0,7000,9,0,0,,0,1501
+e-prop SNN,0,7000,10,0,1,static,0,651
+e-prop SNN,0,7000,11,0,1,dynamic,0,91
+e-prop SNN,0,7000,12,0,1,static,0,531
+e-prop SNN,0,7000,13,0,1,dynamic,0,61
+e-prop SNN,0,7000,14,0,1,dynamic,0,26
+e-prop SNN,0,7000,15,0,1,static,0,637
+e-prop SNN,0,7000,16,0,1,dynamic,0,257
+e-prop SNN,0,7000,17,0,1,static,0,561
+e-prop SNN,0,7000,18,0,1,static,0,500
+e-prop SNN,0,7000,19,0,1,dynamic,0,84
+e-prop SNN,0,7000,20,1,0,,0,1115
+e-prop SNN,0,7000,21,0,1,dynamic,0,317
+e-prop SNN,0,7000,22,1,0,,0,1254
+e-prop SNN,0,7000,23,0,1,dynamic,0,677
+e-prop SNN,0,7000,24,0,1,static,0,585
+e-prop SNN,0,7000,25,0,1,dynamic,0,414
+e-prop SNN,0,7000,26,0,1,dynamic,0,78
+e-prop SNN,0,7000,27,0,1,static,0,120
+e-prop SNN,0,7000,28,0,1,dynamic,0,120
+e-prop SNN,0,7000,29,0,1,dynamic,0,661
+e-prop dev L64 SNN,0,7000,0,0,1,dynamic,0,857
+e-prop dev L64 SNN,0,7000,1,0,1,dynamic,0,56
+e-prop dev L64 SNN,0,7000,2,0,1,static,0,468
+e-prop dev L64 SNN,0,7000,3,1,0,,0,590
+e-prop dev L64 SNN,0,7000,4,0,1,dynamic,0,250
+e-prop dev L64 SNN,0,7000,5,0,1,static,0,143
+e-prop dev L64 SNN,0,7000,6,0,1,static,0,386
+e-prop dev L64 SNN,0,7000,7,1,0,,0,241
+e-prop dev L64 SNN,0,7000,8,0,1,dynamic,0,515
+e-prop dev L64 SNN,0,7000,9,0,0,,0,1501
+e-prop dev L64 SNN,0,7000,10,0,1,static,0,201
+e-prop dev L64 SNN,0,7000,11,0,1,dynamic,0,116
+e-prop dev L64 SNN,0,7000,12,0,1,dynamic,0,920
+e-prop dev L64 SNN,0,7000,13,0,1,dynamic,0,60
+e-prop dev L64 SNN,0,7000,14,0,1,dynamic,0,36
+e-prop dev L64 SNN,0,7000,15,0,1,static,0,557
+e-prop dev L64 SNN,0,7000,16,0,0,,0,1501
+e-prop dev L64 SNN,0,7000,17,0,1,static,0,422
+e-prop dev L64 SNN,0,7000,18,1,0,,0,867
+e-prop dev L64 SNN,0,7000,19,0,1,dynamic,0,106
+e-prop dev L64 SNN,0,7000,20,0,1,dynamic,0,165
+e-prop dev L64 SNN,0,7000,21,1,0,,0,234
+e-prop dev L64 SNN,0,7000,22,0,1,static,0,954
+e-prop dev L64 SNN,0,7000,23,0,1,dynamic,0,1451
+e-prop dev L64 SNN,0,7000,24,0,1,dynamic,0,659
+e-prop dev L64 SNN,0,7000,25,0,1,dynamic,0,278
+e-prop dev L64 SNN,0,7000,26,0,1,dynamic,0,90
+e-prop dev L64 SNN,0,7000,27,0,0,,0,1501
+e-prop dev L64 SNN,0,7000,28,1,0,,0,1210
+e-prop dev L64 SNN,0,7000,29,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,0,0,1,static,0,676
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,1,0,1,dynamic,0,61
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,2,0,1,dynamic,0,471
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,3,0,1,dynamic,0,766
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,4,0,1,dynamic,0,934
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,5,0,1,static,0,96
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,6,1,0,,0,1284
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,7,1,0,,0,1044
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,8,0,1,dynamic,0,489
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,9,0,1,dynamic,0,1152
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,10,0,0,,1,345
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,11,0,1,dynamic,0,70
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,12,0,1,dynamic,0,923
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,13,0,1,dynamic,0,67
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,14,0,1,dynamic,0,32
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,15,0,1,static,0,659
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,16,0,1,static,0,625
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,17,0,1,dynamic,0,1196
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,18,0,1,static,0,864
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,19,0,1,dynamic,0,75
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,20,1,0,,0,253
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,21,0,1,static,0,1152
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,22,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,23,0,1,static,0,771
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,24,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,25,0,1,dynamic,0,656
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,26,1,0,,0,530
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,27,1,0,,0,342
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,28,0,1,dynamic,0,167
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,29,0,1,static,0,50
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,0,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,1,0,1,dynamic,0,63
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,2,0,1,static,0,1213
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,3,0,1,dynamic,0,136
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,4,0,0,,1,155
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,5,0,1,dynamic,0,642
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,6,0,1,static,0,1061
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,7,1,0,,0,1023
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,8,0,1,dynamic,0,154
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,9,0,1,static,0,949
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,10,0,1,static,0,795
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,11,0,1,dynamic,0,76
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,12,0,1,dynamic,0,391
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,13,1,0,,0,527
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,14,0,1,dynamic,0,32
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,15,0,0,,1,68
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,16,0,1,dynamic,0,943
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,17,0,1,dynamic,0,754
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,18,0,1,dynamic,0,524
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,19,0,1,dynamic,0,120
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,20,0,1,dynamic,0,1103
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,21,0,0,,1,1037
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,22,0,1,static,0,641
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,23,0,1,static,0,627
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,24,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,25,0,1,static,0,436
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,26,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,27,0,1,static,0,210
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,28,0,1,dynamic,0,121
+e-prop dev L8 nl3 s5 d5 SNN,0,7000,29,0,1,static,0,333
+e-prop SNN,0,7001,0,0,0,,0,1501
+e-prop SNN,0,7001,1,1,0,,0,567
+e-prop SNN,0,7001,2,1,0,,0,326
+e-prop SNN,0,7001,3,1,0,,0,320
+e-prop SNN,0,7001,4,0,1,dynamic,0,667
+e-prop SNN,0,7001,5,0,1,dynamic,0,150
+e-prop SNN,0,7001,6,1,0,,0,526
+e-prop SNN,0,7001,7,1,0,,0,547
+e-prop SNN,0,7001,8,0,1,dynamic,0,249
+e-prop SNN,0,7001,9,0,1,dynamic,0,979
+e-prop SNN,0,7001,10,0,1,dynamic,0,27
+e-prop SNN,0,7001,11,0,1,static,0,1043
+e-prop SNN,0,7001,12,1,0,,0,199
+e-prop SNN,0,7001,13,0,1,static,0,420
+e-prop SNN,0,7001,14,0,1,static,0,365
+e-prop SNN,0,7001,15,0,1,dynamic,0,26
+e-prop SNN,0,7001,16,0,1,dynamic,0,577
+e-prop SNN,0,7001,17,0,1,dynamic,0,803
+e-prop SNN,0,7001,18,0,1,static,0,42
+e-prop SNN,0,7001,19,1,0,,0,251
+e-prop SNN,0,7001,20,0,1,dynamic,0,68
+e-prop SNN,0,7001,21,0,1,static,0,771
+e-prop SNN,0,7001,22,1,0,,0,475
+e-prop SNN,0,7001,23,0,1,static,0,214
+e-prop SNN,0,7001,24,0,1,static,0,192
+e-prop SNN,0,7001,25,1,0,,0,433
+e-prop SNN,0,7001,26,1,0,,0,384
+e-prop SNN,0,7001,27,0,1,dynamic,0,443
+e-prop SNN,0,7001,28,0,1,dynamic,0,421
+e-prop SNN,0,7001,29,0,1,static,0,306
+e-prop dev L64 SNN,0,7001,0,1,0,,0,810
+e-prop dev L64 SNN,0,7001,1,1,0,,0,421
+e-prop dev L64 SNN,0,7001,2,1,0,,0,278
+e-prop dev L64 SNN,0,7001,3,1,0,,0,296
+e-prop dev L64 SNN,0,7001,4,0,1,dynamic,0,1491
+e-prop dev L64 SNN,0,7001,5,0,1,dynamic,0,156
+e-prop dev L64 SNN,0,7001,6,0,1,dynamic,0,484
+e-prop dev L64 SNN,0,7001,7,0,1,static,0,185
+e-prop dev L64 SNN,0,7001,8,0,1,static,0,1021
+e-prop dev L64 SNN,0,7001,9,0,1,dynamic,0,991
+e-prop dev L64 SNN,0,7001,10,0,1,dynamic,0,29
+e-prop dev L64 SNN,0,7001,11,1,0,,0,671
+e-prop dev L64 SNN,0,7001,12,1,0,,0,224
+e-prop dev L64 SNN,0,7001,13,0,1,static,0,783
+e-prop dev L64 SNN,0,7001,14,0,0,,0,1501
+e-prop dev L64 SNN,0,7001,15,0,1,dynamic,0,49
+e-prop dev L64 SNN,0,7001,16,1,0,,0,520
+e-prop dev L64 SNN,0,7001,17,0,1,static,0,208
+e-prop dev L64 SNN,0,7001,18,0,1,static,0,468
+e-prop dev L64 SNN,0,7001,19,1,0,,0,273
+e-prop dev L64 SNN,0,7001,20,0,1,dynamic,0,87
+e-prop dev L64 SNN,0,7001,21,0,1,dynamic,0,625
+e-prop dev L64 SNN,0,7001,22,1,0,,0,574
+e-prop dev L64 SNN,0,7001,23,0,1,static,0,348
+e-prop dev L64 SNN,0,7001,24,0,1,dynamic,0,825
+e-prop dev L64 SNN,0,7001,25,0,0,,0,1501
+e-prop dev L64 SNN,0,7001,26,1,0,,0,318
+e-prop dev L64 SNN,0,7001,27,0,0,,0,1501
+e-prop dev L64 SNN,0,7001,28,1,0,,0,439
+e-prop dev L64 SNN,0,7001,29,1,0,,0,1275
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,0,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,1,0,1,dynamic,0,978
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,2,0,1,dynamic,0,565
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,3,1,0,,0,313
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,4,1,0,,0,911
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,5,1,0,,0,757
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,6,1,0,,0,758
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,7,1,0,,0,1180
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,8,0,1,dynamic,0,273
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,9,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,10,0,1,dynamic,0,38
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,11,0,1,static,0,449
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,12,0,1,dynamic,0,240
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,13,0,1,static,0,456
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,14,0,1,static,0,295
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,15,0,1,dynamic,0,51
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,16,0,1,static,0,366
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,17,0,0,,1,99
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,18,1,0,,0,652
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,19,1,0,,0,368
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,20,0,1,static,0,278
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,21,1,0,,0,638
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,22,1,0,,0,571
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,23,0,1,dynamic,0,877
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,24,1,0,,0,890
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,25,1,0,,0,1315
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,26,1,0,,0,873
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,27,0,1,dynamic,0,457
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,28,0,1,static,0,1004
+e-prop dev L16 nl2 s2 d5 SNN,0,7001,29,1,0,,0,481
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,0,0,1,dynamic,0,555
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,1,1,0,,0,1375
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,2,1,0,,0,888
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,3,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,4,0,1,static,0,393
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,5,1,0,,0,536
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,6,0,1,static,0,259
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,7,1,0,,0,200
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,8,0,1,static,0,732
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,9,0,1,dynamic,0,368
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,10,0,1,dynamic,0,38
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,11,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,12,0,1,dynamic,0,358
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,13,0,1,static,0,1063
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,14,0,1,static,0,1347
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,15,0,1,dynamic,0,27
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,16,0,1,dynamic,0,638
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,17,0,1,dynamic,0,1088
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,18,0,1,static,0,135
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,19,1,0,,0,671
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,20,0,1,dynamic,0,740
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,21,0,1,dynamic,0,665
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,22,0,1,static,0,133
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,23,0,1,static,0,332
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,24,0,1,dynamic,0,473
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,25,1,0,,0,894
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,26,0,1,dynamic,0,580
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,27,0,1,dynamic,0,861
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,28,1,0,,0,720
+e-prop dev L8 nl3 s5 d5 SNN,0,7001,29,0,1,dynamic,0,641
+e-prop SNN,0,7002,0,0,1,dynamic,0,468
+e-prop SNN,0,7002,1,0,0,,0,1501
+e-prop SNN,0,7002,2,0,1,dynamic,0,555
+e-prop SNN,0,7002,3,0,0,,0,1501
+e-prop SNN,0,7002,4,0,1,static,0,448
+e-prop SNN,0,7002,5,1,0,,0,268
+e-prop SNN,0,7002,6,0,1,dynamic,0,491
+e-prop SNN,0,7002,7,0,0,,0,1501
+e-prop SNN,0,7002,8,0,0,,0,1501
+e-prop SNN,0,7002,9,0,0,,1,1107
+e-prop SNN,0,7002,10,0,1,dynamic,0,613
+e-prop SNN,0,7002,11,0,1,dynamic,0,560
+e-prop SNN,0,7002,12,0,1,static,0,257
+e-prop SNN,0,7002,13,0,1,dynamic,0,378
+e-prop SNN,0,7002,14,0,1,dynamic,0,341
+e-prop SNN,0,7002,15,0,0,,0,1501
+e-prop SNN,0,7002,16,0,1,static,0,245
+e-prop SNN,0,7002,17,1,0,,0,250
+e-prop SNN,0,7002,18,1,0,,0,651
+e-prop SNN,0,7002,19,1,0,,0,863
+e-prop SNN,0,7002,20,0,0,,1,1235
+e-prop SNN,0,7002,21,0,0,,0,1501
+e-prop SNN,0,7002,22,1,0,,0,381
+e-prop SNN,0,7002,23,0,0,,1,1399
+e-prop SNN,0,7002,24,0,1,static,0,95
+e-prop SNN,0,7002,25,1,0,,0,745
+e-prop SNN,0,7002,26,0,1,dynamic,0,697
+e-prop SNN,0,7002,27,0,1,static,0,85
+e-prop SNN,0,7002,28,1,0,,0,963
+e-prop SNN,0,7002,29,1,0,,0,808
+e-prop dev L64 SNN,0,7002,0,0,1,dynamic,0,448
+e-prop dev L64 SNN,0,7002,1,0,0,,0,1501
+e-prop dev L64 SNN,0,7002,2,0,0,,1,190
+e-prop dev L64 SNN,0,7002,3,0,1,dynamic,0,1102
+e-prop dev L64 SNN,0,7002,4,1,0,,0,571
+e-prop dev L64 SNN,0,7002,5,0,1,dynamic,0,415
+e-prop dev L64 SNN,0,7002,6,0,1,static,0,669
+e-prop dev L64 SNN,0,7002,7,0,1,static,0,1097
+e-prop dev L64 SNN,0,7002,8,0,1,dynamic,0,343
+e-prop dev L64 SNN,0,7002,9,0,1,dynamic,0,671
+e-prop dev L64 SNN,0,7002,10,0,1,dynamic,0,446
+e-prop dev L64 SNN,0,7002,11,1,0,,0,711
+e-prop dev L64 SNN,0,7002,12,1,0,,0,242
+e-prop dev L64 SNN,0,7002,13,0,1,static,0,178
+e-prop dev L64 SNN,0,7002,14,0,1,dynamic,0,1355
+e-prop dev L64 SNN,0,7002,15,0,1,static,0,749
+e-prop dev L64 SNN,0,7002,16,0,1,dynamic,0,675
+e-prop dev L64 SNN,0,7002,17,1,0,,0,323
+e-prop dev L64 SNN,0,7002,18,1,0,,0,507
+e-prop dev L64 SNN,0,7002,19,1,0,,0,422
+e-prop dev L64 SNN,0,7002,20,0,1,dynamic,0,557
+e-prop dev L64 SNN,0,7002,21,0,1,dynamic,0,315
+e-prop dev L64 SNN,0,7002,22,1,0,,0,390
+e-prop dev L64 SNN,0,7002,23,0,0,,0,1501
+e-prop dev L64 SNN,0,7002,24,1,0,,0,578
+e-prop dev L64 SNN,0,7002,25,1,0,,0,940
+e-prop dev L64 SNN,0,7002,26,1,0,,0,433
+e-prop dev L64 SNN,0,7002,27,0,1,dynamic,0,738
+e-prop dev L64 SNN,0,7002,28,0,1,dynamic,0,96
+e-prop dev L64 SNN,0,7002,29,0,1,static,0,1402
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,0,1,0,,0,1055
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,1,0,1,dynamic,0,1142
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,2,0,1,dynamic,0,751
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,3,0,1,static,0,81
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,4,0,1,static,0,1230
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,5,0,1,dynamic,0,457
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,6,0,1,dynamic,0,604
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,7,0,1,static,0,361
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,8,0,1,dynamic,0,503
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,9,0,1,static,0,229
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,10,0,1,dynamic,0,539
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,11,0,1,dynamic,0,507
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,12,0,1,static,0,662
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,13,0,1,static,0,1123
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,14,0,1,dynamic,0,345
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,15,0,1,static,0,1459
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,16,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,17,1,0,,0,252
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,18,0,1,dynamic,0,149
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,19,0,1,dynamic,0,168
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,20,0,1,dynamic,0,455
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,21,0,1,dynamic,0,1328
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,22,0,1,static,0,121
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,23,0,1,static,0,152
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,24,0,1,static,0,48
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,25,0,1,dynamic,0,774
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,26,1,0,,0,1433
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,27,1,0,,0,716
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,28,1,0,,0,535
+e-prop dev L16 nl2 s2 d5 SNN,0,7002,29,0,0,,1,604
+e-prop SNN,0,7003,0,0,1,dynamic,0,538
+e-prop SNN,0,7003,1,0,1,static,0,634
+e-prop SNN,0,7003,2,0,0,,1,638
+e-prop SNN,0,7003,3,0,1,dynamic,0,188
+e-prop SNN,0,7003,4,0,1,static,0,187
+e-prop SNN,0,7003,5,0,0,,0,1501
+e-prop SNN,0,7003,6,1,0,,0,459
+e-prop SNN,0,7003,7,1,0,,0,962
+e-prop SNN,0,7003,8,0,0,,0,1501
+e-prop SNN,0,7003,9,1,0,,0,707
+e-prop SNN,0,7003,10,0,0,,0,1501
+e-prop SNN,0,7003,11,0,1,dynamic,0,332
+e-prop SNN,0,7003,12,0,1,static,0,126
+e-prop SNN,0,7003,13,0,1,dynamic,0,428
+e-prop SNN,0,7003,14,0,1,static,0,99
+e-prop SNN,0,7003,15,0,1,dynamic,0,43
+e-prop SNN,0,7003,16,1,0,,0,718
+e-prop SNN,0,7003,17,1,0,,0,1051
+e-prop SNN,0,7003,18,0,1,dynamic,0,436
+e-prop SNN,0,7003,19,0,1,dynamic,0,957
+e-prop SNN,0,7003,20,0,1,dynamic,0,75
+e-prop SNN,0,7003,21,0,1,dynamic,0,1173
+e-prop SNN,0,7003,22,0,0,,0,1501
+e-prop SNN,0,7003,23,0,1,static,0,858
+e-prop SNN,0,7003,24,0,1,static,0,1394
+e-prop SNN,0,7003,25,1,0,,0,222
+e-prop SNN,0,7003,26,1,0,,0,267
+e-prop SNN,0,7003,27,0,1,dynamic,0,920
+e-prop SNN,0,7003,28,0,1,dynamic,0,728
+e-prop SNN,0,7003,29,1,0,,0,398
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,0,0,1,dynamic,0,526
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,1,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,2,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,3,0,1,static,0,225
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,4,0,1,static,0,783
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,5,0,1,dynamic,0,742
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,6,0,1,dynamic,0,254
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,7,0,1,static,0,912
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,8,0,0,,1,881
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,9,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,10,0,1,static,0,213
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,11,0,1,static,0,762
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,12,0,1,static,0,419
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,13,0,1,static,0,301
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,14,0,0,,1,865
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,15,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,16,0,1,dynamic,0,542
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,17,1,0,,0,595
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,18,1,0,,0,617
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,19,0,1,dynamic,0,162
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,20,0,1,dynamic,0,429
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,21,0,0,,1,854
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,22,0,1,static,0,1184
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,23,0,1,static,0,826
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,24,0,1,dynamic,0,294
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,25,0,1,static,0,330
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,26,1,0,,0,1339
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,27,0,1,static,0,176
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,28,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7002,29,0,1,dynamic,0,263
+e-prop dev L64 SNN,0,7003,0,1,0,,0,709
+e-prop dev L64 SNN,0,7003,1,0,1,dynamic,0,1183
+e-prop dev L64 SNN,0,7003,2,0,1,dynamic,0,270
+e-prop dev L64 SNN,0,7003,3,0,1,dynamic,0,182
+e-prop dev L64 SNN,0,7003,4,0,1,static,0,182
+e-prop dev L64 SNN,0,7003,5,0,1,static,0,667
+e-prop dev L64 SNN,0,7003,6,1,0,,0,908
+e-prop dev L64 SNN,0,7003,7,1,0,,0,720
+e-prop dev L64 SNN,0,7003,8,0,0,,0,1501
+e-prop dev L64 SNN,0,7003,9,0,1,dynamic,0,717
+e-prop dev L64 SNN,0,7003,10,1,0,,0,583
+e-prop dev L64 SNN,0,7003,11,0,1,dynamic,0,120
+e-prop dev L64 SNN,0,7003,12,0,1,static,0,94
+e-prop dev L64 SNN,0,7003,13,0,0,,0,1501
+e-prop dev L64 SNN,0,7003,14,0,1,static,0,772
+e-prop dev L64 SNN,0,7003,15,1,0,,0,588
+e-prop dev L64 SNN,0,7003,16,0,0,,0,1501
+e-prop dev L64 SNN,0,7003,17,0,1,dynamic,0,490
+e-prop dev L64 SNN,0,7003,18,0,1,dynamic,0,434
+e-prop dev L64 SNN,0,7003,19,1,0,,0,1486
+e-prop dev L64 SNN,0,7003,20,0,1,dynamic,0,100
+e-prop dev L64 SNN,0,7003,21,1,0,,0,312
+e-prop dev L64 SNN,0,7003,22,0,1,static,0,200
+e-prop dev L64 SNN,0,7003,23,0,0,,1,142
+e-prop dev L64 SNN,0,7003,24,0,1,static,0,70
+e-prop dev L64 SNN,0,7003,25,0,1,static,0,757
+e-prop dev L64 SNN,0,7003,26,0,1,dynamic,0,627
+e-prop dev L64 SNN,0,7003,27,1,0,,0,1107
+e-prop dev L64 SNN,0,7003,28,0,1,dynamic,0,360
+e-prop dev L64 SNN,0,7003,29,1,0,,0,476
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,0,0,1,dynamic,0,306
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,1,0,1,dynamic,0,215
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,2,0,0,,1,410
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,3,0,1,dynamic,0,299
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,4,0,1,dynamic,0,1017
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,5,0,1,static,0,207
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,6,0,1,dynamic,0,504
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,7,0,1,dynamic,0,416
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,8,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,9,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,10,0,1,dynamic,0,704
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,11,1,0,,0,373
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,12,0,1,dynamic,0,513
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,13,0,1,dynamic,0,510
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,14,0,1,static,0,266
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,15,0,1,dynamic,0,67
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,16,0,0,,1,494
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,17,0,1,static,0,415
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,18,0,1,static,0,370
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,19,1,0,,0,550
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,20,0,1,dynamic,0,53
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,21,0,1,dynamic,0,1237
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,22,0,1,dynamic,0,1385
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,23,1,0,,0,414
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,24,1,0,,0,1432
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,25,1,0,,0,1065
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,26,1,0,,0,509
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,27,0,1,dynamic,0,455
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,28,0,1,dynamic,0,511
+e-prop dev L16 nl2 s2 d5 SNN,0,7003,29,1,0,,0,983
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,0,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,1,0,1,static,0,460
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,2,1,0,,0,1449
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,3,0,1,dynamic,0,116
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,4,0,1,static,0,371
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,5,0,1,static,0,1292
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,6,0,1,dynamic,0,377
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,7,0,1,static,0,210
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,8,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,9,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,10,1,0,,0,1264
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,11,0,1,dynamic,0,159
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,12,0,0,,1,522
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,13,0,1,dynamic,0,285
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,14,0,1,dynamic,0,333
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,15,0,1,dynamic,0,835
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,16,1,0,,0,218
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,17,0,1,static,0,152
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,18,0,1,dynamic,0,1178
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,19,1,0,,0,1021
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,20,0,1,dynamic,0,86
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,21,0,1,dynamic,0,1088
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,22,0,1,static,0,184
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,23,0,1,dynamic,0,1420
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,24,0,1,static,0,401
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,25,0,1,dynamic,0,1235
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,26,0,1,dynamic,0,1056
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,27,0,1,dynamic,0,631
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,28,0,1,static,0,456
+e-prop dev L8 nl3 s5 d5 SNN,0,7003,29,0,1,dynamic,0,259
+e-prop SNN,0,7004,0,0,1,static,0,343
+e-prop SNN,0,7004,1,1,0,,0,845
+e-prop SNN,0,7004,2,0,1,dynamic,0,346
+e-prop SNN,0,7004,3,0,1,dynamic,0,227
+e-prop SNN,0,7004,4,0,0,,1,341
+e-prop SNN,0,7004,5,0,0,,1,782
+e-prop SNN,0,7004,6,0,1,static,0,581
+e-prop SNN,0,7004,7,0,1,dynamic,0,376
+e-prop SNN,0,7004,8,0,0,,0,1501
+e-prop SNN,0,7004,9,1,0,,0,1388
+e-prop SNN,0,7004,10,0,1,dynamic,0,733
+e-prop SNN,0,7004,11,0,0,,0,1501
+e-prop SNN,0,7004,12,0,1,static,0,893
+e-prop SNN,0,7004,13,0,1,dynamic,0,42
+e-prop SNN,0,7004,14,0,1,static,0,146
+e-prop SNN,0,7004,15,1,0,,0,390
+e-prop SNN,0,7004,16,1,0,,0,695
+e-prop SNN,0,7004,17,0,1,dynamic,0,393
+e-prop SNN,0,7004,18,0,1,static,0,838
+e-prop SNN,0,7004,19,0,1,dynamic,0,326
+e-prop SNN,0,7004,20,0,1,dynamic,0,421
+e-prop SNN,0,7004,21,0,1,static,0,725
+e-prop SNN,0,7004,22,1,0,,0,644
+e-prop SNN,0,7004,23,0,0,,0,1501
+e-prop SNN,0,7004,24,0,1,dynamic,0,222
+e-prop SNN,0,7004,25,0,0,,0,1501
+e-prop SNN,0,7004,26,0,0,,0,1501
+e-prop SNN,0,7004,27,0,1,dynamic,0,416
+e-prop SNN,0,7004,28,1,0,,0,1426
+e-prop SNN,0,7004,29,0,0,,1,527
+e-prop dev L64 SNN,0,7004,0,0,0,,0,1501
+e-prop dev L64 SNN,0,7004,1,1,0,,0,316
+e-prop dev L64 SNN,0,7004,2,1,0,,0,517
+e-prop dev L64 SNN,0,7004,3,0,1,dynamic,0,228
+e-prop dev L64 SNN,0,7004,4,0,1,dynamic,0,969
+e-prop dev L64 SNN,0,7004,5,0,1,static,0,184
+e-prop dev L64 SNN,0,7004,6,0,1,dynamic,0,613
+e-prop dev L64 SNN,0,7004,7,0,1,dynamic,0,401
+e-prop dev L64 SNN,0,7004,8,0,1,dynamic,0,334
+e-prop dev L64 SNN,0,7004,9,0,1,static,0,423
+e-prop dev L64 SNN,0,7004,10,0,1,dynamic,0,1014
+e-prop dev L64 SNN,0,7004,11,0,1,dynamic,0,338
+e-prop dev L64 SNN,0,7004,12,1,0,,0,254
+e-prop dev L64 SNN,0,7004,13,0,1,dynamic,0,39
+e-prop dev L64 SNN,0,7004,14,0,1,static,0,168
+e-prop dev L64 SNN,0,7004,15,1,0,,0,355
+e-prop dev L64 SNN,0,7004,16,0,0,,0,1501
+e-prop dev L64 SNN,0,7004,17,0,0,,0,1501
+e-prop dev L64 SNN,0,7004,18,0,1,static,0,119
+e-prop dev L64 SNN,0,7004,19,0,1,dynamic,0,315
+e-prop dev L64 SNN,0,7004,20,0,0,,0,1501
+e-prop dev L64 SNN,0,7004,21,0,1,dynamic,0,1088
+e-prop dev L64 SNN,0,7004,22,0,1,dynamic,0,460
+e-prop dev L64 SNN,0,7004,23,0,1,static,0,114
+e-prop dev L64 SNN,0,7004,24,1,0,,0,1380
+e-prop dev L64 SNN,0,7004,25,0,1,static,0,412
+e-prop dev L64 SNN,0,7004,26,0,1,dynamic,0,792
+e-prop dev L64 SNN,0,7004,27,0,1,dynamic,0,402
+e-prop dev L64 SNN,0,7004,28,1,0,,0,691
+e-prop dev L64 SNN,0,7004,29,0,1,static,0,238
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,0,0,1,static,0,1185
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,1,1,0,,0,932
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,2,0,1,static,0,327
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,3,1,0,,0,756
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,4,0,1,dynamic,0,970
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,5,0,1,dynamic,0,973
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,6,0,1,static,0,931
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,7,1,0,,0,327
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,8,0,1,dynamic,0,1099
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,9,0,1,dynamic,0,925
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,10,0,1,static,0,500
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,11,0,1,static,0,617
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,12,0,1,static,0,949
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,13,0,1,dynamic,0,44
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,14,0,1,static,0,230
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,15,1,0,,0,577
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,16,0,1,static,0,293
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,17,0,1,dynamic,0,675
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,18,1,0,,0,571
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,19,1,0,,0,217
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,20,0,1,static,0,514
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,21,1,0,,0,704
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,22,0,1,dynamic,0,666
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,23,0,1,dynamic,0,68
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,24,0,1,dynamic,0,264
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,25,0,1,static,0,537
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,26,0,1,dynamic,0,764
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,27,1,0,,0,913
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,28,0,1,dynamic,0,928
+e-prop dev L16 nl2 s2 d5 SNN,0,7004,29,0,1,static,0,345
+e-prop SNN,0,7005,0,1,0,,0,734
+e-prop SNN,0,7005,1,0,0,,0,1501
+e-prop SNN,0,7005,2,0,1,dynamic,0,510
+e-prop SNN,0,7005,3,0,1,static,0,223
+e-prop SNN,0,7005,4,0,1,static,0,173
+e-prop SNN,0,7005,5,0,0,,0,1501
+e-prop SNN,0,7005,6,1,0,,0,507
+e-prop SNN,0,7005,7,0,1,dynamic,0,831
+e-prop SNN,0,7005,8,0,0,,0,1501
+e-prop SNN,0,7005,9,0,1,dynamic,0,712
+e-prop SNN,0,7005,10,0,0,,0,1501
+e-prop SNN,0,7005,11,1,0,,0,841
+e-prop SNN,0,7005,12,1,0,,0,1160
+e-prop SNN,0,7005,13,0,1,dynamic,0,116
+e-prop SNN,0,7005,14,1,0,,0,394
+e-prop SNN,0,7005,15,0,1,dynamic,0,433
+e-prop SNN,0,7005,16,1,0,,0,255
+e-prop SNN,0,7005,17,1,0,,0,362
+e-prop SNN,0,7005,18,1,0,,0,637
+e-prop SNN,0,7005,19,0,0,,0,1501
+e-prop SNN,0,7005,20,0,1,dynamic,0,501
+e-prop SNN,0,7005,21,0,1,static,0,428
+e-prop SNN,0,7005,22,1,0,,0,298
+e-prop SNN,0,7005,23,1,0,,0,527
+e-prop SNN,0,7005,24,0,1,static,0,739
+e-prop SNN,0,7005,25,1,0,,0,622
+e-prop SNN,0,7005,26,1,0,,0,203
+e-prop SNN,0,7005,27,0,1,static,0,672
+e-prop SNN,0,7005,28,1,0,,0,724
+e-prop SNN,0,7005,29,0,1,static,0,289
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,0,0,1,dynamic,0,499
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,1,0,1,dynamic,0,658
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,2,0,1,static,0,302
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,3,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,4,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,5,0,1,dynamic,0,839
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,6,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,7,0,1,dynamic,0,1365
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,8,0,1,dynamic,0,1433
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,9,0,1,static,0,226
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,10,0,1,static,0,363
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,11,0,1,dynamic,0,714
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,12,0,1,static,0,588
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,13,0,1,dynamic,0,39
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,14,0,1,static,0,446
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,15,0,1,static,0,1255
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,16,0,1,dynamic,0,541
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,17,0,1,dynamic,0,931
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,18,0,1,static,0,278
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,19,0,1,dynamic,0,1465
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,20,0,1,static,0,135
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,21,0,1,static,0,297
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,22,0,1,static,0,411
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,23,0,1,static,0,65
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,24,0,1,dynamic,0,336
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,25,0,1,static,0,688
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,26,0,0,,1,85
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,27,1,0,,0,436
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,28,0,0,,1,102
+e-prop dev L8 nl3 s5 d5 SNN,0,7004,29,1,0,,0,520
+e-prop dev L64 SNN,0,7005,0,1,0,,0,261
+e-prop dev L64 SNN,0,7005,1,0,1,dynamic,0,256
+e-prop dev L64 SNN,0,7005,2,0,1,dynamic,0,194
+e-prop dev L64 SNN,0,7005,3,0,1,dynamic,0,1116
+e-prop dev L64 SNN,0,7005,4,0,1,static,0,737
+e-prop dev L64 SNN,0,7005,5,1,0,,0,1326
+e-prop dev L64 SNN,0,7005,6,1,0,,0,1340
+e-prop dev L64 SNN,0,7005,7,0,1,static,0,1013
+e-prop dev L64 SNN,0,7005,8,1,0,,0,1359
+e-prop dev L64 SNN,0,7005,9,0,0,,1,167
+e-prop dev L64 SNN,0,7005,10,0,1,static,0,118
+e-prop dev L64 SNN,0,7005,11,1,0,,0,1426
+e-prop dev L64 SNN,0,7005,12,0,1,dynamic,0,628
+e-prop dev L64 SNN,0,7005,13,0,1,dynamic,0,63
+e-prop dev L64 SNN,0,7005,14,0,1,dynamic,0,906
+e-prop dev L64 SNN,0,7005,15,0,1,dynamic,0,737
+e-prop dev L64 SNN,0,7005,16,0,1,dynamic,0,128
+e-prop dev L64 SNN,0,7005,17,0,1,dynamic,0,457
+e-prop dev L64 SNN,0,7005,18,1,0,,0,528
+e-prop dev L64 SNN,0,7005,19,0,1,static,0,680
+e-prop dev L64 SNN,0,7005,20,0,0,,1,148
+e-prop dev L64 SNN,0,7005,21,0,1,dynamic,0,872
+e-prop dev L64 SNN,0,7005,22,1,0,,0,325
+e-prop dev L64 SNN,0,7005,23,1,0,,0,751
+e-prop dev L64 SNN,0,7005,24,0,0,,0,1501
+e-prop dev L64 SNN,0,7005,25,0,0,,0,1501
+e-prop dev L64 SNN,0,7005,26,1,0,,0,268
+e-prop dev L64 SNN,0,7005,27,0,1,static,0,802
+e-prop dev L64 SNN,0,7005,28,0,1,static,0,290
+e-prop dev L64 SNN,0,7005,29,0,0,,1,83
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,0,0,1,dynamic,0,104
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,1,0,1,dynamic,0,829
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,2,0,1,dynamic,0,151
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,3,0,1,dynamic,0,761
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,4,0,1,dynamic,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,5,1,0,,0,1282
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,6,1,0,,0,389
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,7,0,0,,1,412
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,8,0,0,,1,420
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,9,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,10,1,0,,0,411
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,11,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,12,0,1,dynamic,0,1071
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,13,0,0,,1,480
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,14,0,1,static,0,1107
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,15,0,1,dynamic,0,570
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,16,1,0,,0,654
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,17,0,1,dynamic,0,643
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,18,0,1,static,0,148
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,19,0,1,dynamic,0,1148
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,20,0,1,dynamic,0,445
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,21,0,1,static,0,617
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,22,1,0,,0,567
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,23,1,0,,0,514
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,24,0,1,dynamic,0,311
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,25,0,1,dynamic,0,212
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,26,1,0,,0,236
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,27,0,1,static,0,1040
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,28,0,1,static,0,143
+e-prop dev L16 nl2 s2 d5 SNN,0,7005,29,0,0,,0,1501
+e-prop SNN,0,7006,0,1,0,,0,1022
+e-prop SNN,0,7006,1,1,0,,0,588
+e-prop SNN,0,7006,2,0,0,,0,1501
+e-prop SNN,0,7006,3,0,1,static,0,885
+e-prop SNN,0,7006,4,0,0,,0,1501
+e-prop SNN,0,7006,5,0,0,,1,175
+e-prop SNN,0,7006,6,0,1,dynamic,0,499
+e-prop SNN,0,7006,7,0,0,,0,1501
+e-prop SNN,0,7006,8,0,1,static,0,583
+e-prop SNN,0,7006,9,0,1,static,0,115
+e-prop SNN,0,7006,10,0,0,,0,1501
+e-prop SNN,0,7006,11,0,1,static,0,500
+e-prop SNN,0,7006,12,1,0,,0,223
+e-prop SNN,0,7006,13,1,0,,0,570
+e-prop SNN,0,7006,14,0,1,static,0,504
+e-prop SNN,0,7006,15,0,1,dynamic,0,128
+e-prop SNN,0,7006,16,0,1,static,0,1024
+e-prop SNN,0,7006,17,0,1,dynamic,0,376
+e-prop SNN,0,7006,18,1,0,,0,245
+e-prop SNN,0,7006,19,1,0,,0,302
+e-prop SNN,0,7006,20,0,1,dynamic,0,1259
+e-prop SNN,0,7006,21,1,0,,0,362
+e-prop SNN,0,7006,22,0,1,static,0,946
+e-prop SNN,0,7006,23,0,1,dynamic,0,1121
+e-prop SNN,0,7006,24,0,1,static,0,495
+e-prop SNN,0,7006,25,0,1,dynamic,0,774
+e-prop SNN,0,7006,26,0,1,static,0,1023
+e-prop SNN,0,7006,27,0,1,static,0,51
+e-prop SNN,0,7006,28,0,1,static,0,966
+e-prop SNN,0,7006,29,0,1,static,0,604
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,0,0,1,dynamic,0,118
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,1,0,1,dynamic,0,1398
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,2,0,1,static,0,1027
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,3,0,1,dynamic,0,555
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,4,1,0,,0,555
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,5,0,1,static,0,628
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,6,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,7,0,1,dynamic,0,189
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,8,0,1,dynamic,0,891
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,9,0,1,dynamic,0,511
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,10,0,1,static,0,1226
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,11,0,1,static,0,385
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,12,0,1,dynamic,0,590
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,13,0,1,dynamic,0,58
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,14,0,1,dynamic,0,476
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,15,0,1,dynamic,0,945
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,16,0,1,dynamic,0,164
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,17,0,1,dynamic,0,1425
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,18,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,19,0,1,dynamic,0,128
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,20,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,21,0,1,dynamic,0,896
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,22,0,1,dynamic,0,383
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,23,0,1,static,0,878
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,24,0,0,,1,166
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,25,0,1,dynamic,0,282
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,26,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,27,0,1,static,0,334
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,28,0,1,dynamic,0,1417
+e-prop dev L8 nl3 s5 d5 SNN,0,7005,29,0,0,,1,829
+e-prop dev L64 SNN,0,7006,0,0,0,,0,1501
+e-prop dev L64 SNN,0,7006,1,1,0,,0,453
+e-prop dev L64 SNN,0,7006,2,0,0,,0,1501
+e-prop dev L64 SNN,0,7006,3,0,1,dynamic,0,379
+e-prop dev L64 SNN,0,7006,4,0,1,dynamic,0,66
+e-prop dev L64 SNN,0,7006,5,1,0,,0,436
+e-prop dev L64 SNN,0,7006,6,0,1,dynamic,0,233
+e-prop dev L64 SNN,0,7006,7,0,1,dynamic,0,1155
+e-prop dev L64 SNN,0,7006,8,0,0,,0,1501
+e-prop dev L64 SNN,0,7006,9,0,1,dynamic,0,963
+e-prop dev L64 SNN,0,7006,10,0,1,dynamic,0,85
+e-prop dev L64 SNN,0,7006,11,0,1,dynamic,0,1006
+e-prop dev L64 SNN,0,7006,12,1,0,,0,226
+e-prop dev L64 SNN,0,7006,13,0,1,dynamic,0,121
+e-prop dev L64 SNN,0,7006,14,0,1,static,0,67
+e-prop dev L64 SNN,0,7006,15,0,1,static,0,103
+e-prop dev L64 SNN,0,7006,16,0,1,static,0,577
+e-prop dev L64 SNN,0,7006,17,1,0,,0,634
+e-prop dev L64 SNN,0,7006,18,1,0,,0,284
+e-prop dev L64 SNN,0,7006,19,0,0,,1,215
+e-prop dev L64 SNN,0,7006,20,1,0,,0,1209
+e-prop dev L64 SNN,0,7006,21,1,0,,0,458
+e-prop dev L64 SNN,0,7006,22,0,1,static,0,322
+e-prop dev L64 SNN,0,7006,23,1,0,,0,782
+e-prop dev L64 SNN,0,7006,24,0,0,,0,1501
+e-prop dev L64 SNN,0,7006,25,1,0,,0,887
+e-prop dev L64 SNN,0,7006,26,0,1,dynamic,0,814
+e-prop dev L64 SNN,0,7006,27,0,1,static,0,659
+e-prop dev L64 SNN,0,7006,28,0,1,dynamic,0,165
+e-prop dev L64 SNN,0,7006,29,0,1,dynamic,0,377
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,0,0,1,dynamic,0,495
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,1,0,1,dynamic,0,550
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,2,1,0,,0,837
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,3,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,4,0,1,dynamic,0,88
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,5,1,0,,0,1493
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,6,0,1,dynamic,0,462
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,7,0,1,static,0,1337
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,8,0,0,,1,236
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,9,0,1,static,0,48
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,10,0,1,dynamic,0,867
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,11,0,0,,1,919
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,12,1,0,,0,225
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,13,0,1,dynamic,0,950
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,14,0,1,dynamic,0,757
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,15,0,1,static,0,116
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,16,0,1,static,0,215
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,17,1,0,,0,318
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,18,1,0,,0,549
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,19,0,1,static,0,740
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,20,1,0,,0,1396
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,21,0,1,dynamic,0,154
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,22,0,1,static,0,118
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,23,0,1,dynamic,0,423
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,24,0,1,static,0,855
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,25,0,1,dynamic,0,740
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,26,0,1,dynamic,0,294
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,27,0,1,static,0,954
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,28,1,0,,0,553
+e-prop dev L16 nl2 s2 d5 SNN,0,7006,29,0,1,dynamic,0,521
+e-prop SNN,0,7007,0,0,1,static,0,275
+e-prop SNN,0,7007,1,0,0,,0,1501
+e-prop SNN,0,7007,2,0,0,,0,1501
+e-prop SNN,0,7007,3,0,1,dynamic,0,81
+e-prop SNN,0,7007,4,0,1,dynamic,0,74
+e-prop SNN,0,7007,5,1,0,,0,483
+e-prop SNN,0,7007,6,0,1,dynamic,0,50
+e-prop SNN,0,7007,7,0,1,dynamic,0,364
+e-prop SNN,0,7007,8,1,0,,0,782
+e-prop SNN,0,7007,9,1,0,,0,693
+e-prop SNN,0,7007,10,0,1,dynamic,0,516
+e-prop SNN,0,7007,11,1,0,,0,419
+e-prop SNN,0,7007,12,1,0,,0,236
+e-prop SNN,0,7007,13,0,1,dynamic,0,990
+e-prop SNN,0,7007,14,0,1,dynamic,0,1115
+e-prop SNN,0,7007,15,0,0,,0,1501
+e-prop SNN,0,7007,16,0,1,dynamic,0,215
+e-prop SNN,0,7007,17,0,1,dynamic,0,435
+e-prop SNN,0,7007,18,0,1,dynamic,0,202
+e-prop SNN,0,7007,19,1,0,,0,478
+e-prop SNN,0,7007,20,1,0,,0,330
+e-prop SNN,0,7007,21,0,1,dynamic,0,272
+e-prop SNN,0,7007,22,0,1,static,0,273
+e-prop SNN,0,7007,23,0,1,dynamic,0,682
+e-prop SNN,0,7007,24,0,0,,0,1501
+e-prop SNN,0,7007,25,0,1,static,0,1303
+e-prop SNN,0,7007,26,0,1,dynamic,0,123
+e-prop SNN,0,7007,27,0,1,static,0,256
+e-prop SNN,0,7007,28,1,0,,0,674
+e-prop SNN,0,7007,29,0,1,dynamic,0,41
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,0,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,1,0,1,dynamic,0,571
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,2,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,3,0,1,static,0,963
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,4,1,0,,0,1440
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,5,0,1,static,0,1152
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,6,0,1,dynamic,0,1402
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,7,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,8,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,9,0,1,static,0,836
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,10,0,1,dynamic,0,820
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,11,0,0,,1,882
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,12,1,0,,0,245
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,13,0,1,dynamic,0,600
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,14,0,0,,1,470
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,15,0,1,dynamic,0,207
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,16,0,1,dynamic,0,1089
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,17,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,18,0,1,dynamic,0,120
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,19,0,1,dynamic,0,152
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,20,0,1,static,0,1338
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,21,0,1,static,0,367
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,22,0,1,static,0,852
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,23,1,0,,0,1474
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,24,0,0,,1,156
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,25,0,1,dynamic,0,524
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,26,1,0,,0,656
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,27,0,1,dynamic,0,590
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,28,0,1,dynamic,0,1319
+e-prop dev L8 nl3 s5 d5 SNN,0,7006,29,0,1,dynamic,0,512
+e-prop dev L64 SNN,0,7007,0,1,0,,0,858
+e-prop dev L64 SNN,0,7007,1,0,1,dynamic,0,822
+e-prop dev L64 SNN,0,7007,2,0,1,static,0,488
+e-prop dev L64 SNN,0,7007,3,0,1,static,0,78
+e-prop dev L64 SNN,0,7007,4,0,1,dynamic,0,87
+e-prop dev L64 SNN,0,7007,5,0,1,static,0,507
+e-prop dev L64 SNN,0,7007,6,0,1,dynamic,0,45
+e-prop dev L64 SNN,0,7007,7,0,1,dynamic,0,575
+e-prop dev L64 SNN,0,7007,8,0,0,,1,1403
+e-prop dev L64 SNN,0,7007,9,1,0,,0,1195
+e-prop dev L64 SNN,0,7007,10,0,1,dynamic,0,391
+e-prop dev L64 SNN,0,7007,11,1,0,,0,193
+e-prop dev L64 SNN,0,7007,12,1,0,,0,224
+e-prop dev L64 SNN,0,7007,13,0,1,dynamic,0,1001
+e-prop dev L64 SNN,0,7007,14,0,1,static,0,648
+e-prop dev L64 SNN,0,7007,15,0,1,dynamic,0,845
+e-prop dev L64 SNN,0,7007,16,0,1,dynamic,0,205
+e-prop dev L64 SNN,0,7007,17,0,1,static,0,266
+e-prop dev L64 SNN,0,7007,18,0,1,static,0,67
+e-prop dev L64 SNN,0,7007,19,0,0,,1,294
+e-prop dev L64 SNN,0,7007,20,0,0,,1,373
+e-prop dev L64 SNN,0,7007,21,1,0,,0,726
+e-prop dev L64 SNN,0,7007,22,1,0,,0,730
+e-prop dev L64 SNN,0,7007,23,0,1,static,0,1412
+e-prop dev L64 SNN,0,7007,24,0,0,,0,1501
+e-prop dev L64 SNN,0,7007,25,0,1,static,0,906
+e-prop dev L64 SNN,0,7007,26,1,0,,0,357
+e-prop dev L64 SNN,0,7007,27,0,0,,0,1501
+e-prop dev L64 SNN,0,7007,28,0,1,static,0,1429
+e-prop dev L64 SNN,0,7007,29,0,1,dynamic,0,35
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,0,0,1,dynamic,0,1088
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,1,1,0,,0,1030
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,2,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,3,1,0,,0,297
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,4,0,1,dynamic,0,71
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,5,0,1,static,0,676
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,6,0,1,dynamic,0,414
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,7,1,0,,0,381
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,8,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,9,0,1,static,0,430
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,10,0,1,static,0,849
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,11,1,0,,0,387
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,12,0,1,dynamic,0,274
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,13,0,1,dynamic,0,201
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,14,0,1,dynamic,0,334
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,15,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,16,0,1,dynamic,0,246
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,17,0,1,static,0,409
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,18,0,1,dynamic,0,1213
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,19,1,0,,0,658
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,20,1,0,,0,1053
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,21,0,1,dynamic,0,256
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,22,0,1,static,0,252
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,23,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,24,0,1,static,0,551
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,25,1,0,,0,1046
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,26,1,0,,0,1141
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,27,1,0,,0,752
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,28,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7007,29,0,1,dynamic,0,78
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,0,0,1,dynamic,0,720
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,1,0,1,dynamic,0,825
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,2,0,1,dynamic,0,337
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,3,0,1,dynamic,0,128
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,4,0,1,dynamic,0,425
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,5,0,1,static,0,114
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,6,1,0,,0,1239
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,7,0,1,dynamic,0,403
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,8,0,0,,1,1207
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,9,0,1,static,0,333
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,10,1,0,,0,1131
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,11,0,1,static,0,54
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,12,1,0,,0,716
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,13,0,0,,1,1442
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,14,0,0,,1,341
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,15,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,16,0,1,static,0,202
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,17,0,1,dynamic,0,778
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,18,0,0,,1,73
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,19,0,1,dynamic,0,297
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,20,0,1,dynamic,0,246
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,21,0,1,dynamic,0,460
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,22,0,1,static,0,220
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,23,0,1,static,0,133
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,24,0,0,,0,1501
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,25,0,1,static,0,1245
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,26,1,0,,0,590
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,27,0,1,static,0,322
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,28,0,1,static,0,684
+e-prop dev L8 nl3 s5 d5 SNN,0,7007,29,0,1,dynamic,0,57

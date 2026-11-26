@@ -1,0 +1,23 @@
+episodes_pilot_b.csv: 0 tasks already done, 24 to run (720 episodes, 1 workers)
+  [1/24] Frozen SNN net0 seed7000: 0.13  elapsed 5.9 min, eta 136.5 min
+  [2/24] Frozen dev L16 nl2 s2 d5 SNN net0 seed7000: 0.17  elapsed 17.0 min, eta 187.4 min
+  [3/24] Frozen dev L8 nl3 s5 d5 SNN net0 seed7000: 0.07  elapsed 27.5 min, eta 192.7 min
+  [4/24] Frozen SNN net0 seed7001: 0.43  elapsed 33.3 min, eta 166.6 min
+  [5/24] Frozen dev L16 nl2 s2 d5 SNN net0 seed7001: 0.43  elapsed 43.3 min, eta 164.6 min
+  [6/24] Frozen dev L8 nl3 s5 d5 SNN net0 seed7001: 0.23  elapsed 51.6 min, eta 154.9 min
+  [7/24] Frozen SNN net0 seed7002: 0.27  elapsed 53.8 min, eta 130.5 min
+  [8/24] Frozen dev L16 nl2 s2 d5 SNN net0 seed7002: 0.17  elapsed 57.9 min, eta 115.8 min
+  [9/24] Frozen dev L8 nl3 s5 d5 SNN net0 seed7002: 0.10  elapsed 62.8 min, eta 104.7 min
+  [10/24] Frozen SNN net0 seed7003: 0.10  elapsed 64.7 min, eta 90.6 min
+  [11/24] Frozen dev L16 nl2 s2 d5 SNN net0 seed7003: 0.23  elapsed 68.8 min, eta 81.3 min
+  [12/24] Frozen dev L8 nl3 s5 d5 SNN net0 seed7003: 0.13  elapsed 73.4 min, eta 73.4 min
+  [13/24] Frozen SNN net0 seed7004: 0.23  elapsed 75.5 min, eta 63.9 min
+  [14/24] Frozen dev L16 nl2 s2 d5 SNN net0 seed7004: 0.27  elapsed 81.0 min, eta 57.8 min
+  [15/24] Frozen dev L8 nl3 s5 d5 SNN net0 seed7004: 0.07  elapsed 89.6 min, eta 53.8 min
+  [16/24] Frozen SNN net0 seed7005: 0.13  elapsed 95.4 min, eta 47.7 min
+  [17/24] Frozen dev L16 nl2 s2 d5 SNN net0 seed7005: 0.23  elapsed 104.7 min, eta 43.1 min
+  [18/24] Frozen dev L8 nl3 s5 d5 SNN net0 seed7005: 0.03  elapsed 124.8 min, eta 41.6 min
+  [19/24] Frozen SNN net0 seed7006: 0.20  elapsed 256.7 min, eta 67.5 min
+  [20/24] Frozen dev L16 nl2 s2 d5 SNN net0 seed7006: 0.23  elapsed 269.7 min, eta 53.9 min
+  [21/24] Frozen dev L8 nl3 s5 d5 SNN net0 seed7006: 0.13  elapsed 282.7 min, eta 40.4 min
+  [22/24] Frozen SNN net0 seed7007: 0.20  elapsed 289.5 min, eta 26.3 min

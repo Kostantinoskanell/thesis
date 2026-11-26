@@ -1,0 +1,34 @@
+episodes_pilot_a.csv: 0 tasks already done, 32 to run (960 episodes, 2 workers)
+  [1/32] e-prop SNN net0 seed7000: 0.13  elapsed 11.7 min, eta 364.2 min
+  [2/32] e-prop dev L64 SNN net0 seed7000: 0.17  elapsed 22.7 min, eta 340.7 min
+  [3/32] e-prop dev L16 nl2 s2 d5 SNN net0 seed7000: 0.17  elapsed 30.4 min, eta 294.3 min
+  [4/32] e-prop dev L8 nl3 s5 d5 SNN net0 seed7000: 0.07  elapsed 33.0 min, eta 230.9 min
+  [5/32] e-prop SNN net0 seed7001: 0.33  elapsed 35.0 min, eta 189.0 min
+  [6/32] e-prop dev L64 SNN net0 seed7001: 0.40  elapsed 43.4 min, eta 187.9 min
+  [7/32] e-prop dev L16 nl2 s2 d5 SNN net0 seed7001: 0.43  elapsed 47.1 min, eta 168.3 min
+  [8/32] e-prop dev L8 nl3 s5 d5 SNN net0 seed7001: 0.23  elapsed 54.6 min, eta 163.7 min
+  [9/32] e-prop SNN net0 seed7002: 0.27  elapsed 55.1 min, eta 140.8 min
+  [10/32] e-prop dev L64 SNN net0 seed7002: 0.33  elapsed 64.6 min, eta 142.1 min
+  [11/32] e-prop dev L16 nl2 s2 d5 SNN net0 seed7002: 0.17  elapsed 65.5 min, eta 125.1 min
+  [12/32] e-prop SNN net0 seed7003: 0.27  elapsed 72.4 min, eta 120.6 min
+  [13/32] e-prop dev L8 nl3 s5 d5 SNN net0 seed7002: 0.10  elapsed 75.3 min, eta 110.1 min
+  [14/32] e-prop dev L64 SNN net0 seed7003: 0.30  elapsed 79.0 min, eta 101.5 min
+  [15/32] e-prop dev L16 nl2 s2 d5 SNN net0 seed7003: 0.23  elapsed 80.6 min, eta 91.3 min
+  [16/32] e-prop dev L8 nl3 s5 d5 SNN net0 seed7003: 0.13  elapsed 83.6 min, eta 83.6 min
+  [17/32] e-prop SNN net0 seed7004: 0.20  elapsed 83.7 min, eta 73.8 min
+  [18/32] e-prop dev L64 SNN net0 seed7004: 0.20  elapsed 87.3 min, eta 67.9 min
+  [19/32] e-prop dev L16 nl2 s2 d5 SNN net0 seed7004: 0.27  elapsed 87.9 min, eta 60.1 min
+  [20/32] e-prop SNN net0 seed7005: 0.43  elapsed 90.8 min, eta 54.5 min
+  [21/32] e-prop dev L8 nl3 s5 d5 SNN net0 seed7004: 0.07  elapsed 91.5 min, eta 47.9 min
+  [22/32] e-prop dev L64 SNN net0 seed7005: 0.30  elapsed 94.8 min, eta 43.1 min
+  [23/32] e-prop dev L16 nl2 s2 d5 SNN net0 seed7005: 0.23  elapsed 96.0 min, eta 37.6 min
+  [24/32] e-prop SNN net0 seed7006: 0.23  elapsed 99.0 min, eta 33.0 min
+  [25/32] e-prop dev L8 nl3 s5 d5 SNN net0 seed7005: 0.03  elapsed 99.7 min, eta 27.9 min
+  [26/32] e-prop dev L64 SNN net0 seed7006: 0.30  elapsed 102.8 min, eta 23.7 min
+  [27/32] e-prop dev L16 nl2 s2 d5 SNN net0 seed7006: 0.23  elapsed 103.8 min, eta 19.2 min
+  [28/32] e-prop SNN net0 seed7007: 0.27  elapsed 107.3 min, eta 15.3 min
+  [29/32] e-prop dev L8 nl3 s5 d5 SNN net0 seed7006: 0.13  elapsed 111.9 min, eta 11.6 min
+  [30/32] e-prop dev L64 SNN net0 seed7007: 0.23  elapsed 115.4 min, eta 7.7 min
+  [31/32] e-prop dev L16 nl2 s2 d5 SNN net0 seed7007: 0.30  elapsed 121.2 min, eta 3.9 min
+  [32/32] e-prop dev L8 nl3 s5 d5 SNN net0 seed7007: 0.13  elapsed 122.8 min, eta 0.0 min
+done in 122.8 min -> C:\Users\hapos\Desktop\thesis\archive\DA_device_plasticity\episodes_pilot_a.csv

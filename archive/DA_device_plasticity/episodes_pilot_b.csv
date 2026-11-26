@@ -1,0 +1,661 @@
+controller,net,seed,ep,reached,collision,collision_kind,fell,steps
+Frozen SNN,0,7000,0,0,1,static,0,747
+Frozen SNN,0,7000,1,0,1,dynamic,0,64
+Frozen SNN,0,7000,2,0,0,,0,1501
+Frozen SNN,0,7000,3,1,0,,0,880
+Frozen SNN,0,7000,4,0,1,dynamic,0,287
+Frozen SNN,0,7000,5,0,1,static,0,210
+Frozen SNN,0,7000,6,0,1,static,0,1033
+Frozen SNN,0,7000,7,0,1,dynamic,0,1439
+Frozen SNN,0,7000,8,0,1,dynamic,0,193
+Frozen SNN,0,7000,9,0,0,,0,1501
+Frozen SNN,0,7000,10,0,1,static,0,1291
+Frozen SNN,0,7000,11,0,1,dynamic,0,101
+Frozen SNN,0,7000,12,0,1,static,0,560
+Frozen SNN,0,7000,13,0,1,dynamic,0,94
+Frozen SNN,0,7000,14,0,1,dynamic,0,32
+Frozen SNN,0,7000,15,0,1,dynamic,0,768
+Frozen SNN,0,7000,16,0,1,dynamic,0,306
+Frozen SNN,0,7000,17,0,0,,0,1501
+Frozen SNN,0,7000,18,0,1,dynamic,0,561
+Frozen SNN,0,7000,19,0,0,,0,1501
+Frozen SNN,0,7000,20,0,1,static,0,1252
+Frozen SNN,0,7000,21,1,0,,0,638
+Frozen SNN,0,7000,22,1,0,,0,1406
+Frozen SNN,0,7000,23,0,1,static,0,836
+Frozen SNN,0,7000,24,0,0,,0,1501
+Frozen SNN,0,7000,25,0,1,dynamic,0,420
+Frozen SNN,0,7000,26,0,1,static,0,1322
+Frozen SNN,0,7000,27,0,1,static,0,450
+Frozen SNN,0,7000,28,1,0,,0,1308
+Frozen SNN,0,7000,29,0,1,dynamic,0,1332
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,0,0,1,static,0,676
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,1,0,1,dynamic,0,61
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,2,0,1,dynamic,0,471
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,3,0,1,dynamic,0,766
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,4,0,1,dynamic,0,934
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,5,0,1,static,0,96
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,6,1,0,,0,1284
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,7,1,0,,0,1044
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,8,0,1,dynamic,0,489
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,9,0,1,dynamic,0,1152
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,10,0,0,,1,345
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,11,0,1,dynamic,0,70
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,12,0,1,dynamic,0,923
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,13,0,1,dynamic,0,67
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,14,0,1,dynamic,0,32
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,15,0,1,static,0,659
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,16,0,1,static,0,625
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,17,0,1,dynamic,0,1196
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,18,0,1,static,0,864
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,19,0,1,dynamic,0,75
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,20,1,0,,0,253
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,21,0,1,static,0,1152
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,22,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,23,0,1,static,0,771
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,24,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,25,0,1,dynamic,0,656
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,26,1,0,,0,530
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,27,1,0,,0,342
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,28,0,1,dynamic,0,167
+Frozen dev L16 nl2 s2 d5 SNN,0,7000,29,0,1,static,0,50
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,0,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,1,0,1,dynamic,0,63
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,2,0,1,static,0,1213
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,3,0,1,dynamic,0,136
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,4,0,0,,1,155
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,5,0,1,dynamic,0,642
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,6,0,1,static,0,1061
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,7,1,0,,0,1023
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,8,0,1,dynamic,0,154
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,9,0,1,static,0,949
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,10,0,1,static,0,795
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,11,0,1,dynamic,0,76
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,12,0,1,dynamic,0,391
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,13,1,0,,0,527
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,14,0,1,dynamic,0,32
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,15,0,0,,1,68
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,16,0,1,dynamic,0,943
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,17,0,1,dynamic,0,754
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,18,0,1,dynamic,0,524
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,19,0,1,dynamic,0,120
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,20,0,1,dynamic,0,1103
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,21,0,0,,1,1037
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,22,0,1,static,0,641
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,23,0,1,static,0,627
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,24,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,25,0,1,static,0,436
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,26,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,27,0,1,static,0,210
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,28,0,1,dynamic,0,121
+Frozen dev L8 nl3 s5 d5 SNN,0,7000,29,0,1,static,0,333
+Frozen SNN,0,7001,0,0,0,,1,1058
+Frozen SNN,0,7001,1,1,0,,0,707
+Frozen SNN,0,7001,2,1,0,,0,887
+Frozen SNN,0,7001,3,1,0,,0,392
+Frozen SNN,0,7001,4,0,1,dynamic,0,485
+Frozen SNN,0,7001,5,1,0,,0,617
+Frozen SNN,0,7001,6,1,0,,0,691
+Frozen SNN,0,7001,7,1,0,,0,1248
+Frozen SNN,0,7001,8,0,1,dynamic,0,273
+Frozen SNN,0,7001,9,0,1,dynamic,0,289
+Frozen SNN,0,7001,10,0,1,dynamic,0,34
+Frozen SNN,0,7001,11,1,0,,0,620
+Frozen SNN,0,7001,12,1,0,,0,249
+Frozen SNN,0,7001,13,0,1,dynamic,0,1329
+Frozen SNN,0,7001,14,0,0,,0,1501
+Frozen SNN,0,7001,15,0,1,dynamic,0,58
+Frozen SNN,0,7001,16,1,0,,0,483
+Frozen SNN,0,7001,17,0,0,,0,1501
+Frozen SNN,0,7001,18,0,0,,0,1501
+Frozen SNN,0,7001,19,1,0,,0,1143
+Frozen SNN,0,7001,20,0,1,dynamic,0,85
+Frozen SNN,0,7001,21,1,0,,0,761
+Frozen SNN,0,7001,22,1,0,,0,496
+Frozen SNN,0,7001,23,0,1,static,0,1165
+Frozen SNN,0,7001,24,0,1,dynamic,0,1240
+Frozen SNN,0,7001,25,0,1,static,0,513
+Frozen SNN,0,7001,26,1,0,,0,564
+Frozen SNN,0,7001,27,0,0,,0,1501
+Frozen SNN,0,7001,28,0,1,dynamic,0,1302
+Frozen SNN,0,7001,29,0,1,dynamic,0,656
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,0,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,1,0,1,dynamic,0,978
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,2,0,1,dynamic,0,565
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,3,1,0,,0,313
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,4,1,0,,0,911
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,5,1,0,,0,757
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,6,1,0,,0,758
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,7,1,0,,0,1180
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,8,0,1,dynamic,0,273
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,9,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,10,0,1,dynamic,0,38
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,11,0,1,static,0,449
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,12,0,1,dynamic,0,240
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,13,0,1,static,0,456
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,14,0,1,static,0,295
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,15,0,1,dynamic,0,51
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,16,0,1,static,0,366
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,17,0,0,,1,99
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,18,1,0,,0,652
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,19,1,0,,0,368
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,20,0,1,static,0,278
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,21,1,0,,0,638
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,22,1,0,,0,571
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,23,0,1,dynamic,0,877
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,24,1,0,,0,890
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,25,1,0,,0,1315
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,26,1,0,,0,873
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,27,0,1,dynamic,0,457
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,28,0,1,static,0,1004
+Frozen dev L16 nl2 s2 d5 SNN,0,7001,29,1,0,,0,481
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,0,0,1,dynamic,0,555
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,1,1,0,,0,1375
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,2,1,0,,0,888
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,3,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,4,0,1,static,0,393
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,5,1,0,,0,536
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,6,0,1,static,0,259
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,7,1,0,,0,200
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,8,0,1,static,0,732
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,9,0,1,dynamic,0,368
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,10,0,1,dynamic,0,38
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,11,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,12,0,1,dynamic,0,358
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,13,0,1,static,0,1063
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,14,0,1,static,0,1347
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,15,0,1,dynamic,0,27
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,16,0,1,dynamic,0,638
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,17,0,1,dynamic,0,1088
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,18,0,1,static,0,135
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,19,1,0,,0,671
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,20,0,1,dynamic,0,740
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,21,0,1,dynamic,0,665
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,22,0,1,static,0,133
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,23,0,1,static,0,332
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,24,0,1,dynamic,0,473
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,25,1,0,,0,894
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,26,0,1,dynamic,0,580
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,27,0,1,dynamic,0,861
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,28,1,0,,0,720
+Frozen dev L8 nl3 s5 d5 SNN,0,7001,29,0,1,dynamic,0,641
+Frozen SNN,0,7002,0,0,1,static,0,642
+Frozen SNN,0,7002,1,0,0,,0,1501
+Frozen SNN,0,7002,2,0,1,dynamic,0,582
+Frozen SNN,0,7002,3,0,0,,0,1501
+Frozen SNN,0,7002,4,1,0,,0,635
+Frozen SNN,0,7002,5,0,1,dynamic,0,422
+Frozen SNN,0,7002,6,1,0,,0,340
+Frozen SNN,0,7002,7,0,1,static,0,548
+Frozen SNN,0,7002,8,0,1,static,0,729
+Frozen SNN,0,7002,9,1,0,,0,1402
+Frozen SNN,0,7002,10,0,1,dynamic,0,515
+Frozen SNN,0,7002,11,1,0,,0,632
+Frozen SNN,0,7002,12,1,0,,0,465
+Frozen SNN,0,7002,13,0,1,static,0,318
+Frozen SNN,0,7002,14,0,1,dynamic,0,1408
+Frozen SNN,0,7002,15,0,0,,0,1501
+Frozen SNN,0,7002,16,0,1,dynamic,0,621
+Frozen SNN,0,7002,17,1,0,,0,386
+Frozen SNN,0,7002,18,0,1,dynamic,0,101
+Frozen SNN,0,7002,19,0,0,,0,1501
+Frozen SNN,0,7002,20,0,0,,0,1501
+Frozen SNN,0,7002,21,0,0,,0,1501
+Frozen SNN,0,7002,22,1,0,,0,407
+Frozen SNN,0,7002,23,0,1,static,0,628
+Frozen SNN,0,7002,24,0,1,dynamic,0,247
+Frozen SNN,0,7002,25,1,0,,0,770
+Frozen SNN,0,7002,26,0,0,,1,253
+Frozen SNN,0,7002,27,0,1,dynamic,0,913
+Frozen SNN,0,7002,28,0,1,dynamic,0,280
+Frozen SNN,0,7002,29,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,0,1,0,,0,1055
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,1,0,1,dynamic,0,1142
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,2,0,1,dynamic,0,751
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,3,0,1,static,0,81
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,4,0,1,static,0,1230
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,5,0,1,dynamic,0,457
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,6,0,1,dynamic,0,604
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,7,0,1,static,0,361
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,8,0,1,dynamic,0,503
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,9,0,1,static,0,229
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,10,0,1,dynamic,0,539
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,11,0,1,dynamic,0,507
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,12,0,1,static,0,662
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,13,0,1,static,0,1123
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,14,0,1,dynamic,0,345
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,15,0,1,static,0,1459
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,16,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,17,1,0,,0,252
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,18,0,1,dynamic,0,149
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,19,0,1,dynamic,0,168
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,20,0,1,dynamic,0,455
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,21,0,1,dynamic,0,1328
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,22,0,1,static,0,121
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,23,0,1,static,0,152
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,24,0,1,static,0,48
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,25,0,1,dynamic,0,774
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,26,1,0,,0,1433
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,27,1,0,,0,716
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,28,1,0,,0,535
+Frozen dev L16 nl2 s2 d5 SNN,0,7002,29,0,0,,1,604
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,0,0,1,dynamic,0,526
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,1,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,2,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,3,0,1,static,0,225
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,4,0,1,static,0,783
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,5,0,1,dynamic,0,742
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,6,0,1,dynamic,0,254
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,7,0,1,static,0,912
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,8,0,0,,1,881
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,9,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,10,0,1,static,0,213
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,11,0,1,static,0,762
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,12,0,1,static,0,419
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,13,0,1,static,0,301
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,14,0,0,,1,865
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,15,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,16,0,1,dynamic,0,542
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,17,1,0,,0,595
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,18,1,0,,0,617
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,19,0,1,dynamic,0,162
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,20,0,1,dynamic,0,429
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,21,0,0,,1,854
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,22,0,1,static,0,1184
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,23,0,1,static,0,826
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,24,0,1,dynamic,0,294
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,25,0,1,static,0,330
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,26,1,0,,0,1339
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,27,0,1,static,0,176
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,28,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7002,29,0,1,dynamic,0,263
+Frozen SNN,0,7003,0,0,1,dynamic,0,373
+Frozen SNN,0,7003,1,0,1,dynamic,0,209
+Frozen SNN,0,7003,2,0,1,dynamic,0,412
+Frozen SNN,0,7003,3,0,1,dynamic,0,183
+Frozen SNN,0,7003,4,0,1,dynamic,0,619
+Frozen SNN,0,7003,5,1,0,,0,588
+Frozen SNN,0,7003,6,0,0,,1,582
+Frozen SNN,0,7003,7,0,1,dynamic,0,494
+Frozen SNN,0,7003,8,0,1,dynamic,0,329
+Frozen SNN,0,7003,9,0,0,,0,1501
+Frozen SNN,0,7003,10,1,0,,0,666
+Frozen SNN,0,7003,11,0,1,dynamic,0,318
+Frozen SNN,0,7003,12,0,1,static,0,207
+Frozen SNN,0,7003,13,0,1,dynamic,0,838
+Frozen SNN,0,7003,14,0,1,static,0,743
+Frozen SNN,0,7003,15,0,1,dynamic,0,53
+Frozen SNN,0,7003,16,0,0,,0,1501
+Frozen SNN,0,7003,17,0,1,dynamic,0,462
+Frozen SNN,0,7003,18,0,0,,0,1501
+Frozen SNN,0,7003,19,0,1,dynamic,0,799
+Frozen SNN,0,7003,20,0,1,dynamic,0,83
+Frozen SNN,0,7003,21,0,1,dynamic,0,1301
+Frozen SNN,0,7003,22,0,0,,0,1501
+Frozen SNN,0,7003,23,0,1,dynamic,0,869
+Frozen SNN,0,7003,24,0,1,static,0,700
+Frozen SNN,0,7003,25,0,0,,0,1501
+Frozen SNN,0,7003,26,0,1,dynamic,0,683
+Frozen SNN,0,7003,27,0,1,static,0,556
+Frozen SNN,0,7003,28,0,0,,0,1501
+Frozen SNN,0,7003,29,1,0,,0,891
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,0,0,1,dynamic,0,306
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,1,0,1,dynamic,0,215
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,2,0,0,,1,410
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,3,0,1,dynamic,0,299
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,4,0,1,dynamic,0,1017
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,5,0,1,static,0,207
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,6,0,1,dynamic,0,504
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,7,0,1,dynamic,0,416
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,8,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,9,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,10,0,1,dynamic,0,704
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,11,1,0,,0,373
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,12,0,1,dynamic,0,513
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,13,0,1,dynamic,0,510
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,14,0,1,static,0,266
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,15,0,1,dynamic,0,67
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,16,0,0,,1,494
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,17,0,1,static,0,415
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,18,0,1,static,0,370
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,19,1,0,,0,550
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,20,0,1,dynamic,0,53
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,21,0,1,dynamic,0,1237
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,22,0,1,dynamic,0,1385
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,23,1,0,,0,414
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,24,1,0,,0,1432
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,25,1,0,,0,1065
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,26,1,0,,0,509
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,27,0,1,dynamic,0,455
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,28,0,1,dynamic,0,511
+Frozen dev L16 nl2 s2 d5 SNN,0,7003,29,1,0,,0,983
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,0,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,1,0,1,static,0,460
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,2,1,0,,0,1449
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,3,0,1,dynamic,0,116
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,4,0,1,static,0,371
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,5,0,1,static,0,1292
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,6,0,1,dynamic,0,377
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,7,0,1,static,0,210
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,8,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,9,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,10,1,0,,0,1264
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,11,0,1,dynamic,0,159
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,12,0,0,,1,522
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,13,0,1,dynamic,0,285
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,14,0,1,dynamic,0,333
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,15,0,1,dynamic,0,835
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,16,1,0,,0,218
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,17,0,1,static,0,152
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,18,0,1,dynamic,0,1178
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,19,1,0,,0,1021
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,20,0,1,dynamic,0,86
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,21,0,1,dynamic,0,1088
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,22,0,1,static,0,184
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,23,0,1,dynamic,0,1420
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,24,0,1,static,0,401
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,25,0,1,dynamic,0,1235
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,26,0,1,dynamic,0,1056
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,27,0,1,dynamic,0,631
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,28,0,1,static,0,456
+Frozen dev L8 nl3 s5 d5 SNN,0,7003,29,0,1,dynamic,0,259
+Frozen SNN,0,7004,0,0,1,static,0,246
+Frozen SNN,0,7004,1,1,0,,0,1106
+Frozen SNN,0,7004,2,0,1,dynamic,0,365
+Frozen SNN,0,7004,3,0,1,dynamic,0,240
+Frozen SNN,0,7004,4,0,1,dynamic,0,936
+Frozen SNN,0,7004,5,0,0,,0,1501
+Frozen SNN,0,7004,6,0,1,dynamic,0,893
+Frozen SNN,0,7004,7,0,1,dynamic,0,429
+Frozen SNN,0,7004,8,0,1,dynamic,0,411
+Frozen SNN,0,7004,9,0,0,,0,1501
+Frozen SNN,0,7004,10,1,0,,0,1055
+Frozen SNN,0,7004,11,0,0,,0,1501
+Frozen SNN,0,7004,12,0,1,static,0,1375
+Frozen SNN,0,7004,13,0,1,dynamic,0,46
+Frozen SNN,0,7004,14,0,1,dynamic,0,488
+Frozen SNN,0,7004,15,0,1,static,0,745
+Frozen SNN,0,7004,16,1,0,,0,600
+Frozen SNN,0,7004,17,0,1,dynamic,0,831
+Frozen SNN,0,7004,18,0,1,dynamic,0,925
+Frozen SNN,0,7004,19,0,0,,0,1501
+Frozen SNN,0,7004,20,0,1,dynamic,0,385
+Frozen SNN,0,7004,21,1,0,,0,757
+Frozen SNN,0,7004,22,1,0,,0,612
+Frozen SNN,0,7004,23,0,1,dynamic,0,69
+Frozen SNN,0,7004,24,0,1,dynamic,0,220
+Frozen SNN,0,7004,25,0,1,dynamic,0,1462
+Frozen SNN,0,7004,26,0,0,,0,1501
+Frozen SNN,0,7004,27,1,0,,0,1120
+Frozen SNN,0,7004,28,1,0,,0,346
+Frozen SNN,0,7004,29,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,0,0,1,static,0,1185
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,1,1,0,,0,932
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,2,0,1,static,0,327
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,3,1,0,,0,756
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,4,0,1,dynamic,0,970
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,5,0,1,dynamic,0,973
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,6,0,1,static,0,931
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,7,1,0,,0,327
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,8,0,1,dynamic,0,1099
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,9,0,1,dynamic,0,925
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,10,0,1,static,0,500
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,11,0,1,static,0,617
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,12,0,1,static,0,949
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,13,0,1,dynamic,0,44
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,14,0,1,static,0,230
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,15,1,0,,0,577
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,16,0,1,static,0,293
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,17,0,1,dynamic,0,675
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,18,1,0,,0,571
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,19,1,0,,0,217
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,20,0,1,static,0,514
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,21,1,0,,0,704
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,22,0,1,dynamic,0,666
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,23,0,1,dynamic,0,68
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,24,0,1,dynamic,0,264
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,25,0,1,static,0,537
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,26,0,1,dynamic,0,764
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,27,1,0,,0,913
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,28,0,1,dynamic,0,928
+Frozen dev L16 nl2 s2 d5 SNN,0,7004,29,0,1,static,0,345
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,0,0,1,dynamic,0,499
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,1,0,1,dynamic,0,658
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,2,0,1,static,0,302
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,3,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,4,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,5,0,1,dynamic,0,839
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,6,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,7,0,1,dynamic,0,1365
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,8,0,1,dynamic,0,1433
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,9,0,1,static,0,226
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,10,0,1,static,0,363
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,11,0,1,dynamic,0,714
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,12,0,1,static,0,588
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,13,0,1,dynamic,0,39
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,14,0,1,static,0,446
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,15,0,1,static,0,1255
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,16,0,1,dynamic,0,541
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,17,0,1,dynamic,0,931
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,18,0,1,static,0,278
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,19,0,1,dynamic,0,1465
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,20,0,1,static,0,135
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,21,0,1,static,0,297
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,22,0,1,static,0,411
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,23,0,1,static,0,65
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,24,0,1,dynamic,0,336
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,25,0,1,static,0,688
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,26,0,0,,1,85
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,27,1,0,,0,436
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,28,0,0,,1,102
+Frozen dev L8 nl3 s5 d5 SNN,0,7004,29,1,0,,0,520
+Frozen SNN,0,7005,0,0,1,static,0,409
+Frozen SNN,0,7005,1,0,0,,0,1501
+Frozen SNN,0,7005,2,0,1,static,0,1075
+Frozen SNN,0,7005,3,0,1,static,0,175
+Frozen SNN,0,7005,4,0,0,,0,1501
+Frozen SNN,0,7005,5,1,0,,0,789
+Frozen SNN,0,7005,6,1,0,,0,742
+Frozen SNN,0,7005,7,0,0,,0,1501
+Frozen SNN,0,7005,8,0,1,dynamic,0,927
+Frozen SNN,0,7005,9,0,1,dynamic,0,412
+Frozen SNN,0,7005,10,0,0,,0,1501
+Frozen SNN,0,7005,11,0,1,dynamic,0,471
+Frozen SNN,0,7005,12,0,1,dynamic,0,801
+Frozen SNN,0,7005,13,0,1,dynamic,0,799
+Frozen SNN,0,7005,14,0,0,,0,1501
+Frozen SNN,0,7005,15,1,0,,0,751
+Frozen SNN,0,7005,16,0,1,dynamic,0,234
+Frozen SNN,0,7005,17,0,1,dynamic,0,1002
+Frozen SNN,0,7005,18,0,1,static,0,212
+Frozen SNN,0,7005,19,0,0,,0,1501
+Frozen SNN,0,7005,20,1,0,,0,526
+Frozen SNN,0,7005,21,0,1,dynamic,0,1105
+Frozen SNN,0,7005,22,0,1,dynamic,0,193
+Frozen SNN,0,7005,23,0,1,static,0,777
+Frozen SNN,0,7005,24,0,1,dynamic,0,533
+Frozen SNN,0,7005,25,0,1,static,0,594
+Frozen SNN,0,7005,26,0,1,dynamic,0,1198
+Frozen SNN,0,7005,27,0,1,static,0,1000
+Frozen SNN,0,7005,28,0,1,dynamic,0,391
+Frozen SNN,0,7005,29,0,1,static,0,389
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,0,0,1,dynamic,0,104
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,1,0,1,dynamic,0,829
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,2,0,1,dynamic,0,151
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,3,0,1,dynamic,0,761
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,4,0,1,dynamic,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,5,1,0,,0,1282
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,6,1,0,,0,389
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,7,0,0,,1,412
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,8,0,0,,1,420
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,9,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,10,1,0,,0,411
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,11,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,12,0,1,dynamic,0,1071
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,13,0,0,,1,480
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,14,0,1,static,0,1107
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,15,0,1,dynamic,0,570
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,16,1,0,,0,654
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,17,0,1,dynamic,0,643
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,18,0,1,static,0,148
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,19,0,1,dynamic,0,1148
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,20,0,1,dynamic,0,445
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,21,0,1,static,0,617
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,22,1,0,,0,567
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,23,1,0,,0,514
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,24,0,1,dynamic,0,311
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,25,0,1,dynamic,0,212
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,26,1,0,,0,236
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,27,0,1,static,0,1040
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,28,0,1,static,0,143
+Frozen dev L16 nl2 s2 d5 SNN,0,7005,29,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,0,0,1,dynamic,0,118
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,1,0,1,dynamic,0,1398
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,2,0,1,static,0,1027
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,3,0,1,dynamic,0,555
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,4,1,0,,0,555
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,5,0,1,static,0,628
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,6,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,7,0,1,dynamic,0,189
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,8,0,1,dynamic,0,891
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,9,0,1,dynamic,0,511
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,10,0,1,static,0,1226
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,11,0,1,static,0,385
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,12,0,1,dynamic,0,590
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,13,0,1,dynamic,0,58
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,14,0,1,dynamic,0,476
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,15,0,1,dynamic,0,945
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,16,0,1,dynamic,0,164
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,17,0,1,dynamic,0,1425
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,18,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,19,0,1,dynamic,0,128
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,20,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,21,0,1,dynamic,0,896
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,22,0,1,dynamic,0,383
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,23,0,1,static,0,878
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,24,0,0,,1,166
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,25,0,1,dynamic,0,282
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,26,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,27,0,1,static,0,334
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,28,0,1,dynamic,0,1417
+Frozen dev L8 nl3 s5 d5 SNN,0,7005,29,0,0,,1,829
+Frozen SNN,0,7006,0,0,0,,0,1501
+Frozen SNN,0,7006,1,1,0,,0,560
+Frozen SNN,0,7006,2,0,0,,0,1501
+Frozen SNN,0,7006,3,0,0,,0,1501
+Frozen SNN,0,7006,4,0,1,static,0,1056
+Frozen SNN,0,7006,5,0,1,dynamic,0,370
+Frozen SNN,0,7006,6,0,1,dynamic,0,229
+Frozen SNN,0,7006,7,0,1,static,0,646
+Frozen SNN,0,7006,8,0,1,static,0,836
+Frozen SNN,0,7006,9,0,1,dynamic,0,830
+Frozen SNN,0,7006,10,0,0,,0,1501
+Frozen SNN,0,7006,11,0,1,dynamic,0,1066
+Frozen SNN,0,7006,12,0,0,,1,635
+Frozen SNN,0,7006,13,0,1,static,0,375
+Frozen SNN,0,7006,14,0,1,dynamic,0,805
+Frozen SNN,0,7006,15,0,1,dynamic,0,184
+Frozen SNN,0,7006,16,0,0,,0,1501
+Frozen SNN,0,7006,17,1,0,,0,490
+Frozen SNN,0,7006,18,1,0,,0,308
+Frozen SNN,0,7006,19,1,0,,0,432
+Frozen SNN,0,7006,20,0,1,static,0,631
+Frozen SNN,0,7006,21,0,1,dynamic,0,155
+Frozen SNN,0,7006,22,0,1,dynamic,0,1176
+Frozen SNN,0,7006,23,1,0,,0,573
+Frozen SNN,0,7006,24,0,0,,0,1501
+Frozen SNN,0,7006,25,0,0,,1,351
+Frozen SNN,0,7006,26,1,0,,0,721
+Frozen SNN,0,7006,27,0,1,static,0,904
+Frozen SNN,0,7006,28,0,1,static,0,432
+Frozen SNN,0,7006,29,0,1,static,0,533
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,0,0,1,dynamic,0,495
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,1,0,1,dynamic,0,550
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,2,1,0,,0,837
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,3,0,0,,0,1501
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,4,0,1,dynamic,0,88
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,5,1,0,,0,1493
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,6,0,1,dynamic,0,462
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,7,0,1,static,0,1337
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,8,0,0,,1,236
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,9,0,1,static,0,48
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,10,0,1,dynamic,0,867
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,11,0,0,,1,919
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,12,1,0,,0,225
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,13,0,1,dynamic,0,950
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,14,0,1,dynamic,0,757
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,15,0,1,static,0,116
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,16,0,1,static,0,215
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,17,1,0,,0,318
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,18,1,0,,0,549
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,19,0,1,static,0,740
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,20,1,0,,0,1396
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,21,0,1,dynamic,0,154
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,22,0,1,static,0,118
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,23,0,1,dynamic,0,423
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,24,0,1,static,0,855
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,25,0,1,dynamic,0,740
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,26,0,1,dynamic,0,294
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,27,0,1,static,0,954
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,28,1,0,,0,553
+Frozen dev L16 nl2 s2 d5 SNN,0,7006,29,0,1,dynamic,0,521
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,0,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,1,0,1,dynamic,0,571
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,2,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,3,0,1,static,0,963
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,4,1,0,,0,1440
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,5,0,1,static,0,1152
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,6,0,1,dynamic,0,1402
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,7,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,8,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,9,0,1,static,0,836
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,10,0,1,dynamic,0,820
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,11,0,0,,1,882
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,12,1,0,,0,245
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,13,0,1,dynamic,0,600
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,14,0,0,,1,470
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,15,0,1,dynamic,0,207
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,16,0,1,dynamic,0,1089
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,17,0,0,,0,1501
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,18,0,1,dynamic,0,120
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,19,0,1,dynamic,0,152
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,20,0,1,static,0,1338
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,21,0,1,static,0,367
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,22,0,1,static,0,852
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,23,1,0,,0,1474
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,24,0,0,,1,156
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,25,0,1,dynamic,0,524
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,26,1,0,,0,656
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,27,0,1,dynamic,0,590
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,28,0,1,dynamic,0,1319
+Frozen dev L8 nl3 s5 d5 SNN,0,7006,29,0,1,dynamic,0,512
+Frozen SNN,0,7007,0,0,1,static,0,1176
+Frozen SNN,0,7007,1,0,1,static,0,725
+Frozen SNN,0,7007,2,0,1,dynamic,0,907
+Frozen SNN,0,7007,3,0,1,dynamic,0,944
+Frozen SNN,0,7007,4,0,1,dynamic,0,89
+Frozen SNN,0,7007,5,1,0,,0,556
+Frozen SNN,0,7007,6,0,1,dynamic,0,55
+Frozen SNN,0,7007,7,1,0,,0,450
+Frozen SNN,0,7007,8,0,1,static,0,1007
+Frozen SNN,0,7007,9,0,1,static,0,195
+Frozen SNN,0,7007,10,0,0,,0,1501
+Frozen SNN,0,7007,11,0,1,static,0,1428
+Frozen SNN,0,7007,12,1,0,,0,337
+Frozen SNN,0,7007,13,0,1,dynamic,0,305
+Frozen SNN,0,7007,14,0,1,dynamic,0,473
+Frozen SNN,0,7007,15,0,0,,1,185
+Frozen SNN,0,7007,16,0,1,dynamic,0,1169
+Frozen SNN,0,7007,17,0,1,static,0,80
+Frozen SNN,0,7007,18,0,1,dynamic,0,1148
+Frozen SNN,0,7007,19,0,1,dynamic,0,1116
+Frozen SNN,0,7007,20,1,0,,0,683
+Frozen SNN,0,7007,21,1,0,,0,1236
+Frozen SNN,0,7007,22,0,1,static,0,491
+Frozen SNN,0,7007,23,0,0,,0,1501
+Frozen SNN,0,7007,24,0,1,static,0,1292
+Frozen SNN,0,7007,25,0,0,,0,1501
+Frozen SNN,0,7007,26,1,0,,0,463
+Frozen SNN,0,7007,27,0,1,dynamic,0,999
+Frozen SNN,0,7007,28,0,0,,0,1501
+Frozen SNN,0,7007,29,0,1,dynamic,0,55

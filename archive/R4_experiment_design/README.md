@@ -126,6 +126,6 @@ Added 2026-11-26 (after R5, `archive/R5_prodromakis_link/`):
 | 1 | E1 + E2 with all arms | after 0 / 0′ |
 | 2 | E3, then E7 (+ M10 meta-ES) | |
 | 3 | L-B, E4–E6, L-C | |
-| D-A | device-aware plasticity: implementation + P1-dropout run (old nets); SNN v2 run after phase 1 | **started 2026-11-26** (implementation + pilot) |
+| D-A | device-aware plasticity: implementation + P1-dropout run (old nets); SNN v2 run after phase 1 | **model + pilot done** (`archive/DA_device_plasticity/`): realistic L16 e-prop +8.8 [+0.5, +17.0] vs device-programmed frozen; anchor-only +0.4; L8 harsh breaks (−10). Powered grid (tier 1 ≈ 19 h at 60 units) queued after E1/E2 |
 | S4′ | homeostatic gate + adaptive-threshold sigma-delta arms | after phase 0 |
 | — | FPGA M7′ starts once SNN v2 is frozen (phase 0) | |
