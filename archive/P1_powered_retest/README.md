@@ -19,7 +19,7 @@ before any plasticity claim (positive or null) goes into the thesis.
 | networks | 3 independently trained ALIF navigators (`assets/snn_seeds/snn_seed{0,1,2}.pt`) |
 | units | 3 nets × 40 evaluation seeds = **120 units** |
 | episodes | 30 consecutive adaptation episodes per unit; weights persist across episodes |
-| fault | sensor dropout, 20% of the LiDAR, contiguous block, starting at 8 s of each episode |
+| fault | sensor dropout, 20% of the LiDAR (6 of 32 beams), contiguous block **beams 8–13** (the same beams in every episode), injected at **t = 0.5 s** of each episode (`sensor_dropout_start=8` is the first beam index, `shift_time_s=0.5`). *Erratum 2026-11-26: earlier versions of this README said "starting at 8 s".* |
 | pairing | `env.reset(seed = seed·100 + ep)` identical for every controller → same layouts, same fault |
 | total | 10,800 episodes |
 
@@ -96,13 +96,18 @@ Analysis: `analysis_sensor_0.2_mech.md`, figures `*_mech.*`. Snapshot CSV: `epis
    included (18.4% vs 19.4%). The gain requires TD-timed credit assignment.
 2. **About two thirds is within-episode adaptation.**
    * With all learning wiped at every episode end, e-prop still gains +6.4 of the +10.1 pts.
-   * Almost no episode reaches the goal before the fault at 8 s (≤ 0.5%), and the epreset
-     arm's pre-fault failure rate equals frozen (11.2% vs 11.4%). So the gain arises after the
-     fault, inside the episode.
+   * The fault is present from 0.5 s, i.e. for practically the whole episode, so this
+     measures adaptation to the faulted input within one episode.
+   * *Erratum 2026-11-26:* an earlier version split outcomes at "8 s" (steps < 200) and
+     called that "pre-fault". The onset is 0.5 s, so that split was meaningless and has been
+     removed.
 3. **The remaining third (+3.7 pts) accumulates across episodes** but saturates quickly. The
    block-level DiD is still not significant (e-prop +3.5 [−0.8, +7.6]).
-   * Small cost of carrying weights: full e-prop fails slightly more *before* the fault
-     (13.1% vs 11.4% frozen), a sign of mild drift from earlier episodes.
+   * Full e-prop has slightly more episodes ending within the first 8 s (13.1% vs 11.4%
+     frozen). This is early failure under the fault, not "pre-fault" drift (see the erratum
+     above).
+   * Because the dead beams are the same in every episode, a persistent remapping *was*
+     learnable across episodes. The cross-episode part is still small.
 4. **The gain is fault-specific** (no-fault arm: `episodes_none_0.csv`, `analysis_none_0.md`;
    3 nets × 20 seeds = 60 units, 3,600 episodes).
 
@@ -142,8 +147,8 @@ Analysis: `analysis_sensor_0.2_mech.md`, figures `*_mech.*`. Snapshot CSV: `epis
 **Thesis wording.** *"Online e-prop with a TD third
 factor improves a frozen spiking navigator under LiDAR dropout by +10 pts (paired, 3 networks ×
 40 seeds). A TD-shuffle control shows that the gain depends on correctly timed credit
-assignment rather than on update noise. About two thirds of it is recovered within a single
-episode after the fault, and without a fault the rule is equivalent to no learning (±5 pts). The benefit is,
+assignment rather than on update noise. About two thirds of it is retained even when all
+learning is reset after every episode (within-episode adaptation), and without a fault the rule is equivalent to no learning (±5 pts). The benefit is,
 however, fault-type specific: under a LiDAR range bias, e-prop gives no gain (−2.8 pts,
 equivalent to frozen within ±5)."*
 

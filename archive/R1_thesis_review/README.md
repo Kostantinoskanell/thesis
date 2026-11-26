@@ -271,8 +271,9 @@ literature in §4.
 
 * **TD-shuffled e-prop = frozen**: +0.2 pts, TOST-equivalent. The gain is credit assignment,
   not update noise.
-* **e-prop reset at every episode end keeps +6.4 of the +10.1 pts**, all of it after the
-  fault. About two thirds of the gain is within-episode adaptation.
+* **e-prop reset at every episode end keeps +6.4 of the +10.1 pts**: about two thirds of
+  the gain is within-episode adaptation. (Erratum: the dropout starts at 0.5 s on beams
+  8–13, not at 8 s; see the P1 README.)
 * **No fault: e-prop +2.0 pts [−0.9, +5.0], equivalent to frozen.** On the same units the
   fault-minus-no-fault difference is +7.6 [+4.0, +11.2], so the gain is fault-specific.
 * **Sensor bias 3.0** (60 units): R-STDP −0.2 and e-prop −2.8 [−5.1, −0.6], both equivalent to

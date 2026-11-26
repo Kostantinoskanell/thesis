@@ -20,3 +20,4 @@ re-solving the same problem twice.
 | 2026-11-26 | Ego-motion-cancelled LiDAR events: 96% in the toy, ~30% on real 32-ray scans (occlusion edges) | [ego-cancel-toy-vs-real-lidar](2026-11-26_ego-cancel-toy-vs-real-lidar.md) |
 
 Naming convention: `YYYY-MM-DD_short-slug.md`.
+- [2026-11-26 P1 dropout onset erratum](2026-11-26_p1-dropout-onset-erratum.md) — 'start=8' is a beam index; the fault starts at 0.5 s
