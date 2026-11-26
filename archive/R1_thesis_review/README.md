@@ -275,4 +275,7 @@ literature in §4.
   fault. About two thirds of the gain is within-episode adaptation.
 * **No fault: e-prop +2.0 pts [−0.9, +5.0], equivalent to frozen.** On the same units the
   fault-minus-no-fault difference is +7.6 [+4.0, +11.2], so the gain is fault-specific.
+* **Sensor bias 3.0** (60 units): R-STDP −0.2 and e-prop −2.8 [−5.1, −0.6], both equivalent to
+  frozen within ±5. The e-prop gain is specific to dropout and does not transfer to a
+  distance offset.
 * Details: `archive/P1_powered_retest/README.md`.

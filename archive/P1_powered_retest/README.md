@@ -1,7 +1,7 @@
 # P1 — Powered paired re-test of online plasticity (sensor dropout 0.20)
 
 **Date:** 2026-11-18 → 2026-11-25 · **Part of:** R1 review, Phase A · **Status:** core result done;
-mechanism controls done (TD-shuffle, per-episode reset, no-fault)
+mechanism controls done (TD-shuffle, per-episode reset, no-fault); sensor bias 3.0 done (**no e-prop gain**)
 
 ![learning curves](learning_curves_sensor_0.2_P1core.gif)
 
@@ -115,14 +115,37 @@ Analysis: `analysis_sensor_0.2_mech.md`, figures `*_mech.*`. Snapshot CSV: `epis
    * Without a fault, e-prop does not help on average. It does add variance between units
      (SD 14.1 vs 8.6 pts), and on network 0 it is slightly worse (42.2% vs 46.3%).
    * So the gain is not generic online fine-tuning: it appears when the sensor fails.
-   * Remaining caveat: one fault type (dropout 0.20). Sensor bias is still to be run.
+   * The gain is also specific to the fault *type*: see the sensor-bias result below.
+
+## Second fault type: sensor bias 3.0 (`episodes_sensor_bias_3.csv`, `analysis_sensor_bias_3.md`)
+
+3 nets × 20 seeds = 60 units × 30 episodes (5,400 episodes); MDE 3.7 pts.
+
+| controller | success | Δ vs Frozen [95% CI] | Holm p | TOST ±5 |
+|---|---|---|---|---|
+| Frozen SNN | 16.3% | — | — | — |
+| R-STDP SNN | 16.1% | −0.2 [−2.2, +1.9] | 0.88 | equivalent |
+| e-prop SNN | 13.4% | **−2.8 [−5.1, −0.6]** | 0.053 | equivalent (p = 0.034) |
+
+* **e-prop does not help under sensor bias; if anything it slightly hurts.** It is worse on
+  2 of 3 nets, with no learning over the block (DiD −1.0 [−7.2, +4.8]).
+* **The failure modes differ by fault.**
+  * Under bias, obstacles read farther than they are and episodes end in static collisions
+    (48.5%). Timeouts are rare (3.6%).
+  * Under dropout, e-prop's gain came largely from fewer timeouts (19.4 → 12.0%), and the
+    TD-shuffle control showed that this needs correctly timed credit.
+  * A TD-driven weight update can help the policy act when part of the scan goes blank. It
+    cannot recalibrate a distance offset within an episode.
+* **Implication.** A sensor *offset* is the case a per-ray homeostatic gain/offset adaptation
+  (R3 S4; threshold adaptation, M14) should handle. That arm is the natural test.
 
 **Thesis wording.** *"Online e-prop with a TD third
 factor improves a frozen spiking navigator under LiDAR dropout by +10 pts (paired, 3 networks ×
 40 seeds). A TD-shuffle control shows that the gain depends on correctly timed credit
 assignment rather than on update noise. About two thirds of it is recovered within a single
-episode after the fault, and without a fault the rule is equivalent to no learning (±5 pts), so
-the benefit is specific to the sensor failure."*
+episode after the fault, and without a fault the rule is equivalent to no learning (±5 pts). The benefit is,
+however, fault-type specific: under a LiDAR range bias, e-prop gives no gain (−2.8 pts,
+equivalent to frozen within ±5)."*
 
 Readout-only e-prop (M14) remains queued.
 
@@ -132,6 +155,7 @@ Readout-only e-prop (M14) remains queued.
 * `episodes_sensor_0.2.csv`: the live file; new arms are appended here (it also holds the M13 T5/T10 and M11 DR arms).
 * `episodes_sensor_0.2_mech.csv`, `analysis_sensor_0.2_mech.md`, `fig_*_mech.png`, `learning_curves_sensor_0.2_mech.gif`: mechanism controls.
 * `run_sensor_eprop_controls.log`, `run_none.log`: control runs.
+* `episodes_sensor_bias_3.csv`, `analysis_sensor_bias_3.md`, `fig_*_sensor_bias_3.png`, `learning_curves_sensor_bias_3.gif`, `run_sensor_bias.log`: sensor-bias arm.
 * `episodes_none_0.csv`, `analysis_none_0.md`, `fig_*_none_0.png`, `learning_curves_none_0.gif`: no-fault arm.
 * `analysis_sensor_0.2_P1core.md`: full statistics.
 * `fig_forest_sensor_0.2_P1core.png`, `fig_learning_curves_sensor_0.2_P1core.png`,
