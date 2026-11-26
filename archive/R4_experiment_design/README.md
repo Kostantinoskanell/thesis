@@ -1,0 +1,121 @@
+# R4 — Experiment design: testing the thesis claim beyond sensor faults
+
+**Date:** 2026-11-26 · **Status:** adopted by the user 2026-11-26; Phase 0 + L-A started ·
+**Follows:** P1 (`archive/P1_powered_retest/`), R3 (`archive/R3_snn_student_gap/`), D23
+
+## 1. Why a new design
+
+P1 gave a powered, honest answer for **one** setting, and it was narrow.
+* e-prop gives +10 pts under LiDAR dropout. The gain is credit-assigned, about two thirds of it
+  within the episode, and it is fault-specific.
+* Under sensor bias e-prop gives nothing (−2.8), and R-STDP is null everywhere.
+
+Three design limits of P1:
+
+1. **Nothing consistent to learn across episodes.**
+   * Every episode has a new random map (`seed·100 + ep`). Apart from the fault, cross-episode
+     plasticity has nothing persistent to exploit.
+   * That explains "the gain is present from episode 0 and does not grow".
+2. **Weak base network.**
+   * P1 used the old A*-teacher navigators: 17.5% success under dropout, ≈ 50% with no fault.
+   * A weak network leaves room for any perturbation to "help".
+   * SNN v2 (≈ 81% under faults, R3) is the network the thesis will actually propose.
+3. **Shifts the student was trained for.**
+   * SNN v2 was trained with fault-aware DAgger on all four sensor-fault families.
+   * Plasticity must be tested on changes that training did **not** anticipate.
+
+A shift is a fair test of online adaptation if it is
+**(a) persistent** (it lasts long enough to learn),
+**(b) not anticipated by training** (a robust frozen net cannot already handle it), and
+**(c) learnable from the available signal** (reward / TD, or input statistics for the
+homeostatic mechanisms).
+
+## 2. Hypotheses
+
+* **H1′ (adaptation map).** Different neuromorphic adaptation mechanisms fix different classes of
+  change:
+  * synaptic three-factor plasticity (e-prop, R-STDP, meta-learned) should fix task / credit
+    changes: a repeated trap, dropout;
+  * low-dimensional homeostatic / neuromodulatory adaptation (threshold adaptation M14, the
+    per-ray input gate S4) should fix calibration changes: bias, mount rotation, gain;
+  * neither should fix purely world-level changes, such as faster obstacles.
+  * Reported as a mechanism × shift matrix of paired effects with CIs.
+* **H1 (original, R1).** A meta-learned rule recovers a significant fraction of the
+  offline-retrain ceiling on a **held-out** shift family, beyond a domain-randomised frozen
+  network.
+* **HL (locomotion).** A rhythm prior (CPG) plus a spiking residual policy makes the spiking walker
+  (i) sparse enough to beat the int8 MLP on compute energy at T ≥ 2, and (ii) not worse in
+  mechanical cost of transport. Low-dimensional per-leg modulation adapted online compensates a
+  weak leg, where weight plasticity broke the gait (L4).
+
+## 3. Experiments
+
+All navigation experiments run on **SNN v2**:
+* direct input + sigma-delta motion events + membrane readout, T = 5, reset per decision;
+* 2 SNN-driven DAgger rounds;
+* 3 training seeds (`assets/t2/s3/s5/seq_T5_reset_dm_sd*_s5r2.pt`).
+
+| # | experiment | shift | persistent / unanticipated / learnable | main metric |
+|---|---|---|---|---|
+| **E1** | **Repeated trap map**: one fixed layout per unit, repeated for 30 episodes, containing a trap that the frozen SNN v2 fails on (dead end on the greedy path, narrow gap, a doorway that a periodic obstacle blocks) | none (task structure) | yes / yes / yes | cross-episode learning: DiD (last 10 − first 10, plastic − frozen), GEE slope |
+| **E2** | **Body shifts**: (a) actuator asymmetry, one leg's torque scaled → the robot pulls to one side; (b) payload / torque loss → slower; (c) command latency; (d) ice / sand (exists) | dynamics | yes / yes (never in training) / yes | success + % of ceiling recovered |
+| **E3** | **Sensor miscalibration**: (a) LiDAR mount yaw rotation (5–15°); (b) Gaussian range noise; (c) stale scans (k-step delay); (d) halved scan rate | sensing (not the four trained fault families) | yes / yes / yes | as E2 |
+| **E4** | **World shifts**: faster obstacles, pursuer obstacles, denser crowds | world | yes / yes / partly | as E2 + dynamic-collision rate |
+| **E5** | **Onset → offset → second shift** within a block | sequence | — | recovery after offset (forgetting / drift), transfer to the second shift |
+| **E6** | **Severity sweep** (dose-response) for the shifts where an effect is found | — | — | effect vs severity slope |
+| **E7** | **Held-out family** (H1): students trained on 3 of 4 fault families, tested on the 4th; plus the meta-learned rule (M10) | held-out | yes / yes / yes | % of the offline-retrain ceiling recovered vs the DR-frozen control |
+
+Locomotion (Isaac Lab, WSL GPU):
+
+| # | experiment | metric |
+|---|---|---|
+| **L-A** | **CPG + spiking residual walker**: a phase oscillator per leg gives the nominal trot. The spiking policy (L8 recipe: T = 2–3, carry) outputs residual joint targets and CPG frequency / amplitude modulation. Distilled / fine-tuned from the MLP teacher. | walks on the 5-command set (video-verified); firing rate; E1-v2 compute energy vs int8 MLP (127 nJ) and the L8 sparse T = 1 carry walker (79 nJ); mechanical CoT vs MLP (0.15) and L8 walkers (0.18–0.22) |
+| **L-B** | **Weak-leg adaptation**: one leg's torque scaled (e.g. 60%). Online adaptation of a few per-leg CPG amplitude / phase / threshold parameters with a reward-modulated rule, vs frozen, vs a DR-trained walker, vs weight plasticity (L4) | heading drift, forward speed, falls, adaptation curve |
+| **L-C** | **Full-stack demo**: SNN v2 navigator commanding the spiking walker | video + energy per metre |
+
+## 4. Contenders and controls (every navigation experiment)
+
+| arm | role |
+|---|---|
+| Frozen SNN v2 | baseline |
+| DR-frozen SNN v2 (trained with the shift class randomised; E7 uses the held-out version) | "just train for it" control: in-context robustness, no learning |
+| e-prop SNN v2 (TD third factor, ported to direct input + membrane readout) | synaptic plasticity |
+| R-STDP SNN v2 | synaptic plasticity (P1 null; kept for completeness) |
+| Threshold adaptation (M14) | low-dimensional neuromodulation |
+| Homeostatic per-ray input gate (R3 S4) | gradient-free input adaptation |
+| Meta-learned ABCD rule (M10) | H1 |
+| Offline retrain on the shift | ceiling |
+| Controls for any arm that wins: TD-shuffle, per-episode reset, no-shift | mechanism (as in P1) |
+
+## 5. Protocol and pre-registered criteria
+
+* **Pairing.** Same units (3 training seeds × N evaluation seeds), same layouts, same shift
+  onset for every arm. P1 analysis (`scripts/powered_analysis.py`): paired t + Holm, Wilcoxon,
+  TOST ±5, DiD, GEE, MDE.
+* **Severity selection.** Chosen on screening seeds that are never used for evaluation, so that
+  frozen SNN v2 sits at 20–60% success (headroom both ways). It is fixed before any plastic arm
+  is run.
+* **Power.** N chosen so the MDE is ≤ 4 pts (P1: 120 units → 2.8 pts).
+* **Success criteria** (fixed now, before running):
+  * E1: a plastic arm "learns" if its DiD vs frozen > 0 with Holm p < 0.05 and the GEE slope
+    interaction > 0.
+  * E2–E4: an arm "adapts" if Δ vs frozen > 0 (Holm p < 0.05) **and** Δ vs DR-frozen ≥ 0.
+    Report the % of the ceiling recovered = (arm − frozen) / (ceiling − frozen).
+  * E7 / H1: meta-learned rule > DR-frozen on the held-out family (Holm p < 0.05), with the
+    % of the ceiling reported.
+  * L-A: walks 5/5 commands, compute energy < int8 MLP at T ≥ 2, CoT ≤ 0.18.
+  * L-B: an adaptation curve beating frozen on heading drift / falls without destabilising the
+    gait.
+* Negative results are reported with equivalence bounds, as in P1.
+
+## 6. Phases
+
+| phase | content | status |
+|---|---|---|
+| 0 | Freeze SNN v2 + final energy. Port e-prop / R-STDP / threshold adaptation to the SNN v2 architecture (verified forward equivalence). Generic P2 runner on SNN v2. | **started 2026-11-26** |
+| 0′ | Environment: E1 trap layouts, E2 body shifts, E3 miscalibration shifts, implemented and severity-screened with frozen SNN v2 | **started 2026-11-26** |
+| L-A | CPG + spiking residual walker | **started 2026-11-26** |
+| 1 | E1 + E2 with all arms | after 0 / 0′ |
+| 2 | E3, then E7 (+ M10 meta-ES) | |
+| 3 | L-B, E4–E6, L-C | |
+| — | FPGA M7′ starts once SNN v2 is frozen (phase 0) | |
