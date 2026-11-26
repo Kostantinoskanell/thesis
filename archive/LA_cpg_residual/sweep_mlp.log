@@ -1,0 +1,20 @@
+data: data/la_bc.npz,data/la_dagger_mlp_r1.npz,data/la_dagger_mlp_r2.npz,data/la_dagger_snn_t3c_r1.npz,data/la_dagger_snn_t3c_r2.npz
+=== mlp+cpg final ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  data/la_dagger_mlp_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_mlp_r2.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snn_t3c_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snn_t3c_r2.npz: 800 steps x 256 envs, mask 100.0%
+warm-started from data/la_mlp_r2.pt
+pair mode: 919863 train pairs
+epoch   0: train_mse 0.06668  act 0.000  val_mse 0.07382  val_act 0.000 (15s, 1796 steps/epoch)
+epoch   5: train_mse 0.05947  act 0.000  val_mse 0.06953  val_act 0.000 (79s, 1796 steps/epoch)
+epoch  10: train_mse 0.05766  act 0.000  val_mse 0.06938  val_act 0.000 (144s, 1796 steps/epoch)
+epoch  15: train_mse 0.05656  act 0.000  val_mse 0.06717  val_act 0.000 (209s, 1796 steps/epoch)
+epoch  20: train_mse 0.05572  act 0.000  val_mse 0.06629  val_act 0.000 (274s, 1796 steps/epoch)
+epoch  25: train_mse 0.05505  act 0.000  val_mse 0.06581  val_act 0.000 (338s, 1796 steps/epoch)
+epoch  30: train_mse 0.05454  act 0.000  val_mse 0.06629  val_act 0.000 (403s, 1796 steps/epoch)
+epoch  35: train_mse 0.05408  act 0.000  val_mse 0.06538  val_act 0.000 (468s, 1796 steps/epoch)
+epoch  39: train_mse 0.05382  act 0.000  val_mse 0.06571  val_act 0.000 (521s, 1796 steps/epoch)
+saved -> data/la_final_mlp.pt  (val_mse 0.06571, 521s)
+SWEEP_DONE

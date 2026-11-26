@@ -1,0 +1,35 @@
+=== mlp+cpg r0 ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+pair mode: 180663 train pairs
+epoch   0: train_mse 0.07874  act 0.000  val_mse 0.06669  val_act 0.000 (1s, 352 steps/epoch)
+epoch   5: train_mse 0.03740  act 0.000  val_mse 0.04354  val_act 0.000 (6s, 352 steps/epoch)
+epoch  10: train_mse 0.03161  act 0.000  val_mse 0.03876  val_act 0.000 (10s, 352 steps/epoch)
+epoch  15: train_mse 0.02884  act 0.000  val_mse 0.03627  val_act 0.000 (18s, 352 steps/epoch)
+epoch  20: train_mse 0.02705  act 0.000  val_mse 0.03492  val_act 0.000 (30s, 352 steps/epoch)
+epoch  25: train_mse 0.02574  act 0.000  val_mse 0.03343  val_act 0.000 (36s, 352 steps/epoch)
+epoch  30: train_mse 0.02470  act 0.000  val_mse 0.03250  val_act 0.000 (42s, 352 steps/epoch)
+epoch  35: train_mse 0.02395  act 0.000  val_mse 0.03240  val_act 0.000 (54s, 352 steps/epoch)
+epoch  40: train_mse 0.02335  act 0.000  val_mse 0.03219  val_act 0.000 (67s, 352 steps/epoch)
+epoch  45: train_mse 0.02270  act 0.000  val_mse 0.03113  val_act 0.000 (84s, 352 steps/epoch)
+epoch  50: train_mse 0.02223  act 0.000  val_mse 0.03094  val_act 0.000 (105s, 352 steps/epoch)
+epoch  55: train_mse 0.02177  act 0.000  val_mse 0.03062  val_act 0.000 (126s, 352 steps/epoch)
+epoch  59: train_mse 0.02149  act 0.000  val_mse 0.03048  val_act 0.000 (144s, 352 steps/epoch)
+saved -> data/la_mlp_r0.pt  (val_mse 0.03048, 144s)
+=== snn T=3 carry r0 ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.14142  act 0.356  val_mse 0.14239  val_act 0.352 (8s, 194 steps/epoch)
+epoch   5: train_mse 0.09854  act 0.370  val_mse 0.10865  val_act 0.373 (42s, 194 steps/epoch)
+epoch  10: train_mse 0.08259  act 0.382  val_mse 0.09807  val_act 0.382 (80s, 194 steps/epoch)
+epoch  15: train_mse 0.07671  act 0.387  val_mse 0.09059  val_act 0.388 (116s, 202 steps/epoch)
+epoch  20: train_mse 0.06986  act 0.390  val_mse 0.08593  val_act 0.391 (319s, 194 steps/epoch)
+epoch  25: train_mse 0.06619  act 0.393  val_mse 0.08492  val_act 0.392 (360s, 194 steps/epoch)
+epoch  30: train_mse 0.06240  act 0.395  val_mse 0.08239  val_act 0.397 (395s, 194 steps/epoch)
+epoch  35: train_mse 0.06067  act 0.398  val_mse 0.07991  val_act 0.399 (429s, 194 steps/epoch)
+epoch  40: train_mse 0.05840  act 0.401  val_mse 0.07904  val_act 0.402 (461s, 194 steps/epoch)
+epoch  45: train_mse 0.05691  act 0.403  val_mse 0.07747  val_act 0.403 (494s, 194 steps/epoch)
+epoch  50: train_mse 0.05531  act 0.404  val_mse 0.07728  val_act 0.403 (527s, 194 steps/epoch)
+epoch  55: train_mse 0.05435  act 0.404  val_mse 0.07501  val_act 0.403 (560s, 194 steps/epoch)
+epoch  59: train_mse 0.05319  act 0.406  val_mse 0.07462  val_act 0.406 (613s, 194 steps/epoch)
+saved -> data/la_snn_t3c_r0.pt  (val_mse 0.07462, 613s)
+TRAIN_DONE

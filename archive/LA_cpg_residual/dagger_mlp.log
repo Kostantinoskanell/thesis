@@ -1,0 +1,59 @@
+=== mlp round 1: collect ===
+[la_collect] step 600  terminations so far 53  |phase err| 1.41
+[la_collect] step 700  terminations so far 66  |phase err| 1.45
+[la_collect] saved /mnt/c/Users/hapos/Desktop/thesis/data/la_dagger_mlp_r1.npz: obs(800, 256, 48), act(800, 256, 12), done(800, 256), phi(800, 256), label(800, 256, 17), phase_err(800, 256); terminations 71
+=== mlp round 1: train on data/la_bc.npz,data/la_dagger_mlp_r1.npz ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  data/la_dagger_mlp_r1.npz: 800 steps x 256 envs, mask 100.0%
+warm-started from data/la_mlp_r0.pt
+pair mode: 365463 train pairs
+epoch   0: train_mse 0.10012  act 0.000  val_mse 0.09682  val_act 0.000 (25s, 713 steps/epoch)
+epoch   5: train_mse 0.07038  act 0.000  val_mse 0.08069  val_act 0.000 (96s, 713 steps/epoch)
+epoch  10: train_mse 0.06481  act 0.000  val_mse 0.07704  val_act 0.000 (167s, 713 steps/epoch)
+epoch  15: train_mse 0.06153  act 0.000  val_mse 0.07434  val_act 0.000 (209s, 713 steps/epoch)
+epoch  20: train_mse 0.05915  act 0.000  val_mse 0.07298  val_act 0.000 (263s, 713 steps/epoch)
+epoch  25: train_mse 0.05742  act 0.000  val_mse 0.07281  val_act 0.000 (321s, 713 steps/epoch)
+epoch  30: train_mse 0.05593  act 0.000  val_mse 0.07091  val_act 0.000 (386s, 713 steps/epoch)
+epoch  35: train_mse 0.05464  act 0.000  val_mse 0.07093  val_act 0.000 (522s, 713 steps/epoch)
+epoch  39: train_mse 0.05393  act 0.000  val_mse 0.07060  val_act 0.000 (561s, 713 steps/epoch)
+saved -> data/la_mlp_r1.pt  (val_mse 0.07060, 565s)
+ROUND_DONE
+=== mlp round 2: collect ===
+  File "/mnt/c/Users/hapos/Desktop/thesis/scripts/la_collect.py", line 138, in <module>
+  File "/mnt/c/Users/hapos/Desktop/thesis/scripts/la_collect.py", line 82, in main
+=== mlp round 2: train on data/la_bc.npz,data/la_dagger_mlp_r1.npz,data/la_dagger_mlp_r2.npz ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  data/la_dagger_mlp_r1.npz: 800 steps x 256 envs, mask 100.0%
+Traceback (most recent call last):
+  File "/mnt/c/Users/hapos/Desktop/thesis/scripts/la_distill.py", line 276, in <module>
+    main()
+  File "/mnt/c/Users/hapos/Desktop/thesis/scripts/la_distill.py", line 146, in main
+    sets, mean, std = load_sets(args.data.split(","), mean, std)
+  File "/mnt/c/Users/hapos/Desktop/thesis/scripts/la_distill.py", line 42, in load_sets
+    d = np.load(p)
+  File "/home/hapos/miniconda3/envs/isaac/lib/python3.10/site-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: 'data/la_dagger_mlp_r2.npz'
+ROUND_DONE
+(retry after PhysX CUDA init error)
+=== mlp round 2: collect ===
+[la_collect] step 600  terminations so far 23  |phase err| 0.36
+[la_collect] step 700  terminations so far 24  |phase err| 0.37
+[la_collect] saved /mnt/c/Users/hapos/Desktop/thesis/data/la_dagger_mlp_r2.npz: obs(800, 256, 48), act(800, 256, 12), done(800, 256), phi(800, 256), label(800, 256, 17), phase_err(800, 256); terminations 25
+=== mlp round 2: train on data/la_bc.npz,data/la_dagger_mlp_r1.npz,data/la_dagger_mlp_r2.npz ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  data/la_dagger_mlp_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_mlp_r2.npz: 800 steps x 256 envs, mask 100.0%
+warm-started from data/la_mlp_r1.pt
+pair mode: 550263 train pairs
+epoch   0: train_mse 0.05713  act 0.000  val_mse 0.06555  val_act 0.000 (9s, 1074 steps/epoch)
+epoch   5: train_mse 0.05376  act 0.000  val_mse 0.06385  val_act 0.000 (48s, 1074 steps/epoch)
+epoch  10: train_mse 0.05235  act 0.000  val_mse 0.06354  val_act 0.000 (87s, 1074 steps/epoch)
+epoch  15: train_mse 0.05129  act 0.000  val_mse 0.06231  val_act 0.000 (124s, 1074 steps/epoch)
+epoch  20: train_mse 0.05051  act 0.000  val_mse 0.06096  val_act 0.000 (163s, 1074 steps/epoch)
+epoch  25: train_mse 0.04973  act 0.000  val_mse 0.06112  val_act 0.000 (202s, 1074 steps/epoch)
+epoch  30: train_mse 0.04916  act 0.000  val_mse 0.06045  val_act 0.000 (235s, 1074 steps/epoch)
+epoch  35: train_mse 0.04859  act 0.000  val_mse 0.06088  val_act 0.000 (260s, 1074 steps/epoch)
+epoch  39: train_mse 0.04820  act 0.000  val_mse 0.05987  val_act 0.000 (275s, 1074 steps/epoch)
+saved -> data/la_mlp_r2.pt  (val_mse 0.05987, 275s)
+ROUND_DONE

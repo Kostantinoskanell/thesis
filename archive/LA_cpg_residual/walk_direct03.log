@@ -1,0 +1,58 @@
+[multi] step 0: alive 51/51
+[multi] step 200: alive 51/51
+[multi] step 400: alive 51/51
+[multi] step 600: alive 51/51
+[multi] step 800: alive 51/51
+[mlp_anchor] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.343 xy_err 0.061 yaw_err 0.040 P 16.8 W CoT 0.214 jit 0.152
+[mlp_anchor] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.365 xy_err 0.061 yaw_err 0.025 P 11.7 W CoT 0.151 jit 0.144
+[mlp_anchor] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.360 xy_err 0.062 yaw_err 0.029 P 12.5 W CoT 0.161 jit 0.147
+[mlp_anchor] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.336 xy_err 0.060 yaw_err 0.045 P 19.0 W CoT 0.242 jit 0.157
+[mlp_anchor] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.359 xy_err 0.062 yaw_err 0.030 P 12.6 W CoT 0.163 jit 0.147
+[mlp_anchor] cmd [1.0, 0.0, 0.0]: len 1000 fell False h 0.359 xy_err 0.050 yaw_err 0.055 P 27.3 W CoT 0.184 jit 0.236
+[mlp_anchor] cmd [1.0, 0.0, 0.0]: len 1000 fell False h 0.357 xy_err 0.050 yaw_err 0.056 P 27.8 W CoT 0.187 jit 0.237
+[mlp_anchor] cmd [1.0, 0.0, 0.0]: len 1000 fell False h 0.343 xy_err 0.045 yaw_err 0.056 P 33.8 W CoT 0.231 jit 0.250
+[mlp_anchor] cmd [0.30000001192092896, 0.30000001192092896, 0.0]: len 1000 fell False h 0.357 xy_err 0.068 yaw_err 0.041 P 12.5 W CoT 0.186 jit 0.148
+[mlp_anchor] cmd [0.30000001192092896, 0.30000001192092896, 0.0]: len 1000 fell False h 0.346 xy_err 0.073 yaw_err 0.046 P 14.3 W CoT 0.206 jit 0.154
+[mlp_anchor] cmd [0.30000001192092896, 0.30000001192092896, 0.0]: len 1000 fell False h 0.340 xy_err 0.073 yaw_err 0.050 P 15.5 W CoT 0.222 jit 0.156
+[mlp_anchor] cmd [0.5, 0.0, 0.6000000238418579]: len 1000 fell False h 0.355 xy_err 0.071 yaw_err 0.044 P 14.4 W CoT 0.181 jit 0.147
+[mlp_anchor] cmd [0.5, 0.0, 0.6000000238418579]: len 1000 fell False h 0.350 xy_err 0.073 yaw_err 0.046 P 15.1 W CoT 0.190 jit 0.148
+[mlp_anchor] cmd [0.5, 0.0, 0.6000000238418579]: len 1000 fell False h 0.364 xy_err 0.066 yaw_err 0.040 P 12.9 W CoT 0.163 jit 0.142
+[mlp_anchor] cmd [-0.4000000059604645, 0.0, 0.0]: len 1000 fell False h 0.325 xy_err 0.047 yaw_err 0.051 P 9.9 W CoT 0.178 jit 0.132
+[mlp_anchor] cmd [-0.4000000059604645, 0.0, 0.0]: len 1000 fell False h 0.326 xy_err 0.047 yaw_err 0.051 P 9.8 W CoT 0.175 jit 0.131
+[mlp_anchor] cmd [-0.4000000059604645, 0.0, 0.0]: len 1000 fell False h 0.333 xy_err 0.048 yaw_err 0.052 P 8.8 W CoT 0.155 jit 0.129
+[direct_t3_l0.3] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.360 xy_err 0.062 yaw_err 0.091 P 14.3 W CoT 0.191 jit 0.214
+[direct_t3_l0.3] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.339 xy_err 0.055 yaw_err 0.083 P 18.8 W CoT 0.249 jit 0.225
+[direct_t3_l0.3] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.333 xy_err 0.052 yaw_err 0.089 P 20.4 W CoT 0.278 jit 0.229
+[direct_t3_l0.3] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.349 xy_err 0.059 yaw_err 0.085 P 16.6 W CoT 0.221 jit 0.217
+[direct_t3_l0.3] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.337 xy_err 0.053 yaw_err 0.087 P 19.2 W CoT 0.260 jit 0.225
+[direct_t3_l0.3] cmd [1.0, 0.0, 0.0]: len 1000 fell False h 0.338 xy_err 0.058 yaw_err 0.108 P 35.6 W CoT 0.247 jit 0.298
+[direct_t3_l0.3] cmd [1.0, 0.0, 0.0]: len 1000 fell False h 0.355 xy_err 0.059 yaw_err 0.116 P 30.0 W CoT 0.207 jit 0.277
+[direct_t3_l0.3] cmd [1.0, 0.0, 0.0]: len 1000 fell False h 0.348 xy_err 0.057 yaw_err 0.116 P 32.6 W CoT 0.227 jit 0.286
+[direct_t3_l0.3] cmd [0.30000001192092896, 0.30000001192092896, 0.0]: len 1000 fell False h 0.318 xy_err 0.068 yaw_err 0.107 P 22.7 W CoT 0.344 jit 0.258
+[direct_t3_l0.3] cmd [0.30000001192092896, 0.30000001192092896, 0.0]: len 1000 fell False h 0.343 xy_err 0.059 yaw_err 0.113 P 16.2 W CoT 0.251 jit 0.231
+[direct_t3_l0.3] cmd [0.30000001192092896, 0.30000001192092896, 0.0]: len 1000 fell False h 0.355 xy_err 0.066 yaw_err 0.100 P 14.4 W CoT 0.223 jit 0.230
+[direct_t3_l0.3] cmd [0.5, 0.0, 0.6000000238418579]: len 1000 fell False h 0.352 xy_err 0.066 yaw_err 0.108 P 16.9 W CoT 0.220 jit 0.216
+[direct_t3_l0.3] cmd [0.5, 0.0, 0.6000000238418579]: len 1000 fell False h 0.341 xy_err 0.065 yaw_err 0.113 P 19.4 W CoT 0.250 jit 0.227
+[direct_t3_l0.3] cmd [0.5, 0.0, 0.6000000238418579]: len 1000 fell False h 0.354 xy_err 0.064 yaw_err 0.102 P 16.1 W CoT 0.213 jit 0.218
+[direct_t3_l0.3] cmd [-0.4000000059604645, 0.0, 0.0]: len 1000 fell False h 0.334 xy_err 0.054 yaw_err 0.090 P 12.6 W CoT 0.207 jit 0.242
+[direct_t3_l0.3] cmd [-0.4000000059604645, 0.0, 0.0]: len 1000 fell False h 0.314 xy_err 0.053 yaw_err 0.090 P 15.9 W CoT 0.268 jit 0.248
+[direct_t3_l0.3] cmd [-0.4000000059604645, 0.0, 0.0]: len 1000 fell False h 0.319 xy_err 0.051 yaw_err 0.086 P 14.6 W CoT 0.246 jit 0.250
+[direct_t2_l0.3] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.346 xy_err 0.068 yaw_err 0.118 P 19.5 W CoT 0.256 jit 0.252
+[direct_t2_l0.3] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.341 xy_err 0.067 yaw_err 0.113 P 21.3 W CoT 0.276 jit 0.259
+[direct_t2_l0.3] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.344 xy_err 0.069 yaw_err 0.134 P 20.5 W CoT 0.269 jit 0.253
+[direct_t2_l0.3] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.339 xy_err 0.065 yaw_err 0.120 P 22.0 W CoT 0.289 jit 0.260
+[direct_t2_l0.3] cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.342 xy_err 0.064 yaw_err 0.123 P 21.2 W CoT 0.282 jit 0.258
+[direct_t2_l0.3] cmd [1.0, 0.0, 0.0]: len 1000 fell False h 0.356 xy_err 0.071 yaw_err 0.126 P 31.4 W CoT 0.222 jit 0.282
+[direct_t2_l0.3] cmd [1.0, 0.0, 0.0]: len 1000 fell False h 0.342 xy_err 0.100 yaw_err 0.132 P 36.5 W CoT 0.259 jit 0.300
+[direct_t2_l0.3] cmd [1.0, 0.0, 0.0]: len 1000 fell False h 0.345 xy_err 0.111 yaw_err 0.131 P 35.0 W CoT 0.250 jit 0.295
+[direct_t2_l0.3] cmd [0.30000001192092896, 0.30000001192092896, 0.0]: len 1000 fell False h 0.337 xy_err 0.075 yaw_err 0.158 P 18.7 W CoT 0.287 jit 0.266
+[direct_t2_l0.3] cmd [0.30000001192092896, 0.30000001192092896, 0.0]: len 1000 fell False h 0.345 xy_err 0.081 yaw_err 0.150 P 18.4 W CoT 0.277 jit 0.262
+[direct_t2_l0.3] cmd [0.30000001192092896, 0.30000001192092896, 0.0]: len 1000 fell False h 0.332 xy_err 0.066 yaw_err 0.139 P 19.2 W CoT 0.309 jit 0.272
+[direct_t2_l0.3] cmd [0.5, 0.0, 0.6000000238418579]: len 1000 fell False h 0.360 xy_err 0.062 yaw_err 0.123 P 17.8 W CoT 0.236 jit 0.245
+[direct_t2_l0.3] cmd [0.5, 0.0, 0.6000000238418579]: len 1000 fell False h 0.340 xy_err 0.065 yaw_err 0.121 P 21.3 W CoT 0.283 jit 0.255
+[direct_t2_l0.3] cmd [0.5, 0.0, 0.6000000238418579]: len 1000 fell False h 0.331 xy_err 0.068 yaw_err 0.133 P 22.7 W CoT 0.320 jit 0.264
+[direct_t2_l0.3] cmd [-0.4000000059604645, 0.0, 0.0]: len 1000 fell False h 0.330 xy_err 0.055 yaw_err 0.141 P 14.3 W CoT 0.251 jit 0.268
+[direct_t2_l0.3] cmd [-0.4000000059604645, 0.0, 0.0]: len 1000 fell False h 0.338 xy_err 0.058 yaw_err 0.131 P 13.7 W CoT 0.240 jit 0.269
+[direct_t2_l0.3] cmd [-0.4000000059604645, 0.0, 0.0]: len 1000 fell False h 0.329 xy_err 0.056 yaw_err 0.138 P 14.6 W CoT 0.255 jit 0.268
+[LA] wrote /mnt/c/Users/hapos/Desktop/thesis/archive/LA_cpg_residual/walk_direct03.json
+LA_EXIT=0

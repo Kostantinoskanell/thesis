@@ -1,0 +1,8 @@
+[mlp] ep 1 cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.363 vx 0.523 xy_err 0.062 path 10.46 P 11.9 W CoT 0.15 jit 0.146
+[mlpcpg_fb] ep 1 cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.362 vx 0.511 xy_err 0.053 path 10.22 P 12.6 W CoT 0.17 jit 0.147 |r| 0.200
+[snncpg_fb_t3_l0.3] ep 1 cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.358 vx 0.528 xy_err 0.063 path 10.56 P 13.9 W CoT 0.18 jit 0.176 |r| 0.152
+[snncpg_fb_t2_l0.3] ep 1 cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.357 vx 0.523 xy_err 0.060 path 10.45 P 14.3 W CoT 0.19 jit 0.188 |r| 0.149
+[snncpg_fb_t2_l0.1] ep 1 cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.357 vx 0.510 xy_err 0.064 path 10.22 P 15.1 W CoT 0.20 jit 0.207 |r| 0.208
+[direct_t2_l0.1] ep 1 cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.358 vx 0.515 xy_err 0.069 path 10.33 P 16.7 W CoT 0.22 jit 0.240
+[direct_t2_l0.3] ep 1 cmd [0.5, 0.0, 0.0]: len 1000 fell False h 0.357 vx 0.497 xy_err 0.061 path 9.96 P 17.3 W CoT 0.24 jit 0.249
+[LA] wrote /mnt/c/Users/hapos/Desktop/thesis/archive/LA_cpg_residual/walk_l8protocol.json

@@ -1,0 +1,3 @@
+[la_collect] step 600  terminations so far 104  |phase err| 0.37
+[la_collect] step 700  terminations so far 118  |phase err| 0.43
+[la_collect] saved /mnt/c/Users/hapos/Desktop/thesis/data/la_dagger_snnfb_r1.npz: obs(800, 256, 48), act(800, 256, 12), done(800, 256), phi(800, 256), label(800, 256, 17), phase_err(800, 256); terminations 131

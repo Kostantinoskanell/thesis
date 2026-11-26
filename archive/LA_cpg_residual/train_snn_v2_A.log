@@ -1,0 +1,21 @@
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  data/la_dagger_snn_t3c_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snn_t3c_r2.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_mlp_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_mlp_r2.npz: 800 steps x 256 envs, mask 100.0%
+transplanted L8 walker data/l8_t3_carry.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.32216  act 0.602  val_mse 0.26641  val_act 0.608 (27s, 443 steps/epoch)
+epoch   5: train_mse 0.16114  act 0.624  val_mse 0.16916  val_act 0.626 (159s, 443 steps/epoch)
+epoch  10: train_mse 0.14608  act 0.621  val_mse 0.16016  val_act 0.623 (291s, 447 steps/epoch)
+epoch  15: train_mse 0.13935  act 0.621  val_mse 0.15023  val_act 0.622 (423s, 443 steps/epoch)
+epoch  20: train_mse 0.13354  act 0.622  val_mse 0.14894  val_act 0.624 (555s, 443 steps/epoch)
+epoch  25: train_mse 0.13467  act 0.625  val_mse 0.14680  val_act 0.625 (678s, 443 steps/epoch)
+epoch  30: train_mse 0.12919  act 0.625  val_mse 0.14204  val_act 0.625 (799s, 443 steps/epoch)
+epoch  35: train_mse 0.12670  act 0.623  val_mse 0.14553  val_act 0.624 (919s, 443 steps/epoch)
+epoch  40: train_mse 0.12781  act 0.621  val_mse 0.15365  val_act 0.619 (1039s, 443 steps/epoch)
+epoch  45: train_mse 0.12465  act 0.619  val_mse 0.13865  val_act 0.621 (1159s, 443 steps/epoch)
+epoch  50: train_mse 0.12091  act 0.620  val_mse 0.13551  val_act 0.621 (1280s, 443 steps/epoch)
+epoch  55: train_mse 0.12065  act 0.619  val_mse 0.13682  val_act 0.617 (1400s, 447 steps/epoch)
+epoch  59: train_mse 0.12007  act 0.617  val_mse 0.13924  val_act 0.616 (1496s, 443 steps/epoch)
+saved -> data/la_snn_tp_t3c.pt  (val_mse 0.13924, 1497s)

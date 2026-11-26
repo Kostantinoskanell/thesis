@@ -1,0 +1,135 @@
+=== direct T=3 carry lambda=0.015 enc=0 init=l8_t3_carry ===
+  data/la_direct_bc.npz: 900 steps x 256 envs
+  data/la_direct_dagger_mlp_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_mlp_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snnfb_r1.npz: 800 steps x 256 envs
+warm-started from data/l8_t3_carry.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.12728  act 0.646  val_mse 0.12366  (21s, 530 steps/epoch)
+epoch   5: train_mse 0.09701  act 0.655  val_mse 0.10575  (126s, 530 steps/epoch)
+epoch  10: train_mse 0.09714  act 0.652  val_mse 0.10475  (216s, 534 steps/epoch)
+epoch  15: train_mse 0.09396  act 0.643  val_mse 0.10115  (300s, 530 steps/epoch)
+epoch  20: train_mse 0.09372  act 0.640  val_mse 0.10212  (398s, 530 steps/epoch)
+epoch  24: train_mse 0.09700  act 0.639  val_mse 0.10234  (475s, 530 steps/epoch)
+saved -> data/la_direct_t3_l0.015.pt  (val_mse 0.10234, 475s)
+=== direct T=2 carry lambda=0.015 enc=0 init=l8_t2_carry ===
+  data/la_direct_bc.npz: 900 steps x 256 envs
+  data/la_direct_dagger_mlp_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_mlp_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snnfb_r1.npz: 800 steps x 256 envs
+warm-started from data/l8_t2_carry.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.14130  act 0.660  val_mse 0.13892  (12s, 530 steps/epoch)
+epoch   5: train_mse 0.10629  act 0.676  val_mse 0.11532  (69s, 530 steps/epoch)
+epoch  10: train_mse 0.10933  act 0.681  val_mse 0.11592  (126s, 534 steps/epoch)
+epoch  15: train_mse 0.10186  act 0.672  val_mse 0.11116  (205s, 530 steps/epoch)
+epoch  20: train_mse 0.10008  act 0.673  val_mse 0.10989  (371s, 530 steps/epoch)
+epoch  24: train_mse 0.09867  act 0.670  val_mse 0.10792  (501s, 530 steps/epoch)
+saved -> data/la_direct_t2_l0.015.pt  (val_mse 0.10792, 502s)
+=== direct T=2 carry lambda=0.1 enc=0.1 init=l8_t2_carry ===
+  data/la_direct_bc.npz: 900 steps x 256 envs
+  data/la_direct_dagger_mlp_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_mlp_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snnfb_r1.npz: 800 steps x 256 envs
+warm-started from data/l8_t2_carry.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.14378  act 0.878  val_mse 0.14272  (30s, 530 steps/epoch)
+epoch   5: train_mse 0.11322  act 0.636  val_mse 0.12476  (222s, 530 steps/epoch)
+epoch  10: train_mse 0.11425  act 0.526  val_mse 0.12683  (427s, 534 steps/epoch)
+epoch  15: train_mse 0.10884  act 0.465  val_mse 0.12206  (626s, 530 steps/epoch)
+epoch  20: train_mse 0.10693  act 0.434  val_mse 0.11802  (820s, 530 steps/epoch)
+epoch  24: train_mse 0.10996  act 0.414  val_mse 0.11979  (984s, 530 steps/epoch)
+saved -> data/la_direct_t2_l0.1.pt  (val_mse 0.11979, 984s)
+=== direct T=3 carry lambda=0.1 enc=0.1 init=l8_t3_carry ===
+  data/la_direct_bc.npz: 900 steps x 256 envs
+  data/la_direct_dagger_mlp_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_mlp_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snnfb_r1.npz: 800 steps x 256 envs
+warm-started from data/l8_t3_carry.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.13075  act 0.846  val_mse 0.13004  (58s, 530 steps/epoch)
+Traceback (most recent call last):
+  File "/mnt/c/Users/hapos/Desktop/thesis/scripts/l8_distill_tshrink.py", line 237, in <module>
+    main()
+  File "/mnt/c/Users/hapos/Desktop/thesis/scripts/l8_distill_tshrink.py", line 217, in main
+    tot += mse; tot_act += act; nb += 1
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+For more detailed error information, run with CUDA_LOG_FILE=stderr
+
+=== direct T=1 carry lambda=0.1 enc=0.1 init=l8_t1_carry_sp0.1 ===
+  data/la_direct_bc.npz: 900 steps x 256 envs
+  data/la_direct_dagger_mlp_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_mlp_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snnfb_r1.npz: 800 steps x 256 envs
+warm-started from data/l8_t1_carry_sp0.1.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.21543  act 0.406  val_mse 0.21425  (17s, 530 steps/epoch)
+epoch   5: train_mse 0.17385  act 0.395  val_mse 0.19005  (103s, 530 steps/epoch)
+epoch  10: train_mse 0.16893  act 0.382  val_mse 0.18354  (189s, 534 steps/epoch)
+epoch  15: train_mse 0.16916  act 0.371  val_mse 0.18509  (275s, 530 steps/epoch)
+epoch  20: train_mse 0.17155  act 0.363  val_mse 0.18920  (361s, 530 steps/epoch)
+epoch  24: train_mse 0.17167  act 0.355  val_mse 0.18887  (430s, 530 steps/epoch)
+saved -> data/la_direct_t1_l0.1.pt  (val_mse 0.18887, 430s)
+DIRECT_DONE
+=== direct T=3 carry lambda=0.1 enc=0.1 init=l8_t3_carry ===
+  data/la_direct_bc.npz: 900 steps x 256 envs
+  data/la_direct_dagger_mlp_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_mlp_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snnfb_r1.npz: 800 steps x 256 envs
+warm-started from data/l8_t3_carry.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.13075  act 0.846  val_mse 0.13004  (56s, 530 steps/epoch)
+epoch   5: train_mse 0.10289  act 0.584  val_mse 0.11168  (325s, 530 steps/epoch)
+epoch  10: train_mse 0.10115  act 0.487  val_mse 0.11010  (552s, 534 steps/epoch)
+epoch  15: train_mse 0.09861  act 0.429  val_mse 0.10659  (778s, 530 steps/epoch)
+epoch  20: train_mse 0.09947  act 0.397  val_mse 0.10854  (969s, 530 steps/epoch)
+epoch  24: train_mse 0.10033  act 0.376  val_mse 0.10951  (1142s, 530 steps/epoch)
+saved -> data/la_direct_t3_l0.1.pt  (val_mse 0.10951, 1142s)
+DIRECT_DONE
+=== direct T=3 carry lambda=0.3 enc=0.3 init=l8_t3_carry ===
+=== direct T=2 carry lambda=0.3 enc=0.3 init=l8_t2_carry ===
+  data/la_direct_bc.npz: 900 steps x 256 envs
+  data/la_direct_dagger_mlp_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_mlp_r2.npz: 800 steps x 256 envs
+  data/la_direct_bc.npz: 900 steps x 256 envs
+  data/la_direct_dagger_mlp_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_mlp_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snn_t3c_r2.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snnfb_r1.npz: 800 steps x 256 envs
+  data/la_direct_dagger_snnfb_r1.npz: 800 steps x 256 envs
+warm-started from data/l8_t2_carry.pt
+warm-started from data/l8_t3_carry.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.16099  act 0.716  val_mse 0.16130  (18s, 530 steps/epoch)
+epoch   0: train_mse 0.14294  act 0.685  val_mse 0.13927  (25s, 530 steps/epoch)
+epoch   5: train_mse 0.12045  act 0.373  val_mse 0.12937  (115s, 530 steps/epoch)
+epoch   5: train_mse 0.10101  act 0.356  val_mse 0.10844  (190s, 530 steps/epoch)
+epoch  10: train_mse 0.11697  act 0.294  val_mse 0.13132  (244s, 534 steps/epoch)
+epoch  10: train_mse 0.09590  act 0.276  val_mse 0.10468  (339s, 534 steps/epoch)
+epoch  15: train_mse 0.10912  act 0.256  val_mse 0.11876  (354s, 530 steps/epoch)
+epoch  20: train_mse 0.11025  act 0.238  val_mse 0.12049  (465s, 530 steps/epoch)
+epoch  15: train_mse 0.09330  act 0.240  val_mse 0.10156  (487s, 530 steps/epoch)
+epoch  24: train_mse 0.10960  act 0.221  val_mse 0.13030  (552s, 530 steps/epoch)
+saved -> data/la_direct_t2_l0.3.pt  (val_mse 0.13030, 552s)
+DIRECT_DONE
+epoch  20: train_mse 0.09102  act 0.221  val_mse 0.10059  (597s, 530 steps/epoch)
+epoch  24: train_mse 0.08895  act 0.208  val_mse 0.09716  (658s, 530 steps/epoch)
+saved -> data/la_direct_t3_l0.3.pt  (val_mse 0.09716, 658s)
+DIRECT_DONE

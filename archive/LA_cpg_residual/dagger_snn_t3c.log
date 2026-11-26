@@ -1,0 +1,41 @@
+=== snn_t3c round 1: collect ===
+[la_collect] step 600  terminations so far 132  |phase err| 0.36
+[la_collect] step 700  terminations so far 153  |phase err| 0.33
+[la_collect] saved /mnt/c/Users/hapos/Desktop/thesis/data/la_dagger_snn_t3c_r1.npz: obs(800, 256, 48), act(800, 256, 12), done(800, 256), phi(800, 256), label(800, 256, 17), phase_err(800, 256); terminations 169
+=== snn_t3c round 1: train on data/la_bc.npz,data/la_dagger_snn_t3c_r1.npz ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  data/la_dagger_snn_t3c_r1.npz: 800 steps x 256 envs, mask 100.0%
+warm-started from data/la_snn_t3c_r0.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.13480  act 0.412  val_mse 0.11782  val_act 0.414 (15s, 368 steps/epoch)
+epoch   5: train_mse 0.10152  act 0.424  val_mse 0.10045  val_act 0.427 (431s, 368 steps/epoch)
+epoch  10: train_mse 0.09150  act 0.432  val_mse 0.09596  val_act 0.434 (519s, 368 steps/epoch)
+epoch  15: train_mse 0.08652  act 0.438  val_mse 0.09399  val_act 0.438 (574s, 368 steps/epoch)
+epoch  20: train_mse 0.08376  act 0.441  val_mse 0.09164  val_act 0.441 (625s, 368 steps/epoch)
+epoch  25: train_mse 0.08162  act 0.443  val_mse 0.09141  val_act 0.444 (683s, 368 steps/epoch)
+epoch  30: train_mse 0.08379  act 0.445  val_mse 0.09427  val_act 0.445 (741s, 368 steps/epoch)
+epoch  35: train_mse 0.08258  act 0.448  val_mse 0.09353  val_act 0.447 (798s, 375 steps/epoch)
+epoch  39: train_mse 0.07956  act 0.448  val_mse 0.09150  val_act 0.447 (839s, 368 steps/epoch)
+saved -> data/la_snn_t3c_r1.pt  (val_mse 0.09150, 840s)
+ROUND_DONE
+=== snn_t3c round 2: collect ===
+[la_collect] step 600  terminations so far 300  |phase err| 0.65
+[la_collect] step 700  terminations so far 344  |phase err| 0.64
+[la_collect] saved /mnt/c/Users/hapos/Desktop/thesis/data/la_dagger_snn_t3c_r2.npz: obs(800, 256, 48), act(800, 256, 12), done(800, 256), phi(800, 256), label(800, 256, 17), phase_err(800, 256); terminations 383
+=== snn_t3c round 2: train on data/la_bc.npz,data/la_dagger_snn_t3c_r1.npz,data/la_dagger_snn_t3c_r2.npz ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  data/la_dagger_snn_t3c_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snn_t3c_r2.npz: 800 steps x 256 envs, mask 100.0%
+warm-started from data/la_snn_t3c_r1.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.14614  act 0.452  val_mse 0.16800  val_act 0.456 (21s, 541 steps/epoch)
+epoch   5: train_mse 0.12669  act 0.460  val_mse 0.15647  val_act 0.459 (107s, 541 steps/epoch)
+epoch  10: train_mse 0.12109  act 0.465  val_mse 0.15104  val_act 0.466 (188s, 541 steps/epoch)
+epoch  15: train_mse 0.11636  act 0.465  val_mse 0.14991  val_act 0.466 (266s, 541 steps/epoch)
+epoch  20: train_mse 0.11779  act 0.470  val_mse 0.14948  val_act 0.471 (729s, 541 steps/epoch)
+epoch  25: train_mse 0.11424  act 0.474  val_mse 0.14830  val_act 0.473 (814s, 541 steps/epoch)
+epoch  30: train_mse 0.11471  act 0.478  val_mse 0.14879  val_act 0.477 (895s, 548 steps/epoch)
+epoch  35: train_mse 0.11477  act 0.477  val_mse 0.14712  val_act 0.475 (977s, 541 steps/epoch)
+epoch  39: train_mse 0.11430  act 0.474  val_mse 0.14848  val_act 0.474 (1038s, 541 steps/epoch)
+saved -> data/la_snn_t3c_r2.pt  (val_mse 0.14848, 1038s)
+ROUND_DONE

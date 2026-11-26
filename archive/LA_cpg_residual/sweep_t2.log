@@ -1,0 +1,54 @@
+data: data/la_bc.npz,data/la_dagger_mlp_r1.npz,data/la_dagger_mlp_r2.npz,data/la_dagger_snn_t3c_r1.npz,data/la_dagger_snn_t3c_r2.npz,data/la_dagger_snnfb_r1.npz
+=== snn T=2 carry lambda=0.015 enc=0 ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  data/la_dagger_mlp_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_mlp_r2.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snn_t3c_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snn_t3c_r2.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snnfb_r1.npz: 800 steps x 256 envs, mask 100.0%
+warm-started from data/la_snnfb_r0.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.12569  act 0.508  val_mse 0.14635  val_act 0.510 (48s, 530 steps/epoch)
+epoch   5: train_mse 0.11829  act 0.523  val_mse 0.14154  val_act 0.523 (236s, 530 steps/epoch)
+epoch  10: train_mse 0.11619  act 0.531  val_mse 0.14157  val_act 0.530 (385s, 534 steps/epoch)
+epoch  15: train_mse 0.11549  act 0.535  val_mse 0.13977  val_act 0.536 (584s, 530 steps/epoch)
+epoch  20: train_mse 0.11412  act 0.533  val_mse 0.13876  val_act 0.535 (818s, 530 steps/epoch)
+epoch  24: train_mse 0.11320  act 0.532  val_mse 0.13846  val_act 0.534 (1003s, 530 steps/epoch)
+saved -> data/la_fb_t2_l0.015.pt  (val_mse 0.13846, 1003s)
+=== snn T=2 carry lambda=0.1 enc=0.1 ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  data/la_dagger_mlp_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_mlp_r2.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snn_t3c_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snn_t3c_r2.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snnfb_r1.npz: 800 steps x 256 envs, mask 100.0%
+warm-started from data/la_snnfb_r0.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.12905  act 0.574  val_mse 0.15100  val_act 0.431 (46s, 530 steps/epoch)
+epoch   5: train_mse 0.12474  act 0.491  val_mse 0.14810  val_act 0.377 (270s, 530 steps/epoch)
+epoch  10: train_mse 0.12358  act 0.456  val_mse 0.14620  val_act 0.358 (476s, 534 steps/epoch)
+Traceback (most recent call last):
+  File "/mnt/c/Users/hapos/Desktop/thesis/scripts/la_distill.py", line 309, in <module>
+    main()
+  File "/mnt/c/Users/hapos/Desktop/thesis/scripts/la_distill.py", line 291, in main
+    tot += mse; tot_act += act; nb += 1
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+For more detailed error information, run with CUDA_LOG_FILE=stderr
+
+=== snn T=2 carry lambda=0.3 enc=0.3 ===
+  data/la_bc.npz: 900 steps x 256 envs, mask 86.6%
+  data/la_dagger_mlp_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_mlp_r2.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snn_t3c_r1.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snn_t3c_r2.npz: 800 steps x 256 envs, mask 100.0%
+  data/la_dagger_snnfb_r1.npz: 800 steps x 256 envs, mask 100.0%
+warm-started from data/la_snnfb_r0.pt
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.14279  act 0.466  val_mse 0.16480  val_act 0.306 (34s, 530 steps/epoch)
+epoch   5: train_mse 0.13007  act 0.312  val_mse 0.15068  val_act 0.220 (203s, 530 steps/epoch)
+epoch  10: train_mse 0.12644  act 0.269  val_mse 0.14726  val_act 0.194 (371s, 534 steps/epoch)
+epoch  15: train_mse 0.12486  act 0.243  val_mse 0.14672  val_act 0.176 (501s, 530 steps/epoch)
+epoch  20: train_mse 0.12337  act 0.229  val_mse 0.14690  val_act 0.168 (639s, 530 steps/epoch)
+epoch  24: train_mse 0.12218  act 0.217  val_mse 0.14614  val_act 0.158 (836s, 530 steps/epoch)
+saved -> data/la_fb_t2_l0.3.pt  (val_mse 0.14614, 837s)
