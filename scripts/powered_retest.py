@@ -64,7 +64,10 @@ from nmc.controllers.thresh_adapt import ThreshAdaptSNNController
 # --weight-log additionally writes ||W-W0|| (or threshold-shift norms) per episode to
 # archive/P1_powered_retest/weightlog/<shift>_<sev><tag>/<controller>_net<n>_seed<s>.csv;
 # the episode CSV is unchanged.
-EXTRA = {"theta": None, "dr_holdout": None, "weight_log": False, "tag": ""}
+# D-A arms (archive/DA_device_plasticity/README.md), opt-in by name via --controllers only:
+#   "<Frozen|e-prop|Anchor> dev L<N|inf> [nl..] [s..] [d..] [r..] [p..] [w..] SNN" -- memristive-device
+#   plastic weights (src/nmc/controllers/eprop_device.py); use --out to keep them out of P1 CSVs.
+EXTRA = {"theta": None, "dr_holdout": None, "weight_log": False, "tag": "", "wlog_root": None}
 
 OUT = ROOT / "archive" / "P1_powered_retest"
 CONTROLLERS = ["Frozen SNN", "R-STDP SNN", "e-prop SNN"]
@@ -127,6 +130,21 @@ def build(name: str, net: int, seed: int):
         from nmc.controllers.eprop_controls import EPropShufTD, EPropEpReset
         cls = EPropShufTD if "shufTD" in name else EPropEpReset
         return cls(str(ckpt_path(net)), seed=seed, eta=0.005, anchor=0.005, plastic_layers=(0, -1))
+    if " dev L" in name:
+        # D-A device-aware plasticity (src/nmc/controllers/eprop_device.py,
+        # archive/DA_device_plasticity/README.md): "<Frozen|e-prop|Anchor> dev L<N|inf> [nl<P>[-<D>]]
+        # [s<c2c%>] [d<d2d%>] [r<read%>] [p<prog%>] [w<range>] SNN". Same e-prop
+        # hyper-parameters as "e-prop SNN"; devices seeded by (net, seed) so every arm with
+        # the same device tokens gets identical programmed devices on a unit.
+        from nmc.controllers.eprop_device import EPropDeviceController, parse_device_name
+        parsed = parse_device_name(name)
+        if parsed is None:
+            raise ValueError(name)
+        mode, dcfg = parsed          # "e-prop" | "Frozen" | "Anchor" (eta = 0, anchor writes only)
+        return EPropDeviceController(str(ckpt_path(net)), device=dcfg, device_seed=(net, seed),
+                                     learn=(mode != "Frozen"), seed=seed,
+                                     eta=0.0 if mode == "Anchor" else 0.005, anchor=0.005,
+                                     plastic_layers=(0, -1))
     if name == "e-prop SNN":
         return EPropNavController(str(ckpt_path(net)), seed=seed, eta=0.005,
                                   anchor=0.005, plastic_layers=(0, -1))
@@ -206,7 +224,7 @@ def run_task(name, net, seed, shift, severity, n_eps, extra=None):
             wlog.append({"ep": ep, **plastic_norms(ctrl)})
     env.close()
     if EXTRA.get("weight_log") and wlog and len(wlog[0]) > 1:
-        d = OUT / "weightlog" / f"{shift}_{severity:g}{EXTRA.get('tag', '')}"
+        d = Path(EXTRA.get("wlog_root") or OUT) / "weightlog" / f"{shift}_{severity:g}{EXTRA.get('tag', '')}"
         d.mkdir(parents=True, exist_ok=True)
         with open(d / f"{name.replace(' ', '_')}_net{net}_seed{seed}.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, list(wlog[0].keys()))
@@ -230,6 +248,9 @@ def main():
     ap.add_argument("--dr-holdout", default="", help="held-out family of the 'DR SNN' nets")
     ap.add_argument("--weight-log", action="store_true",
                     help="also write per-episode ||W-W0|| side-car CSVs (episode CSV unchanged)")
+    ap.add_argument("--out", default="",
+                    help="explicit episode-CSV path (default: archive/P1_powered_retest/"
+                         "episodes_<shift>_<severity><tag>.csv)")
     args = ap.parse_args()
 
     extra = {}
@@ -246,6 +267,12 @@ def main():
     seeds = list(range(args.seed0, args.seed0 + args.seeds))
     OUT.mkdir(parents=True, exist_ok=True)
     out_csv = OUT / f"episodes_{args.shift}_{args.severity:g}{args.tag}.csv"
+    if args.out:
+        out_csv = Path(args.out)
+        if not out_csv.is_absolute():
+            out_csv = ROOT / out_csv
+        out_csv.parent.mkdir(parents=True, exist_ok=True)
+        extra["wlog_root"] = str(out_csv.parent)
 
     done = set()
     if out_csv.exists():
