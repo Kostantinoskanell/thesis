@@ -79,6 +79,44 @@ class Go2NavConfig:
     sensor_range_m: float = 3.0         # sensor_range: effective max range post-shift
     goal_drift_rad: float = 0.6         # goal_drift: heading-estimate bias (~34 deg)
 
+    # -- R4 phase 0' shifts (archive/R4_shifts/README.md). Every default is a no-op: with
+    # the defaults below the env is bit-identical to the pre-R4 version
+    # (archive/R4_shifts/bitcheck_*.txt). All start at shift_time_s like the M4 shifts.
+    # E2 body shifts:
+    #   "actuator_asym": the PD servos of the joints of `asym_legs` get kp, kd and the torque
+    #                    limit scaled by `asym_scale` (a weak side -> the robot pulls to one side)
+    #   "torque_loss"  : the same scaling on all 12 actuators by `torque_scale` (slower, sags)
+    #   "payload"      : `payload_kg` added to the trunk mass (at its centre of mass)
+    #   "cmd_latency"  : the navigator's action reaches the walker `cmd_latency_steps`
+    #                    decisions (x 40 ms) late
+    #   "steer_bias"   : walker-level asymmetry: `steer_bias_rad_s` is added to the yaw-rate
+    #                    command of every action (a miscalibrated / asymmetric locomotion
+    #                    layer: the robot curves under 'forward' without any loss of balance)
+    #   ("terrain" ice/sand above is the fourth E2 family)
+    # E3 sensor miscalibration (not one of the four trained fault families):
+    #   "lidar_yaw"    : LiDAR mount rotated by `lidar_yaw_deg` (rays cast rotated, observation
+    #                    indices unchanged -> every obstacle appears at the wrong bearing)
+    #   "range_noise"  : zero-mean Gaussian range noise, sd `range_noise_m` metres
+    #   "lidar_stale"  : the LiDAR part of the observation is `lidar_delay_steps` decisions old
+    #   "scan_rate"    : a new scan only every `lidar_hold_steps` decisions, held in between
+    #                    (2 = halved scan rate)
+    asym_legs: tuple = ("FL", "RL")     # actuator_asym: left side by default
+    asym_scale: float = 1.0
+    torque_scale: float = 1.0
+    body_scale_mode: str = "pd"         # "pd": kp, kd and torque limit scaled; "limit": limit only
+    payload_kg: float = 0.0
+    cmd_latency_steps: int = 0
+    steer_bias_rad_s: float = 0.0
+    lidar_yaw_deg: float = 0.0
+    range_noise_m: float = 0.0
+    lidar_delay_steps: int = 0
+    lidar_hold_steps: int = 1
+    # E1 trap layouts (nmc.envs.trap_layouts): layout_id >= 0 replaces the random map by a
+    # fixed layout (static disc-chain walls, fixed goal, jittered start, optional periodic
+    # movers). The random static/dynamic obstacles are not placed. Per-episode variation
+    # (start jitter, mover phase) comes from the reset seed.
+    layout_id: int = -1
+
 
 # Discrete action -> velocity command [vx, vy, omega] for the RL walker.
 # Turn rate 1.0 rad/s stays inside the policy's training command range (|w|<=1.2).
@@ -94,7 +132,8 @@ OBST_HALF_H = 0.25
 _PARK_X = 30.0             # parking row for not-yet-injected / unused obstacles
 
 
-def _arena_xml(cfg: Go2NavConfig, n_static_max: int, n_dyn_max: int) -> str:
+def _arena_xml(cfg: Go2NavConfig, n_static_max: int, n_dyn_max: int,
+               n_wall: int = 0, wall_r: float = 0.2) -> str:
     """Scene XML: Go2 + floor + arena walls + pre-allocated mocap obstacles +
     goal marker. Obstacle/wall geoms live in group 4 (the LiDAR ray filter);
     obstacles hover 1cm above the floor so parked ones generate no contacts."""
@@ -133,6 +172,11 @@ def _arena_xml(cfg: Go2NavConfig, n_static_max: int, n_dyn_max: int) -> str:
     <body name="obst_d{i}" mocap="true" pos="{_PARK_X + 2 * i} 4 {OBST_HALF_H + 0.01}">
       <geom name="obst_d{i}_g" type="cylinder" size="{OBST_RADIUS} {OBST_HALF_H}" rgba="0.9 0.5 0.1 1" group="4" contype="1" conaffinity="1"/>
     </body>""")
+    for i in range(n_wall):          # R4 E1 trap-layout wall discs (only when layout_id >= 0)
+        parts.append(f"""
+    <body name="obst_w{i}" mocap="true" pos="{_PARK_X + 0.5 * i} -8 {OBST_HALF_H + 0.01}">
+      <geom name="obst_w{i}_g" type="cylinder" size="{wall_r} {OBST_HALF_H}" rgba="0.45 0.45 0.5 1" group="4" contype="1" conaffinity="1"/>
+    </body>""")
     parts.append("""
   </worldbody>
 </mujoco>""")
@@ -154,7 +198,16 @@ class Go2NavEnv:
         # Pre-allocate both the base and the shift obstacle sets.
         self._n_s_max = 2 * self.cfg.n_static_obstacles
         self._n_d_max = 2 * self.cfg.n_dynamic_obstacles
-        xml = _arena_xml(self.cfg, self._n_s_max, self._n_d_max)
+        # R4 E1: fixed trap layout (wall discs are extra mocap bodies, only added then)
+        self._layout, self._wall_xy, self._wall_r = None, np.zeros((0, 2)), 0.2
+        if self.cfg.layout_id >= 0:
+            from nmc.envs.trap_layouts import get_layout
+            self._layout = get_layout(self.cfg.layout_id)
+            self._wall_xy = self._layout.wall_discs()
+            self._wall_r = self._layout.wall_r
+            self._n_d_max = max(self._n_d_max, len(self._layout.movers))
+        self._n_w = len(self._wall_xy)
+        xml = _arena_xml(self.cfg, self._n_s_max, self._n_d_max, self._n_w, self._wall_r)
         self.bot = Go2RLWalker(scene_xml=xml)
         self.model, self.data = self.bot.model, self.bot.data
 
@@ -173,6 +226,9 @@ class Go2NavEnv:
             self._hazard_geoms.add(m.geom(f"obst_s{i}_g").id)
         for i in range(self._n_d_max):
             self._hazard_geoms.add(m.geom(f"obst_d{i}_g").id)
+        for i in range(self._n_w):
+            self._mocap[f"w{i}"] = m.body(f"obst_w{i}").mocapid[0]
+            self._hazard_geoms.add(m.geom(f"obst_w{i}_g").id)
         for w in ("wall_n", "wall_s", "wall_e", "wall_w"):
             self._hazard_geoms.add(m.geom(w).id)
         self._floor_geom = m.geom("floor").id
@@ -195,6 +251,18 @@ class Go2NavEnv:
                              if self._floor_mat >= 0 else None)
         self._dead_beams = None          # bool mask (n_lidar,) of failed LiDAR beams
 
+        # R4 E2 body-shift plumbing: nominal actuator gains / torque limits / trunk mass,
+        # restored at every reset.
+        self._act_gain0 = self.model.actuator_gainprm.copy()
+        self._act_bias0 = self.model.actuator_biasprm.copy()
+        self._act_frc0 = self.model.actuator_forcerange.copy()
+        self._trunk = self.model.body("base").id
+        self._trunk_mass0 = float(self.model.body_mass[self._trunk])
+        self._body_shifted = False
+        self._act_hist: list[int] = []   # cmd_latency: recent navigator actions
+        self._lidar_buf: list = []       # lidar_stale / scan_rate: recent scans
+        self._lidar_k = 0                # observation counter (scan_rate)
+
         self._active_s: list[str] = []   # names of obstacles currently in-arena
         self._active_d: list[dict] = []  # {"name", "vel"}
         self.goal = np.zeros(2)
@@ -213,6 +281,13 @@ class Go2NavEnv:
         if self._floor_mat >= 0:
             self.model.mat_rgba[self._floor_mat] = self._floor_rgba0
         self._dead_beams = None
+        if self._body_shifted:           # R4 E2: undo actuator / payload shifts
+            self.model.actuator_gainprm[:] = self._act_gain0
+            self.model.actuator_biasprm[:] = self._act_bias0
+            self.model.actuator_forcerange[:] = self._act_frc0
+            self.model.body_mass[self._trunk] = self._trunk_mass0
+            self._body_shifted = False
+        self._act_hist, self._lidar_buf, self._lidar_k = [], [], 0
         # Park everything.
         for i in range(self._n_s_max):
             self.data.mocap_pos[self._mocap[f"s{i}"]] = [_PARK_X + 2 * i, 0, OBST_HALF_H + 0.01]
@@ -222,18 +297,21 @@ class Go2NavEnv:
         self._next_s = self._next_d = 0
         self._occupied = []
 
-        # Robot spawn (random free pose).
-        xy = self._sample_free_point(self.ROBOT_RADIUS)
-        yaw = self.rng.uniform(0, 2 * np.pi)
-        q = self.data.qpos
-        q[0:2] = xy
-        q[3:7] = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
-        self.start_pos = xy.copy()
-        mujoco.mj_forward(self.model, self.data)
+        if self._layout is not None:
+            self._reset_layout()
+        else:
+            # Robot spawn (random free pose).
+            xy = self._sample_free_point(self.ROBOT_RADIUS)
+            yaw = self.rng.uniform(0, 2 * np.pi)
+            q = self.data.qpos
+            q[0:2] = xy
+            q[3:7] = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
+            self.start_pos = xy.copy()
+            mujoco.mj_forward(self.model, self.data)
 
-        self._place_static(self.cfg.n_static_obstacles)
-        self._place_dynamic(self.cfg.n_dynamic_obstacles)
-        self.goal = self._sample_goal()
+            self._place_static(self.cfg.n_static_obstacles)
+            self._place_dynamic(self.cfg.n_dynamic_obstacles)
+            self.goal = self._sample_goal()
         self.data.mocap_pos[self._goal_mocap] = [self.goal[0], self.goal[1], 0.05]
 
         self.t = 0.0
@@ -242,8 +320,42 @@ class Go2NavEnv:
         self.last_collision_kind = None
         return self._observation(), {}
 
+    def _reset_layout(self):
+        """R4 E1: place the fixed trap layout. Walls and goal are fixed; the start pose
+        (position + yaw jitter) and each mover's phase vary with the episode seed."""
+        L = self._layout
+        for i, (x, y) in enumerate(self._wall_xy):
+            self.data.mocap_pos[self._mocap[f"w{i}"]] = [x, y, OBST_HALF_H + 0.01]
+        xy = np.asarray(L.start, float) + self.rng.uniform(-L.start_jitter_m, L.start_jitter_m, 2)
+        yaw = L.start_yaw + self.rng.uniform(-L.yaw_jitter_rad, L.yaw_jitter_rad)
+        q = self.data.qpos
+        q[0:2] = xy
+        q[3:7] = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
+        self.start_pos = xy.copy()
+        mujoco.mj_forward(self.model, self.data)
+        for (p0, p1, spd) in L.movers:
+            name = f"d{self._next_d}"; self._next_d += 1
+            p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+            u = self.rng.uniform(0, 2)                  # phase on the back-and-forth cycle
+            frac, sgn = (u, 1.0) if u < 1 else (2 - u, -1.0)
+            p = p0 + frac * (p1 - p0)
+            e = (p1 - p0) / np.linalg.norm(p1 - p0)
+            self.data.mocap_pos[self._mocap[name]] = [p[0], p[1], OBST_HALF_H + 0.01]
+            self._active_d.append({"name": name, "vel": sgn * spd * e, "seg": (p0, p1)})
+        self.goal = np.asarray(L.goal, float).copy()
+
     def step(self, action: int):
+        if self.cfg.shift_type == "cmd_latency":
+            # R4 E2c: the walker executes the action issued cmd_latency_steps decisions ago
+            # (before onset: the current one).
+            self._act_hist.append(int(action))
+            k = self.cfg.cmd_latency_steps
+            self._act_hist = self._act_hist[-(k + 1):]
+            if self._shifted:
+                action = self._act_hist[0]
         vx, vy, om = ACTIONS[int(action)]
+        if self._shifted and self.cfg.shift_type == "steer_bias":
+            om = om + self.cfg.steer_bias_rad_s       # R4 E2a': asymmetric locomotion layer
         self.bot.set_command(vx, vy, om)
         for _ in range(self._ticks_per_step):
             self._advance_dynamic(CTRL_DT)
@@ -282,6 +394,20 @@ class Go2NavEnv:
         if self.cfg.sensor_noise_std > 0:
             lidar = lidar + self.rng.normal(0, self.cfg.sensor_noise_std, lidar.shape)
             lidar = np.clip(lidar, 0.0, 1.0)
+        st = self.cfg.shift_type
+        if st == "lidar_stale":
+            # R4 E3c: the scan the navigator sees is lidar_delay_steps decisions old.
+            self._lidar_buf.append(lidar)
+            self._lidar_buf = self._lidar_buf[-(self.cfg.lidar_delay_steps + 1):]
+            if self._shifted:
+                lidar = self._lidar_buf[0]
+        elif st == "scan_rate":
+            # R4 E3d: a fresh scan only every lidar_hold_steps decisions; held in between.
+            if (not self._shifted) or not self._lidar_buf \
+                    or self._lidar_k % self.cfg.lidar_hold_steps == 0:
+                self._lidar_buf = [lidar]
+            lidar = self._lidar_buf[0]
+            self._lidar_k += 1
         pos, yaw = self._robot_pose()
         goal_vec = self.goal - pos
         apparent_yaw = yaw
@@ -309,7 +435,11 @@ class Go2NavEnv:
         pos, yaw = self._robot_pose()
         n, rng_m = self.cfg.n_lidar_beams, self.cfg.lidar_max_range_m
         angles = yaw + np.linspace(-np.pi, np.pi, n, endpoint=False)
-        z = 0.2                      # below obstacle top (0.51), above ground
+        if self._shifted and self.cfg.shift_type == "lidar_yaw":
+            # R4 E3a: mount rotated by lidar_yaw_deg (CCW); ray i now looks at the bearing
+            # of ray i + delta, but the observation index (= assumed bearing) is unchanged.
+            angles = angles + np.deg2rad(self.cfg.lidar_yaw_deg)
+        z = 0.2                     # below obstacle top (0.51), above ground
         geomid = np.zeros(1, dtype=np.int32)
         dists = np.empty(n)
         pnt = np.array([pos[0], pos[1], z])
@@ -322,6 +452,9 @@ class Go2NavEnv:
             # Systematic miscalibration: every beam under-reports range by a fixed
             # amount (distance-independent, unlike dropout's angle-dependent fault).
             dists = np.maximum(dists - self.cfg.lidar_bias_m, 0.0)
+        if self._shifted and self.cfg.shift_type == "range_noise":
+            # R4 E3b: zero-mean Gaussian range noise (metres), clipped to the valid range.
+            dists = np.clip(dists + self.rng.normal(0, self.cfg.range_noise_m, n), 0.0, rng_m)
         out = np.clip(dists / rng_m, 0.0, 1.0)
         if self._shifted and self.cfg.shift_type == "sensor_range":
             # Fog/dust-style range loss: real obstacles beyond the shrunk effective
@@ -360,6 +493,10 @@ class Go2NavEnv:
             self._inject_terrain()
         elif t in ("sensor_bias", "sensor_range", "goal_drift"):
             pass  # purely gated by self._shifted + shift_type in _raycast_lidar/_observation
+        elif t in ("actuator_asym", "torque_loss", "payload"):
+            self._inject_body()
+        elif t in ("cmd_latency", "steer_bias", "lidar_yaw", "range_noise", "lidar_stale", "scan_rate"):
+            pass  # R4: gated by self._shifted in step / _observation / _raycast_lidar
         else:
             raise ValueError(f"unknown shift_type {t!r}")
 
@@ -405,11 +542,42 @@ class Go2NavEnv:
                 [0.70, 0.85, 1.0, 1.0] if self.cfg.terrain_mode == "ice"
                 else [0.85, 0.72, 0.45, 1.0])
 
+    def _inject_body(self):
+        """R4 E2 body shifts. A weak actuator = its position servo's kp and kd and its
+        torque limit all scaled by the same factor (same torque at the same tracking error,
+        lower saturation). The RL walker was trained with nominal gains and no payload."""
+        t = self.cfg.shift_type
+        if t == "payload":
+            self.model.body_mass[self._trunk] = self._trunk_mass0 + self.cfg.payload_kg
+        else:
+            if t == "torque_loss":
+                idx, sc = list(range(self.model.nu)), self.cfg.torque_scale
+            else:
+                idx = [i for i in range(self.model.nu)
+                       if self.model.actuator(i).name.split("_")[0] in self.cfg.asym_legs]
+                sc = self.cfg.asym_scale
+            for i in idx:
+                if self.cfg.body_scale_mode == "pd":
+                    self.model.actuator_gainprm[i, 0] = self._act_gain0[i, 0] * sc
+                    self.model.actuator_biasprm[i, 1:3] = self._act_bias0[i, 1:3] * sc
+                self.model.actuator_forcerange[i] = self._act_frc0[i] * sc
+        self._body_shifted = True
+
     def _advance_dynamic(self, dt: float):
         s = self.cfg.arena_size_m / 2.0 - self.ARENA_MARGIN
         for d in self._active_d:
             mid = self._mocap[d["name"]]
             p = self.data.mocap_pos[mid]
+            if "seg" in d:
+                # R4 E1 periodic mover: back and forth between the segment end points
+                p0, p1 = d["seg"]
+                u = np.dot(p[:2] - p0, p1 - p0) / np.dot(p1 - p0, p1 - p0)
+                if (u >= 1 and np.dot(d["vel"], p1 - p0) > 0) or \
+                        (u <= 0 and np.dot(d["vel"], p1 - p0) < 0):
+                    d["vel"] = -d["vel"]
+                self.data.mocap_pos[mid] = [p[0] + d["vel"][0] * dt,
+                                            p[1] + d["vel"][1] * dt, p[2]]
+                continue
             if abs(p[0]) > s:
                 d["vel"][0] = -abs(d["vel"][0]) if p[0] > 0 else abs(d["vel"][0])
             if abs(p[1]) > s:
@@ -484,6 +652,8 @@ class Go2NavEnv:
             p = self.data.mocap_pos[self._mocap[d["name"]]]
             obst.append((float(p[0]), float(p[1]), OBST_RADIUS,
                          float(d["vel"][0]), float(d["vel"][1])))
+        for (x, y) in self._wall_xy:          # R4 E1 trap walls: static discs
+            obst.append((float(x), float(y), float(self._wall_r), 0.0, 0.0))
         return pos, yaw, self.goal.copy(), obst
 
     # -- rendering --------------------------------------------------------------

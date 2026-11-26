@@ -1,0 +1,17 @@
+screen_trap_confirm.csv: 160 tasks
+[10/160] trap 64 SNN v2 seed2: 0.40  58s
+[20/160] trap 64 SNN v2 s0: 0.00  109s
+[30/160] trap 67 SNN v2 seed1: 0.20  133s
+[40/160] trap 11 SNN v2 s0: 0.40  177s
+[50/160] trap 123 SNN v2 seed1: 0.40  228s
+[60/160] trap 120 SNN v2 seed2: 0.80  296s
+[70/160] trap 75 SNN v2 s0: 0.20  341s
+[80/160] trap 17 SNN v2 seed2: 0.00  439s
+[90/160] trap 124 MLP r9: 0.40  480s
+[100/160] trap 125 SNN v2 seed1: 0.80  510s
+[110/160] trap 90 SNN v2 seed1: 0.50  537s
+[120/160] trap 37 MLP r9: 0.20  560s
+[130/160] trap 130 SNN v2 seed1: 0.00  625s
+[140/160] trap 99 SNN v2 s0: 0.10  703s
+[150/160] trap 55 MLP r9: 0.00  750s
+[160/160] trap 134 SNN v2 seed2: 0.30  802s

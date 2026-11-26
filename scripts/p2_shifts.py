@@ -140,6 +140,16 @@ def _terrain(severity, onset_s, mode: str | None = None):
 # severities are in R4_CHOSEN below. NB the screen used onset_s = 3.0; pass it explicitly
 # (the registry default DEFAULT_ONSET_S = 0.5 is P1's).
 R4_ONSET_S = 3.0
+# Chosen severities (frozen SNN v2 20-60% success on screening seeds 50000-50019, onset 3 s; no-shift
+# baseline on the same seeds 72%). Notes on realism / learnability in archive/R4_shifts/README.md:
+# steer_bias, lidar_yaw, cmd_latency fail by navigation errors (no falls); actuator_asym, torque_loss,
+# payload, terrain mostly by FALLS (a locomotion-level failure); range_noise is weak (58%, saturates);
+# scan_rate has no effect at any tested severity (kept only as a null-control shift).
+R4_CHOSEN = {
+    "steer_bias": 0.7, "actuator_asym": 0.6, "torque_loss": 0.57, "payload": 9.0,
+    "cmd_latency": 25, "terrain": 0.2,
+    "lidar_yaw": 30.0, "range_noise": 1.0, "lidar_stale": 30, "scan_rate": 2,
+}
 
 
 @register("actuator_asym", doc="E2a: the PD servos (kp, kd, torque limit) of one side's legs scaled "

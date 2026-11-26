@@ -1,0 +1,6 @@
+screen_trap_confirm.csv: 48 tasks
+[10/48] trap 93 SNN v2 s0: 0.70  53s
+[20/48] trap 121 SNN v2 seed1: 0.70  133s
+[30/48] trap 132 MLP r9: 0.10  172s
+[40/48] trap 65 MLP r9: 0.00  214s
+[48/48] trap 65 SNN v2 seed2: 0.00  267s

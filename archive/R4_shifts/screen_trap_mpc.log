@@ -1,0 +1,13 @@
+screen_trap.csv: 120 tasks
+[10/120] trap 16 MPC: 1.00  191s
+[20/120] trap 39 MPC: 1.00  305s
+[30/120] trap 43 MPC: 1.00  432s
+[40/120] trap 67 MPC: 1.00  501s
+[50/120] trap 75 MPC: 1.00  642s
+[60/120] trap 82 MPC: 0.60  726s
+[70/120] trap 90 MPC: 1.00  845s
+[80/120] trap 113 MPC: 1.00  954s
+[90/120] trap 116 MPC: 1.00  1047s
+[100/120] trap 121 MPC: 1.00  1128s
+[110/120] trap 129 MPC: 0.80  1312s
+[120/120] trap 134 MPC: 1.00  1382s

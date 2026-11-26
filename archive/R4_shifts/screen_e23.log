@@ -1,0 +1,38 @@
+screen_e23.csv: 368 tasks
+[10/368] actuator_asym 0.9 SNN v2 s0: 0.80  53s
+[20/368] actuator_asym 0.8 SNN v2 s0: 0.80  89s
+[30/368] actuator_asym 0.7 SNN v2 s0: 0.60  128s
+[40/368] actuator_asym 0.6 SNN v2 seed1: 0.60  176s
+[50/368] torque_loss 0.8 SNN v2 s0: 0.80  265s
+[60/368] torque_loss 0.7 MLP r9: 0.80  475s
+[70/368] torque_loss 0.6 SNN v2 seed1: 0.70  535s
+[80/368] torque_loss 0.55 SNN v2 seed2: 0.20  580s
+[90/368] payload 3 MLP r9: 0.80  621s
+[100/368] payload 5 SNN v2 seed1: 0.60  650s
+[110/368] payload 7 SNN v2 seed2: 0.50  681s
+[120/368] payload 9 SNN v2 seed1: 0.50  744s
+[130/368] cmd_latency 3 MLP r9: 0.80  782s
+[140/368] cmd_latency 6 SNN v2 seed1: 0.80  810s
+[150/368] cmd_latency 10 SNN v2 seed2: 0.50  843s
+[160/368] cmd_latency 15 SNN v2 seed1: 0.80  896s
+[170/368] terrain 0.08 SNN v2 seed1: 0.00  956s
+[180/368] terrain 0.15 MLP r9: 0.30  994s
+[190/368] terrain 0.2 SNN v2 seed2: 0.30  1042s
+[200/368] terrain 0.28 SNN v2 seed2: 0.70  1087s
+[210/368] lidar_yaw 5 MLP r9: 0.90  1145s
+[220/368] lidar_yaw 10 SNN v2 seed1: 0.70  1181s
+[230/368] lidar_yaw 15 SNN v2 seed2: 0.60  1217s
+[240/368] lidar_yaw 25 SNN v2 seed1: 0.50  1236s
+[250/368] range_noise 0.1 SNN v2 s0: 0.60  1264s
+[260/368] range_noise 0.25 SNN v2 seed1: 0.40  1285s
+[270/368] range_noise 0.5 SNN v2 s0: 0.40  1321s
+[280/368] range_noise 1 SNN v2 seed2: 0.70  1353s
+[290/368] lidar_stale 2 MLP r9: 0.80  1410s
+[300/368] lidar_stale 5 MLP r9: 0.80  1450s
+[310/368] lidar_stale 10 SNN v2 seed1: 0.60  1494s
+[320/368] lidar_stale 20 SNN v2 seed1: 0.70  1531s
+[330/368] scan_rate 2 MLP r9: 0.70  1576s
+[340/368] scan_rate 3 SNN v2 s0: 0.70  1625s
+[350/368] scan_rate 5 SNN v2 seed1: 0.70  1670s
+[360/368] scan_rate 8 SNN v2 seed1: 0.70  1714s
+[368/368] scan_rate 12 SNN v2 seed2: 0.80  1746s

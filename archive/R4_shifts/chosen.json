@@ -1,0 +1,14 @@
+{
+  "_note": "R4 phase-0' chosen severities (frozen SNN v2 20-60% on screening seeds 50000-50019, onset 3 s). Use with scripts/p2_shifts.make_env_cfg(shift, severity, onset_s=3.0). See README.md.",
+  "onset_s": 3.0,
+  "steer_bias": 0.7,
+  "actuator_asym": 0.6,
+  "torque_loss": 0.57,
+  "payload": 9,
+  "cmd_latency": 25,
+  "terrain": 0.2,
+  "lidar_yaw": 30,
+  "range_noise": 1.0,
+  "lidar_stale": 30,
+  "scan_rate": 2
+}

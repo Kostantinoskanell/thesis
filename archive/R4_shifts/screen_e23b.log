@@ -1,0 +1,14 @@
+screen_e23.csv: 128 tasks
+[10/128] steer_bias 0.35 MLP r9: 0.70  88s
+[20/128] steer_bias 0.5 MLP r9: 0.60  145s
+[30/128] steer_bias 0.7 SNN v2 seed1: 0.10  291s
+[40/128] steer_bias 0.9 SNN v2 seed2: 0.30  376s
+[50/128] cmd_latency 50 SNN v2 s0: 0.10  426s
+[60/128] actuator_asym 0.55 MLP r9: 0.10  478s
+[70/128] torque_loss 0.57 MLP r9: 0.50  539s
+[80/128] lidar_yaw 30 SNN v2 seed2: 0.40  576s
+[90/128] lidar_yaw 60 MLP r9: 0.30  597s
+[100/128] lidar_stale 30 SNN v2 seed1: 0.30  628s
+[110/128] lidar_stale 60 SNN v2 seed2: 0.30  655s
+[120/128] range_noise 4 SNN v2 seed1: 0.40  675s
+[128/128] terrain 0.17 SNN v2 seed1: 0.50  698s
