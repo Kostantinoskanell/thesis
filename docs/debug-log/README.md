@@ -17,5 +17,6 @@ re-solving the same problem twice.
 | 2026-07-17 | A* teacher freezes after shift (dense field disconnects free space) | [astar-freeze-after-shift](2026-07-17_astar-freeze-after-shift.md) |
 | 2026-07-17 | BC student: 86% step accuracy but 23% closed-loop success → DAgger | [bc-covariate-shift-dagger](2026-07-17_bc-covariate-shift-dagger.md) |
 | 2026-07-18 | Obstacles/walls invisible in every non-debug render (geom group 4) | [obstacles-invisible-geomgroup4](2026-07-18_obstacles-invisible-geomgroup4.md) |
+| 2026-11-26 | Ego-motion-cancelled LiDAR events: 96% in the toy, ~30% on real 32-ray scans (occlusion edges) | [ego-cancel-toy-vs-real-lidar](2026-11-26_ego-cancel-toy-vs-real-lidar.md) |
 
 Naming convention: `YYYY-MM-DD_short-slug.md`.

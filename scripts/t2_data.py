@@ -30,8 +30,15 @@ def fault_from_row(row) -> Fault:
                  start_beam=int(row[3]), sign=float(row[4]))
 
 
-def episode_inputs(obs_clean, fault: Fault, motion: bool):
+def episode_inputs(obs_clean, fault: Fault, motion: bool, events: str | None = None):
+    """Faulted observations (+ motion channels, or + R3 S3 LiDAR event channels: `events` is a
+    nmc.encoding.lidar_events spec, run on the FAULTED observations in episode order, exactly
+    as the evaluator's Student does online)."""
     X = np.stack([apply_fault(o, fault, k) for k, o in enumerate(obs_clean)])
+    if events:
+        assert not motion, "events and motion channels are exclusive"
+        from nmc.encoding.lidar_events import encode_episode
+        return np.concatenate([X.astype(np.float32), encode_episode(X, events)], axis=1)
     if not motion:
         return X.astype(np.float32)
     M = np.stack([motion_channels(X[max(0, k - 7):k + 1, :32]) for k in range(len(X))])
@@ -45,8 +52,9 @@ def soft_labels(q, temp=0.5):
 
 
 def build(rounds, faults=True, motion=False, n_resample=2, temp=0.5, seed=0,
-          families=FAMILIES):
-    """Returns X, y_hard, y_soft, episode ids (unique across rounds/copies), round index."""
+          families=FAMILIES, events=None):
+    """Returns X, y_hard, y_soft, episode ids (unique across rounds/copies), round index.
+    events: optional LiDAR event-encoder spec (R3 S3), appended after the 37 obs columns."""
     rng = np.random.default_rng(seed)
     Xs, Yh, Ys, E, R = [], [], [], [], []
     eid = 0
@@ -70,7 +78,7 @@ def build(rounds, faults=True, motion=False, n_resample=2, temp=0.5, seed=0,
             for f in specs:
                 if f.family not in ("none",) + tuple(families):
                     f = Fault()
-                Xs.append(episode_inputs(obs, f, motion))
+                Xs.append(episode_inputs(obs, f, motion, events))
                 Yh.append(a); Ys.append(soft_labels(q, temp))
                 E.append(np.full(len(obs), eid)); R.append(np.full(len(obs), r))
                 eid += 1

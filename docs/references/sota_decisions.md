@@ -1146,6 +1146,21 @@ Goal: SNN ≥ 81% at T ≤ 10, with energy below the sparse QNN twin (E1c).
   * The seed SD falls from 9.5 to 2.4 pts, and the gap to the MLP is no longer significant (−4.0 [−9.6, +1.6]). Compass drift gains +13 but is still −17 vs the MLP.
   * Carry with its own DAgger: 46 → 61% (+20 over its control; on-policy data is causal for the copycat collapse). It is still −17 vs reset after the same rounds, so carry stays out.
   * **Next:** S3.
+* **S3 result (2026-11-26, `archive/T2_student_v2/s3_events/`).** T = 5, reset, direct + membrane, rounds 0–9, 3 seeds per arm, closed loop on the 150 paired faulted seeds.
+  * Results vs the no-motion control (73.6%):
+    * dense ON/OFF Δ as analog input: 76.7%, +3.1 [−0.9, +7.3];
+    * **sigma-delta events of the raw nearness change (θ = 0.01): 78.2%, +4.7 [+0.2, +8.9]**, dynamic collisions −18% [−32, −1];
+    * ego-motion-cancelled (efference-copy) events: 74.4%, +0.9;
+    * + 8 LGMD sectors: 72.4%, −1.1.
+  * Over training seeds no CI excludes 0. The plan criteria (dynamic −25%; ≤ ½ rate-coded Δ spikes) are not met. c costs 11.8 events per decision, against 11.0 / 44.0 rate-coded at T = 5 / 20; d costs 7.1.
+  * **The efference-copy idea does not survive real 32-ray scans.**
+    * Occlusion edges (35% of static rays) make sub-ray edge crossings unpredictable, so the static-event saving is ~30% at matched mover detection, not the toy's 96%.
+    * Masking edges hides the mover. The final edge rule is `interval`, tuned on held-out episodes.
+    * The cancelled stream discards useful ego-looming cues and is fragile to sensor bias (events ×3).
+    * The LGMD stage is barely selective (precision 0.44 vs 0.33 base rate).
+  * Decision: the navigator's motion input = **sigma-delta events (c)**. d / e are reported as negative results.
+  * Exploratory: c + 2 SNN-driven DAgger rounds reaches **80.9% (3 seeds)**, −0.4 [−5.8, +5.1] vs the MLP r9 and +2.2 [−1.6, +6.0] vs the no-motion S5 student after the same 2 rounds. Dynamic collisions are still 25.7 vs 21.
+  * Debug log: `docs/debug-log/2026-11-26_ego-cancel-toy-vs-real-lidar.md`.
 * Original revised order (kept for the record): seed replication + E1 re-cost of the direct-input layer → S5 on-policy DAgger with the SNN driving (also the principled test for carry, with a learned α initialised at 0) → S3 event input (the SNN still has no motion channels; compass drift is its weakest family).
 
 ---

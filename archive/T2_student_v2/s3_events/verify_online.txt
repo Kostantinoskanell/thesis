@@ -1,0 +1,31 @@
+checkpoint assets/t2/s3/seq_T5_reset_dm_lgmd.pt  events ego_lgmd:theta=0.005,nmax=3,leak=1.0,edge=0.05,edge_mode=interval,r0=1.0,w_lat=0.25,w_self=0.25,lam=0.6,theta_l=0.5,lnmax=3,lam_a=0.8,g_a=0.5
+round   0 ep 0:  291 decisions, fault goal_drift   events  1703  event cols identical True  max|direct diff| 5.96e-08
+round   0 ep 1:  318 decisions, fault none         events  2002  event cols identical True  max|direct diff| 5.96e-08
+round   0 ep 2:  333 decisions, fault sensor_bias  events  8890  event cols identical True  max|direct diff| 5.96e-08
+round   3 ep 0:  285 decisions, fault goal_drift   events  1875  event cols identical True  max|direct diff| 5.96e-08
+round   3 ep 1:  194 decisions, fault goal_drift   events  1413  event cols identical True  max|direct diff| 5.96e-08
+round   3 ep 2:  197 decisions, fault sensor_bias  events  3747  event cols identical True  max|direct diff| 5.96e-08
+round   9 ep 0:  378 decisions, fault goal_drift   events  2091  event cols identical True  max|direct diff| 5.96e-08
+round   9 ep 1:  871 decisions, fault sensor_bias  events 15403  event cols identical True  max|direct diff| 5.96e-08
+round   9 ep 2:  683 decisions, fault none         events  5239  event cols identical True  max|direct diff| 5.96e-08
+round 101 ep 0:  488 decisions, fault goal_drift   events  4455  event cols identical True  max|direct diff| 5.96e-08
+round 101 ep 1:  265 decisions, fault sensor_range events  2384  event cols identical True  max|direct diff| 5.96e-08
+round 101 ep 2:  588 decisions, fault dropout      events  8806  event cols identical True  max|direct diff| 5.96e-08
+live seed 200100:  502 decisions, fault sensor_bias  events  2842  event cols identical True  max|direct diff| 5.96e-08  reached True
+live seed 200101:  194 decisions, fault sensor_bias  events  1165  event cols identical True  max|direct diff| 5.96e-08  reached True
+live seed 200102:  268 decisions, fault sensor_range events  1790  event cols identical True  max|direct diff| 5.96e-08  reached True
+ALL EVENT COLUMNS IDENTICAL
+checkpoint assets/t2/s3/seq_T5_reset_dm_ego.pt  events ego:theta=0.005,nmax=3,leak=1.0,edge=0.05,edge_mode=interval
+round   0 ep 0:  291 decisions, fault goal_drift   events  1550  event cols identical True  max|direct diff| 5.96e-08
+round   3 ep 0:  285 decisions, fault goal_drift   events  1705  event cols identical True  max|direct diff| 5.96e-08
+round   9 ep 0:  378 decisions, fault goal_drift   events  1888  event cols identical True  max|direct diff| 5.96e-08
+round 101 ep 0:  488 decisions, fault goal_drift   events  4040  event cols identical True  max|direct diff| 5.96e-08
+live seed 200100:  476 decisions, fault sensor_bias  events  2960  event cols identical True  max|direct diff| 5.96e-08  reached True
+ALL EVENT COLUMNS IDENTICAL
+checkpoint assets/t2/s3/seq_T5_reset_dm_sd.pt  events sd:theta=0.01,nmax=3,leak=1.0
+round   0 ep 0:  291 decisions, fault goal_drift   events  2841  event cols identical True  max|direct diff| 5.96e-08
+round   3 ep 0:  285 decisions, fault goal_drift   events  3121  event cols identical True  max|direct diff| 5.96e-08
+round   9 ep 0:  378 decisions, fault goal_drift   events  3711  event cols identical True  max|direct diff| 5.96e-08
+round 101 ep 0:  488 decisions, fault goal_drift   events  7928  event cols identical True  max|direct diff| 5.96e-08
+live seed 200100:  464 decisions, fault sensor_bias  events  5365  event cols identical True  max|direct diff| 5.96e-08  reached True
+ALL EVENT COLUMNS IDENTICAL

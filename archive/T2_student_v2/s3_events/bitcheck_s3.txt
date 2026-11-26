@@ -1,0 +1,79 @@
+# Default-path bit-identity check for the R3 S3 changes (scripts/t2_train_snn_seq.py --events, scripts/t2_data.py events=, scripts/t2_eval_students.py 'events' key)
+# git-HEAD copies (scripts/_head_*.py, deleted afterwards) vs working tree
+## trainer, 1 epoch on round 0, RTX 4060 (WSL), dataset rebuilt by each version's own t2_data (no cache)
+# configs: dm recipe T=5 reset (head/wt), dm + --motion (head_m/wt_m), pure defaults rate/vote/carry (head_def/wt_def)
+head vs wt: state_dict equal=True  hist(loss,val,step_loss,lr) equal=True  val_acc 0.927126 / 0.927126  'events' key in wt ckpt: False
+head_m vs wt_m: state_dict equal=True  hist(loss,val,step_loss,lr) equal=True  val_acc 0.917248 / 0.917248  'events' key in wt ckpt: False
+head_def vs wt_def: state_dict equal=True  hist(loss,val,step_loss,lr) equal=True  val_acc 0.806244 / 0.806244  'events' key in wt ckpt: False
+/home/hapos/s3check/head.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 41 T 5 carry False K 16 burnin 0 batch 32 lr 0.0005 epochs 1 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init - encoding direct readout membrane tet 0.0
+/home/hapos/s3check/head.log:epoch   0: loss 0.1692  val_reset 0.927  val_carry 0.865  [11s]
+/home/hapos/s3check/head_def.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 73 T 20 carry True K 16 burnin 5 batch 32 lr 0.002 epochs 1 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset False out_floor 0.0 init - encoding rate readout vote tet 0.0
+/home/hapos/s3check/head_def.log:epoch   0: loss 0.3387  val_reset 0.806  val_carry 0.806  [8s]
+/home/hapos/s3check/head_m.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 105 T 5 carry False K 16 burnin 0 batch 32 lr 0.0005 epochs 1 labels soft faults True motion True fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init - encoding direct readout membrane tet 0.0
+/home/hapos/s3check/head_m.log:epoch   0: loss 0.1725  val_reset 0.917  val_carry 0.852  [8s]
+/home/hapos/s3check/wt.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 41 T 5 carry False K 16 burnin 0 batch 32 lr 0.0005 epochs 1 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init - encoding direct readout membrane tet 0.0
+/home/hapos/s3check/wt.log:epoch   0: loss 0.1692  val_reset 0.927  val_carry 0.865  [8s]
+/home/hapos/s3check/wt_def.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 73 T 20 carry True K 16 burnin 5 batch 32 lr 0.002 epochs 1 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset False out_floor 0.0 init - encoding rate readout vote tet 0.0
+/home/hapos/s3check/wt_def.log:epoch   0: loss 0.3387  val_reset 0.806  val_carry 0.806  [8s]
+/home/hapos/s3check/wt_m.log:samples 145602 (train 131125, val 14477; 405/45 episodes) in_dim 105 T 5 carry False K 16 burnin 0 batch 32 lr 0.0005 epochs 1 labels soft faults True motion True fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init - encoding direct readout membrane tet 0.0
+/home/hapos/s3check/wt_m.log:epoch   0: loss 0.1725  val_reset 0.917  val_carry 0.852  [8s]
+
+## t2_data.build and evaluator Student (Windows nmc env)
+t2_data.build rounds 3,101 motion=False: identical True
+t2_data.build rounds 3,101 motion=True: identical True
+snn:assets/t2/carry/seq_T5_reset_dm.pt: actions identical 1643/1643, rates identical
+snn:assets/t2/s5/seq_T5_reset_dm_s5r3.pt: actions identical 1643/1643, rates identical
+snn:assets/t2/snn_motion_seed0.pt: actions identical 1643/1643, rates identical
+mlp:assets/t2/mlp_r9_motion.pt: actions identical 1643/1643, rates identical
+
+## trainer driver
+#!/usr/bin/env bash
+set -u
+cd /mnt/c/Users/hapos/Desktop/thesis
+PY=~/miniconda3/envs/isaac/bin/python
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 KMP_DUPLICATE_LIB_OK=TRUE NMC_T2_DATA=$HOME/t2data
+unset NMC_T2_CACHE
+D=$HOME/s3check; mkdir -p $D
+R="--rounds 0 --epochs 1 --tsteps 5 --lr 5e-4 --clip 1.0 --detach-reset --select best --encoding direct --readout membrane --no-carry --seed 0"
+$PY -W ignore -u scripts/_head_t2_train_snn_seq.py $R --out $D/head.pt > $D/head.log 2>&1
+$PY -W ignore -u scripts/t2_train_snn_seq.py $R --out $D/wt.pt > $D/wt.log 2>&1
+M="--rounds 0 --epochs 1 --tsteps 5 --lr 5e-4 --clip 1.0 --detach-reset --select best --encoding direct --readout membrane --no-carry --seed 0 --motion"
+$PY -W ignore -u scripts/_head_t2_train_snn_seq.py $M --out $D/head_m.pt > $D/head_m.log 2>&1
+$PY -W ignore -u scripts/t2_train_snn_seq.py $M --out $D/wt_m.pt > $D/wt_m.log 2>&1
+X="--rounds 0 --epochs 1 --seed 0"
+$PY -W ignore -u scripts/_head_t2_train_snn_seq.py $X --out $D/head_def.pt > $D/head_def.log 2>&1
+$PY -W ignore -u scripts/t2_train_snn_seq.py $X --out $D/wt_def.pt > $D/wt_def.log 2>&1
+echo done > $D/ALLDONE
+## comparison
+import torch, os
+d = os.path.expanduser("~/s3check")
+def L(n): return torch.load(f"{d}/{n}.pt", weights_only=False, map_location="cpu")
+def cmp(a, b):
+    A, B = L(a), L(b)
+    keys = set(A["state_dict"]) == set(B["state_dict"])
+    sd = keys and all(torch.equal(A["state_dict"][k], B["state_dict"][k]) for k in A["state_dict"])
+    h = all(A["hist"][k] == B["hist"][k] for k in A["hist"] if k != "time")
+    print(f"{a} vs {b}: state_dict equal={sd}  hist(loss,val,step_loss,lr) equal={h}  val_acc {A['val_acc']:.6f} / {B['val_acc']:.6f}  'events' key in wt ckpt: {'events' in B}")
+cmp("head", "wt"); cmp("head_m", "wt_m"); cmp("head_def", "wt_def")
+## t2_data / evaluator comparison
+import sys, numpy as np
+sys.path.insert(0,'src'); sys.path.insert(0,'scripts')
+import _head_t2_data as HD, t2_data as WD
+from _head_t2_eval_students import Student as SH
+from t2_eval_students import Student as SW
+from nmc.envs.faults import apply_fault
+# t2_data default build, head vs worktree
+for mo in (False, True):
+    a = HD.build([3, 101], motion=mo, seed=1); b = WD.build([3, 101], motion=mo, seed=1)
+    print(f"t2_data.build rounds 3,101 motion={mo}: identical", all(np.array_equal(x, y) for x, y in zip(a, b)))
+d = np.load('data/t2/round101.npz', allow_pickle=True)
+for spec in ["snn:assets/t2/carry/seq_T5_reset_dm.pt", "snn:assets/t2/s5/seq_T5_reset_dm_s5r3.pt",
+             "snn:assets/t2/snn_motion_seed0.pt", "mlp:assets/t2/mlp_r9_motion.pt"]:
+    same = n = 0
+    for k in range(4):
+        m = d['ep'] == k; f = WD.fault_from_row(d['fault'][k])
+        h, w = SH(spec, 7), SW(spec, 7)
+        for i, o in enumerate(d['obs'][m]):
+            x = apply_fault(o, f, i); same += h.act(x) == w.act(x); n += 1
+        assert h.rate() == w.rate()
+    print(f"{spec}: actions identical {same}/{n}, rates identical")

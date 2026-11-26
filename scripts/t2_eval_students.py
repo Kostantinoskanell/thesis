@@ -15,6 +15,10 @@ Students (name -> checkpoint):
                     state at every decision, exactly as before. Optional checkpoint keys
                     "encoding": "direct" (analog input, no spike encoder) and
                     "readout": "membrane" (leaky-integrator outputs) are honoured too.
+                    Checkpoints with an "events" key (R3 S3, direct encoding only) run a
+                    nmc.encoding.lidar_events encoder on every corrupted observation (state
+                    carried across steps, fresh per episode) and append its channels to the
+                    direct input, exactly as scripts/t2_data.py builds them offline.
 
 Writes archive/T2_student_v2/eval_<tag>.csv (resumable): student, seed, family,
 severity, onset, reached, collision, kind, fell, steps, t, rate (SNN mean hidden rate).
@@ -73,6 +77,12 @@ class Student:
                                     carry_state=self.carry, carry_adapt=self.carry_adapt)
         self.net, self.T, self.rng = net, ck["tsteps"], np.random.default_rng(seed)
         self.state = None            # carried membrane state (motion path), episode start
+        self.events = None           # R3 S3 LiDAR event encoder (checkpoint key "events")
+        if ck.get("events"):
+            from nmc.encoding.lidar_events import LidarEventEncoder
+            assert self.encoding == "direct" and not self.motion
+            self.events = LidarEventEncoder(ck["events"])
+            self.n_events = 0        # input events (+ LGMD spikes) emitted this episode
 
     def act(self, o):
         import torch
@@ -90,6 +100,10 @@ class Student:
             r = encode_nav_obs_direct(o, self.T)                  # constant analog current
         else:
             r = encode_nav_obs(o, self.T, rng=self.rng)
+        if self.events is not None:
+            ev = self.events.step(o)
+            self.n_events += int(self.events.last_events.sum() + self.events.last_lgmd.sum())
+            r = np.concatenate([r, np.repeat(ev[None], self.T, axis=0)], axis=1)
         if self.motion:
             m = motion_channels(np.array(self.hist))
             if self.encoding == "direct":

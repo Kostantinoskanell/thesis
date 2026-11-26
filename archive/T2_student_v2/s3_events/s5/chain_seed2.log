@@ -1,0 +1,5 @@
+round 161: 100 eps, 32592 steps, reached 89/100, collisions 11
+{"out": "assets/t2/s3/s5/seq_T5_reset_dm_sd_seed2_s5r1.pt", "selected_epoch": 0, "val_acc": 0.7054882587805373, "val_reset": 0.7054882587805373, "val_carry": 0.5300579729760213}
+round 162: 100 eps, 32108 steps, reached 78/100, collisions 21
+{"out": "assets/t2/s3/s5/seq_T5_reset_dm_sd_seed2_s5r2.pt", "selected_epoch": 2, "val_acc": 0.6946845915201655, "val_reset": 0.6946845915201655, "val_carry": 0.4981799379524302}
+chain seq_T5_reset_dm_sd_seed2 done

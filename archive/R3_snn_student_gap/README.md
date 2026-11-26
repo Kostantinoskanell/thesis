@@ -318,6 +318,15 @@ Five pieces, each FPGA-cheap and each closing one diagnosed gap:
 * S2's carry hurt closed loop at every T (copycat). Carry will be retried only inside S5,
   with a learned α initialised at 0 and DAgger data collected by the carry student itself.
 
+**Outcome of S5 / S3** (`archive/T2_student_v2/s5_dagger/`, `s3_events/`):
+* S5, SNN-driven DAgger: 73.6 → 77.3%, and the seed SD shrinks from 9.5 to 2.4.
+* S3: plain sigma-delta events +4.7. Our ego-cancelled events (+0.9) and LGMD sectors (−1.1)
+  did **not** help on real 32-ray scans, because occlusion edges are unpredictable at 11.25°
+  spacing (honest negative result).
+* Sigma-delta + 2 S5 rounds = **80.9% (3 seeds), −0.4 [−5.8, +5.1] vs the MLP**.
+* S4 (homeostatic gate) remains. It is now motivated by sensor bias, where the motion arms and
+  e-prop all lose.
+
 ## Files
 
 * `README.md` (this), `efco_lidar.gif`, `efco_lidar.png`

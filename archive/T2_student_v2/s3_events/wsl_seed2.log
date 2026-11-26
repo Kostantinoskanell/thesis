@@ -1,0 +1,4 @@
+{"out": "assets/t2/s3/seq_T5_reset_dm_sd_seed2.pt", "selected_epoch": 6, "val_acc": 0.7161944197019668, "val_reset": 0.7161944197019668, "val_carry": 0.5447651604516238}
+{"out": "assets/t2/s3/seq_T5_reset_dm_ego_seed2.pt", "selected_epoch": 3, "val_acc": 0.7182166157105371, "val_reset": 0.7182166157105371, "val_carry": 0.6076217530513494}
+{"out": "assets/t2/s3/seq_T5_reset_dm_lgmd_seed2.pt", "selected_epoch": 6, "val_acc": 0.7198295577649919, "val_reset": 0.7198295577649919, "val_carry": 0.5332097546883652}
+S3 seed 2 arms sd ego lgmd done

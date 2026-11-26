@@ -144,6 +144,32 @@ Same data, same paired 150 faulted seeds. Full table with CIs in `carry/results.
 * The carry student driving its own rounds: 46 → 61%, +20 pts over its no-new-data control.
   It is still 17 pts below reset.
 
+## Update: S3, event-style motion input (`s3_events/README.md`)
+
+T = 5, 3 seeds per arm, paired 150 faulted seeds.
+
+| motion input | success (3 seeds) | Δ vs no motion |
+|---|---|---|
+| none (S1) | 73.6 ± 9.5% | — |
+| dense ON/OFF Δ, analog | 76.7 ± 3.7% | +3.1 [−0.9, +7.3] |
+| **sigma-delta events (θ = 0.01)** | **78.2 ± 3.8%** | **+4.7 [+0.2, +8.9]**; dynamic collisions −18% |
+| ego-motion-cancelled events (our efference-copy idea) | 74.4 ± 3.0% | +0.9 |
+| + 8 LGMD looming sectors | 72.4 ± 6.4% | −1.1 |
+| **sigma-delta + 2 SNN-driven DAgger rounds** | **80.9 ± 1.4%** | vs MLP r9: **−0.4 [−5.8, +5.1]** |
+
+* **The efference-copy idea fails on real 32-ray scans.** Occlusion edges cannot be predicted
+  at sub-ray accuracy with 11.25° spacing. Masking them hides the moving obstacle, and the
+  cancelled stream is fragile to sensor bias. It is a negative result
+  (`docs/debug-log/2026-11-26_ego-cancel-toy-vs-real-lidar.md`).
+* **Caveats.**
+  * Arm c was picked among four on the same evaluation seeds, so its +4.7 should be read
+    with that in mind. Over training seeds no CI excludes 0.
+  * As in S5, part of the DAgger gain comes from the extra epochs: vs the no-new-data
+    control, +1.6 [−1.8, +4.9].
+  * Dynamic collisions are still 25.7 vs 21 per 150 for the MLP.
+* **SNN v2 candidate:** direct input + sigma-delta motion events + membrane readout, T = 5,
+  reset, 2 SNN-driven DAgger rounds (`assets/t2/s3/s5/seq_T5_reset_dm_sd*_s5r2.pt`).
+
 ## Reading (original run, before the S1 fix)
 
 1. **The teacher was the bottleneck.** Under faults, the same MLP architecture goes from 43% to

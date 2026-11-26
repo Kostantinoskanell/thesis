@@ -30,6 +30,11 @@ input (t2_data with motion=True if the teacher was trained with motion channels;
 samples, asserted identical in the first 37 columns), the SNN keeps its own (no-motion)
 input. Loss = KL + 0.1 CE + kd_weight * mean_l MSE_l.
 
+Optional LiDAR event input (--events SPEC, R3 S3; off by default, default path unchanged): the
+channels of a nmc.encoding.lidar_events encoder (built by t2_data on the faulted observations)
+are appended to the direct input; the spec is stored in the checkpoint ("events") and the
+evaluator's Student runs the same encoder online.
+
 Usage (WSL):  python scripts/t2_train_snn_seq.py --rounds 0,1,2,3,4,5,6,7,8,9 --tsteps 10 \
                   --carry --out assets/t2/carry/snn_T10_carry_seed0.pt --device cuda
 """
@@ -290,6 +295,10 @@ def main():
                     help="MLP checkpoint for hidden-feature distillation (off if empty), e.g. "
                          "assets/t2/mlp_r9_motion.pt")
     ap.add_argument("--kd-weight", type=float, default=1.0, help="weight of the feature-KD MSE")
+    ap.add_argument("--events", default="",
+                    help="R3 S3 (off if empty): LiDAR event-encoder spec (nmc.encoding.lidar_events, "
+                         "e.g. 'ego_lgmd' or 'sd:theta=0.01'); its channels are appended to the direct "
+                         "input (needs --encoding direct; exclusive with --motion)")
     ap.add_argument("--val-base-rounds", default="",
                     help="R3 S5 fine-tuning (off if empty): validation split of these leading "
                          "rounds identical to a run on them alone (e.g. 0,...,9), plus 10%% of the "
@@ -309,6 +318,12 @@ def main():
     GRAD_OPTS.update(cut=args.grad_cut, detach_reset=args.detach_reset, carry_adapt=args.carry_adapt)
     if (args.grad_cut or args.detach_reset) and not FUSED:
         raise SystemExit("--grad-cut / --detach-reset need the fused (CUDA) path")
+    if args.events:
+        from nmc.encoding.lidar_events import canonical as ev_canonical, n_channels as ev_channels
+        if args.encoding != "direct" or args.motion:
+            raise SystemExit("--events needs --encoding direct and no --motion")
+        args.events = ev_canonical(args.events)
+    mflag = bool(args.motion or args.events)     # extra input columns after the 37 obs
     burnin = args.burnin if args.burnin >= 0 else (math.ceil(100 / args.tsteps) if args.carry else 0)
     if not args.carry:
         burnin = 0
@@ -318,20 +333,22 @@ def main():
     # optional cache of the (deterministic) dataset build: NMC_T2_CACHE=<dir>
     cdir = os.environ.get("NMC_T2_CACHE", "")
 
-    def load_data(motion):
+    def load_data(motion, events=""):
+        evtag = ("_ev" + events.replace(":", "_").replace(",", "_").replace("=", "")) if events else ""
         cfile = (Path(cdir) / f"t2_r{args.rounds.replace(',', '')}_f{int(args.faults)}_m{int(motion)}"
-                 f"_s{args.seed}_{'-'.join(fams)}.npz") if cdir else None
+                 f"_s{args.seed}_{'-'.join(fams)}{evtag}.npz") if cdir else None
         if cfile is not None and cfile.exists():
             z = np.load(cfile)
             return z["X"], z["yh"], z["ys"], z["E"], z["R"]
         out = t2_data.build([int(r) for r in args.rounds.split(",")], faults=args.faults,
-                            motion=motion, seed=args.seed, families=fams)
+                            motion=motion, seed=args.seed, families=fams,
+                            **({"events": events} if events else {}))
         if cfile is not None:
             cfile.parent.mkdir(parents=True, exist_ok=True)
             np.savez(cfile, X=out[0], yh=out[1], ys=out[2], E=out[3], R=out[4])
         return out
 
-    X, yh, ys, E, R = load_data(args.motion)
+    X, yh, ys, E, R = load_data(args.motion, args.events)
     kd = None
     if args.kd_teacher:
         from nmc.controllers.mlp import MLPPolicy
@@ -380,7 +397,7 @@ def main():
     w = torch.as_tensor(counts.sum() / np.maximum(counts, 1), dtype=torch.float32)
     w = (w / w.mean()).to(dev)
     in_dim = ((N_LIDAR + 9) if args.encoding == "direct" else encode_nav_obs_dim(N_LIDAR)) \
-        + (64 if args.motion else 0)
+        + (64 if args.motion else 0) + (ev_channels(args.events) if args.events else 0)
     net = LIFNet(in_dim=in_dim, hidden=(512, 512), n_pops=4, pop_size=16, neuron="alif",
                  readout=args.readout).to(dev)
     if args.init:
@@ -418,7 +435,7 @@ def main():
           f"epochs {args.epochs} labels {args.labels} faults {args.faults} motion {args.motion} "
           f"fused {FUSED} carry_adapt {args.carry_adapt} grad_cut {args.grad_cut} detach_reset {args.detach_reset} "
           f"out_floor {args.out_floor} init {args.init or '-'} encoding {args.encoding} "
-          f"readout {args.readout} tet {args.tet}",
+          f"readout {args.readout} tet {args.tet}" + (f" events {args.events}" if args.events else ""),
           flush=True)
     hist = {"epoch": [], "loss": [], "val_reset": [], "val_carry": [], "lr": [], "time": [],
             "step_loss": []}
@@ -437,10 +454,10 @@ def main():
                 g_["lr"] = lr_at(ep + k / nsteps)
             idx = torch.as_tensor(W[k * args.batch:(k + 1) * args.batch], device=dev)
             if kd is None:
-                logits, orate, ticks = run_windows(net, xg, idx, args.tsteps, args.motion, args.carry,
+                logits, orate, ticks = run_windows(net, xg, idx, args.tsteps, mflag, args.carry,
                                                    gen=gen)
             else:
-                logits, orate, ticks, hid = run_windows(net, xg, idx, args.tsteps, args.motion,
+                logits, orate, ticks, hid = run_windows(net, xg, idx, args.tsteps, mflag,
                                                         args.carry, gen=gen, return_hidden=True)
             lm = (idx >= 0)
             lm[:, :burnin] = False
@@ -482,7 +499,7 @@ def main():
                 run_l, run_n = 0.0, 0
             if ep == 0 and k == 19:
                 print(f"  20 steps in {time.time() - t0:.1f}s ({nsteps} steps/epoch)", flush=True)
-        acc_r, acc_c = validate(net, xg, yh_g, va_starts, va_lens, args.tsteps, args.motion, gen)
+        acc_r, acc_c = validate(net, xg, yh_g, va_starts, va_lens, args.tsteps, mflag, gen)
         hist["epoch"].append(ep); hist["loss"].append(tot / nl); hist["val_reset"].append(acc_r)
         hist["val_carry"].append(acc_c); hist["lr"].append(lr_at(ep + 1)); hist["time"].append(time.time() - t0)
         if kd is not None:
@@ -507,6 +524,7 @@ def main():
                 "K": args.K, "burnin": burnin,
                 "labels": args.labels, "faults": args.faults, "families": list(fams),
                 "rounds": args.rounds, "args": vars(args), "val_acc": val_acc, "hist": hist,
+                **({"events": args.events} if args.events else {}),
                 **({"kd_teacher": args.kd_teacher, "kd_weight": args.kd_weight,
                     "kd_proj": {k: v.detach().cpu() for k, v in kd["proj"].state_dict().items()}}
                    if kd is not None else {})}, out)
