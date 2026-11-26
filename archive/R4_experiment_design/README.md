@@ -73,6 +73,14 @@ Locomotion (Isaac Lab, WSL GPU):
 | **L-B** | **Weak-leg adaptation**: one leg's torque scaled (e.g. 60%). Online adaptation of a few per-leg CPG amplitude / phase / threshold parameters with a reward-modulated rule, vs frozen, vs a DR-trained walker, vs weight plasticity (L4) | heading drift, forward speed, falls, adaptation curve |
 | **L-C** | **Full-stack demo**: SNN v2 navigator commanding the spiking walker | video + energy per metre |
 
+Added 2026-11-26 (after R5, `archive/R5_prodromakis_link/`):
+
+| # | experiment | metric |
+|---|---|---|
+| **S4 / E3 arm** | **Adaptive-threshold sigma-delta encoder** per LiDAR ray. The threshold rises with recent event activity and decays back with a volatile-memristor-like time constant (Guo, Prodromakis, Wang 2025), vs the fixed θ = 0.01 of SNN v2. Run alongside the homeostatic per-ray gain gate (S4). | success under sensor bias, mount rotation and noise (E3) and the trained faults; input events per decision |
+| **D-A** | **Device-aware plasticity.** Plastic weights stored as memristive conductances, each with: N levels (8 / 16 / 32 / 64); nonlinear, asymmetric potentiation / depression (state-dependent step size); cycle-to-cycle write noise (σ 1–5% of the range); optional device-to-device variability and read noise. Applied to the e-prop arm on (i) the P1 dropout setting (old nets, where e-prop gives +10.1) and (ii) the strongest R4 shift on SNN v2. | fraction of the ideal e-prop gain retained per device configuration; the minimum levels / maximum noise that keep the gain significant |
+| **CIM framing** | Discussion paragraph in the energy chapter: E1 shows weight fetches dominate SNN energy, and in-memory computing (RRAM crossbars) removes that cost. No quantitative scenario unless measured per-MAC figures are adopted from a cited source. | — |
+
 ## 4. Contenders and controls (every navigation experiment)
 
 | arm | role |
@@ -118,4 +126,6 @@ Locomotion (Isaac Lab, WSL GPU):
 | 1 | E1 + E2 with all arms | after 0 / 0′ |
 | 2 | E3, then E7 (+ M10 meta-ES) | |
 | 3 | L-B, E4–E6, L-C | |
+| D-A | device-aware plasticity: implementation + P1-dropout run (old nets); SNN v2 run after phase 1 | **started 2026-11-26** (implementation + pilot) |
+| S4′ | homeostatic gate + adaptive-threshold sigma-delta arms | after phase 0 |
 | — | FPGA M7′ starts once SNN v2 is frozen (phase 0) | |
