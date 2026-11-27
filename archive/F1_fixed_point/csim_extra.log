@@ -1,0 +1,43 @@
+== C-sim incl. e-prop engine (2026-11-27) ==
+e-prop vectors: 924 decisions; int8 W0 entries changed by the end: 30.39%
+net 0 int8:
+[frozen] 924 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 924/924, saturations 0
+[ta] 924 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 924/924, saturations 0
+[eprop] 924 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)
+e-prop vectors: 924 decisions; int8 W0 entries changed by the end: 6.12%
+net 0 int6:
+[frozen] 924 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 924/924, saturations 0
+[ta] 924 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 924/924, saturations 0
+[eprop] 924 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)
+e-prop vectors: 924 decisions; int8 W0 entries changed by the end: 0.49%
+net 0 int4:
+[frozen] 924 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 924/924, saturations 0
+[ta] 924 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 924/924, saturations 0
+[eprop] 924 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)
+e-prop vectors: 1269 decisions; int8 W0 entries changed by the end: 21.25%
+net 1 int8:
+[frozen] 1269 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 1269/1269, saturations 0
+[ta] 1269 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 1269/1269, saturations 0
+[eprop] 1269 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)
+e-prop vectors: 781 decisions; int8 W0 entries changed by the end: 40.10%
+net 2 int8:
+[frozen] 781 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 781/781, saturations 0
+[ta] 781 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 781/781, saturations 0
+[eprop] 781 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)
+e-prop vectors: 1269 decisions; int8 W0 entries changed by the end: 0.49%
+net 1 int4:
+[frozen] 1269 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 1269/1269, saturations 0
+[ta] 1269 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 1269/1269, saturations 0
+[eprop] 1269 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)
+e-prop vectors: 924 decisions; int8 W0 entries changed by the end: 39.01%
+net 0 int8_sat:
+[frozen] 924 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 924/924, saturations 571672
+[ta] 924 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 924/924, saturations 1158599
+[eprop] 924 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)

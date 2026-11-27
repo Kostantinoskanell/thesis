@@ -1,0 +1,3 @@
+# test vectors contain the trained (git-ignored) weights; regenerate with `make tv`
+tv/
+build/

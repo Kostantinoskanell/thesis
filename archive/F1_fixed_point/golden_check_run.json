@@ -1,0 +1,9 @@
+{
+ "decisions": 8901,
+ "episodes": 30,
+ "seeds": [
+  9950,
+  9951
+ ],
+ "mujoco": "3.17.0"
+}

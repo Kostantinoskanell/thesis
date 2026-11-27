@@ -1274,3 +1274,31 @@ thing" must have an entry saying why and when to revisit._
 
 
 *Source for D24–D28: `archive/R6_literature_2026-11-28/README.md` (2024–2026 sweep). Merged by the lead before any Track B/C evaluation result existed, so the predictions in D25 and D27 are pre-stated.*
+
+## D29. FPGA numerics for SNN v2: int8 per-tensor weights with threshold folding, ≥ 24-bit (or SR) plasticity state, rank-1 e-prop without eligibility memory (PROPOSED — decided autonomously 2026-11-27 in W1 from F1, revisit)
+
+* **Context.**
+  * The FPGA core must reproduce the float SNN v2 closely enough to keep closed-loop success (H3c),
+    must fit on-chip memory, and must not silently kill plasticity through underflow (D28).
+* **Options.**
+  * (a) int8 everything, round-to-nearest.
+  * (b) int8 per-tensor weights + int32 membranes (threshold folding) + 24-bit ThreshAdapt offsets
+    + e-prop by shadow weights.
+  * (c) as (b) but e-prop by stochastic rounding.
+  * (d) per-channel int8 / int4 weights.
+  * (e) int16 weights.
+* **Choice.** (b) for the inference + ThreshAdapt core. (c) for e-prop on a Zynq-7020; (b)'s shadow
+  register on an UltraScale+ board. Per-channel scales only if a later setting shows an int8 loss.
+* **Why.**
+  * int8 keeps closed-loop success (−0.4 pts [−1.5, +0.7], TOST-equivalent over 120 units); int4
+    loses 10 pts. The state precision is not the bottleneck (§2).
+  * (a) freezes ThreshAdapt at P3's η = 2⁻¹⁰ (0 % of offsets move) and e-prop (0 % of weights change).
+  * (e) does not fit a 7020.
+  * The rank-1 e-prop removes all eligibility memory. (c) fits a 7020 at 72 % BRAM; the shadow
+    variant needs 102 %.
+* **Fallback.** int6 is also equivalent, which saves 25 % of weight memory: 62 vs 81 BRAM36. For
+  int4 (the only variant that fits a Zynq-7010) use per-channel scales (90.9 % open loop, untested
+  in closed loop) or quantisation-aware fine-tuning.
+
+
+*Source: `archive/F1_fixed_point/README.md`. Refines D28 (≥ 16-bit was not enough for ThreshAdapt: λ-decay deadband at 16 bit → 24-bit offsets or 16-bit + SR).*

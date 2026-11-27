@@ -19,6 +19,8 @@ re-solving the same problem twice.
 | 2026-07-18 | Obstacles/walls invisible in every non-debug render (geom group 4) | [obstacles-invisible-geomgroup4](2026-07-18_obstacles-invisible-geomgroup4.md) |
 | 2026-11-26 | Ego-motion-cancelled LiDAR events: 96% in the toy, ~30% on real 32-ray scans (occlusion edges) | [ego-cancel-toy-vs-real-lidar](2026-11-26_ego-cancel-toy-vs-real-lidar.md) |
 | 2026-11-27 | Archived Windows episodes not bit-reproducible on Linux PC 2 (platform float; no MuJoCo version matches) | [cross-platform-nonreproducibility](2026-11-27_cross-platform-nonreproducibility.md) |
+| 2026-11-27 | `eta_choice.json` sha256 differs on Linux: CRLF vs LF, content identical | [eta-choice-hash-crlf](2026-11-27_eta-choice-hash-crlf.md) |
+| 2026-11-27 | D1 golden model: int64 overflow of the int16 sanity preset (caught by a test); ThreshAdapt 16-bit leak deadband | [fxp-int64-overflow-and-ta-deadband](2026-11-27_fxp-int64-overflow-and-ta-deadband.md) |
 
 Naming convention: `YYYY-MM-DD_short-slug.md`.
 - [2026-11-27 Cross-platform non-reproducibility](2026-11-27_cross-platform-nonreproducibility.md) — PC-1 Windows rows not bit-reproducible on Linux; pin MuJoCo 3.17.0, re-run references on PC 2

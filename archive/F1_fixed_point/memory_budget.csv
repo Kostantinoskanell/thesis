@@ -1,0 +1,69 @@
+w_bits,group,item,words,width,lanes,bits,bram36_ideal,bram36_banked,uram_banked,big
+4,A inference,W0 weights,53760,4,16,215040,5.833333333333333,7,1,True
+4,A inference,W1 weights,262144,4,16,1048576,28.444444444444443,32,4,True
+4,A inference,W2 weights,2048,4,1,8192,0.2222222222222222,1,0,False
+4,A inference,membranes 2x512 + readout (int32),1028,32,1,32896,0.8923611111111112,2,0,False
+4,A inference,adaptation a 2x512 (uint15->16),1024,16,1,16384,0.4444444444444444,1,0,False
+4,A inference,thresholds TH0 + KA 2x512 (int32),2048,32,1,65536,1.7777777777777777,2,0,False
+4,A inference,spike lists / currents (2x512 int32),1024,32,1,32768,0.8888888888888888,1,0,False
+4,B ThreshAdapt (16-bit state),"rbar, r*, 1/(T sigma*), dth 4x1024 (16-20 bit)",4096,20,1,81920,2.2222222222222223,3,0,False
+4,C e-prop rank-1 (input layer + readout),shadow weights W0+W2 (int4+16 guard),55808,20,16,1116160,30.27777777777778,35,5,True
+4,C e-prop rank-1 (input layer + readout),anchor copy W0+W2 (int4),55808,4,16,223232,6.055555555555555,7,1,True
+4,"S e-prop rank-1, stochastic rounding (no shadow)",anchor copy W0+W2 (int4),55808,4,16,223232,6.055555555555555,7,1,True
+4,"S e-prop rank-1, stochastic rounding (no shadow)","per-neuron traces P, h, ebar, L (4x512 int32) + psi LUT",3072,32,1,98304,2.6666666666666665,3,0,False
+4,C e-prop rank-1 (input layer + readout),"per-neuron traces P, h, ebar, L (4x512 int32) + psi LUT",3072,32,1,98304,2.6666666666666665,3,0,False
+4,"D per-synapse eligibility, plastic layers",eligibility W0+W2 (16 bit),55808,16,16,892928,24.22222222222222,28,4,True
+4,E all layers plastic (worst case),eligibility W1 (16 bit),262144,16,16,4194304,113.77777777777777,116,16,True
+4,E all layers plastic (worst case),shadow W1 (int4+16 guard),262144,20,16,5242880,142.22222222222223,144,20,True
+4,E all layers plastic (worst case),anchor copy W1 (int4),262144,4,16,1048576,28.444444444444443,32,4,True
+6,A inference,W0 weights,53760,6,16,322560,8.75,11,2,True
+6,A inference,W1 weights,262144,6,16,1572864,42.666666666666664,44,8,True
+6,A inference,W2 weights,2048,6,1,12288,0.3333333333333333,1,0,False
+6,A inference,membranes 2x512 + readout (int32),1028,32,1,32896,0.8923611111111112,2,0,False
+6,A inference,adaptation a 2x512 (uint15->16),1024,16,1,16384,0.4444444444444444,1,0,False
+6,A inference,thresholds TH0 + KA 2x512 (int32),2048,32,1,65536,1.7777777777777777,2,0,False
+6,A inference,spike lists / currents (2x512 int32),1024,32,1,32768,0.8888888888888888,1,0,False
+6,B ThreshAdapt (16-bit state),"rbar, r*, 1/(T sigma*), dth 4x1024 (16-20 bit)",4096,20,1,81920,2.2222222222222223,3,0,False
+6,C e-prop rank-1 (input layer + readout),shadow weights W0+W2 (int6+16 guard),55808,22,16,1227776,33.30555555555556,35,5,True
+6,C e-prop rank-1 (input layer + readout),anchor copy W0+W2 (int6),55808,6,16,334848,9.083333333333334,11,2,True
+6,"S e-prop rank-1, stochastic rounding (no shadow)",anchor copy W0+W2 (int6),55808,6,16,334848,9.083333333333334,11,2,True
+6,"S e-prop rank-1, stochastic rounding (no shadow)","per-neuron traces P, h, ebar, L (4x512 int32) + psi LUT",3072,32,1,98304,2.6666666666666665,3,0,False
+6,C e-prop rank-1 (input layer + readout),"per-neuron traces P, h, ebar, L (4x512 int32) + psi LUT",3072,32,1,98304,2.6666666666666665,3,0,False
+6,"D per-synapse eligibility, plastic layers",eligibility W0+W2 (16 bit),55808,16,16,892928,24.22222222222222,28,4,True
+6,E all layers plastic (worst case),eligibility W1 (16 bit),262144,16,16,4194304,113.77777777777777,116,16,True
+6,E all layers plastic (worst case),shadow W1 (int6+16 guard),262144,22,16,5767168,156.44444444444446,160,20,True
+6,E all layers plastic (worst case),anchor copy W1 (int6),262144,6,16,1572864,42.666666666666664,44,8,True
+8,A inference,W0 weights,53760,8,16,430080,11.666666666666666,14,2,True
+8,A inference,W1 weights,262144,8,16,2097152,56.888888888888886,60,8,True
+8,A inference,W2 weights,2048,8,1,16384,0.4444444444444444,1,0,False
+8,A inference,membranes 2x512 + readout (int32),1028,32,1,32896,0.8923611111111112,2,0,False
+8,A inference,adaptation a 2x512 (uint15->16),1024,16,1,16384,0.4444444444444444,1,0,False
+8,A inference,thresholds TH0 + KA 2x512 (int32),2048,32,1,65536,1.7777777777777777,2,0,False
+8,A inference,spike lists / currents (2x512 int32),1024,32,1,32768,0.8888888888888888,1,0,False
+8,B ThreshAdapt (16-bit state),"rbar, r*, 1/(T sigma*), dth 4x1024 (16-20 bit)",4096,20,1,81920,2.2222222222222223,3,0,False
+8,C e-prop rank-1 (input layer + readout),shadow weights W0+W2 (int8+16 guard),55808,24,16,1339392,36.333333333333336,42,6,True
+8,C e-prop rank-1 (input layer + readout),anchor copy W0+W2 (int8),55808,8,16,446464,12.11111111111111,14,2,True
+8,"S e-prop rank-1, stochastic rounding (no shadow)",anchor copy W0+W2 (int8),55808,8,16,446464,12.11111111111111,14,2,True
+8,"S e-prop rank-1, stochastic rounding (no shadow)","per-neuron traces P, h, ebar, L (4x512 int32) + psi LUT",3072,32,1,98304,2.6666666666666665,3,0,False
+8,C e-prop rank-1 (input layer + readout),"per-neuron traces P, h, ebar, L (4x512 int32) + psi LUT",3072,32,1,98304,2.6666666666666665,3,0,False
+8,"D per-synapse eligibility, plastic layers",eligibility W0+W2 (16 bit),55808,16,16,892928,24.22222222222222,28,4,True
+8,E all layers plastic (worst case),eligibility W1 (16 bit),262144,16,16,4194304,113.77777777777777,116,16,True
+8,E all layers plastic (worst case),shadow W1 (int8+16 guard),262144,24,16,6291456,170.66666666666666,172,24,True
+8,E all layers plastic (worst case),anchor copy W1 (int8),262144,8,16,2097152,56.888888888888886,60,8,True
+16,A inference,W0 weights,53760,16,16,860160,23.333333333333332,28,4,True
+16,A inference,W1 weights,262144,16,16,4194304,113.77777777777777,116,16,True
+16,A inference,W2 weights,2048,16,1,32768,0.8888888888888888,1,0,False
+16,A inference,membranes 2x512 + readout (int32),1028,32,1,32896,0.8923611111111112,2,0,False
+16,A inference,adaptation a 2x512 (uint15->16),1024,16,1,16384,0.4444444444444444,1,0,False
+16,A inference,thresholds TH0 + KA 2x512 (int32),2048,32,1,65536,1.7777777777777777,2,0,False
+16,A inference,spike lists / currents (2x512 int32),1024,32,1,32768,0.8888888888888888,1,0,False
+16,B ThreshAdapt (16-bit state),"rbar, r*, 1/(T sigma*), dth 4x1024 (16-20 bit)",4096,20,1,81920,2.2222222222222223,3,0,False
+16,C e-prop rank-1 (input layer + readout),shadow weights W0+W2 (int16+16 guard),55808,32,16,1785856,48.44444444444444,56,8,True
+16,C e-prop rank-1 (input layer + readout),anchor copy W0+W2 (int16),55808,16,16,892928,24.22222222222222,28,4,True
+16,"S e-prop rank-1, stochastic rounding (no shadow)",anchor copy W0+W2 (int16),55808,16,16,892928,24.22222222222222,28,4,True
+16,"S e-prop rank-1, stochastic rounding (no shadow)","per-neuron traces P, h, ebar, L (4x512 int32) + psi LUT",3072,32,1,98304,2.6666666666666665,3,0,False
+16,C e-prop rank-1 (input layer + readout),"per-neuron traces P, h, ebar, L (4x512 int32) + psi LUT",3072,32,1,98304,2.6666666666666665,3,0,False
+16,"D per-synapse eligibility, plastic layers",eligibility W0+W2 (16 bit),55808,16,16,892928,24.22222222222222,28,4,True
+16,E all layers plastic (worst case),eligibility W1 (16 bit),262144,16,16,4194304,113.77777777777777,116,16,True
+16,E all layers plastic (worst case),shadow W1 (int16+16 guard),262144,32,16,8388608,227.55555555555554,228,32,True
+16,E all layers plastic (worst case),anchor copy W1 (int16),262144,16,16,4194304,113.77777777777777,116,16,True

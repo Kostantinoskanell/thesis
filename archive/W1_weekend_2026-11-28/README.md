@@ -77,3 +77,46 @@ Newest entries at the bottom.
      recomputed from `episodes_e1.csv`: R-STDP timeouts 20.3 % vs Frozen 26.5 % → corrected.
 * Not changed (noted for the student): `archive/M6_energy/README.md` also quotes 1.04×; the D-A
   README still shows the superseded interim pilot table above the final one.
+
+### 2026-11-27 17:45 — Track F done (literature R6) — commit 0b2c359
+* 46 new papers across the 7 topics → `docs/references/*.md` (one-line "why relevant" each);
+  summary `archive/R6_literature_2026-11-28/README.md`. I spot-checked 3 arXiv IDs against the
+  arXiv API (DWAM 2511.17563, Petropoulos & Antonakopoulos 2510.08137, TAE 2407.05310): all real,
+  authors match. Uncertain citations were excluded by the agent (listed in R6).
+* Merged **D24–D28** into `sota_decisions.md` (PROPOSED, autonomous, revisit):
+  D24 consequence-gated (looming) threshold homeostasis for S4′ · D25 plasticity nulls as a
+  headroom effect + **pre-stated DR-frozen predictions** (committed before any Track B result) ·
+  D26 D-A tier 2 accumulate-then-write + reference-offset arm · D27 TAE-style adaptive
+  sigma-delta, pre-stated yaw/bias null · D28 ≥ 16-bit plasticity state (η 2⁻¹⁰ underflows in int8),
+  prefer Zynq UltraScale+.
+* Forwarded D24/D27 to Track C and D28 to Track D.
+* Most useful single finding: Demirag et al. 2021 (e-prop on PCM) hit our harsh-device failure and
+  fixed it by accumulate-then-write → candidate tier-2 arm (D26).
+
+### 2026-11-27 17:57 — Code review of agents' shared-module edits (not yet committed)
+* `p2_runner.run_task(ckpt_path=None)`, `trap_layouts.get_layout` (ids ≥ 1000 → new
+  `trap_layouts_train`; existing ids are 0–135), `t2_data` (`no_resample` key only in new P4
+  rounds), `p3_runner` (`p4_<exp>` experiments, `--out/--per-exp-dir/--arms`, refuses `--out` = P3
+  folder, records MuJoCo version + `eta_choice` sha256), `snn_v2.py` (+ `ThreshAdaptGatedSNNv2`,
+  `FrozenSNNv2ASD`; no lines removed). All additive by reading; empirical default-path check (PC-2
+  re-run of a frozen SNN v2 + ThreshAdapt unit before/after) will be done before committing them.
+
+### 2026-11-27 19:13 — Track D done (F1 fixed-point golden model + HLS core) — verified
+* **Closed loop (pre-registered, 120 paired units, dropout 0.20, PC 2 / MuJoCo 3.17.0):** float 74.0 %,
+  **int8 −0.4 [−1.5, +0.7] (TOST-equivalent)**, int6 −0.6 (equivalent), **int4 −10.3 [−12.2, −8.4]**.
+  I recomputed the unit means and Δs from `episodes_sensor_0.2_quant_all.csv` (match; 120 units ×
+  4 arms × 30 eps). Bonus replication: frozen SNN v2 under dropout 74.0 % on PC 2 vs 73.7 % in the
+  PC-1 P2 pilot.
+* Open loop: int8 action agreement 95.6 % (disagreements at near-tied logits).
+* **Plasticity numerics:** int8 round-to-nearest silently freezes both rules (ThreshAdapt at η 2⁻¹⁰:
+  0 % of thresholds move; e-prop at P3 η: 0 % of weights change). 16-bit has a λ-decay deadband →
+  24-bit offsets or 16-bit + stochastic rounding. e-prop on SNN v2 is a rank-1 update (no per-synapse
+  eligibility memory).
+* **BRAM:** Zynq-7020 fits int8 inference + ThreshAdapt (60 %) and e-prop with SR (72 %), not e-prop with
+  shadow weights (102 %); UltraScale+ (KV260) fits everything. Board BRAM counts from memory — check
+  datasheets.
+* **HLS C-sim bit-exact** vs the Python golden model (frozen / ThreshAdapt / e-prop learn): I re-ran
+  `make csim` myself — 0 mismatching words. Not synthesised (no Vitis); latency figures are estimates.
+* Tests: `pytest` 46/46 (20 new). Decision **D29** merged (refines D28: 24-bit, not 16-bit).
+* Also verified Track B's finding: `eta_choice.json` hash "mismatch" on Linux is CRLF vs LF — the CRLF
+  re-encoding reproduces the locked hash `242f37b4…` exactly; P3's η lock is intact.

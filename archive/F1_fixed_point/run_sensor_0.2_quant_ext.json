@@ -1,0 +1,23 @@
+{
+ "shift": "sensor",
+ "severity": 0.2,
+ "onset_s": 0.5,
+ "arms": {
+  "Frozen SNNv2": null,
+  "FxP int8 SNNv2": "int8",
+  "FxP int6 SNNv2": "int6",
+  "FxP int4 SNNv2": "int4"
+ },
+ "nets": [
+  0,
+  1,
+  2
+ ],
+ "seeds": [
+  7010,
+  7039
+ ],
+ "eps": 30,
+ "mujoco": "3.17.0",
+ "numpy": "2.2.6"
+}
