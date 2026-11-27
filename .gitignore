@@ -19,6 +19,8 @@ fpga/**/vivado*/
 *.hwh
 # vendored robot assets (fetched via scripts/fetch_go2_model.sh; have their own .git)
 /assets/
+/data/
+MUJOCO_LOG.TXT
 # OS / editor
 .DS_Store
 *.swp

@@ -18,6 +18,8 @@ re-solving the same problem twice.
 | 2026-07-17 | BC student: 86% step accuracy but 23% closed-loop success → DAgger | [bc-covariate-shift-dagger](2026-07-17_bc-covariate-shift-dagger.md) |
 | 2026-07-18 | Obstacles/walls invisible in every non-debug render (geom group 4) | [obstacles-invisible-geomgroup4](2026-07-18_obstacles-invisible-geomgroup4.md) |
 | 2026-11-26 | Ego-motion-cancelled LiDAR events: 96% in the toy, ~30% on real 32-ray scans (occlusion edges) | [ego-cancel-toy-vs-real-lidar](2026-11-26_ego-cancel-toy-vs-real-lidar.md) |
+| 2026-11-27 | Archived Windows episodes not bit-reproducible on Linux PC 2 (platform float; no MuJoCo version matches) | [cross-platform-nonreproducibility](2026-11-27_cross-platform-nonreproducibility.md) |
 
 Naming convention: `YYYY-MM-DD_short-slug.md`.
+- [2026-11-27 Cross-platform non-reproducibility](2026-11-27_cross-platform-nonreproducibility.md) — PC-1 Windows rows not bit-reproducible on Linux; pin MuJoCo 3.17.0, re-run references on PC 2
 - [2026-11-26 P1 dropout onset erratum](2026-11-26_p1-dropout-onset-erratum.md) — 'start=8' is a beam index; the fault starts at 0.5 s
