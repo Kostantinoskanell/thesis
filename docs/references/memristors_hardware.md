@@ -41,3 +41,46 @@ structural analogy is faithful (bounded, history-dependent, stochastic conductan
 they are not claims that our FPGA reproduces device physics. Keep that line in the text.
 (The D5 real-device add-on *grounds* the analogy with measured parameters; it does not
 change the memristor-inspired framing of the compute substrate.)
+
+## R6 sweep (2026-11-27) — on-chip learning under non-idealities (see `archive/R6_literature_2026-11-28/README.md` §4)
+- **Demirag, Frenkel, Payvand & Indiveri (2021)**, arXiv 2108.01804 — e-prop training of a spiking
+  RNN on simulated differential PCM crossbars. Naive writes fail, and accumulating updates before
+  writing restores learning. *Why relevant:* the direct precedent for D-A and the standard fix for
+  our harsh 8-level failure. https://arxiv.org/abs/2108.01804
+- **Rasch, Carta, Fagbohungbe & Gokmen (2024)**, *Nat Commun* 15:7133,
+  doi:10.1038/s41467-024-51221-z — fast, robust analog in-memory training (Tiki-taka family, AGAD)
+  without a precisely programmed reference conductance. *Why relevant:* our W = Wr(2g−1) map
+  assumes an exact reference; add a reference-offset sensitivity.
+- **Song et al. (2024)**, *Science* 383:903–910, doi:10.1126/science.adi9405 — arbitrarily
+  high-precision memristor programming by combining several devices per weight. *Why relevant:*
+  multi-device weights as a precision fallback for few-level devices.
+- **Renaudineau, …, Vianello, Bocquet, Portal & Querlioz (2026)**, arXiv 2601.09903 — on-chip
+  forward-only learning on HfOx arrays (≤ 8,064 devices) with reset-only single-pulse updates,
+  460× less energy than program-and-verify, stable for a month. *Why relevant:* write-verify
+  must not be counted in an online learning loop. https://arxiv.org/abs/2601.09903
+- **Read, Lee, Huang, Luo, Lu & Yu (2025, rev. 2026)**, arXiv 2505.02314 — NeuroSim V1.5. *Why
+  relevant:* the current version of the simulator whose device conventions D-A follows.
+  https://arxiv.org/abs/2505.02314
+- **Shaban, Bezugam & Suri (2021)**, *Nat Commun* 12:4234, doi:10.1038/s41467-021-24427-8 — DEXAT
+  double-exponential adaptive-threshold neuron realised with RRAM. *Why relevant:* a device
+  path for ALIF/threshold state, if ThreshAdapt is the mechanism the thesis keeps.
+- **Khan & Sabuj (2026)**, arXiv 2611.00119 (under review) — device-informed state-dependent STDP
+  with asymmetry, variation, write noise and stuck-at sweeps (MNIST). *Why relevant (minor):*
+  confirms our D-A non-ideality set is the standard one. https://arxiv.org/abs/2611.00119
+
+**Prodromakis group (new, beyond R5)**
+- **Tsiamis, Stathopoulos & Prodromakis (2025)**, arXiv 2512.09791 — a rapid-prototyping CMOS-RRAM
+  integration strategy. *Why relevant:* the fabrication route behind in-sensor adaptive encoders
+  and RRAM synapses. https://arxiv.org/abs/2512.09791
+
+**Antonakopoulos group, Univ. of Patras (new, beyond 2004.03073)**
+- **Petropoulos & Antonakopoulos (2025)**, IEEE TVLSI 33(8):2334–2338, arXiv 2510.08137 — scalable
+  FPGA GEMM architecture, with a described extension to emulate analog IMC device noise. *Why
+  relevant:* a local FPGA platform for device-noise emulation. https://arxiv.org/abs/2510.08137
+- **Bougioukou & Antonakopoulos (2025)**, MOCAST 2025, arXiv 2511.04682 — deploying CNNs on multiple
+  IMC units of their emulator. *Why relevant:* shows the emulator in use.
+  https://arxiv.org/abs/2511.04682
+- Venue confirmed for the already-cited **Bougioukou, Petropoulos, Toulgaridis, Chatzimichail &
+  Antonakopoulos, arXiv 2510.08257**: IEEE I2MTC 2025, doi:10.1109/I2MTC62753.2025.11078997.
+- Note: the IBM 64-core PCM chip (Le Gallo et al., Nat Electron 2023) is **not** co-authored by the
+  Patras group (a search summary claimed so; checked, false).

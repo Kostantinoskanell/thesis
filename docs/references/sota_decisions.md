@@ -1167,3 +1167,110 @@ Goal: SNN ≥ 81% at T ≤ 10, with energy below the sparse QNN twin (E1c).
 
 _Update this log whenever a new SOTA option is identified. Every "we chose the simpler
 thing" must have an entry saying why and when to revisit._
+
+## D24. S4′ homeostatic gate: consequence-gated threshold adaptation (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+* **Context.** ThreshAdapt is the only P3 mechanism with effects: traps +19.9, cmd_latency +3.5,
+  but steer_bias −25.8 from episode 1. Its current gate (TD-surprise magnitude) has no sign.
+  Published homeostasis gates (DWAM CV gate, TM decaying momentum, EATA/SAR entropy filters,
+  PeTTA divergence scaling, RDumb reset) all look at the network's *own* statistics. None uses
+  task consequences.
+* **Options.**
+  * (a) statistics gate: CV (DWAM) or readout entropy (EATA);
+  * (b) consequence gate on looming / time-to-collision from the sigma-delta events, with fast leak
+    toward 0 when it fires (G-TTC);
+  * (c) sign-learning gate: drift trace × local cost covariance (G-corr, node perturbation on Δθ);
+  * (d) collision-triggered reset of the cross-episode carry (G-reset);
+  * (e) sign-split gate (Torrado Pacheco 2021) / metaplastic attenuation (Laborieux 2021);
+  * (f) layer-0-only ThreshAdapt.
+* **Choice.** Primary = **(b) + (d)**: G-TTC within the episode, G-reset across episodes. (c) is
+  the SOTA-leaning secondary arm. Controls: (a), RDumb periodic reset, ungated ThreshAdapt, and the
+  per-episode-reset ThreshAdapt already run.
+* **Why.**
+  * Statistics gates cannot separate traps from steer_bias: in both the rates are stably shifted
+    near walls.
+  * Looming separates stalls (trap failures, timeouts) from approach collisions (steer_bias
+    failures).
+  * (b) and (d) need only signals the chip already has (event counts, a contact flag). They add a
+    few registers and no per-synapse state.
+  * The "freeze, then reverse" form follows SAR / PeTTA recovery.
+* **Fallback.** If no gate meets the pre-registered criteria: report ThreshAdapt as shift-specific
+  (helps traps/latency, harms steer_bias), recommend per-episode-reset ThreshAdapt (keeps the
+  latency gain, ⅓ of the trap gain), and state the open problem. All gates were designed after P3,
+  so label them exploratory relative to P3. Tune on screening units only.
+
+## D25. Frame the plasticity nulls as a headroom effect; pre-state predictions for DR-frozen (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+* **Context.** e-prop gave +10.1 on the P1 nets but ≡ on SNN v2. TTA literature (TTAB 2023;
+  Majumdar & Saha 2026; RDumb) shows TTA gains shrink, or turn negative, as the source model gets
+  stronger and more OOD-robust. DR theory (Chen et al. ICLR 2022) says a DR policy *with memory*
+  already adapts implicitly. Plasticity-loss work (Lyle 2024; Klein 2024; Dohare 2024) adds
+  reduced trainability of long-trained nets.
+* **Options.** (a) report the nulls as-is; (b) add a headroom analysis and pre-stated predictions
+  before Track B results arrive.
+* **Choice.** (b), as follows.
+  * Regress the per-unit Δ(plastic − frozen) on per-unit frozen success (P1 + P2 + P3 pooled,
+    net as a random effect).
+  * Measure trainability of SNN v2 vs P1 nets: fraction of units silent on clean data, and mean
+    surrogate derivative.
+  * Pre-state: DR-frozen absorbs most of the cmd_latency ThreshAdapt gain, and less of the trap
+    gain.
+* **Why.** This turns a list of nulls into a mechanism-backed result consistent with the 2023–2026
+  literature. The predictions are falsifiable by Track B.
+* **Fallback.** If the headroom regression is flat, say so: the null is then not explained by
+  headroom, and plasticity loss / credit assignment stay the candidate explanations.
+
+## D26. D-A tier 2: accumulate-then-write arm + reference-offset sensitivity (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+* **Context.** The D-A pilot shows that harsh 8-level devices break e-prop (−10). Demirag et al.
+  2021 found the same for e-prop on PCM and fixed it by digitally accumulating updates and writing
+  only above one device step. Rasch et al. 2024 identify reference ("zero point") conductance
+  precision as a first-order issue; our model assumes an exact mid reference.
+* **Options.** (a) keep per-step writes only; (b) add an accumulate-then-write arm (per-synapse
+  accumulator, write ±1 pulse when |acc| ≥ ΔG/2); (c) add a multi-device weighted-sum weight (Song
+  et al. 2024); (d) add a g_ref offset/noise sensitivity.
+* **Choice.** (b) + (d) for tier 2 (after the tier-1 grid). (c) is mentioned in the discussion
+  only.
+* **Why.** (b) is the standard, hardware-cheap fix: the eligibility register already exists, so
+  only a 16-bit accumulator is added. It directly tests whether the harsh-device failure is a
+  write-granularity problem. (d) prevents over-claiming from an idealised reference.
+* **Fallback.** Report the tier-1 retention curve, with the harsh-device failure as a limit and
+  the mixed-precision fix as future work.
+
+## D27. Adaptive-threshold sigma-delta encoder (S4 arm): TAE-style bounded multiplicative rule; pre-state the yaw/bias null (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+* **Context.** R5 proposed an adaptive-threshold sigma-delta arm (Prodromakis volatile-memristor
+  ADM). The literature offers two concrete rules: TAE (θ ×a on event, ÷a otherwise) and
+  volatile-device ADM (event-rate-triggered rise, passive bi-exponential decay).
+* **Options.** (a) TAE multiplicative; (b) volatile-style additive rise + exponential decay;
+  (c) keep fixed θ = 0.01.
+* **Choice.** (a) with bounds [θ₀/4, 4θ₀] and a slow decay to θ₀ (a hybrid that maps onto the
+  device), with a = 2^{1/8} (shift-only).
+  * Evaluate on lidar_yaw and sensor bias (as planned), **plus range_noise**.
+  * Report events per decision as a secondary metric.
+  * Pre-state: ≈ frozen on yaw and on constant bias.
+* **Why.** A delta encoder already removes static bias after onset, and a rotation is not
+  per-ray-threshold fixable. An adaptive θ can only plausibly help where noise drives spurious
+  events. Testing only yaw/bias would set up a predictable null.
+* **Fallback.** Fixed θ = 0.01 (R3 S3), with the adaptive encoder argued as the hardware
+  realisation (event-rate control) rather than an accuracy gain.
+
+## D28. FPGA numerics and board: ≥16-bit plasticity state; prefer Zynq UltraScale+ if procurable (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+* **Context.**
+  * The ThreshAdapt step is η = 2⁻¹⁰, and e-prop steps are smaller still. Both underflow in int8.
+  * FeNN (NICE 2025) uses stochastic rounding + saturation for low-precision SNN state.
+  * The FireFly family (DSP48E2), FireFly-S (KV260) and hls4ml SNN target UltraScale+.
+  * `unitree_sdk2` is aarch64/x86_64 only (R1).
+* **Options.** (a) int8 everything on Zynq-7020; (b) int8 weights + ≥16-bit plasticity state
+  (Q4.12) on Zynq-7020; (c) the same numerics on a Zynq UltraScale+ (KV260 / Pynq-ZU); (d) int8 state
+  with stochastic rounding.
+* **Choice.** Numerics (b), with (d) as a tested variant in the golden model. Board (c) if not
+  yet bought, else the Zynq-7020 with (b).
+* **Why.**
+  * (b) avoids silent learning-rate underflow, a bug class like `learn="Frozen"` that would make a
+    "plastic" FPGA arm frozen.
+  * UltraScale+ gives DSP48E2 / URAM headroom, is comparable with FireFly-S and hls4ml, and runs
+    aarch64 Linux, so the robot SDK can run on the same board.
+* **Fallback.** Zynq-7020 with int8 weights in BRAM and 16-bit state in distributed RAM/registers
+  (1024 neurons × 3 × 16 bit ≈ 6 KB, fits). PS–Jetson UDP bridge as in R1.
+
+---
+
+
+*Source for D24–D28: `archive/R6_literature_2026-11-28/README.md` (2024–2026 sweep). Merged by the lead before any Track B/C evaluation result existed, so the predictions in D25 and D27 are pre-stated.*

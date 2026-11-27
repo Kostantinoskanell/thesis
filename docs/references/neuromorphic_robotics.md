@@ -37,3 +37,42 @@
 ## Dynamic obstacles / event sensing (future extension, not core)
 - **Event-Enhanced Multi-Modal SNN for Dynamic Obstacle Avoidance**, arXiv:2310.02361 —
   if a physical demo with an event camera is ever added. https://arxiv.org/abs/2310.02361
+
+## R6 sweep (2026-11-27) — see `archive/R6_literature_2026-11-28/README.md`
+- **Barbier, Teulière & Triesch (2025)**, *Front. Robot. AI* 11, doi:10.3389/frobt.2024.1435197 —
+  a fully spiking active-efficient-coding agent: threshold homeostasis in the sensory layer, R-STDP
+  actor-critic driven by an intrinsic reward. *Why relevant:* puts homeostasis on the
+  encoding stage, not the decision layers (a candidate ThreshAdapt restriction).
+- **Alfarra, Mazzaglia, Peschl, Dijkman & Louizos (2026)**, NeurIPS, arXiv 2610.20318 — TEMPO:
+  reward-free test-time adaptation of robot policies (frozen critic as surrogate, entropy
+  regulariser, hard-state memory). Go1/Go2/G1 in MuJoCo Playground, real Go2 with payload.
+  *Why relevant:* the nearest 2026 legged-robot TTA comparator, and it also needed explicit
+  stabilisers. https://arxiv.org/abs/2610.20318
+- **Chen, Chada, Smith, Sharma, Fu, Levine & Finn (2023, rev. 2025)**, arXiv 2311.01059 — ROAM:
+  within-episode value-based selection among pretrained behaviours on a Go1. *Why relevant:*
+  adaptation by selecting robust behaviours rather than changing weights.
+  https://arxiv.org/abs/2311.01059
+- **Jaisankar, Jiang, Liao & Amuthan (2025)**, arXiv 2510.10516 — PopSAN for high-dimensional
+  control (Franka, Isaac Gym), "up to 96 %" estimated energy saving. *Why relevant:* recent
+  PopSAN data point; it uses an op-count energy estimate, unlike our memory-aware model.
+  https://arxiv.org/abs/2510.10516
+- **El Filali, Feng, Gao & Gu (2026)**, arXiv 2605.19430 — imitation-trained SNNs + CPG fully
+  onboard an ESP32, flapping-wing flight. *Measured* −36 % latency and −18 % power vs ANN. *Why
+  relevant:* realistic size of measured SNN savings; an SNN-modulated CPG.
+  https://arxiv.org/abs/2605.19430
+- **Mangalore, Fonseca Guerra, Risbud, Stratmann & Wild (2024)**, IEEE Robotics & Automation
+  Magazine (accepted), arXiv 2401.14885 — QP-based MPC for ANYmal on Loihi 2, >100× lower
+  energy-delay product than OSQP on edge CPU/GPU. *Why relevant:* a neuromorphic route for
+  MPC-style control (our teacher is an MPC). https://arxiv.org/abs/2401.14885
+
+### Event / sigma-delta encoders (Topic 7)
+- **Wang S., Zhang D., Belatreche, Xiao, Qing, We, Zhang M. & Yang Y. (2024)**, arXiv 2407.05310 —
+  threshold-adaptive ternary delta encoding: the threshold multiplies by a after an event and
+  divides by a otherwise. *Why relevant:* a concrete, shift-friendly rule for the S4
+  adaptive-threshold sigma-delta LiDAR arm. https://arxiv.org/abs/2407.05310
+- **Shyam, Ghosh & Indiveri (2026)**, arXiv 2607.12901 (NeuroPHY 2026 workshop) — 32-channel 180 nm
+  front-end with an adaptive delta modulator that scales the event rate to the input envelope.
+  *Why relevant:* silicon precedent for adaptive-threshold delta encoding (event-rate control).
+  https://arxiv.org/abs/2607.12901
+- (Already cited, mechanism detailed in R6 §7: Guo … Prodromakis … Wang, arXiv 2512.05701.) Still
+  no closed-loop SNN policy with sigma-delta LiDAR input was found, so the R3 novelty claim stands.

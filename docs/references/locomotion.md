@@ -44,3 +44,13 @@ Sim: **PyBullet + convex MPC** on the A1/Go2 URDF (single simulator, keeps M1/M1
 Real: **Go2 SDK sport mode**. Only reach for Isaac/unitree_rl_gym if we specifically
 want to *contribute* a learned locomotion policy — which is out of scope for a
 neuromorphic *navigation* thesis.
+
+## R6 sweep (2026-11-27) — spiking / CPG locomotion (see `archive/R6_literature_2026-11-28/README.md` §5)
+- **Atwi, Roux, Bergaud & Stasse (2026)**, IEEE-RAS Humanoids 2026, arXiv 2611.26074 — a spiking
+  network controls Unitree H1-2 walking in simulation: e-prop 100 % survival (= BPTT), frozen
+  reservoir 43.7 %, R-STDP ≈ 11 %. Brief stepping on the real robot. *Why relevant:* the same
+  e-prop ≫ R-STDP ordering as ours, but for *training*, not test-time adaptation.
+  https://arxiv.org/abs/2611.26074
+- **Zhang, Xiao, Zhang & Pan (2024)**, SYNLOCO, IEEE CDC 2024 pp. 2640–2645,
+  doi:10.1109/CDC56724.2024.10886438 — CPG + RL feedback for quadruped locomotion (non-spiking).
+  *Why relevant:* the precedent to cite for L-A's CPG + residual design.
