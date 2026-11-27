@@ -137,7 +137,9 @@ heterogeneous).
   * static collisions 29.9 → 31.9%;
   * dynamic collisions 13.3 → 14.2%.
   * ThreshAdapt breaks the oscillation at walls and end gaps that otherwise runs to the 60 s
-    timeout. e-prop and R-STDP leave the failure mix unchanged.
+    timeout. e-prop leaves the failure mix unchanged (timeouts 24.8%). *Erratum 2026-11-27 (W1):
+    this line previously said R-STDP does too; from `episodes_e1.csv`, R-STDP timeouts are 20.3% vs
+    Frozen 26.5% (static collisions 33.2 vs 29.9%), a partial shift that its n.s. +3.8 pts reflects.*
 * By layout, ThreshAdapt − Frozen success:
   * Large on the U cul-de-sacs (115 +41, 64 +45, 114 +72, 11 +38, 116 +19, 67 +19), the end gaps
     121 / 120 / 17 (+48 / +46 / +35) and V 134 (+38).

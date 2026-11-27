@@ -1,0 +1,449 @@
+# Chapter 5 — Online plasticity: what it does and does not do (P1 → P2 → P3 → DR / ceilings)
+
+> Status: **draft (results prose)** for §5.1–§5.4 and §5.6; **`TODO(W1)`** for §5.5
+> (DR-frozen and offline-retrain-ceiling arms, being produced the weekend of 28–29 Nov 2026,
+> Track B) and §5.5.3 (homeostatic gate S4′, Track C). Numbers copied from the cited archive
+> files and rechecked against their tables and, for the unit means and paired Δ, recomputed
+> from the episode CSVs on 2026-11-27.
+
+## 5.1 The question, and how it changed
+
+The original hypothesis H1 was that a spiking navigator released to reward-modulated STDP
+(R-STDP) recovers from a mid-episode shift faster than the same network frozen. Read honestly,
+the evidence collected before November 2026 did not support it:
+
+* The M4 pilot (n = 30) showed R-STDP rising from 7 % to 30 % under sensor dropout, flagged at
+  the time as a signal with overlapping CIs [src: ROADMAP.md row M4].
+* The M5 replication (10 seeds × 30 episodes, Holm-corrected) found R-STDP 8.7 % vs frozen SNN
+  11.0 % at dropout 0.30 (p = 0.14) and 19.3 % vs 21.3 % at dropout 0.20 (p = 0.70) [src:
+  archive/M5_full_comparison/README.md §2, §5].
+* The terrain result (M4c) did not replicate either: on sand R-STDP was 14.7 pts *below* the
+  frozen MLP (p = 0.019) [src: README.md "Terrain shift — UPDATE"; docs/references/sota_decisions.md D18].
+* Across six shift types R-STDP had zero significant wins (D20), and a second rule, e-prop, gave
+  +7.3 pts at dropout 0.20 that was not significant after Holm correction (D19) [src:
+  docs/references/sota_decisions.md D19, D20].
+* The one adaptation-related positive signal was the neuron model: frozen ALIF vs frozen LIF
+  +10.0 pts, p = 0.051 (10 seeds × 10 episodes), i.e. underpowered [src:
+  archive/M4b_extras/README.md; archive/R1_thesis_review/README.md §1].
+
+The R1 review then audited the methodology and found flaws that could change these
+conclusions [src: archive/R1_thesis_review/README.md §3]: one trained network for every
+comparison (the "10 seeds" varied only the environment); a paired design analysed with
+unpaired tests (re-analysis: e-prop vs frozen at 0.20, Welch p = 0.077 → paired p = 0.024,
+still not significant after Holm); no stated MDE (per-row MDE 4–16 pts); no per-episode logs,
+so learning over the block could not be tested; and a "recovery time" metric confounded with
+success level. It also pointed to a literature that predicts the null: every 2024–2026
+online-adaptation success it found used a meta-learned rule, a vector learning signal or
+in-context adaptation through neuron dynamics [src: archive/R1_thesis_review/README.md §0, §4].
+
+The question was therefore restated in two steps:
+
+* **R1 (H1):** a *meta-learned* rule recovers a significant fraction of the offline-retrain
+  ceiling on a held-out shift family, beyond a domain-randomised frozen network [src:
+  archive/R1_thesis_review/README.md §2].
+* **R4 (H1′, adaptation map):** synaptic three-factor plasticity should fix task/credit changes
+  (repeated trap, dropout); low-dimensional homeostatic adaptation should fix calibration
+  changes (bias, mount rotation); neither should fix world-level changes. Reported as a
+  mechanism × shift matrix of paired effects [src: archive/R4_experiment_design/README.md §2].
+
+This chapter reports the three powered studies that followed: P1 on the old networks, P2 on
+SNN v2, and P3 (R4 phase 1) on new, unanticipated shifts.
+
+### 5.1.1 Statistical protocol (applies to every table below)
+
+[src: archive/P1_powered_retest/README.md "Design"; archive/R4_experiment_design/README.md §5]
+
+* **Unit** = (trained network, evaluation seed); 30 consecutive episodes per unit with the
+  plastic state persisting; identical environment seeds (`seed·100 + ep`) for every arm, so
+  the design is paired.
+* Paired t-test on unit means with **Holm** correction across the arms of one experiment,
+  Wilcoxon as a check, bootstrap 95 % CIs over units.
+* **TOST equivalence at ±5 pts** for nulls ("≡" below means TOST p < 0.05).
+* **Learning test:** difference-in-differences (DiD) of late − early success (last 10 − first 10
+  episodes), plastic minus frozen, plus a GEE logistic slope interaction.
+* **MDE** at 80 % power reported per experiment.
+* Learning rates and severities were chosen on screening seeds that are never evaluated.
+  Anything chosen after seeing results is labelled **exploratory**.
+
+## 5.2 P1: powered paired re-test on the old navigators
+
+### 5.2.1 Design
+
+Three independently trained old ALIF navigators × 40 seeds = **120 units**, 30 episodes each,
+10,800 episodes for the core arms. Fault: sensor dropout of 20 % of the LiDAR (beams 8–13, the
+same in every episode) from **t = 0.5 s** of each episode. Arms: Frozen; R-STDP (η 0.05, TD
+third factor, input + readout plastic, anchor 0.005); e-prop (η 0.005, same TD third factor,
+input + readout, anchor 0.005) [src: archive/P1_powered_retest/README.md "Design"].
+
+*Erratum carried into the thesis:* earlier versions of the P1 README stated the dropout began
+at 8 s; `sensor_dropout_start=8` is the first beam index, and the onset is 0.5 s [src:
+archive/P1_powered_retest/README.md "Design", erratum 2026-11-26].
+
+### 5.2.2 Core result
+
+| arm | success (unit mean) [95 % CI] | Δ vs Frozen [95 % CI] | Holm p | TOST ±5 |
+|---|---|---|---|---|
+| Frozen SNN | 17.5 % [16.1, 19.0] | — | — | — |
+| R-STDP SNN | 18.0 % [16.8, 19.4] | +0.5 [−1.0, +1.9] | 0.51 | **equivalent** (p < 1e-4) |
+| **e-prop SNN** | **27.6 %** [26.2, 29.1] | **+10.1 [+8.4, +11.9]** | < 1e-10 | — |
+
+*Table 5.1 — P1 core, 120 paired units, MDE 2.8 pts [src: archive/P1_powered_retest/README.md
+"Result"; analysis_sensor_0.2_P1core.md].*
+
+* The e-prop gain holds on all three networks (+7.9, +13.2, +9.2 pts).
+* Learning over the block is not established: DiD vs frozen +2.7 [−0.4, +6.0] (p = 0.09) for
+  R-STDP and +3.5 [−0.7, +7.8] (p = 0.11) for e-prop; the GEE slope interactions are borderline
+  (p = 0.04 and 0.05).
+* The gain is present from the first adaptation episode (≈ 25 % vs 19 % at episode 0).
+* Failure composition: e-prop mainly reduces timeouts (19.4 % → 12.0 %) and dynamic collisions
+  (40.6 % → 36.0 %).
+* Not an implementation artefact: on 400 dataset observations the numpy e-prop forward pass gave
+  100 % the same actions and identical layer rates as the frozen PyTorch network.
+
+[src: archive/P1_powered_retest/README.md "Result", "Interpretation" items 3–4]
+
+![P1 learning curves](../../archive/P1_powered_retest/learning_curves_sensor_0.2_P1core.gif)
+*Figure 5.1 — P1 success over the adaptation block. [src: archive/P1_powered_retest/]*
+
+### 5.2.3 Mechanism controls (same 120 units)
+
+| arm | what it removes | success | Δ vs Frozen [95 % CI] |
+|---|---|---|---|
+| e-prop (full) | nothing | 27.6 % | +10.1 [+8.3, +11.8] |
+| **e-prop, shuffled TD** | the timing of the TD error (same magnitudes) | **17.7 %** | **+0.2 [−1.2, +1.5]**, ≡ (p < 1e-4) |
+| **e-prop, per-episode reset** | memory across episodes | **24.0 %** | **+6.4 [+5.2, +7.7]** |
+
+*Table 5.2 — P1 mechanism controls [src: archive/P1_powered_retest/README.md "Mechanism
+controls"; analysis_sensor_0.2_mech.md].* (The bootstrap CI of the full e-prop arm differs in
+the last digit between the core and mechanism analyses, [+8.4, +11.9] vs [+8.3, +11.8],
+because the bootstrap was re-drawn; the point estimate +10.1 is identical. See README of this
+folder, "Known archive discrepancies".)
+
+What this establishes [src: same]:
+
+1. **Not update noise.** Same-sized updates with scrambled credit give frozen performance,
+   timeouts included (18.4 % vs 19.4 %). The gain needs correctly timed credit assignment.
+2. **About two thirds is within-episode adaptation.** With all learning wiped at every episode
+   end, +6.4 of the +10.1 pts remain. The remaining third accumulates across episodes but
+   saturates quickly; the block-level DiD is still not significant (+3.5 [−0.8, +7.6]).
+3. **Fault-specific.** Without a fault (60 units, 3,600 episodes): Frozen 49.6 %, e-prop
+   51.6 %, Δ +2.0 [−0.9, +5.0], TOST-**equivalent** (p = 0.028). On the same 60 units the
+   fault-minus-no-fault difference is **+7.6 [+4.0, +11.2]**. Without a fault e-prop adds
+   between-unit variance (SD 14.1 vs 8.6 pts) and is slightly worse on network 0 (42.2 % vs
+   46.3 %).
+4. **Fault-type-specific.** Under sensor bias 3.0 (60 units, MDE 3.7 pts): R-STDP −0.2
+   [−2.2, +1.9] (Holm p 0.88, ≡); e-prop **−2.8 [−5.1, −0.6]** (Holm p 0.053, ≡ with TOST
+   p = 0.034). Under bias, episodes end in static collisions (48.5 %), not timeouts (3.6 %): a
+   TD-driven weight update can help a policy act when part of the scan goes blank, but cannot
+   recalibrate a distance offset within an episode.
+
+### 5.2.4 The domain-randomisation control (M11)
+
+The R1 review made a domain-randomised frozen network the control every plasticity claim must
+beat [src: archive/M11_dr_alif/README.md "Why"]. M11 nets were trained on the other three fault
+families with dropout held out. On the same 120 P1 units: DR SNN 19.5 % vs Frozen 17.5 %,
+Δ +2.0 [−0.1, +4.1] (p = 0.064), TOST-equivalent; per net −8.7, +11.5 and +3.2 pts, i.e.
+inconsistent [src: archive/M11_dr_alif/README.md "Closed-loop result"]. On these units, e-prop's
++10.1 pts is therefore about 5× what held-out-family randomisation buys. Note that this is
+*held-out* DR; it is not the same control as the in-family DR-frozen arm planned for P3
+(§5.5).
+
+**P1 verdict.** On a weak network (17.5 % under dropout, ≈ 50 % without a fault), online e-prop
+with a TD third factor gives a large, replicated, credit-dependent, mostly within-episode and
+fault-specific gain. R-STDP is an equivalence-tested null.
+
+## 5.3 P2: the same question on SNN v2
+
+P1's networks are not the ones the thesis proposes. The pilot repeated P1's fault and protocol on
+**SNN v2** (Chapter 4): 3 nets × 10 seeds (7000–7009, the first 10 P1 seeds) × 30 episodes,
+2,700 episodes, MDE 4.8 pts; **a pilot, not a pre-registered experiment** [src:
+archive/P2_snn_v2/README.md §6].
+
+Before the pilot, e-prop was re-derived for SNN v2's direct input, ALIF hidden layers and
+non-spiking leaky readout, and checked against autograd: exact for the readout and the last
+ALIF layer (cosine 1.000000), cosine median 0.959 for the input layer (the genuine e-prop
+approximation). At learning rate 0, every ported controller is bit-identical to the evaluator
+on 2,614 real observations and 9 closed-loop episodes [src: archive/P2_snn_v2/README.md §3.1, §4].
+
+| arm | success (unit mean) [95 % CI] | Δ vs Frozen [95 % CI] | Holm p | TOST ±5 | DiD vs Frozen |
+|---|---|---|---|---|---|
+| Frozen SNN v2 | **73.7 %** [70.7, 76.7] | — | — | — | (Frozen gain −6.0) |
+| e-prop, η 0.005 (P1's η, pre-specified) | 73.2 % [70.1, 76.3] | **−0.4 [−1.8, +0.9]** | 0.51 | **equivalent** (p < 1e-4) | +0.7 [−4.3, +5.7] |
+| e-prop, η matched to P1's update size | 59.2 % [55.9, 62.3] | **−14.4 [−19.0, −10.1]** | < 1e-4 | — | **−11.3 [−18.3, −4.3]** |
+
+*Table 5.3 — P2 pilot, sensor dropout 0.20, 30 units [src: archive/P2_snn_v2/README.md §6].*
+
+Reading [src: same]:
+
+1. **The P1 gain does not carry over.** At P1's η, e-prop is equivalent to frozen although it
+   changes the trajectory in 69 % of episodes. The correct e-prop signal reaches the input layer
+   through two pseudo-derivatives, both small when 70–85 % of neurons are far from threshold:
+   SNN v2 input-layer updates are 3,700× smaller than P1's at the same η [src:
+   archive/P2_snn_v2/README.md §4 "Learning-rate calibration"].
+2. **Forcing P1-sized updates is harmful and gets worse over the block** (64 % → 47 % from
+   the first to the last 10 episodes; static collisions 8 → 19 %).
+3. **Why the headroom vanished.** Frozen SNN v2 already reaches 73.7 % under this fault
+   (old nets: 17.5 %); its residual failures are mostly moving-obstacle collisions, which P1's
+   dropout-specific gain (fewer timeouts) cannot address — SNN v2 has no timeouts. This is the
+   R4 premise: plasticity must be tested on shifts the training did not anticipate.
+
+![P2 pilot](../../archive/P2_snn_v2/p2_pilot_sensor_0.2_pilot.gif)
+*Figure 5.2 — P2 pilot: success over the block and relative weight change. [src:
+archive/P2_snn_v2/README.md]*
+
+## 5.4 P3 (R4 phase 1): unanticipated shifts on SNN v2
+
+### 5.4.1 Design
+
+[src: archive/P3_adaptation/README.md §1]
+
+* Arms: Frozen, e-prop, R-STDP, **ThreshAdapt** (per-neuron homeostatic threshold adaptation
+  of both ALIF hidden layers, the M14 rule: each neuron's threshold is pushed so that its slow
+  firing rate returns to its clean-data rate; weights are never written) [src:
+  archive/M14_new_arms/README.md §A].
+* **E1, repeated trap map:** 20 trap layouts (6 cul-de-sacs, 5 end-gap detours, 5 sliding
+  doors, 2 zigzags, 2 V funnels) × 3 nets = 60 units; the same trap every episode, start jitter
+  and door phase vary. Frozen SNN v2 screened at 12–46 % per layout; the MPC teacher solves
+  98.3 % of 400 episodes, so every trap is solvable [src: archive/R4_shifts/README.md TL;DR
+  item 3].
+* **E2/E3:** `steer_bias` 0.7 rad/s, `cmd_latency` 25 steps (1 s), `lidar_yaw` 30°, onset 3 s;
+  3 nets × 40 seeds = 120 units per shift, random maps. Severities chosen on screening seeds so
+  frozen SNN v2 sits at 20–60 % [src: archive/R4_shifts/README.md TL;DR item 2].
+* No-shift pair (Frozen vs ThreshAdapt), 60 units.
+* Total **75,600 episodes**, including 10,800 for calibration.
+* **Pre-registered criteria** (R4 §5, unchanged): E1 — an arm *learns* iff DiD vs Frozen > 0
+  with Holm p < 0.05 **and** GEE slope interaction > 0. E2/E3 — an arm *adapts* iff Δ vs Frozen
+  > 0 (Holm p < 0.05) **and** Δ vs DR-frozen ≥ 0 (the second half is pending, §5.5).
+
+### 5.4.2 Learning-rate calibration (pre-registration step)
+
+The selection rule was written into `eta_choice.json` before any screening episode, and its
+sha256 was taken before the main runs and still matched at the end [src:
+archive/P3_adaptation/README.md §2]. Screening used 12 trap layouts not in E1 and no-shift seeds
+50000–50003. Stage A dropped any η whose no-shift success fell more than 10 pts below Frozen and
+picked the highest trap-task success among the rest.
+
+* e-prop: input η 0.077, readout η 0.0027 (the P1-matched η cost −17.5 pts with no shift and was
+  excluded).
+* R-STDP: η 0.005 (P1's 0.05 cost −43.9 pts with no shift).
+* ThreshAdapt: η 2⁻¹⁰ (the M14 default 2⁻⁸ cost −10.3 pts). **This value is at the edge of the
+  grid**, and per protocol the grid was not extended after seeing the results.
+* Even on screening, no synaptic η beat Frozen on the trap task.
+
+### 5.4.3 E1 — repeated trap map
+
+60 units × 4 arms × 30 episodes = 7,200 episodes; MDE 7.7 pts.
+
+| arm | success [95 % CI] | Δ vs Frozen [95 % CI] | Holm p | DiD vs Frozen [95 % CI] | DiD Holm p | GEE slope interaction | verdict |
+|---|---|---|---|---|---|---|---|
+| Frozen | 28.3 % [23.7, 33.1] | — | — | — | — | — | — |
+| e-prop | 30.4 % [25.2, 35.8] | +2.1 [+0.2, +4.1] | 0.095 | −0.5 [−5.2, +4.0] | 1.00 | −0.00, p 1.00 | does not learn |
+| R-STDP | 32.2 % [27.0, 37.6] | +3.8 [−0.1, +7.4] | 0.095 | +0.3 [−5.7, +6.5] | 1.00 | +0.00, p 0.99 | does not learn |
+| **ThreshAdapt** | **48.2 %** [39.7, 56.8] | **+19.9 [+12.4, +27.6]** | **< 1e-4** | +7.5 [−0.0, +15.3] | 0.16 | +0.46 [+0.04, +0.87], p 0.03 | **does not meet "learns"**; large Δ |
+
+*Table 5.4 — E1 [src: archive/P3_adaptation/README.md §3; criteria_e1.md].*
+
+* ThreshAdapt − Frozen per net: +23.3, +22.8, +13.5.
+* Failure composition, Frozen → ThreshAdapt: timeouts 26.5 % → **4.2 %**; static collisions
+  29.9 % → 31.9 %; dynamic 13.3 % → 14.2 %. ThreshAdapt breaks the oscillation at walls and
+  end gaps that otherwise runs to the 60 s timeout.
+* By layout: large gains on U cul-de-sacs (e.g. layout 114 +72), end gaps 121/120/17
+  (+48/+46/+35) and V 134 (+38); about zero or negative on all 5 sliding doors (−7 … +6), the
+  zigzags, end gaps 75/79 and V 132 — exactly the traps whose failure is a dynamic collision or a
+  static collision in a narrow passage.
+
+[src: archive/P3_adaptation/README.md §3]
+
+![E1 replay](../../archive/P3_adaptation/gif_e1_ep1_vs_ep30_31003_net2.gif)
+*Figure 5.3 — E1 layout 114, net 2: Frozen (0/30) vs ThreshAdapt (29/30), episode 1 vs 30.
+**One of the best units, not a typical one.** [src: archive/P3_adaptation/README.md, figure
+caption]*
+
+### 5.4.4 E2/E3 — body and sensor shifts
+
+120 units × 4 arms × 30 episodes per shift; MDE 2.3–2.5 pts.
+
+| shift | Frozen | e-prop Δ [95 % CI] | R-STDP Δ | ThreshAdapt Δ | DiD (any arm) |
+|---|---|---|---|---|---|
+| E2a steer_bias 0.7 rad/s | 47.0 % | −0.1 [−1.2, +1.0], ≡ | **−4.3 [−5.9, −2.9]**, Holm p < 1e-4 | **−25.8 [−27.5, −24.2]**, Holm p < 1e-4 | all n.s. (−3.6 … +0.7) |
+| E2c cmd_latency 1 s | 49.4 % | +0.6 [−0.6, +1.8], ≡ | +0.2 [−1.4, +1.8], ≡ | **+3.5 [+1.9, +5.2]**, Holm p 1e-4 (TOST p 0.04: < 5 pts) | all n.s. (−1.4 … −0.5) |
+| E3a lidar_yaw 30° | 53.6 % | +1.0 [−0.1, +2.1], ≡ | +1.5 [−0.0, +3.0], ≡ | +0.4 [−1.1, +1.9], ≡ | all n.s. |
+
+*Table 5.5 — E2/E3 [src: archive/P3_adaptation/README.md §4].*
+
+* **cmd_latency, ThreshAdapt:** positive on all 3 nets (+5.1, +3.2, +2.3). It meets the first
+  half of the "adapts" criterion; the DR half and the % of ceiling are pending.
+* **steer_bias, ThreshAdapt:** static collisions 26 % → 50 %, present from the first episode,
+  consistent across nets (−22, −32, −24). A suggested mechanism (the permanent rotation raises
+  event-driven layer-1 activity, the rule raises thresholds, the net becomes less responsive to
+  near obstacles) is a **hypothesis not tested here**.
+* **No cross-episode learning** in any arm × shift (all DiD CIs include 0).
+
+[src: archive/P3_adaptation/README.md §4]
+
+![P3 learning curves](../../archive/P3_adaptation/learning_curves_p3.gif)
+*Figure 5.4 — P3 learning curves, all experiments. [src: archive/P3_adaptation/README.md]*
+
+### 5.4.5 Mechanism controls and the no-shift pair
+
+The cmd_latency per-episode reset and the no-shift pair were **pre-registered**; the
+neuron-shuffle control everywhere and both controls on E1 are **exploratory** (chosen after the
+main results, `followup.json`) [src: archive/P3_adaptation/README.md §5, §7].
+
+| | E1 Δ vs Frozen | E1 timeouts | cmd_latency Δ vs Frozen |
+|---|---|---|---|
+| ThreshAdapt (full) | +19.9 [+12.2, +27.8] | 4.2 % | +3.5 [+1.9, +5.2] |
+| ThreshAdapt, per-episode reset | +7.0 [+2.2, +12.2] (full − reset **+12.9 [+6.4, +19.9]**, p 4e-4) | 4.9 % (static coll. 44.7 %) | +4.2 [+2.9, +5.7] (full − reset −0.7 [−2.2, +0.8]) |
+| ThreshAdapt, neuron-shuffled shifts | +2.9 [−0.1, +6.0] (full − shuffle **+17.0 [+9.6, +24.6]**) | 22.9 % | +0.9 [−0.4, +2.2], ≡ (full − shuffle +2.6 [+1.1, +4.2], p 0.001) |
+
+*Table 5.6 — Mechanism controls [src: archive/P3_adaptation/README.md §5]. The E1 CI of the full
+arm here, [+12.2, +27.8], differs in the last digit from Table 5.4's [+12.4, +27.6] (different
+bootstrap draw order); the primary E1 numbers are those of `criteria_e1.md` [src: same §7].*
+
+**No-shift pair** (60 units): Frozen 80.4 %, ThreshAdapt 81.9 %, Δ +1.5 [−0.2, +3.1],
+**equivalent** (TOST p 1e-4). On the same 60 units the cmd_latency gain is +4.5, so shift minus
+no shift = **+3.0 [+0.3, +5.7]**, p 0.036 [src: archive/P3_adaptation/README.md §5].
+
+What this establishes [src: same]:
+
+1. **Not perturbation.** Shifts of the same size on the wrong neurons give (almost) nothing, and
+   the E1 timeouts stay at 23 %. The gain needs the neuron-specific homeostatic mapping — the
+   threshold analogue of P1's TD-shuffle control.
+2. **E1 is a memory effect, but a fast one** (exploratory). Episode 0 is identical for the full
+   and the reset arm (equal steps in 60/60 units), so the full arm's extra +12.9 pts comes from
+   thresholds carried over from earlier episodes on the same map. The carried state reaches
+   ~90 % of its plateau within the first episode (mean |Δθ| of layer 1: 0.026 after episode 0,
+   0.030 by episode 4). The pre-registered last-10 vs first-10 DiD is therefore a correct null
+   for *slow learning* but not a null for *adaptation*.
+3. **The cmd_latency gain is within-episode, neuron-specific, shift-specific and small**
+   (< 5 pts by TOST).
+
+### 5.4.6 Mechanism × shift matrix (vs Frozen; DR-frozen pending)
+
+| mechanism ↓ / shift → | E1 repeated trap | E2a steer bias | E2c cmd latency | E3a mount yaw | P2 pilot: dropout 0.20 |
+|---|---|---|---|---|---|
+| e-prop (synaptic, TD) | +2.1 n.s.; no learning | −0.1 ≡ | +0.6 ≡ | +1.0 ≡ | −0.4 ≡ (P1 η) / −14.4 (matched η) |
+| R-STDP (synaptic, TD) | +3.8 n.s.; no learning | **−4.3** | +0.2 ≡ | +1.5 ≡ | — |
+| ThreshAdapt (homeostatic) | **+19.9**; "learns" criterion not met | **−25.8** | **+3.5** | +0.4 ≡ | — |
+| DR-frozen / offline retrain | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | — |
+
+*Table 5.7 — [src: archive/P3_adaptation/README.md §6].*
+
+**Against H1′.** H1′ predicted that synaptic plasticity would fix the trap and homeostasis would
+fix the calibration shifts. The data show the opposite on both counts: on SNN v2, at learning
+rates that do not damage the net, TD-driven synaptic plasticity neither learns the trap nor
+compensates any shift (e-prop ≡ frozen in 4/4 settings; R-STDP mildly harmful under steer bias),
+while threshold adaptation is the only mechanism with effects, and its sign depends on the shift
+[src: archive/P3_adaptation/README.md §6]. **H1′ is not supported as stated.** Any positive claim
+about threshold adaptation must be shift-specific and must be reported together with the
+steer-bias harm.
+
+### 5.4.7 Caveats
+
+[src: archive/P3_adaptation/README.md §7; archive/R4_shifts/README.md §5]
+
+* **The DR-frozen and ceiling arms are missing**, so no E2/E3 result can yet be called "adapts"
+  in the R4 sense.
+* **E1 walls are out of distribution.** Walls are chains of discs, a geometry absent from
+  training (isolated discs). Part of the ThreshAdapt E1 gain may be "adapt to unfamiliar input
+  statistics" rather than "learn the trap". The per-layout pattern (U and end gaps yes, doors
+  no) and the stall → progress failure shift fit that reading.
+* The ThreshAdapt η is at the edge of its grid.
+* E1 has MDE 7.7 pts; a slow-learning DiD of a few points could be missed. ThreshAdapt's
+  DiD (+7.5, Holm p 0.16) is borderline.
+* E2/E3 frozen success on evaluation seeds (47–54 %) is above the screen (43–47 %) — regression
+  to the mean; the paired design is unaffected.
+
+## 5.5 Closing R4 phase 1: DR-frozen and offline-retrain ceilings — `TODO(W1)`
+
+> **`TODO(W1)` — placeholder. Results are being produced on 28–29 Nov 2026 (weekend Track B,
+> archive `archive/P4_dr_ceiling/`, not yet created). Do not fill from memory; copy from that
+> archive once verified.**
+
+### 5.5.1 What will go here
+
+1. **DR-frozen SNN v2** (3 training seeds), same recipe as SNN v2 but with the shift class
+   randomised during training/DAgger (steer_bias, cmd_latency, lidar_yaw over 0 → 1.2× the
+   chosen severity, random sign/onset), a fraction of trap/wall layouts disjoint from
+   `E1_LAYOUTS` and from the 12 η-screening layouts, the original fault mix and clean episodes.
+   The DR distribution is to be written down before training [src:
+   WEEKEND_PROMPT_2026-11-28.md §6 Track B]. A table of the DR distribution goes here.
+2. **Offline-retrain ceilings**: per shift, SNN v2 fine-tuned with that fixed shift (warm-start
+   documented); for traps, a net fine-tuned on disjoint trap layouts, or the MPC's 98.3 % as the
+   reference if fine-tuning is ill-posed (with the reason) [src: same].
+3. **Evaluation on the identical P3 units** (`scripts/p3_runner.py`, additive experiment
+   entries; the hash-locked `eta_choice.json` is not modified), plus a DR no-shift pair.
+4. **Pre-registered verdicts** (R4 §5): for each arm × shift, "adapts" iff Δ vs Frozen > 0
+   (Holm) **and** Δ vs DR-frozen ≥ 0; % of ceiling recovered = (arm − frozen) / (ceiling −
+   frozen), with bootstrap CI.
+5. **Answer to the E1 out-of-distribution caveat**: does a DR-frozen net that has seen wall
+   layouts erase the ThreshAdapt E1 gain?
+6. *(Exploratory, if time)* ThreshAdapt on top of DR-frozen (E1, cmd_latency).
+
+### 5.5.2 Table skeleton (to be filled)
+
+| shift | Frozen | DR-frozen | ceiling | ThreshAdapt | ThreshAdapt − DR-frozen [95 % CI] | % of ceiling [95 % CI] | "adapts"? |
+|---|---|---|---|---|---|---|---|
+| E1 trap | 28.3 % | `TODO(W1)` | `TODO(W1)` | 48.2 % | `TODO(W1)` | `TODO(W1)` | n/a (E1 uses "learns") |
+| E2a steer_bias | 47.0 % | `TODO(W1)` | `TODO(W1)` | 21.2 % | `TODO(W1)` | `TODO(W1)` | no (Δ vs Frozen < 0) |
+| E2c cmd_latency | 49.4 % | `TODO(W1)` | `TODO(W1)` | 52.9 % | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
+| E3a lidar_yaw | 53.6 % | `TODO(W1)` | `TODO(W1)` | 54.0 % | `TODO(W1)` | `TODO(W1)` | no (≡ Frozen) |
+
+(Frozen and ThreshAdapt unit means recomputed from `archive/P3_adaptation/episodes_*.csv`:
+E1 28.33 / 48.22 %, steer_bias 47.03 / 21.19 %, cmd_latency 49.36 / 52.89 %, lidar_yaw
+53.61 / 54.03 %.)
+
+### 5.5.3 Making threshold adaptation safe (S4′) — `TODO(W1)`
+
+> **`TODO(W1)`** — weekend Track C, archive `archive/S4_homeostatic_gate/` (not yet created).
+> A homeostatic gate that freezes or reverses threshold drift when a local signal indicates
+> harm, pre-registered before evaluation, tuned on screening data only. Success criterion:
+> keeps the E1 and cmd_latency gains and removes the steer_bias loss (TOST vs Frozen there).
+> Also the adaptive-threshold sigma-delta encoder arm (R5 link, Chapter 6 §6.6) on lidar_yaw and
+> sensor bias [src: WEEKEND_PROMPT_2026-11-28.md §6 Track C; archive/R4_experiment_design/README.md §3].
+
+## 5.6 Interpretation in the light of the literature
+
+*(Draft paragraphs; citations limited to works in `docs/references/`.)*
+
+**Why a scalar-TD synaptic rule finds little to do on a strong network.** Frémaux & Gerstner
+(2016) show that a scalar third factor carries no per-synapse direction and that its variance
+grows with the number of plastic synapses [src: docs/references/sota_review_2026-11.md §3]. P1
+nevertheless found a real, credit-dependent e-prop gain — but on weak networks, where
+timeouts under a blanked sector of the scan left a clear, learnable gap. On SNN v2 the same rule,
+correctly derived, produces input-layer updates three orders of magnitude smaller (§5.3), and
+at learning rates that do not damage the network it is equivalent to frozen. The P1 → P2
+contrast is itself a result: **the benefit of online synaptic plasticity depends on how much
+the base network leaves unsolved**, and a strong fault-aware network leaves little that a scalar
+TD signal can find.
+
+**Adaptation through neuron state, not weights.** The only mechanism with effects on SNN v2
+adapts per-neuron thresholds, not synapses. This is consistent with work showing that
+ALIF/spike-frequency-adaptation networks adapt through their state (Subramoney et al. 2024),
+with threshold-modulation test-time adaptation for SNNs (Zhao et al. 2025), and with the
+earlier ALIF-vs-LIF result (+10.0 pts, p = 0.051) [src: docs/references/sota_review_2026-11.md
+§2; archive/M4b_extras/README.md]. Its shift-dependent sign is the cautionary half: homeostasis
+restores a reference firing rate whether or not that is the right thing to do, which is exactly
+what hurt under steer bias.
+
+**What the literature says works.** Every 2024–2026 online-adaptation success found in the R1
+review used a meta-learned rule (FireFly-P; Hebbian Attractor Networks on a Go1; Najarro & Risi
+2020), a vector learning signal (Synaptic Motor Adaptation), or in-context adaptation [src:
+archive/R1_thesis_review/README.md §0, §4]. Hand-designed R-STDP and e-prop are therefore the
+motivating baselines for the meta-learned rule of H1 (Chapter 11), not the end of the story.
+
+**Plastic networks and stability.** Loss of plasticity (Dohare et al. 2024) and the
+destabilisation of plastic locomotion controllers past their training horizon (Schmidgall &
+Hays 2021) frame the harmful arms (matched-η e-prop on SNN v2, R-STDP on the gait in Chapter 7)
+[src: docs/references/sota_review_2026-11.md §3].
+
+## 5.7 Summary
+
+| study | network | shift | what the powered data say | source |
+|---|---|---|---|---|
+| P1 | old ALIF ×3 | dropout 0.20 | e-prop +10.1 [+8.4, +11.9]; credit-dependent; ⅔ within-episode; fault- and fault-type-specific. R-STDP ≡ frozen. | archive/P1_powered_retest/README.md |
+| P1 | old ALIF ×3 | sensor bias 3.0 | e-prop −2.8 ≡; R-STDP −0.2 ≡ | same |
+| M11 | DR (held-out dropout) ×3 | dropout 0.20 | +2.0 [−0.1, +4.1], ≡, inconsistent across nets | archive/M11_dr_alif/README.md |
+| P2 pilot | SNN v2 ×3 | dropout 0.20 | e-prop −0.4 ≡ (P1 η); −14.4 (matched η) | archive/P2_snn_v2/README.md §6 |
+| P3 | SNN v2 ×3 | E1, steer bias, latency, yaw | synaptic rules never learn or adapt; ThreshAdapt +19.9 (E1), +3.5 (latency), ≡ (yaw), −25.8 (steer bias) | archive/P3_adaptation/README.md |
+| P4 | SNN v2 | same | `TODO(W1)` DR-frozen + ceilings | archive/P4_dr_ceiling/ (pending) |

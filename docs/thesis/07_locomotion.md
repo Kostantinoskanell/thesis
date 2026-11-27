@@ -1,0 +1,233 @@
+# Chapter 7 — A spiking locomotion policy for the Go2
+
+> Status: **draft (results prose)**. Numbers copied from the cited archives and rechecked
+> against their tables on 2026-11-27. **Every L-track result below is from one training seed per
+> configuration**, except the T = 1 carry replicate in L8 (§7.5); this is flagged at every claim.
+> L-A arm selection used the same 17-episode test that reports the results, so L-A numbers are
+> optimistic. Pending work (seeds 1–2, held-out walk test, PPO fine-tune) is `TODO(W1)`; on the
+> weekend PC it is blocked because Isaac Lab is not installed (EULA) [src:
+> archive/W1_weekend_2026-11-28/README.md].
+
+## 7.1 Question (HL)
+
+Can the walking policy itself be spiking, and is it then cheaper than the MLP it replaces?
+R4 sharpened this into the L-A hypothesis: a rhythm prior (CPG) plus a spiking residual policy
+makes the walker (i) sparse enough to beat the int8 MLP on compute energy at T ≥ 2, and (ii) not
+worse in mechanical cost of transport. Pre-registered L-A criteria: **walks 5/5 commands,
+compute energy < int8 MLP at T ≥ 2, CoT ≤ 0.18** [src: archive/R4_experiment_design/README.md §2,
+§5].
+
+The L-track runs closed loop in Isaac Lab / PhysX; MuJoCo is used only for kinematic replay
+videos of the recorded trajectories (the Isaac RTX renderer does not start on the WSL machine)
+[src: archive/L8_temporal_shrink/README.md §1].
+
+## 7.2 Direct PPO of a spiking actor fails — and why that was hidden
+
+A PopSAN actor (population-coded input, LIF hidden layers, population decoder; Tang et al.
+2020) with an MLP critic was trained with PPO in Isaac Lab (L3). It plateaued at reward ≈ 8
+against the MLP's 36.25 [src: ROADMAP.md rows L1, L3]. For a while this was read as a capacity
+ceiling. Rendering a rollout showed otherwise: the base collapsed from 0.40 m to ≈ 0.11 m within
+≈ 0.5 s and stayed there, mean |vx| ≈ 0.02 m/s, 0.49 m travelled in 20 s — a **belly-flop local
+optimum** that collected alive/orientation reward without walking [src:
+archive/L4_gait_check/README.md "Finding"; docs/references/sota_decisions.md D12/D13 correction].
+Anti-crouch shaping raised the base to 0.24 m, after which the policy found a second stationary
+optimum (standing still), even with 4× velocity reward and more entropy [src:
+archive/L4_gait_check/README.md "RESOLUTION"].
+
+![belly-flop](../../archive/L4_gait_check/walk_crouch.gif)
+*Figure 7.1 — The "reward ≈ 8" policy, replayed: it does not walk. [src:
+archive/L4_gait_check/walk_crouch.gif]*
+
+This is consistent with the literature: direct PPO of a spiking quadruped actor has been done
+(Jiang et al. 2023, A1) with multi-stage temporal shrinking and auxiliary losses over ~1.5M
+iterations, and teacher-guided spiking RL is mainstream (ES-Parkour 2025; Van den Berghe et al.
+NeurIPS 2025, who report that early crashes prevent membrane warm-up) [src:
+docs/references/sota_review_2026-11.md §4]. We claim no novelty for a spiking Go2 walker per se.
+
+## 7.3 Distillation + DAgger walks
+
+Behaviour cloning of the walking MLP teacher (128k pairs) produced a walking spiking policy;
+DAgger under held forward commands (153.6k student-state / teacher-label pairs) made it robust to
+sustained commands. After two teacher fixes driven by watching the videos — a taller stance
+(base-height reward, target 0.30 m) and a `feet_slide` penalty of −0.1 against a dragging rear
+leg — the final dense walker (T = 8) ran 3/3 × 1000 steps with 0 falls, base height 0.338 m,
+vx 0.523 (err 0.041) [src: archive/L4_gait_check/README.md "RESOLUTION", "UPRIGHT FIX",
+"DRAGGING REAR LEG FIX"]. A first `feet_slide` weight of −1.0 froze the gait entirely (path
+0.61 m in 20 s), an example of over-strong shaping [src: same].
+
+*Erratum:* the L4/L5 "path ≈ 19–20.5 m" figures are double-counted (the trajectory dump includes
+a ≈ 10 m jump back to the spawn point); the true distance is ≈ 10.5 m per 20 s episode. Walking
+verdicts are unaffected [src: archive/L8_temporal_shrink/README.md TL;DR; archive/L5_energy/README.md erratum].
+
+![spiking walker](../../archive/L4_gait_check/dagger_walk_forward_v3.gif)
+*Figure 7.2 — Final DAgger-distilled spiking walker (T = 8). [src: archive/L4_gait_check/]*
+
+## 7.4 Plasticity on the gait destabilises it
+
+On the walking DAgger-distilled policy, under low friction (0.06) and a sustained vx = 0.3
+command, the frozen walker had 0/6 falls (return ≈ 7.6). R-STDP (TD third factor, elastic
+anchor) made it worse in every setting tried: at η = 0.01 readout-only, falls at episode lengths
+73 and 852; at the gentlest η = 0.003 with anchor 0.02, episodes 1–2 held and episodes 3–6 all
+collapsed (length 85) [src: archive/L4_gait_check/rstdp_terrain_result.md]. This is a
+small-n result (6 episodes per setting), reported as a qualitative negative.
+
+*Note on a number in circulation:* the repository front page quotes "fall rate rises 25 % → 53 %"
+for R-STDP on the gait. That figure comes from the first L4 cut (D13) on the **non-walking**
+PPO policy, which D13 itself later marks as ill-posed and uninformative [src:
+docs/references/sota_decisions.md D13; README.md "L — locomotion layer"]. The thesis should cite
+the walking-substrate result above, not the 25 → 53 % figure.
+
+## 7.5 Energy and temporal shrinking (L5, L8)
+
+**L5 (arithmetic-only, fp32, 45 nm).** The dense distilled walker fired at 62.7 % and cost
+328.9 nJ vs 186.1 nJ for the MLP (0.57×, costlier). A firing-rate penalty plus T = 5 reached
+178.1 nJ (1.04× cheaper) on the first teacher and 181.0 nJ (1.03×) on the final v3 teacher; T = 4
+broke walking [src: archive/L5_energy/README.md].
+
+**L8 (temporal shrinking with and without carried membrane state).** Same data and recipe, only
+T and the carry flag change; one training seed per configuration plus a seed-1 replicate of the
+T = 1 carry walkers [src: archive/L8_temporal_shrink/README.md].
+
+* On the forward test (held vx = 0.5, 3 × 20 s), reset walkers walk down to T = 2, and carry
+  walkers down to T = 1 (0/3 falls, 0.356 m, vx 0.532). T = 1 with reset falls 2/3.
+* On a 5-command test (fwd 0.5, fwd 1.0, diagonal, arc, backward), only the T = 8 reset walker
+  matches the MLP (0/5 falls). With carry, T = 3 and T = 2 pass all five; T = 1 + carry falls in
+  1–2 of 5. **The robust floor is T = 2–3 with carry.**
+* Energy flips with the accounting (Chapter 8): under v1 (fp32 arithmetic only) T = 1 + carry is
+  4.0× cheaper than the MLP; under v2 (int8, weights in SRAM) every dense walker at T ≥ 2 is
+  3–12× more expensive than the int8 MLP. Only the sparse T = 1 + carry walker (λ = 0.1 on hidden
+  and encoder firing) crosses break-even: **79.2 nJ vs 127.4 nJ for the int8 MLP (1.61×)**, and
+  1.50× vs a 1-bit QNN twin; the seed-1 replicate gives 79.4 nJ (1.60×). Its command-set
+  robustness differs by seed (1/5 vs 0/5 falls): **the energy claim replicates; the robustness
+  claim at T = 1 does not**.
+* Robot level: every walking spiking gait draws more joint power than the MLP (13.2–18.2 W vs
+  11.8 W; mechanical CoT 0.18–0.22 vs 0.15).
+
+[src: archive/L8_temporal_shrink/README.md TL;DR, §3, §4, §4b, §5]
+
+![energy and quality vs T](../../archive/L8_temporal_shrink/energy_quality_vs_T.gif)
+*Figure 7.3 — L8: compute energy and walking quality vs T. [src: archive/L8_temporal_shrink/]*
+
+## 7.6 L-A: CPG + spiking residual walker (one seed)
+
+### 7.6.1 Design
+
+[src: archive/LA_cpg_residual/README.md §2]
+
+* **CPG prior:** a master phase and four trot-locked leg oscillators; each joint's nominal target
+  is a K = 3 Fourier series in its leg phase with coefficients linear in command features (588
+  coefficients), fitted by least squares to the MLP teacher's gait (230k samples). The rhythm
+  explains **65 %** of the teacher's action variance. Sensory phase feedback (Kuramoto-type,
+  k_fb = 4 rad/s) entrains the oscillator to the measured gait phase. CPG cost: 2.16 nJ per step.
+* **Residual policy:** the L8 recipe (PopSAN, 3 × 128 LIF, carried state), 50 inputs (48-d
+  proprioception + sin/cos φ), 17 outputs (12 residual joint targets, frequency modulation, 4
+  per-leg amplitudes). Firing penalty λ.
+* **Controls:** MLP + CPG (separates "CPG" from "spiking") and **no-CPG on the same data** (the
+  unchanged L8 recipe trained on the same teacher-labelled states; separates "CPG" from "more /
+  broader data").
+* **Walk test:** batched, 17 episodes per policy (fwd 0.5 × 5; fwd 1.0, diagonal, arc, back
+  −0.4 × 3 each); "walks 5/5" = every replicate of every command survives. Energy: L8's
+  E1-v2 accounting (int8 weights, weights in SRAM, neuron state in registers), CPG cost included;
+  int8 MLP teacher = 127.4 nJ.
+
+### 7.6.2 Results
+
+| policy | T | cmds | falls | fwd CoT (batched) | E (nJ) | int8-MLP / policy |
+|---|---|---|---|---|---|---|
+| MLP teacher | – | 5/5 | 0/17 | 0.169 | 127.4 | 1.00× |
+| MLP + CPG, feedback | – | 5/5 | 0/17 | 0.200 | 133.5 | 0.95× |
+| **CPG + SNN, fb, λ 0.3** | 3 | **5/5** | **0/17** | 0.211 | **152.9** | **0.83×** |
+| CPG + SNN, fb, λ 0.3 | 2 | 3/5 | 3/17 | 0.220 | 115.1 | 1.11× |
+| no CPG, same data, λ 0.3 | 3 | 5/5 | 0/17 | 0.240 | 112.0 | 1.14× |
+| **no CPG, same data, λ 0.3** | 2 | **5/5** | **0/17** | 0.274 | **80.0** | **1.59×** |
+| L8 t2_carry (reference) | 2 | 4/5 | 2/17 | 0.206 | 450.1 | 0.28× |
+
+*Table 7.1 — Selected rows of the final batched walk test [src: archive/LA_cpg_residual/README.md
+§4.1; results_table.md].*
+
+| | MLP | CPG + SNN T3 λ0.3 | CPG + SNN T2 λ0.3 | no-CPG T2 λ0.3 |
+|---|---|---|---|---|
+| L8 single-env forward test: CoT | **0.154** | **0.179** | 0.186 | 0.236 |
+| batched fwd 0.5, 5 replicates: CoT | 0.169 / 0.186 (anchor) | 0.211 | 0.220 | 0.274 |
+| action jitter (batched) | 0.162 | 0.206 | 0.229 | 0.266 |
+
+*Table 7.2 — Cost of transport and jitter [src: archive/LA_cpg_residual/README.md TL;DR].*
+
+**Verdict against the pre-registered criteria — no arm meets all three** [src:
+archive/LA_cpg_residual/README.md TL;DR]:
+
+| criterion | CPG + SNN T3 λ0.3 | CPG + SNN T2 λ0.3 | no-CPG T2 λ0.3 (control) |
+|---|---|---|---|
+| walks 5/5 (all 17 episodes) | yes | no (3 falls) | yes |
+| energy < int8 MLP at T ≥ 2 | no (152.9 nJ) | yes (115.1) | yes (80.0) |
+| CoT ≤ 0.18 | borderline (0.179 single-env; 0.211 batched) | no | no |
+
+**HL(i), energy: not supported for the CPG.** The no-CPG control on the same data reaches
+80.0 nJ (1.59× cheaper than the int8 MLP) with 0/17 falls; the energy win comes from the broader
+DAgger data plus the strong λ = 0.3 sparsity penalty, not from the rhythm prior. At matched λ
+the CPG version costs more, because its 500-wide encoder and 170 outputs (vs 480 and 120) fire
+constantly on the phase inputs (λ = 0.3, T = 3: 31.5k vs 24.1k SynOps). Offline, CPG and no-CPG
+students reproduce the teacher's joint targets equally well (MSE 0.061 vs 0.060); the residual
+(35 % of the variance) is the part that demands precision, so the prior does not lower the
+precision demand that forces dense firing [src: archive/LA_cpg_residual/README.md TL;DR, §4.3].
+
+**HL(ii), CoT: partly supported.** At matched sparsity the rhythm prior lowers jitter and CoT
+(single-env 0.179–0.186 vs 0.219–0.236), but no spiking walker reaches the MLP's 0.154; there is
+an energy ↔ CoT trade-off between the two best spiking walkers (153 nJ / CoT 0.179 vs 80 nJ /
+CoT 0.236 single-env) [src: archive/LA_cpg_residual/README.md §5].
+
+**What the CPG did buy:** a low-dimensional per-leg handle (amplitudes α_l, frequency df) at no
+robustness cost with an MLP residual — the handle L-B weak-leg adaptation needs. Sensory phase
+feedback was necessary: it cut falls from 5/17 to 1/17 for the same network [src:
+archive/LA_cpg_residual/README.md TL;DR, §4.2].
+
+![L-A energy vs CoT](../../archive/LA_cpg_residual/fig_energy_cot.png)
+*Figure 7.4 — Compute energy vs CoT and falls. [src: archive/LA_cpg_residual/]*
+
+![forward walk](../../archive/LA_cpg_residual/walk_fwd_0.gif)
+*Figure 7.5 — Forward 0.5 m/s: MLP teacher | CPG + SNN T3 λ0.3 | CPG + SNN T2 λ0.3 (MuJoCo
+kinematic replay). All stand at 0.33–0.36 m and step with all four legs. [src:
+archive/LA_cpg_residual/README.md §4.4]*
+
+### 7.6.3 Caveats (copied in substance from the archive)
+
+[src: archive/LA_cpg_residual/README.md §5 item 4; WEEKEND_PROMPT_2026-11-28.md §3]
+
+* **One training seed per arm.** Differences of 0–3 falls out of 17 are probably within
+  seed-to-seed noise.
+* **Arms were selected on the same 17-episode test** that reports them → optimistic.
+* Single-env CoT numbers are one episode each; flat ground; Play task (no noise or pushes) at test.
+* Energy is analytical; int8 deployment was not closed-loop verified.
+* DAgger rounds were collected with CPG students in the loop, which favours the CPG arms (so the
+  no-CPG control's win is, if anything, conservative).
+
+## 7.7 Robot-level perspective
+
+The controller's compute energy (≤ 1.6 µJ per step × 50 Hz ≈ 0.08 mW) is about five orders of
+magnitude below the motor power, and the jitter-induced extra joint power (~2–5 W) is ~10⁵× the
+compute saving (~50 nJ × 50 Hz ≈ 2.5 µW) [src: archive/L8_temporal_shrink/README.md §5 item 4;
+archive/LA_cpg_residual/README.md §5 item 2]. On a Go2, compute energy is a chip argument, not a
+battery-life argument; a spiking walker must not raise CoT. Every nJ number in this chapter
+should therefore be read next to its CoT.
+
+## 7.8 Pending — `TODO(W1)`
+
+> **`TODO(W1)` — weekend Track E (blocked on the weekend PC: no Isaac Lab, EULA). Do not fill
+> from memory.**
+
+1. Seeds 1–2 for the four λ = 0.3 L-A arms (CPG T3/T2, no-CPG T3/T2) and a **held-out** walk
+   test (new seeds/commands) to remove the selection bias. Table 7.1 gets mean ± SD over seeds.
+2. L7-style PPO fine-tune (decaying BC/DAgger loss, asymmetric privileged critic) of the no-CPG
+   T2 λ0.3 walker to lower CoT toward ≤ 0.18 while keeping compute energy below the int8 MLP,
+   verified by video (upright ≈ 0.30–0.35 m, all legs step, tracks the command).
+3. L-B weak-leg adaptation via the CPG's per-leg handles (backlog).
+
+## 7.9 Summary
+
+| step | result | claim strength | source |
+|---|---|---|---|
+| direct spiking PPO | belly-flop, then stand-still optima | robust negative (several variants), rendered | archive/L4_gait_check/README.md |
+| distillation + DAgger | walks (3/3 × 1000 steps, 0.338 m) | single seed | archive/L4_gait_check/README.md |
+| R-STDP on the gait | destabilises (episodes collapse) | qualitative, small n | archive/L4_gait_check/rstdp_terrain_result.md |
+| L8 temporal shrink | T = 2–3 with carry robust; sparse T = 1 carry 79.2 nJ (1.61×) | energy replicated (2 seeds); robustness not | archive/L8_temporal_shrink/README.md |
+| L-A CPG residual | HL not supported; no-CPG control 80.0 nJ (1.59×), CoT 0.236 | single seed, test-set selection | archive/LA_cpg_residual/README.md |

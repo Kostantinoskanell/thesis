@@ -51,3 +51,29 @@ Newest entries at the bottom.
   output, relaunched with `--out archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv`
   (own subdirectory → own `weightlog/`). Verified: pilot files unmodified, new logs in `grid_t1/`.
 * Lesson (already in §8 of the plan, repeated by me): give every run its own output directory.
+
+### 2026-11-27 17:42 — Track C launched; Track A read-out prepared
+* Track C (homeostatic gate S4′ + adaptive-threshold sigma-delta encoder) → subagent,
+  `archive/S4_homeostatic_gate/`; literature + steer_bias mechanism diagnosis + implementation +
+  screening first on ≤ 2 CPU; pairs against Track B's PC-2 Frozen/ThreshAdapt re-runs (B told to
+  run them early, in a stable path).
+* New `scripts/da_grid_analysis.py` (additive): the pre-registered D-A read-out — e-prop dev vs
+  **matched** Frozen dev (Holm), gain retained with paired-bootstrap ratio CI, device cost,
+  anchor check, ideal-gain replication of P1 on PC 2, `fig_retention.png` + `retention.gif`.
+  Tested on partial data (in scratch, not in the live run directory).
+* Track A stage 1 ETA ≈ 4.2 h (log: `grid_t1/run_grid_t1_a.log`).
+
+### 2026-11-27 17:45 — Track G done (thesis skeleton) + 3 errata applied
+* `docs/thesis/`: 13 files, ~22.4k words; chapters 04–08 drafted from the archives with
+  `[src: …]` tags on every number; `TODO(W1)` slots for DR/ceilings, S4′, D-A grid, FPGA.
+  The agent recomputed P1/P2/P3/D-A-pilot unit means from the CSVs (all match). Its list of 13
+  cross-archive inconsistencies is in `docs/thesis/README.md`.
+* Verified myself and fixed (errata, dated in place):
+  1. root `README.md`: "R-STDP on the gait: fall rate 25 % → 53 %" came from D13's run on the
+     non-walking PPO policy (D13 itself marks it ill-posed) → replaced by the valid L4 result
+     (frozen 0/6 falls, R-STDP progressively collapses).
+  2. root `README.md`: locomotion energy 1.04× → final v3 walker is 181.0 nJ = **1.03×**.
+  3. `archive/P3_adaptation/README.md` §3: "e-prop and R-STDP leave the failure mix unchanged" —
+     recomputed from `episodes_e1.csv`: R-STDP timeouts 20.3 % vs Frozen 26.5 % → corrected.
+* Not changed (noted for the student): `archive/M6_energy/README.md` also quotes 1.04×; the D-A
+  README still shows the superseded interim pilot table above the final one.
