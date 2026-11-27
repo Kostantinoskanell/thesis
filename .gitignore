@@ -43,3 +43,6 @@ competition/**/*.bbl
 competition/**/*.blg
 competition/**/*.run.xml
 competition/**/*.bcf
+
+# S4 diagnosis traces (12 MB, regenerate with scripts/s4_diagnose.py)
+archive/S4_homeostatic_gate/diagnosis/*.npz

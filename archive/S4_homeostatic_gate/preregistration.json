@@ -1,0 +1,76 @@
+{
+ "status": "PRE-REGISTERED 2026-11-27 before any gate or adaptive-encoder screening episode and before any evaluation episode. sha256 of this file in preregistration.sha256. The gate DESIGN was motivated post hoc by P3 (steer_bias -25.8) and by the S4 diagnosis on screening units (diagnosis/diagnosis.md); the screening rule, the evaluation units and the success criteria below are fixed now.",
+ "eta_threshadapt": 0.0009765625,
+ "eta_source": "archive/P3_adaptation/eta_choice.json chosen_params.ThreshAdapt (unchanged; other M14 defaults unchanged)",
+ "gate": {
+  "arm": "ThreshAdapt gated SNNv2",
+  "class": "nmc.controllers.snn_v2.ThreshAdaptGatedSNNv2",
+  "signal": "efference copy: s <- s + beta (u - s), u = +1 left / -1 right / 0 forward or brake, reset to 0 at episode start; c = gain * clip((|s| - lo) / (hi - lo), 0, 1); m = 1 - c gates eta*z; dth <- dth * (1 - rev * c) (reverse)",
+  "fixed": {"gate_gain": 1.0, "gate_beta": 0.015625, "gate_rev": 0.03125},
+  "screen_variants": {
+   "G@lo0.3": {"gate_lo": 0.3, "gate_hi": 0.5},
+   "G@lo0.2": {"gate_lo": 0.2, "gate_hi": 0.4}
+  },
+  "identity_check": "gate_gain 0 -> bit-identical to ThreshAdapt SNNv2 (checked: bitcheck/)"
+ },
+ "screening_gate": {
+  "units": {
+   "scr_trap": "P3 eta-screening trap layouts (12 layouts not in E1_LAYOUTS: ids 12,119,122,128 net 0; 118,80,39,82 net 1; 123,124,55,102 net 2), unit seeds 60000-60011, fixed layout",
+   "scr_none": "3 nets x seeds 50000-50003, no shift",
+   "scr_steer": "3 nets x seeds 50004-50007, steer_bias 0.7 rad/s, onset 3 s",
+   "scr_lat": "3 nets x seeds 50004-50007, cmd_latency 25, onset 3 s"
+  },
+  "episodes_per_unit": 15,
+  "arms": ["Frozen SNNv2", "ThreshAdapt SNNv2", "ThreshAdapt gated SNNv2@lo0.3", "ThreshAdapt gated SNNv2@lo0.2"],
+  "rule": [
+   "Exclude a variant whose scr_none success is more than 5 pts below Frozen (pooled over the 12 units).",
+   "Among the rest, keep variants whose scr_steer success is >= Frozen - 5 pts ('loss removed on screening').",
+   "Among those, pick the variant with the highest mean of (scr_trap delta vs Frozen, scr_lat delta vs Frozen). Exact ties -> lo 0.3 (less gating).",
+   "If no variant removes the steer loss, pick the one with the highest scr_steer success and FLAG it ('screening did not remove the loss'); the evaluation still runs.",
+   "No other parameter is tuned; the grid is not extended after seeing screening results."
+  ]
+ },
+ "evaluation_gate": {
+  "units": {
+   "e1": "P3 e1: 20 E1_LAYOUTS x 3 nets, unit seed 31000 + layout index, fixed layout (60 units)",
+   "steer_bias": "3 nets x seeds 8000-8039, 0.7 rad/s, onset 3 s (120 units)",
+   "cmd_latency": "3 nets x seeds 8000-8039, 25 steps, onset 3 s (120 units)",
+   "lidar_yaw": "3 nets x seeds 8000-8039, 30 deg, onset 3 s (120 units)",
+   "none": "3 nets x seeds 8000-8019 (60 units)"
+  },
+  "episodes_per_unit": 30,
+  "pairing": "Frozen SNNv2 and ThreshAdapt SNNv2 rows re-run on PC 2 (Track B: archive/P4_dr_ceiling/ref_pc2/, verified by re-running 2 of its units here and requiring 30/30 identical episodes each; else own re-run into archive/S4_homeostatic_gate/). Never paired with PC-1 rows.",
+  "statistic": "per-unit success over 30 episodes; paired t on unit means, bootstrap 95% CI (10k), Wilcoxon reported; TOST margin +-5 pts (two one-sided t tests, p = max); Holm within the superiority family {C1, C2}",
+  "success_criteria_all_required": {
+   "C1": "E1: delta(gated - Frozen) > 0, Holm p < 0.05",
+   "C2": "cmd_latency: delta(gated - Frozen) > 0, Holm p < 0.05",
+   "C3": "steer_bias: gated equivalent to Frozen, TOST +-5 pts p < 0.05",
+   "C4": "none: gated equivalent to Frozen, TOST +-5 pts p < 0.05"
+  },
+  "secondary_reported_not_criteria": ["lidar_yaw delta and TOST vs Frozen", "delta(gated - ThreshAdapt) per shift", "fraction of the ThreshAdapt gain retained on E1 and cmd_latency", "gate duty cycle (mean m, fraction closed) per shift", "failure composition", "per net"]
+ },
+ "encoder_arm": {
+  "arm": "Frozen ASD SNNv2",
+  "class": "nmc.controllers.snn_v2.FrozenSNNv2ASD (nmc.encoding.adaptive_sd.AdaptiveSDEncoder)",
+  "fixed": {"lam_theta": 0.0625, "theta_max_mult": 4.0},
+  "reference": "Frozen ASD SNNv2@a1 (a = 1: bit-identical to Frozen SNNv2, checked; logs events per decision)",
+  "screen_variants": {"ASD@a8": {"a": 1.0905077326652577}, "ASD@a4": {"a": 1.189207115002721}},
+  "screening": {
+   "units": {"scr_yaw": "3 nets x seeds 50004-50007, lidar_yaw 30 deg, onset 3 s", "scr_none": "3 nets x seeds 50000-50003"},
+   "episodes_per_unit": 15,
+   "rule": ["Exclude a variant whose scr_none success is more than 5 pts below the a = 1 reference.", "Pick the highest scr_yaw success; exact ties -> smaller a."]
+  },
+  "evaluation": {
+   "lidar_yaw": "3 nets x seeds 8000-8039, 30 deg, onset 3 s (120 units x 30 eps)",
+   "sensor_bias": "3 nets x seeds 8000-8019, 3.0 m (P1 severity, top of the trained range 0.5-3.0), onset 3 s (60 units x 30 eps)",
+   "trained_faults": "T2 protocol: one sampled fault per seed (nmc.envs.faults.sample_fault, p_none 0.2), seeds 30000-30149 x 3 nets, one episode each (450 paired episodes)",
+   "range_noise_secondary": "3 nets x seeds 8000-8019, range_noise 1.0 m, onset 3 s (60 units) -- only if CPU allows (D27 suggestion)"
+  },
+  "criteria": {
+   "helps": "delta(ASD - a1) > 0 with Holm p < 0.05 across {lidar_yaw, sensor_bias, trained_faults}",
+   "no_harm": "TOST +-5 pts vs a1, p < 0.05",
+   "events": "input events per decision, ASD / a1 ratio with bootstrap CI over units (on the units where both are logged)",
+   "pre_stated_expectation": "approximately equal to frozen on lidar_yaw and constant sensor bias (R6/D27): a delta encoder already cancels a static offset and a per-ray threshold cannot undo a rotation; the expected benefit is fewer input events"
+  }
+ }
+}

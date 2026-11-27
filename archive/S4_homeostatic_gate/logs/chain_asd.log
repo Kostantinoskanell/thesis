@@ -1,0 +1,406 @@
+Frozen SNNv2 trap net0 seed31000: 20/30 reached -> archive/S4_homeostatic_gate/bitcheck/verify_trackB_frozen_e1_n0_s31000.json
+ThreshAdapt SNNv2 trap net1 seed31005: 20/30 reached -> archive/S4_homeostatic_gate/bitcheck/verify_trackB_ta_e1_n1_s31005.json
+Frozen SNNv2 e1 net0 seed31000: 30/30 identical to Track B ref_pc2 rows (30 rows)
+ThreshAdapt SNNv2 e1 net1 seed31005: 30/30 identical to Track B ref_pc2 rows (30 rows)
+asd_sensor_bias: 60 units x 2 arms, 0 tasks done, 120 to run
+asd_lidar_yaw: 120 units x 1 arms, 0 tasks done, 120 to run
+asd_range_noise: 60 units x 2 arms, 0 tasks done, 120 to run
+  [1/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8000: 0.77 (0.4 min)  elapsed 0.4 min, eta 131 min
+  [2/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8000: 0.83 (0.5 min)  elapsed 0.5 min, eta 97 min
+  [3/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8000: 0.80 (0.4 min)  elapsed 0.8 min, eta 92 min
+  [4/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8000: 0.63 (0.5 min)  elapsed 1.1 min, eta 97 min
+  [5/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8000: 0.73 (0.4 min)  elapsed 1.2 min, eta 86 min
+  [6/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8000: 0.67 (0.4 min)  elapsed 1.5 min, eta 91 min
+  [7/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8001: 0.60 (0.5 min)  elapsed 1.7 min, eta 87 min
+  [8/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8001: 0.60 (0.5 min)  elapsed 2.0 min, eta 89 min
+  [9/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8001: 0.63 (0.4 min)  elapsed 2.1 min, eta 83 min
+  [10/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8001: 0.67 (0.3 min)  elapsed 2.3 min, eta 81 min
+  [11/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8001: 0.67 (0.3 min)  elapsed 2.4 min, eta 77 min
+  [12/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8002: 0.53 (0.3 min)  elapsed 2.8 min, eta 80 min
+  [13/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8001: 0.60 (0.5 min)  elapsed 2.8 min, eta 75 min
+  [14/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8002: 0.47 (0.3 min)  elapsed 3.1 min, eta 76 min
+  [15/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8002: 0.47 (0.4 min)  elapsed 3.1 min, eta 72 min
+  [16/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8002: 0.57 (0.3 min)  elapsed 3.4 min, eta 74 min
+  [17/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8002: 0.50 (0.5 min)  elapsed 3.6 min, eta 72 min
+  [18/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8002: 0.50 (0.3 min)  elapsed 3.8 min, eta 72 min
+  [19/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8003: 0.67 (0.5 min)  elapsed 4.1 min, eta 73 min
+  [20/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8003: 0.63 (0.4 min)  elapsed 4.2 min, eta 71 min
+  [21/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8003: 0.70 (0.3 min)  elapsed 4.5 min, eta 73 min
+  [22/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8003: 0.67 (0.5 min)  elapsed 4.6 min, eta 70 min
+  [23/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8003: 0.63 (0.4 min)  elapsed 4.9 min, eta 71 min
+  [24/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8003: 0.67 (0.4 min)  elapsed 4.9 min, eta 69 min
+  [25/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8004: 0.77 (0.5 min)  elapsed 5.3 min, eta 72 min
+  [26/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8004: 0.60 (0.5 min)  elapsed 5.4 min, eta 69 min
+  [27/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8004: 0.70 (0.4 min)  elapsed 5.7 min, eta 71 min
+  [28/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8004: 0.67 (0.4 min)  elapsed 5.8 min, eta 69 min
+  [29/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8004: 0.70 (0.3 min)  elapsed 6.0 min, eta 69 min
+  [30/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8004: 0.70 (0.4 min)  elapsed 6.2 min, eta 68 min
+  [31/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8005: 0.70 (0.5 min)  elapsed 6.5 min, eta 69 min
+  [32/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8005: 0.57 (0.4 min)  elapsed 6.7 min, eta 68 min
+  [33/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8005: 0.67 (0.4 min)  elapsed 6.8 min, eta 68 min
+  [34/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8005: 0.63 (0.5 min)  elapsed 7.2 min, eta 69 min
+  [35/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8005: 0.70 (0.6 min)  elapsed 7.4 min, eta 69 min
+  [36/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8005: 0.60 (0.4 min)  elapsed 7.6 min, eta 68 min
+  [37/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8006: 0.63 (0.4 min)  elapsed 7.8 min, eta 68 min
+  [38/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8006: 0.53 (0.2 min)  elapsed 7.8 min, eta 66 min
+  [39/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8006: 0.67 (0.3 min)  elapsed 8.2 min, eta 67 min
+  [40/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8006: 0.70 (0.4 min)  elapsed 8.2 min, eta 66 min
+  [41/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8006: 0.70 (0.4 min)  elapsed 8.6 min, eta 67 min
+  [42/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8006: 0.70 (0.4 min)  elapsed 8.6 min, eta 65 min
+  [43/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8007: 0.63 (0.2 min)  elapsed 8.8 min, eta 65 min
+  [44/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8007: 0.67 (0.4 min)  elapsed 9.0 min, eta 65 min
+  [45/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8007: 0.70 (0.4 min)  elapsed 9.2 min, eta 64 min
+  [46/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8007: 0.57 (0.4 min)  elapsed 9.4 min, eta 64 min
+  [47/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8007: 0.60 (0.4 min)  elapsed 9.6 min, eta 64 min
+  [48/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8007: 0.73 (0.4 min)  elapsed 9.8 min, eta 64 min
+  [49/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8008: 0.67 (0.3 min)  elapsed 9.9 min, eta 63 min
+  [50/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8008: 0.63 (0.4 min)  elapsed 10.2 min, eta 63 min
+  [51/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8008: 0.67 (0.3 min)  elapsed 10.2 min, eta 62 min
+  [52/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8008: 0.50 (0.4 min)  elapsed 10.6 min, eta 63 min
+  [53/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8008: 0.70 (0.4 min)  elapsed 10.7 min, eta 62 min
+  [54/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8009: 0.63 (0.3 min)  elapsed 11.0 min, eta 62 min
+  [55/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8008: 0.63 (0.4 min)  elapsed 11.0 min, eta 61 min
+  [56/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8009: 0.63 (0.3 min)  elapsed 11.2 min, eta 61 min
+  [57/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8009: 0.57 (0.4 min)  elapsed 11.4 min, eta 61 min
+  [58/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8009: 0.63 (0.4 min)  elapsed 11.7 min, eta 61 min
+  [59/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8009: 0.67 (0.4 min)  elapsed 11.9 min, eta 61 min
+  [60/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8009: 0.63 (0.5 min)  elapsed 12.2 min, eta 61 min
+  [61/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8010: 0.50 (0.4 min)  elapsed 12.3 min, eta 60 min
+  [62/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8010: 0.53 (0.4 min)  elapsed 12.6 min, eta 61 min
+  [63/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8010: 0.53 (0.4 min)  elapsed 12.7 min, eta 60 min
+  [64/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8010: 0.50 (0.4 min)  elapsed 13.0 min, eta 60 min
+  [65/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8010: 0.60 (0.4 min)  elapsed 13.1 min, eta 60 min
+  [66/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8010: 0.60 (0.4 min)  elapsed 13.4 min, eta 60 min
+  [67/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8011: 0.57 (0.3 min)  elapsed 13.4 min, eta 59 min
+  [68/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8011: 0.70 (0.5 min)  elapsed 13.8 min, eta 59 min
+  [69/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8011: 0.53 (0.4 min)  elapsed 13.8 min, eta 58 min
+  [70/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8011: 0.63 (0.3 min)  elapsed 14.1 min, eta 59 min
+  [71/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8011: 0.67 (0.4 min)  elapsed 14.2 min, eta 58 min
+  [72/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8011: 0.67 (0.3 min)  elapsed 14.4 min, eta 58 min
+  [73/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8012: 0.73 (0.3 min)  elapsed 14.8 min, eta 58 min
+  [74/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8012: 0.70 (0.5 min)  elapsed 14.8 min, eta 57 min
+  [75/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8012: 0.70 (0.5 min)  elapsed 15.2 min, eta 58 min
+  [76/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8012: 0.60 (0.5 min)  elapsed 15.3 min, eta 57 min
+  [77/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8012: 0.70 (0.4 min)  elapsed 15.7 min, eta 58 min
+  [78/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8012: 0.70 (0.4 min)  elapsed 15.7 min, eta 57 min
+  [79/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8013: 0.80 (0.4 min)  elapsed 16.0 min, eta 57 min
+  [80/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8013: 0.83 (0.5 min)  elapsed 16.2 min, eta 57 min
+  [81/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8013: 0.83 (0.4 min)  elapsed 16.4 min, eta 57 min
+  [82/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8013: 0.77 (0.3 min)  elapsed 16.5 min, eta 56 min
+  [83/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8013: 0.80 (0.5 min)  elapsed 16.9 min, eta 57 min
+  [84/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8013: 0.83 (0.5 min)  elapsed 16.9 min, eta 56 min
+  [85/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8014: 0.70 (0.4 min)  elapsed 17.4 min, eta 56 min
+  [86/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8014: 0.63 (0.5 min)  elapsed 17.4 min, eta 56 min
+  [87/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8014: 0.70 (0.3 min)  elapsed 17.7 min, eta 56 min
+  [88/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8014: 0.77 (0.6 min)  elapsed 18.0 min, eta 56 min
+  [89/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8014: 0.70 (0.4 min)  elapsed 18.1 min, eta 55 min
+  [90/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8014: 0.80 (0.4 min)  elapsed 18.4 min, eta 55 min
+  [91/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8015: 0.77 (0.5 min)  elapsed 18.6 min, eta 55 min
+  [92/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8015: 0.83 (0.5 min)  elapsed 18.9 min, eta 55 min
+  [93/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8015: 0.73 (0.3 min)  elapsed 18.9 min, eta 54 min
+  [94/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8015: 0.83 (0.5 min)  elapsed 19.4 min, eta 55 min
+  [95/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8015: 0.73 (0.5 min)  elapsed 19.5 min, eta 54 min
+  [96/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8015: 0.70 (0.5 min)  elapsed 19.9 min, eta 55 min
+  [97/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8016: 0.73 (0.5 min)  elapsed 19.9 min, eta 54 min
+  [98/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8016: 0.63 (0.4 min)  elapsed 20.2 min, eta 54 min
+  [99/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8016: 0.57 (0.5 min)  elapsed 20.4 min, eta 54 min
+  [100/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8016: 0.63 (0.4 min)  elapsed 20.6 min, eta 54 min
+  [101/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8016: 0.63 (0.4 min)  elapsed 20.9 min, eta 53 min
+  [102/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8016: 0.67 (0.3 min)  elapsed 20.9 min, eta 53 min
+  [103/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8017: 0.73 (0.4 min)  elapsed 21.3 min, eta 53 min
+  [104/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8017: 0.70 (0.5 min)  elapsed 21.4 min, eta 53 min
+  [105/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8017: 0.70 (0.4 min)  elapsed 21.7 min, eta 53 min
+  [106/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8017: 0.73 (0.5 min)  elapsed 21.9 min, eta 52 min
+  [107/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8017: 0.67 (0.4 min)  elapsed 22.1 min, eta 52 min
+  [108/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8017: 0.67 (0.4 min)  elapsed 22.3 min, eta 52 min
+  [109/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8018: 0.60 (0.4 min)  elapsed 22.4 min, eta 52 min
+  [110/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8018: 0.60 (0.3 min)  elapsed 22.6 min, eta 51 min
+  [111/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8018: 0.63 (0.4 min)  elapsed 22.9 min, eta 51 min
+  [112/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8018: 0.60 (0.3 min)  elapsed 22.9 min, eta 51 min
+  [113/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8018: 0.57 (0.3 min)  elapsed 23.2 min, eta 51 min
+  [114/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8018: 0.63 (0.4 min)  elapsed 23.3 min, eta 50 min
+  [115/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net0 seed8019: 0.60 (0.2 min)  elapsed 23.4 min, eta 50 min
+  [116/360] asd_sensor_bias | Frozen ASD SNNv2 net0 seed8019: 0.60 (0.3 min)  elapsed 23.6 min, eta 50 min
+  [117/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net1 seed8019: 0.60 (0.5 min)  elapsed 23.9 min, eta 50 min
+  [118/360] asd_sensor_bias | Frozen ASD SNNv2 net1 seed8019: 0.67 (0.5 min)  elapsed 24.0 min, eta 49 min
+  [119/360] asd_sensor_bias | Frozen ASD SNNv2@a1 net2 seed8019: 0.67 (0.4 min)  elapsed 24.3 min, eta 49 min
+  [120/360] asd_sensor_bias | Frozen ASD SNNv2 net2 seed8019: 0.67 (0.5 min)  elapsed 24.5 min, eta 49 min
+  [121/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8000: 0.53 (0.5 min)  elapsed 24.8 min, eta 49 min
+  [122/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8000: 0.50 (0.3 min)  elapsed 24.8 min, eta 48 min
+  [123/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8001: 0.60 (0.4 min)  elapsed 25.2 min, eta 49 min
+  [124/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8000: 0.53 (0.4 min)  elapsed 25.2 min, eta 48 min
+  [125/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8001: 0.43 (0.3 min)  elapsed 25.6 min, eta 48 min
+  [126/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8001: 0.53 (0.5 min)  elapsed 25.7 min, eta 48 min
+  [127/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8002: 0.37 (0.3 min)  elapsed 26.0 min, eta 48 min
+  [128/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8002: 0.33 (0.5 min)  elapsed 26.0 min, eta 47 min
+  [129/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8003: 0.67 (0.3 min)  elapsed 26.3 min, eta 47 min
+  [130/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8002: 0.40 (0.4 min)  elapsed 26.5 min, eta 47 min
+  [131/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8003: 0.73 (0.5 min)  elapsed 26.8 min, eta 47 min
+  [132/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8003: 0.63 (0.4 min)  elapsed 26.9 min, eta 46 min
+  [133/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8004: 0.77 (0.4 min)  elapsed 27.2 min, eta 46 min
+  [134/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8004: 0.63 (0.4 min)  elapsed 27.3 min, eta 46 min
+  [135/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8004: 0.70 (0.3 min)  elapsed 27.5 min, eta 46 min
+  [136/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8005: 0.50 (0.5 min)  elapsed 27.8 min, eta 46 min
+  [137/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8005: 0.57 (0.4 min)  elapsed 27.9 min, eta 45 min
+  [138/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8005: 0.47 (0.5 min)  elapsed 28.3 min, eta 45 min
+  [139/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8006: 0.67 (0.6 min)  elapsed 28.4 min, eta 45 min
+  [140/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8006: 0.73 (0.3 min)  elapsed 28.6 min, eta 45 min
+  [141/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8006: 0.63 (0.5 min)  elapsed 28.9 min, eta 45 min
+  [142/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8007: 0.53 (0.4 min)  elapsed 29.0 min, eta 44 min
+  [143/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8007: 0.53 (0.3 min)  elapsed 29.3 min, eta 44 min
+  [144/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8007: 0.50 (0.5 min)  elapsed 29.4 min, eta 44 min
+  [145/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8008: 0.57 (0.5 min)  elapsed 29.8 min, eta 44 min
+  [146/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8008: 0.53 (0.5 min)  elapsed 30.0 min, eta 44 min
+  [147/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8008: 0.50 (0.4 min)  elapsed 30.2 min, eta 44 min
+  [148/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8009: 0.47 (0.5 min)  elapsed 30.5 min, eta 44 min
+  [149/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8009: 0.53 (0.3 min)  elapsed 30.5 min, eta 43 min
+  [150/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8009: 0.33 (0.3 min)  elapsed 30.8 min, eta 43 min
+  [151/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8010: 0.53 (0.5 min)  elapsed 31.0 min, eta 43 min
+  [152/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8010: 0.47 (0.3 min)  elapsed 31.1 min, eta 43 min
+  [153/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8010: 0.47 (0.4 min)  elapsed 31.4 min, eta 42 min
+  [154/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8011: 0.37 (0.4 min)  elapsed 31.5 min, eta 42 min
+  [155/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8011: 0.47 (0.3 min)  elapsed 31.7 min, eta 42 min
+  [156/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8011: 0.50 (0.3 min)  elapsed 31.8 min, eta 42 min
+  [157/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8012: 0.73 (0.3 min)  elapsed 31.9 min, eta 41 min
+  [158/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8012: 0.53 (0.4 min)  elapsed 32.2 min, eta 41 min
+  [159/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8012: 0.57 (0.3 min)  elapsed 32.3 min, eta 41 min
+  [160/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8013: 0.73 (0.3 min)  elapsed 32.5 min, eta 41 min
+  [161/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8013: 0.77 (0.5 min)  elapsed 32.7 min, eta 40 min
+  [162/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8013: 0.77 (0.3 min)  elapsed 32.8 min, eta 40 min
+  [163/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8014: 0.70 (0.3 min)  elapsed 33.1 min, eta 40 min
+  [164/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8014: 0.77 (0.5 min)  elapsed 33.3 min, eta 40 min
+  [165/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8014: 0.67 (0.5 min)  elapsed 33.7 min, eta 40 min
+  [166/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8015: 0.73 (0.5 min)  elapsed 33.7 min, eta 39 min
+  [167/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8015: 0.63 (0.5 min)  elapsed 34.1 min, eta 39 min
+  [168/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8015: 0.57 (0.5 min)  elapsed 34.2 min, eta 39 min
+  [169/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8016: 0.53 (0.5 min)  elapsed 34.6 min, eta 39 min
+  [170/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8016: 0.47 (0.5 min)  elapsed 34.8 min, eta 39 min
+  [171/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8017: 0.50 (0.4 min)  elapsed 35.2 min, eta 39 min
+  [172/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8016: 0.63 (0.5 min)  elapsed 35.2 min, eta 38 min
+  [173/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8017: 0.53 (0.3 min)  elapsed 35.4 min, eta 38 min
+  [174/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8017: 0.50 (0.3 min)  elapsed 35.5 min, eta 38 min
+  [175/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8018: 0.50 (0.4 min)  elapsed 35.9 min, eta 38 min
+  [176/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8018: 0.67 (0.5 min)  elapsed 36.0 min, eta 38 min
+  [177/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8018: 0.73 (0.3 min)  elapsed 36.2 min, eta 37 min
+  [178/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8019: 0.47 (0.3 min)  elapsed 36.3 min, eta 37 min
+  [179/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8019: 0.53 (0.3 min)  elapsed 36.6 min, eta 37 min
+  [180/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8019: 0.57 (0.4 min)  elapsed 36.7 min, eta 37 min
+  [181/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8020: 0.47 (0.4 min)  elapsed 36.9 min, eta 37 min
+  [182/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8020: 0.53 (0.5 min)  elapsed 37.2 min, eta 36 min
+  [183/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8020: 0.57 (0.5 min)  elapsed 37.4 min, eta 36 min
+  [184/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8021: 0.53 (0.3 min)  elapsed 37.5 min, eta 36 min
+  [185/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8021: 0.33 (0.4 min)  elapsed 37.8 min, eta 36 min
+  [186/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8021: 0.43 (0.4 min)  elapsed 37.9 min, eta 35 min
+  [187/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8022: 0.50 (0.3 min)  elapsed 38.1 min, eta 35 min
+  [188/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8022: 0.43 (0.3 min)  elapsed 38.2 min, eta 35 min
+  [189/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8022: 0.43 (0.2 min)  elapsed 38.3 min, eta 35 min
+  [190/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8023: 0.43 (0.5 min)  elapsed 38.6 min, eta 35 min
+  [191/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8023: 0.47 (0.4 min)  elapsed 38.8 min, eta 34 min
+  [192/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8023: 0.40 (0.4 min)  elapsed 39.0 min, eta 34 min
+  [193/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8024: 0.60 (0.3 min)  elapsed 39.0 min, eta 34 min
+  [194/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8024: 0.67 (0.3 min)  elapsed 39.3 min, eta 34 min
+  [195/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8024: 0.53 (0.5 min)  elapsed 39.5 min, eta 33 min
+  [196/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8025: 0.60 (0.4 min)  elapsed 39.7 min, eta 33 min
+  [197/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8025: 0.73 (0.5 min)  elapsed 40.0 min, eta 33 min
+  [198/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8025: 0.67 (0.5 min)  elapsed 40.2 min, eta 33 min
+  [199/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8026: 0.53 (0.4 min)  elapsed 40.3 min, eta 33 min
+  [200/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8026: 0.40 (0.4 min)  elapsed 40.7 min, eta 33 min
+  [201/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8026: 0.43 (0.4 min)  elapsed 40.7 min, eta 32 min
+  [202/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8027: 0.57 (0.3 min)  elapsed 41.0 min, eta 32 min
+  [203/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8027: 0.57 (0.4 min)  elapsed 41.1 min, eta 32 min
+  [204/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8027: 0.57 (0.4 min)  elapsed 41.4 min, eta 32 min
+  [205/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8028: 0.43 (0.4 min)  elapsed 41.5 min, eta 31 min
+  [206/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8028: 0.53 (0.5 min)  elapsed 41.9 min, eta 31 min
+  [207/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8028: 0.53 (0.5 min)  elapsed 42.0 min, eta 31 min
+  [208/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8029: 0.60 (0.3 min)  elapsed 42.2 min, eta 31 min
+  [209/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8029: 0.57 (0.3 min)  elapsed 42.5 min, eta 31 min
+  [210/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8029: 0.67 (0.5 min)  elapsed 42.5 min, eta 30 min
+  [211/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8030: 0.67 (0.4 min)  elapsed 42.9 min, eta 30 min
+  [212/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8030: 0.70 (0.6 min)  elapsed 43.1 min, eta 30 min
+  [213/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8030: 0.70 (0.5 min)  elapsed 43.4 min, eta 30 min
+  [214/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8031: 0.47 (0.3 min)  elapsed 43.4 min, eta 30 min
+  [215/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8031: 0.53 (0.4 min)  elapsed 43.8 min, eta 30 min
+  [216/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8031: 0.60 (0.5 min)  elapsed 43.9 min, eta 29 min
+  [217/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8032: 0.30 (0.4 min)  elapsed 44.2 min, eta 29 min
+  [218/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8032: 0.50 (0.5 min)  elapsed 44.4 min, eta 29 min
+  [219/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8032: 0.40 (0.3 min)  elapsed 44.5 min, eta 29 min
+  [220/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8033: 0.40 (0.4 min)  elapsed 44.9 min, eta 29 min
+  [221/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8033: 0.50 (0.5 min)  elapsed 44.9 min, eta 28 min
+  [222/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8033: 0.60 (0.5 min)  elapsed 45.4 min, eta 28 min
+  [223/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8034: 0.53 (0.5 min)  elapsed 45.4 min, eta 28 min
+  [224/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8034: 0.60 (0.5 min)  elapsed 45.9 min, eta 28 min
+  [225/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8034: 0.60 (0.6 min)  elapsed 46.0 min, eta 28 min
+  [226/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8035: 0.60 (0.3 min)  elapsed 46.2 min, eta 27 min
+  [227/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8035: 0.43 (0.3 min)  elapsed 46.3 min, eta 27 min
+  [228/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8035: 0.53 (0.4 min)  elapsed 46.6 min, eta 27 min
+  [229/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8036: 0.60 (0.3 min)  elapsed 46.7 min, eta 27 min
+  [230/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8036: 0.53 (0.2 min)  elapsed 46.9 min, eta 27 min
+  [231/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8036: 0.63 (0.4 min)  elapsed 47.0 min, eta 26 min
+  [232/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8037: 0.47 (0.4 min)  elapsed 47.4 min, eta 26 min
+  [233/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8037: 0.50 (0.6 min)  elapsed 47.5 min, eta 26 min
+  [234/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8038: 0.43 (0.4 min)  elapsed 47.9 min, eta 26 min
+  [235/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8037: 0.53 (0.5 min)  elapsed 47.9 min, eta 25 min
+  [236/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8038: 0.50 (0.3 min)  elapsed 48.2 min, eta 25 min
+  [237/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8038: 0.43 (0.4 min)  elapsed 48.3 min, eta 25 min
+  [238/360] asd_lidar_yaw | Frozen ASD SNNv2 net0 seed8039: 0.77 (0.3 min)  elapsed 48.5 min, eta 25 min
+  [239/360] asd_lidar_yaw | Frozen ASD SNNv2 net1 seed8039: 0.77 (0.4 min)  elapsed 48.7 min, eta 25 min
+  [240/360] asd_lidar_yaw | Frozen ASD SNNv2 net2 seed8039: 0.70 (0.4 min)  elapsed 49.0 min, eta 24 min
+  [241/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8000: 0.87 (0.5 min)  elapsed 49.3 min, eta 24 min
+  [242/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8000: 0.87 (0.5 min)  elapsed 49.4 min, eta 24 min
+  [243/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8000: 0.77 (0.5 min)  elapsed 49.7 min, eta 24 min
+  [244/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8000: 0.73 (0.5 min)  elapsed 49.9 min, eta 24 min
+  [245/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8000: 0.73 (0.3 min)  elapsed 50.0 min, eta 23 min
+  [246/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8000: 0.80 (0.4 min)  elapsed 50.4 min, eta 23 min
+  [247/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8001: 0.57 (0.4 min)  elapsed 50.5 min, eta 23 min
+  [248/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8001: 0.77 (0.4 min)  elapsed 50.8 min, eta 23 min
+  [249/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8001: 0.73 (0.5 min)  elapsed 50.9 min, eta 23 min
+  [250/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8001: 0.73 (0.4 min)  elapsed 51.3 min, eta 23 min
+  [251/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8001: 0.80 (0.6 min)  elapsed 51.4 min, eta 22 min
+  [252/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8001: 0.80 (0.4 min)  elapsed 51.7 min, eta 22 min
+  [253/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8002: 0.63 (0.3 min)  elapsed 51.7 min, eta 22 min
+  [254/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8002: 0.63 (0.3 min)  elapsed 52.1 min, eta 22 min
+  [255/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8002: 0.57 (0.4 min)  elapsed 52.1 min, eta 21 min
+  [256/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8002: 0.67 (0.3 min)  elapsed 52.4 min, eta 21 min
+  [257/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8002: 0.73 (0.5 min)  elapsed 52.6 min, eta 21 min
+  [258/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8002: 0.70 (0.3 min)  elapsed 52.7 min, eta 21 min
+  [259/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8003: 0.67 (0.3 min)  elapsed 52.9 min, eta 21 min
+  [260/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8003: 0.80 (0.5 min)  elapsed 53.1 min, eta 20 min
+  [261/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8003: 0.77 (0.3 min)  elapsed 53.2 min, eta 20 min
+  [262/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8003: 0.73 (0.4 min)  elapsed 53.5 min, eta 20 min
+  [263/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8003: 0.73 (0.5 min)  elapsed 53.7 min, eta 20 min
+  [264/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8003: 0.80 (0.6 min)  elapsed 54.1 min, eta 20 min
+  [265/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8004: 0.63 (0.5 min)  elapsed 54.2 min, eta 19 min
+  [266/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8004: 0.73 (0.4 min)  elapsed 54.6 min, eta 19 min
+  [267/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8004: 0.70 (0.5 min)  elapsed 54.6 min, eta 19 min
+  [268/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8004: 0.73 (0.4 min)  elapsed 55.0 min, eta 19 min
+  [269/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8004: 0.83 (0.4 min)  elapsed 55.0 min, eta 19 min
+  [270/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8005: 0.73 (0.4 min)  elapsed 55.4 min, eta 18 min
+  [271/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8004: 0.87 (0.5 min)  elapsed 55.5 min, eta 18 min
+  [272/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8005: 0.73 (0.3 min)  elapsed 55.7 min, eta 18 min
+  [273/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8005: 0.63 (0.4 min)  elapsed 56.0 min, eta 18 min
+  [274/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8005: 0.67 (0.3 min)  elapsed 56.0 min, eta 18 min
+  [275/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8005: 0.67 (0.3 min)  elapsed 56.3 min, eta 17 min
+  [276/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8005: 0.67 (0.4 min)  elapsed 56.4 min, eta 17 min
+  [277/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8006: 0.83 (0.3 min)  elapsed 56.6 min, eta 17 min
+  [278/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8006: 0.67 (0.4 min)  elapsed 56.7 min, eta 17 min
+  [279/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8006: 0.73 (0.3 min)  elapsed 56.9 min, eta 17 min
+  [280/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8006: 0.73 (0.2 min)  elapsed 57.1 min, eta 16 min
+  [281/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8006: 0.80 (0.5 min)  elapsed 57.2 min, eta 16 min
+  [282/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8006: 0.73 (0.2 min)  elapsed 57.4 min, eta 16 min
+  [283/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8007: 0.77 (0.3 min)  elapsed 57.5 min, eta 16 min
+  [284/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8007: 0.77 (0.2 min)  elapsed 57.6 min, eta 15 min
+  [285/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8007: 0.73 (0.3 min)  elapsed 57.8 min, eta 15 min
+  [286/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8007: 0.73 (0.4 min)  elapsed 58.0 min, eta 15 min
+  [287/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8007: 0.63 (0.2 min)  elapsed 58.0 min, eta 15 min
+  [288/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8008: 0.67 (0.3 min)  elapsed 58.3 min, eta 15 min
+  [289/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8007: 0.67 (0.5 min)  elapsed 58.5 min, eta 14 min
+  [290/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8008: 0.77 (0.4 min)  elapsed 58.7 min, eta 14 min
+  [291/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8008: 0.70 (0.3 min)  elapsed 58.8 min, eta 14 min
+  [292/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8008: 0.73 (0.3 min)  elapsed 58.9 min, eta 14 min
+  [293/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8008: 0.60 (0.3 min)  elapsed 59.1 min, eta 14 min
+  [294/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8008: 0.73 (0.3 min)  elapsed 59.2 min, eta 13 min
+  [295/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8009: 0.67 (0.3 min)  elapsed 59.5 min, eta 13 min
+  [296/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8009: 0.63 (0.4 min)  elapsed 59.6 min, eta 13 min
+  [297/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8009: 0.70 (0.3 min)  elapsed 59.7 min, eta 13 min
+  [298/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8009: 0.77 (0.2 min)  elapsed 59.8 min, eta 12 min
+  [299/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8009: 0.70 (0.2 min)  elapsed 59.9 min, eta 12 min
+  [300/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8009: 0.73 (0.2 min)  elapsed 60.0 min, eta 12 min
+  [301/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8010: 0.63 (0.2 min)  elapsed 60.1 min, eta 12 min
+  [302/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8010: 0.60 (0.2 min)  elapsed 60.4 min, eta 12 min
+  [303/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8010: 0.67 (0.5 min)  elapsed 60.5 min, eta 11 min
+  [304/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8010: 0.67 (0.2 min)  elapsed 60.6 min, eta 11 min
+  [305/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8010: 0.60 (0.4 min)  elapsed 60.8 min, eta 11 min
+  [306/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8010: 0.60 (0.4 min)  elapsed 61.0 min, eta 11 min
+  [307/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8011: 0.70 (0.3 min)  elapsed 61.1 min, eta 11 min
+  [308/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8011: 0.83 (0.3 min)  elapsed 61.4 min, eta 10 min
+  [309/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8011: 0.77 (0.5 min)  elapsed 61.6 min, eta 10 min
+  [310/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8011: 0.80 (0.3 min)  elapsed 61.6 min, eta 10 min
+  [311/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8011: 0.80 (0.3 min)  elapsed 61.9 min, eta 10 min
+  [312/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8011: 0.67 (0.3 min)  elapsed 62.0 min, eta 10 min
+  [313/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8012: 0.57 (0.4 min)  elapsed 62.3 min, eta 9 min
+  [314/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8012: 0.73 (0.5 min)  elapsed 62.4 min, eta 9 min
+  [315/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8012: 0.73 (0.3 min)  elapsed 62.6 min, eta 9 min
+  [316/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8012: 0.83 (0.4 min)  elapsed 62.8 min, eta 9 min
+  [317/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8012: 0.77 (0.4 min)  elapsed 63.0 min, eta 9 min
+  [318/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8012: 0.83 (0.4 min)  elapsed 63.2 min, eta 8 min
+  [319/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8013: 0.83 (0.4 min)  elapsed 63.4 min, eta 8 min
+  [320/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8013: 0.73 (0.4 min)  elapsed 63.5 min, eta 8 min
+  [321/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8013: 0.83 (0.3 min)  elapsed 63.7 min, eta 8 min
+  [322/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8013: 0.83 (0.3 min)  elapsed 63.9 min, eta 8 min
+  [323/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8013: 0.73 (0.3 min)  elapsed 64.0 min, eta 7 min
+  [324/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8013: 0.80 (0.4 min)  elapsed 64.2 min, eta 7 min
+  [325/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8014: 0.73 (0.4 min)  elapsed 64.4 min, eta 7 min
+  [326/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8014: 0.73 (0.3 min)  elapsed 64.5 min, eta 7 min
+  [327/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8014: 0.73 (0.4 min)  elapsed 64.8 min, eta 7 min
+  [328/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8014: 0.80 (0.4 min)  elapsed 64.9 min, eta 6 min
+  [329/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8014: 0.80 (0.5 min)  elapsed 65.3 min, eta 6 min
+  [330/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8014: 0.77 (0.5 min)  elapsed 65.4 min, eta 6 min
+  [331/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8015: 0.87 (0.3 min)  elapsed 65.7 min, eta 6 min
+  [332/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8015: 0.87 (0.5 min)  elapsed 65.8 min, eta 6 min
+  [333/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8015: 0.77 (0.4 min)  elapsed 66.1 min, eta 5 min
+  [334/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8015: 0.80 (0.4 min)  elapsed 66.2 min, eta 5 min
+  [335/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8015: 0.77 (0.4 min)  elapsed 66.5 min, eta 5 min
+  [336/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8015: 0.80 (0.4 min)  elapsed 66.6 min, eta 5 min
+  [337/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8016: 0.70 (0.5 min)  elapsed 66.9 min, eta 5 min
+  [338/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8016: 0.67 (0.4 min)  elapsed 67.0 min, eta 4 min
+  [339/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8016: 0.70 (0.4 min)  elapsed 67.3 min, eta 4 min
+  [340/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8016: 0.73 (0.4 min)  elapsed 67.4 min, eta 4 min
+  [341/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8016: 0.63 (0.3 min)  elapsed 67.6 min, eta 4 min
+  [342/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8016: 0.77 (0.4 min)  elapsed 67.9 min, eta 4 min
+  [343/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8017: 0.73 (0.5 min)  elapsed 68.1 min, eta 3 min
+  [344/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8017: 0.80 (0.3 min)  elapsed 68.2 min, eta 3 min
+  [345/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8017: 0.80 (0.3 min)  elapsed 68.4 min, eta 3 min
+  [346/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8017: 0.87 (0.5 min)  elapsed 68.7 min, eta 3 min
+  [347/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8017: 0.77 (0.5 min)  elapsed 68.9 min, eta 3 min
+  [348/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8017: 0.80 (0.3 min)  elapsed 69.1 min, eta 2 min
+  [349/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8018: 0.63 (0.4 min)  elapsed 69.3 min, eta 2 min
+  [350/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8018: 0.77 (0.5 min)  elapsed 69.6 min, eta 2 min
+  [351/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8018: 0.73 (0.4 min)  elapsed 69.7 min, eta 2 min
+  [352/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8018: 0.80 (0.5 min)  elapsed 70.1 min, eta 2 min
+  [353/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8018: 0.73 (0.4 min)  elapsed 70.1 min, eta 1 min
+  [354/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8018: 0.77 (0.4 min)  elapsed 70.5 min, eta 1 min
+  [355/360] asd_range_noise | Frozen ASD SNNv2@a1 net0 seed8019: 0.63 (0.4 min)  elapsed 70.5 min, eta 1 min
+  [356/360] asd_range_noise | Frozen ASD SNNv2@a1 net1 seed8019: 0.67 (0.4 min)  elapsed 70.9 min, eta 1 min
+  [357/360] asd_range_noise | Frozen ASD SNNv2 net0 seed8019: 0.70 (0.5 min)  elapsed 70.9 min, eta 1 min
+  [358/360] asd_range_noise | Frozen ASD SNNv2 net1 seed8019: 0.73 (0.3 min)  elapsed 71.2 min, eta 0 min
+  [359/360] asd_range_noise | Frozen ASD SNNv2@a1 net2 seed8019: 0.73 (0.4 min)  elapsed 71.3 min, eta 0 min
+  [360/360] asd_range_noise | Frozen ASD SNNv2 net2 seed8019: 0.63 (0.4 min)  elapsed 71.6 min, eta 0 min
+done in 71.6 min
+900 episodes to run
+  [25/900]
+  [50/900]
+  [75/900]
+  [100/900]
+  [125/900]
+  [150/900]
+  [175/900]
+  [200/900]
+  [225/900]
+  [250/900]
+  [275/900]
+  [300/900]
+  [325/900]
+  [350/900]
+  [375/900]
+  [400/900]
+  [425/900]
+  [450/900]
+  [475/900]
+  [500/900]
+  [525/900]
+  [550/900]
+  [575/900]
+  [600/900]
+  [625/900]
+  [650/900]
+  [675/900]
+  [700/900]
+  [725/900]
+  [750/900]
+  [775/900]
+  [800/900]
+  [825/900]
+  [850/900]
+  [875/900]
+  [900/900]
+CHAIN_ASD_DONE

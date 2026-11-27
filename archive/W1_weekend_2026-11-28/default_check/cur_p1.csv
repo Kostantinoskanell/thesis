@@ -1,0 +1,13 @@
+controller,net,seed,ep,reached,collision,collision_kind,fell,steps
+Frozen SNN,0,7000,0,1,0,,0,701
+Frozen SNN,0,7000,1,0,1,dynamic,0,73
+Frozen SNN,0,7000,2,0,1,static,0,283
+Frozen SNN,0,7000,3,0,1,dynamic,0,829
+Frozen SNN,0,7000,4,0,1,dynamic,0,689
+Frozen SNN,0,7000,5,0,1,static,0,144
+e-prop SNN,0,7000,0,0,0,,0,1501
+e-prop SNN,0,7000,1,0,1,dynamic,0,80
+e-prop SNN,0,7000,2,0,1,dynamic,0,1248
+e-prop SNN,0,7000,3,1,0,,0,503
+e-prop SNN,0,7000,4,0,1,dynamic,0,266
+e-prop SNN,0,7000,5,1,0,,0,846

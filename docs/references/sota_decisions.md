@@ -1169,6 +1169,8 @@ _Update this log whenever a new SOTA option is identified. Every "we chose the s
 thing" must have an entry saying why and when to revisit._
 
 ## D24. S4′ homeostatic gate: consequence-gated threshold adaptation (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+> **Superseded by D30 (2026-11-27, Track C):** the looming premise was measured and rejected on screening data (steer_bias collisions are slow, looming is rarer under steer_bias). Kept for the record.
+
 * **Context.** ThreshAdapt is the only P3 mechanism with effects: traps +19.9, cmd_latency +3.5,
   but steer_bias −25.8 from episode 1. Its current gate (TD-surprise magnitude) has no sign.
   Published homeostasis gates (DWAM CV gate, TM decaying momentum, EATA/SAR entropy filters,
@@ -1302,3 +1304,33 @@ thing" must have an entry saying why and when to revisit._
 
 
 *Source: `archive/F1_fixed_point/README.md`. Refines D28 (≥ 16-bit was not enough for ThreshAdapt: λ-decay deadband at 16 bit → 24-bit offsets or 16-bit + SR).*
+
+## D30. S4′ homeostatic gate: efference-copy (own steering asymmetry) third factor, replacing D24's looming gate (PROPOSED — decided autonomously 2026-11-27 in W1 by Track C, tested pre-registered; revisit)
+* **Context.** D24 proposed a looming/TTC gate plus a collision reset. The S4′ diagnosis measured the
+  premise and rejected it: steer_bias collisions are slow (0.13 m/s closing speed in the last second
+  vs 0.27–0.38 before trap collisions), and looming is *rarer* under steer_bias. The harm is not a
+  global threshold rise (layer-0 rate 0.0600 vs 0.0597 with no shift) but a neuron-specific
+  desensitisation of the persistent right-turn correction drive (Δθ_j vs heading-error-OFF input
+  weight r = +0.55). [`archive/S4_homeostatic_gate/diagnosis/diagnosis.md`]
+* **Options.** (a) looming gate (D24); (b) statistics gates (CV / entropy); (c) TD-sign gate;
+  (d) efference-copy gate on the controller's own steering asymmetry; (e) per-episode reset.
+* **Choice.** (d): s = EMA₂⁻⁶(+1 left / −1 right / 0), reset per episode; closure
+  c = clip((|s| − 0.2)/(0.4 − 0.2), 0, 1); M14 update × (1 − c); while closed Δθ ← Δθ(1 − 2⁻⁵c).
+  lo/hi chosen on screening units by a pre-registered rule (`gate_choice.json`, sha 8974246d…).
+  Cost: one register and one compare per decision.
+* **Result (PC 2, pre-registered, `preregistration.json` sha 2e0b8972…, verified by the lead from the
+  raw CSVs).** Δ gated − Frozen: E1 traps +19.8 [+13.1, +27.0] (60 units, Holm p 1e-6; keeps 107 % of
+  ThreshAdapt's +18.6); cmd_latency +1.4 [+0.1, +2.7] (Holm p 0.02; keeps only 40 % of +3.6);
+  steer_bias +0.9 [−0.3, +2.0], TOST-equivalent (ThreshAdapt −25.1); no shift +0.1, TOST-equivalent.
+  C1–C4 all met.
+* **Caveats.** (1) Under steer_bias the gate is closed 70 % of the time: it prevents harm by switching
+  adaptation *off*, not by adapting correctly. (2) The gate signal was chosen after seeing the
+  steer_bias mechanism; it may be tailored to that one shift. A held-out harmful shift (e.g.
+  actuator asymmetry) is the needed next test before calling it general. (3) Post-hoc-motivated
+  design, pre-registered test.
+* **Fallback.** Per-episode-reset ThreshAdapt or no threshold adaptation; state that safe homeostasis
+  under unmodelled biases is open.
+* **D27 encoder, adopted with one change:** TAE multiplicative rise, but passive decay toward θ₀ instead
+  of division, so θ never drops below the trained θ₀. Result: equivalent on lidar_yaw and sensor_bias
+  (TOST), inconclusive on trained faults (−2.2 [−5.8, +1.3], TOST p 0.068), +4.5 on range_noise
+  (secondary); 28–40 % fewer input events per decision.
