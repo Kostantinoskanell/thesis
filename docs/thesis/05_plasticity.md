@@ -393,14 +393,55 @@ steer-bias harm.
 E1 28.33 / 48.22 %, steer_bias 47.03 / 21.19 %, cmd_latency 49.36 / 52.89 %, lidar_yaw
 53.61 / 54.03 %.)
 
-### 5.5.3 Making threshold adaptation safe (S4′) — `TODO(W1)`
+### 5.5.3 Making threshold adaptation safe (S4′)
 
-> **`TODO(W1)`** — weekend Track C, archive `archive/S4_homeostatic_gate/` (not yet created).
-> A homeostatic gate that freezes or reverses threshold drift when a local signal indicates
-> harm, pre-registered before evaluation, tuned on screening data only. Success criterion:
-> keeps the E1 and cmd_latency gains and removes the steer_bias loss (TOST vs Frozen there).
-> Also the adaptive-threshold sigma-delta encoder arm (R5 link, Chapter 6 §6.6) on lidar_yaw and
-> sensor bias [src: WEEKEND_PROMPT_2026-11-28.md §6 Track C; archive/R4_experiment_design/README.md §3].
+**Mechanism of the steer_bias harm.** P3 had guessed that rotation raises event activity and so
+raises all thresholds. Diagnosis on screening units refutes the global form: the layer-0 firing rate
+is unchanged (0.0600 under steer_bias vs 0.0597 with no shift) and the mean signed threshold offset
+stays near 0, but the mean |Δθ| doubles (0.031 vs 0.017). The drift is neuron-specific: Δθ_j
+correlates with the neuron's input weight from the heading-error-OFF channel (r = +0.55, ≤ 0.2 in
+the other conditions). Homeostasis therefore desensitises exactly the neurons that carry the
+persistent right-turn correction the bias demands. On identical inputs the adapted network goes
+forward where the unadapted one would turn right in 15.1 % of decisions (1.2 % with no shift), and
+static collisions rise from 35 % to 60 % [src: archive/S4_homeostatic_gate/diagnosis/diagnosis.md].
+The same diagnosis rejected the looming gate proposed beforehand (D24): steer_bias collisions are
+slow (0.13 m/s closing speed in the last second) and looming is rarer under steer_bias than on traps.
+
+**Gate.** A third factor from the controller's own efference copy: s = EMA₂⁻⁶ of the steering
+command (+1 left, −1 right, 0 otherwise), reset each episode; closure c = clip((|s| − 0.2)/0.2, 0, 1);
+the M14 update is scaled by 1 − c and, while closed, the offset leaks back, Δθ ← Δθ(1 − 2⁻⁵c). It
+costs one register and one compare per decision (three-factor form, Frémaux & Gerstner 2016;
+behavioural-state gating of homeostasis, Bottorff et al. 2024) [src: docs/references/sota_decisions.md D30].
+lo/hi were chosen on screening units by a pre-registered rule; the evaluation protocol was hashed
+before any episode [src: archive/S4_homeostatic_gate/preregistration.json, sha 2e0b8972…].
+
+**Result** (PC 2; Frozen and ungated rows are Track B's PC-2 re-runs on the identical episodes;
+paired Δ in points, bootstrap 95 % CI) [src: archive/S4_homeostatic_gate/results_gate.md]:
+
+| shift | units | Frozen | ThreshAdapt | gated | Δ TA − Frozen | **Δ gated − Frozen** | test |
+|---|---|---|---|---|---|---|---|
+| E1 traps | 60 | 27.4 % | 46.0 % | 47.3 % | +18.6 [+10.9, +26.7] | **+19.8 [+13.1, +27.0]** | Holm p 1e-6 |
+| cmd_latency | 120 | 49.7 % | 53.3 % | 51.2 % | +3.6 [+2.1, +5.1] | **+1.4 [+0.1, +2.7]** | Holm p 0.02 |
+| steer_bias | 120 | 46.4 % | 21.3 % | 47.2 % | −25.1 [−26.9, −23.3] | **+0.9 [−0.3, +2.0]** | TOST ±5 p 1e-10 |
+| lidar_yaw (secondary) | 120 | 53.9 % | 53.5 % | 55.0 % | −0.4 | +1.1 [−0.2, +2.4] | TOST p 1e-8 |
+| no shift | 60 | 81.7 % | 81.4 % | 81.8 % | −0.3 | +0.1 [−1.2, +1.4] | TOST p 2e-10 |
+
+All four pre-registered criteria are met and all three networks agree in sign. The PC-2 reference
+rows also replicate P3 on new hardware (+18.6 vs +19.9, +3.6 vs +3.5, −25.1 vs −25.8).
+
+**What this does and does not show.** (1) Under steer_bias the gate is closed 70 % of the time: it
+prevents harm by switching adaptation *off*, not by adapting correctly. (2) Under latency it is
+closed 28 % of the time, so only 40 % of the latency gain survives (gated − ungated −2.2 [−3.4, −0.9]).
+(3) The gate signal was chosen after the steer_bias mechanism was known; the test is pre-registered
+but the design is post-hoc-motivated, and it may be tailored to this one harmful shift. A held-out
+harmful shift (e.g. actuator asymmetry) is the needed next test before calling it general.
+
+**Adaptive sigma-delta encoder.** A TAE-style threshold (multiplicative rise per event, passive
+decay to the trained θ₀) is equivalent to the fixed encoder on lidar_yaw (+1.3 [−0.0, +2.7]) and
+sensor bias (−0.4 [−2.2, +1.3]), inconclusive on the trained faults (−2.2 [−5.8, +1.3], TOST p
+0.068), +4.5 [+3.0, +6.0] on range noise (secondary), and emits 28–40 % fewer input events per
+decision — an energy, not an accuracy, result, as pre-stated (D27)
+[src: archive/S4_homeostatic_gate/results_asd.md].
 
 ## 5.6 Interpretation in the light of the literature
 

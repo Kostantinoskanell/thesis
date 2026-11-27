@@ -1,12 +1,10 @@
 # Chapter 9 — FPGA implementation of the SNN and its plasticity engine
 
-> Status: **plan + `TODO(W1)` placeholders.** No hardware result exists yet. The fixed-point
-> golden model and the HLS C-simulation core are being built on 28–29 Nov 2026 (weekend Track D,
-> archive `archive/F1_fixed_point/`, not yet created). Vivado/Vitis are not installed on the
-> weekend PC and will not be installed (licence acceptance), so this weekend covers only the
-> toolchain-free parts [src: WEEKEND_PROMPT_2026-11-28.md §4 rule 4, §6 Track D].
-> `fpga/README.md` still describes the superseded "PL does only the R-STDP update" plan; the
-> current plan is R1 §5.
+> Status: **§9.5–9.6 drafted from F1 (`archive/F1_fixed_point/`, verified by the lead 2026-11-27)**;
+> §9.1–9.4 and §9.7 are plan. No hardware result exists: the golden model and the HLS core are
+> C-simulated only. Vivado/Vitis are not installed on the weekend PC and will not be installed
+> (licence acceptance), so nothing is synthesised [src: WEEKEND_PROMPT_2026-11-28.md §4 rule 4].
+> `fpga/README.md` was rewritten by F1 and now matches the R1 §5 plan (whole SNN + plasticity in PL).
 
 ## 9.1 Why the question changed
 
@@ -85,37 +83,53 @@ hence the external INA228 rig [src: docs/references/sota_review_2026-11.md §5].
 from the literature: FireFly-P (Cmod A7-35T, 8 µs, 0.713 W — not stated as measured), Spiker-LL
 (PYNQ-Z2, 509 mW Vivado estimate, 0.121 ms) [src: docs/references/sota_review_2026-11.md §5 table].
 
-## 9.5 Fixed-point golden model and quantisation study — `TODO(W1)`
+## 9.5 Fixed-point golden model and quantisation study
 
-> **`TODO(W1)` — weekend Track D, `archive/F1_fixed_point/`. Copy from the archive once verified.**
+**Golden model.** `src/nmc/fpga/fixed_point.py` is an integer-only model of SNN v2: integer
+sigma-delta encoder, ALIF layers with int32 saturating membranes and the weight scale folded into
+the threshold, leaky readout, ThreshAdapt and a rank-1 e-prop engine. Every rounding and
+saturation point is specified, with static overflow guards [src: archive/F1_fixed_point/README.md §1].
 
-What will go here:
+**Open-loop agreement** (8,901 recorded decisions, 3 nets, sensor dropout 0.20): per-decision action
+agreement with float is int8 95.6 %, int6 93.2 %, int4 76.7 % (per-tensor scales); disagreements
+sit where the float top-2 margin is small. An int16 preset agrees on 99.84 %, so the datapath is
+right and the int8 loss is weight quantisation [src: archive/F1_fixed_point/README.md TL;DR 2].
 
-1. **Bit-exact Python int8/`ap_fixed` model** of the SNN v2 forward pass (sigma-delta events,
-   held layer-1 current, ALIF dynamics, membrane readout) and of the plasticity engine
-   (ThreshAdapt; e-prop/ABCD datapath). Number formats per signal (weights, currents, membrane,
-   adaptation, thresholds, traces) in a table.
-2. **Quantisation study:** closed-loop success of int8 (and int4/int6) SNN v2 vs float on a
-   powered paired unit set (extension of `scripts/quant_check.py`), with paired Δ, CI and TOST
-   ±5. Table skeleton:
+**Closed loop** (pre-registered; 120 paired units = 3 nets × 40 seeds × 30 episodes, sensor
+dropout 0.20, PC 2; MDE80 2.3 pts) [src: archive/F1_fixed_point/README.md §3.2]:
 
-   | precision | success | Δ vs float [95 % CI] | TOST ±5 | action agreement |
-   |---|---|---|---|---|
-   | float32 | 80.9 % (reference, 150 faulted seeds) | — | — | 100 % |
-   | int8 | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
-   | int6 | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
-   | int4 | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
+| precision | success [95 % CI] | Δ vs float [95 % CI] | Holm p | TOST ±5 p | action agreement |
+|---|---|---|---|---|---|
+| float32 | 74.0 % [72.3, 75.6] | — | — | — | 100 % |
+| int8 | 73.6 % [72.0, 75.2] | −0.4 [−1.5, +0.7] | 0.62 | < 1e-4 (equivalent) | 95.6 % |
+| int6 | 73.4 % [71.8, 74.9] | −0.6 [−1.8, +0.6] | 0.62 | < 1e-4 (equivalent) | 93.2 % |
+| int4 | 63.7 % [61.9, 65.6] | −10.3 [−12.2, −8.4] | < 1e-4 | 1.00 | 76.7 % |
 
-3. **BRAM budget** of the chosen formats vs the Zynq-7020 (replaces the derived rows of
-   Table 9.1).
+(The 74.0 % float figure is this protocol's single-fault dropout set, not the 80.9 % mixed-fault
+headline of Chapter 4; it matches the PC-1 pilot frozen arm, 73.7 %.)
 
-## 9.6 HLS core and C-simulation testbench — `TODO(W1)`
+**Plasticity numerics.** At the P3-chosen learning rates, 8-bit round-to-nearest state silently
+stops both rules: ThreshAdapt offsets never move at η = 2⁻¹⁰, and every e-prop input/readout update
+is below one int8 LSB. Plasticity state needs 24 fraction bits (tracks float to 7.6e-6) or 16 bits
+with stochastic rounding (4.5e-4). For SNN v2 the e-prop update is exactly rank-1 per decision, so
+no per-synapse eligibility memory is needed [src: archive/F1_fixed_point/README.md TL;DR 4;
+docs/references/sota_decisions.md D29, which corrects D28's "≥ 16-bit"].
 
-> **`TODO(W1)`** — HLS C++ forward core (time-multiplexed, AXI-Stream/AXI-Lite) with a
-> C-simulation testbench that matches the golden model bit-exactly (g++ only). Report: interface
-> spec, loop structure / multiplexing factor, bit-exactness over N recorded closed-loop
-> decisions, and (only if a licensed toolchain is available later) synthesis resources and
-> timing.
+**BRAM budget.** int8 inference + ThreshAdapt: 84 BRAM36 = 60 % of a Zynq-7020; + e-prop with
+stochastic rounding 72 %; with a 16-guard-bit shadow 102 % (does not fit). Zynq UltraScale+ boards
+with URAM (KV260, Pynq-ZU) fit every variant [src: archive/F1_fixed_point/memory_budget.md]. Board
+memory figures should be re-checked against the datasheets before procurement.
+
+## 9.6 HLS core and C-simulation testbench
+
+`fpga/hls/` holds a time-multiplexed HLS C++ core (forward pass, ThreshAdapt, rank-1 e-prop; event-
+driven layer 1; AXI-Stream data, AXI-Lite control). Its g++ C-simulation is **bit-exact** with the
+golden model: 0 mismatching words over 6,840 decisions (3 nets × int8/int6/int4) in frozen,
+ThreshAdapt and e-prop STEP + LEARN modes, the last with shadow-weight checksums while 21–40 % of
+int8 input weights change, plus a saturation stress test with > 10⁶ saturation events
+[src: archive/F1_fixed_point/README.md TL;DR 6, §5]. **Nothing is synthesised** (no Vitis on the
+weekend PC). The latency figures are estimates: ≈ 14k cycles ≈ 0.14 ms per inference at 100 MHz with
+16 lanes; the e-prop LEARN pass ≈ 82k cycles ≈ 0.8 ms; both well inside the 40 ms control period.
 
 ## 9.7 Later phases (not this weekend)
 

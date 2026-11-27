@@ -120,3 +120,24 @@ Newest entries at the bottom.
 * Tests: `pytest` 46/46 (20 new). Decision **D29** merged (refines D28: 24-bit, not 16-bit).
 * Also verified Track B's finding: `eta_choice.json` hash "mismatch" on Linux is CRLF vs LF — the CRLF
   re-encoding reproduces the locked hash `242f37b4…` exactly; P3's η lock is intact.
+
+### 2026-11-27 19:13 — status
+* Track A: 211/1020 tasks after 94 min → stage-1 (60 units) ETA ≈ 01:30 Sat (e-prop arms slower than
+  frozen; load 23 on 20 cores). Track C raised to 4 workers (D's cores). Tracks B, C running.
+
+### 2026-11-27 21:20 — Track C verified + committed; student request → Track E′ (L9) launched
+* Track C (S4′) report verified by the lead: pre-reg sha 2e0b8972… matches and predates the first
+  screening row (17:59 vs 18:08); every headline Δ recomputed from the raw CSVs with an independent
+  script (E1 +19.8, latency +1.4, steer_bias +0.9 TOST p 1.3e-10, none +0.1); pairing with Track B's
+  PC-2 rows exact (same layout/env_seed/severity on all 1800/3600/3600 episodes); GIF and forest plot
+  checked by eye. Committed 145d51d with D30 (supersedes D24's looming gate).
+* **Default-path check (rule 5)** HEAD vs working tree with all uncommitted B/C edits:
+  frozen SNNv2 steer_bias unit 10/10, ThreshAdapt trap unit 10/10 (exercises edited trap_layouts),
+  P1 unit (Frozen + e-prop SNN) CSV byte-identical → `default_check/`.
+* **Student message (21:10):** "if you finish earlier … do stuff about locomotion based on new stuff
+  we did and try all these experiments we thought of they are in the archive".
+  Track E as written needs Isaac Lab (EULA → forbidden). Re-scoped as **Track E′ / L9**: port the
+  L-track to MuJoCo using the existing Playground-trained `Go2RLWalker` MLP as DAgger teacher
+  (no Isaac, no licence). Arms: T2 carry, sparse T1 carry, no-CPG, CPG-residual; 3 seeds; held-out
+  walk test; then F1 int8/6/4, D-A device programming, L-B weak-leg ThreshAdapt/gate, energy+CoT,
+  optional BC-PPO and L-C demo. 3 CPU workers + GPU. Archive `archive/L9_mujoco_spiking_walker/`.
