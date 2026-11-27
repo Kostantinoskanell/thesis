@@ -141,3 +141,13 @@ Newest entries at the bottom.
   (no Isaac, no licence). Arms: T2 carry, sparse T1 carry, no-CPG, CPG-residual; 3 seeds; held-out
   walk test; then F1 int8/6/4, D-A device programming, L-B weak-leg ThreshAdapt/gate, energy+CoT,
   optional BC-PPO and L-C demo. 3 CPU workers + GPU. Archive `archive/L9_mujoco_spiking_walker/`.
+
+### 2026-11-27 23:30 — Track A stage 1 done (2 h early); interim read-out; extension launched
+* 1020/1020 tasks in 348 min. CSV snapshot → `grid_t1/interim_60/`; extension to seeds 7020–7039
+  relaunched on the same resumable CSV at 23:29 (`run_grid_t1_b.log`, 10 workers, ETA ≈ 05:30 Sat).
+* Interim (60 units): ideal gain +9.0 (replicates P1). Gain retained vs matched frozen device:
+  L64 86 %, **L32 101 % (linear) / 99 % (realistic)**, **L16 7 % / 28 % (n.s.)**, L8 negative.
+  Anchor-only −0.4, TOST-equivalent (passes). Frozen-dev learning verified off.
+* Two flags (exploratory): Frozen dev L8's +14 is one lucky net (n_eff = 3 programmed nets);
+  the pilot's 16-level claim does not reproduce so far → erratum pending the 120-unit result.
+  Details `grid_t1/interim_60/INTERIM_NOTE.md`.
