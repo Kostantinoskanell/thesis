@@ -185,3 +185,11 @@ Newest entries at the bottom.
   `la_energy`/`energy_v2` unchanged (imports checked). Gait checked in frame strips (h ≈ 0.30 m).
 * Lead's caveat added to D31: the 4.8× energy margin is at unequal tracking quality.
 * D31 + ROADMAP L9 row merged; thesis §7.8 filled.
+
+### 2026-11-28 05:10 — Track H (E5/E6) and Track L9b launched; Track B pinged
+* Track H (`archive/E56_dose_onset/`, 8 workers): E6 dose-response (steer_bias, cmd_latency × ≥ 4
+  severities) and E5 onset → offset → second shift for Frozen / ThreshAdapt / gated, pre-registered.
+* Track L9b (`archive/L9b_walker_followups/`, 8 workers + GPU): pre-registered BC-PPO with fall
+  penalty; device-aware fine-tuning of the walker at 16/32 levels (links D-A to locomotion);
+  exploratory alternative L-B gate.
+* Track B: runs finished Fri ~21:40 but no report yet; asked for it.
