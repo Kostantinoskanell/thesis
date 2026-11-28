@@ -224,3 +224,12 @@ Newest entries at the bottom.
   MLP teacher walker and the kinematic-unicycle reference. Pre-registered: success, falls, energy per
   metre; fresh seeds ≥ 12000; P1 stats. This is the R4 L-C row and the student's locomotion request.
 * Still running: L9b.
+
+### 2026-11-28 07:05 — Track L9b verified + committed (386821f); D31 amended
+* 5 sha256 locks, each written before its held-out run. Device falls, PPO metrics and gate
+  contrasts recomputed from the per-episode JSONs: all match. QAT GIF checked by eye.
+* Headline: device-aware fine-tuning makes 16-level memristors usable for the walker (falls
+  69 → 7 %, noisy chips 70 → 16 %), but not float-equivalent. PPO-fp improves CoT and tracking,
+  but its falls non-inferiority fails on the replication set. The reafference gate removes about
+  80 % of ThreshAdapt's weak-leg harm, yet is still worse than Frozen.
+* ROADMAP L9b row, D31 amendment and debug-log index line added.
