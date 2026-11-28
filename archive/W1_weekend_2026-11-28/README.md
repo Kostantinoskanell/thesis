@@ -218,3 +218,9 @@ Newest entries at the bottom.
   amendment. Restored from e61385a with D32 appended, in 4a99195. A scan of every weekend commit for
   other large deletions found none (the remaining > 30-line deletions are planned `TODO(W1)`
   placeholder replacements). Lesson: always run `git diff --stat` on curated docs before committing.
+
+### 2026-11-28 06:30 — Track L-C launched (8 workers, CPU)
+* `archive/LC_full_stack/`: SNN v2 navigator → MuJoCo Go2 spiking walker `t2c_sp` (float, int8) vs the
+  MLP teacher walker and the kinematic-unicycle reference. Pre-registered: success, falls, energy per
+  metre; fresh seeds ≥ 12000; P1 stats. This is the R4 L-C row and the student's locomotion request.
+* Still running: L9b.
