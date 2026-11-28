@@ -268,7 +268,7 @@ cd ~/Bobot_Kanellos/thesis; export OMP_NUM_THREADS=1
     the shift ends (no drift cost, no transfer)."
   * This is a clean dose-response figure for the results chapter (`fig_e6_dose_response.png`).
 
-## Lead verification (2026-11-28, ~06:30)
+## Lead verification (2026-11-28, ~06:15)
 
 * Every E6 cell mean and paired Δ vs Frozen (8 severities × 2 arms), and every E5 window mean
   (A − B contrasts, steer-window Δs), recomputed independently from `runs/*/episodes_*.csv`:

@@ -219,13 +219,13 @@ Newest entries at the bottom.
   other large deletions found none (the remaining > 30-line deletions are planned `TODO(W1)`
   placeholder replacements). Lesson: always run `git diff --stat` on curated docs before committing.
 
-### 2026-11-28 06:30 — Track L-C launched (8 workers, CPU)
+### 2026-11-28 06:19 — Track L-C launched (8 workers, CPU)
 * `archive/LC_full_stack/`: SNN v2 navigator → MuJoCo Go2 spiking walker `t2c_sp` (float, int8) vs the
   MLP teacher walker and the kinematic-unicycle reference. Pre-registered: success, falls, energy per
   metre; fresh seeds ≥ 12000; P1 stats. This is the R4 L-C row and the student's locomotion request.
 * Still running: L9b.
 
-### 2026-11-28 07:05 — Track L9b verified + committed (386821f); D31 amended
+### 2026-11-28 06:22 — Track L9b verified + committed (386821f); D31 amended
 * 5 sha256 locks, each written before its held-out run. Device falls, PPO metrics and gate
   contrasts recomputed from the per-episode JSONs: all match. QAT GIF checked by eye.
 * Headline: device-aware fine-tuning makes 16-level memristors usable for the walker (falls

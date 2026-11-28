@@ -465,7 +465,7 @@ fault. A reafference gate cuts most of the harm but not all of it.
   * `data/l9b_qat/`: dq16 / dq32 / dq16r2, Q1 stages, device-DAgger rounds, pilot;
   * `data/l9b_gate/`: gate calibrations.
 
-## Lead verification (2026-11-28, ~07:00)
+## Lead verification (2026-11-28, ~06:20)
 
 * All 5 prereg files match their `.sha256`. Each confirmatory held-out result file is newer than its
   lock: ppo 04:19 → 04:43; qat 04:26 → 05:24/05:31; gate_pe 04:27:53 → 04:37; qat_r2 05:35 → 05:57.
