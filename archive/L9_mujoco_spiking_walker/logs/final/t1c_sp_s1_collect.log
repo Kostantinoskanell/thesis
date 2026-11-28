@@ -1,0 +1,6 @@
+step 0/1000  falls so far 0  (0s)
+step 200/1000  falls so far 8  (6s)
+step 400/1000  falls so far 48  (12s)
+step 600/1000  falls so far 79  (17s)
+step 800/1000  falls so far 116  (22s)
+saved data/l9_final/own_t1c_sp_s1.npz: 1000 steps x 256 envs, falls 145, 29s

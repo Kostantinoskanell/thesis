@@ -1343,3 +1343,29 @@ thing" must have an entry saying why and when to revisit._
   steer_bias. Pre-registered verdict GENERALISES, but weak: no held-out shift produced a ThreshAdapt
   *gain*, so "keeps gains on unseen shifts" is untested. Caveat (2) revised: the gate is not a
   steer_bias-only detector, but closes only partly on milder one-sided pulls. Status stays PROPOSED.
+
+## D31. Locomotion layer: the MuJoCo-distilled spiking walker `t2c_sp` (PopSAN T = 2, carried state, λ = 0.3), int8 weights (PROPOSED — decided autonomously 2026-11-28 in W1 by Track E′/L9, pre-registered selection; revisit)
+* **Context.**
+  * All earlier spiking walkers lived in Isaac Lab (not installable on PC 2).
+  * The navigator runs in MuJoCo on the Playground MLP walker.
+* **Options.**
+  * (a) Keep the MLP walker.
+  * (b) L8 T2 dense.
+  * (c) Sparse T2 λ0.3.
+  * (d) Sparse T1.
+  * (e) CPG + SNN residual.
+* **Choice: (c).**
+  * Picked by the pre-registered selection rule.
+  * Held-out: 0/420 falls; 26 nJ/step at int8 (4.8× below the int8 MLP, 43× below the teacher).
+  * int8 TOST-equivalent to float.
+* **Trade-offs.**
+  * The 4.8× energy margin is at unequal quality: the int8 MLP student tracks like the teacher, the
+    spiking walker does not (+0.046 m/s). Energy is analytical (45 nm E1-v2), not measured. (Lead's note.)
+  * Tracking +0.046 m/s vs the teacher (not equivalent at ±0.05).
+  * The CPG variant gives a ~15 % cheaper gait (CoT) but more falls at speed.
+* **Hardware constraint.** Weights need ≥ 64 levels (int6/int8 or ≥ 6-bit devices); 16-level
+  memristors are not usable.
+* **Do not use threshold homeostasis on the walker.**
+  * ThreshAdapt raises falls under a weak leg by +24.5 pts.
+  * The efference gate does not trigger under that shift.
+* **Fallback.** The MLP walker (or the MLP student, which is ≡ the teacher at 127 nJ).

@@ -176,3 +176,12 @@ Newest entries at the bottom.
   Holm and TOST p recomputed from the raw CSVs (match). Bit-check of the new runner vs an S4′ unit 30/30.
 * Gate non-harm on all 5 held-out shifts; halves the one held-out harm (actuator_asym TA −4.4 → gated
   −1.8); "keeps gains on unseen shifts" untested (no held-out TA gain). D30 amended.
+
+### 2026-11-28 05:00 — Track E′ / L9 verified + committed
+* Lock-file hashes match; prereg 21:59 < held-out teacher run; phase-2 choice locked 03:39 from the
+  selection set before any held-out run of a final arm (03:41). Recomputed from per-episode files:
+  held-out falls per arm (t2c_sp 0/420, CPG T2 24, CPG T3 20, T1 2), tracking Δ vs teacher (t2c_sp
+  +0.046, MLP student −0.001), L-B weak leg Frozen 33.1 % → ThreshAdapt 57.6 % falls. Energy uses
+  `la_energy`/`energy_v2` unchanged (imports checked). Gait checked in frame strips (h ≈ 0.30 m).
+* Lead's caveat added to D31: the 4.8× energy margin is at unequal tracking quality.
+* D31 + ROADMAP L9 row merged; thesis §7.8 filled.

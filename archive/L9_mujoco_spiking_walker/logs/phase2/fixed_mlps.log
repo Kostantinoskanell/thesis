@@ -1,0 +1,13 @@
+[teacher/q4] heldout shift=none: falls 1/140, xy_err 0.098, 12s
+[teacher/q8] heldout shift=none: falls 0/140, xy_err 0.083, 12s
+[teacher] heldout shift=none: falls 0/140, xy_err 0.083, 12s
+[mlp_s0] heldout shift=none: falls 0/140, xy_err 0.082, 11s
+[mlp_s0/q8] heldout shift=none: falls 0/140, xy_err 0.083, 11s
+[mlp_s0/q4] heldout shift=none: falls 14/140, xy_err 0.188, 11s
+[mlp_s1/q4] heldout shift=none: falls 84/140, xy_err 0.407, 7s
+[mlp_s1] heldout shift=none: falls 0/140, xy_err 0.084, 10s
+[mlp_s1/q8] heldout shift=none: falls 0/140, xy_err 0.081, 11s
+[mlp_s2] heldout shift=none: falls 0/140, xy_err 0.081, 11s
+[mlp_s2/q8] heldout shift=none: falls 0/140, xy_err 0.085, 10s
+[mlp_s2/q4] heldout shift=none: falls 6/140, xy_err 0.361, 11s
+saved archive/L9_mujoco_spiking_walker/results/phase2/fixed_mlps.json (12 jobs, 44s)

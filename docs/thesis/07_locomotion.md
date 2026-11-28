@@ -4,9 +4,8 @@
 > against their tables on 2026-11-27. **Every L-track result below is from one training seed per
 > configuration**, except the T = 1 carry replicate in L8 (§7.5); this is flagged at every claim.
 > L-A arm selection used the same 17-episode test that reports the results, so L-A numbers are
-> optimistic. Pending work (seeds 1–2, held-out walk test, PPO fine-tune) is `TODO(W1)`; on the
-> weekend PC it is blocked because Isaac Lab is not installed (EULA) [src:
-> archive/W1_weekend_2026-11-28/README.md].
+> optimistic. The weekend MuJoCo port (L9, §7.8; Isaac Lab is not installable on the weekend PC)
+> supplies multi-seed, held-out and PPO results [src: archive/L9_mujoco_spiking_walker/README.md].
 
 ## 7.1 Question (HL)
 
@@ -210,17 +209,43 @@ archive/LA_cpg_residual/README.md §5 item 2]. On a Go2, compute energy is a chi
 battery-life argument; a spiking walker must not raise CoT. Every nJ number in this chapter
 should therefore be read next to its CoT.
 
-## 7.8 Pending — `TODO(W1)`
+## 7.8 The spiking walker in the navigator's simulator (L9, MuJoCo)
 
-> **`TODO(W1)` — weekend Track E (blocked on the weekend PC: no Isaac Lab, EULA). Do not fill
-> from memory.**
+> Weekend Track E′ (27–28 Nov 2026, PC 2), verified by the lead (falls, tracking deltas and the
+> L-B result recomputed from the per-episode files; gait checked in frame strips). Isaac Lab was
+> not available, so the Isaac items of the original plan (L-A seeds 1–2 in Isaac) were replaced by
+> a MuJoCo port that answers the same questions [src: archive/L9_mujoco_spiking_walker/README.md].
 
-1. Seeds 1–2 for the four λ = 0.3 L-A arms (CPG T3/T2, no-CPG T3/T2) and a **held-out** walk
-   test (new seeds/commands) to remove the selection bias. Table 7.1 gets mean ± SD over seeds.
-2. L7-style PPO fine-tune (decaying BC/DAgger loss, asymmetric privileged critic) of the no-CPG
-   T2 λ0.3 walker to lower CoT toward ≤ 0.18 while keeping compute energy below the int8 MLP,
-   verified by video (upright ≈ 0.30–0.35 m, all legs step, tracks the command).
-3. L-B weak-leg adaptation via the CPG's per-leg handles (backlog).
+**Set-up.** DAgger distillation from the Playground-trained MLP walker (the navigator's own
+locomotion layer) in MuJoCo; six pre-registered arms × 3 training seeds (MLP student, T2 + carry
+λ0.015, sparse T1 + carry, no-CPG T2 λ0.3, CPG + SNN T2/T3 λ0.3); selection on a selection set
+only, then a held-out set of 140 episodes (new seeds, 6 unseen commands, 10 command-switching
+episodes). Pre-registration sha `c2e88200…` (before any held-out episode), choice lock `6502d640…`.
+
+**Held-out results (3 seeds × 140 episodes).**
+* **Chosen walker `t2c_sp` (no-CPG T2 λ0.3): 0/420 falls**, height 0.30 m, all feet step (~2 Hz),
+  **26.3 nJ per step at int8** (L8/L-A E1-v2 accounting, unchanged) vs 127.4 nJ for an int8 MLP of
+  the student's size and 1143 nJ for the int8 teacher. Tracking is worse than the teacher:
+  planar error +0.046 m/s [+0.041, +0.051] (teacher 0.083), so the energy margin is at unequal
+  quality. The MLP student is equivalent to the teacher on every metric, so the gap comes from the
+  rate code, not the data.
+* **CPG + SNN arms** give the lowest-power gait (CoT −0.34 [−0.39, −0.29] vs teacher) but more falls
+  (24/420, 20/420, mostly at 1.0 m/s) and 2.3× the compute energy of the matched no-CPG arm —
+  replicating L-A in a second simulator: the CPG smooths the gait, sparsity gives the energy win.
+* **Fixed point:** int8 and int6 are TOST-equivalent to float; int4 per tensor breaks it (+21.9 pts
+  falls). **Memristive programming:** 64 levels fine; 16 and 8 levels destroy the walker
+  (+65–81 pts falls). Locomotion needs finer weights than navigation (Chapter 6: the navigator's
+  learning gain already needs 32 levels).
+* **L-B weak leg:** ThreshAdapt *raises* falls under a weak rear-left leg, 33.1 → 57.6 % (+24.5
+  [+17.1, +32.9], Holm p < 1e-3); a D30-style left/right efference gate never closes under this shift
+  (≤ 1.6 % of steps), so it does not help. Threshold homeostasis should not be used on the walker.
+* **Exploratory:** L-C demo — frozen SNN v2 navigator on the spiking walker reached 16/20 goals vs
+  17/20 on the MLP walker (one fall); L7-style BC-regularised PPO (3 seeds) lowered CoT by 0.106
+  [0.078, 0.137] to the teacher's level at +3/420 falls, gait checked by video.
+
+**Caveats.** Mechanical CoT in MuJoCo (~2) is not comparable to Isaac (~0.15): the XML joint
+damping absorbs most actuator power. Energy is analytical. The friction shift was inert in the
+first L-B run (contact-priority bug, fixed and re-run; debug-log 2026-11-28).
 
 ## 7.9 Summary
 

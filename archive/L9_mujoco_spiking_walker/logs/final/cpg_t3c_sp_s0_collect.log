@@ -1,0 +1,7 @@
+step 0/1000  falls so far 0  (0s)
+step 200/1000  falls so far 20  (8s)
+step 400/1000  falls so far 65  (15s)
+step 600/1000  falls so far 114  (21s)
+step 800/1000  falls so far 167  (27s)
+saved data/l9_final/own_cpg_t3c_sp_s0.npz: 1000 steps x 256 envs, falls 207, 35s
+data/l9_final/own_cpg_t3c_sp_s0.npz -> data/l9_final/cpglab_own_cpg_t3c_sp_s0.npz: replay (student CPG phase); |r| rms 0.232

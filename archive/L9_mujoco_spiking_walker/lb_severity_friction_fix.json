@@ -1,0 +1,24 @@
+{
+ "rule": "pre-registered rule unchanged (mildest step with frozen fall rate >= 20 % on the screening set); re-run after the friction-priority bug fix (docs/debug-log/2026-11-28_l9-friction-shift-inert.md)",
+ "value": 0.35,
+ "shift": {
+  "friction": 0.35
+ },
+ "table": {
+  "0.35": {
+   "frozen": 0.28888888888888886,
+   "teacher": 0.1,
+   "n": 90
+  },
+  "0.25": {
+   "frozen": 0.4222222222222222,
+   "teacher": 0.23333333333333334,
+   "n": 90
+  },
+  "0.15": {
+   "frozen": 0.8555555555555555,
+   "teacher": 0.6,
+   "n": 90
+  }
+ }
+}

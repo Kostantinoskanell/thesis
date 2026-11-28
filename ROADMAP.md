@@ -162,6 +162,7 @@ domain-randomised frozen network.* Hand-designed R-STDP/e-prop are its motivatin
 | M12 | Navigator base improvement (RL fine-tune + BC, dynamic-obstacle-aware teacher) | base success ≥ 55% | open |
 | L7 | Locomotion PPO fine-tune with decaying BC, asymmetric critic, scheduled surrogate slope | RL-improved walker, verified by video | open |
 | L8 | Temporal shrinking T 5→3→1 + energy v2 | energy ratio at the smallest walking T | **done** (`archive/L8_temporal_shrink`): T=2-3 with membrane carry walks robustly; only sparse T=1 carry beats int8 MLP once memory is counted (79 vs 127 nJ, 1.61x); dense walkers fire 55-64% and lose |
+| L9 | Spiking walker in MuJoCo (navigator's simulator), DAgger from the Playground teacher; fixed point, memristive programming, L-B homeostasis | walks the held-out command set, pre-registered | **done** (`archive/L9_mujoco_spiking_walker`): T2 + carry λ0.3 0/420 held-out falls, 26 nJ (4.8× < int8 MLP); int8 ≡ float, int4 and ≤ 17-level devices break it; ThreshAdapt +24.5 pts falls under a weak leg (gate inert); CPG lowers CoT, more falls; L-C demo 16/20 |
 | M7' | FPGA: whole SNN + ABCD plasticity engine in PL (HLS), int8, UDP HIL, INA228 power rig, H3a–H3e | see review §5 | open |
 
 ## Open technical risks (revisit each milestone)

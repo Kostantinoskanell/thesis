@@ -1,0 +1,22 @@
+[t2c_sp_s0] heldout shift=none: falls 0/140, xy_err 0.128, 14s
+[t2c_sp_s0/q8] heldout shift=none: falls 1/140, xy_err 0.126, 14s
+[t2c_sp_s0/q6] heldout shift=none: falls 0/140, xy_err 0.146, 17s
+[t2c_sp_s0/q4] heldout shift=none: falls 52/140, xy_err 0.417, 12s
+[t2c_sp_s0/q8pc] heldout shift=none: falls 1/140, xy_err 0.129, 14s
+[t2c_sp_s0/q4pc] heldout shift=none: falls 3/140, xy_err 0.199, 13s
+[t2c_sp_s0/q8+s16] heldout shift=none: falls 0/140, xy_err 0.127, 13s
+[t2c_sp_s1] heldout shift=none: falls 0/140, xy_err 0.132, 13s
+[t2c_sp_s1/q8] heldout shift=none: falls 0/140, xy_err 0.133, 13s
+[t2c_sp_s1/q6] heldout shift=none: falls 1/140, xy_err 0.157, 13s
+[t2c_sp_s1/q4] heldout shift=none: falls 7/140, xy_err 0.368, 14s
+[t2c_sp_s1/q8pc] heldout shift=none: falls 0/140, xy_err 0.134, 13s
+[t2c_sp_s1/q4pc] heldout shift=none: falls 2/140, xy_err 0.187, 13s
+[t2c_sp_s1/q8+s16] heldout shift=none: falls 0/140, xy_err 0.133, 13s
+[t2c_sp_s2] heldout shift=none: falls 0/140, xy_err 0.128, 13s
+[t2c_sp_s2/q8] heldout shift=none: falls 0/140, xy_err 0.130, 12s
+[t2c_sp_s2/q6] heldout shift=none: falls 1/140, xy_err 0.153, 12s
+[t2c_sp_s2/q4] heldout shift=none: falls 33/140, xy_err 0.403, 12s
+[t2c_sp_s2/q8pc] heldout shift=none: falls 0/140, xy_err 0.136, 12s
+[t2c_sp_s2/q4pc] heldout shift=none: falls 2/140, xy_err 0.168, 12s
+[t2c_sp_s2/q8+s16] heldout shift=none: falls 0/140, xy_err 0.130, 12s
+saved archive/L9_mujoco_spiking_walker/results/phase2/fixed_t2c_sp.json (21 jobs, 95s)
