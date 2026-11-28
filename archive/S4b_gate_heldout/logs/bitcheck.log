@@ -1,0 +1,3 @@
+bitcheck: 1 units x 1 arms, 0 tasks done, 1 to run
+  [1/1] bitcheck | ThreshAdapt gated SNNv2 net0 seed8000: 0.50 (0.2 min)  elapsed 0.2 min, eta 0 min
+done in 0.2 min

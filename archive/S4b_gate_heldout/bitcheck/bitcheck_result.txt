@@ -1,0 +1,3 @@
+episodes: 30/30 identical (S4' ev_steer_bias gated net0 seed8000 vs S4b runner re-run, PC 2)
+weightlog identical (all columns, exact): True
+success 0.5 0.5

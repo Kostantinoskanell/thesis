@@ -1334,3 +1334,12 @@ thing" must have an entry saying why and when to revisit._
   of division, so θ never drops below the trained θ₀. Result: equivalent on lidar_yaw and sensor_bias
   (TOST), inconclusive on trained faults (−2.2 [−5.8, +1.3], TOST p 0.068), +4.5 on range_noise
   (secondary); 28–40 % fewer input events per decision.
+* **Amendment 2026-11-28 (held-out test, `archive/S4b_gate_heldout/`, pre-registered sha edbac133…,
+  verified by the lead from the raw CSVs).** Gate parameters frozen; 5 shifts never used in S4′/P3,
+  60 units each. Gated − Frozen is TOST-equivalent (non-harm) on all of them: actuator_asym −1.8
+  [−4.7, +1.0], torque_loss +0.4, payload +0.2, terrain +0.2, lidar_stale −0.7. Only actuator_asym
+  moved ungated ThreshAdapt (−4.4, Holm p 0.003, static-collision signature like steer_bias); the gate
+  halves that harm (gated − TA +2.6 [−0.1, +5.2], n.s.), closing 21 % of the time vs 70 % under
+  steer_bias. Pre-registered verdict GENERALISES, but weak: no held-out shift produced a ThreshAdapt
+  *gain*, so "keeps gains on unseen shifts" is untested. Caveat (2) revised: the gate is not a
+  steer_bias-only detector, but closes only partly on milder one-sided pulls. Status stays PROPOSED.

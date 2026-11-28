@@ -170,3 +170,9 @@ Newest entries at the bottom.
 * **Track C2 launched** (`archive/S4b_gate_heldout/`): pre-registered test of the D30 gate, parameters
   frozen, on held-out shifts (actuator_asym, torque_loss, payload; secondary terrain/lidar_stale),
   60 units each, 8 workers — addresses caveat (2) of D30 (gate may be a steer_bias detector).
+
+### 2026-11-28 04:40 — Track C2 verified + committed
+* Pre-reg (sha edbac133…, 03:48:31) precedes the first run; verdict rule read from the file. All Δ,
+  Holm and TOST p recomputed from the raw CSVs (match). Bit-check of the new runner vs an S4′ unit 30/30.
+* Gate non-harm on all 5 held-out shifts; halves the one held-out harm (actuator_asym TA −4.4 → gated
+  −1.8); "keeps gains on unseen shifts" untested (no held-out TA gain). D30 amended.

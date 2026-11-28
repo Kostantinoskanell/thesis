@@ -1,0 +1,5 @@
+Frozen SNNv2: replay matches CSV for episodes 0..0: True (static collision)
+ThreshAdapt SNNv2: replay matches CSV for episodes 0..0: True (goal)
+ThreshAdapt gated SNNv2: replay matches CSV for episodes 0..0: True (goal)
+gif_actuator_asym_net0_seed9200_ep1.gif: 39 frames, dpi 80, 253 KB
+/home/ricky-stanicky/Bobot_Kanellos/thesis/archive/S4b_gate_heldout/gif_actuator_asym_net0_seed9200_ep1.gif all replays match: True
