@@ -1,0 +1,92 @@
+{
+ "status": "PRE-REGISTERED 2026-11-28 04:18 EET (PC 2) before any E5/E6 episode, including the bit-check. sha256 of this file in preregistration.sha256; scripts/e56_runner.py refuses to run if it changes.",
+ "question": "R4 backlog E6 (dose-response) and E5 (onset -> offset -> second shift) for the only plasticity mechanism with effects on SNN v2: homeostatic threshold adaptation (ThreshAdapt, M14, eta 2^-10), with and without the S4' efference-copy gate (D30), vs Frozen SNN v2.",
+ "arms": {
+  "Frozen SNNv2": {},
+  "ThreshAdapt SNNv2": {"eta": 0.0009765625},
+  "ThreshAdapt gated SNNv2": {"eta": 0.0009765625, "gate_gain": 1.0, "gate_beta": 0.015625, "gate_rev": 0.03125, "gate_lo": 0.2, "gate_hi": 0.4}
+ },
+ "arm_sources": "ThreshAdapt eta 2^-10 = archive/P3_adaptation/eta_choice.json; gate params verbatim from archive/S4_homeostatic_gate/gate_choice.json (sha256 8974246d9ad4ca1d62c567fba0eb21e92f29ec66ab3952f1136d984892d8af57, checked by the runner). No retuning of anything.",
+ "nets": "frozen SNN v2 seeds 0, 1, 2 (assets/snn_v2/snn_v2_seed{n}.pt)",
+ "onset": "3.0 s within every shifted episode (R4_ONSET_S, as P3 / S4' / S4b); default shift params",
+
+ "E6": {
+  "design": "3 arms x 8 cells (2 shifts x 4 severities) x 120 units x 30 episodes = 86,400 episodes. The SAME 120 units (same env seeds) in every cell, so per-unit dose-response slopes are within-unit.",
+  "severities": {"steer_bias": [0.3, 0.5, 0.7, 0.9], "cmd_latency": [10, 15, 25, 35]},
+  "severity_rationale": "From the R4 frozen-SNN-v2 screen (archive/R4_shifts/README.md, onset 3 s, seeds 50000+, no-shift 72%). steer_bias: 0.2: 75%, 0.35: 73%, 0.5: 60%, 0.7 (chosen): 47%, 0.9: 12% -> 0.3 (mild, ~no frozen deficit), 0.5, 0.7 (R4_CHOSEN), 0.9 (beyond; near floor). cmd_latency (steps x 40 ms): 3/6/10: ~72% (no deficit), 15: 62%, 25 (chosen): 47%, 35: 23%, 50: 10% -> 10 (mild; 0.4 s, no frozen deficit), 15 (0.6 s), 25 (R4_CHOSEN, 1.0 s), 35 (1.4 s, beyond). 50 was not used because frozen is near the floor (10%) there.",
+  "seeds": [9500, 9539],
+  "units": "3 nets x unit seeds 9500-9539 = 120 units; env seeds seed*100 + ep = 950000-953929, identical for all arms and all cells (paired); thresholds carried across the 30 episodes of a unit (p2_runner.run_task, unchanged).",
+  "eps": 30
+ },
+
+ "E5": {
+  "design": "Two 40-episode sequences per unit, 3 arms, 120 units: 2 x 3 x 120 x 40 = 28,800 episodes. Controller state (thresholds dth, rate EMAs rbar) is carried across ALL 40 episodes of a sequence (as within a P3 unit); the gate EMA s is reset at every episode start (as in S4'). Within a shifted episode the shift starts at 3 s.",
+  "sequences": {
+   "A": [
+    {"label": "W1_pre", "n_eps": 10, "shift": "none", "severity": 0.0},
+    {"label": "W2_steer", "n_eps": 10, "shift": "steer_bias", "severity": 0.7},
+    {"label": "W3_offset", "n_eps": 10, "shift": "none", "severity": 0.0},
+    {"label": "W4_latency", "n_eps": 10, "shift": "cmd_latency", "severity": 25}
+   ],
+   "B": [
+    {"label": "W1_pre", "n_eps": 10, "shift": "none", "severity": 0.0},
+    {"label": "W2_none", "n_eps": 10, "shift": "none", "severity": 0.0},
+    {"label": "W3_offset", "n_eps": 10, "shift": "none", "severity": 0.0},
+    {"label": "W4_latency", "n_eps": 10, "shift": "cmd_latency", "severity": 25}
+   ]
+  },
+  "sequence_rationale": "B is the no-steer-history control on the SAME units and env seeds (env seed = seed*100 + global episode index, identical in A and B), so A - B isolates the effect of having adapted under steer_bias in episodes 11-20. Frozen has no cross-episode state, so its rows in W1, W3, W4 must be identical in A and B (checked; a determinism check).",
+  "seeds": [9600, 9639],
+  "units": "3 nets x unit seeds 9600-9639 = 120 units; env seeds 960000-963939",
+  "eps_per_block": 40
+ },
+
+ "seeds_disjoint_from": "S4'/P3 evaluation 8000-8039 (env 800000-803929); S4b 9200-9219 (env 920000-921929); E1 31000-31019 (env 3,100,000+); R4/S4'/P3 screening 50000-50019 and 60000-60029 (and 5,000,000+ / 6,000,000+); T2 30000-30149; P1/D-A 7000-7119 (env 700000-711929); P2 eta calib 9900-9901; P4 DAgger collection env seeds 9,000,000+. E6 and E5 use disjoint unit seeds (9500-9539 vs 9600-9639).",
+
+ "bitcheck_before_main": "scripts/e56_runner.py --exp bitcheck: re-run with run_block (constant-shift block of 30 episodes, env REBUILT EVERY EPISODE as a stress test of the segment logic) (i) S4' gated steer_bias 0.7 net 0 seed 8000, (ii) S4b Frozen actuator_asym net 0 seed 9200, (iii) S4b ThreshAdapt actuator_asym net 0 seed 9200. Require 30/30 identical (reached, collision, collision_kind, fell, steps, env_seed) and identical weightlog columns where a reference weightlog exists. If any fails: stop, debug log, no main run.",
+
+ "statistics": {
+  "unit_statistic": "per-unit success rate (%) over the episodes of the cell / window; complete units only (all arms present).",
+  "paired_delta": "mean over units of paired differences (pts); bootstrap 95% CI (10k resamples, seed 0); paired t; TOST +-5 pts (p = max of the two one-sided paired t tests).",
+  "slope": "E6: for each unit, OLS slope of its paired Delta (arm - Frozen) on severity over the 4 severities; units = 120 slopes; one-sample t (two-sided) and bootstrap 95% CI. Units of slope: steer_bias pts per 0.1 rad/s; cmd_latency pts per 10 steps (0.4 s). Robustness (secondary): statsmodels MixedLM Delta ~ severity with random intercept and slope per unit.",
+  "holm": "Holm within each listed family."
+ },
+
+ "E6_primary": {
+  "family": "4 slope tests (Holm): TA-F on steer_bias, TA-F on cmd_latency, G-F on steer_bias, G-F on cmd_latency (two-sided).",
+  "closure_family": "2 tests (Holm): slope of the per-unit gate closure fraction (weightlog gate_closed_frac = fraction of decisions with third factor m < 0.5, mean over the unit's 30 episodes) on severity, per shift, gated arm, two-sided.",
+  "predictions": {
+   "P6.1": "TA harm grows with steer_bias severity: TA-F slope on steer_bias < 0. (Floor caveat: at 0.9 Frozen is near 12% on the screen, which bounds the absolute harm; the relative harm (1 - TA/F) is reported as secondary.)",
+   "P6.2": "The gate blocks the steer_bias harm at every severity: G-F TOST +-5 equivalent at each of the 4 steer_bias severities (Holm over 4). Partial leakage is possible at 0.3, where the compensating steering may be too weak to close the gate (cf. S4b actuator_asym).",
+   "P6.3": "The TA latency gain grows with latency: TA-F slope on cmd_latency > 0 (low confidence; at 10 steps Frozen has no deficit, so we expect TA-F ~ 0 there; the gain at 25 was +3.5 in P3).",
+   "P6.4": "The gate gives up part of the latency gain at every latency severity: G-TA < 0 at 25 (as S4': -2.2); direction at other severities descriptive.",
+   "P6.5": "Gate closure rises with severity on both shifts (closure slope > 0)."
+  },
+  "secondary": "per-cell Delta (TA-F, G-F, G-TA) with CIs, TOST, Holm across the 8 cells per contrast; retention R = (G-F)/(TA-F) where TA-F is significant; failure composition (static / dynamic collision, timeout, fall) per cell; closure per cell; mean |dth| per cell; per-net signs. Any curve fit beyond linear (e.g. quadratic, threshold model) is exploratory."
+ },
+
+ "E5_primary": {
+  "family": "4 tests (Holm): Q5.1 drift cost TA, Q5.2 drift cost gated, Q5.3 transfer TA, Q5.4 transfer gated.",
+  "Q5.1_Q5.2_drift_cost": "D = (arm - F) in sequence A window W3_offset minus (arm - F) in sequence B window W3_offset, per unit (episodes 21-30). Verdict: 'no drift cost' iff TOST +-5 Holm p < 0.05 (and not a significant loss); 'drift cost' iff D < 0 with two-sided Holm p < 0.05; else 'inconclusive'. Equality of Frozen rows in A and B makes D = arm_A - arm_B; D is used as defined either way.",
+  "Q5.3_Q5.4_transfer": "T = (arm - F) in A window W4_latency minus (arm - F) in B window W4_latency (episodes 31-40, cmd_latency 25 after a steer_bias history vs after none). Verdict: 'positive transfer' iff T > 0, Holm p < 0.05; 'interference' iff T < 0, Holm p < 0.05; 'no transfer effect (equivalent)' iff TOST +-5 Holm p < 0.05; else 'inconclusive'.",
+  "predictions": {
+   "P5.1": "ThreshAdapt recovers after offset: no drift cost over W3 (TOST equivalent). Reason: the M14 leak lambda = 2^-8 per decision (~10 s time constant) pulls dth back toward its no-shift equilibrium within the first offset episode; P3 found the cross-episode carry saturates within 1-2 episodes.",
+   "P5.2": "Gated: no drift cost (the gate's reverse leak already holds dth near 0 under steer_bias).",
+   "P5.3": "No transfer effect for TA (equivalent): the steer_bias-adapted state is gone before episode 31 (10 no-shift episodes in between).",
+   "P5.4": "No transfer effect for gated (equivalent)."
+  },
+  "secondary_pre_stated": [
+   "Replication within the block: TA-F and G-F per window in A and B (W1 none: both ~0; A W2 steer_bias: TA-F strongly negative (P3 -25.8), G-F ~0; W4 latency: TA-F > 0).",
+   "Recovery transient: (arm - F) in A vs B for the first offset episode (ep index 20, episode 21) alone and for episodes 21-22, paired over units, reported with CI (single-episode outcomes, low power; descriptive).",
+   "Threshold drift from the weightlog: mean |dth| (layer 0, end of episode) per episode for A vs B; the decay after offset.",
+   "Onset transient (descriptive): (arm - F) in the first steer_bias episode (ep index 10) vs the rest of W2.",
+   "Per-episode success curves with bootstrap 95% CIs for the three arms in A and B."
+  ]
+ },
+
+ "failure_composition": "per arm x cell / window: static / dynamic collision, fell, timeout (% of episodes).",
+ "stopping_rule": "Target: all units complete within ~8 h wall time on 8 workers (expected 2-5 h). If the budget runs out, the analysis uses the largest prefix of unit seeds (in seed order) that is complete for every arm and cell / sequence of that experiment; this is reported. No peeking-based stopping.",
+ "gif_selection_rule": "E5 sequence A: the first unit in (seed, net) order (9600 net 0, net 1, net 2, 9601 ...) in which ThreshAdapt's outcome in episode index 20 (episode 21, the first offset episode) differs from Frozen's; render episode index 20 for Frozen, ThreshAdapt and gated side by side (state carried through episodes 0-19, replay checked against the CSV). If no such unit: seed 9600 net 0 episode index 20.",
+ "exploratory_labels": "Anything chosen after seeing results (extra breakdowns, alternative margins, model forms, figure choices) is labelled exploratory.",
+ "cpu": "at most 8 worker processes"
+}

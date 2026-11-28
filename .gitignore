@@ -49,3 +49,5 @@ archive/S4_homeostatic_gate/diagnosis/*.npz
 
 # D-A grid raw per-episode weight logs (12 MB); summary committed as weightlog_summary_lastep.csv
 archive/DA_device_plasticity/grid_t1/weightlog/
+# E5/E6 per-episode weight logs (21 MB, regenerable with scripts/e56_runner.py); derived drift numbers are in results.json
+archive/E56_dose_onset/runs/*/weightlog/

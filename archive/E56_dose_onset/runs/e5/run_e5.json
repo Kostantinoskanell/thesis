@@ -1,0 +1,35 @@
+{
+ "experiment": "e5",
+ "arms": {
+  "Frozen SNNv2": {},
+  "ThreshAdapt SNNv2": {
+   "eta": 0.0009765625
+  },
+  "ThreshAdapt gated SNNv2": {
+   "eta": 0.0009765625,
+   "gate_gain": 1.0,
+   "gate_beta": 0.015625,
+   "gate_rev": 0.03125,
+   "gate_lo": 0.2,
+   "gate_hi": 0.4
+  }
+ },
+ "launches": [
+  {
+   "time": "2026-11-28T04:18:15+0200",
+   "mujoco": "3.17.0",
+   "python": "3.11.17",
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+   "host": "ricky-stanicky-B860-DS3H-WIFI6E",
+   "prereg_sha256": "290f2278422e6800820af0e89c81715edd0e81c8379772897005da22b62a9ca5"
+  },
+  {
+   "time": "2026-11-28T04:18:15+0200",
+   "mujoco": "3.17.0",
+   "python": "3.11.17",
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+   "host": "ricky-stanicky-B860-DS3H-WIFI6E",
+   "prereg_sha256": "290f2278422e6800820af0e89c81715edd0e81c8379772897005da22b62a9ca5"
+  }
+ ]
+}

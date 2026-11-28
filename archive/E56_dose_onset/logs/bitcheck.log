@@ -1,0 +1,4 @@
+ThreshAdapt gated SNNv2 | steer_bias 0.7 | net 0 seed 8000: 30/30 episodes identical (reached, collision, collision_kind, fell, steps, env_seed); weightlog identical: True; success mine 0.500 ref 0.500
+Frozen SNNv2 | actuator_asym 0.6 | net 0 seed 9200: 30/30 episodes identical (reached, collision, collision_kind, fell, steps, env_seed); weightlog identical: None; success mine 0.500 ref 0.500
+ThreshAdapt SNNv2 | actuator_asym 0.6 | net 0 seed 9200: 30/30 episodes identical (reached, collision, collision_kind, fell, steps, env_seed); weightlog identical: True; success mine 0.533 ref 0.533
+ALL OK: True
