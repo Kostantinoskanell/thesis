@@ -238,3 +238,9 @@ Newest entries at the bottom.
 * The headings for 04:13, 04:15, 04:16, 04:17, 06:17, 06:19 and 06:22 had been written 25–85 min
   *ahead* of the clock (I estimated the time instead of reading it). They are now corrected to the
   git commit times. From here on every heading is taken from `date`.
+
+### 2026-11-28 06:23 — Track L9c launched (8 workers + GPU)
+* `archive/L9c_device_walker/`: write-verify programming (k = 0/1/3 retries) at L16/L32 for the
+  untuned and L9b fine-tuned walkers; PPO with device programming in the loop starting from dq16;
+  and, if time allows, exploratory on-chip adaptation. Pre-registered; uses a new fresh held-out set.
+* Running: L-C (8 workers) and L9c (8 workers + GPU), 16 of 18 allowed workers.
