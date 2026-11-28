@@ -171,13 +171,13 @@ Newest entries at the bottom.
   frozen, on held-out shifts (actuator_asym, torque_loss, payload; secondary terrain/lidar_stale),
   60 units each, 8 workers — addresses caveat (2) of D30 (gate may be a steer_bias detector).
 
-### 2026-11-28 04:40 — Track C2 verified + committed
+### 2026-11-28 04:13 — Track C2 verified + committed
 * Pre-reg (sha edbac133…, 03:48:31) precedes the first run; verdict rule read from the file. All Δ,
   Holm and TOST p recomputed from the raw CSVs (match). Bit-check of the new runner vs an S4′ unit 30/30.
 * Gate non-harm on all 5 held-out shifts; halves the one held-out harm (actuator_asym TA −4.4 → gated
   −1.8); "keeps gains on unseen shifts" untested (no held-out TA gain). D30 amended.
 
-### 2026-11-28 05:00 — Track E′ / L9 verified + committed
+### 2026-11-28 04:15 — Track E′ / L9 verified + committed
 * Lock-file hashes match; prereg 21:59 < held-out teacher run; phase-2 choice locked 03:39 from the
   selection set before any held-out run of a final arm (03:41). Recomputed from per-episode files:
   held-out falls per arm (t2c_sp 0/420, CPG T2 24, CPG T3 20, T1 2), tracking Δ vs teacher (t2c_sp
@@ -186,7 +186,7 @@ Newest entries at the bottom.
 * Lead's caveat added to D31: the 4.8× energy margin is at unequal tracking quality.
 * D31 + ROADMAP L9 row merged; thesis §7.8 filled.
 
-### 2026-11-28 05:10 — Track H (E5/E6) and Track L9b launched; Track B pinged
+### 2026-11-28 04:16 — Track H (E5/E6) and Track L9b launched; Track B pinged
 * Track H (`archive/E56_dose_onset/`, 8 workers): E6 dose-response (steer_bias, cmd_latency × ≥ 4
   severities) and E5 onset → offset → second shift for Frozen / ThreshAdapt / gated, pre-registered.
 * Track L9b (`archive/L9b_walker_followups/`, 8 workers + GPU): pre-registered BC-PPO with fall
@@ -194,7 +194,7 @@ Newest entries at the bottom.
   exploratory alternative L-B gate.
 * Track B: runs finished Fri ~21:40 but no report yet; asked for it.
 
-### 2026-11-28 05:40 — Track B (P4) verified + committed; thesis W1 slots all filled
+### 2026-11-28 04:17 — Track B (P4) verified + committed; thesis W1 slots all filled
 * DR distribution sha d98bd0b9… recorded 17:50:20, before the first training file (18:01).
   All headline contrasts recomputed from the raw CSVs (ref_pc2 + new): TA − DR cmd_latency +2.2
   (p 0.0055), ceilings +50.4/+23.5/+7.2/+13.6, DR ≈ Frozen under E2/E3, E1 DR +8.3. Match.
@@ -203,7 +203,7 @@ Newest entries at the bottom.
   `default_check/`) plus B's own before/after units: bit-identical.
 * D32 merged; R4 phase row 1b added; ROADMAP R4 row; thesis §5.5 + abstract/intro/discussion filled.
 
-### 2026-11-28 06:20 — Track H (E5/E6) verified + committed (4a99195); ERRATUM on sota_decisions.md
+### 2026-11-28 06:17 — Track H (E5/E6) verified + committed (4a99195); ERRATUM on sota_decisions.md
 * Prereg sha 290f2278… written 04:17:50, before `runs/` (04:18:15). I recomputed all 8 E6 cells
   (Frozen/TA/gated means, paired Δs, bootstrap CIs) and all E5 window means from the raw CSVs, and they
   match. The GIF (net 0, seed 9602, ep 21) and the dose-response figure were checked by eye.
@@ -233,3 +233,8 @@ Newest entries at the bottom.
   but its falls non-inferiority fails on the replication set. The reafference gate removes about
   80 % of ThreshAdapt's weak-leg harm, yet is still worse than Frozen.
 * ROADMAP L9b row, D31 amendment and debug-log index line added.
+
+### 2026-11-28 06:25 — ERRATUM: log timestamps
+* The headings for 04:13, 04:15, 04:16, 04:17, 06:17, 06:19 and 06:22 had been written 25–85 min
+  *ahead* of the clock (I estimated the time instead of reading it). They are now corrected to the
+  git commit times. From here on every heading is taken from `date`.
