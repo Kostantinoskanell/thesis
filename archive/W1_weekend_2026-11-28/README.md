@@ -202,3 +202,19 @@ Newest entries at the bottom.
   trap_layouts ids ≥ 1000) were covered by the lead's HEAD-vs-tree default check (21:15 Fri,
   `default_check/`) plus B's own before/after units: bit-identical.
 * D32 merged; R4 phase row 1b added; ROADMAP R4 row; thesis §5.5 + abstract/intro/discussion filled.
+
+### 2026-11-28 06:20 — Track H (E5/E6) verified + committed (4a99195); ERRATUM on sota_decisions.md
+* Prereg sha 290f2278… written 04:17:50, before `runs/` (04:18:15). I recomputed all 8 E6 cells
+  (Frozen/TA/gated means, paired Δs, bootstrap CIs) and all E5 window means from the raw CSVs, and they
+  match. The GIF (net 0, seed 9602, ep 21) and the dose-response figure were checked by eye.
+* Result: TA's steer harm and latency gain both scale with severity. The gate tracks severity and holds
+  ≡ Frozen on steer at all severities, but keeps only 15–18 % of the latency gain (protective, not
+  adaptive). S4′ C2's latency pass did not replicate (+0.8 [−0.8, +2.3]). E5: no drift cost and no
+  transfer. D30 amendment, R4 phase-3 row, S4′ row and ROADMAP updated.
+* Raw episode CSVs force-added (the repo-wide `runs/` ignore matched them); the 21 MB weight logs are
+  ignored.
+* **ERRATUM (lead error).** Commit 00dd841 (Track B) overwrote `docs/references/sota_decisions.md`
+  with the D32 entry alone, deleting D1–D31 (1,369 lines). I found this while merging the Track H
+  amendment. Restored from e61385a with D32 appended, in 4a99195. A scan of every weekend commit for
+  other large deletions found none (the remaining > 30-line deletions are planned `TODO(W1)`
+  placeholder replacements). Lesson: always run `git diff --stat` on curated docs before committing.
