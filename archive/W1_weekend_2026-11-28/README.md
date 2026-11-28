@@ -164,3 +164,9 @@ Newest entries at the bottom.
   linear L16 in programming error, 91 % vs 23 % retained) → D26 accumulate-then-write is the next arm.
 * Raw weight logs (12 MB) gitignored; per-unit summary committed.
 * 10 cores freed.
+
+### 2026-11-28 03:50 — cores reallocated
+* Track B's runs finished (report pending). L9 raised to 7 workers.
+* **Track C2 launched** (`archive/S4b_gate_heldout/`): pre-registered test of the D30 gate, parameters
+  frozen, on held-out shifts (actuator_asym, torque_loss, payload; secondary terrain/lidar_stale),
+  60 units each, 8 workers — addresses caveat (2) of D30 (gate may be a steer_bias detector).
