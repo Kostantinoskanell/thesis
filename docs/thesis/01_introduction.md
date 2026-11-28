@@ -73,9 +73,9 @@ archive/R4_experiment_design/README.md §2]
    depends on the shift (+19.9 trap, +3.5 latency, −25.8 steer bias) (Chapter 5) [src:
    archive/P1_powered_retest/README.md; archive/P3_adaptation/README.md]. DR-frozen and ceiling
    controls: `TODO(W1)`.
-3. **A device-aware e-prop model** with a pilot suggesting that realistic 16-level devices retain
-   — and may even compensate programming error with — the learning gain, while harsh 8-level
-   devices break it; powered grid `TODO(W1)` (Chapter 6).
+3. **A device-aware e-prop model** and a powered grid (120 units) showing that realistic
+   32-level memristive devices keep the full learning gain, 16-level devices about a quarter,
+   and harsh 8-level devices break it (Chapter 6).
 4. **A spiking Go2 walker** distilled from an MLP teacher, with a documented account of why direct
    PPO fails, and an energy analysis showing that only sparsity-regularised walkers at small T beat
    an int8 MLP under memory-aware accounting, at a higher cost of transport (single seed;

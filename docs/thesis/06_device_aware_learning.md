@@ -1,8 +1,7 @@
 # Chapter 6 — Device-aware learning: does on-chip e-prop survive memristive synapses?
 
-> Status: **draft** for the question, model, verification and pilot (§6.1–§6.4);
-> **`TODO(W1)`** for the powered device grid (§6.5), which is running on 28–29 Nov 2026
-> (weekend Track A). Pilot numbers copied from `archive/DA_device_plasticity/README.md` and
+> Status: **draft** for §6.1–§6.4 (pilot) and **§6.5 powered grid (120 units, 2026-11-28,
+> verified)**. §6.5 corrects the pilot's 16-level reading. Pilot numbers copied from `archive/DA_device_plasticity/README.md` and
 > `pilot_table.md`, and recomputed from `episodes_pilot.csv` (unit means, paired Δ) on
 > 2026-11-27.
 >
@@ -128,7 +127,7 @@ archive/DA_device_plasticity/fig_da_pilot.png]*
 
 * Programming the pretrained weights into realistic 16-level devices costs about 4–5 pts on its
   own (−4.6, not significant).
-* e-prop running on those same devices recovers more than that: +8.8 [+0.5, +17.0] vs the matched
+* *(Superseded by §6.5: at 120 units this is +2.4 [+0.4, +4.5].)* e-prop running on those same devices recovers more than that: +8.8 [+0.5, +17.0] vs the matched
   device-programmed frozen net. If confirmed, on-chip learning would compensate both the fault
   *and* the programming error — an argument for in-memory plastic synapses that needs the
   powered grid.
@@ -139,11 +138,11 @@ archive/DA_device_plasticity/fig_da_pilot.png]*
 * On these 8 units the ideal gain is +5.4 pts, below P1's net-0 average over 40 seeds (+7.9):
   the pilot units are not representative enough to estimate retention.
 
-## 6.5 Powered device grid, tier 1 — `TODO(W1)`
+## 6.5 Powered device grid, tier 1
 
-> **`TODO(W1)` — placeholder. Running 28–29 Nov 2026 (weekend Track A). Results will be appended
-> to `archive/DA_device_plasticity/` (`episodes_grid_t1.csv`, analysis files). Copy numbers from
-> there once verified; do not fill from memory.**
+> Run 27–28 Nov 2026 on PC 2 (weekend Track A), 120 units, verified by the lead; numbers from
+> `archive/DA_device_plasticity/README.md` "Powered grid tier 1 — result" and
+> `grid_t1/grid_t1_analysis.md`. **This result corrects the pilot reading of §6.4** (16 levels).
 
 ### 6.5.1 Design (pre-registered in the archive before launch)
 
@@ -169,21 +168,35 @@ WEEKEND_PROMPT_2026-11-28.md §6 Track A]
 * The anchor-only arm must not reproduce the gain; if it does, the device "gain" is dithering,
   not learning.
 
-### 6.5.3 Table and figure skeleton (to be filled)
+### 6.5.3 Result
+
+Deviation from the design: the float `Frozen SNN` / `e-prop SNN` rows were re-run on PC 2 instead of
+reused, because PC-1 rows are not bit-reproducible on Linux. The ideal gain replicates P1:
+**+10.2 [+8.6, +11.8]** (P1: +10.1). Frozen-dev arms were verified not to learn (0 write pulses).
 
 | device | e-prop dev | matched Frozen dev | Δ [95 % CI] | Holm p | gain retained [95 % CI] |
 |---|---|---|---|---|---|
-| L64 linear | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
-| L32 linear | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
-| L16 linear | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
-| L8 linear | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
-| L32 nl2 s2 d5 | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
-| L16 nl2 s2 d5 | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
-| L8 nl3 s5 d5 | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
-| Anchor L16 nl2 s2 d5 | (η = 0) | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | must be ≈ 0 |
+| L64 linear | 26.8 % | 19.3 % | +7.5 [+5.8, +9.3] | 1e-13 | 74 % [55, 96] |
+| L32 linear | 26.1 % | 15.9 % | +10.3 [+8.4, +12.2] | 6e-18 | **101 % [78, 129]** |
+| L16 linear | 22.1 % | 19.8 % | +2.3 [+0.5, +4.1] | 0.028 | 23 % [5, 42] |
+| L8 linear | 14.6 % | 31.3 % | −16.7 [−19.8, −13.8] | 3e-18 | negative |
+| L32 nl2 s2 d5 | 25.3 % | 16.0 % | +9.3 [+7.1, +11.4] | 5e-13 | **91 % [68, 118]** |
+| L16 nl2 s2 d5 | 20.4 % | 18.0 % | +2.4 [+0.4, +4.5] | 0.028 | 24 % [3, 46] |
+| L8 nl3 s5 d5 | 7.2 % | 19.9 % | −12.8 [−15.6, −10.1] | 1e-14 | negative |
+| Anchor L16 nl2 s2 d5 | (η = 0) | 18.0 % | −1.1 [−3.0, +0.8] | 0.29 (TOST p 6e-5) | ≈ 0 ✓ |
 
-*Figure 6.2 (`TODO(W1)`): retention vs levels, linear and realistic devices, with bootstrap CIs
-(`scripts/da_figures.py --merge`).*
+*Figure 6.2: gain retained vs levels [src: archive/DA_device_plasticity/grid_t1/fig_retention.png].*
+
+**Reading.** The learning gain survives realistic devices **at 32 levels** (≈ 5 bits), with
+nonlinearity ν = 2, 2 % cycle-to-cycle and 5 % device-to-device variation. At 16 levels the gain
+is still statistically significant but only about a quarter survives, and it is also equivalent
+to zero within ±5 pts; the pilot's +8.8 (n = 8) overstated it about four-fold. Harsh 8-level devices
+break learning. The anchor-only control is equivalent to zero, so the gain is learning, not
+dithering. *Exploratory:* realistic L32 has about the same static programming error as linear L16
+(0.31 vs 0.28 relative) yet keeps 91 % vs 23 % of the gain, so update resolution, not programming
+error, is what limits learning — which points to accumulate-then-write schemes (D26) for 16-level
+devices. Device-cost contrasts rest on 3 programmed networks (programming is deterministic per
+net); the apparent +13.8 of "Frozen dev L8" comes from one network.
 
 **Tier 2** (one-factor sweeps at L32: nonlinearity, c2c, range, read noise; 60 units) is
 recommended only after reading the tier-1 retention curve and is **not** part of this weekend
@@ -200,16 +213,16 @@ threshold offsets rather than synapses) or dropped. `TODO`: decision for the stu
 
 **Why it matters for hardware.** The FPGA chapter (9) stores weights digitally at int8; the
 device-aware result asks what happens one step further, when plastic weights are analog
-conductances. The pilot suggests two things that the grid will test: that device programming
-error alone costs measurable success, and that a credit-assigned online rule can recover it.
-If both hold at 16 levels with realistic nonlinearity and noise, on-chip learning has a role
-that does not depend on distribution shift at all: compensating the substrate.
+conductances. The powered grid shows that a credit-assigned online rule keeps its full gain on realistic
+32-level devices but only a quarter of it at 16 levels; the pilot's suggestion that learning also
+compensates the programming error did not survive powering (device-cost contrasts are small and
+rest on 3 programmed networks).
 
 **Volatile devices as adaptive encoders.** The second Prodromakis link is an
 adaptive-threshold delta-modulation encoder built from volatile memristors (Guo, Prodromakis,
 Wang et al. 2025 `[cite-TODO]`), structurally the sigma-delta encoder of SNN v2 with a
 self-adapting threshold [src: archive/R5_prodromakis_link/README.md]. Its software analogue is an
-arm of S4′ (`TODO(W1)`, Chapter 5 §5.5.3).
+arm of S4′ (Chapter 5 §5.5.3: equivalent accuracy, 28–40 % fewer input events).
 
 **Honest scope.** The model is a behavioural device model (NeuroSim-style), not a circuit or
 physics simulation; read noise and IR drop are not modelled in the pilot; the plastic layers are

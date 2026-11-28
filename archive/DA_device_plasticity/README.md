@@ -1,9 +1,14 @@
 # D-A — Device-aware plasticity: e-prop on memristive synapses
 
-**Date:** 2026-11-26 · **Part of:** R4 (`archive/R4_experiment_design/README.md`, row D-A) ·
-**Motivation:** R5 (`archive/R5_prodromakis_link/README.md`) · **Status:** model and verification
-done. Pilot: the e-prop arms are done; the matched device-frozen arms are being **re-run** (see
-Pilot incident). Powered grid proposed, **not launched**.
+**Date:** 2026-11-26 (model, pilot) · 2026-11-28 (powered grid tier 1, W1, PC 2) · **Part of:** R4
+(`archive/R4_experiment_design/README.md`, row D-A) · **Motivation:** R5
+(`archive/R5_prodromakis_link/README.md`) · **Status:** model, verification, pilot and **powered
+grid tier 1 (120 units) done** — see "Powered grid tier 1 — result" below. Tier 2 not launched.
+
+> **Erratum (2026-11-28).** The pilot reading "e-prop on realistic 16-level devices recovers +8.8
+> [+0.5, +17.0]" (n = 8 units) overstated the effect about four-fold. At 120 units it is **+2.4
+> [+0.4, +4.5]**, i.e. 24 % of the ideal gain. **32 levels** are what is needed to keep the gain
+> (91–101 %). The pilot line "64 levels keep the full ideal gain" is also revised: 74 % [55, 96].
 
 ![D-A pilot](fig_da_pilot.png)
 
@@ -272,7 +277,7 @@ retained") and `fig_da_pilot.png`.
 * **Ideal-like devices (64 levels, linear) keep the full ideal gain** (+6.7 vs +5.4).
 * The "gain retained" percentages are unstable at n = 8 (ideal gain +5.4 ± 10). Do not quote them.
 
-## Proposed powered grid (not launched)
+## Powered grid design (tier 1 run 2026-11-27/28 in W1 — result in the next section; tier 2 not launched)
 
 **Units.**
 * Tier 1: 3 nets × 40 seeds (7000–7039) = 120 units, the same as P1.
@@ -316,6 +321,70 @@ python scripts/powered_retest.py --shift sensor --severity 0.20 --nets 0,1,2 --s
 "e-prop dev L64 SNN,Frozen dev L64 SNN,e-prop dev L32 SNN,Frozen dev L32 SNN,e-prop dev L16 SNN,Frozen dev L16 SNN,e-prop dev L8 SNN,Frozen dev L8 SNN,e-prop dev L32 nl2 s2 d5 SNN,Frozen dev L32 nl2 s2 d5 SNN,e-prop dev L16 nl2 s2 d5 SNN,Frozen dev L16 nl2 s2 d5 SNN,e-prop dev L8 nl3 s5 d5 SNN,Frozen dev L8 nl3 s5 d5 SNN,Anchor dev L16 nl2 s2 d5 SNN"
 # then append the P1 Frozen SNN / e-prop SNN rows (episodes_sensor_0.2_P1core.csv) for the analysis
 ```
+
+## Powered grid tier 1 — result (W1, 2026-11-28, PC 2, MuJoCo 3.17.0)
+
+![D-A grid tier 1](grid_t1/fig_retention.png)
+
+**What ran.** The pre-registered tier-1 grid above: 15 device arms + `Frozen SNN` + `e-prop SNN`,
+3 nets × seeds 7000–7039 × 30 episodes (120 units, 61,200 episodes), sensor dropout 0.20, 10
+workers, 349 + 255 min. Interim at 60 units (`grid_t1/interim_60/`), then the same resumable run
+was extended, as planned. **Deviation from the design:** the P1 float rows were *re-run* on PC 2
+instead of reused, because PC-1 rows are not bit-reproducible on Linux
+(`docs/debug-log/2026-11-27_cross-platform-nonreproducibility.md`). Read-out script:
+`scripts/da_grid_analysis.py` → `grid_t1/grid_t1_analysis.md`, `grid_t1_summary.json`.
+
+**Checks.** Frozen-dev arms really do not learn: 0 write pulses in all their weight logs and a
+constant programmed-vs-float deviation within every file. The ideal gain replicates P1:
+e-prop − Frozen = **+10.2 [+8.6, +11.8]** (P1 on PC 1: +10.1); per net +9.1 / +12.2 / +9.2.
+
+| device | e-prop dev | matched Frozen dev | Δ [95 % CI] | Holm p | TOST ±5 p | **gain retained [95 % CI]** | rel. programming error L0 / L2 |
+|---|---|---|---|---|---|---|---|
+| L64 linear | 26.8 % | 19.3 % | +7.5 [+5.8, +9.3] | 1e-13 | 1 | **74 % [55, 96]** | 0.07 / 0.12 |
+| L32 linear | 26.1 % | 15.9 % | +10.3 [+8.4, +12.2] | 6e-18 | 1 | **101 % [78, 129]** | 0.13 / 0.25 |
+| L16 linear | 22.1 % | 19.8 % | +2.3 [+0.5, +4.1] | 0.028 | 0.002 | **23 % [5, 42]** | 0.28 / 0.54 |
+| L8 linear | 14.6 % | 31.3 % | −16.7 [−19.8, −13.8] | 3e-18 | 1 | negative | 0.63 / 1.37 |
+| L32 nl2 s2 d5 | 25.3 % | 16.0 % | +9.3 [+7.1, +11.4] | 5e-13 | 1 | **91 % [68, 118]** | 0.31 / 0.58 |
+| L16 nl2 s2 d5 | 20.4 % | 18.0 % | +2.4 [+0.4, +4.5] | 0.028 | 0.010 | **24 % [3, 46]** | 0.40 / 0.75 |
+| L8 nl3 s5 d5 | 7.2 % | 19.9 % | −12.8 [−15.6, −10.1] | 1e-14 | 1 | negative | 0.95 / 1.90 |
+| Anchor L16 nl2 s2 d5 (η = 0) | 16.9 % | 18.0 % | −1.1 [−3.0, +0.8] | 0.29 | 6e-5 | −10 % | — |
+
+Float references: Frozen SNN 17.5 %, e-prop SNN 27.7 %. MDE80 2.5–4.4 pts per contrast.
+
+**Pre-registered verdicts.**
+* Minimum levels with a significant gain: **16** (linear and realistic), but at 16 levels only about
+  a quarter of the gain survives and the effect is also TOST-equivalent to 0 within ±5 pts
+  (significant *and* small). **32 levels keep essentially all of it**, with realistic
+  nonlinearity, 2 % cycle-to-cycle and 5 % device-to-device variation.
+* Harsh 8-level devices break learning (below the frozen float net as well: 14.6 / 7.2 vs 17.5 %).
+* Anchor-only does not reproduce the gain (TOST-equivalent to 0): the device gain is learning, not
+  stochastic-rounding dither toward W0.
+
+**Exploratory observations (seen after the data; not pre-registered).**
+1. **The programmed-weight error is not what limits learning.** Realistic L32 has about the same
+   programming error as linear L16 (0.31 vs 0.28 relative, L0) yet keeps 91 % vs 23 % of the gain.
+   The update resolution (one level = 1/32 vs 1/16 of the range) matters more than the static
+   error, consistent with the verification finding that at 16 levels updates become rare,
+   full-level jumps.
+2. **"Frozen dev L8" = 31.3 % vs Frozen SNN 17.5 %** comes from net 2 alone (+34.3; nets 0/1 −0.9,
+   +8.1). Linear programming is deterministic per net, so every device-cost contrast rests on
+   **3 programmed networks**, not 120 units; one heavily perturbed weak network got lucky. This also
+   inflates the L8 "vs matched" deficit; against Frozen SNN e-prop dev L8 is −2.7 / −5.0 / −1.0 per net.
+3. L32 linear is driven by nets 1–2 (+14.3, +13.8; net 0 +2.8).
+4. A unit learns with ≈ 2×10⁷ write pulses per 30 episodes on each plastic layer
+   (`grid_t1/weightlog_summary_lastep.csv`); this is the number a device-energy estimate would use.
+
+**Implication for hardware (Chapter 6, D26).** For on-chip e-prop on memristive synapses, target
+≥ 32 conductance levels (≈ 5 bits); 16-level devices need an accumulate-then-write scheme (D26) to
+recover update resolution. Tier 2 (one-factor sweeps at L32) and a D26 accumulate-then-write arm at
+L16 are the recommended next runs; not launched this weekend.
+
+**Files.** `grid_t1/episodes_grid_t1.csv` (all rows), `arms.txt`, `run_grid_t1_{a,b}.log`,
+`grid_t1_analysis.md`, `grid_t1_summary.json`, `fig_retention.png`, `retention.gif`,
+`weightlog_summary_lastep.csv` (raw per-episode logs, 12 MB, kept locally, gitignored),
+`interim_60/` (60-unit snapshot + note).
+
+### Pending: SNN v2 device run
 
 **SNN v2 run** (R4 D-A part ii, on the strongest R4 shift). This comes after phase 1. It
 needs an SNN v2 e-prop controller, which does not exist yet. The device wrapper itself only

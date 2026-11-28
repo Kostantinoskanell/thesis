@@ -15,7 +15,7 @@
 | H2 energy | SNN v2 881 nJ: 2.70× below dense, 1.37× below sparse int8 MLP; 0.83× of its own sparse 3-bit twin | analytical only | Ch. 8 |
 | HL locomotion | not supported for the CPG; a no-CPG sparse walker beats the int8 MLP on compute (80.0 nJ, 1.59×) at higher CoT | single seed | Ch. 7 |
 | H3 hardware | not started | — | Ch. 9 |
-| D-A devices | pilot: L16 realistic +8.8 [+0.5, +17.0] vs matched device-frozen; L8 harsh breaks learning | pilot (8 units) | Ch. 6 |
+| D-A devices | L32 realistic keeps 91 % [68, 118] of the gain; L16 ≈ 24 % (significant but small); L8 breaks learning; anchor ≈ 0 | powered (120 units) | Ch. 6 |
 | H4 noise robustness | **refuted**: at σ = 0.8 frozen MLP 38 % vs frozen (rate-coded) SNN 18 % | 5 seeds × 10 episodes per point | archive/M6_energy/README.md "Result 6" |
 
 **H4 in one paragraph (draft).** The original proposal expected the SNN to degrade more

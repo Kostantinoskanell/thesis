@@ -1,0 +1,1022 @@
+episodes_grid_t1.csv: 0 tasks already done, 1020 to run (30600 episodes, 10 workers)
+  [1/1020] Frozen dev L16 SNN net0 seed7000: 0.17  elapsed 0.5 min, eta 477.3 min
+  [2/1020] Frozen dev L32 SNN net0 seed7000: 0.17  elapsed 0.5 min, eta 258.9 min
+  [3/1020] Frozen dev L64 SNN net0 seed7000: 0.13  elapsed 0.6 min, eta 216.7 min
+  [4/1020] Frozen dev L8 SNN net0 seed7000: 0.07  elapsed 0.9 min, eta 236.5 min
+  [5/1020] Frozen SNN net0 seed7000: 0.10  elapsed 0.9 min, eta 190.2 min
+  [6/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7000: 0.30  elapsed 1.1 min, eta 178.7 min
+  [7/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7000: 0.20  elapsed 1.7 min, eta 242.7 min
+  [8/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7000: 0.07  elapsed 1.7 min, eta 217.3 min
+  [9/1020] e-prop SNN net0 seed7000: 0.20  elapsed 1.9 min, eta 208.8 min
+  [10/1020] e-prop dev L16 SNN net0 seed7000: 0.17  elapsed 2.5 min, eta 253.0 min
+  [11/1020] Frozen SNN net1 seed7000: 0.10  elapsed 2.9 min, eta 261.8 min
+  [12/1020] e-prop dev L64 SNN net0 seed7000: 0.30  elapsed 3.1 min, eta 257.7 min
+  [13/1020] e-prop dev L32 SNN net0 seed7000: 0.23  elapsed 3.1 min, eta 241.5 min
+  [14/1020] e-prop dev L8 SNN net0 seed7000: 0.17  elapsed 3.2 min, eta 233.3 min
+  [15/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7000: 0.20  elapsed 3.4 min, eta 228.1 min
+  [16/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7000: 0.17  elapsed 3.8 min, eta 238.0 min
+  [17/1020] Frozen dev L16 SNN net1 seed7000: 0.10  elapsed 3.9 min, eta 231.3 min
+  [18/1020] Frozen dev L64 SNN net1 seed7000: 0.13  elapsed 3.9 min, eta 218.7 min
+  [19/1020] Frozen dev L32 SNN net1 seed7000: 0.13  elapsed 4.0 min, eta 209.1 min
+  [20/1020] e-prop SNN net1 seed7000: 0.13  elapsed 4.5 min, eta 227.2 min
+  [21/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7000: 0.07  elapsed 5.1 min, eta 241.4 min
+  [22/1020] Frozen dev L8 SNN net1 seed7000: 0.03  elapsed 5.1 min, eta 231.5 min
+  [23/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7000: 0.03  elapsed 5.8 min, eta 250.5 min
+  [24/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7000: 0.03  elapsed 5.9 min, eta 244.9 min
+  [25/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7000: 0.10  elapsed 7.0 min, eta 278.2 min
+  [26/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7000: 0.20  elapsed 7.6 min, eta 291.5 min
+  [27/1020] e-prop dev L8 SNN net1 seed7000: 0.07  elapsed 8.6 min, eta 315.7 min
+  [28/1020] Frozen SNN net2 seed7000: 0.10  elapsed 9.1 min, eta 321.8 min
+  [29/1020] e-prop dev L64 SNN net1 seed7000: 0.17  elapsed 9.5 min, eta 323.3 min
+  [30/1020] e-prop dev L32 SNN net1 seed7000: 0.13  elapsed 9.7 min, eta 320.2 min
+  [31/1020] Frozen dev L64 SNN net2 seed7000: 0.13  elapsed 10.2 min, eta 325.1 min
+  [32/1020] Frozen dev L32 SNN net2 seed7000: 0.07  elapsed 10.7 min, eta 330.5 min
+  [33/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7000: 0.00  elapsed 10.8 min, eta 321.6 min
+  [34/1020] e-prop dev L16 SNN net1 seed7000: 0.07  elapsed 11.2 min, eta 324.3 min
+  [35/1020] Frozen dev L16 SNN net2 seed7000: 0.13  elapsed 11.4 min, eta 319.8 min
+  [36/1020] Frozen dev L8 SNN net2 seed7000: 0.40  elapsed 11.5 min, eta 314.5 min
+  [37/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7000: 0.20  elapsed 12.2 min, eta 324.0 min
+  [38/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7000: 0.20  elapsed 12.3 min, eta 317.5 min
+  [39/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7000: 0.10  elapsed 12.7 min, eta 319.6 min
+  [40/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7000: 0.07  elapsed 12.9 min, eta 316.1 min
+  [41/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7000: 0.20  elapsed 13.1 min, eta 311.9 min
+  [42/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7000: 0.17  elapsed 13.5 min, eta 315.5 min
+  [43/1020] e-prop SNN net2 seed7000: 0.13  elapsed 13.6 min, eta 309.5 min
+  [44/1020] Frozen SNN net0 seed7001: 0.43  elapsed 15.0 min, eta 333.0 min
+  [45/1020] e-prop dev L64 SNN net2 seed7000: 0.20  elapsed 15.3 min, eta 330.9 min
+  [46/1020] e-prop dev L16 SNN net2 seed7000: 0.10  elapsed 15.5 min, eta 327.6 min
+  [47/1020] Frozen dev L64 SNN net0 seed7001: 0.33  elapsed 16.1 min, eta 333.0 min
+  [48/1020] e-prop dev L32 SNN net2 seed7000: 0.10  elapsed 16.2 min, eta 327.9 min
+  [49/1020] e-prop dev L8 SNN net2 seed7000: 0.10  elapsed 16.9 min, eta 335.7 min
+  [50/1020] Frozen dev L32 SNN net0 seed7001: 0.37  elapsed 17.2 min, eta 333.6 min
+  [51/1020] e-prop SNN net0 seed7001: 0.47  elapsed 17.4 min, eta 330.3 min
+  [52/1020] Frozen dev L16 SNN net0 seed7001: 0.30  elapsed 17.6 min, eta 326.8 min
+  [53/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7000: 0.00  elapsed 18.8 min, eta 342.7 min
+  [54/1020] Frozen dev L8 SNN net0 seed7001: 0.37  elapsed 18.9 min, eta 338.7 min
+  [55/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7001: 0.27  elapsed 19.4 min, eta 341.2 min
+  [56/1020] e-prop dev L64 SNN net0 seed7001: 0.40  elapsed 20.0 min, eta 344.1 min
+  [57/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7000: 0.13  elapsed 20.1 min, eta 339.7 min
+  [58/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7000: 0.17  elapsed 20.1 min, eta 333.8 min
+  [59/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7000: 0.17  elapsed 20.4 min, eta 331.6 min
+  [60/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7001: 0.07  elapsed 20.6 min, eta 330.1 min
+  [61/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7001: 0.10  elapsed 20.9 min, eta 329.2 min
+  [62/1020] e-prop dev L32 SNN net0 seed7001: 0.43  elapsed 21.1 min, eta 326.1 min
+  [63/1020] Frozen SNN net1 seed7001: 0.37  elapsed 21.6 min, eta 328.3 min
+  [64/1020] Frozen dev L64 SNN net1 seed7001: 0.37  elapsed 22.0 min, eta 328.6 min
+  [65/1020] e-prop dev L8 SNN net0 seed7001: 0.33  elapsed 22.4 min, eta 328.7 min
+  [66/1020] Frozen dev L32 SNN net1 seed7001: 0.17  elapsed 22.6 min, eta 326.1 min
+  [67/1020] e-prop dev L16 SNN net0 seed7001: 0.27  elapsed 22.8 min, eta 324.1 min
+  [68/1020] Frozen dev L16 SNN net1 seed7001: 0.17  elapsed 23.0 min, eta 322.6 min
+  [69/1020] Frozen dev L8 SNN net1 seed7001: 0.30  elapsed 23.8 min, eta 327.4 min
+  [70/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7001: 0.50  elapsed 25.4 min, eta 345.1 min
+  [71/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7001: 0.20  elapsed 26.6 min, eta 355.0 min
+  [72/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7001: 0.27  elapsed 26.7 min, eta 352.1 min
+  [73/1020] e-prop SNN net1 seed7001: 0.27  elapsed 27.0 min, eta 350.5 min
+  [74/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7001: 0.20  elapsed 27.3 min, eta 349.2 min
+  [75/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7001: 0.40  elapsed 27.6 min, eta 347.2 min
+  [76/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7001: 0.40  elapsed 28.3 min, eta 351.1 min
+  [77/1020] e-prop dev L64 SNN net1 seed7001: 0.40  elapsed 29.1 min, eta 355.8 min
+  [78/1020] e-prop dev L32 SNN net1 seed7001: 0.43  elapsed 29.3 min, eta 354.0 min
+  [79/1020] e-prop dev L8 SNN net1 seed7001: 0.10  elapsed 29.3 min, eta 349.3 min
+  [80/1020] e-prop dev L16 SNN net1 seed7001: 0.13  elapsed 29.8 min, eta 350.4 min
+  [81/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7001: 0.27  elapsed 30.1 min, eta 348.5 min
+  [82/1020] Frozen SNN net2 seed7001: 0.37  elapsed 30.2 min, eta 345.4 min
+  [83/1020] Frozen dev L64 SNN net2 seed7001: 0.33  elapsed 30.2 min, eta 341.2 min
+  [84/1020] Frozen dev L32 SNN net2 seed7001: 0.23  elapsed 31.4 min, eta 349.4 min
+  [85/1020] Frozen dev L16 SNN net2 seed7001: 0.17  elapsed 31.4 min, eta 345.4 min
+  [86/1020] Frozen dev L8 SNN net2 seed7001: 0.57  elapsed 31.9 min, eta 346.1 min
+  [87/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7001: 0.23  elapsed 32.0 min, eta 343.5 min
+  [88/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7001: 0.20  elapsed 33.1 min, eta 350.4 min
+  [89/1020] e-prop SNN net2 seed7001: 0.30  elapsed 35.2 min, eta 367.7 min
+  [90/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7001: 0.13  elapsed 35.7 min, eta 369.3 min
+  [91/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7001: 0.30  elapsed 36.1 min, eta 368.5 min
+  [92/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7001: 0.33  elapsed 36.1 min, eta 364.6 min
+  [93/1020] e-prop dev L64 SNN net2 seed7001: 0.40  elapsed 36.8 min, eta 366.4 min
+  [94/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7001: 0.33  elapsed 37.2 min, eta 366.4 min
+  [95/1020] e-prop dev L32 SNN net2 seed7001: 0.40  elapsed 37.3 min, eta 362.8 min
+  [96/1020] e-prop dev L16 SNN net2 seed7001: 0.20  elapsed 37.6 min, eta 362.4 min
+  [97/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7001: 0.10  elapsed 37.7 min, eta 358.5 min
+  [98/1020] Frozen SNN net0 seed7002: 0.30  elapsed 38.8 min, eta 365.2 min
+  [99/1020] Frozen dev L64 SNN net0 seed7002: 0.30  elapsed 39.1 min, eta 364.0 min
+  [100/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7001: 0.20  elapsed 39.8 min, eta 366.2 min
+  [101/1020] Frozen dev L32 SNN net0 seed7002: 0.23  elapsed 40.2 min, eta 365.5 min
+  [102/1020] Frozen dev L16 SNN net0 seed7002: 0.17  elapsed 41.0 min, eta 368.6 min
+  [103/1020] e-prop dev L8 SNN net2 seed7001: 0.30  elapsed 41.4 min, eta 368.2 min
+  [104/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7001: 0.23  elapsed 42.2 min, eta 372.1 min
+  [105/1020] Frozen dev L8 SNN net0 seed7002: 0.23  elapsed 42.7 min, eta 371.9 min
+  [106/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7002: 0.17  elapsed 43.4 min, eta 374.1 min
+  [107/1020] e-prop SNN net0 seed7002: 0.23  elapsed 43.7 min, eta 373.2 min
+  [108/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7002: 0.13  elapsed 44.3 min, eta 374.3 min
+  [109/1020] e-prop dev L64 SNN net0 seed7002: 0.37  elapsed 44.3 min, eta 370.6 min
+  [110/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7002: 0.13  elapsed 45.6 min, eta 377.4 min
+  [111/1020] e-prop dev L16 SNN net0 seed7002: 0.27  elapsed 45.9 min, eta 375.6 min
+  [112/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7001: 0.03  elapsed 46.2 min, eta 374.6 min
+  [113/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7001: 0.43  elapsed 46.7 min, eta 374.8 min
+  [114/1020] Frozen SNN net1 seed7002: 0.23  elapsed 48.0 min, eta 381.8 min
+  [115/1020] e-prop dev L32 SNN net0 seed7002: 0.37  elapsed 48.1 min, eta 378.2 min
+  [116/1020] Frozen dev L64 SNN net1 seed7002: 0.27  elapsed 48.2 min, eta 375.4 min
+  [117/1020] e-prop dev L8 SNN net0 seed7002: 0.17  elapsed 48.2 min, eta 372.0 min
+  [118/1020] Frozen dev L16 SNN net1 seed7002: 0.17  elapsed 49.0 min, eta 374.6 min
+  [119/1020] Frozen dev L32 SNN net1 seed7002: 0.33  elapsed 49.4 min, eta 374.0 min
+  [120/1020] Frozen dev L8 SNN net1 seed7002: 0.13  elapsed 50.3 min, eta 377.2 min
+  [121/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7002: 0.33  elapsed 51.6 min, eta 383.7 min
+  [122/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7002: 0.10  elapsed 52.6 min, eta 387.1 min
+  [123/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7002: 0.27  elapsed 52.8 min, eta 384.7 min
+  [124/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7002: 0.20  elapsed 53.2 min, eta 384.3 min
+  [125/1020] e-prop dev L64 SNN net1 seed7002: 0.27  elapsed 53.7 min, eta 384.4 min
+  [126/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7002: 0.20  elapsed 53.8 min, eta 381.5 min
+  [127/1020] e-prop SNN net1 seed7002: 0.40  elapsed 53.9 min, eta 378.9 min
+  [128/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7002: 0.20  elapsed 53.9 min, eta 375.6 min
+  [129/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7002: 0.37  elapsed 54.9 min, eta 379.2 min
+  [130/1020] e-prop dev L16 SNN net1 seed7002: 0.10  elapsed 55.7 min, eta 381.4 min
+  [131/1020] e-prop dev L32 SNN net1 seed7002: 0.20  elapsed 55.8 min, eta 378.6 min
+  [132/1020] Frozen SNN net2 seed7002: 0.20  elapsed 56.2 min, eta 377.9 min
+  [133/1020] Frozen dev L64 SNN net2 seed7002: 0.20  elapsed 57.0 min, eta 380.3 min
+  [134/1020] Frozen dev L32 SNN net2 seed7002: 0.13  elapsed 57.3 min, eta 378.9 min
+  [135/1020] e-prop dev L8 SNN net1 seed7002: 0.03  elapsed 57.4 min, eta 376.3 min
+  [136/1020] Frozen dev L16 SNN net2 seed7002: 0.27  elapsed 58.3 min, eta 379.2 min
+  [137/1020] e-prop SNN net2 seed7002: 0.37  elapsed 58.4 min, eta 376.7 min
+  [138/1020] Frozen dev L8 SNN net2 seed7002: 0.70  elapsed 58.9 min, eta 376.7 min
+  [139/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7002: 0.30  elapsed 59.5 min, eta 376.9 min
+  [140/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7002: 0.07  elapsed 60.3 min, eta 378.8 min
+  [141/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7002: 0.03  elapsed 60.4 min, eta 376.4 min
+  [142/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7002: 0.13  elapsed 60.6 min, eta 374.9 min
+  [143/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7002: 0.40  elapsed 61.1 min, eta 374.8 min
+  [144/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7002: 0.33  elapsed 61.4 min, eta 373.7 min
+  [145/1020] e-prop dev L64 SNN net2 seed7002: 0.10  elapsed 61.6 min, eta 371.7 min
+  [146/1020] Frozen SNN net0 seed7003: 0.17  elapsed 63.2 min, eta 378.3 min
+  [147/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7002: 0.17  elapsed 63.6 min, eta 377.8 min
+  [148/1020] e-prop dev L8 SNN net2 seed7002: 0.07  elapsed 64.6 min, eta 380.6 min
+  [149/1020] Frozen dev L64 SNN net0 seed7003: 0.23  elapsed 65.0 min, eta 379.8 min
+  [150/1020] e-prop dev L32 SNN net2 seed7002: 0.17  elapsed 65.2 min, eta 377.9 min
+  [151/1020] e-prop SNN net0 seed7003: 0.27  elapsed 65.3 min, eta 376.1 min
+  [152/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7002: 0.17  elapsed 65.7 min, eta 374.9 min
+  [153/1020] e-prop dev L16 SNN net2 seed7002: 0.20  elapsed 65.9 min, eta 373.6 min
+  [154/1020] Frozen dev L32 SNN net0 seed7003: 0.17  elapsed 66.0 min, eta 371.2 min
+  [155/1020] Frozen dev L16 SNN net0 seed7003: 0.20  elapsed 66.5 min, eta 371.1 min
+  [156/1020] Frozen dev L8 SNN net0 seed7003: 0.20  elapsed 67.2 min, eta 372.1 min
+  [157/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7003: 0.10  elapsed 67.7 min, eta 372.3 min
+  [158/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7002: 0.33  elapsed 68.2 min, eta 371.9 min
+  [159/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7003: 0.07  elapsed 68.7 min, eta 371.9 min
+  [160/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7002: 0.13  elapsed 68.7 min, eta 369.5 min
+  [161/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7002: 0.10  elapsed 69.0 min, eta 368.4 min
+  [162/1020] e-prop dev L64 SNN net0 seed7003: 0.37  elapsed 69.6 min, eta 368.5 min
+  [163/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7003: 0.13  elapsed 69.9 min, eta 367.4 min
+  [164/1020] Frozen SNN net1 seed7003: 0.10  elapsed 71.2 min, eta 371.4 min
+  [165/1020] Frozen dev L64 SNN net1 seed7003: 0.20  elapsed 72.4 min, eta 375.2 min
+  [166/1020] e-prop dev L32 SNN net0 seed7003: 0.33  elapsed 72.8 min, eta 374.6 min
+  [167/1020] e-prop dev L16 SNN net0 seed7003: 0.30  elapsed 73.6 min, eta 376.1 min
+  [168/1020] Frozen dev L32 SNN net1 seed7003: 0.07  elapsed 74.2 min, eta 376.4 min
+  [169/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7003: 0.03  elapsed 74.6 min, eta 375.5 min
+  [170/1020] e-prop dev L8 SNN net0 seed7003: 0.17  elapsed 74.8 min, eta 373.9 min
+  [171/1020] Frozen dev L16 SNN net1 seed7003: 0.27  elapsed 74.8 min, eta 371.6 min
+  [172/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7003: 0.23  elapsed 75.1 min, eta 370.5 min
+  [173/1020] e-prop SNN net1 seed7003: 0.20  elapsed 75.5 min, eta 369.8 min
+  [174/1020] Frozen dev L8 SNN net1 seed7003: 0.13  elapsed 75.7 min, eta 368.0 min
+  [175/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7003: 0.00  elapsed 76.3 min, eta 368.2 min
+  [176/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7003: 0.13  elapsed 76.9 min, eta 368.8 min
+  [177/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7003: 0.17  elapsed 77.0 min, eta 366.7 min
+  [178/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7003: 0.07  elapsed 77.1 min, eta 364.5 min
+  [179/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7003: 0.43  elapsed 77.8 min, eta 365.4 min
+  [180/1020] e-prop dev L64 SNN net1 seed7003: 0.23  elapsed 77.8 min, eta 363.3 min
+  [181/1020] Frozen SNN net2 seed7003: 0.10  elapsed 79.1 min, eta 366.4 min
+  [182/1020] e-prop dev L32 SNN net1 seed7003: 0.23  elapsed 79.3 min, eta 365.3 min
+  [183/1020] Frozen dev L64 SNN net2 seed7003: 0.07  elapsed 80.1 min, eta 366.3 min
+  [184/1020] e-prop dev L8 SNN net1 seed7003: 0.17  elapsed 81.2 min, eta 369.0 min
+  [185/1020] Frozen dev L32 SNN net2 seed7003: 0.07  elapsed 81.8 min, eta 369.1 min
+  [186/1020] e-prop dev L16 SNN net1 seed7003: 0.13  elapsed 82.0 min, eta 367.6 min
+  [187/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7003: 0.20  elapsed 82.0 min, eta 365.2 min
+  [188/1020] e-prop SNN net2 seed7003: 0.30  elapsed 82.5 min, eta 365.3 min
+  [189/1020] Frozen dev L8 SNN net2 seed7003: 0.60  elapsed 82.6 min, eta 363.4 min
+  [190/1020] Frozen dev L16 SNN net2 seed7003: 0.20  elapsed 83.0 min, eta 362.4 min
+  [191/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7003: 0.13  elapsed 84.1 min, eta 364.8 min
+  [192/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7003: 0.10  elapsed 85.1 min, eta 367.2 min
+  [193/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7003: 0.07  elapsed 85.4 min, eta 366.1 min
+  [194/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7003: 0.57  elapsed 86.0 min, eta 366.1 min
+  [195/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7003: 0.13  elapsed 86.0 min, eta 363.9 min
+  [196/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7003: 0.23  elapsed 86.2 min, eta 362.5 min
+  [197/1020] e-prop dev L32 SNN net2 seed7003: 0.27  elapsed 86.6 min, eta 361.8 min
+  [198/1020] e-prop dev L64 SNN net2 seed7003: 0.30  elapsed 87.3 min, eta 362.3 min
+  [199/1020] Frozen SNN net0 seed7004: 0.23  elapsed 88.0 min, eta 362.9 min
+  [200/1020] Frozen dev L64 SNN net0 seed7004: 0.27  elapsed 88.4 min, eta 362.3 min
+  [201/1020] Frozen dev L32 SNN net0 seed7004: 0.27  elapsed 89.8 min, eta 365.7 min
+  [202/1020] e-prop dev L16 SNN net2 seed7003: 0.20  elapsed 89.9 min, eta 364.0 min
+  [203/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7003: 0.17  elapsed 90.9 min, eta 365.9 min
+  [204/1020] Frozen dev L16 SNN net0 seed7004: 0.20  elapsed 91.2 min, eta 364.9 min
+  [205/1020] e-prop dev L8 SNN net2 seed7003: 0.17  elapsed 91.5 min, eta 363.6 min
+  [206/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7003: 0.00  elapsed 91.7 min, eta 362.2 min
+  [207/1020] e-prop SNN net0 seed7004: 0.37  elapsed 92.5 min, eta 363.4 min
+  [208/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7004: 0.13  elapsed 92.7 min, eta 361.7 min
+  [209/1020] Frozen dev L8 SNN net0 seed7004: 0.13  elapsed 92.8 min, eta 360.0 min
+  [210/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7004: 0.10  elapsed 93.7 min, eta 361.4 min
+  [211/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7003: 0.13  elapsed 93.7 min, eta 359.4 min
+  [212/1020] e-prop dev L64 SNN net0 seed7004: 0.37  elapsed 94.0 min, eta 358.3 min
+  [213/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7003: 0.17  elapsed 94.6 min, eta 358.3 min
+  [214/1020] e-prop dev L32 SNN net0 seed7004: 0.23  elapsed 94.6 min, eta 356.3 min
+  [215/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7004: 0.07  elapsed 95.3 min, eta 356.7 min
+  [216/1020] Frozen SNN net1 seed7004: 0.17  elapsed 95.8 min, eta 356.4 min
+  [217/1020] Frozen dev L64 SNN net1 seed7004: 0.20  elapsed 96.5 min, eta 356.9 min
+  [218/1020] Frozen dev L32 SNN net1 seed7004: 0.17  elapsed 97.7 min, eta 359.6 min
+  [219/1020] e-prop dev L16 SNN net0 seed7004: 0.13  elapsed 98.5 min, eta 360.4 min
+  [220/1020] e-prop dev L8 SNN net0 seed7004: 0.13  elapsed 98.7 min, eta 358.9 min
+  [221/1020] Frozen dev L16 SNN net1 seed7004: 0.27  elapsed 99.4 min, eta 359.2 min
+  [222/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7004: 0.47  elapsed 100.1 min, eta 359.9 min
+  [223/1020] Frozen dev L8 SNN net1 seed7004: 0.23  elapsed 100.2 min, eta 358.0 min
+  [224/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7004: 0.30  elapsed 101.0 min, eta 358.8 min
+  [225/1020] e-prop SNN net1 seed7004: 0.33  elapsed 101.2 min, eta 357.7 min
+  [226/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7004: 0.00  elapsed 101.5 min, eta 356.7 min
+  [227/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7004: 0.13  elapsed 102.1 min, eta 356.5 min
+  [228/1020] e-prop dev L64 SNN net1 seed7004: 0.23  elapsed 102.5 min, eta 356.1 min
+  [229/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7004: 0.17  elapsed 103.1 min, eta 356.1 min
+  [230/1020] e-prop dev L32 SNN net1 seed7004: 0.20  elapsed 103.3 min, eta 354.9 min
+  [231/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7004: 0.07  elapsed 103.8 min, eta 354.4 min
+  [232/1020] Frozen SNN net2 seed7004: 0.23  elapsed 105.0 min, eta 356.7 min
+  [233/1020] e-prop dev L16 SNN net1 seed7004: 0.10  elapsed 105.2 min, eta 355.4 min
+  [234/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7004: 0.13  elapsed 105.7 min, eta 355.1 min
+  [235/1020] Frozen dev L64 SNN net2 seed7004: 0.23  elapsed 106.5 min, eta 355.9 min
+  [236/1020] Frozen dev L32 SNN net2 seed7004: 0.23  elapsed 107.0 min, eta 355.4 min
+  [237/1020] e-prop dev L8 SNN net1 seed7004: 0.10  elapsed 107.1 min, eta 354.0 min
+  [238/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7004: 0.03  elapsed 107.2 min, eta 352.2 min
+  [239/1020] Frozen dev L16 SNN net2 seed7004: 0.23  elapsed 108.1 min, eta 353.3 min
+  [240/1020] Frozen dev L8 SNN net2 seed7004: 0.57  elapsed 108.2 min, eta 351.5 min
+  [241/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7004: 0.30  elapsed 108.5 min, eta 350.8 min
+  [242/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7004: 0.13  elapsed 108.9 min, eta 350.0 min
+  [243/1020] e-prop SNN net2 seed7004: 0.27  elapsed 109.4 min, eta 349.8 min
+  [244/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7004: 0.23  elapsed 109.4 min, eta 348.1 min
+  [245/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7004: 0.23  elapsed 109.8 min, eta 347.3 min
+  [246/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7004: 0.07  elapsed 110.2 min, eta 346.7 min
+  [247/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7004: 0.13  elapsed 110.4 min, eta 345.5 min
+  [248/1020] e-prop dev L64 SNN net2 seed7004: 0.17  elapsed 111.5 min, eta 347.1 min
+  [249/1020] Frozen SNN net0 seed7005: 0.13  elapsed 112.7 min, eta 349.1 min
+  [250/1020] e-prop dev L32 SNN net2 seed7004: 0.43  elapsed 113.2 min, eta 348.7 min
+  [251/1020] Frozen dev L64 SNN net0 seed7005: 0.17  elapsed 114.1 min, eta 349.6 min
+  [252/1020] e-prop dev L16 SNN net2 seed7004: 0.33  elapsed 114.8 min, eta 350.0 min
+  [253/1020] Frozen dev L32 SNN net0 seed7005: 0.20  elapsed 115.5 min, eta 350.2 min
+  [254/1020] Frozen dev L16 SNN net0 seed7005: 0.20  elapsed 116.4 min, eta 350.9 min
+  [255/1020] e-prop dev L8 SNN net2 seed7004: 0.03  elapsed 117.1 min, eta 351.3 min
+  [256/1020] e-prop SNN net0 seed7005: 0.17  elapsed 117.1 min, eta 349.5 min
+  [257/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7004: 0.17  elapsed 117.5 min, eta 348.9 min
+  [258/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7004: 0.13  elapsed 117.9 min, eta 348.2 min
+  [259/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7005: 0.20  elapsed 118.3 min, eta 347.7 min
+  [260/1020] Frozen dev L8 SNN net0 seed7005: 0.13  elapsed 118.6 min, eta 346.8 min
+  [261/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7004: 0.13  elapsed 118.7 min, eta 345.3 min
+  [262/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7005: 0.27  elapsed 119.0 min, eta 344.3 min
+  [263/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7004: 0.13  elapsed 119.1 min, eta 342.7 min
+  [264/1020] e-prop dev L64 SNN net0 seed7005: 0.47  elapsed 119.4 min, eta 341.9 min
+  [265/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7005: 0.37  elapsed 119.7 min, eta 341.1 min
+  [266/1020] e-prop dev L32 SNN net0 seed7005: 0.33  elapsed 119.8 min, eta 339.6 min
+  [267/1020] Frozen SNN net1 seed7005: 0.13  elapsed 121.0 min, eta 341.3 min
+  [268/1020] Frozen dev L64 SNN net1 seed7005: 0.17  elapsed 121.2 min, eta 340.0 min
+  [269/1020] Frozen dev L32 SNN net1 seed7005: 0.03  elapsed 122.5 min, eta 341.9 min
+  [270/1020] e-prop SNN net1 seed7005: 0.27  elapsed 124.7 min, eta 346.5 min
+  [271/1020] e-prop dev L16 SNN net0 seed7005: 0.20  elapsed 124.9 min, eta 345.3 min
+  [272/1020] e-prop dev L8 SNN net0 seed7005: 0.20  elapsed 125.2 min, eta 344.2 min
+  [273/1020] Frozen dev L16 SNN net1 seed7005: 0.20  elapsed 125.6 min, eta 343.6 min
+  [274/1020] Frozen dev L8 SNN net1 seed7005: 0.20  elapsed 126.2 min, eta 343.7 min
+  [275/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7005: 0.23  elapsed 126.5 min, eta 342.6 min
+  [276/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7005: 0.27  elapsed 127.1 min, eta 342.6 min
+  [277/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7005: 0.33  elapsed 127.2 min, eta 341.1 min
+  [278/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7005: 0.07  elapsed 127.8 min, eta 341.1 min
+  [279/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7005: 0.23  elapsed 128.0 min, eta 340.0 min
+  [280/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7005: 0.20  elapsed 128.7 min, eta 340.1 min
+  [281/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7005: 0.07  elapsed 128.7 min, eta 338.4 min
+  [282/1020] e-prop dev L32 SNN net1 seed7005: 0.13  elapsed 129.8 min, eta 339.7 min
+  [283/1020] e-prop dev L64 SNN net1 seed7005: 0.37  elapsed 130.5 min, eta 339.7 min
+  [284/1020] Frozen SNN net2 seed7005: 0.13  elapsed 131.1 min, eta 339.7 min
+  [285/1020] e-prop dev L16 SNN net1 seed7005: 0.17  elapsed 132.0 min, eta 340.4 min
+  [286/1020] Frozen dev L64 SNN net2 seed7005: 0.13  elapsed 132.0 min, eta 338.8 min
+  [287/1020] Frozen dev L32 SNN net2 seed7005: 0.10  elapsed 133.9 min, eta 341.9 min
+  [288/1020] e-prop dev L8 SNN net1 seed7005: 0.10  elapsed 134.5 min, eta 341.7 min
+  [289/1020] Frozen dev L16 SNN net2 seed7005: 0.10  elapsed 134.5 min, eta 340.2 min
+  [290/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7005: 0.03  elapsed 134.7 min, eta 339.1 min
+  [291/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7005: 0.23  elapsed 135.0 min, eta 338.1 min
+  [292/1020] e-prop SNN net2 seed7005: 0.27  elapsed 135.0 min, eta 336.5 min
+  [293/1020] Frozen dev L8 SNN net2 seed7005: 0.57  elapsed 135.4 min, eta 335.9 min
+  [294/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7005: 0.23  elapsed 135.6 min, eta 334.9 min
+  [295/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7005: 0.23  elapsed 136.2 min, eta 334.7 min
+  [296/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7005: 0.03  elapsed 136.4 min, eta 333.6 min
+  [297/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7005: 0.10  elapsed 137.3 min, eta 334.1 min
+  [298/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7005: 0.17  elapsed 137.4 min, eta 332.9 min
+  [299/1020] e-prop dev L64 SNN net2 seed7005: 0.17  elapsed 139.1 min, eta 335.5 min
+  [300/1020] Frozen SNN net0 seed7006: 0.13  elapsed 139.7 min, eta 335.3 min
+  [301/1020] e-prop dev L32 SNN net2 seed7005: 0.13  elapsed 139.8 min, eta 333.9 min
+  [302/1020] e-prop dev L16 SNN net2 seed7005: 0.10  elapsed 140.5 min, eta 334.0 min
+  [303/1020] Frozen dev L64 SNN net0 seed7006: 0.17  elapsed 141.1 min, eta 333.9 min
+  [304/1020] Frozen dev L32 SNN net0 seed7006: 0.30  elapsed 141.5 min, eta 333.3 min
+  [305/1020] Frozen dev L16 SNN net0 seed7006: 0.37  elapsed 142.7 min, eta 334.5 min
+  [306/1020] e-prop SNN net0 seed7006: 0.40  elapsed 143.3 min, eta 334.5 min
+  [307/1020] e-prop dev L8 SNN net2 seed7005: 0.10  elapsed 143.4 min, eta 333.0 min
+  [308/1020] Frozen dev L8 SNN net0 seed7006: 0.27  elapsed 144.7 min, eta 334.6 min
+  [309/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7005: 0.07  elapsed 144.8 min, eta 333.3 min
+  [310/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7005: 0.20  elapsed 144.9 min, eta 331.8 min
+  [311/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7006: 0.30  elapsed 145.7 min, eta 332.2 min
+  [312/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7006: 0.33  elapsed 146.0 min, eta 331.3 min
+  [313/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7005: 0.27  elapsed 146.3 min, eta 330.5 min
+  [314/1020] e-prop dev L32 SNN net0 seed7006: 0.37  elapsed 146.7 min, eta 329.8 min
+  [315/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7005: 0.03  elapsed 147.1 min, eta 329.1 min
+  [316/1020] e-prop dev L64 SNN net0 seed7006: 0.10  elapsed 147.1 min, eta 327.7 min
+  [317/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7006: 0.20  elapsed 147.2 min, eta 326.5 min
+  [318/1020] Frozen dev L64 SNN net1 seed7006: 0.17  elapsed 148.5 min, eta 327.7 min
+  [319/1020] Frozen SNN net1 seed7006: 0.17  elapsed 149.1 min, eta 327.5 min
+  [320/1020] e-prop dev L16 SNN net0 seed7006: 0.20  elapsed 149.3 min, eta 326.7 min
+  [321/1020] Frozen dev L32 SNN net1 seed7006: 0.17  elapsed 150.7 min, eta 328.1 min
+  [322/1020] e-prop dev L8 SNN net0 seed7006: 0.23  elapsed 151.0 min, eta 327.4 min
+  [323/1020] Frozen dev L16 SNN net1 seed7006: 0.37  elapsed 152.0 min, eta 328.0 min
+  [324/1020] Frozen dev L8 SNN net1 seed7006: 0.33  elapsed 153.4 min, eta 329.4 min
+  [325/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7006: 0.10  elapsed 153.7 min, eta 328.8 min
+  [326/1020] e-prop dev L32 SNN net1 seed7006: 0.43  elapsed 154.4 min, eta 328.6 min
+  [327/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7006: 0.30  elapsed 154.5 min, eta 327.4 min
+  [328/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7006: 0.07  elapsed 155.1 min, eta 327.3 min
+  [329/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7006: 0.20  elapsed 155.2 min, eta 325.9 min
+  [330/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7006: 0.20  elapsed 155.2 min, eta 324.5 min
+  [331/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7006: 0.07  elapsed 155.6 min, eta 323.8 min
+  [332/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7006: 0.27  elapsed 156.2 min, eta 323.6 min
+  [333/1020] e-prop SNN net1 seed7006: 0.33  elapsed 156.4 min, eta 322.6 min
+  [334/1020] e-prop dev L64 SNN net1 seed7006: 0.30  elapsed 157.0 min, eta 322.4 min
+  [335/1020] e-prop dev L16 SNN net1 seed7006: 0.17  elapsed 157.5 min, eta 322.0 min
+  [336/1020] Frozen SNN net2 seed7006: 0.17  elapsed 157.7 min, eta 321.0 min
+  [337/1020] Frozen dev L64 SNN net2 seed7006: 0.20  elapsed 158.3 min, eta 320.9 min
+  [338/1020] Frozen dev L32 SNN net2 seed7006: 0.20  elapsed 159.0 min, eta 320.9 min
+  [339/1020] Frozen dev L16 SNN net2 seed7006: 0.20  elapsed 160.3 min, eta 322.1 min
+  [340/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7006: 0.13  elapsed 160.4 min, eta 320.9 min
+  [341/1020] e-prop dev L8 SNN net1 seed7006: 0.07  elapsed 160.8 min, eta 320.1 min
+  [342/1020] Frozen dev L8 SNN net2 seed7006: 0.53  elapsed 161.0 min, eta 319.2 min
+  [343/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7006: 0.23  elapsed 162.1 min, eta 320.0 min
+  [344/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7006: 0.00  elapsed 162.5 min, eta 319.3 min
+  [345/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7006: 0.13  elapsed 163.7 min, eta 320.2 min
+  [346/1020] e-prop SNN net2 seed7006: 0.27  elapsed 163.7 min, eta 318.8 min
+  [347/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7006: 0.43  elapsed 164.3 min, eta 318.7 min
+  [348/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7006: 0.10  elapsed 165.2 min, eta 319.0 min
+  [349/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7006: 0.20  elapsed 165.9 min, eta 319.1 min
+  [350/1020] e-prop dev L32 SNN net2 seed7006: 0.27  elapsed 166.1 min, eta 318.0 min
+  [351/1020] e-prop dev L64 SNN net2 seed7006: 0.23  elapsed 166.1 min, eta 316.7 min
+  [352/1020] e-prop dev L16 SNN net2 seed7006: 0.27  elapsed 167.0 min, eta 317.0 min
+  [353/1020] Frozen dev L64 SNN net0 seed7007: 0.17  elapsed 167.6 min, eta 316.7 min
+  [354/1020] Frozen SNN net0 seed7007: 0.33  elapsed 167.6 min, eta 315.3 min
+  [355/1020] Frozen dev L32 SNN net0 seed7007: 0.23  elapsed 168.7 min, eta 316.0 min
+  [356/1020] Frozen dev L16 SNN net0 seed7007: 0.13  elapsed 169.6 min, eta 316.3 min
+  [357/1020] e-prop dev L8 SNN net2 seed7006: 0.13  elapsed 169.7 min, eta 315.2 min
+  [358/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7006: 0.30  elapsed 170.2 min, eta 314.6 min
+  [359/1020] Frozen dev L8 SNN net0 seed7007: 0.33  elapsed 170.6 min, eta 314.1 min
+  [360/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7007: 0.27  elapsed 171.5 min, eta 314.4 min
+  [361/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7006: 0.27  elapsed 171.6 min, eta 313.2 min
+  [362/1020] e-prop SNN net0 seed7007: 0.17  elapsed 172.2 min, eta 313.1 min
+  [363/1020] e-prop dev L64 SNN net0 seed7007: 0.30  elapsed 172.7 min, eta 312.6 min
+  [364/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7007: 0.27  elapsed 172.8 min, eta 311.4 min
+  [365/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7007: 0.27  elapsed 173.6 min, eta 311.5 min
+  [366/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7006: 0.10  elapsed 174.3 min, eta 311.4 min
+  [367/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7006: 0.20  elapsed 175.0 min, eta 311.5 min
+  [368/1020] e-prop dev L32 SNN net0 seed7007: 0.20  elapsed 175.5 min, eta 311.0 min
+  [369/1020] Frozen SNN net1 seed7007: 0.13  elapsed 175.9 min, eta 310.3 min
+  [370/1020] Frozen dev L64 SNN net1 seed7007: 0.23  elapsed 176.2 min, eta 309.5 min
+  [371/1020] e-prop dev L16 SNN net0 seed7007: 0.23  elapsed 177.1 min, eta 309.8 min
+  [372/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7007: 0.20  elapsed 177.2 min, eta 308.6 min
+  [373/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7007: 0.00  elapsed 177.8 min, eta 308.4 min
+  [374/1020] Frozen dev L32 SNN net1 seed7007: 0.17  elapsed 177.9 min, eta 307.3 min
+  [375/1020] Frozen dev L16 SNN net1 seed7007: 0.13  elapsed 178.2 min, eta 306.5 min
+  [376/1020] Frozen dev L8 SNN net1 seed7007: 0.30  elapsed 178.6 min, eta 305.9 min
+  [377/1020] e-prop dev L8 SNN net0 seed7007: 0.23  elapsed 178.7 min, eta 304.9 min
+  [378/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7007: 0.10  elapsed 179.5 min, eta 304.9 min
+  [379/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7007: 0.23  elapsed 180.0 min, eta 304.4 min
+  [380/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7007: 0.23  elapsed 180.2 min, eta 303.5 min
+  [381/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7007: 0.23  elapsed 181.1 min, eta 303.7 min
+  [382/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7007: 0.37  elapsed 181.7 min, eta 303.4 min
+  [383/1020] e-prop SNN net1 seed7007: 0.30  elapsed 182.2 min, eta 303.0 min
+  [384/1020] e-prop dev L32 SNN net1 seed7007: 0.10  elapsed 182.3 min, eta 302.0 min
+  [385/1020] e-prop dev L64 SNN net1 seed7007: 0.23  elapsed 183.0 min, eta 301.8 min
+  [386/1020] Frozen SNN net2 seed7007: 0.37  elapsed 183.2 min, eta 300.9 min
+  [387/1020] Frozen dev L64 SNN net2 seed7007: 0.23  elapsed 184.4 min, eta 301.6 min
+  [388/1020] Frozen dev L32 SNN net2 seed7007: 0.10  elapsed 185.5 min, eta 302.2 min
+  [389/1020] e-prop SNN net2 seed7007: 0.17  elapsed 185.6 min, eta 301.1 min
+  [390/1020] e-prop dev L16 SNN net1 seed7007: 0.37  elapsed 186.1 min, eta 300.5 min
+  [391/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7007: 0.13  elapsed 186.2 min, eta 299.5 min
+  [392/1020] Frozen dev L8 SNN net2 seed7007: 0.70  elapsed 186.6 min, eta 299.0 min
+  [393/1020] Frozen dev L16 SNN net2 seed7007: 0.27  elapsed 186.9 min, eta 298.2 min
+  [394/1020] e-prop dev L64 SNN net2 seed7007: 0.27  elapsed 187.0 min, eta 297.1 min
+  [395/1020] e-prop dev L8 SNN net1 seed7007: 0.13  elapsed 187.1 min, eta 296.0 min
+  [396/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7007: 0.00  elapsed 187.5 min, eta 295.5 min
+  [397/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7007: 0.23  elapsed 187.7 min, eta 294.6 min
+  [398/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7007: 0.13  elapsed 187.8 min, eta 293.5 min
+  [399/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7007: 0.33  elapsed 188.3 min, eta 293.0 min
+  [400/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7007: 0.07  elapsed 188.3 min, eta 291.9 min
+  [401/1020] e-prop dev L32 SNN net2 seed7007: 0.33  elapsed 188.8 min, eta 291.4 min
+  [402/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7007: 0.27  elapsed 189.0 min, eta 290.6 min
+  [403/1020] Frozen dev L64 SNN net0 seed7008: 0.13  elapsed 190.0 min, eta 290.9 min
+  [404/1020] Frozen SNN net0 seed7008: 0.17  elapsed 190.3 min, eta 290.2 min
+  [405/1020] e-prop dev L16 SNN net2 seed7007: 0.27  elapsed 190.9 min, eta 289.9 min
+  [406/1020] e-prop dev L8 SNN net2 seed7007: 0.17  elapsed 191.1 min, eta 289.0 min
+  [407/1020] Frozen dev L32 SNN net0 seed7008: 0.13  elapsed 191.5 min, eta 288.4 min
+  [408/1020] Frozen dev L16 SNN net0 seed7008: 0.17  elapsed 191.8 min, eta 287.7 min
+  [409/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7007: 0.17  elapsed 191.8 min, eta 286.5 min
+  [410/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7007: 0.27  elapsed 191.8 min, eta 285.4 min
+  [411/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7007: 0.23  elapsed 192.6 min, eta 285.3 min
+  [412/1020] e-prop SNN net0 seed7008: 0.30  elapsed 192.6 min, eta 284.2 min
+  [413/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7008: 0.30  elapsed 192.8 min, eta 283.3 min
+  [414/1020] Frozen dev L8 SNN net0 seed7008: 0.20  elapsed 192.9 min, eta 282.4 min
+  [415/1020] e-prop dev L64 SNN net0 seed7008: 0.33  elapsed 193.2 min, eta 281.7 min
+  [416/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7008: 0.23  elapsed 193.5 min, eta 281.0 min
+  [417/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7008: 0.07  elapsed 193.7 min, eta 280.1 min
+  [418/1020] e-prop dev L32 SNN net0 seed7008: 0.17  elapsed 193.7 min, eta 279.0 min
+  [419/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7007: 0.13  elapsed 193.8 min, eta 278.0 min
+  [420/1020] Frozen dev L64 SNN net1 seed7008: 0.10  elapsed 194.5 min, eta 277.9 min
+  [421/1020] Frozen SNN net1 seed7008: 0.10  elapsed 195.0 min, eta 277.5 min
+  [422/1020] e-prop dev L16 SNN net0 seed7008: 0.17  elapsed 195.2 min, eta 276.6 min
+  [423/1020] e-prop dev L8 SNN net0 seed7008: 0.20  elapsed 195.8 min, eta 276.3 min
+  [424/1020] Frozen dev L32 SNN net1 seed7008: 0.13  elapsed 196.1 min, eta 275.7 min
+  [425/1020] Frozen dev L16 SNN net1 seed7008: 0.20  elapsed 196.7 min, eta 275.3 min
+  [426/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7008: 0.03  elapsed 197.2 min, eta 275.0 min
+  [427/1020] e-prop SNN net1 seed7008: 0.30  elapsed 197.3 min, eta 274.0 min
+  [428/1020] e-prop dev L64 SNN net1 seed7008: 0.27  elapsed 197.3 min, eta 273.0 min
+  [429/1020] Frozen dev L8 SNN net1 seed7008: 0.30  elapsed 197.5 min, eta 272.1 min
+  [430/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7008: 0.27  elapsed 197.9 min, eta 271.6 min
+  [431/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7008: 0.07  elapsed 198.1 min, eta 270.7 min
+  [432/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7008: 0.13  elapsed 198.3 min, eta 269.9 min
+  [433/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7008: 0.13  elapsed 198.5 min, eta 269.2 min
+  [434/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7008: 0.33  elapsed 198.8 min, eta 268.4 min
+  [435/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7008: 0.17  elapsed 198.8 min, eta 267.4 min
+  [436/1020] e-prop dev L32 SNN net1 seed7008: 0.10  elapsed 199.5 min, eta 267.3 min
+  [437/1020] Frozen SNN net2 seed7008: 0.07  elapsed 199.9 min, eta 266.6 min
+  [438/1020] e-prop dev L16 SNN net1 seed7008: 0.20  elapsed 199.9 min, eta 265.7 min
+  [439/1020] Frozen dev L64 SNN net2 seed7008: 0.20  elapsed 200.2 min, eta 265.0 min
+  [440/1020] Frozen dev L32 SNN net2 seed7008: 0.13  elapsed 201.1 min, eta 265.0 min
+  [441/1020] Frozen dev L16 SNN net2 seed7008: 0.10  elapsed 201.5 min, eta 264.6 min
+  [442/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7008: 0.03  elapsed 201.8 min, eta 263.9 min
+  [443/1020] Frozen dev L8 SNN net2 seed7008: 0.50  elapsed 202.3 min, eta 263.5 min
+  [444/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7008: 0.03  elapsed 202.4 min, eta 262.6 min
+  [445/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7008: 0.10  elapsed 202.9 min, eta 262.2 min
+  [446/1020] e-prop dev L8 SNN net1 seed7008: 0.03  elapsed 203.0 min, eta 261.3 min
+  [447/1020] e-prop SNN net2 seed7008: 0.13  elapsed 203.2 min, eta 260.5 min
+  [448/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7008: 0.00  elapsed 203.3 min, eta 259.6 min
+  [449/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7008: 0.07  elapsed 203.4 min, eta 258.7 min
+  [450/1020] e-prop dev L16 SNN net2 seed7008: 0.20  elapsed 204.1 min, eta 258.5 min
+  [451/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7008: 0.27  elapsed 204.1 min, eta 257.5 min
+  [452/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7008: 0.03  elapsed 204.2 min, eta 256.6 min
+  [453/1020] e-prop dev L64 SNN net2 seed7008: 0.30  elapsed 204.3 min, eta 255.7 min
+  [454/1020] e-prop dev L32 SNN net2 seed7008: 0.20  elapsed 204.6 min, eta 255.1 min
+  [455/1020] Frozen SNN net0 seed7009: 0.33  elapsed 205.4 min, eta 255.1 min
+  [456/1020] Frozen dev L64 SNN net0 seed7009: 0.40  elapsed 205.7 min, eta 254.4 min
+  [457/1020] e-prop dev L8 SNN net2 seed7008: 0.10  elapsed 206.1 min, eta 253.9 min
+  [458/1020] Frozen dev L32 SNN net0 seed7009: 0.30  elapsed 206.2 min, eta 253.0 min
+  [459/1020] Frozen dev L16 SNN net0 seed7009: 0.20  elapsed 206.7 min, eta 252.7 min
+  [460/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7008: 0.27  elapsed 207.0 min, eta 252.0 min
+  [461/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7008: 0.20  elapsed 207.7 min, eta 251.8 min
+  [462/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7008: 0.10  elapsed 207.8 min, eta 250.9 min
+  [463/1020] Frozen dev L8 SNN net0 seed7009: 0.33  elapsed 207.9 min, eta 250.1 min
+  [464/1020] e-prop dev L64 SNN net0 seed7009: 0.40  elapsed 208.2 min, eta 249.5 min
+  [465/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7009: 0.47  elapsed 208.3 min, eta 248.6 min
+  [466/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7008: 0.07  elapsed 208.3 min, eta 247.6 min
+  [467/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7009: 0.27  elapsed 208.6 min, eta 247.0 min
+  [468/1020] e-prop dev L32 SNN net0 seed7009: 0.30  elapsed 208.7 min, eta 246.2 min
+  [469/1020] e-prop SNN net0 seed7009: 0.43  elapsed 209.1 min, eta 245.6 min
+  [470/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7009: 0.03  elapsed 209.3 min, eta 244.9 min
+  [471/1020] e-prop dev L16 SNN net0 seed7009: 0.33  elapsed 209.8 min, eta 244.6 min
+  [472/1020] Frozen SNN net1 seed7009: 0.20  elapsed 209.9 min, eta 243.7 min
+  [473/1020] Frozen dev L64 SNN net1 seed7009: 0.20  elapsed 210.0 min, eta 242.9 min
+  [474/1020] Frozen dev L32 SNN net1 seed7009: 0.17  elapsed 210.9 min, eta 243.0 min
+  [475/1020] e-prop dev L8 SNN net0 seed7009: 0.20  elapsed 211.1 min, eta 242.2 min
+  [476/1020] Frozen dev L16 SNN net1 seed7009: 0.33  elapsed 211.8 min, eta 242.0 min
+  [477/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7009: 0.37  elapsed 211.8 min, eta 241.1 min
+  [478/1020] e-prop SNN net1 seed7009: 0.50  elapsed 211.8 min, eta 240.2 min
+  [479/1020] Frozen dev L8 SNN net1 seed7009: 0.13  elapsed 212.4 min, eta 239.8 min
+  [480/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7009: 0.17  elapsed 212.6 min, eta 239.2 min
+  [481/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7009: 0.23  elapsed 212.7 min, eta 238.3 min
+  [482/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7009: 0.27  elapsed 213.1 min, eta 237.9 min
+  [483/1020] e-prop dev L64 SNN net1 seed7009: 0.40  elapsed 213.3 min, eta 237.2 min
+  [484/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7009: 0.00  elapsed 213.6 min, eta 236.6 min
+  [485/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7009: 0.20  elapsed 213.8 min, eta 235.8 min
+  [486/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7009: 0.30  elapsed 214.1 min, eta 235.2 min
+  [487/1020] e-prop dev L32 SNN net1 seed7009: 0.40  elapsed 214.2 min, eta 234.4 min
+  [488/1020] e-prop dev L16 SNN net1 seed7009: 0.23  elapsed 215.0 min, eta 234.4 min
+  [489/1020] Frozen SNN net2 seed7009: 0.13  elapsed 215.0 min, eta 233.5 min
+  [490/1020] Frozen dev L64 SNN net2 seed7009: 0.33  elapsed 215.3 min, eta 232.9 min
+  [491/1020] Frozen dev L32 SNN net2 seed7009: 0.10  elapsed 215.7 min, eta 232.4 min
+  [492/1020] e-prop dev L8 SNN net1 seed7009: 0.13  elapsed 216.1 min, eta 231.9 min
+  [493/1020] Frozen dev L16 SNN net2 seed7009: 0.13  elapsed 216.4 min, eta 231.3 min
+  [494/1020] e-prop SNN net2 seed7009: 0.30  elapsed 216.9 min, eta 231.0 min
+  [495/1020] Frozen dev L8 SNN net2 seed7009: 0.53  elapsed 216.9 min, eta 230.1 min
+  [496/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7009: 0.27  elapsed 217.1 min, eta 229.3 min
+  [497/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7009: 0.00  elapsed 217.6 min, eta 229.0 min
+  [498/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7009: 0.27  elapsed 217.9 min, eta 228.4 min
+  [499/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7009: 0.07  elapsed 218.1 min, eta 227.8 min
+  [500/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7009: 0.30  elapsed 218.5 min, eta 227.2 min
+  [501/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7009: 0.23  elapsed 218.7 min, eta 226.5 min
+  [502/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7009: 0.17  elapsed 218.9 min, eta 225.9 min
+  [503/1020] e-prop dev L64 SNN net2 seed7009: 0.40  elapsed 219.2 min, eta 225.3 min
+  [504/1020] e-prop dev L32 SNN net2 seed7009: 0.20  elapsed 219.6 min, eta 224.9 min
+  [505/1020] e-prop dev L16 SNN net2 seed7009: 0.37  elapsed 219.8 min, eta 224.1 min
+  [506/1020] Frozen dev L64 SNN net0 seed7010: 0.27  elapsed 220.3 min, eta 223.7 min
+  [507/1020] Frozen SNN net0 seed7010: 0.20  elapsed 220.6 min, eta 223.2 min
+  [508/1020] Frozen dev L32 SNN net0 seed7010: 0.30  elapsed 221.4 min, eta 223.1 min
+  [509/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7009: 0.33  elapsed 221.7 min, eta 222.6 min
+  [510/1020] e-prop SNN net0 seed7010: 0.33  elapsed 221.8 min, eta 221.8 min
+  [511/1020] Frozen dev L16 SNN net0 seed7010: 0.37  elapsed 222.1 min, eta 221.2 min
+  [512/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7009: 0.07  elapsed 222.5 min, eta 220.8 min
+  [513/1020] Frozen dev L8 SNN net0 seed7010: 0.30  elapsed 222.7 min, eta 220.1 min
+  [514/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7009: 0.23  elapsed 222.9 min, eta 219.4 min
+  [515/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7009: 0.17  elapsed 223.4 min, eta 219.1 min
+  [516/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7010: 0.30  elapsed 223.6 min, eta 218.4 min
+  [517/1020] e-prop dev L16 SNN net0 seed7010: 0.17  elapsed 223.7 min, eta 217.6 min
+  [518/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7010: 0.17  elapsed 223.8 min, eta 216.9 min
+  [519/1020] e-prop dev L32 SNN net0 seed7010: 0.27  elapsed 224.0 min, eta 216.2 min
+  [520/1020] e-prop dev L64 SNN net0 seed7010: 0.40  elapsed 224.3 min, eta 215.7 min
+  [521/1020] e-prop dev L8 SNN net2 seed7009: 0.10  elapsed 225.1 min, eta 215.6 min
+  [522/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7010: 0.00  elapsed 225.2 min, eta 214.9 min
+  [523/1020] e-prop dev L8 SNN net0 seed7010: 0.13  elapsed 225.4 min, eta 214.2 min
+  [524/1020] Frozen SNN net1 seed7010: 0.20  elapsed 225.6 min, eta 213.6 min
+  [525/1020] Frozen dev L64 SNN net1 seed7010: 0.13  elapsed 226.3 min, eta 213.3 min
+  [526/1020] Frozen dev L32 SNN net1 seed7010: 0.03  elapsed 226.4 min, eta 212.7 min
+  [527/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7010: 0.33  elapsed 226.5 min, eta 211.9 min
+  [528/1020] Frozen dev L8 SNN net1 seed7010: 0.37  elapsed 227.1 min, eta 211.6 min
+  [529/1020] e-prop SNN net1 seed7010: 0.20  elapsed 227.2 min, eta 210.9 min
+  [530/1020] Frozen dev L16 SNN net1 seed7010: 0.23  elapsed 227.2 min, eta 210.1 min
+  [531/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7010: 0.20  elapsed 227.6 min, eta 209.6 min
+  [532/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7010: 0.17  elapsed 228.1 min, eta 209.2 min
+  [533/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7010: 0.27  elapsed 228.6 min, eta 208.8 min
+  [534/1020] e-prop dev L64 SNN net1 seed7010: 0.30  elapsed 229.0 min, eta 208.4 min
+  [535/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7010: 0.17  elapsed 229.5 min, eta 208.1 min
+  [536/1020] e-prop dev L32 SNN net1 seed7010: 0.30  elapsed 229.5 min, eta 207.3 min
+  [537/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7010: 0.07  elapsed 229.6 min, eta 206.5 min
+  [538/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7010: 0.13  elapsed 230.5 min, eta 206.5 min
+  [539/1020] e-prop dev L16 SNN net1 seed7010: 0.30  elapsed 230.9 min, eta 206.1 min
+  [540/1020] Frozen SNN net2 seed7010: 0.17  elapsed 231.5 min, eta 205.8 min
+  [541/1020] Frozen dev L64 SNN net2 seed7010: 0.17  elapsed 231.9 min, eta 205.3 min
+  [542/1020] Frozen dev L32 SNN net2 seed7010: 0.17  elapsed 232.4 min, eta 205.0 min
+  [543/1020] e-prop dev L8 SNN net1 seed7010: 0.07  elapsed 232.6 min, eta 204.4 min
+  [544/1020] Frozen dev L16 SNN net2 seed7010: 0.23  elapsed 233.2 min, eta 204.0 min
+  [545/1020] Frozen dev L8 SNN net2 seed7010: 0.57  elapsed 233.5 min, eta 203.5 min
+  [546/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7010: 0.27  elapsed 233.6 min, eta 202.8 min
+  [547/1020] e-prop SNN net2 seed7010: 0.20  elapsed 234.1 min, eta 202.4 min
+  [548/1020] e-prop dev L32 SNN net2 seed7010: 0.27  elapsed 234.1 min, eta 201.7 min
+  [549/1020] e-prop dev L64 SNN net2 seed7010: 0.20  elapsed 234.3 min, eta 201.0 min
+  [550/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7010: 0.20  elapsed 234.4 min, eta 200.3 min
+  [551/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7010: 0.07  elapsed 234.5 min, eta 199.6 min
+  [552/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7010: 0.07  elapsed 234.6 min, eta 198.9 min
+  [553/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7010: 0.13  elapsed 234.7 min, eta 198.2 min
+  [554/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7010: 0.03  elapsed 234.7 min, eta 197.4 min
+  [555/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7010: 0.10  elapsed 234.9 min, eta 196.8 min
+  [556/1020] Frozen dev L64 SNN net0 seed7011: 0.13  elapsed 235.5 min, eta 196.5 min
+  [557/1020] e-prop dev L16 SNN net2 seed7010: 0.23  elapsed 236.4 min, eta 196.5 min
+  [558/1020] Frozen SNN net0 seed7011: 0.20  elapsed 236.5 min, eta 195.8 min
+  [559/1020] e-prop dev L8 SNN net2 seed7010: 0.23  elapsed 236.7 min, eta 195.2 min
+  [560/1020] Frozen dev L16 SNN net0 seed7011: 0.10  elapsed 237.2 min, eta 194.9 min
+  [561/1020] Frozen dev L32 SNN net0 seed7011: 0.17  elapsed 237.2 min, eta 194.1 min
+  [562/1020] e-prop SNN net0 seed7011: 0.40  elapsed 237.5 min, eta 193.6 min
+  [563/1020] e-prop dev L64 SNN net0 seed7011: 0.27  elapsed 237.7 min, eta 193.0 min
+  [564/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7010: 0.23  elapsed 238.3 min, eta 192.6 min
+  [565/1020] Frozen dev L8 SNN net0 seed7011: 0.20  elapsed 238.3 min, eta 191.9 min
+  [566/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7010: 0.13  elapsed 238.3 min, eta 191.2 min
+  [567/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7011: 0.10  elapsed 238.4 min, eta 190.5 min
+  [568/1020] e-prop dev L32 SNN net0 seed7011: 0.27  elapsed 238.6 min, eta 189.8 min
+  [569/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7011: 0.03  elapsed 238.8 min, eta 189.3 min
+  [570/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7010: 0.13  elapsed 239.2 min, eta 188.9 min
+  [571/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7010: 0.20  elapsed 239.5 min, eta 188.3 min
+  [572/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7011: 0.00  elapsed 239.6 min, eta 187.7 min
+  [573/1020] Frozen SNN net1 seed7011: 0.07  elapsed 240.0 min, eta 187.2 min
+  [574/1020] e-prop dev L16 SNN net0 seed7011: 0.20  elapsed 240.1 min, eta 186.6 min
+  [575/1020] Frozen dev L64 SNN net1 seed7011: 0.13  elapsed 240.3 min, eta 186.0 min
+  [576/1020] e-prop dev L8 SNN net0 seed7011: 0.13  elapsed 240.9 min, eta 185.7 min
+  [577/1020] e-prop SNN net1 seed7011: 0.27  elapsed 240.9 min, eta 185.0 min
+  [578/1020] Frozen dev L32 SNN net1 seed7011: 0.07  elapsed 241.0 min, eta 184.3 min
+  [579/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7011: 0.17  elapsed 241.5 min, eta 183.9 min
+  [580/1020] Frozen dev L16 SNN net1 seed7011: 0.23  elapsed 241.6 min, eta 183.3 min
+  [581/1020] Frozen dev L8 SNN net1 seed7011: 0.10  elapsed 241.8 min, eta 182.7 min
+  [582/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7011: 0.10  elapsed 242.1 min, eta 182.2 min
+  [583/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7011: 0.17  elapsed 242.1 min, eta 181.5 min
+  [584/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7011: 0.17  elapsed 242.3 min, eta 180.9 min
+  [585/1020] e-prop dev L64 SNN net1 seed7011: 0.13  elapsed 242.4 min, eta 180.2 min
+  [586/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7011: 0.03  elapsed 242.8 min, eta 179.8 min
+  [587/1020] e-prop dev L32 SNN net1 seed7011: 0.27  elapsed 242.8 min, eta 179.1 min
+  [588/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7011: 0.13  elapsed 243.0 min, eta 178.5 min
+  [589/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7011: 0.30  elapsed 243.2 min, eta 178.0 min
+  [590/1020] Frozen SNN net2 seed7011: 0.17  elapsed 243.8 min, eta 177.7 min
+  [591/1020] e-prop dev L16 SNN net1 seed7011: 0.10  elapsed 243.9 min, eta 177.0 min
+  [592/1020] Frozen dev L64 SNN net2 seed7011: 0.07  elapsed 243.9 min, eta 176.4 min
+  [593/1020] Frozen dev L32 SNN net2 seed7011: 0.03  elapsed 244.7 min, eta 176.2 min
+  [594/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7011: 0.20  elapsed 244.9 min, eta 175.6 min
+  [595/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7011: 0.07  elapsed 245.1 min, eta 175.1 min
+  [596/1020] e-prop dev L8 SNN net1 seed7011: 0.03  elapsed 245.4 min, eta 174.6 min
+  [597/1020] Frozen dev L16 SNN net2 seed7011: 0.17  elapsed 245.6 min, eta 174.1 min
+  [598/1020] e-prop SNN net2 seed7011: 0.20  elapsed 245.7 min, eta 173.4 min
+  [599/1020] Frozen dev L8 SNN net2 seed7011: 0.50  elapsed 245.8 min, eta 172.7 min
+  [600/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7011: 0.03  elapsed 245.9 min, eta 172.2 min
+  [601/1020] e-prop dev L64 SNN net2 seed7011: 0.30  elapsed 246.3 min, eta 171.7 min
+  [602/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7011: 0.17  elapsed 246.4 min, eta 171.1 min
+  [603/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7011: 0.13  elapsed 246.5 min, eta 170.5 min
+  [604/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7011: 0.10  elapsed 246.5 min, eta 169.8 min
+  [605/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7011: 0.23  elapsed 246.7 min, eta 169.2 min
+  [606/1020] e-prop dev L16 SNN net2 seed7011: 0.17  elapsed 248.0 min, eta 169.4 min
+  [607/1020] Frozen SNN net0 seed7012: 0.17  elapsed 248.0 min, eta 168.8 min
+  [608/1020] e-prop dev L32 SNN net2 seed7011: 0.13  elapsed 248.1 min, eta 168.1 min
+  [609/1020] e-prop dev L8 SNN net2 seed7011: 0.20  elapsed 248.4 min, eta 167.7 min
+  [610/1020] Frozen dev L32 SNN net0 seed7012: 0.27  elapsed 248.8 min, eta 167.2 min
+  [611/1020] Frozen dev L64 SNN net0 seed7012: 0.27  elapsed 248.9 min, eta 166.6 min
+  [612/1020] e-prop SNN net0 seed7012: 0.33  elapsed 249.1 min, eta 166.0 min
+  [613/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7011: 0.10  elapsed 249.5 min, eta 165.7 min
+  [614/1020] Frozen dev L16 SNN net0 seed7012: 0.27  elapsed 249.6 min, eta 165.1 min
+  [615/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7011: 0.13  elapsed 249.7 min, eta 164.5 min
+  [616/1020] e-prop dev L64 SNN net0 seed7012: 0.37  elapsed 249.9 min, eta 163.9 min
+  [617/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7011: 0.20  elapsed 250.0 min, eta 163.3 min
+  [618/1020] Frozen dev L8 SNN net0 seed7012: 0.20  elapsed 250.0 min, eta 162.6 min
+  [619/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7011: 0.17  elapsed 250.1 min, eta 162.0 min
+  [620/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7012: 0.23  elapsed 250.3 min, eta 161.5 min
+  [621/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7012: 0.10  elapsed 250.8 min, eta 161.2 min
+  [622/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7012: 0.13  elapsed 250.9 min, eta 160.5 min
+  [623/1020] e-prop dev L32 SNN net0 seed7012: 0.13  elapsed 251.4 min, eta 160.2 min
+  [624/1020] Frozen SNN net1 seed7012: 0.30  elapsed 251.7 min, eta 159.7 min
+  [625/1020] e-prop dev L16 SNN net0 seed7012: 0.23  elapsed 252.0 min, eta 159.3 min
+  [626/1020] Frozen dev L64 SNN net1 seed7012: 0.30  elapsed 252.1 min, eta 158.6 min
+  [627/1020] Frozen dev L32 SNN net1 seed7012: 0.13  elapsed 252.7 min, eta 158.4 min
+  [628/1020] Frozen dev L16 SNN net1 seed7012: 0.23  elapsed 253.2 min, eta 158.0 min
+  [629/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7012: 0.27  elapsed 253.2 min, eta 157.4 min
+  [630/1020] e-prop dev L8 SNN net0 seed7012: 0.20  elapsed 253.2 min, eta 156.7 min
+  [631/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7012: 0.30  elapsed 253.7 min, eta 156.4 min
+  [632/1020] e-prop SNN net1 seed7012: 0.40  elapsed 253.7 min, eta 155.7 min
+  [633/1020] Frozen dev L8 SNN net1 seed7012: 0.33  elapsed 253.8 min, eta 155.2 min
+  [634/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7012: 0.13  elapsed 254.2 min, eta 154.7 min
+  [635/1020] e-prop dev L64 SNN net1 seed7012: 0.20  elapsed 254.3 min, eta 154.2 min
+  [636/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7012: 0.03  elapsed 254.3 min, eta 153.5 min
+  [637/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7012: 0.03  elapsed 254.4 min, eta 153.0 min
+  [638/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7012: 0.20  elapsed 254.4 min, eta 152.3 min
+  [639/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7012: 0.10  elapsed 255.1 min, eta 152.1 min
+  [640/1020] e-prop dev L32 SNN net1 seed7012: 0.23  elapsed 255.2 min, eta 151.5 min
+  [641/1020] Frozen SNN net2 seed7012: 0.27  elapsed 255.4 min, eta 151.0 min
+  [642/1020] Frozen dev L64 SNN net2 seed7012: 0.30  elapsed 255.8 min, eta 150.6 min
+  [643/1020] e-prop dev L16 SNN net1 seed7012: 0.20  elapsed 256.1 min, eta 150.1 min
+  [644/1020] e-prop dev L8 SNN net1 seed7012: 0.00  elapsed 256.4 min, eta 149.7 min
+  [645/1020] e-prop SNN net2 seed7012: 0.20  elapsed 256.6 min, eta 149.2 min
+  [646/1020] Frozen dev L32 SNN net2 seed7012: 0.10  elapsed 256.6 min, eta 148.6 min
+  [647/1020] Frozen dev L16 SNN net2 seed7012: 0.23  elapsed 256.9 min, eta 148.1 min
+  [648/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7012: 0.17  elapsed 256.9 min, eta 147.5 min
+  [649/1020] Frozen dev L8 SNN net2 seed7012: 0.47  elapsed 256.9 min, eta 146.9 min
+  [650/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7012: 0.30  elapsed 257.0 min, eta 146.3 min
+  [651/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7012: 0.23  elapsed 257.5 min, eta 145.9 min
+  [652/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7012: 0.37  elapsed 257.5 min, eta 145.3 min
+  [653/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7012: 0.00  elapsed 258.1 min, eta 145.0 min
+  [654/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7012: 0.03  elapsed 258.2 min, eta 144.5 min
+  [655/1020] e-prop dev L64 SNN net2 seed7012: 0.37  elapsed 258.8 min, eta 144.2 min
+  [656/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7012: 0.27  elapsed 259.0 min, eta 143.7 min
+  [657/1020] e-prop dev L16 SNN net2 seed7012: 0.20  elapsed 259.2 min, eta 143.2 min
+  [658/1020] e-prop dev L32 SNN net2 seed7012: 0.20  elapsed 259.4 min, eta 142.7 min
+  [659/1020] Frozen SNN net0 seed7013: 0.30  elapsed 259.6 min, eta 142.2 min
+  [660/1020] Frozen dev L64 SNN net0 seed7013: 0.30  elapsed 260.0 min, eta 141.8 min
+  [661/1020] Frozen dev L32 SNN net0 seed7013: 0.30  elapsed 260.4 min, eta 141.5 min
+  [662/1020] e-prop dev L8 SNN net2 seed7012: 0.13  elapsed 260.4 min, eta 140.8 min
+  [663/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7012: 0.20  elapsed 260.9 min, eta 140.5 min
+  [664/1020] Frozen dev L16 SNN net0 seed7013: 0.30  elapsed 261.2 min, eta 140.0 min
+  [665/1020] e-prop SNN net0 seed7013: 0.37  elapsed 261.3 min, eta 139.5 min
+  [666/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7012: 0.00  elapsed 261.3 min, eta 138.9 min
+  [667/1020] Frozen dev L8 SNN net0 seed7013: 0.20  elapsed 261.9 min, eta 138.6 min
+  [668/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7012: 0.10  elapsed 262.0 min, eta 138.1 min
+  [669/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7013: 0.40  elapsed 262.3 min, eta 137.6 min
+  [670/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7012: 0.23  elapsed 262.3 min, eta 137.0 min
+  [671/1020] e-prop dev L32 SNN net0 seed7013: 0.27  elapsed 262.4 min, eta 136.5 min
+  [672/1020] e-prop dev L64 SNN net0 seed7013: 0.33  elapsed 262.6 min, eta 136.0 min
+  [673/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7013: 0.63  elapsed 262.9 min, eta 135.5 min
+  [674/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7013: 0.20  elapsed 263.1 min, eta 135.1 min
+  [675/1020] Frozen dev L64 SNN net1 seed7013: 0.33  elapsed 263.7 min, eta 134.8 min
+  [676/1020] Frozen SNN net1 seed7013: 0.20  elapsed 263.8 min, eta 134.3 min
+  [677/1020] e-prop dev L16 SNN net0 seed7013: 0.27  elapsed 264.1 min, eta 133.8 min
+  [678/1020] Frozen dev L32 SNN net1 seed7013: 0.17  elapsed 264.5 min, eta 133.4 min
+  [679/1020] e-prop dev L8 SNN net0 seed7013: 0.23  elapsed 264.6 min, eta 132.9 min
+  [680/1020] Frozen dev L16 SNN net1 seed7013: 0.23  elapsed 265.1 min, eta 132.5 min
+  [681/1020] e-prop SNN net1 seed7013: 0.33  elapsed 265.6 min, eta 132.2 min
+  [682/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7013: 0.17  elapsed 265.6 min, eta 131.6 min
+  [683/1020] Frozen dev L8 SNN net1 seed7013: 0.20  elapsed 265.7 min, eta 131.1 min
+  [684/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7013: 0.37  elapsed 266.2 min, eta 130.8 min
+  [685/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7013: 0.00  elapsed 266.7 min, eta 130.4 min
+  [686/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7013: 0.07  elapsed 266.9 min, eta 129.9 min
+  [687/1020] e-prop dev L64 SNN net1 seed7013: 0.20  elapsed 267.3 min, eta 129.6 min
+  [688/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7013: 0.13  elapsed 267.4 min, eta 129.1 min
+  [689/1020] e-prop dev L32 SNN net1 seed7013: 0.20  elapsed 267.5 min, eta 128.5 min
+  [690/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7013: 0.17  elapsed 267.8 min, eta 128.1 min
+  [691/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7013: 0.23  elapsed 267.8 min, eta 127.5 min
+  [692/1020] e-prop dev L16 SNN net1 seed7013: 0.20  elapsed 268.1 min, eta 127.1 min
+  [693/1020] Frozen dev L64 SNN net2 seed7013: 0.20  elapsed 268.6 min, eta 126.8 min
+  [694/1020] e-prop dev L8 SNN net1 seed7013: 0.20  elapsed 268.7 min, eta 126.2 min
+  [695/1020] Frozen SNN net2 seed7013: 0.17  elapsed 269.3 min, eta 125.9 min
+  [696/1020] Frozen dev L32 SNN net2 seed7013: 0.17  elapsed 269.6 min, eta 125.5 min
+  [697/1020] Frozen dev L16 SNN net2 seed7013: 0.30  elapsed 270.1 min, eta 125.2 min
+  [698/1020] e-prop SNN net2 seed7013: 0.33  elapsed 270.1 min, eta 124.6 min
+  [699/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7013: 0.17  elapsed 270.3 min, eta 124.1 min
+  [700/1020] Frozen dev L8 SNN net2 seed7013: 0.63  elapsed 270.4 min, eta 123.6 min
+  [701/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7013: 0.20  elapsed 270.6 min, eta 123.1 min
+  [702/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7013: 0.00  elapsed 270.9 min, eta 122.7 min
+  [703/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7013: 0.10  elapsed 271.1 min, eta 122.3 min
+  [704/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7013: 0.20  elapsed 271.4 min, eta 121.8 min
+  [705/1020] e-prop dev L64 SNN net2 seed7013: 0.30  elapsed 271.5 min, eta 121.3 min
+  [706/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7013: 0.10  elapsed 271.8 min, eta 120.9 min
+  [707/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7013: 0.47  elapsed 272.0 min, eta 120.4 min
+  [708/1020] e-prop dev L16 SNN net2 seed7013: 0.33  elapsed 272.5 min, eta 120.1 min
+  [709/1020] Frozen SNN net0 seed7014: 0.07  elapsed 272.5 min, eta 119.5 min
+  [710/1020] e-prop dev L32 SNN net2 seed7013: 0.17  elapsed 272.8 min, eta 119.1 min
+  [711/1020] e-prop dev L8 SNN net2 seed7013: 0.27  elapsed 273.3 min, eta 118.8 min
+  [712/1020] Frozen dev L64 SNN net0 seed7014: 0.07  elapsed 273.3 min, eta 118.2 min
+  [713/1020] Frozen dev L32 SNN net0 seed7014: 0.23  elapsed 273.4 min, eta 117.7 min
+  [714/1020] Frozen dev L16 SNN net0 seed7014: 0.07  elapsed 274.0 min, eta 117.4 min
+  [715/1020] e-prop SNN net0 seed7014: 0.20  elapsed 274.1 min, eta 116.9 min
+  [716/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7013: 0.30  elapsed 274.6 min, eta 116.6 min
+  [717/1020] e-prop dev L64 SNN net0 seed7014: 0.23  elapsed 275.0 min, eta 116.2 min
+  [718/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7013: 0.30  elapsed 275.1 min, eta 115.7 min
+  [719/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7013: 0.30  elapsed 275.5 min, eta 115.3 min
+  [720/1020] Frozen dev L8 SNN net0 seed7014: 0.13  elapsed 275.5 min, eta 114.8 min
+  [721/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7014: 0.07  elapsed 275.7 min, eta 114.3 min
+  [722/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7014: 0.27  elapsed 275.7 min, eta 113.8 min
+  [723/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7013: 0.10  elapsed 275.7 min, eta 113.3 min
+  [724/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7014: 0.10  elapsed 276.6 min, eta 113.1 min
+  [725/1020] e-prop dev L32 SNN net0 seed7014: 0.23  elapsed 276.9 min, eta 112.7 min
+  [726/1020] e-prop dev L16 SNN net0 seed7014: 0.23  elapsed 277.0 min, eta 112.2 min
+  [727/1020] Frozen SNN net1 seed7014: 0.07  elapsed 277.1 min, eta 111.7 min
+  [728/1020] e-prop dev L8 SNN net0 seed7014: 0.23  elapsed 277.3 min, eta 111.2 min
+  [729/1020] Frozen dev L32 SNN net1 seed7014: 0.03  elapsed 277.8 min, eta 110.9 min
+  [730/1020] Frozen dev L64 SNN net1 seed7014: 0.07  elapsed 278.1 min, eta 110.5 min
+  [731/1020] Frozen dev L16 SNN net1 seed7014: 0.17  elapsed 278.6 min, eta 110.1 min
+  [732/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7014: 0.10  elapsed 279.2 min, eta 109.8 min
+  [733/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7014: 0.13  elapsed 279.3 min, eta 109.3 min
+  [734/1020] Frozen dev L8 SNN net1 seed7014: 0.17  elapsed 279.4 min, eta 108.9 min
+  [735/1020] e-prop SNN net1 seed7014: 0.13  elapsed 279.4 min, eta 108.3 min
+  [736/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7014: 0.13  elapsed 279.5 min, eta 107.9 min
+  [737/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7014: 0.33  elapsed 279.9 min, eta 107.5 min
+  [738/1020] e-prop dev L64 SNN net1 seed7014: 0.33  elapsed 280.2 min, eta 107.1 min
+  [739/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7014: 0.17  elapsed 280.2 min, eta 106.5 min
+  [740/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7014: 0.17  elapsed 280.3 min, eta 106.0 min
+  [741/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7014: 0.20  elapsed 280.5 min, eta 105.6 min
+  [742/1020] e-prop dev L16 SNN net1 seed7014: 0.17  elapsed 280.9 min, eta 105.2 min
+  [743/1020] e-prop dev L32 SNN net1 seed7014: 0.20  elapsed 281.0 min, eta 104.8 min
+  [744/1020] Frozen SNN net2 seed7014: 0.13  elapsed 281.6 min, eta 104.5 min
+  [745/1020] Frozen dev L64 SNN net2 seed7014: 0.13  elapsed 281.8 min, eta 104.0 min
+  [746/1020] Frozen dev L32 SNN net2 seed7014: 0.07  elapsed 282.3 min, eta 103.7 min
+  [747/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7014: 0.07  elapsed 282.5 min, eta 103.2 min
+  [748/1020] e-prop SNN net2 seed7014: 0.10  elapsed 282.6 min, eta 102.7 min
+  [749/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7014: 0.23  elapsed 282.7 min, eta 102.3 min
+  [750/1020] Frozen dev L8 SNN net2 seed7014: 0.60  elapsed 283.0 min, eta 101.9 min
+  [751/1020] e-prop dev L8 SNN net1 seed7014: 0.03  elapsed 283.1 min, eta 101.4 min
+  [752/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7014: 0.00  elapsed 283.2 min, eta 100.9 min
+  [753/1020] Frozen dev L16 SNN net2 seed7014: 0.10  elapsed 283.4 min, eta 100.5 min
+  [754/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7014: 0.17  elapsed 283.8 min, eta 100.1 min
+  [755/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7014: 0.03  elapsed 283.8 min, eta 99.6 min
+  [756/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7014: 0.00  elapsed 284.0 min, eta 99.2 min
+  [757/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7014: 0.13  elapsed 284.4 min, eta 98.8 min
+  [758/1020] e-prop dev L32 SNN net2 seed7014: 0.27  elapsed 284.6 min, eta 98.4 min
+  [759/1020] e-prop dev L64 SNN net2 seed7014: 0.20  elapsed 284.7 min, eta 97.9 min
+  [760/1020] e-prop dev L16 SNN net2 seed7014: 0.20  elapsed 285.2 min, eta 97.6 min
+  [761/1020] e-prop dev L8 SNN net2 seed7014: 0.23  elapsed 285.4 min, eta 97.1 min
+  [762/1020] Frozen SNN net0 seed7015: 0.23  elapsed 285.4 min, eta 96.6 min
+  [763/1020] Frozen dev L64 SNN net0 seed7015: 0.17  elapsed 285.5 min, eta 96.2 min
+  [764/1020] Frozen dev L16 SNN net0 seed7015: 0.20  elapsed 286.3 min, eta 95.9 min
+  [765/1020] Frozen dev L32 SNN net0 seed7015: 0.27  elapsed 286.3 min, eta 95.4 min
+  [766/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7014: 0.20  elapsed 286.6 min, eta 95.0 min
+  [767/1020] e-prop SNN net0 seed7015: 0.37  elapsed 287.2 min, eta 94.7 min
+  [768/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7014: 0.23  elapsed 287.2 min, eta 94.2 min
+  [769/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7014: 0.13  elapsed 287.4 min, eta 93.8 min
+  [770/1020] Frozen dev L8 SNN net0 seed7015: 0.20  elapsed 287.5 min, eta 93.3 min
+  [771/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7014: 0.17  elapsed 287.8 min, eta 92.9 min
+  [772/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7015: 0.07  elapsed 287.8 min, eta 92.5 min
+  [773/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7015: 0.17  elapsed 287.9 min, eta 92.0 min
+  [774/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7015: 0.00  elapsed 288.3 min, eta 91.6 min
+  [775/1020] e-prop dev L32 SNN net0 seed7015: 0.30  elapsed 288.6 min, eta 91.2 min
+  [776/1020] e-prop dev L64 SNN net0 seed7015: 0.30  elapsed 288.6 min, eta 90.8 min
+  [777/1020] e-prop dev L16 SNN net0 seed7015: 0.23  elapsed 289.2 min, eta 90.5 min
+  [778/1020] Frozen SNN net1 seed7015: 0.07  elapsed 289.6 min, eta 90.1 min
+  [779/1020] Frozen dev L64 SNN net1 seed7015: 0.13  elapsed 289.7 min, eta 89.6 min
+  [780/1020] e-prop dev L8 SNN net0 seed7015: 0.17  elapsed 289.9 min, eta 89.2 min
+  [781/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7015: 0.27  elapsed 290.2 min, eta 88.8 min
+  [782/1020] Frozen dev L32 SNN net1 seed7015: 0.13  elapsed 290.3 min, eta 88.3 min
+  [783/1020] Frozen dev L16 SNN net1 seed7015: 0.20  elapsed 290.5 min, eta 87.9 min
+  [784/1020] e-prop SNN net1 seed7015: 0.27  elapsed 290.8 min, eta 87.5 min
+  [785/1020] Frozen dev L8 SNN net1 seed7015: 0.23  elapsed 291.2 min, eta 87.2 min
+  [786/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7015: 0.17  elapsed 291.3 min, eta 86.7 min
+  [787/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7015: 0.10  elapsed 291.8 min, eta 86.4 min
+  [788/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7015: 0.10  elapsed 292.2 min, eta 86.0 min
+  [789/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7015: 0.03  elapsed 292.3 min, eta 85.6 min
+  [790/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7015: 0.20  elapsed 292.8 min, eta 85.2 min
+  [791/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7015: 0.20  elapsed 293.2 min, eta 84.9 min
+  [792/1020] e-prop dev L32 SNN net1 seed7015: 0.13  elapsed 293.4 min, eta 84.5 min
+  [793/1020] e-prop dev L8 SNN net1 seed7015: 0.10  elapsed 293.6 min, eta 84.0 min
+  [794/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7015: 0.30  elapsed 293.6 min, eta 83.6 min
+  [795/1020] Frozen SNN net2 seed7015: 0.13  elapsed 294.0 min, eta 83.2 min
+  [796/1020] Frozen dev L64 SNN net2 seed7015: 0.10  elapsed 294.2 min, eta 82.8 min
+  [797/1020] e-prop dev L64 SNN net1 seed7015: 0.20  elapsed 294.3 min, eta 82.4 min
+  [798/1020] Frozen dev L32 SNN net2 seed7015: 0.13  elapsed 295.0 min, eta 82.1 min
+  [799/1020] Frozen dev L16 SNN net2 seed7015: 0.23  elapsed 295.1 min, eta 81.6 min
+  [800/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7015: 0.00  elapsed 295.2 min, eta 81.2 min
+  [801/1020] Frozen dev L8 SNN net2 seed7015: 0.53  elapsed 295.4 min, eta 80.8 min
+  [802/1020] e-prop dev L16 SNN net1 seed7015: 0.07  elapsed 295.4 min, eta 80.3 min
+  [803/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7015: 0.30  elapsed 296.0 min, eta 80.0 min
+  [804/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7015: 0.17  elapsed 296.3 min, eta 79.6 min
+  [805/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7015: 0.27  elapsed 296.4 min, eta 79.2 min
+  [806/1020] e-prop SNN net2 seed7015: 0.43  elapsed 296.5 min, eta 78.7 min
+  [807/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7015: 0.23  elapsed 296.6 min, eta 78.3 min
+  [808/1020] e-prop dev L32 SNN net2 seed7015: 0.27  elapsed 296.8 min, eta 77.9 min
+  [809/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7015: 0.17  elapsed 297.0 min, eta 77.5 min
+  [810/1020] e-prop dev L64 SNN net2 seed7015: 0.33  elapsed 297.1 min, eta 77.0 min
+  [811/1020] e-prop dev L16 SNN net2 seed7015: 0.27  elapsed 297.2 min, eta 76.6 min
+  [812/1020] Frozen dev L64 SNN net0 seed7016: 0.23  elapsed 297.8 min, eta 76.3 min
+  [813/1020] Frozen SNN net0 seed7016: 0.30  elapsed 298.3 min, eta 76.0 min
+  [814/1020] Frozen dev L32 SNN net0 seed7016: 0.37  elapsed 298.4 min, eta 75.5 min
+  [815/1020] e-prop dev L8 SNN net2 seed7015: 0.30  elapsed 298.9 min, eta 75.2 min
+  [816/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7015: 0.33  elapsed 299.1 min, eta 74.8 min
+  [817/1020] Frozen dev L16 SNN net0 seed7016: 0.30  elapsed 299.3 min, eta 74.4 min
+  [818/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7015: 0.07  elapsed 299.9 min, eta 74.1 min
+  [819/1020] Frozen dev L8 SNN net0 seed7016: 0.23  elapsed 300.0 min, eta 73.6 min
+  [820/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7015: 0.17  elapsed 300.1 min, eta 73.2 min
+  [821/1020] e-prop dev L32 SNN net0 seed7016: 0.40  elapsed 300.1 min, eta 72.7 min
+  [822/1020] e-prop SNN net0 seed7016: 0.30  elapsed 300.3 min, eta 72.3 min
+  [823/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7015: 0.30  elapsed 300.3 min, eta 71.9 min
+  [824/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7016: 0.20  elapsed 300.5 min, eta 71.5 min
+  [825/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7016: 0.13  elapsed 301.2 min, eta 71.2 min
+  [826/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7016: 0.17  elapsed 301.2 min, eta 70.7 min
+  [827/1020] e-prop dev L64 SNN net0 seed7016: 0.40  elapsed 301.2 min, eta 70.3 min
+  [828/1020] e-prop dev L16 SNN net0 seed7016: 0.30  elapsed 301.9 min, eta 70.0 min
+  [829/1020] Frozen dev L64 SNN net1 seed7016: 0.17  elapsed 302.2 min, eta 69.6 min
+  [830/1020] Frozen SNN net1 seed7016: 0.17  elapsed 302.3 min, eta 69.2 min
+  [831/1020] e-prop dev L8 SNN net0 seed7016: 0.37  elapsed 303.2 min, eta 69.0 min
+  [832/1020] Frozen dev L32 SNN net1 seed7016: 0.13  elapsed 303.3 min, eta 68.5 min
+  [833/1020] Frozen dev L16 SNN net1 seed7016: 0.27  elapsed 303.9 min, eta 68.2 min
+  [834/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7016: 0.30  elapsed 304.0 min, eta 67.8 min
+  [835/1020] e-prop SNN net1 seed7016: 0.27  elapsed 304.1 min, eta 67.4 min
+  [836/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7016: 0.10  elapsed 304.2 min, eta 67.0 min
+  [837/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7016: 0.20  elapsed 304.6 min, eta 66.6 min
+  [838/1020] Frozen dev L8 SNN net1 seed7016: 0.23  elapsed 304.7 min, eta 66.2 min
+  [839/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7016: 0.37  elapsed 305.0 min, eta 65.8 min
+  [840/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7016: 0.20  elapsed 305.1 min, eta 65.4 min
+  [841/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7016: 0.20  elapsed 305.4 min, eta 65.0 min
+  [842/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7016: 0.23  elapsed 305.5 min, eta 64.6 min
+  [843/1020] e-prop dev L32 SNN net1 seed7016: 0.30  elapsed 305.7 min, eta 64.2 min
+  [844/1020] e-prop dev L64 SNN net1 seed7016: 0.27  elapsed 305.8 min, eta 63.8 min
+  [845/1020] Frozen SNN net2 seed7016: 0.23  elapsed 306.6 min, eta 63.5 min
+  [846/1020] Frozen dev L64 SNN net2 seed7016: 0.30  elapsed 306.7 min, eta 63.1 min
+  [847/1020] e-prop dev L16 SNN net1 seed7016: 0.40  elapsed 307.2 min, eta 62.7 min
+  [848/1020] e-prop dev L8 SNN net1 seed7016: 0.13  elapsed 307.2 min, eta 62.3 min
+  [849/1020] Frozen dev L32 SNN net2 seed7016: 0.17  elapsed 307.5 min, eta 61.9 min
+  [850/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7016: 0.43  elapsed 307.7 min, eta 61.5 min
+  [851/1020] Frozen dev L16 SNN net2 seed7016: 0.10  elapsed 308.0 min, eta 61.2 min
+  [852/1020] Frozen dev L8 SNN net2 seed7016: 0.50  elapsed 308.3 min, eta 60.8 min
+  [853/1020] e-prop SNN net2 seed7016: 0.30  elapsed 308.4 min, eta 60.4 min
+  [854/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7016: 0.07  elapsed 308.8 min, eta 60.0 min
+  [855/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7016: 0.43  elapsed 309.1 min, eta 59.6 min
+  [856/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7016: 0.33  elapsed 309.4 min, eta 59.3 min
+  [857/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7016: 0.23  elapsed 309.5 min, eta 58.9 min
+  [858/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7016: 0.00  elapsed 310.0 min, eta 58.5 min
+  [859/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7016: 0.13  elapsed 310.0 min, eta 58.1 min
+  [860/1020] e-prop dev L64 SNN net2 seed7016: 0.20  elapsed 310.1 min, eta 57.7 min
+  [861/1020] e-prop dev L32 SNN net2 seed7016: 0.20  elapsed 310.3 min, eta 57.3 min
+  [862/1020] e-prop dev L16 SNN net2 seed7016: 0.27  elapsed 311.0 min, eta 57.0 min
+  [863/1020] Frozen dev L64 SNN net0 seed7017: 0.23  elapsed 311.1 min, eta 56.6 min
+  [864/1020] e-prop dev L8 SNN net2 seed7016: 0.20  elapsed 311.8 min, eta 56.3 min
+  [865/1020] Frozen SNN net0 seed7017: 0.23  elapsed 311.9 min, eta 55.9 min
+  [866/1020] Frozen dev L32 SNN net0 seed7017: 0.23  elapsed 312.1 min, eta 55.5 min
+  [867/1020] e-prop SNN net0 seed7017: 0.20  elapsed 312.4 min, eta 55.1 min
+  [868/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7016: 0.20  elapsed 312.6 min, eta 54.7 min
+  [869/1020] Frozen dev L16 SNN net0 seed7017: 0.17  elapsed 312.8 min, eta 54.4 min
+  [870/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7016: 0.20  elapsed 313.1 min, eta 54.0 min
+  [871/1020] Frozen dev L8 SNN net0 seed7017: 0.17  elapsed 313.2 min, eta 53.6 min
+  [872/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7016: 0.10  elapsed 313.3 min, eta 53.2 min
+  [873/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7017: 0.27  elapsed 313.5 min, eta 52.8 min
+  [874/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7016: 0.23  elapsed 313.6 min, eta 52.4 min
+  [875/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7017: 0.13  elapsed 313.9 min, eta 52.0 min
+  [876/1020] e-prop dev L64 SNN net0 seed7017: 0.23  elapsed 314.2 min, eta 51.6 min
+  [877/1020] e-prop dev L32 SNN net0 seed7017: 0.27  elapsed 314.3 min, eta 51.2 min
+  [878/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7017: 0.10  elapsed 314.4 min, eta 50.9 min
+  [879/1020] Frozen dev L64 SNN net1 seed7017: 0.30  elapsed 315.2 min, eta 50.6 min
+  [880/1020] Frozen SNN net1 seed7017: 0.20  elapsed 315.4 min, eta 50.2 min
+  [881/1020] e-prop dev L16 SNN net0 seed7017: 0.23  elapsed 315.5 min, eta 49.8 min
+  [882/1020] e-prop dev L8 SNN net0 seed7017: 0.17  elapsed 315.6 min, eta 49.4 min
+  [883/1020] Frozen dev L32 SNN net1 seed7017: 0.10  elapsed 316.1 min, eta 49.0 min
+  [884/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7017: 0.27  elapsed 316.5 min, eta 48.7 min
+  [885/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7017: 0.27  elapsed 316.5 min, eta 48.3 min
+  [886/1020] Frozen dev L16 SNN net1 seed7017: 0.17  elapsed 316.6 min, eta 47.9 min
+  [887/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7017: 0.10  elapsed 317.2 min, eta 47.6 min
+  [888/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7017: 0.13  elapsed 317.2 min, eta 47.1 min
+  [889/1020] Frozen dev L8 SNN net1 seed7017: 0.27  elapsed 317.2 min, eta 46.7 min
+  [890/1020] e-prop dev L64 SNN net1 seed7017: 0.20  elapsed 317.4 min, eta 46.4 min
+  [891/1020] e-prop SNN net1 seed7017: 0.13  elapsed 317.5 min, eta 46.0 min
+  [892/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7017: 0.13  elapsed 317.8 min, eta 45.6 min
+  [893/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7017: 0.23  elapsed 317.9 min, eta 45.2 min
+  [894/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7017: 0.13  elapsed 318.4 min, eta 44.9 min
+  [895/1020] e-prop dev L32 SNN net1 seed7017: 0.37  elapsed 318.4 min, eta 44.5 min
+  [896/1020] Frozen SNN net2 seed7017: 0.20  elapsed 318.9 min, eta 44.1 min
+  [897/1020] Frozen dev L64 SNN net2 seed7017: 0.20  elapsed 319.2 min, eta 43.8 min
+  [898/1020] e-prop dev L16 SNN net1 seed7017: 0.20  elapsed 319.4 min, eta 43.4 min
+  [899/1020] e-prop dev L8 SNN net1 seed7017: 0.07  elapsed 319.7 min, eta 43.0 min
+  [900/1020] Frozen dev L32 SNN net2 seed7017: 0.07  elapsed 320.0 min, eta 42.7 min
+  [901/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7017: 0.20  elapsed 320.2 min, eta 42.3 min
+  [902/1020] Frozen dev L16 SNN net2 seed7017: 0.13  elapsed 320.5 min, eta 41.9 min
+  [903/1020] e-prop SNN net2 seed7017: 0.30  elapsed 320.6 min, eta 41.5 min
+  [904/1020] Frozen dev L8 SNN net2 seed7017: 0.60  elapsed 320.7 min, eta 41.1 min
+  [905/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7017: 0.13  elapsed 320.7 min, eta 40.8 min
+  [906/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7017: 0.00  elapsed 321.0 min, eta 40.4 min
+  [907/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7017: 0.03  elapsed 321.5 min, eta 40.0 min
+  [908/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7017: 0.00  elapsed 321.5 min, eta 39.7 min
+  [909/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7017: 0.07  elapsed 321.7 min, eta 39.3 min
+  [910/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7017: 0.20  elapsed 322.0 min, eta 38.9 min
+  [911/1020] e-prop dev L64 SNN net2 seed7017: 0.23  elapsed 322.2 min, eta 38.6 min
+  [912/1020] e-prop dev L32 SNN net2 seed7017: 0.33  elapsed 323.2 min, eta 38.3 min
+  [913/1020] e-prop dev L16 SNN net2 seed7017: 0.10  elapsed 323.3 min, eta 37.9 min
+  [914/1020] Frozen SNN net0 seed7018: 0.17  elapsed 323.3 min, eta 37.5 min
+  [915/1020] e-prop SNN net0 seed7018: 0.23  elapsed 323.6 min, eta 37.1 min
+  [916/1020] e-prop dev L8 SNN net2 seed7017: 0.23  elapsed 323.9 min, eta 36.8 min
+  [917/1020] Frozen dev L64 SNN net0 seed7018: 0.20  elapsed 324.0 min, eta 36.4 min
+  [918/1020] Frozen dev L32 SNN net0 seed7018: 0.27  elapsed 324.1 min, eta 36.0 min
+  [919/1020] Frozen dev L16 SNN net0 seed7018: 0.27  elapsed 324.6 min, eta 35.7 min
+  [920/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7017: 0.33  elapsed 324.7 min, eta 35.3 min
+  [921/1020] Frozen dev L8 SNN net0 seed7018: 0.23  elapsed 324.9 min, eta 34.9 min
+  [922/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7017: 0.23  elapsed 325.1 min, eta 34.6 min
+  [923/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7018: 0.17  elapsed 325.2 min, eta 34.2 min
+  [924/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7017: 0.13  elapsed 325.5 min, eta 33.8 min
+  [925/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7017: 0.13  elapsed 325.7 min, eta 33.4 min
+  [926/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7018: 0.13  elapsed 325.7 min, eta 33.1 min
+  [927/1020] e-prop dev L64 SNN net0 seed7018: 0.30  elapsed 326.3 min, eta 32.7 min
+  [928/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7018: 0.00  elapsed 326.7 min, eta 32.4 min
+  [929/1020] Frozen SNN net1 seed7018: 0.13  elapsed 327.1 min, eta 32.0 min
+  [930/1020] e-prop dev L32 SNN net0 seed7018: 0.33  elapsed 327.3 min, eta 31.7 min
+  [931/1020] e-prop dev L8 SNN net0 seed7018: 0.23  elapsed 327.5 min, eta 31.3 min
+  [932/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7018: 0.30  elapsed 327.8 min, eta 30.9 min
+  [933/1020] e-prop dev L16 SNN net0 seed7018: 0.23  elapsed 327.9 min, eta 30.6 min
+  [934/1020] Frozen dev L64 SNN net1 seed7018: 0.23  elapsed 328.0 min, eta 30.2 min
+  [935/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7018: 0.23  elapsed 328.2 min, eta 29.8 min
+  [936/1020] Frozen dev L32 SNN net1 seed7018: 0.07  elapsed 328.4 min, eta 29.5 min
+  [937/1020] Frozen dev L16 SNN net1 seed7018: 0.13  elapsed 328.5 min, eta 29.1 min
+  [938/1020] Frozen dev L8 SNN net1 seed7018: 0.27  elapsed 328.9 min, eta 28.8 min
+  [939/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7018: 0.23  elapsed 329.2 min, eta 28.4 min
+  [940/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7018: 0.20  elapsed 329.3 min, eta 28.0 min
+  [941/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7018: 0.13  elapsed 329.8 min, eta 27.7 min
+  [942/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7018: 0.27  elapsed 329.8 min, eta 27.3 min
+  [943/1020] e-prop dev L64 SNN net1 seed7018: 0.27  elapsed 329.8 min, eta 26.9 min
+  [944/1020] e-prop SNN net1 seed7018: 0.27  elapsed 330.0 min, eta 26.6 min
+  [945/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7018: 0.57  elapsed 330.4 min, eta 26.2 min
+  [946/1020] e-prop dev L16 SNN net1 seed7018: 0.27  elapsed 330.8 min, eta 25.9 min
+  [947/1020] e-prop dev L8 SNN net1 seed7018: 0.03  elapsed 331.4 min, eta 25.5 min
+  [948/1020] e-prop dev L32 SNN net1 seed7018: 0.23  elapsed 331.4 min, eta 25.2 min
+  [949/1020] Frozen dev L64 SNN net2 seed7018: 0.20  elapsed 331.5 min, eta 24.8 min
+  [950/1020] Frozen SNN net2 seed7018: 0.20  elapsed 331.5 min, eta 24.4 min
+  [951/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7018: 0.20  elapsed 332.1 min, eta 24.1 min
+  [952/1020] Frozen dev L32 SNN net2 seed7018: 0.10  elapsed 332.3 min, eta 23.7 min
+  [953/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7018: 0.20  elapsed 332.3 min, eta 23.4 min
+  [954/1020] Frozen dev L16 SNN net2 seed7018: 0.20  elapsed 332.6 min, eta 23.0 min
+  [955/1020] e-prop SNN net2 seed7018: 0.40  elapsed 333.0 min, eta 22.7 min
+  [956/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7018: 0.00  elapsed 333.0 min, eta 22.3 min
+  [957/1020] Frozen dev L8 SNN net2 seed7018: 0.57  elapsed 333.0 min, eta 21.9 min
+  [958/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7018: 0.03  elapsed 333.4 min, eta 21.6 min
+  [959/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7018: 0.17  elapsed 333.4 min, eta 21.2 min
+  [960/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7018: 0.40  elapsed 333.7 min, eta 20.9 min
+  [961/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7018: 0.17  elapsed 333.7 min, eta 20.5 min
+  [962/1020] e-prop dev L64 SNN net2 seed7018: 0.30  elapsed 334.8 min, eta 20.2 min
+  [963/1020] Frozen SNN net0 seed7019: 0.20  elapsed 334.9 min, eta 19.8 min
+  [964/1020] e-prop dev L16 SNN net2 seed7018: 0.27  elapsed 335.3 min, eta 19.5 min
+  [965/1020] e-prop dev L8 SNN net2 seed7018: 0.27  elapsed 335.4 min, eta 19.1 min
+  [966/1020] Frozen dev L64 SNN net0 seed7019: 0.30  elapsed 335.8 min, eta 18.8 min
+  [967/1020] e-prop dev L32 SNN net2 seed7018: 0.27  elapsed 336.0 min, eta 18.4 min
+  [968/1020] e-prop SNN net0 seed7019: 0.30  elapsed 336.2 min, eta 18.1 min
+  [969/1020] Frozen dev L32 SNN net0 seed7019: 0.20  elapsed 336.2 min, eta 17.7 min
+  [970/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7018: 0.37  elapsed 336.3 min, eta 17.3 min
+  [971/1020] Frozen dev L16 SNN net0 seed7019: 0.23  elapsed 336.5 min, eta 17.0 min
+  [972/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7018: 0.13  elapsed 336.9 min, eta 16.6 min
+  [973/1020] Frozen dev L8 SNN net0 seed7019: 0.13  elapsed 336.9 min, eta 16.3 min
+  [974/1020] Frozen dev L32 nl2 s2 d5 SNN net0 seed7019: 0.20  elapsed 337.3 min, eta 15.9 min
+  [975/1020] Frozen dev L16 nl2 s2 d5 SNN net0 seed7019: 0.07  elapsed 337.6 min, eta 15.6 min
+  [976/1020] e-prop dev L32 SNN net0 seed7019: 0.23  elapsed 338.0 min, eta 15.2 min
+  [977/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7018: 0.13  elapsed 338.0 min, eta 14.9 min
+  [978/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7018: 0.27  elapsed 338.1 min, eta 14.5 min
+  [979/1020] Frozen dev L8 nl3 s5 d5 SNN net0 seed7019: 0.00  elapsed 338.1 min, eta 14.2 min
+  [980/1020] Frozen SNN net1 seed7019: 0.17  elapsed 339.0 min, eta 13.8 min
+  [981/1020] e-prop dev L8 SNN net0 seed7019: 0.10  elapsed 339.2 min, eta 13.5 min
+  [982/1020] Frozen dev L64 SNN net1 seed7019: 0.17  elapsed 339.7 min, eta 13.1 min
+  [983/1020] e-prop dev L16 nl2 s2 d5 SNN net0 seed7019: 0.23  elapsed 339.9 min, eta 12.8 min
+  [984/1020] e-prop dev L64 SNN net0 seed7019: 0.30  elapsed 340.0 min, eta 12.4 min
+  [985/1020] e-prop dev L16 SNN net0 seed7019: 0.10  elapsed 340.2 min, eta 12.1 min
+  [986/1020] Frozen dev L16 SNN net1 seed7019: 0.17  elapsed 340.4 min, eta 11.7 min
+  [987/1020] e-prop dev L32 nl2 s2 d5 SNN net0 seed7019: 0.30  elapsed 340.5 min, eta 11.4 min
+  [988/1020] Frozen dev L32 SNN net1 seed7019: 0.10  elapsed 340.5 min, eta 11.0 min
+  [989/1020] e-prop SNN net1 seed7019: 0.27  elapsed 340.8 min, eta 10.7 min
+  [990/1020] Frozen dev L32 nl2 s2 d5 SNN net1 seed7019: 0.17  elapsed 341.0 min, eta 10.3 min
+  [991/1020] e-prop dev L8 nl3 s5 d5 SNN net0 seed7019: 0.03  elapsed 341.1 min, eta 10.0 min
+  [992/1020] Frozen dev L8 SNN net1 seed7019: 0.17  elapsed 341.2 min, eta 9.6 min
+  [993/1020] e-prop dev L64 SNN net1 seed7019: 0.20  elapsed 341.6 min, eta 9.3 min
+  [994/1020] Frozen dev L16 nl2 s2 d5 SNN net1 seed7019: 0.17  elapsed 341.6 min, eta 8.9 min
+  [995/1020] Frozen dev L8 nl3 s5 d5 SNN net1 seed7019: 0.00  elapsed 341.7 min, eta 8.6 min
+  [996/1020] e-prop dev L32 SNN net1 seed7019: 0.27  elapsed 342.1 min, eta 8.2 min
+  [997/1020] Anchor dev L16 nl2 s2 d5 SNN net0 seed7019: 0.17  elapsed 342.4 min, eta 7.9 min
+  [998/1020] Frozen SNN net2 seed7019: 0.10  elapsed 342.8 min, eta 7.6 min
+  [999/1020] Frozen dev L64 SNN net2 seed7019: 0.10  elapsed 343.0 min, eta 7.2 min
+  [1000/1020] e-prop dev L32 nl2 s2 d5 SNN net1 seed7019: 0.13  elapsed 343.2 min, eta 6.9 min
+  [1001/1020] e-prop dev L16 SNN net1 seed7019: 0.13  elapsed 343.5 min, eta 6.5 min
+  [1002/1020] Frozen dev L32 SNN net2 seed7019: 0.03  elapsed 343.6 min, eta 6.2 min
+  [1003/1020] e-prop dev L8 SNN net1 seed7019: 0.07  elapsed 343.9 min, eta 5.8 min
+  [1004/1020] Frozen dev L16 SNN net2 seed7019: 0.20  elapsed 344.4 min, eta 5.5 min
+  [1005/1020] Frozen dev L8 SNN net2 seed7019: 0.37  elapsed 344.5 min, eta 5.1 min
+  [1006/1020] e-prop SNN net2 seed7019: 0.13  elapsed 344.6 min, eta 4.8 min
+  [1007/1020] e-prop dev L8 nl3 s5 d5 SNN net1 seed7019: 0.00  elapsed 344.6 min, eta 4.4 min
+  [1008/1020] e-prop dev L16 nl2 s2 d5 SNN net1 seed7019: 0.10  elapsed 344.8 min, eta 4.1 min
+  [1009/1020] Frozen dev L32 nl2 s2 d5 SNN net2 seed7019: 0.30  elapsed 345.2 min, eta 3.8 min
+  [1010/1020] Anchor dev L16 nl2 s2 d5 SNN net1 seed7019: 0.07  elapsed 345.6 min, eta 3.4 min
+  [1011/1020] Frozen dev L16 nl2 s2 d5 SNN net2 seed7019: 0.27  elapsed 345.6 min, eta 3.1 min
+  [1012/1020] e-prop dev L32 SNN net2 seed7019: 0.20  elapsed 345.8 min, eta 2.7 min
+  [1013/1020] e-prop dev L64 SNN net2 seed7019: 0.27  elapsed 346.2 min, eta 2.4 min
+  [1014/1020] Frozen dev L8 nl3 s5 d5 SNN net2 seed7019: 0.00  elapsed 346.2 min, eta 2.0 min
+  [1015/1020] e-prop dev L16 SNN net2 seed7019: 0.23  elapsed 346.5 min, eta 1.7 min
+  [1016/1020] e-prop dev L8 SNN net2 seed7019: 0.20  elapsed 347.0 min, eta 1.4 min
+  [1017/1020] e-prop dev L32 nl2 s2 d5 SNN net2 seed7019: 0.20  elapsed 347.3 min, eta 1.0 min
+  [1018/1020] e-prop dev L8 nl3 s5 d5 SNN net2 seed7019: 0.07  elapsed 347.3 min, eta 0.7 min
+  [1019/1020] e-prop dev L16 nl2 s2 d5 SNN net2 seed7019: 0.30  elapsed 347.7 min, eta 0.3 min
+  [1020/1020] Anchor dev L16 nl2 s2 d5 SNN net2 seed7019: 0.13  elapsed 348.2 min, eta 0.0 min
+done in 348.2 min -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv

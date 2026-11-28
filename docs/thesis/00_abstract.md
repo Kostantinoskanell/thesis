@@ -26,9 +26,9 @@ mechanism with effects, and their sign depends on the shift: +19.9 pts on trap m
 command latency, −25.8 under a steering bias. [`TODO(W1)`: comparison with domain-randomised frozen
 networks and offline-retrain ceilings.] (Chapter 5)
 
-Third, a device-aware model of e-prop on memristive synapses suggests, in a pilot, that realistic
-16-level devices retain the learning gain while harsh 8-level devices break it [`TODO(W1)`: powered
-grid result] (Chapter 6).
+Third, a device-aware model of e-prop on memristive synapses shows, in a powered grid of 120
+paired units, that realistic 32-level devices keep the full learning gain (91 %), 16-level devices
+keep about a quarter, and harsh 8-level devices break learning (Chapter 6).
 
 Fourth, a spiking Go2 walker obtained by distillation and DAgger (direct PPO converged to non-walking
 optima) beats an int8 MLP on estimated compute energy only when trained for sparsity at small T

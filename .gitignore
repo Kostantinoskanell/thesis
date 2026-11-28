@@ -46,3 +46,6 @@ competition/**/*.bcf
 
 # S4 diagnosis traces (12 MB, regenerate with scripts/s4_diagnose.py)
 archive/S4_homeostatic_gate/diagnosis/*.npz
+
+# D-A grid raw per-episode weight logs (12 MB); summary committed as weightlog_summary_lastep.csv
+archive/DA_device_plasticity/grid_t1/weightlog/

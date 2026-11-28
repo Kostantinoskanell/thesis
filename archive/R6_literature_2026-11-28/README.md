@@ -18,7 +18,8 @@ weekend prompt §3):
   lidar_yaw ≡, **steer_bias −25.8** (static collisions 26 → 50 % from episode 1).
 * DR-frozen and the offline-retrain ceiling are still missing (Track B).
 * D-A: realistic 16-level memristive e-prop keeps +8.8 (pilot). Harsh 8-level devices break
-  learning (−10).
+  learning (−10). *(Lead's note 2026-11-28: the 120-unit grid corrects this — L16 keeps only
+  ≈ 24 % (+2.4), L32 keeps 91–101 %. The accumulate-then-write implication below is strengthened.)*
 
 ---
 

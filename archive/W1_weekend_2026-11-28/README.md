@@ -151,3 +151,16 @@ Newest entries at the bottom.
 * Two flags (exploratory): Frozen dev L8's +14 is one lucky net (n_eff = 3 programmed nets);
   the pilot's 16-level claim does not reproduce so far → erratum pending the 120-unit result.
   Details `grid_t1/interim_60/INTERIM_NOTE.md`.
+
+### 2026-11-28 03:44 — Track A final (120 units); erratum on the pilot's 16-level claim
+* Extension done in 255 min. Ideal gain **+10.2 [+8.6, +11.8]** (P1 +10.1). Gain retained vs matched
+  frozen device: L64 74 %, **L32 101 % / realistic 91 %**, L16 23 % / realistic 24 % (Holm p 0.028,
+  also TOST-equivalent to 0 within ±5 → significant but small), L8 negative; anchor ≈ 0 (TOST p 6e-5).
+* **Erratum:** pilot "realistic 16-level e-prop +8.8" → +2.4 [+0.4, +4.5] at 120 units. Fixed in the
+  D-A README (header erratum + final section), thesis §6.4/6.5, abstract, introduction, discussion,
+  R4 row, R6 note, ROADMAP R4 row. `competition/` slides/report NOT touched (on hold, rule 3) — they
+  may quote the pilot number; flag for the student.
+* Exploratory: update resolution, not static programming error, limits learning (realistic L32 ≈
+  linear L16 in programming error, 91 % vs 23 % retained) → D26 accumulate-then-write is the next arm.
+* Raw weight logs (12 MB) gitignored; per-unit summary committed.
+* 10 cores freed.
