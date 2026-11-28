@@ -1,0 +1,7 @@
+{"rid": 701, "mode": "fixed:lidar_yaw", "beta": 0.0, "student": "snn:assets/snn_v2/snn_v2_seed0.pt", "episodes": 100, "steps": 27567, "reached": 0.5, "by_kind": {"lidar_yaw": [100, 0.5]}, "seeds": [9701000, 9701099], "minutes": 5.651814719041188, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round701.npz", "bytes": 3991477}
+{"out": "assets/snn_v2_ceil/ceil_lidar_yaw_seed0_r1.pt", "selected_epoch": 3, "val_acc": 0.7027161770408258, "val_reset": 0.7027161770408258, "val_carry": 0.4888010783462895}
+{"rid": 702, "mode": "fixed:lidar_yaw", "beta": 0.0, "student": "snn:assets/snn_v2_ceil/ceil_lidar_yaw_seed0_r1.pt", "episodes": 100, "steps": 29275, "reached": 0.61, "by_kind": {"lidar_yaw": [100, 0.61]}, "seeds": [9702000, 9702099], "minutes": 6.670220832029979, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round702.npz", "bytes": 4219733}
+{"out": "assets/snn_v2_ceil/ceil_lidar_yaw_seed0_r2.pt", "selected_epoch": 2, "val_acc": 0.7032315978456014, "val_reset": 0.7032315978456014, "val_carry": 0.47601436265709157}
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+5f64c8be520980c7a4f7dd595a1047509c8d45e164db66ff356f3195f77bb29a  assets/snn_v2_ceil/ceil_lidar_yaw_seed0.pt
+chain lidar_yaw seed 0 done

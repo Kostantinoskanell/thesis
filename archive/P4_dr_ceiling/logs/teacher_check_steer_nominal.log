@@ -1,0 +1,21 @@
+[1/20] seed 9980000 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 369 reached True coll  fell False  7s
+[2/20] seed 9980001 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 615 reached True coll  fell False  10s
+[3/20] seed 9980002 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 426 reached False coll dynamic fell False  12s
+[4/20] seed 9980004 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 280 reached False coll static fell False  15s
+[5/20] seed 9980003 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 656 reached True coll  fell False  17s
+[6/20] seed 9980006 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 302 reached False coll static fell False  21s
+[7/20] seed 9980005 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 638 reached True coll  fell False  26s
+[8/20] seed 9980008 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 218 reached False coll dynamic fell False  28s
+[9/20] seed 9980007 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 694 reached True coll  fell False  30s
+[10/20] seed 9980009 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 478 reached False coll static fell False  33s
+[11/20] seed 9980010 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 460 reached True coll  fell False  36s
+[12/20] seed 9980012 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 281 reached False coll static fell False  39s
+[13/20] seed 9980011 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 737 reached True coll  fell False  43s
+[14/20] seed 9980013 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 373 reached True coll  fell False  43s
+[15/20] seed 9980014 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 431 reached True coll  fell False  47s
+[16/20] seed 9980015 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 415 reached False coll static fell False  47s
+[17/20] seed 9980016 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 484 reached True coll  fell False  52s
+[18/20] seed 9980018 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 389 reached True coll  fell False  55s
+[19/20] seed 9980019 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 786 reached True coll  fell False  62s
+[20/20] seed 9980017 steer_bias +0.70 onset 3.0 layout -1 fault -1 steps 1354 reached True coll  fell False  62s
+{"rid": 980, "mode": "fixed:steer_bias", "beta": 1.0, "student": "", "episodes": 20, "steps": 10386, "reached": 0.65, "by_kind": {"steer_bias": [20, 0.65]}, "seeds": [9980000, 9980019], "minutes": 1.0419156312942506, "out": "data/p4/teacher_check/round980_steer_nominal.npz", "bytes": 1508512}

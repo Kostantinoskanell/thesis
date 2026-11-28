@@ -1,6 +1,6 @@
 # Chapter 5 — Online plasticity: what it does and does not do (P1 → P2 → P3 → DR / ceilings)
 
-> Status: **draft (results prose)** for §5.1–§5.4 and §5.6; **`TODO(W1)`** for §5.5
+> Status: **draft (results prose)** for §5.1–§5.4 and §5.6; §5.5 filled from the verified weekend archives (P4, S4′) on 2026-11-28
 > (DR-frozen and offline-retrain-ceiling arms, being produced the weekend of 28–29 Nov 2026,
 > Track B) and §5.5.3 (homeostatic gate S4′, Track C). Numbers copied from the cited archive
 > files and rechecked against their tables and, for the unit means and paired Δ, recomputed
@@ -318,14 +318,15 @@ What this establishes [src: same]:
 3. **The cmd_latency gain is within-episode, neuron-specific, shift-specific and small**
    (< 5 pts by TOST).
 
-### 5.4.6 Mechanism × shift matrix (vs Frozen; DR-frozen pending)
+### 5.4.6 Mechanism × shift matrix (vs Frozen; DR-frozen and ceilings from §5.5)
 
 | mechanism ↓ / shift → | E1 repeated trap | E2a steer bias | E2c cmd latency | E3a mount yaw | P2 pilot: dropout 0.20 |
 |---|---|---|---|---|---|
 | e-prop (synaptic, TD) | +2.1 n.s.; no learning | −0.1 ≡ | +0.6 ≡ | +1.0 ≡ | −0.4 ≡ (P1 η) / −14.4 (matched η) |
 | R-STDP (synaptic, TD) | +3.8 n.s.; no learning | **−4.3** | +0.2 ≡ | +1.5 ≡ | — |
 | ThreshAdapt (homeostatic) | **+19.9**; "learns" criterion not met | **−25.8** | **+3.5** | +0.4 ≡ | — |
-| DR-frozen / offline retrain | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` | — |
+| DR-frozen (PC 2, §5.5) | +8.3 | +0.4 ≡ | +1.4 ≡ | −0.6 ≡ | — |
+| offline-retrain ceiling (PC 2) | +50.4 | +23.5 | +7.2 | +13.6 | — |
 
 *Table 5.7 — [src: archive/P3_adaptation/README.md §6].*
 
@@ -354,44 +355,55 @@ steer-bias harm.
 * E2/E3 frozen success on evaluation seeds (47–54 %) is above the screen (43–47 %) — regression
   to the mean; the paired design is unaffected.
 
-## 5.5 Closing R4 phase 1: DR-frozen and offline-retrain ceilings — `TODO(W1)`
+## 5.5 Closing R4 phase 1: DR-frozen and offline-retrain ceilings
 
-> **`TODO(W1)` — placeholder. Results are being produced on 28–29 Nov 2026 (weekend Track B,
-> archive `archive/P4_dr_ceiling/`, not yet created). Do not fill from memory; copy from that
-> archive once verified.**
+> Weekend Track B (27 Nov 2026, PC 2), verified by the lead: DR-distribution hash recorded before
+> any training data; every contrast below recomputed from the raw CSVs
+> [src: archive/P4_dr_ceiling/README.md; archive/P4_dr_ceiling/analysis/criteria_p4.md].
 
-### 5.5.1 What will go here
+### 5.5.1 Controls
 
-1. **DR-frozen SNN v2** (3 training seeds), same recipe as SNN v2 but with the shift class
-   randomised during training/DAgger (steer_bias, cmd_latency, lidar_yaw over 0 → 1.2× the
-   chosen severity, random sign/onset), a fraction of trap/wall layouts disjoint from
-   `E1_LAYOUTS` and from the 12 η-screening layouts, the original fault mix and clean episodes.
-   The DR distribution is to be written down before training [src:
-   WEEKEND_PROMPT_2026-11-28.md §6 Track B]. A table of the DR distribution goes here.
-2. **Offline-retrain ceilings**: per shift, SNN v2 fine-tuned with that fixed shift (warm-start
-   documented); for traps, a net fine-tuned on disjoint trap layouts, or the MPC's 98.3 % as the
-   reference if fine-tuning is ill-posed (with the reason) [src: same].
-3. **Evaluation on the identical P3 units** (`scripts/p3_runner.py`, additive experiment
-   entries; the hash-locked `eta_choice.json` is not modified), plus a DR no-shift pair.
-4. **Pre-registered verdicts** (R4 §5): for each arm × shift, "adapts" iff Δ vs Frozen > 0
-   (Holm) **and** Δ vs DR-frozen ≥ 0; % of ceiling recovered = (arm − frozen) / (ceiling −
-   frozen), with bootstrap CI.
-5. **Answer to the E1 out-of-distribution caveat**: does a DR-frozen net that has seen wall
-   layouts erase the ThreshAdapt E1 gain?
-6. *(Exploratory, if time)* ThreshAdapt on top of DR-frozen (E1, cmd_latency).
+* **DR-frozen SNN v2** (3 training seeds): the SNN v2 recipe with a hash-locked randomised
+  distribution — clean 15 %, original fault mix 15 %, steer_bias 20 % (|b| ≤ 0.84 rad/s, random
+  sign), cmd_latency 20 % (0–30 steps), lidar_yaw 20 % (|θ| ≤ 36°), training trap layouts 10 %
+  (154 new layouts disjoint from E1 and screening under all 8 symmetries), onsets 0–10 s. Labels
+  from a new shift-aware MPC teacher (the nominal teacher solves only 65 % of steer_bias/latency
+  episodes; the shift-aware one 95–100 %). On the 150-seed fault protocol DR costs −4.7 [−8.4, −0.9]
+  vs SNN v2 (81.8 % on PC 2); with no shift it is TOST-equivalent (−1.7).
+* **Offline-retrain ceilings:** SNN v2 warm-started plus two SNN-driven DAgger rounds on the fixed
+  evaluation shift; for traps, on the disjoint training layouts.
+* **References re-run on PC 2** (PC-1 rows are not bit-reproducible). They replicate P3
+  distributionally: all 10 arm × experiment cells within ±2.2 pts; ThreshAdapt − Frozen +18.6 /
+  −25.1 / +3.6 / −0.4 vs P3's +19.9 / −25.8 / +3.5 / +0.4.
 
-### 5.5.2 Table skeleton (to be filled)
+### 5.5.2 Results (PC 2, identical P3 units; E1 and no-shift 60 units, others 120)
 
-| shift | Frozen | DR-frozen | ceiling | ThreshAdapt | ThreshAdapt − DR-frozen [95 % CI] | % of ceiling [95 % CI] | "adapts"? |
+| shift | Frozen | DR-frozen | ceiling | ThreshAdapt | ThreshAdapt − DR [95 % CI] | ThreshAdapt % of ceiling | "adapts"? |
 |---|---|---|---|---|---|---|---|
-| E1 trap | 28.3 % | `TODO(W1)` | `TODO(W1)` | 48.2 % | `TODO(W1)` | `TODO(W1)` | n/a (E1 uses "learns") |
-| E2a steer_bias | 47.0 % | `TODO(W1)` | `TODO(W1)` | 21.2 % | `TODO(W1)` | `TODO(W1)` | no (Δ vs Frozen < 0) |
-| E2c cmd_latency | 49.4 % | `TODO(W1)` | `TODO(W1)` | 52.9 % | `TODO(W1)` | `TODO(W1)` | `TODO(W1)` |
-| E3a lidar_yaw | 53.6 % | `TODO(W1)` | `TODO(W1)` | 54.0 % | `TODO(W1)` | `TODO(W1)` | no (≡ Frozen) |
+| E1 trap | 27.4 % | 35.8 % | 77.8 % | 46.0 % | +10.2 [−0.4, +21.3], p 0.075 | 37 % [22, 53] | n/a ("learns" DiD +6.0 [−2.3, +14.0], not met) |
+| E2a steer_bias | 46.4 % | 46.8 % | 69.9 % | 21.3 % | −25.5 [−27.9, −23.1] | −107 % | **no** (harmful) |
+| E2c cmd_latency | 49.8 % | 51.2 % | 56.9 % | 53.3 % | **+2.2 [+0.7, +3.7]**, p 0.006 | **50 % [33, 66]** | **yes** |
+| E3a lidar_yaw | 53.9 % | 53.4 % | 67.6 % | 53.5 % | +0.1 [−1.3, +1.6] | −3 % [−14, 6] | **no** (≡ Frozen) |
+| no shift | 81.7 % | 80.0 % | — | 81.4 % | +1.4 (≡) | — | — |
 
-(Frozen and ThreshAdapt unit means recomputed from `archive/P3_adaptation/episodes_*.csv`:
-E1 28.33 / 48.22 %, steer_bias 47.03 / 21.19 %, cmd_latency 49.36 / 52.89 %, lidar_yaw
-53.61 / 54.03 %.)
+DR-frozen − Frozen: E1 +8.3 [+0.7, +16.3] (Holm p 0.039), steer_bias +0.4, latency +1.4, yaw −0.6
+(all three TOST-equivalent). Effects have the same sign on all three nets. *Exploratory (planned
+before the runs):* ThreshAdapt on top of DR adds +5.3 [−0.5, +11.2] on E1 and +1.8 [+0.5, +3.2] on
+cmd_latency.
+
+**Reading.**
+* Under the pre-registered R4 criterion, threshold adaptation **adapts under command latency only**,
+  recovering half of what offline retraining achieves. It is harmful under steer_bias (§5.5.3 gives
+  the mechanism and a gate) and null under LiDAR yaw.
+* **The DR control is weak** under E2/E3 (within ±1.4 pts of Frozen while the ceilings gain 7–24),
+  so "≥ DR-frozen" is an easy bar. Likely causes, untested: dilution (each shift class ≈ 7 % of a DR
+  net's training episodes) and a navigator that resets its state every decision, so it cannot
+  identify a shift that only shows over time.
+* **E1 is mostly a training-distribution gap:** a net trained on disjoint trap layouts reaches
+  77.8 % (+50.4). DR exposure to walls gives +8.3, not ThreshAdapt's +18.6, and the two help on
+  *different* traps — DR on end gaps, ThreshAdapt on U-shaped dead ends, where it turns timeouts
+  into successes (27 → 5 %). Accurate wording: *homeostatic thresholds break stalls in unfamiliar
+  wall geometry*; they do not learn the trap.
 
 ### 5.5.3 Making threshold adaptation safe (S4′)
 
@@ -487,4 +499,4 @@ Hays 2021) frame the harmful arms (matched-η e-prop on SNN v2, R-STDP on the ga
 | M11 | DR (held-out dropout) ×3 | dropout 0.20 | +2.0 [−0.1, +4.1], ≡, inconsistent across nets | archive/M11_dr_alif/README.md |
 | P2 pilot | SNN v2 ×3 | dropout 0.20 | e-prop −0.4 ≡ (P1 η); −14.4 (matched η) | archive/P2_snn_v2/README.md §6 |
 | P3 | SNN v2 ×3 | E1, steer bias, latency, yaw | synaptic rules never learn or adapt; ThreshAdapt +19.9 (E1), +3.5 (latency), ≡ (yaw), −25.8 (steer bias) | archive/P3_adaptation/README.md |
-| P4 | SNN v2 | same | `TODO(W1)` DR-frozen + ceilings | archive/P4_dr_ceiling/ (pending) |
+| P4 | SNN v2 | same | DR-frozen + ceilings (PC 2) | archive/P4_dr_ceiling/ |

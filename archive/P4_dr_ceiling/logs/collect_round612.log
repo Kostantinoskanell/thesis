@@ -1,0 +1,101 @@
+[1/100] seed 9612000 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 76 reached False coll  fell True  4s
+[2/100] seed 9612001 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 170 reached False coll static fell False  6s
+[3/100] seed 9612002 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 174 reached False coll static fell False  10s
+[4/100] seed 9612003 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 120 reached False coll dynamic fell False  12s
+[5/100] seed 9612004 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 242 reached True coll  fell False  18s
+[6/100] seed 9612005 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 468 reached True coll  fell False  28s
+[7/100] seed 9612006 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 450 reached False coll dynamic fell False  37s
+[8/100] seed 9612007 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 229 reached True coll  fell False  39s
+[9/100] seed 9612008 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 358 reached True coll  fell False  48s
+[10/100] seed 9612009 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 237 reached False coll dynamic fell False  52s
+[11/100] seed 9612010 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 198 reached False coll static fell False  56s
+[12/100] seed 9612011 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 476 reached False coll static fell False  67s
+[13/100] seed 9612012 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 224 reached True coll  fell False  71s
+[14/100] seed 9612013 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 628 reached True coll  fell False  80s
+[15/100] seed 9612014 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 336 reached False coll static fell False  85s
+[16/100] seed 9612015 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 339 reached True coll  fell False  92s
+[17/100] seed 9612016 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 448 reached False coll dynamic fell False  101s
+[18/100] seed 9612017 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 85 reached False coll dynamic fell False  103s
+[19/100] seed 9612018 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 336 reached False coll static fell False  109s
+[20/100] seed 9612019 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 681 reached True coll  fell False  119s
+[21/100] seed 9612020 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 365 reached True coll  fell False  124s
+[22/100] seed 9612021 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 97 reached False coll dynamic fell False  126s
+[23/100] seed 9612022 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 421 reached False coll dynamic fell False  131s
+[24/100] seed 9612023 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 51 reached False coll dynamic fell False  132s
+[25/100] seed 9612024 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 121 reached False coll dynamic fell False  135s
+[26/100] seed 9612025 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 500 reached True coll  fell False  142s
+[27/100] seed 9612026 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 158 reached False coll dynamic fell False  144s
+[28/100] seed 9612027 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 256 reached True coll  fell False  149s
+[29/100] seed 9612028 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 368 reached False coll static fell False  154s
+[30/100] seed 9612029 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 206 reached True coll  fell False  156s
+[31/100] seed 9612030 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 258 reached True coll  fell False  161s
+[32/100] seed 9612031 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 227 reached True coll  fell False  164s
+[33/100] seed 9612032 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 48 reached False coll dynamic fell False  165s
+[34/100] seed 9612033 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 191 reached False coll static fell False  168s
+[35/100] seed 9612034 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 319 reached False coll static fell False  174s
+[36/100] seed 9612035 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 271 reached True coll  fell False  180s
+[37/100] seed 9612036 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 219 reached True coll  fell False  184s
+[38/100] seed 9612037 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 261 reached False coll static fell False  191s
+[39/100] seed 9612038 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 302 reached True coll  fell False  197s
+[40/100] seed 9612039 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 460 reached True coll  fell False  204s
+[41/100] seed 9612040 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 171 reached False coll static fell False  207s
+[42/100] seed 9612041 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 400 reached False coll static fell False  213s
+[43/100] seed 9612042 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 282 reached True coll  fell False  218s
+[44/100] seed 9612043 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 530 reached False coll dynamic fell False  227s
+[45/100] seed 9612044 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 348 reached False coll static fell False  232s
+[46/100] seed 9612045 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 410 reached True coll  fell False  237s
+[47/100] seed 9612046 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 293 reached False coll static fell False  242s
+[48/100] seed 9612047 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 417 reached True coll  fell False  249s
+[49/100] seed 9612048 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 469 reached True coll  fell False  258s
+[50/100] seed 9612049 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 263 reached True coll  fell False  261s
+[51/100] seed 9612050 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 371 reached True coll  fell False  268s
+[52/100] seed 9612051 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 234 reached True coll  fell False  272s
+[53/100] seed 9612052 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 163 reached False coll static fell False  274s
+[54/100] seed 9612053 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 217 reached False coll dynamic fell False  276s
+[55/100] seed 9612054 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 296 reached False coll static fell False  280s
+[56/100] seed 9612055 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 51 reached False coll static fell False  281s
+[57/100] seed 9612056 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 264 reached True coll  fell False  284s
+[58/100] seed 9612057 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 364 reached True coll  fell False  290s
+[59/100] seed 9612058 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 222 reached False coll dynamic fell False  293s
+[60/100] seed 9612059 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 122 reached False coll dynamic fell False  294s
+[61/100] seed 9612060 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 299 reached True coll  fell False  300s
+[62/100] seed 9612061 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 132 reached False coll dynamic fell False  301s
+[63/100] seed 9612062 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 423 reached True coll  fell False  309s
+[64/100] seed 9612063 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 475 reached True coll  fell False  319s
+[65/100] seed 9612064 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 448 reached False coll dynamic fell False  325s
+[66/100] seed 9612065 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 378 reached True coll  fell False  332s
+[67/100] seed 9612066 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 195 reached False coll dynamic fell False  335s
+[68/100] seed 9612067 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 437 reached True coll  fell False  340s
+[69/100] seed 9612068 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 369 reached False coll dynamic fell False  348s
+[70/100] seed 9612069 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 554 reached True coll  fell False  359s
+[71/100] seed 9612070 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 211 reached False coll static fell False  362s
+[72/100] seed 9612071 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 341 reached False coll dynamic fell False  367s
+[73/100] seed 9612072 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 377 reached False coll dynamic fell False  374s
+[74/100] seed 9612073 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 276 reached True coll  fell False  378s
+[75/100] seed 9612074 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 157 reached False coll dynamic fell False  381s
+[76/100] seed 9612075 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 204 reached False coll static fell False  384s
+[77/100] seed 9612076 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 89 reached False coll dynamic fell False  385s
+[78/100] seed 9612077 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 290 reached True coll  fell False  389s
+[79/100] seed 9612078 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 496 reached False coll dynamic fell False  395s
+[80/100] seed 9612079 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 362 reached True coll  fell False  401s
+[81/100] seed 9612080 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 392 reached True coll  fell False  409s
+[82/100] seed 9612081 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 457 reached True coll  fell False  415s
+[83/100] seed 9612082 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 336 reached False coll static fell False  419s
+[84/100] seed 9612083 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 415 reached True coll  fell False  425s
+[85/100] seed 9612084 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 336 reached True coll  fell False  431s
+[86/100] seed 9612085 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 545 reached True coll  fell False  442s
+[87/100] seed 9612086 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 522 reached True coll  fell False  452s
+[88/100] seed 9612087 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 362 reached False coll dynamic fell False  457s
+[89/100] seed 9612088 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 394 reached True coll  fell False  462s
+[90/100] seed 9612089 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 299 reached False coll dynamic fell False  466s
+[91/100] seed 9612090 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 384 reached True coll  fell False  472s
+[92/100] seed 9612091 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 207 reached False coll dynamic fell False  475s
+[93/100] seed 9612092 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 243 reached False coll static fell False  478s
+[94/100] seed 9612093 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 295 reached False coll static fell False  482s
+[95/100] seed 9612094 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 97 reached False coll dynamic fell False  483s
+[96/100] seed 9612095 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 447 reached True coll  fell False  488s
+[97/100] seed 9612096 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 291 reached True coll  fell False  492s
+[98/100] seed 9612097 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 244 reached True coll  fell False  496s
+[99/100] seed 9612098 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 225 reached True coll  fell False  500s
+[100/100] seed 9612099 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 228 reached True coll  fell False  504s
+{"rid": 612, "mode": "fixed:cmd_latency", "beta": 0.0, "student": "snn:assets/snn_v2_ceil/ceil_cmd_latency_seed1_r1.pt", "episodes": 100, "steps": 30493, "reached": 0.49, "by_kind": {"cmd_latency": [100, 0.49]}, "seeds": [9612000, 9612099], "minutes": 8.411408289273579, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round612.npz", "bytes": 4395907}

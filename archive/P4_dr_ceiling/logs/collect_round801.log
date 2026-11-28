@@ -1,0 +1,101 @@
+[1/100] seed 9801000 trap +0.00 onset 0.0 layout 1062 fault -1 steps 380 reached True coll  fell False  13s
+[2/100] seed 9801001 trap +0.00 onset 0.0 layout 1124 fault -1 steps 1501 reached False coll  fell False  37s
+[3/100] seed 9801002 trap +0.00 onset 0.0 layout 1123 fault -1 steps 1501 reached False coll  fell False  61s
+[4/100] seed 9801003 trap +0.00 onset 0.0 layout 1027 fault -1 steps 1501 reached False coll  fell False  92s
+[5/100] seed 9801004 trap +0.00 onset 0.0 layout 1063 fault -1 steps 420 reached True coll  fell False  101s
+[6/100] seed 9801005 trap +0.00 onset 0.0 layout 1140 fault -1 steps 528 reached False coll static fell False  110s
+[7/100] seed 9801006 trap +0.00 onset 0.0 layout 1139 fault -1 steps 1501 reached False coll  fell False  144s
+[8/100] seed 9801007 trap +0.00 onset 0.0 layout 1105 fault -1 steps 499 reached True coll  fell False  150s
+[9/100] seed 9801008 trap +0.00 onset 0.0 layout 1073 fault -1 steps 1295 reached False coll static fell False  176s
+[10/100] seed 9801009 trap +0.00 onset 0.0 layout 1149 fault -1 steps 505 reached False coll static fell False  188s
+[11/100] seed 9801010 trap +0.00 onset 0.0 layout 1016 fault -1 steps 1501 reached False coll  fell False  220s
+[12/100] seed 9801011 trap +0.00 onset 0.0 layout 1068 fault -1 steps 1501 reached False coll  fell False  248s
+[13/100] seed 9801012 trap +0.00 onset 0.0 layout 1024 fault -1 steps 1501 reached False coll  fell False  274s
+[14/100] seed 9801013 trap +0.00 onset 0.0 layout 1059 fault -1 steps 204 reached False coll dynamic fell False  278s
+[15/100] seed 9801014 trap +0.00 onset 0.0 layout 1124 fault -1 steps 1501 reached False coll  fell False  308s
+[16/100] seed 9801015 trap +0.00 onset 0.0 layout 1083 fault -1 steps 559 reached True coll  fell False  315s
+[17/100] seed 9801016 trap +0.00 onset 0.0 layout 1091 fault -1 steps 245 reached False coll static fell False  321s
+[18/100] seed 9801017 trap +0.00 onset 0.0 layout 1149 fault -1 steps 289 reached False coll static fell False  328s
+[19/100] seed 9801018 trap +0.00 onset 0.0 layout 1045 fault -1 steps 1426 reached True coll  fell False  354s
+[20/100] seed 9801019 trap +0.00 onset 0.0 layout 1033 fault -1 steps 1501 reached False coll  fell False  380s
+[21/100] seed 9801020 trap +0.00 onset 0.0 layout 1064 fault -1 steps 568 reached False coll static fell False  390s
+[22/100] seed 9801021 trap +0.00 onset 0.0 layout 1001 fault -1 steps 1501 reached False coll  fell False  417s
+[23/100] seed 9801022 trap +0.00 onset 0.0 layout 1073 fault -1 steps 1269 reached False coll static fell False  440s
+[24/100] seed 9801023 trap +0.00 onset 0.0 layout 1022 fault -1 steps 1501 reached False coll  fell False  471s
+[25/100] seed 9801024 trap +0.00 onset 0.0 layout 1086 fault -1 steps 1501 reached False coll  fell False  509s
+[26/100] seed 9801025 trap +0.00 onset 0.0 layout 1075 fault -1 steps 539 reached False coll static fell False  520s
+[27/100] seed 9801026 trap +0.00 onset 0.0 layout 1054 fault -1 steps 190 reached False coll static fell False  525s
+[28/100] seed 9801027 trap +0.00 onset 0.0 layout 1095 fault -1 steps 247 reached False coll static fell False  530s
+[29/100] seed 9801028 trap +0.00 onset 0.0 layout 1071 fault -1 steps 751 reached False coll static fell False  548s
+[30/100] seed 9801029 trap +0.00 onset 0.0 layout 1013 fault -1 steps 180 reached False coll static fell False  552s
+[31/100] seed 9801030 trap +0.00 onset 0.0 layout 1017 fault -1 steps 1501 reached False coll  fell False  577s
+[32/100] seed 9801031 trap +0.00 onset 0.0 layout 1134 fault -1 steps 390 reached True coll  fell False  588s
+[33/100] seed 9801032 trap +0.00 onset 0.0 layout 1121 fault -1 steps 151 reached False coll  fell True  592s
+[34/100] seed 9801033 trap +0.00 onset 0.0 layout 1067 fault -1 steps 519 reached False coll static fell False  603s
+[35/100] seed 9801034 trap +0.00 onset 0.0 layout 1152 fault -1 steps 507 reached True coll  fell False  611s
+[36/100] seed 9801035 trap +0.00 onset 0.0 layout 1034 fault -1 steps 1501 reached False coll  fell False  638s
+[37/100] seed 9801036 trap +0.00 onset 0.0 layout 1116 fault -1 steps 1501 reached False coll  fell False  669s
+[38/100] seed 9801037 trap +0.00 onset 0.0 layout 1091 fault -1 steps 218 reached False coll static fell False  673s
+[39/100] seed 9801038 trap +0.00 onset 0.0 layout 1054 fault -1 steps 372 reached True coll  fell False  683s
+[40/100] seed 9801039 trap +0.00 onset 0.0 layout 1014 fault -1 steps 186 reached False coll static fell False  689s
+[41/100] seed 9801040 trap +0.00 onset 0.0 layout 1028 fault -1 steps 1501 reached False coll  fell False  721s
+[42/100] seed 9801041 trap +0.00 onset 0.0 layout 1102 fault -1 steps 466 reached True coll  fell False  728s
+[43/100] seed 9801042 trap +0.00 onset 0.0 layout 1072 fault -1 steps 497 reached False coll static fell False  739s
+[44/100] seed 9801043 trap +0.00 onset 0.0 layout 1072 fault -1 steps 522 reached False coll static fell False  751s
+[45/100] seed 9801044 trap +0.00 onset 0.0 layout 1073 fault -1 steps 725 reached False coll static fell False  768s
+[46/100] seed 9801045 trap +0.00 onset 0.0 layout 1148 fault -1 steps 266 reached False coll static fell False  775s
+[47/100] seed 9801046 trap +0.00 onset 0.0 layout 1128 fault -1 steps 341 reached True coll  fell False  785s
+[48/100] seed 9801047 trap +0.00 onset 0.0 layout 1009 fault -1 steps 268 reached False coll static fell False  791s
+[49/100] seed 9801048 trap +0.00 onset 0.0 layout 1062 fault -1 steps 373 reached True coll  fell False  801s
+[50/100] seed 9801049 trap +0.00 onset 0.0 layout 1002 fault -1 steps 421 reached True coll  fell False  809s
+[51/100] seed 9801050 trap +0.00 onset 0.0 layout 1002 fault -1 steps 488 reached True coll  fell False  818s
+[52/100] seed 9801051 trap +0.00 onset 0.0 layout 1053 fault -1 steps 391 reached True coll  fell False  828s
+[53/100] seed 9801052 trap +0.00 onset 0.0 layout 1093 fault -1 steps 488 reached True coll  fell False  837s
+[54/100] seed 9801053 trap +0.00 onset 0.0 layout 1145 fault -1 steps 715 reached False coll static fell False  851s
+[55/100] seed 9801054 trap +0.00 onset 0.0 layout 1101 fault -1 steps 649 reached False coll static fell False  863s
+[56/100] seed 9801055 trap +0.00 onset 0.0 layout 1022 fault -1 steps 963 reached False coll  fell True  880s
+[57/100] seed 9801056 trap +0.00 onset 0.0 layout 1075 fault -1 steps 473 reached False coll static fell False  889s
+[58/100] seed 9801057 trap +0.00 onset 0.0 layout 1065 fault -1 steps 629 reached False coll static fell False  901s
+[59/100] seed 9801058 trap +0.00 onset 0.0 layout 1075 fault -1 steps 469 reached False coll static fell False  910s
+[60/100] seed 9801059 trap +0.00 onset 0.0 layout 1121 fault -1 steps 788 reached True coll  fell False  926s
+[61/100] seed 9801060 trap +0.00 onset 0.0 layout 1042 fault -1 steps 971 reached True coll  fell False  946s
+[62/100] seed 9801061 trap +0.00 onset 0.0 layout 1130 fault -1 steps 200 reached False coll dynamic fell False  952s
+[63/100] seed 9801062 trap +0.00 onset 0.0 layout 1078 fault -1 steps 1140 reached False coll static fell False  979s
+[64/100] seed 9801063 trap +0.00 onset 0.0 layout 1023 fault -1 steps 1501 reached False coll  fell False  1012s
+[65/100] seed 9801064 trap +0.00 onset 0.0 layout 1038 fault -1 steps 364 reached True coll  fell False  1019s
+[66/100] seed 9801065 trap +0.00 onset 0.0 layout 1077 fault -1 steps 1501 reached False coll  fell False  1056s
+[67/100] seed 9801066 trap +0.00 onset 0.0 layout 1051 fault -1 steps 175 reached False coll dynamic fell False  1060s
+[68/100] seed 9801067 trap +0.00 onset 0.0 layout 1128 fault -1 steps 215 reached False coll dynamic fell False  1067s
+[69/100] seed 9801068 trap +0.00 onset 0.0 layout 1142 fault -1 steps 1501 reached False coll  fell False  1102s
+[70/100] seed 9801069 trap +0.00 onset 0.0 layout 1033 fault -1 steps 1501 reached False coll  fell False  1128s
+[71/100] seed 9801070 trap +0.00 onset 0.0 layout 1034 fault -1 steps 1501 reached False coll  fell False  1149s
+[72/100] seed 9801071 trap +0.00 onset 0.0 layout 1079 fault -1 steps 746 reached False coll static fell False  1167s
+[73/100] seed 9801072 trap +0.00 onset 0.0 layout 1010 fault -1 steps 288 reached False coll static fell False  1172s
+[74/100] seed 9801073 trap +0.00 onset 0.0 layout 1139 fault -1 steps 1501 reached False coll  fell False  1209s
+[75/100] seed 9801074 trap +0.00 onset 0.0 layout 1027 fault -1 steps 890 reached True coll  fell False  1226s
+[76/100] seed 9801075 trap +0.00 onset 0.0 layout 1002 fault -1 steps 506 reached True coll  fell False  1237s
+[77/100] seed 9801076 trap +0.00 onset 0.0 layout 1063 fault -1 steps 216 reached False coll  fell True  1241s
+[78/100] seed 9801077 trap +0.00 onset 0.0 layout 1048 fault -1 steps 395 reached True coll  fell False  1251s
+[79/100] seed 9801078 trap +0.00 onset 0.0 layout 1094 fault -1 steps 1501 reached False coll  fell False  1278s
+[80/100] seed 9801079 trap +0.00 onset 0.0 layout 1115 fault -1 steps 1501 reached False coll  fell False  1306s
+[81/100] seed 9801080 trap +0.00 onset 0.0 layout 1077 fault -1 steps 1501 reached False coll  fell False  1336s
+[82/100] seed 9801081 trap +0.00 onset 0.0 layout 1089 fault -1 steps 176 reached False coll static fell False  1340s
+[83/100] seed 9801082 trap +0.00 onset 0.0 layout 1033 fault -1 steps 1501 reached False coll  fell False  1364s
+[84/100] seed 9801083 trap +0.00 onset 0.0 layout 1009 fault -1 steps 276 reached False coll static fell False  1369s
+[85/100] seed 9801084 trap +0.00 onset 0.0 layout 1074 fault -1 steps 497 reached False coll static fell False  1379s
+[86/100] seed 9801085 trap +0.00 onset 0.0 layout 1126 fault -1 steps 417 reached True coll  fell False  1386s
+[87/100] seed 9801086 trap +0.00 onset 0.0 layout 1080 fault -1 steps 561 reached True coll  fell False  1395s
+[88/100] seed 9801087 trap +0.00 onset 0.0 layout 1000 fault -1 steps 434 reached True coll  fell False  1401s
+[89/100] seed 9801088 trap +0.00 onset 0.0 layout 1035 fault -1 steps 412 reached False coll static fell False  1407s
+[90/100] seed 9801089 trap +0.00 onset 0.0 layout 1128 fault -1 steps 200 reached False coll dynamic fell False  1413s
+[91/100] seed 9801090 trap +0.00 onset 0.0 layout 1025 fault -1 steps 1501 reached False coll  fell False  1441s
+[92/100] seed 9801091 trap +0.00 onset 0.0 layout 1027 fault -1 steps 1501 reached False coll  fell False  1471s
+[93/100] seed 9801092 trap +0.00 onset 0.0 layout 1033 fault -1 steps 1501 reached False coll  fell False  1503s
+[94/100] seed 9801093 trap +0.00 onset 0.0 layout 1109 fault -1 steps 286 reached False coll static fell False  1509s
+[95/100] seed 9801094 trap +0.00 onset 0.0 layout 1036 fault -1 steps 338 reached True coll  fell False  1513s
+[96/100] seed 9801095 trap +0.00 onset 0.0 layout 1061 fault -1 steps 410 reached True coll  fell False  1524s
+[97/100] seed 9801096 trap +0.00 onset 0.0 layout 1123 fault -1 steps 1501 reached False coll  fell False  1558s
+[98/100] seed 9801097 trap +0.00 onset 0.0 layout 1127 fault -1 steps 214 reached False coll dynamic fell False  1564s
+[99/100] seed 9801098 trap +0.00 onset 0.0 layout 1087 fault -1 steps 1501 reached False coll  fell False  1600s
+[100/100] seed 9801099 trap +0.00 onset 0.0 layout 1053 fault -1 steps 414 reached True coll  fell False  1609s
+{"rid": 801, "mode": "trap", "beta": 0.0, "student": "snn:assets/snn_v2/snn_v2_seed0.pt", "episodes": 100, "steps": 79641, "reached": 0.27, "by_kind": {"trap": [100, 0.27]}, "seeds": [9801000, 9801099], "minutes": 26.8273822983106, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round801.npz", "bytes": 10516132}

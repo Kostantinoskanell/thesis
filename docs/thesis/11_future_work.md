@@ -1,7 +1,7 @@
 # Chapter 11 — Future work
 
 > Status: **outline**. Ordered by how directly each item answers an open thesis question. Items
-> that are running this weekend are in Chapters 5, 6, 9 as `TODO(W1)`, not here.
+> that are running this weekend are in Chapters 5, 6, 9 (filled 2026-11-28), not here.
 
 ## 11.1 Adaptation
 

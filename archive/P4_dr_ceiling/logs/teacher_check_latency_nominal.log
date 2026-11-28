@@ -1,0 +1,21 @@
+[1/20] seed 9981000 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 395 reached False coll static fell False  6s
+[2/20] seed 9981001 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 580 reached True coll  fell False  8s
+[3/20] seed 9981002 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 586 reached True coll  fell False  12s
+[4/20] seed 9981004 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 356 reached False coll dynamic fell False  17s
+[5/20] seed 9981003 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 833 reached False coll dynamic fell False  19s
+[6/20] seed 9981006 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 275 reached False coll dynamic fell False  23s
+[7/20] seed 9981005 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 535 reached True coll  fell False  23s
+[8/20] seed 9981007 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 522 reached False coll dynamic fell False  27s
+[9/20] seed 9981008 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 374 reached True coll  fell False  27s
+[10/20] seed 9981009 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 550 reached True coll  fell False  32s
+[11/20] seed 9981010 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 674 reached True coll  fell False  33s
+[12/20] seed 9981011 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 205 reached True coll  fell False  34s
+[13/20] seed 9981012 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 293 reached True coll  fell False  35s
+[14/20] seed 9981013 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 202 reached False coll dynamic fell False  37s
+[15/20] seed 9981015 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 407 reached True coll  fell False  41s
+[16/20] seed 9981014 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 875 reached True coll  fell False  42s
+[17/20] seed 9981017 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 264 reached True coll  fell False  45s
+[18/20] seed 9981016 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 510 reached False coll dynamic fell False  48s
+[19/20] seed 9981019 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 457 reached True coll  fell False  54s
+[20/20] seed 9981018 cmd_latency +25.00 onset 3.0 layout -1 fault -1 steps 1335 reached True coll  fell False  56s
+{"rid": 981, "mode": "fixed:cmd_latency", "beta": 1.0, "student": "", "episodes": 20, "steps": 10228, "reached": 0.65, "by_kind": {"cmd_latency": [20, 0.65]}, "seeds": [9981000, 9981019], "minutes": 0.9379744966824849, "out": "data/p4/teacher_check/round981_latency_nominal.npz", "bytes": 1486688}

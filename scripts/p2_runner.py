@@ -84,14 +84,17 @@ def env_seed_of(seed: int, ep: int, layout: str, layout_id, layout_map) -> int:
     return seed * 100
 
 
-def run_task(name, net, seed, spec, n_eps, ctrl_params, weight_log, wlog_dir):
+def run_task(name, net, seed, spec, n_eps, ctrl_params, weight_log, wlog_dir, ckpt_path=None):
     import torch
     torch.set_num_threads(1)
     from p2_shifts import make_env_cfg, make_env, format_params
     from nmc.controllers.snn_v2 import build_controller, snn_v2_path
     cfg = make_env_cfg(spec["shift"], spec["severity"], spec["onset_s"], **spec["params"])
     env = make_env(spec["shift"], cfg)
-    ctrl = build_controller(name.split("@")[0], snn_v2_path(net), seed=seed, **ctrl_params)
+    # ckpt_path (P4, additive): another checkpoint for this net (e.g. a DR-trained net);
+    # default None = the frozen SNN v2 of this net, exactly as before.
+    ckpt = snn_v2_path(net) if ckpt_path is None else ckpt_path
+    ctrl = build_controller(name.split("@")[0], ckpt, seed=seed, **ctrl_params)
     rows, wlog = [], []
     for ep in range(n_eps):
         es = env_seed_of(seed, ep, spec["layout"], spec["layout_id"], spec["layout_map"])

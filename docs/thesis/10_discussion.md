@@ -1,6 +1,6 @@
 # Chapter 10 — Discussion
 
-> Status: **outline + draft paragraphs**. Will be revised once the `TODO(W1)` results
+> Status: **outline + draft paragraphs**. W1 results merged 2026-11-28; revise further once the
 > (DR-frozen/ceilings, D-A grid, FPGA golden model) are in.
 
 ## 10.1 Answers to the research questions (current state)
@@ -10,7 +10,7 @@
 | H1 original (R-STDP recovers faster than frozen) | **No.** R-STDP is a powered, TOST-equivalent null under dropout (P1) and never helps on SNN v2 (P3) | strong (120 paired units, MDE 2.8 pts in P1) | Ch. 5 |
 | e-prop on weak networks | +10.1 [+8.4, +11.9] under dropout; credit-dependent, ⅔ within-episode, fault- and fault-type-specific | strong | Ch. 5 §5.2 |
 | e-prop on SNN v2 | ≡ frozen under dropout (pilot) and under all P3 shifts | moderate (pilot) / strong (P3) | Ch. 5 §5.3–5.4 |
-| H1′ adaptation map | **Not supported as stated**: synaptic rules do nothing on SNN v2; homeostatic threshold adaptation has large, shift-dependent effects | strong vs Frozen; DR half `TODO(W1)` | Ch. 5 §5.4 |
+| H1′ adaptation map | **Not supported as stated**: synaptic rules do nothing on SNN v2; homeostatic threshold adaptation has large, shift-dependent effects | strong vs Frozen; vs DR-frozen: adapts under latency only (§5.5) | Ch. 5 §5.4 |
 | H1 restated (meta-learned rule, held-out family) | not yet tested (M10) | — | Ch. 11 |
 | H2 energy | SNN v2 881 nJ: 2.70× below dense, 1.37× below sparse int8 MLP; 0.83× of its own sparse 3-bit twin | analytical only | Ch. 8 |
 | HL locomotion | not supported for the CPG; a no-CPG sparse walker beats the int8 MLP on compute (80.0 nJ, 1.59×) at higher CoT | single seed | Ch. 7 |
@@ -58,7 +58,7 @@ which an FPGA can test directly (Chapter 9).
   archive/R1_thesis_review/README.md §3 item 7].
 * **Three training seeds** per navigator arm; per-seed CIs are wide (±6–7 pts per cell).
 * **Out-of-distribution E1 walls** (Chapter 5 §5.4.7).
-* **Missing DR-frozen / ceiling controls** for P3 (`TODO(W1)`).
+* **DR-frozen control is weak** under E2/E3 (≈ Frozen, ceilings +7…+24), so "≥ DR-frozen" is an easy bar (Chapter 5 §5.5).
 * **Locomotion results are single-seed** with test-set arm selection.
 * **Analytical energy** (45 nm + SRAM model), not measured.
 * **Episode-level vs seed-level CIs** (Chapter 4 §4.7): an episode-noise CI can exclude zero while

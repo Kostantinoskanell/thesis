@@ -1,0 +1,5 @@
+Frozen SNNv2 net0 seed31005: replay == CSV rows 0..29: True; ep29: (0, 248)
+ThreshAdapt SNNv2 net0 seed31005: replay == CSV rows 0..29: True; ep29: (1, 485)
+Frozen SNNv2@DR net0 seed31005: replay == CSV rows 0..29: True; ep29: (0, 244)
+Frozen SNNv2@ceil net0 seed31005: replay == CSV rows 0..29: True; ep29: (1, 465)
+gif_e1_layout11_net0_ep30.gif: 57 frames, dpi 80, 234 KB

@@ -212,4 +212,7 @@ E1_LAYOUTS: list[int] = [115, 64, 67, 114, 116, 11,
 
 
 def get_layout(layout_id: int) -> TrapLayout:
+    if layout_id >= 1000:       # P4 training layouts (nmc.envs.trap_layouts_train); additive
+        from nmc.envs.trap_layouts_train import TRAIN_LAYOUTS, TRAIN_ID0
+        return TRAIN_LAYOUTS[layout_id - TRAIN_ID0]
     return CANDIDATES[layout_id]

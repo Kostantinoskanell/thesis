@@ -8,16 +8,16 @@ truth; these chapters only *report* them.
 
 | file | chapter | content |
 |---|---|---|
-| [00_abstract.md](00_abstract.md) | Abstract | draft, with `TODO(W1)` slots |
+| [00_abstract.md](00_abstract.md) | Abstract | draft, with filled (W1, 2026-11-28) slots |
 | [01_introduction.md](01_introduction.md) | 1 Introduction | motivation, system, research questions (H1/H1′, H2, HL, H3, D-A, H4), contributions, non-claims |
 | [02_background.md](02_background.md) | 2 Background | neurons, training, encodings, plasticity, spiking locomotion, navigation, energy accounting, hardware, statistics; citations from `docs/references/` only |
 | [03_platform.md](03_platform.md) | 3 Platform | Go2 in MuJoCo, RL walker, `Go2NavEnv`, shift families and severity screening, A\*/MPC teachers, Isaac Lab testbed, evaluation protocol |
 | [04_navigator.md](04_navigator.md) | 4 The spiking navigator | the SNN gap story 54 % → 80.9 % (S1, S2 failure, S5, S3), SNN v2 spec card |
-| [05_plasticity.md](05_plasticity.md) | 5 Online plasticity | history → P1 → P2 → P3 → DR-frozen / ceilings (`TODO(W1)`) → interpretation |
-| [06_device_aware_learning.md](06_device_aware_learning.md) | 6 Device-aware learning | memristive e-prop model, verification, pilot, powered grid (`TODO(W1)`) |
+| [05_plasticity.md](05_plasticity.md) | 5 Online plasticity | history → P1 → P2 → P3 → DR-frozen / ceilings (filled W1) → interpretation |
+| [06_device_aware_learning.md](06_device_aware_learning.md) | 6 Device-aware learning | memristive e-prop model, verification, pilot, powered grid (filled (W1, 2026-11-28)) |
 | [07_locomotion.md](07_locomotion.md) | 7 Spiking locomotion | PPO failure, distillation + DAgger, R-STDP on the gait, L5/L8 energy, L-A CPG residual (1 seed) |
 | [08_energy.md](08_energy.md) | 8 Energy | M6 → E1 v2 → QNN twin → SNN v2 881 nJ; cost of learning; locomotion; CIM framing |
-| [09_fpga.md](09_fpga.md) | 9 FPGA | reframed H3, architecture, memory budget, H3a–H3e, golden model + HLS (`TODO(W1)`) |
+| [09_fpga.md](09_fpga.md) | 9 FPGA | reframed H3, architecture, memory budget, H3a–H3e, golden model + HLS (filled (W1, 2026-11-28)) |
 | [10_discussion.md](10_discussion.md) | 10 Discussion | answers so far, synthesis, threats to validity, process lessons |
 | [11_future_work.md](11_future_work.md) | 11 Future work | M10 meta-ES, E5–E7, S4, L7, L-B, L-C, FPGA D3–D5, real robot |
 
@@ -30,11 +30,11 @@ truth; these chapters only *report* them.
 | 02 Background | outline + key paragraphs | 1,657 | key paragraphs §2.5, §2.8; citations of §2.10 to be added to `docs/references/` |
 | 03 Platform | outline + draft paragraphs | 1,112 | compute table (§3.8) |
 | 04 Navigator | **results draft** | 2,599 | optional TOST SNN v2 vs MLP; side-by-side render |
-| 05 Plasticity | **results draft** (§5.1–5.4, 5.6–5.7); `TODO(W1)` §5.5 | 4,647 | Track B (`archive/P4_dr_ceiling/`), Track C (`archive/S4_homeostatic_gate/`) |
-| 06 Device-aware learning | **results draft** (pilot); `TODO(W1)` §6.5 | 2,257 | Track A (D-A tier-1 grid) |
+| 05 Plasticity | **results draft** (§5.1–5.4, 5.6–5.7); filled (W1, 2026-11-28) §5.5 | 4,647 | Track B (`archive/P4_dr_ceiling/`), Track C (`archive/S4_homeostatic_gate/`) |
+| 06 Device-aware learning | **results draft** (pilot); filled (W1, 2026-11-28) §6.5 | 2,257 | Track A (D-A tier-1 grid) |
 | 07 Locomotion | **results draft** | 2,416 | Track E (blocked on PC 2: no Isaac Lab) |
 | 08 Energy | **results draft** | 1,901 | SNN v2 per-task energy; learning-cost re-pricing on SNN v2 |
-| 09 FPGA | plan + `TODO(W1)` | 1,208 | Track D (`archive/F1_fixed_point/`) |
+| 09 FPGA | plan + filled (W1, 2026-11-28) | 1,208 | Track D (`archive/F1_fixed_point/`) |
 | 10 Discussion | outline + draft paragraphs | 1,125 | everything above |
 | 11 Future work | outline | 495 | — |
 
@@ -48,7 +48,7 @@ Numbers are copied from the archive README tables; unit means and paired Δ of P
 D-A pilot were additionally recomputed from the episode CSVs (all matched to the reported
 precision). Values marked *derived* are arithmetic on archived counts, not archived numbers.
 
-**Placeholders.** `TODO(W1)` = results being produced on 28–29 Nov 2026 (weekend tracks A–E);
+**Placeholders.** `TODO(W1)` slots (weekend results, 27–29 Nov 2026) were all filled on 2026-11-28 from verified archives;
 fill only from the corresponding archive after verification, never from memory. Plain `TODO` =
 open item not scheduled this weekend. `[cite-TODO]` = a work cited in an archive but not yet in
 `docs/references/` (must be added and verified first).
@@ -123,6 +123,6 @@ repo-relative.
 ## Rules for editing these chapters
 
 * Only this folder is edited by the writing track; archives are not changed from here.
-* When a `TODO(W1)` result lands: copy numbers from its archive README, recheck against the CSV,
+* When a new weekend result lands: copy numbers from its archive README, recheck against the CSV,
   add the source tag, update the status table above.
 * Keep negative results in the main text, with their equivalence bounds.

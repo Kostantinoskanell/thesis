@@ -1,7 +1,7 @@
 # Chapter 1 — Introduction
 
 > Status: **outline + key paragraphs**. Citations restricted to works in `docs/references/*.md`.
-> Final contribution list depends on the weekend results (`TODO(W1)` items in Chapters 5, 6, 9).
+> Final contribution list depends on the weekend results (filled 2026-11-28 from Chapters 5, 6, 7, 9).
 
 ## 1.1 Motivation
 
@@ -71,20 +71,20 @@ archive/R4_experiment_design/README.md §2]
    it vanishes on the strong network; synaptic rules never learn the trap or compensate the new
    shifts; homeostatic threshold adaptation is the only mechanism with effects, and its sign
    depends on the shift (+19.9 trap, +3.5 latency, −25.8 steer bias) (Chapter 5) [src:
-   archive/P1_powered_retest/README.md; archive/P3_adaptation/README.md]. DR-frozen and ceiling
-   controls: `TODO(W1)`.
+   archive/P1_powered_retest/README.md; archive/P3_adaptation/README.md]. Against DR-frozen and
+   offline-retrain controls it "adapts" under latency only; an efference-copy gate makes it safe
+   under steering bias (Chapter 5 §5.5).
 3. **A device-aware e-prop model** and a powered grid (120 units) showing that realistic
    32-level memristive devices keep the full learning gain, 16-level devices about a quarter,
    and harsh 8-level devices break it (Chapter 6).
 4. **A spiking Go2 walker** distilled from an MLP teacher, with a documented account of why direct
-   PPO fails, and an energy analysis showing that only sparsity-regularised walkers at small T beat
-   an int8 MLP under memory-aware accounting, at a higher cost of transport (single seed;
-   Chapter 7).
+   PPO fails; re-built in the navigator's own simulator (MuJoCo, 3 seeds, held-out test) where it
+   walks without falls at 26 nJ per step (int8), at worse velocity tracking (Chapter 7).
 5. **An energy accounting** that moves the navigator's claim from "10.4× cheaper" to "2.7× below a
    dense and 1.37× below a sparse int8 MLP, and 0.83× of its own sparse 3-bit twin" — i.e. the
    saving is sparse event-driven computation, not spiking per se (Chapter 8).
-6. **An FPGA design and fixed-point golden model** for the navigator and its plasticity engine
-   (`TODO(W1)`, Chapter 9).
+6. **An FPGA design and fixed-point golden model** for the navigator and its plasticity engine:
+   int8 TOST-equivalent to float in closed loop, HLS core bit-exact in C-simulation (Chapter 9).
 7. **Methodological lessons** with documented errata (Chapter 10).
 
 ## 1.5 What this thesis does not claim

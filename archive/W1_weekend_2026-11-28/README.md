@@ -193,3 +193,12 @@ Newest entries at the bottom.
   penalty; device-aware fine-tuning of the walker at 16/32 levels (links D-A to locomotion);
   exploratory alternative L-B gate.
 * Track B: runs finished Fri ~21:40 but no report yet; asked for it.
+
+### 2026-11-28 05:40 — Track B (P4) verified + committed; thesis W1 slots all filled
+* DR distribution sha d98bd0b9… recorded 17:50:20, before the first training file (18:01).
+  All headline contrasts recomputed from the raw CSVs (ref_pc2 + new): TA − DR cmd_latency +2.2
+  (p 0.0055), ceilings +50.4/+23.5/+7.2/+13.6, DR ≈ Frozen under E2/E3, E1 DR +8.3. Match.
+* B's shared-module edits (p2_runner ckpt_path, p3_runner flags/p4 experiments, t2_data no_resample,
+  trap_layouts ids ≥ 1000) were covered by the lead's HEAD-vs-tree default check (21:15 Fri,
+  `default_check/`) plus B's own before/after units: bit-identical.
+* D32 merged; R4 phase row 1b added; ROADMAP R4 row; thesis §5.5 + abstract/intro/discussion filled.
