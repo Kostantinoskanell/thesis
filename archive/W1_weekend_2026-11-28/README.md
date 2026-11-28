@@ -234,7 +234,7 @@ Newest entries at the bottom.
   80 % of ThreshAdapt's weak-leg harm, yet is still worse than Frozen.
 * ROADMAP L9b row, D31 amendment and debug-log index line added.
 
-### 2026-11-28 06:25 — ERRATUM: log timestamps
+### 2026-11-28 06:23 — ERRATUM: log timestamps
 * The headings for 04:13, 04:15, 04:16, 04:17, 06:17, 06:19 and 06:22 had been written 25–85 min
   *ahead* of the clock (I estimated the time instead of reading it). They are now corrected to the
   git commit times. From here on every heading is taken from `date`.
