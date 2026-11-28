@@ -1,0 +1,81 @@
+{
+ "arms": {
+  "dq16": "t2c_sp_s{k} fine-tuned with L16 s2 d5 device programming in the forward pass",
+  "dq32": "t2c_sp_s{k} fine-tuned with L32 s2 d5 device programming in the forward pass"
+ },
+ "code_sha256": {
+  "scripts/l9_distill.py": "75e6e9d4bbfb645e6d081524978fba1f5c4bcfae92c1c8957224a15b03f7ae34",
+  "scripts/l9_energy.py": "96c7e90ae27d9a5094a018ed3cee844c3f759b010d273d4351190486bbd3e97f",
+  "scripts/l9_stats.py": "4c5d00c53a34b45e2df3be42a8139455ab107edbd7d437e71246924121473e64",
+  "scripts/l9_variants.py": "5a3393cb04971dccb0df599987de2433dba57f15aa6e6aafde7fe0e21654e2d6",
+  "scripts/l9_walktest.py": "ea19a4476f195c6373497d82a40d8fbb03f0453982c37371a324f79dd6177707",
+  "scripts/l9b_collect_dev.py": "f2b35d21e6aa3d1b1dd1a08b489628d67f7458bae8cbda04f83747ecf8388776",
+  "scripts/l9b_qat.py": "e5d085267cfb49336b3b1e8f8c8c43d90c5dceba55b0cb29033cf926db62f1ab",
+  "scripts/l9b_qat_train.sh": "13ae5fc627f7c3281e5037599120099bc3f96238af25061e1e33c4dcf8834071",
+  "scripts/l9b_walktest.py": "152e7bd3979e6c0dede36dc03176bb7d7f9b5d98d9249b9f443f7794c5bd79bd",
+  "src/nmc/controllers/eprop_device.py": "164d76008ca632962ce89d6673c534418eea3458ba81230a71900d57f825891e",
+  "src/nmc/locomotion/l9_protocol.py": "728b999676593874d2db5bd089823a9e8705b07a81b300151473a5e11e080fcc",
+  "src/nmc/locomotion/l9b_protocol.py": "d7a8a5b60083ed49bf1db0058edf32932e10eed7243548a859d9dec19cfcbdf6",
+  "src/nmc/locomotion/mujoco_walker.py": "d51009204b11c87b5245c3ce841a801dd96aa84ac91ea8c7a738c0a1502cb603",
+  "src/nmc/locomotion/np_popsan.py": "7411061c216de949c0c976433d489350accf6c54c811e2a56c22801137b09be7"
+ },
+ "evaluation": {
+  "devices": {
+   "L16": [
+    "dev:L16@0"
+   ],
+   "L16 s2 d5": [
+    "dev:L16 s2 d5@0",
+    "dev:L16 s2 d5@1",
+    "dev:L16 s2 d5@2",
+    "dev:L16 s2 d5@3",
+    "dev:L16 s2 d5@4"
+   ],
+   "L32": [
+    "dev:L32@0"
+   ],
+   "L32 s2 d5": [
+    "dev:L32 s2 d5@0",
+    "dev:L32 s2 d5@1",
+    "dev:L32 s2 d5@2",
+    "dev:L32 s2 d5@3",
+    "dev:L32 s2 d5@4"
+   ]
+  },
+  "note": "noise-free programming is deterministic (instances identical) -> 1 instance; noisy devices 5 instances (chips) 0-4; the SAME instance seeds program both the fine-tuned and the un-fine-tuned walker",
+  "policies": "base = t2c_sp_s{k} (L9, un-fine-tuned), dq16_s{k}, dq32_s{k}; each under every device above, plus float (no programming) and descriptive extras (L8, L64)",
+  "sets": {
+   "primary": "L9 held-out set (140 eps)",
+   "secondary": "heldout_b (fresh 140 eps, replication)"
+  }
+ },
+ "frozen_utc": "2026-11-28T02:26:30Z",
+ "held_out_status": "no held-out episode of any device-fine-tuned walker has been run; L9's held-out device results for the base walker (L16, L16 s2 d5) are known (they motivated this follow-up)",
+ "hypotheses": {
+  "H1": "dq16 vs base under L16: Delta falls < 0",
+  "H2": "dq16 vs base under L16 s2 d5: Delta falls < 0",
+  "H3": "dq32 vs base under L32: Delta falls < 0",
+  "H4": "dq32 vs base under L32 s2 d5: Delta falls < 0",
+  "S": "'survives' (descriptive verdict per arm x device): dq_L under device vs FLOAT un-fine-tuned t2c_sp: Delta falls 95 % CI upper <= +5 pts AND Delta planar error 95 % CI upper <= +0.03 m/s (L9 fixed-point margins)",
+  "decision": "each H holds iff the 95 % CI upper bound < 0 AND the Holm-adjusted (over H1-H4) sign-flip permutation p < 0.05 (primary set)",
+  "secondary_metric": "task failure (fell OR planar error > 0.35 m/s, l9b_protocol.TASK_FAIL_XY) tested the same way (reported, not part of the decision); planar error on both-survived episodes reported"
+ },
+ "name": "L9b follow-up 2: device-aware fine-tuning of t2c_sp for coarse memristive programming (16 and 32 levels)",
+ "recipe": {
+  "forward": "straight-through device programming of every synaptic layer: Wr = max|W|, nearest of L levels, + N(0, 0.02) programming error, d2d 5 % on the conductance window, fresh draws every step",
+  "out": "data/l9b_qat/t2c_sp_s{k}_dq{L}.pt",
+  "pilot": "one selection-set pilot (s0, L16, Q1 only, data/l9b_qat/pilot_L16_s0_q1.pt): falls under L16 36/50 -> 3/50; the recipe was frozen after this pilot, unchanged",
+  "script": "scripts/l9b_qat_train.sh <L> <k> (scripts/l9b_qat.py, scripts/l9b_collect_dev.py)",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "steps": [
+   "Q1: warm start t2c_sp_s{k}; 4 epochs BC on L9's union U + the walker's own L9 DAgger round (own_t2c_sp_s{k}.npz), lr 2e-4 -> 2e-5 cosine, lambda 0.3 / enc 0.3 (parent's), torch seed k",
+   "device-DAgger round: 256 envs x 1000 steps, the Q1 student deployed under 'dev:L{L} s2 d5@{100+k}' (device instance never used in evaluation), beta 0, pushes as L9, collection seed 10200000+100L+k",
+   "Q2: 4 more epochs on U + own + device round, same schedule, torch seed k+1000"
+  ]
+ },
+ "statistics": "unit = training seed x held-out episode; paired by seed and episode (and device instance where applicable, treated like L9 phase 2b: each (seed, instance) is one bootstrap 'seed'); hierarchical bootstrap 10,000 reps, 95 % percentile CI (scripts/l9_stats.py, unchanged); non-metric comparisons of planar error use episodes in which both sides survived (L9 convention)."
+}

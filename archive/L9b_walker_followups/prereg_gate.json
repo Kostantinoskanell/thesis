@@ -1,0 +1,36 @@
+{
+ "code_sha256": {
+  "scripts/l9_energy.py": "96c7e90ae27d9a5094a018ed3cee844c3f759b010d273d4351190486bbd3e97f",
+  "scripts/l9_stats.py": "4c5d00c53a34b45e2df3be42a8139455ab107edbd7d437e71246924121473e64",
+  "scripts/l9_variants.py": "5a3393cb04971dccb0df599987de2433dba57f15aa6e6aafde7fe0e21654e2d6",
+  "scripts/l9_walktest.py": "ea19a4476f195c6373497d82a40d8fbb03f0453982c37371a324f79dd6177707",
+  "scripts/l9b_gate.py": "0f6aefa2a8712f2a2312969109499282aba0dcb5563040fb4e87421a61ae7992",
+  "scripts/l9b_walktest.py": "152e7bd3979e6c0dede36dc03176bb7d7f9b5d98d9249b9f443f7794c5bd79bd",
+  "src/nmc/locomotion/l9_protocol.py": "728b999676593874d2db5bd089823a9e8705b07a81b300151473a5e11e080fcc",
+  "src/nmc/locomotion/l9b_protocol.py": "d7a8a5b60083ed49bf1db0058edf32932e10eed7243548a859d9dec19cfcbdf6",
+  "src/nmc/locomotion/mujoco_walker.py": "d51009204b11c87b5245c3ce841a801dd96aa84ac91ea8c7a738c0a1502cb603",
+  "src/nmc/locomotion/np_popsan.py": "7411061c216de949c0c976433d489350accf6c54c811e2a56c22801137b09be7"
+ },
+ "frozen_utc": "2026-11-28T02:23:38Z",
+ "gate": "L9 tag mechanics unchanged (EMA 2^-6, g = |EMA|/clean RMS, lo = clean p95, hi = 2 lo, update x (1-c), reverse 2^-5 c); clean RMS / p95 from the SELECTION set, no shift (data/l9b_gate/*_gatecal.npz, computed before this file was frozen; no shifted rollout of the new gates has been run)",
+ "heldout": {
+  "G1": "Delta falls (tag_s - ta) under the weak leg: 95 % CI upper < 0 (the gate removes harm)",
+  "G2": "Delta falls (tag_s - Frozen) under the weak leg: 95 % CI upper <= +5 pts (non-inferior to Frozen)",
+  "G3": "no shift: Delta planar error (tag_s - Frozen) reported (L9: ta cost +0.074)",
+  "set": "L9 held-out set (140 episodes x 3 seeds), weak leg x 0.6 and no shift",
+  "verdict": "gate WORKS iff G1 and G2; G1 alone = 'reduces harm'; descriptive: closure fractions, payload / friction shifts (L9 severities) reported without a test"
+ },
+ "name": "L9b follow-up 3: ThreshAdapt gated by a different efference signal under the weak rear-left leg",
+ "screening": {
+  "rule": "choose the signal s in {fa, ld} with the most falls removed relative to ta under the weak leg (falls_ta - falls_tag_s, pooled over 3 seeds), among signals whose mean gate closure with no shift is <= 5 %; ties -> fa. If no eligible signal removes >= 1 fall, the held-out test is NOT run as confirmatory (reported as exploratory only).",
+  "runs": "Frozen, ta, tagfa, tagld under the weak leg and with no shift",
+  "set": "L9 screening set (seeds 150-152, 30 episodes x 3 walker seeds)"
+ },
+ "shift": "weak rear-left leg, kp/kd/torque x 0.6 (L9 lb_severity.json, unchanged)",
+ "signals": {
+  "fa": "fore-aft asymmetry [a_FR - a_RR, a_FL - a_RL] (6-d)",
+  "ld": "leg deviation: a_leg - mean over legs, left hips mirrored (12-d)"
+ },
+ "statistics": "unit = training seed x held-out episode; paired by seed and episode (and device instance where applicable, treated like L9 phase 2b: each (seed, instance) is one bootstrap 'seed'); hierarchical bootstrap 10,000 reps, 95 % percentile CI (scripts/l9_stats.py, unchanged); non-metric comparisons of planar error use episodes in which both sides survived (L9 convention).",
+ "walker": "data/l9_final/t2c_sp_s{0,1,2}.pt (float), ThreshAdapt = L9 'ta' (unchanged), calibration = L9 <ckpt>_l9calib.npz"
+}

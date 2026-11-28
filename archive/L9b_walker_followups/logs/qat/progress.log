@@ -1,0 +1,24 @@
+[04:26] L16 s0 Q1
+[04:26] L32 s0 Q1
+[04:34] L32 s0 device-DAgger round
+[04:34] L16 s0 device-DAgger round
+[04:35] L32 s0 Q2
+[04:35] L16 s0 Q2
+[04:44] L32 s0 done
+[04:44] L16 s1 Q1
+[04:44] L16 s0 done
+[04:44] L32 s1 Q1
+[04:53] L16 s1 device-DAgger round
+[04:53] L32 s1 device-DAgger round
+[04:53] L32 s1 Q2
+[04:53] L16 s1 Q2
+[05:02] L32 s1 done
+[05:02] L16 s2 Q1
+[05:02] L16 s1 done
+[05:02] L32 s2 Q1
+[05:11] L16 s2 device-DAgger round
+[05:11] L32 s2 device-DAgger round
+[05:11] L32 s2 Q2
+[05:11] L16 s2 Q2
+[05:21] L32 s2 done
+[05:21] L16 s2 done

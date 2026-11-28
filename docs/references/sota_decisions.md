@@ -1392,6 +1392,31 @@ thing" must have an entry saying why and when to revisit._
   * ThreshAdapt raises falls under a weak leg by +24.5 pts.
   * The efference gate does not trigger under that shift.
 * **Fallback.** The MLP walker (or the MLP student, which is ≡ the teacher at 127 nJ).
+* **Amendment 2026-11-28 (L9b, `archive/L9b_walker_followups/`; 5 confirmatory tests each
+  sha256-locked before their held-out run; verdicts on L9's held-out set and replicated on a fresh
+  set, seeds 9200–9359; the lead recomputed the fall counts, PPO metrics and gate contrasts from the
+  per-episode files).**
+  * *Hardware constraint, revised.* ≥ 64 levels are needed for the walker as distilled.
+    * With device-aware fine-tuning for the target level count (programming in the forward pass with
+      straight-through gradients, plus one on-chip DAgger round), 16-level devices give
+      **7.4 % held-out falls** (2.4 % after a second round, recipe chosen post hoc) vs 69.0 % untuned.
+    * With 2 % programming error and 5 % d2d: 16.4 % (9.8 %) vs 70.4 %.
+    * At L32 noise-free the pre-registered gain fails (6.2 → 2.9 %, CI includes 0, because there was
+      little to fix); at noisy L32: 51.3 → 14.4 %.
+    * Not float-equivalent; must be deployed on the level grid it was tuned for.
+    * Programming error matters as much as level count: untuned L32 falls are 6 % noise-free vs 51 %
+      noisy.
+  * *Optional upgrade.* Pre-registered PPO fine-tune (decaying BC + fall penalty):
+    * CoT −0.199 (−9 %) and planar tracking error −0.024 m/s, at +0.7 pts falls (3/420, fwd ≥ 0.8).
+    * Falls non-inferiority fails on the replication set (5 vs 1 / 420).
+    * Costs +6.6 nJ/step (26.3 → 32.9).
+  * *No homeostasis, strengthened.*
+    * Efference (command-based) gate signals closed on ≤ 0.3 % of weak-leg steps; the walker does not
+      change its commands for a weak leg.
+    * A post-hoc reafference signal (servo tracking error, pre-registered test) cuts ThreshAdapt's
+      weak-leg harm by 19.8 pts, but is still +4.8 pts falls vs Frozen (fails), so ThreshAdapt stays
+      off on the walker.
+    * ThreshAdapt also costs +0.074 m/s tracking with no shift.
 
 ## D32. Closing R4 phase 1 with DR-frozen and offline-retrain ceilings (PROPOSED — decided autonomously 2026-11-27 in W1 by Track B; verified by the lead; revisit)
 * *Context.* The R4 "adapts" criterion needs Δ vs a DR-frozen net and the % of an offline-retrain ceiling;

@@ -1,0 +1,28 @@
+{
+ "code_sha256": {
+  "scripts/l9_energy.py": "96c7e90ae27d9a5094a018ed3cee844c3f759b010d273d4351190486bbd3e97f",
+  "scripts/l9_stats.py": "4c5d00c53a34b45e2df3be42a8139455ab107edbd7d437e71246924121473e64",
+  "scripts/l9_variants.py": "5a3393cb04971dccb0df599987de2433dba57f15aa6e6aafde7fe0e21654e2d6",
+  "scripts/l9_walktest.py": "ea19a4476f195c6373497d82a40d8fbb03f0453982c37371a324f79dd6177707",
+  "scripts/l9b_collect_dev.py": "f2b35d21e6aa3d1b1dd1a08b489628d67f7458bae8cbda04f83747ecf8388776",
+  "scripts/l9b_qat.py": "e5d085267cfb49336b3b1e8f8c8c43d90c5dceba55b0cb29033cf926db62f1ab",
+  "scripts/l9b_qat_r2.sh": "3caa388c4c7866d39c510fbbd6bd4d33320377f7d252eab8e638085965fa387e",
+  "scripts/l9b_walktest.py": "152e7bd3979e6c0dede36dc03176bb7d7f9b5d98d9249b9f443f7794c5bd79bd",
+  "src/nmc/locomotion/l9_protocol.py": "728b999676593874d2db5bd089823a9e8705b07a81b300151473a5e11e080fcc",
+  "src/nmc/locomotion/l9b_protocol.py": "d7a8a5b60083ed49bf1db0058edf32932e10eed7243548a859d9dec19cfcbdf6",
+  "src/nmc/locomotion/mujoco_walker.py": "d51009204b11c87b5245c3ce841a801dd96aa84ac91ea8c7a738c0a1502cb603",
+  "src/nmc/locomotion/np_popsan.py": "7411061c216de949c0c976433d489350accf6c54c811e2a56c22801137b09be7"
+ },
+ "evaluation": "same devices / chips / sets as prereg_qat.json (L16@0, L16 s2 d5@0-4, L32@0, L32 s2 d5@0-4, float, L8, L64)",
+ "frozen_utc": "2026-11-28T03:35:56Z",
+ "hypotheses": {
+  "R1": "dq16r2 vs dq16 under L16 s2 d5: Delta falls 95 % CI upper < 0",
+  "R2": "dq16r2 vs dq16 under L16: Delta falls 95 % CI upper < 0",
+  "S": "'survives' as in prereg_qat.json (vs float base: falls upper <= +5 pts, planar upper <= +0.03) reported",
+  "decision": "each on the primary (L9) held-out set; Holm over R1-R2 on the sign-flip p must also be < 0.05"
+ },
+ "motivation": "dq16 (prereg_qat.json) cut falls under L16 s2 d5 from 70.4 % to 16.4 % (held-out) but did not 'survive' (+16.4 pts vs float); falls concentrate at fwd 1.0 / yaw / switching. Chosen AFTER seeing those held-out results -> the recipe choice is post hoc, the test below is pre-registered before any r2 checkpoint exists.",
+ "name": "L9b follow-up 2b: does a second device-DAgger round close dq16's remaining gap?",
+ "recipe": "scripts/l9b_qat_r2.sh <k>: collect 256 x 1000 with dq16_s{k} under 'dev:L16 s2 d5@{200+k}' (chip never used in evaluation), seed 10301600+k; then 4 epochs on U + own + device round 1 + device round 2, lr 2e-4 -> 2e-5 cosine, torch seed k+2000 -> data/l9b_qat/t2c_sp_s{k}_dq16r2.pt",
+ "statistics": "unit = training seed x held-out episode; paired by seed and episode (and device instance where applicable, treated like L9 phase 2b: each (seed, instance) is one bootstrap 'seed'); hierarchical bootstrap 10,000 reps, 95 % percentile CI (scripts/l9_stats.py, unchanged); non-metric comparisons of planar error use episodes in which both sides survived (L9 convention)."
+}
