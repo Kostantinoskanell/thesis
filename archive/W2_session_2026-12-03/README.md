@@ -131,3 +131,12 @@ Newest entries at the bottom. Timestamps from `date`.
   5-way outcome split; D-A net-level re-analysis. This decides whether the H1 "adaptation" claims survive.
 * Never-run list from AU (order): escape baseline (now BL) → E7 + M10 meta-ES / M11 eval → body shifts with all
   arms → E4 world shifts (not implemented) → L-B as designed → D-A tier 2 → L-A seeds 1–2 → FPGA synthesis.
+
+### 2026-12-03 16:16 — L9c verified + committed (8fde4b8, amended: raw JSON gzipped)
+* Locks OK and written 10:15:16, before the first heldout_c result (10:21:59). I recomputed falls on noisy 16-level
+  chips from the per-episode file: dq16 334/2100 = 15.9 %, cPPO16 947/2100 = 45.1 %, **dPPO16 63/2100 = 3.0 %**.
+  Failure strip checked by eye (dq16 k=3, fwd 1.0: upright 0.30 m to 4.6 s, nose-down roll, down by 5.2 s).
+* **L9b erratum** applied (Δ task-failure columns were computed on both-survived episodes; I checked H1 against L9b's
+  own pooled rates, 77.9 − 7.9 = −70.0); no verdict changes. PPO replay-divergence note on L9/L9b (training noisier;
+  evaluated policies stand). D31 amendment, ROADMAP L9c row.
+* Per-episode JSON (47 MB) stored gzipped (15 MB archive); contents verified identical.
