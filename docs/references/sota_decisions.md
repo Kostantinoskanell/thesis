@@ -1480,6 +1480,16 @@ thing" must have an entry saying why and when to revisit._
   held-out falls in isolation (L9) do not transfer to navigation, where its worse yaw tracking (exploratory)
   costs moving-obstacle collisions. Next lever (proposed): device-free PPO / DAgger on navigator-issued
   command sequences (closed-loop distribution shift), not more walker capacity.
+* **Amendment 2026-12-03 (L-C2, `archive/LC2_closed_loop_dagger/`, pre-registered sha `9d343dbc…`; lead
+  re-checked hash, the 12 000-episode set and per-arm success).** The proposed lever was tested: DAgger on
+  navigator-issued command streams (2 rounds × 1000 rollouts per seed, 3 seeds). It **does not close the gap**:
+  +1.5 [+0.1, +3.0] pts vs the original walker (Holm p 0.087, below the 2.3-pt MDE), −5.0 [−6.4, −3.6] vs the
+  teacher (TOST fails). In-stack yaw tracking −17 %, planar −13 %, falls 3.6 → 1.9 %, but moving-obstacle
+  collisions unchanged. Exploratory: the per-second collision hazard equals the teacher's; the spiking walkers are
+  slower (0.40–0.42 vs 0.46 m/s) and so exposed longer → the "late turns" reading is **not supported**. Revised
+  lever (proposed): forward-speed tracking at navigator commands (e.g. PPO-fp, speed-weighted distillation), with
+  a speed-matched teacher control. Cost seen: high-speed walking erodes slightly (falls at fwd ≥ 0.8 m/s;
+  replication non-inferiority fails). D31 unchanged; `lc2_s*` is an optional variant.
 
 ## D38. FPGA plasticity engine: separate PL IP sharing the forward core's BRAM; ThreshAdapt int24 + rank-1 e-prop with per-lane xorshift32 SR; ThreshAdapt first (PROPOSED — decided autonomously 2026-12-03 in W2 by Track F2, verified by the lead in C-sim; revisit)
 *(D34–D37 are reserved for the R7 proposals, `archive/R7_literature_2026-12-03/`.)*

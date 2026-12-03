@@ -1,0 +1,15 @@
+[2026-12-03 10:34:58] s0 R1 collect (walker data/l9_final/t2c_sp_s0.pt, seeds 80000-80999)
+[2026-12-03 10:39:15] s0 R1 train
+[2026-12-03 10:49:02] s0 R2 collect (walker data/lc2_ckpt/lc2_s0_r1.pt, seeds 83000-83999)
+[2026-12-03 10:52:18] s0 R2 train
+[2026-12-03 11:03:44] s0 done -> data/lc2_final/lc2_s0.pt
+[2026-12-03 11:03:44] s1 R1 collect (walker data/l9_final/t2c_sp_s1.pt, seeds 81000-81999)
+[2026-12-03 11:07:02] s1 R1 train
+[2026-12-03 11:16:34] s1 R2 collect (walker data/lc2_ckpt/lc2_s1_r1.pt, seeds 84000-84999)
+[2026-12-03 11:19:51] s1 R2 train
+[2026-12-03 11:31:17] s1 done -> data/lc2_final/lc2_s1.pt
+[2026-12-03 11:31:17] s2 R1 collect (walker data/l9_final/t2c_sp_s2.pt, seeds 82000-82999)
+[2026-12-03 11:34:33] s2 R1 train
+[2026-12-03 11:44:05] s2 R2 collect (walker data/lc2_ckpt/lc2_s2_r1.pt, seeds 85000-85999)
+[2026-12-03 11:47:20] s2 R2 train
+[2026-12-03 11:58:44] s2 done -> data/lc2_final/lc2_s2.pt

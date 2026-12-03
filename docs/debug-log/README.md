@@ -29,3 +29,4 @@ Naming convention: `YYYY-MM-DD_short-slug.md`.
 - [2026-11-28 — L9b: importing `l9_calib.py` runs a calibration on sys.argv (no main guard)](2026-11-28_l9-calib-import-side-effect.md)
 - [2026-12-03 — L-C: lc_run.py workers leak ~18 MB/episode (closure reference cycle → OOM); `max_tasks_per_child` recycling hangs on Python 3.11; fixed by per-episode `gc.collect()` wrapper `lc_run_gc.py` (execution-only, 96/96 rows bit-identical)](2026-12-03_lc-worker-memory-leak.md)
 - [2026-12-03 — F2: int8 weight-bound port wrapped in the SR lane RTL (bound inactive at int8 anyway); F1 SR mode rounds the anchor away (dead anchor); F2 engine fixes both additively](2026-12-03_f2-weight-bound-width-and-dead-anchor.md)
+- [2026-12-03 — L-C2: agent session cut by an API usage limit mid-pipeline; nohup'd training finished alone; resume audit (row counts, seed ranges, hashes) — nothing rerun or overwritten](2026-12-03_lc2-session-cut-resume.md)

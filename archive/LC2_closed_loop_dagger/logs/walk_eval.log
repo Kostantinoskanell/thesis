@@ -1,0 +1,16 @@
+[teacher] heldout shift=none: falls 0/140, xy_err 0.083, 13s
+[lc2_s0] heldout shift=none: falls 1/140, xy_err 0.137, 13s
+[t2c_sp_s1] heldout shift=none: falls 0/140, xy_err 0.132, 14s
+[t2c_sp_s0] heldout shift=none: falls 0/140, xy_err 0.128, 15s
+[lc2_s1] heldout shift=none: falls 1/140, xy_err 0.129, 13s
+[t2c_sp_s2] heldout shift=none: falls 0/140, xy_err 0.128, 13s
+[lc2_s2] heldout shift=none: falls 0/140, xy_err 0.132, 14s
+saved archive/LC2_closed_loop_dagger/results/walk/walk_heldout.json (7 jobs, 28s)
+[teacher] heldout_b shift=none: falls 0/140, xy_err 0.083, 13s
+[t2c_sp_s1] heldout_b shift=none: falls 0/140, xy_err 0.132, 13s
+[lc2_s0] heldout_b shift=none: falls 4/140, xy_err 0.135, 13s
+[t2c_sp_s0] heldout_b shift=none: falls 0/140, xy_err 0.128, 17s
+[lc2_s1] heldout_b shift=none: falls 1/140, xy_err 0.137, 13s
+[t2c_sp_s2] heldout_b shift=none: falls 1/140, xy_err 0.130, 13s
+[lc2_s2] heldout_b shift=none: falls 0/140, xy_err 0.131, 14s
+saved archive/LC2_closed_loop_dagger/results/walk/walk_heldout_b.json (7 jobs, 28s)

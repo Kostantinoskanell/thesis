@@ -1,0 +1,86 @@
+{
+ "e_lc2_chase": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 540,
+   "t": 21.6,
+   "path_m": 9.461191560376111
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 540,
+   "t": 21.6,
+   "path_m": 9.461191560376111
+  },
+  "match": true
+ },
+ "b_teacher": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 469,
+   "t": 18.76,
+   "path_m": 9.096237787877037
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 469,
+   "t": 18.76,
+   "path_m": 9.096237787877037
+  },
+  "match": true
+ },
+ "c_snn": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 571,
+   "t": 22.84,
+   "path_m": 9.529216627654426
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 571,
+   "t": 22.84,
+   "path_m": 9.529216627654426
+  },
+  "match": true
+ },
+ "e_lc2": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 540,
+   "t": 21.6,
+   "path_m": 9.461191560376111
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 540,
+   "t": 21.6,
+   "path_m": 9.461191560376111
+  },
+  "match": true
+ }
+}
