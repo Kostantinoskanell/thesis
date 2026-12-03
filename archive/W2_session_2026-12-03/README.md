@@ -102,3 +102,13 @@ Newest entries at the bottom. Timestamps from `date`.
 * **S5 launched** (`archive/S5_integral_threshold/`, ≤ 6 workers, ≤ 8 GB): R7's D34 — task-signed integral
   threshold term driven by the D30 steering-asymmetry signal; fresh screening + evaluation units (motivated post
   hoc after E5/E6), pre-registered. Agents running: L9c, D-A2, S5 (3, per the usage-limit lesson).
+
+### 2026-12-03 15:30 — Student request: audit the listed experiments; GIFs everywhere
+* Student (back briefly): "check and try the different experiments we have listed, maybe there is a problem with
+  the experiments; it is very important to save GIFs in the archive … not just depend on metrics."
+* Inventory: 21 archives have no GIF; most others have 1–2 success replays, few show failure modes.
+* **AU launched** (`archive/AU_experiment_audit/`, ≤ 3 workers, ≤ 5 GB): status table of every listed experiment
+  (incl. never-run ones), hunt for implementation/design problems (inert shifts, onset/severity mismatches, arm
+  flags, seed overlaps, outcome definitions, unavoidable collisions, timeouts), failure-case GIFs with replay
+  checks, frames inspected. L9c, D-A2, S5 told to add failure GIFs and describe them. Memory updated.
+* Agents running: L9c, D-A2, S5, AU.
