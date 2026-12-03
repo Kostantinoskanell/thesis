@@ -129,3 +129,68 @@ now written out in R6 §1.1.
 - **Hammami et al. (2025)**, arXiv 2508.03600 — GA-evolved weights + online Hebbian adaptation
   (e-puck). *Why relevant:* the "pretrained + plastic" structure, but only shown on a toy task.
   https://arxiv.org/abs/2508.03600
+
+## R7 sweep (2026-12-03) — headroom vs reachability, protective + adaptive homeostasis, TTA baselines
+Full notes and proposed decisions (D25 amendment, D33–D36): `archive/R7_literature_2026-12-03/README.md`.
+Verified against arXiv API records / Crossref on 2026-12-03.
+
+**Why plasticity gains vanish on strong / DR nets (Q1)**
+- **Wang, Luo, Zheng, Chen, Wang & Huang (2025)**, *IJCV* 133(3):1106–1139,
+  doi:10.1007/s11263-024-02213-5, arXiv 2310.20199 — online-TTA survey and re-benchmark with a ViT. At
+  batch size 1, stability matters more than adaptation power. *Why relevant:* our regime is batch-1
+  on-line with a strong source net.
+- **Kirk, Zhang, Grefenstette & Rocktäschel (2023)**, *JAIR* 76:201–264, arXiv 2111.09794 — survey of
+  zero-shot generalisation in deep RL. *Why relevant:* vocabulary for DR-frozen vs adaptive arms.
+- **Ni, Eysenbach & Salakhutdinov (2022)**, ICML, arXiv 2110.05038 — well-tuned recurrent model-free RL
+  matches specialised meta-/robust-RL on 18/21 tasks. *Why relevant:* the memory in ALIF already does
+  implicit adaptation.
+- **Tiboni, Klink, Peters, Tommasi, D'Eramo & Chalvatzaki (2024)**, ICLR, arXiv 2311.01885 — DORAEMON:
+  widen the DR distribution only while success stays high. *Why relevant:* explains our weak fixed-DR
+  control (D32) and is the recipe for a stronger one.
+- **Lee, Cho, Kim, Kim, Min, Choo & Lyle (2024)**, ICML, arXiv 2406.02596 — Hare & Tortoise: a fast net
+  periodically reset to a slow consolidating copy. It keeps plasticity after warm-starting. *Why
+  relevant:* a plasticity-loss explanation for SNN v2, and a fast/slow template for Δθ.
+- **Capone & Falorsi (2026)**, *Neural Networks* 194:108082, doi:10.1016/j.neunet.2025.108082, arXiv
+  2404.07150 — in-context adaptation through gain modulation with fixed synapses (incl. MuJoCo ant).
+  *Why relevant:* fast adaptation as dynamics, not plasticity.
+- (Re-read, already cited) TEMPO 2610.20318, App. B.2: still improves a **DR-trained** Go2 policy.
+  Together with P4's ceilings (+7 to +50 pts), this means our nulls are not "no headroom" but "headroom
+  not reachable by local rules" (R7 D25 amendment).
+
+**Protective *and* adaptive homeostasis (Q2)**
+- **Marsden, Döbler & Yang (2024)**, WACV, arXiv 2306.00650 — ROID: continual weight averaging with the
+  source model. *Why relevant:* our Δθ leak is this anchor. Tune the leak, not only the gate.
+- **Lim, Hwang & Lee (2026)**, ICLR, arXiv 2603.03796 — ASR: reset when and where collapse risk is high,
+  then restore useful knowledge. *Why relevant:* template for a neuron-selective D30 gate.
+- **Mishra (2026)**, arXiv 2601.15544 — RDumb++: drift-triggered adaptive resets. *Why relevant:* a
+  statistics-triggered soft reset, a cheaper alternative to the efference gate.
+- **Singh, Ganguly, Chen et al. (2026)**, arXiv 2605.14063 — RMemSafe: anchor strength gated by the
+  source model's reliability. *Why relevant:* the pull back to Frozen should depend on how bad Frozen is.
+- **Choi, Yang, Choi & Yun (2022)**, ECCV, arXiv 2207.11707 — shift-sensitive parameters update a lot,
+  insensitive ones barely. *Why relevant:* per-neuron learning-rate masks as a selective gate.
+- **Stroobants, De Wagter & de Croon (2023)**, ICONS, doi:10.1145/3589737.3605963, arXiv 2304.08778 —
+  Input-Weighted Threshold Adaptation: trained threshold drift as the integral path of a neuromorphic
+  PID, flown on a Crazyflie. *Why relevant:* threshold drift as task-signed integral action, which can
+  *reject* a constant bias instead of fighting it (R7 D33).
+- **Geng & Li**, HoSNN, TMLR (per arXiv), arXiv 2308.10373 — trained-in homeostatic adaptive thresholds
+  with BIBO-stability analysis. *Why relevant:* the train-time alternative to bolted-on ThreshAdapt.
+- **Yu, Jin, Hao et al. (2025)**, arXiv 2501.14539 — IP²-RSNN: slow meta-level picks which intrinsic
+  parameters adapt, fast level adapts them. *Why relevant:* principled choice of which neurons may drift.
+- **Lee, Chottananurak, Kim, Shin, Gong & Lee (2025)**, ICML, arXiv 2505.18514 — BiTTA: TTA steered by
+  sparse binary correct/incorrect feedback. *Why relevant:* collision / no-collision as a *sign* for
+  adaptation, not only a reset trigger.
+- **Iftee et al. (2025)**, arXiv 2511.18468 — SloMo-Fast: slow + fast teachers for continual TTA.
+  *Why relevant:* two-time-scale state, which our Δθ lacks (E5: the trace relaxes within 1–2 episodes).
+
+**Test-time adaptation baselines (Q6)**
+- **Wang, Shelhamer, Liu, Olshausen & Darrell (2021)**, ICLR, arXiv 2006.10726 — Tent (entropy
+  minimisation on normalisation parameters). *Why relevant:* canonical TTA baseline; its SNN form is
+  Threshold Modulation.
+- **Wang, Fink, Van Gool & Dai (2022)**, CVPR, arXiv 2203.13591 — CoTTA: averaged teacher plus
+  stochastic restore of source weights. *Why relevant:* LFSR-cheap anti-drift control for Δθ.
+- **Niu, Miao, Chen, Wu & Zhao (2024)**, ICML, arXiv 2404.01650 — FOA: forward-only TTA for quantised,
+  hard-coded models (FPGA): CMA-ES on an input prompt plus activation re-centring. *Why relevant:* the
+  hardware-feasible ES baseline (R7 D36); its re-centring is ThreshAdapt's mechanism.
+- **García Fernández, Ahmad & van Gerven (2025)**, arXiv 2503.23972 — noise-based reward-modulated
+  learning (node perturbation + RPE + eligibility). *Why relevant:* a stronger local rule than R-STDP
+  and the principled form of R6's G-corr.

@@ -54,3 +54,23 @@ neuromorphic *navigation* thesis.
 - **Zhang, Xiao, Zhang & Pan (2024)**, SYNLOCO, IEEE CDC 2024 pp. 2640–2645,
   doi:10.1109/CDC56724.2024.10886438 — CPG + RL feedback for quadruped locomotion (non-spiking).
   *Why relevant:* the precedent to cite for L-A's CPG + residual design.
+
+## R7 sweep (2026-12-03) — spiking locomotion and energy accounting (see `archive/R7_literature_2026-12-03/README.md` Q4)
+- **Zanatta, Barchi, Manoni, Tolu, Bartolini & Acquaviva (2024)**, *Sci Rep* 14,
+  doi:10.1038/s41598-024-77779-8 — PPO + SNN framework in Isaac Gym (skrl). The best SNN topologies are
+  shallower than ANNs. *Why relevant:* context for our L-track finding that direct PPO of spiking actors
+  failed.
+- **Han & Sengupta**, arXiv 2312.15805 (v4 2025) — astrocyte-regulated R-STDP spiking CPG, trot on flat
+  ground in simulation, op-count energy claim. *Why relevant:* the precursor of 2605.09595 (cited), with
+  the same estimate-only caveat.
+- **Peri, Perincherry, Pandit & Lee (2025)**, CoRL 2025, arXiv 2509.01765 — energy gradient projected so
+  it never conflicts with the task gradient. −64 % actuator energy, sim-to-real on a Go2. *Why relevant:*
+  principled replacement for a hand-tuned CoT penalty (L9b PPO). Actuator energy dwarfs compute energy.
+- **Liu, Viswanadha, Li, Lojo & Pister (2025)**, arXiv 2512.24740 — DR-trained int8 MLP gait policy on a
+  5 MHz Cortex-M0; power budget → update rate → gait. *Why relevant:* state HL energy gains as the
+  control rate or budget they buy.
+- **Liu, Pathak & Agarwal (2025)**, CoRL 2025, arXiv 2509.23745 — LocoFormer: long-context (cross-episode)
+  in-context adaptation to new bodies and motor failures, with no weight updates. *Why relevant:* the
+  memory-based competitor to plastic adaptation (H1) on locomotion.
+- **Bao, Li, As, Krause & Hutter (2025)**, arXiv 2502.01521 — memory-based context inference for joint
+  failures and payloads, real quadruped. *Why relevant:* memory-as-adaptation on our walker shifts.

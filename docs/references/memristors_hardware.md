@@ -84,3 +84,41 @@ change the memristor-inspired framing of the compute substrate.)
   Antonakopoulos, arXiv 2510.08257**: IEEE I2MTC 2025, doi:10.1109/I2MTC62753.2025.11078997.
 - Note: the IBM 64-core PCM chip (Le Gallo et al., Nat Electron 2023) is **not** co-authored by the
   Patras group (a search summary claimed so; checked, false).
+
+## R7 sweep (2026-12-03) — device-aware training for deploying control policies (see `archive/R7_literature_2026-12-03/README.md` Q3)
+- **Rasch, Mackin, Le Gallo, Chen et al. (2023)**, *Nat Commun* 14, doi:10.1038/s41467-023-40770-4,
+  arXiv 2302.08469 — hardware-aware (noise-in-forward-pass) retraining brings many DNN types to
+  float accuracy on analog in-memory hardware. *Why relevant:* the reference method behind L9b's
+  device-aware fine-tuning of the walker.
+- **Le Gallo, Lammie, Büchel et al. (2023)**, *APL Machine Learning* 1(4):041102,
+  doi:10.1063/5.0168089, arXiv 2307.09357 — AIHWKit tutorial (device presets, drift, HWA training).
+  *Why relevant:* an open tool to cross-check our hand-written D-A device model.
+- **Li, Ferro, Lammie, Le Gallo, Boybat & Rajendran (2026)**, *Neuromorph. Comput. Eng.* 6:014011,
+  doi:10.1088/2634-4386/ae405e, arXiv 2411.17367 — AHWA-LoRA: analog weights stay fixed, adaptation
+  goes into small digital adapters (incl. RL fine-tuning). *Why relevant:* the "frozen device weights +
+  digital plastic state" architecture our D-A and L9b results point to (R7 D34).
+- **Kresse & Lampert (2025)**, arXiv 2511.07046 — QAT continuous-control policies at 2–3 bits on MuJoCo,
+  synthesised to an Artix-7 (µs, µJ/action), more robust to input noise. *Why relevant:* suggests int4
+  with QAT is viable (D29 fallback), relaxing the walker's "≥ 64 levels" constraint.
+- **Wang, Borras, Klein & Fröning (2025)**, arXiv 2503.16183 — variance-aware noisy training: train on a
+  schedule of noise levels when deployment noise drifts. *Why relevant:* next arm for the L9b noisy-L32
+  case.
+- **Feng, Zhou, Lyu, Zhang, Liu, Wong & Kang (2025)**, arXiv 2508.11940 — STE-style split: realistic
+  (non-differentiable) noise forward, straight-through backward. *Why relevant:* the method citation
+  for L9b's programming-in-forward + STE.
+- **Yan, Hu & Shi (2023)**, arXiv 2401.05357 — U-SWIM: write-verify only a small, sensitivity-ranked
+  fraction of weights. *Why relevant:* cheaper realistic programming for D-A.
+- **Qin, Zheng, Yan, Wen, Hu & Shi (2026)**, VLSI-TSA 2026, arXiv 2603.03491 — small device variations
+  cause rare catastrophic failures that average accuracy hides. *Why relevant:* report the worst-decile
+  fall rate per device draw.
+- **Lammie, Büchel, Vasilopoulos, Le Gallo & Sebastian (2025)**, *Nat Commun* 16,
+  doi:10.1038/s41467-025-56595-2, arXiv 2411.07023 — measured adversarial robustness from PCM
+  stochasticity. *Why relevant:* device noise is not only a cost (discussion).
+- **Tyagi & Sahay (2024)**, arXiv 2407.08242 — Monte-Carlo (episode-end) RL updates on a passive RRAM
+  crossbar for endurance. *Why relevant:* the "write rarely" principle, aligned with D26.
+- **Rudge, Izzo, Fieback, Gebregiorgis, Hamdioui & Dold (2025)**, SPAICE 2024, arXiv 2509.02369 —
+  memristor-accelerated guidance-and-control net under noise and drift. Re-training restores it. *Why
+  relevant:* closest control-policy peer to D-A.
+- (Already cited, full bibliographic data now confirmed.) Portner et al., *Nat Mach Intell*
+  7(12):1939–1953 (2025), doi:10.1038/s42256-025-01149-w — they argue TD learning beats R-STDP for
+  navigation, consistent with our R-STDP null.

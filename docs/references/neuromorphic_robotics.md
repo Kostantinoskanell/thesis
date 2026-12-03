@@ -76,3 +76,32 @@
   https://arxiv.org/abs/2607.12901
 - (Already cited, mechanism detailed in R6 §7: Guo … Prodromakis … Wang, arXiv 2512.05701.) Still
   no closed-loop SNN policy with sigma-delta LiDAR input was found, so the R3 novelty claim stands.
+
+## R7 sweep (2026-12-03) — full-stack neuromorphic systems and robot TTA (see `archive/R7_literature_2026-12-03/README.md`)
+- **Eames, Kannan, Sangouard, Plank, Hajizada et al. (2026)**, *Neuromorph. Comput. Eng.* 6(2):024001,
+  doi:10.1088/2634-4386/ae4a47, arXiv 2602.13747 — several networks orchestrated on Loihi 2 by an on-chip
+  spiking state machine, mW regime, robot arm. *Why relevant:* an orchestration pattern for navigator +
+  walker on one device.
+- **Amaya et al. (2024)**, IROS 2024 pp. 717–724, doi:10.1109/IROS58592.2024.10802430, arXiv 2403.08928 —
+  RL-trained SNN on Loihi driving a real KUKA insertion task, about 10× less energy than an edge device.
+  (First-name mismatch between arXiv and Crossref; check before citing.) *Why relevant:* HIL energy
+  methodology template for H3.
+- **Sanyal, Joshi, Kosta & Roy (2025)**, arXiv 2503.09636 — reconfigurable neuromorphic perception–
+  planning–control stack (Turtlebot, Bebop2). *Why relevant:* full-navigation-stack framing.
+- **Yu, Xiang, Xie et al. (2025)**, arXiv 2512.00427 — photonic spiking TD3 for continuous control
+  (marginal; estimated energies only).
+- **Green, Xing, Messikommer, Romero & Scaramuzza (2026)**, arXiv 2606.27348 — the performance vs
+  generalisation trade-off of broadly trained policies (drone racing). *Why relevant:* why DR-frozen
+  gains are small.
+- **Hansen, Jangir, Sun, Alenyà, Abbeel, Efros, Pinto & Wang (2021)**, ICLR, arXiv 2007.04309 — PAD:
+  self-supervised policy adaptation during deployment. *Why relevant:* classic RL TTA baseline
+  (software-only).
+- **Song, Yang, Choromanski, Caluwaerts, Gao, Finn & Tan (2020)**, IROS, arXiv 2003.01239 — ES
+  meta-learning plus batch hill-climbing adaptation on a real quadruped. *Why relevant:* the legged ES
+  test-time-operator precedent.
+- **Li, Geng, Mao, Li & Held (2026)**, CoRL 2026, arXiv 2609.36107 — SCOUT: test-time belief update from
+  action-outcome prediction error. *Why relevant:* prediction error on own actions as the plasticity
+  drive (cf. our efference/reafference gates).
+- **Pan, Xing, Reiter, Zhai, Aljalbout & Scaramuzza (2026)**, *IEEE RA-L*, arXiv 2508.21065 — on-line
+  residual dynamics plus policy updates through a differentiable simulator, real quadrotor in 5 s.
+  *Why relevant:* model-based software ceiling for on-line adaptation (discussion).

@@ -65,3 +65,34 @@
 - **Harmeling, De Geeter & Drion (2026)**, arXiv 2605.10679 — FPGA spiking recurrent cells with
   piecewise fixed-point approximations of exp/tanh. *Why relevant:* fixed-point tricks for the ALIF
   decay and adaptation terms. https://arxiv.org/abs/2605.10679
+
+## R7 sweep (2026-12-03) — on-chip learning engines, toolflow, power (see `archive/R7_literature_2026-12-03/README.md` Q5)
+- **Jin, Ma, Zhang & Qiu (2026)**, arXiv 2610.17463 — FPGA SNN with forward-only training and inference
+  on the same chip. It resolves port-conflict and read-after-write hazards between learning and
+  inference. *Why relevant:* our plasticity engine's hazard class. Update once per decision from a
+  shadow copy (R7 D35).
+- **Sekertzis & Dimitrakopoulos (2026)**, DATE 2027 (accepted), arXiv 2611.32288 — hybrid BRAM/LUT
+  bit-level weight storage, over 26 % less BRAM. *Why relevant:* a way to fit D29's shadow-register
+  e-prop (102 % BRAM) on a 7020.
+- **Sekertzis & Dimitrakopoulos (2026)**, arXiv 2606.20675 — VQ4SNN: vector-quantised weight sharing for
+  FPGA SNNs. *Why relevant:* second memory-reduction route, and a Greek FPGA-SNN group.
+- **Pedersen, Abreu, Jobst, Lenz, Fra et al. (2024)**, *Nat Commun* 15:8122,
+  doi:10.1038/s41467-024-52259-9, arXiv 2311.14641 — Neuromorphic Intermediate Representation (NIR).
+  *Why relevant:* standard format for the single golden artefact (D28/D29).
+- **Rontionov, Ayala Le Brun, Beladel, Thomas, Frenkel & Pedersen (2026)**, arXiv 2612.04296 — NIR2FPGA:
+  NIR graph → streaming FPGA accelerator on a **PYNQ-Z2**, with primitive-level quantisation
+  verification. *Why relevant:* an independent inference baseline and verification oracle on our
+  candidate board (check ALIF/recurrence support).
+- **Al Hafiz, Ravichandran, Lansner, Herman & Podobas (2025)**, arXiv 2506.18530 — BCPNN on-line
+  learning + inference in Vitis HLS on Zynq UltraScale+, compared with the on-board ARM. *Why relevant:*
+  an HLS on-line-learning engine on our board family, and the "vs on-chip ARM" baseline.
+- **Xia, Zhao, Wang, Goodenough, Abhayaratne, Panagiotou, Song & Deng (2026)**, arXiv 2606.06159 —
+  ITP-STDP: power-of-two (shift-only) STDP engine with a mean-field drift analysis. *Why relevant:*
+  shift-only plasticity arithmetic and a no-drift argument for fixed-point state.
+- **Gautam, Date, Kulkarni, Patton & Potok (2025)**, arXiv 2506.14138 — NeuroCoreX: open-source VHDL
+  LIF + STDP emulator. *Why relevant:* open reference for an on-chip learning loop.
+- **Pachideh, Nitzsche, Neher, Krausse, Weigelt, Knobloch, Pazmino Betancourt & Becker (2026)**, Brain
+  Informatics 2025 (accepted), arXiv 2604.03432 — YANA: event-driven FPGA SNN, run time near-linear in
+  sparsity. *Why relevant:* the sparsity-scaling measurement to replicate for SNN v2.
+- (Cross-listed from memristors_hardware.md) Kresse & Lampert 2025, arXiv 2511.07046 — QAT policies
+  synthesised to an Artix-7 at µs/µJ per action.
