@@ -1,0 +1,66 @@
+{
+ "id": "E7_heldout_family",
+ "written": "2026-12-03T16:40:43+0200",
+ "status": "written BEFORE any evaluation episode on the held-out family (steer_bias) by any E7 arm, and while the meta-ES was running (state at writing: see es_state_at_writing). No E7 code has ever simulated steer_bias. Only the cmd_latency bit-identity check unit (net 1, seed 8001; 4 archived arms; all rows identical) has been run.",
+ "question": "R4 E7 / H1: with students trained on 3 of 4 shift families and tested on the held-out 4th, does the meta-learned three-factor rule (M10 ABCD rule, OpenAI-ES over 21 parameters, meta-trained on the 3 training families) beat a DR-frozen net trained on the same 3 families, on the held-out family?",
+ "families": {
+  "set": [
+   "steer_bias",
+   "cmd_latency",
+   "lidar_yaw",
+   "trap (training trap layouts)"
+  ],
+  "why": "the 4 shift families of P4's DR distribution (the only shift families SNN v2 never saw; the original sensor fault mix is part of SNN v2's own training data, so it cannot be held out without retraining SNN v2 itself) -- decided autonomously 2026-12-03, revisit",
+  "held_out": "steer_bias (0.7 rad/s, sign +, onset 3 s = R4_CHOSEN)",
+  "why_held_out": "decided autonomously 2026-12-03, revisit: (1) largest offline headroom of the P4 families (ceiling +23.5 pts), so a real effect is detectable; (2) under steer_bias the frozen net spins instead of braking, so standstill-deadlock breaking (AU caveat) cannot masquerade as adaptation; (3) the hand-designed rule (ThreshAdapt) is harmful there (-25), a sharp test of whether a meta-learned rule transfers; (4) ceiling nets, archived arms and the BL baseline track all use the same units -> pairable. Trap was excluded as held-out (out-of-distribution walls, deadlock-dominated); one held-out family done properly instead of a leave-one-out sweep.",
+  "training_families": "cmd_latency, lidar_yaw, trap (+ clean and the original fault mix, as in P4 DR)"
+ },
+ "arms_training": {
+  "DR3": "P4 DR-frozen recipe unchanged (scripts/e7_train_chain.sh = p4_train_chain.sh dr branch) with steer_bias removed from the DR distribution: base round 900 = P4 round 400 minus its 78 steer_bias episodes (322 kept, other episodes bit-identical); two own SNN-driven DAgger rounds (100 eps each) from the renormalised 3-family distribution (clean .1875, faults .1875, cmd_latency .25, lidar_yaw .25, trap .125); env seeds 9,901,000-9,922,099. Training seeds 0, 1, 2.",
+  "meta_rule": "scripts/e7_meta_es.py, tag ho-steer_bias_dr3: OpenAI-ES (antithetic, centred ranks, Adam lr 0.05, sigma 0.15), pop 24, 3 common lifetimes per generation, K = 5 episodes per lifetime, 80 generations, seed 0; base nets = the 3 DR3 nets (shared theta, net drawn per lifetime); lifetimes: cmd_latency U(10,30) decisions / lidar_yaw +-U(10,36) deg (onset 3 s) / one training trap layout (ids 1000-1153) repeated; env seeds 20,000,000+ (fresh). Fitness: lifetime return, last half weighted 2x. Initial theta = M10 default_theta (R-STDP-like).",
+  "theta_selection": "theta_final.json = the ES mean theta after generation 79 (state.json gen 79), copied mechanically. No other candidate is considered. If the ES has not reached gen 79 by 2026-12-04 00:30 EET, the mean theta of the last completed generation is used and the shortfall reported.",
+  "validation": "descriptive, screening only: theta_final vs eta=0 on 24 fresh training-family lifetimes x 10 episodes (env seeds 21,000,000+), paired; used only to interpret a held-out null (meta-training failed in-distribution vs did not transfer)."
+ },
+ "evaluation_units": "3 nets x unit seeds 8000-8039 (120 units), steer_bias 0.7 rad/s, onset 3 s, 30 episodes per unit, plastic state carried across the 30 episodes, env seed = seed*100 + ep (P3/P4/S4/BL units). Unit = (net, seed); net n of every arm uses training seed n. Runner scripts/e7_runner.py (P2/BL episode loop, bit-identical to archived rows for archived arms).",
+ "arms_eval": {
+  "A Frozen SNNv2": "baseline",
+  "B Frozen SNNv2@DR3": "DR-frozen, steer_bias held out",
+  "C Meta SNNv2@DR3": "DR3 nets + meta-learned rule (theta_final). Rule on DR3 rather than SNN v2 so that C - B isolates on-line plasticity (same weights, same training data).",
+  "D ThreshAdapt SNNv2": "eta_choice.json parameters (eta 2^-10), not modified",
+  "E ThreshAdapt gated SNNv2": "D30 gate, S4 gate_choice.json parameters. CAVEAT: the gate was designed from a steer_bias diagnosis on screening units, so on this family it is NOT a held-out arm.",
+  "F Frozen SNNv2@ceil": "P4 offline-retrain ceiling on steer_bias (assets/snn_v2_ceil/ceil_steer_bias_seed{n}.pt)",
+  "G Frozen SNNv2@DR4 (exploratory)": "P4 DR-frozen net that SAW steer_bias (family not held out) -- reference only",
+  "BL escape / noise (exploratory reference)": "rows from archive/BL_deadlock_baselines/eval/steer_bias if complete at analysis time; else not included",
+  "H Meta SNNv2@DR3 shufmod (conditional mechanism control)": "run only if H1 is supported: reward entering the modulator replaced by a random draw from the last 512 rewards"
+ },
+ "primary": {
+  "family": "5 paired two-sided t-tests on unit success, Holm over: C-B (H1), C-A, B-A, D-B, E-B",
+  "H1": "SUPPORTED iff C - B > 0 with Holm p < 0.05 (R4 E7 criterion). Equivalence: TOST +-5 pts (Holm over the 5 TOST p). Otherwise 'not supported' (and 'equivalent' if TOST holds, 'inconclusive' if neither).",
+  "pct_ceiling": "(arm - A) / (F - A) per arm, ratio of means with a unit bootstrap CI (10,000); also (C - B) / (F - B)."
+ },
+ "secondary": [
+  "R4 'adapts' for C, D, E: Delta vs A > 0 and Delta vs B >= 0",
+  "5-way outcome split (success / timeout / static collision / moving collision / fall, priority reached > collision > fall > timeout) for every arm and contrast, + deadlock timeouts (>= 5 s within 0.10 m)",
+  "learning curve: DiD (last 10 - first 10 episodes), C vs B, bootstrap CI",
+  "Wilcoxon, bootstrap CIs, MDE at 80% power",
+  "per-net table"
+ ],
+ "exploratory_labels": "G, BL, H, C-D, C-E, per-net breakdowns, GIF picks, ES validation details: exploratory.",
+ "files_sha256": {
+  "assets/snn_v2_dr3/snn_v2_dr3_seed0.pt": "99af5437a244e7c316f8966d0b9500ade6dd1724c7ee50741ba4c63ff59cca1b",
+  "assets/snn_v2_dr3/snn_v2_dr3_seed1.pt": "e8c688b4ffed5c3e448e6d4b4ee62c469dd61440bcfcbcf5e1240cffc96844e1",
+  "assets/snn_v2_dr3/snn_v2_dr3_seed2.pt": "0de72c1435216fbff036f5e559f0c153c1b18e1f1960dd69bec9a569d366eb69",
+  "data/e7/round900.npz": "c838ca3f63bcecac940892eafec517fe6b692ed4ad22403eded7c6d575bc5e9c",
+  "scripts/e7_meta_es.py": "f18545631ecbdd3b0482413d9595fe9c1a9ebebb6b53d8dfd6aa5b1478fa761f",
+  "scripts/e7_runner.py": "df2b2d05241a438155433aa08cf6cc9bdf6f7385070faf91b43cf12c3009ec6c",
+  "scripts/e7_analysis.py": "af1c573abcdac0e07b13ff07f56e45b7bd018a005b0e380667d96bebee7eab19",
+  "src/nmc/controllers/meta_plastic_v2.py": "52ad6a648797876d6c33ca56a90f7671a0b032d357a93a7f92775fd850ae2310",
+  "archive/E7_heldout_family/eval_arms.json": "e5d116139f730dc68b976ea12370d94fbd5f2ca0f61a1444c5e4800b43626a3a",
+  "archive/E7_heldout_family/mech_arms.json": "ce785af10796e1ab04aa66c922efb66f7cad4ac46318079be610c81d3045bf81",
+  "archive/E7_heldout_family/es/ho-steer_bias_dr3/config.json": "7ca048b06df20d79d432f7342d4eec44b31c0a4e3e59048a37d2b42b1bf0cfef"
+ },
+ "resources": "<= 4 workers, RSS <= 6 GB, MuJoCo 3.17.0, PC 2",
+ "es_state_at_writing": {
+  "last_completed_gen": 0
+ }
+}

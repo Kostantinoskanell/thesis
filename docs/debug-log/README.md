@@ -34,3 +34,4 @@ Naming convention: `YYYY-MM-DD_short-slug.md`.
 - [2026-12-03 — D-A2: accumulate-then-write θ = ½ threshold ping-pong (88–99 % of writes reverse; 3×/235× write traffic); strict `gt` does not fix it, θ = 1 hysteresis does (exploratory)](2026-12-03_da2-accumulator-tie-toggling.md)
 - [2026-12-03 — L-C2: agent session cut by an API usage limit mid-pipeline; nohup'd training finished alone; resume audit (row counts, seed ranges, hashes) — nothing rerun or overwritten](2026-12-03_lc2-session-cut-resume.md)
 - [2026-12-03 — L9b/L9c: paired Δ task failure computed on both-survived episodes only (L9b columns understated; verdicts unchanged)](2026-12-03_l9b-taskfail-both-survived.md)
+- [2026-12-03 — E7: pre-registered 'meta-rule > DR-frozen' passes against a hold-out-degraded control (−5.9 vs Frozen); shuffled-modulator control keeps the gain → reward-free perturbation, not learning](2026-12-03_e7-criterion-pass-degraded-control.md)

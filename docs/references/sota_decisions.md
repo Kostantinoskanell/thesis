@@ -1239,6 +1239,7 @@ thing" must have an entry saying why and when to revisit._
   **Fallback invoked: the nulls are not explained by headroom.** Restated (with R7): large offline headroom,
   little of it reachable by local TD-driven rules; candidates: credit assignment and dormant-unit plasticity
   loss. Post hoc relative to P1–P3 (estimators chosen 2026-12-03); exploratory beyond "the pooled slope is flat".
+* **E7 amendment 2026-12-03 (W2, D39).** Another headroom case: on held-out steer_bias the offline ceiling is +23.5 pts above Frozen, yet the meta-learned M10 rule recovers −11 % of it. Its +3.4 over the (negatively transferred) DR3 net is reward-independent. So a meta-learned local rule does not reach available headroom either.
 
 ## D26. D-A tier 2: accumulate-then-write arm + reference-offset sensitivity (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
 * **Context.** The D-A pilot shows that harsh 8-level devices break e-prop (−10). Demirag et al.
@@ -1542,3 +1543,15 @@ thing" must have an entry saying why and when to revisit._
 * **Fallback.** ZU3EG/KV260: shadow variant (75 % BRAM). Tight 7020: shift-add anchor (−32 DSP), 24-bit post₀
   (−16 DSP). Latency: 64-lane backprop (+48 DSP, 0.39 ms).
 * **Caveat.** No synthesis, co-simulation or board: II, Fmax and LUT/FF beyond the SR lane are unverified.
+
+## D39. E7 held-out family test of H1: steer_bias held out of P4's 4 DR families; DR3 control; M10 rule ported to SNN v2 and meta-trained by ES (PROPOSED — decided autonomously 2026-12-03 in W2 by track E7; lead re-checked the lock/timing, recomputed the contrasts from the raw CSV and viewed the GIFs; revisit)
+* **Context.** R1's headline hypothesis H1 (a meta-learned local rule adapts to an unseen shift family better than a domain-randomised frozen net) had never been tested. M11 nets were trained but not evaluated, and the old dropout/bias/range/drift faults are inside SNN v2's own training data, so none can be held out without retraining SNN v2.
+* **Choice.** Families = P4's DR shift families (steer_bias, cmd_latency, lidar_yaw, trap layouts). Held out: **steer_bias 0.7 rad/s** (largest ceiling gap +23.5; spinning, not standstill, so no deadlock confound; ThreshAdapt harmful → sharp test). DR3 = P4 recipe minus steer_bias (3 seeds, 2 own DAgger rounds). M10 rule (21 params) ported to SNN v2 (`src/nmc/controllers/meta_plastic_v2.py`), meta-trained by OpenAI-ES on the DR3 nets on training families only (pop 24, 80 generations). Pre-registered sha `9e73b3b4…` (16:40), θ frozen at 19:53, held-out evaluation started after that. 25,200 pre-registered held-out episodes plus controls; archived arms bit-identical.
+* **Outcome.** The pre-registered criterion is **met formally**: rule − DR3 **+3.4 [+2.1, +4.8]** (Holm p 6e-6, 3/3 nets). **H1 is not supported**, because:
+  * the reward-shuffled rule is equivalent (−0.2 [−1.3, +0.9]);
+  * the gain is present in episode 1, with no cross-episode learning;
+  * the rule is below Frozen (−2.5 [−4.1, −0.9]) and recovers −11 % of the ceiling;
+  * the comparison is against a degraded control, since held-out DR is **negative transfer** (DR3 − Frozen −5.9 [−7.5, −4.4], all of it static collisions; DR3 ≡ Frozen with no shift and on cmd_latency).
+
+  The ES turned the rule down (learning rates fell, the anchor rose, weights drift ~1 %), which makes it a reward-free perturbation. Exploratory: the rule on plain SNN v2 gives +3.6 vs Frozen (needs replication; probably the same reward-free effect). The moving-obstacle collision floor (~25 %) is the same in every arm, including the ceiling.
+* **Fallback / next.** Before any H1 claim: (a) a larger ES with a reward-shuffle penalty inside the fitness, or (b) θ meta-trained directly on SNN v2. Report H1 as "not supported under this protocol" in the thesis. Debug note: `docs/debug-log/2026-12-03_e7-criterion-pass-degraded-control.md`.

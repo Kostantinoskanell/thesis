@@ -1,0 +1,8 @@
+{
+ "Frozen vs P4": "100.0% identical rows (n=3600)",
+ "ThreshAdapt vs P4": "100.0% identical rows (n=3600)",
+ "ceil vs P4": "100.0% identical rows (n=3600)",
+ "DR4 vs P4 DR": "100.0% identical rows (n=3600)",
+ "Frozen vs BL": "len 3600 vs 0",
+ "gated vs S4": "100.0% identical rows (n=3600)"
+}

@@ -186,3 +186,14 @@ Newest entries at the bottom. Timestamps from `date`.
   * A 12-bit accumulate-then-write buffer rescues 16-level devices; 8-level devices stay weak.
   * Write ping-pong at the ½-step threshold is a real hardware cost. θ = 1 hysteresis is the next arm.
   * The tier-1 pulse-count erratum is applied.
+
+### 2026-12-03 23:05 — E7 (H1) verified + committed
+* **Locks.** Prereg `9e73b3b4…` written at 16:40. θ frozen at 19:53. The held-out evaluation started after 19:53.
+* **Recomputed from raw CSV (120 units):**
+  * rule − DR3 +3.4 [2.0, 4.8];
+  * DR3 − Frozen −5.9 [−7.4, −4.3];
+  * rule − Frozen −2.5 [−4.1, −0.9];
+  * shuffled − rule −0.2 [−1.3, 0.9].
+  These match the agent's report.
+* **GIF viewed** (all-fail strip). Every non-ceiling arm drifts right and clips the bottom-right obstacles at 23–27 s. The ceiling bends left early and reaches the goal at 30 s.
+* **Reading.** The criterion is met only formally. **H1 is not supported**: the effect is reward-independent and measured against a degraded DR3 control. New D39, D25 amendment, M10/M11 rows. data/e7 and assets/snn_v2_dr3 are not committed (rules).
