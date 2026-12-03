@@ -1,5 +1,7 @@
 # D-A — Device-aware plasticity: e-prop on memristive synapses
 
+> **Audit caveat 2026-12-03 (W2, `../AU_experiment_audit/`).** Noiseless (linear, no c2c/d2d) device arms are deterministic per programmed net, so their effective sample size is **3 nets, not 120 units** — CIs/p-values in those rows are too narrow (e.g. Frozen dev L8 31.3 % comes from net 2 alone). The realistic noisy-device arms are unaffected. Programming error also breaks frozen-net standstill deadlocks (timeouts), which inflates Frozen-dev rows. Re-analysis with net as the unit pending (W2).
+
 **Date:** 2026-11-26 (model, pilot) · 2026-11-28 (powered grid tier 1, W1, PC 2) · **Part of:** R4
 (`archive/R4_experiment_design/README.md`, row D-A) · **Motivation:** R5
 (`archive/R5_prodromakis_link/README.md`) · **Status:** model, verification, pilot and **powered

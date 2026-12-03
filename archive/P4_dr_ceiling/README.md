@@ -1,5 +1,7 @@
 # P4 — R4 phase 1 closed: DR-frozen and offline-retrain-ceiling arms (Track B)
 
+> **Audit caveat 2026-12-03 (W2, `../AU_experiment_audit/`).** (1) E1 "adapts"/"% of ceiling" for ThreshAdapt is mostly timeouts → outcomes; frozen trap timeouts are standstill deadlocks (see P3 caveat) — an escape/noise baseline is missing. (2) The 5 sliding-door layouts respond to no arm, incl. the trap ceiling (door disc side-swipes the robot), so they add noise to E1 and to the ceiling fraction. (3) ~90 % of no-shift failures are moving-obstacle collisions in every arm (avoidable in counterfactual replays), a floor that dilutes all contrasts. Numbers unchanged.
+
 **Date:** 2026-11-27 · **Part of:** R4 phase 1 (`../R4_experiment_design/README.md` §4–§6) ·
 **Builds on:** `../P3_adaptation/` (phase-1 units, hash-locked η), `../P2_snn_v2/` (SNN v2),
 `../T2_student_v2/` (recipe), `../R4_shifts/` (shifts, E1 layouts) · **Machine:** PC 2 (Linux,

@@ -1463,6 +1463,11 @@ thing" must have an entry saying why and when to revisit._
   steer_bias (harmful) or lidar_yaw (null). DR-frozen is a weak control (≤ +1.4 under E2/E3). E1 deficit is
   mostly OOD (trap ceiling +50), and ThreshAdapt's E1 gain is not reproduced by DR exposure (+8.3).
 
+* **Audit amendment 2026-12-03 (W2, `archive/AU_experiment_audit/`; lead recomputed the decomposition).** E1:
+  ThreshAdapt − Frozen = +18.6 success, −22.8 timeouts, +4.5 collisions (PC-2 rows). Frozen trap timeouts are
+  mostly standstill deadlocks (replays). So "adapts on E1" means "breaks deadlocks"; an escape/noise baseline is
+  required before calling it adaptation (W2 baseline track). The 5 sliding-door layouts are inert for every arm
+  and inflate noise in the E1 ceiling fraction. cmd_latency verdict unaffected by this caveat.
 ## D33. L-C execution fix and reading of the full-stack result (decided autonomously 2026-12-03 in W2; revisit)
 * **Context.** The pre-registered L-C runner (`scripts/lc_run.py`, hash-locked) leaked ~18 MB per episode
   (closure reference cycle `bot → bot.step → bot` keeps each MuJoCo model alive until the cyclic GC runs);

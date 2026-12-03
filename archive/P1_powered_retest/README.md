@@ -1,5 +1,7 @@
 # P1 — Powered paired re-test of online plasticity (sensor dropout 0.20)
 
+> **Audit caveat 2026-12-03 (W2, `../AU_experiment_audit/`).** 7.0 of e-prop's +10.2-pt dropout gain (PC-2 re-run, D-A grid_t1) comes from fewer timeouts; frozen-net timeouts are largely standstill deadlocks that any slow drift can break (device programming error alone lifts a frozen 8-level net from 17.5 to 31 %). The TD-shuffle control (+0.2) still argues the gain needs the TD credit signal, but an escape/noise baseline has not been run. Numbers unchanged.
+
 **Date:** 2026-11-18 → 2026-11-25 · **Part of:** R1 review, Phase A · **Status:** core result done;
 mechanism controls done (TD-shuffle, per-episode reset, no-fault); sensor bias 3.0 done (**no e-prop gain**)
 

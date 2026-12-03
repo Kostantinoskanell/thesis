@@ -1,5 +1,7 @@
 # P3 — R4 phase 1: first adaptation experiments on the frozen SNN v2 navigator
 
+> **Audit caveat 2026-12-03 (W2, `../AU_experiment_audit/`).** ThreshAdapt's E1 trap-map gain (+18.6 pts success on the PC-2 re-run) is almost entirely timeouts turned into outcomes (timeouts −22.8 pts, collisions +4.5). Replays show the frozen net's trap timeouts are mostly a **standstill deadlock** (brakes at the trap mouth for 40–57 s, identical input every step); anything that drifts can break it. No "escape when stuck" / small-noise baseline was run, so the trap result shows ThreshAdapt breaks deadlocks, not that it learns the map. The 5 sliding-door layouts respond to no arm (incl. the ceiling). Numbers unchanged; interpretation pending the baseline track (W2).
+
 **Date:** 2026-11-26 → 27 · **Part of:** R4 phase 1 (`../R4_experiment_design/README.md`) ·
 **Builds on:** `../P2_snn_v2/` (SNN v2, ported controllers, runner), `../R4_shifts/` (E1 layouts,
 E2 / E3 shifts), `../P1_powered_retest/` (protocol, statistics) · **Status:** η calibration,
