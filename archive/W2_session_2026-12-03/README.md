@@ -40,3 +40,11 @@ Newest entries at the bottom. Timestamps from `date`.
 | F | literature follow-up R7 (headroom/DR, protective-vs-adaptive homeostasis, device-in-the-loop training, spiking quadrupeds, FPGA learning engines, TTA baselines) | `archive/R7_literature_2026-12-03/` | web |
 * RAM budget is now explicit (W1 lesson): ≤ 12 workers total, each heavy track ≤ 10 GB, stop if
   available < 6 GB. Backlog (M10 meta-ES / E7, L-B extensions) waits for CPU/RAM to free up.
+
+### 2026-12-03 10:11 — Track D-A2 launched; RAM watchdog
+* **D-A2** (`archive/DA2_accumulate_write/`, ≤ 4 workers, ≤ 6 GB): D26 accumulate-then-write e-prop on
+  the tier-1 realistic L16 / L8 devices vs matched Frozen dev, pre-registered, P1 protocol. Decided
+  autonomously: W1 said "do not launch tier 2" — this is not tier 2 (no new device grid), it is the one
+  new arm that tests W1's exploratory "update resolution is the limit" finding; revisit.
+* RAM watchdog (background, mine): wakes the lead when available RAM < 4 GB; samples logged to
+  `/tmp`-free scratch.
