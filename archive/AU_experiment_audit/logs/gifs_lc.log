@@ -1,0 +1,10 @@
+lc_dyncoll_all_arms_net1_seed15057 a_kin {'reached': 0, 'collision': 1, 'kind': 'dynamic', 'fell': 0, 'timeout': 0, 'decisions': 119} MATCH
+lc_dyncoll_all_arms_net1_seed15057 b_teacher {'reached': 0, 'collision': 1, 'kind': 'dynamic', 'fell': 0, 'timeout': 0, 'decisions': 178} MATCH
+lc_dyncoll_all_arms_net1_seed15057 c_snn {'reached': 0, 'collision': 1, 'kind': 'dynamic', 'fell': 0, 'timeout': 0, 'decisions': 203} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/LC_full_stack/lc_dyncoll_all_arms_net1_seed15057.gif 127 KB
+lc_snn_fall_net0_seed14101 b_teacher {'reached': 1, 'collision': 0, 'kind': '', 'fell': 0, 'timeout': 0, 'decisions': 277} MATCH
+lc_snn_fall_net0_seed14101 c_snn {'reached': 0, 'collision': 0, 'kind': '', 'fell': 1, 'timeout': 0, 'decisions': 56} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/LC_full_stack/lc_snn_fall_net0_seed14101.gif 155 KB
+lc2_dyncoll_net0_seed86032 b_teacher {'reached': 1, 'collision': 0, 'kind': '', 'fell': 0, 'timeout': 0, 'decisions': 377} MATCH
+lc2_dyncoll_net0_seed86032 e_lc2 {'reached': 0, 'collision': 1, 'kind': 'dynamic', 'fell': 0, 'timeout': 0, 'decisions': 110} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/LC2_closed_loop_dagger/lc2_dyncoll_net0_seed86032.gif 256 KB

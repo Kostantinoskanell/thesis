@@ -1,0 +1,53 @@
+{
+ "Frozen SNN": {
+  "replayed": {
+   "reached": 0,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 1501
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 1501
+  },
+  "match": true
+ },
+ "Frozen dev L8 SNN": {
+  "replayed": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 523
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 523
+  },
+  "match": true
+ },
+ "e-prop dev L8 SNN": {
+  "replayed": {
+   "reached": 0,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 1,
+   "steps": 342
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 1,
+   "steps": 342
+  },
+  "match": true
+ }
+}

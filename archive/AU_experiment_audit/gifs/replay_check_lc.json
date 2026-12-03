@@ -1,0 +1,135 @@
+{
+ "LC_full_stack/lc_dyncoll_all_arms_net1_seed15057/a_kin": {
+  "replayed": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 119
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 119
+  },
+  "match": true
+ },
+ "LC_full_stack/lc_dyncoll_all_arms_net1_seed15057/b_teacher": {
+  "replayed": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 178
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 178
+  },
+  "match": true
+ },
+ "LC_full_stack/lc_dyncoll_all_arms_net1_seed15057/c_snn": {
+  "replayed": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 203
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 203
+  },
+  "match": true
+ },
+ "LC_full_stack/lc_snn_fall_net0_seed14101/b_teacher": {
+  "replayed": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 277
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 277
+  },
+  "match": true
+ },
+ "LC_full_stack/lc_snn_fall_net0_seed14101/c_snn": {
+  "replayed": {
+   "reached": 0,
+   "collision": 0,
+   "kind": "",
+   "fell": 1,
+   "timeout": 0,
+   "decisions": 56
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 0,
+   "kind": "",
+   "fell": 1,
+   "timeout": 0,
+   "decisions": 56
+  },
+  "match": true
+ },
+ "LC2_closed_loop_dagger/lc2_dyncoll_net0_seed86032/b_teacher": {
+  "replayed": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 377
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 377
+  },
+  "match": true
+ },
+ "LC2_closed_loop_dagger/lc2_dyncoll_net0_seed86032/e_lc2": {
+  "replayed": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 110
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "timeout": 0,
+   "decisions": 110
+  },
+  "match": true
+ }
+}

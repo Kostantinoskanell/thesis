@@ -1,0 +1,4 @@
+steer_bias_pc2_net1_seed8005_ep0 Frozen SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 652} MATCH
+steer_bias_pc2_net1_seed8005_ep0 ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 276} MATCH
+steer_bias_pc2_net1_seed8005_ep0 ThreshAdapt gated SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 578} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/P3_adaptation/steer_bias_pc2_net1_seed8005_ep0.gif 283 KB, 83 frames
