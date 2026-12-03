@@ -1,0 +1,20 @@
+{
+ "e1": {
+  "compared": 60,
+  "identical": 60,
+  "mismatches": [],
+  "reference": "archive/P4_dr_ceiling/ref_pc2/e1/episodes_e1.csv"
+ },
+ "cmd_latency": {
+  "compared": 60,
+  "identical": 60,
+  "mismatches": [],
+  "reference": "archive/P4_dr_ceiling/ref_pc2/cmd_latency/episodes_cmd_latency.csv"
+ },
+ "drop": {
+  "compared": 60,
+  "identical": 60,
+  "mismatches": [],
+  "reference": "archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv"
+ }
+}

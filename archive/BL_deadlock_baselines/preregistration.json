@@ -1,0 +1,40 @@
+{
+ "id": "BL_deadlock_baselines",
+ "written": "2026-12-03T15:57:01+0200",
+ "status": "written BEFORE any evaluation episode of a new arm and BEFORE reading any screening result (screening was running, log not inspected beyond progress lines). Only repro re-runs of existing arms (Frozen SNNv2, ThreshAdapt SNNv2, Frozen SNN, e-prop SNN; 3 units) had been run, all 180 rows bit-identical to the archived PC-2 rows.",
+ "question": "Are the largest plasticity gains (ThreshAdapt on E1: +18.6 pts; e-prop on P1 sensor dropout 0.20: +10.2 pts) matched by trivial non-learning deadlock breakers added to the frozen net?",
+ "arms": {
+  "escape": "Frozen + escape reflex (scripts/bl_runner.py DeadlockBreaker mode 'escape'): odometry from obs goal_vec only; if displacement over the last k s < eps_m (and >= k s since episode start / last escape), execute a turn (random left/right, breaker-own RNG seeded (net, seed, 0xB1)) for turn_s, then forward for fwd_s, then return control. The wrapped net keeps receiving every observation.",
+  "noise": "Frozen + epsilon-greedy action noise (uniform over the 4 actions with probability eps; breaker-own RNG).",
+  "TA+escape": "ThreshAdapt SNNv2 (eta_choice.json parameters, eta 2^-10) + the same escape reflex; E1 only (secondary)."
+ },
+ "parameter_selection": {
+  "screening_units": "SNN v2: the 12 P3 screening trap layouts (p3_runner.SCREEN_TRAP; none is an E1 layout) with FRESH unit seeds 47000-47011 (env seeds 4,700,000-4,701,129); old P1 nets: 3 nets x fresh seeds 47100-47101, sensor dropout 0.20 (env seeds 4,710,000-4,710,129). Disjoint from every seed range listed in the AU audit (E1 3.1M+, E2/E3 800k+, S4b 920k+, E6 950k+, E5 960k+, L-C 14000-16999, L-C2 86000-88999, D-A/P1 700k+, screening 5M+/6M+, R4 60000-60029, T2 20000-2xxxx/30000-30149, P2 990000+, P4 collection 9M+). 30 episodes per unit, Frozen bases only.",
+  "grid_escape": "k_s in {1, 2, 4} x fwd_s in {0, 0.5}; eps_m = 0.10 m, turn_s = 1.0 s, random turn direction (6 configs)",
+  "grid_noise": "eps in {0.03, 0.1, 0.3} (3 configs)",
+  "rule": "For each family (escape, noise) choose the config maximising the average of [mean unit success on screen_trap, mean unit success on screen_drop] (equal weight). Ties (within 0.5 pts): the smaller intervention (larger k_s, then fwd_s 0; smaller eps). ONE config per family is used for every evaluation experiment (both net families, all shifts). Written mechanically by scripts/bl_choose.py to choice.json (+ sha256) before any evaluation episode."
+ },
+ "evaluation_units": {
+  "e1": "P4 ref_pc2/e1: 20 E1 layouts x 3 nets, unit seeds 31000-31019, 30 episodes (60 units); paired with ref_pc2 Frozen SNNv2 / ThreshAdapt SNNv2 rows",
+  "drop": "D-A grid_t1 units: old P1 nets 0-2 x seeds 7000-7039, sensor dropout 0.20 (beams 8-13 from t = 0.5 s), 30 episodes (120 units); paired with grid_t1 'Frozen SNN' / 'e-prop SNN' rows",
+  "cmd_latency, steer_bias": "P4 ref_pc2 units, 3 nets x seeds 8000-8039 (120 units), R4_CHOSEN severity, onset 3 s",
+  "none": "P4 ref_pc2/none units, 3 nets x seeds 8000-8019 (60 units)"
+ },
+ "unit_and_tests": "Unit = (net, seed) [E1: (net, layout)]; unit success = mean of 'reached' over its 30 episodes. Paired t-test (two-sided) + Wilcoxon signed-rank, bootstrap 95% CI of the mean paired difference (10,000 resamples of units, seed 0), TOST with bounds +-5 pts (two one-sided paired t-tests), MDE at 80% power.",
+ "primary": {
+  "family": "8 paired contrasts, Holm over the 8 two-sided p-values: E1: escape - Frozen, noise - Frozen, ThreshAdapt - escape, ThreshAdapt - noise; drop: escape - Frozen SNN, noise - Frozen SNN, e-prop - escape, e-prop - noise.",
+  "equivalence": "TOST +-5 pts on the 4 plastic-minus-breaker contrasts, Holm over those 4 TOST p-values.",
+  "verdict_per_plastic_vs_breaker": "'equivalent' if TOST Holm p < 0.05 (the plastic gain is equivalent within +-5 pts to a trivial deadlock breaker); 'plastic better' if Holm p < 0.05 and diff > 0 (and not equivalent); 'breaker better' if Holm p < 0.05 and diff < 0; otherwise 'inconclusive'. Both a significant difference and equivalence can hold (small but non-zero difference) and are then reported as such.",
+  "breaker_gain": "a breaker 'breaks deadlocks usefully' if breaker - Frozen > 0 with Holm p < 0.05. Descriptive: fraction of the plastic gain matched = (breaker - Frozen) / (plastic - Frozen), bootstrap CI over units."
+ },
+ "secondary": {
+  "S1": "E1: TA+escape - escape (does ThreshAdapt add anything once deadlocks are broken?) and TA+escape - ThreshAdapt; paired t + TOST +-5; Holm within S1 (2 tests).",
+  "S2": "Every contrast decomposed into 5 mutually exclusive outcomes with priority reached > collision(static | dynamic) > fall > timeout: delta of success, timeout, static collision, moving collision, fall (pts) with bootstrap CIs.",
+  "S3": "Deadlock relabel: a timeout episode containing >= 5 s in which the robot stays within 0.10 m of one point (from obs odometry) = 'deadlock timeout', other timeouts = 'wandering timeout'. Needs the per-episode stillness column, so the reference arms (Frozen SNNv2 + ThreshAdapt SNNv2 on E1; Frozen SNN + e-prop SNN on drop; Frozen SNNv2 on cmd_latency/steer_bias/none if time permits) are re-run with the BL runner (default path), which also checks bit-identity of every re-run row against the archive (mismatches reported). Also descriptive: 'any >= 5 s standstill' rate per arm.",
+  "S4": "cmd_latency, steer_bias, none: escape - Frozen, noise - Frozen, ThreshAdapt - escape, ThreshAdapt - noise (12 tests, Holm within S4; TOST +-5 on all). Predictions: steer_bias turns 'brake' into a 0.7 rad/s spin, so frozen standstill deadlocks cannot occur and escape - Frozen should be ~0 (TOST); none: breakers ~ Frozen.",
+  "S5": "Sensitivity: E1 primary contrasts and S1 re-computed excluding the 5 sliding-door layouts (86, 93, 90, 37, 88), i.e. 45 units.",
+  "S6": "Learning-curve check: per-arm slope of success over episodes 0-29 (unit-level OLS slope, mean over units with bootstrap CI) and DiD of first 5 vs last 5 episodes, plastic vs breaker. A non-learning breaker should show no slope; a learning arm should."
+ },
+ "exploratory_labels": "Everything else (per-layout tables, per-net breakdowns, GIF picks, the 5-way recomputation of other archives, the D-A n = 3 re-analysis) is exploratory/analysis-only.",
+ "resources": "<= 5 workers, RSS <= 6 GB, MuJoCo 3.17.0, PC 2"
+}

@@ -1,0 +1,10 @@
+e1: 60 units x 2 arms, 0 done, 2 to run
+cmd_latency: 120 units x 2 arms, 0 done, 2 to run
+drop: 120 units x 2 arms, 0 done, 2 to run
+  [1/6] e1 | Frozen SNNv2 net1 seed31000: 0.23 (0.4 min) elapsed 0.4 min, eta 2 min
+  [2/6] cmd_latency | Frozen SNNv2 net0 seed8000: 0.43 (0.4 min) elapsed 0.4 min, eta 1 min
+  [3/6] cmd_latency | ThreshAdapt SNNv2 net0 seed8000: 0.53 (0.5 min) elapsed 0.5 min, eta 0 min
+  [4/6] e1 | ThreshAdapt SNNv2 net1 seed31000: 0.97 (0.6 min) elapsed 0.6 min, eta 0 min
+  [5/6] drop | Frozen SNN net0 seed7000: 0.10 (1.1 min) elapsed 1.1 min, eta 0 min
+  [6/6] drop | e-prop SNN net0 seed7000: 0.20 (2.0 min) elapsed 2.4 min, eta 0 min
+done in 2.4 min

@@ -1,0 +1,32 @@
+{
+ "e1": {
+  "compared": 3600,
+  "identical": 3600,
+  "mismatches": [],
+  "reference": "archive/P4_dr_ceiling/ref_pc2/e1/episodes_e1.csv"
+ },
+ "drop": {
+  "compared": 7200,
+  "identical": 7200,
+  "mismatches": [],
+  "reference": "archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv"
+ },
+ "none": {
+  "compared": 1800,
+  "identical": 1800,
+  "mismatches": [],
+  "reference": "archive/P4_dr_ceiling/ref_pc2/none/episodes_none.csv"
+ },
+ "cmd_latency": {
+  "compared": 3600,
+  "identical": 3600,
+  "mismatches": [],
+  "reference": "archive/P4_dr_ceiling/ref_pc2/cmd_latency/episodes_cmd_latency.csv"
+ },
+ "steer_bias": {
+  "compared": 3600,
+  "identical": 3600,
+  "mismatches": [],
+  "reference": "archive/P4_dr_ceiling/ref_pc2/steer_bias/episodes_steer_bias.csv"
+ }
+}

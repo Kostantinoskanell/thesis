@@ -1,0 +1,29 @@
+{
+ "exp": "cmd_latency",
+ "arms": {
+  "Frozen SNNv2+escape": {
+   "base": "Frozen SNNv2",
+   "breaker": {
+    "mode": "escape",
+    "k_s": 2,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  },
+  "Frozen SNNv2+noise": {
+   "base": "Frozen SNNv2",
+   "breaker": {
+    "mode": "noise",
+    "eps": 0.1
+   }
+  }
+ },
+ "eps": 30,
+ "mujoco": "3.17.0",
+ "python": "3.11.17",
+ "started": "2026-12-03T16:27:16+0200",
+ "n_units": 120,
+ "units_subset": []
+}

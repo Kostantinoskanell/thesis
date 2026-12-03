@@ -1,0 +1,458 @@
+[
+ {
+  "gif": "e1_U116_net0_seed31004_ep0",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 1501
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "1501"
+  },
+  "match": true
+ },
+ {
+  "gif": "e1_U116_net0_seed31004_ep0",
+  "arm": "Frozen SNNv2+escape",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 660
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "660"
+  },
+  "match": true
+ },
+ {
+  "gif": "e1_U116_net0_seed31004_ep0",
+  "arm": "Frozen SNNv2+noise",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 421
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "421"
+  },
+  "match": true
+ },
+ {
+  "gif": "e1_U116_net0_seed31004_ep0",
+  "arm": "ThreshAdapt SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 967
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "967"
+  },
+  "match": true
+ },
+ {
+  "gif": "e1_endgap121_net0_seed31006_ep0",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 1501
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "1501"
+  },
+  "match": true
+ },
+ {
+  "gif": "e1_endgap121_net0_seed31006_ep0",
+  "arm": "Frozen SNNv2+escape",
+  "replay": {
+   "reached": 0,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 1501
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "1501"
+  },
+  "match": true
+ },
+ {
+  "gif": "e1_endgap121_net0_seed31006_ep0",
+  "arm": "Frozen SNNv2+noise",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 911
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "911"
+  },
+  "match": true
+ },
+ {
+  "gif": "e1_endgap121_net0_seed31006_ep0",
+  "arm": "ThreshAdapt SNNv2",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 1166
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "1166"
+  },
+  "match": true
+ },
+ {
+  "gif": "drop_net2_seed7013_ep0",
+  "arm": "Frozen SNN",
+  "replay": {
+   "reached": 0,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 1501
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "1501"
+  },
+  "match": true
+ },
+ {
+  "gif": "drop_net2_seed7013_ep0",
+  "arm": "Frozen SNN+escape",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 275
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "275"
+  },
+  "match": true
+ },
+ {
+  "gif": "drop_net2_seed7013_ep0",
+  "arm": "Frozen SNN+noise",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 1337
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "1337"
+  },
+  "match": true
+ },
+ {
+  "gif": "drop_net2_seed7013_ep0",
+  "arm": "e-prop SNN",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 567
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "567"
+  },
+  "match": true
+ },
+ {
+  "gif": "cmd_latency_net0_seed8005_ep0",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 868
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "dynamic",
+   "fell": "0",
+   "steps": "868"
+  },
+  "match": true
+ },
+ {
+  "gif": "cmd_latency_net0_seed8005_ep0",
+  "arm": "Frozen SNNv2+escape",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 868
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "dynamic",
+   "fell": "0",
+   "steps": "868"
+  },
+  "match": true
+ },
+ {
+  "gif": "cmd_latency_net0_seed8005_ep0",
+  "arm": "Frozen SNNv2+noise",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 612
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "612"
+  },
+  "match": true
+ },
+ {
+  "gif": "cmd_latency_net0_seed8005_ep0",
+  "arm": "ThreshAdapt SNNv2",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 323
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "323"
+  },
+  "match": true
+ },
+ {
+  "gif": "steer_bias_net1_seed8000_ep3",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 581
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "581"
+  },
+  "match": true
+ },
+ {
+  "gif": "steer_bias_net1_seed8000_ep3",
+  "arm": "Frozen SNNv2+escape",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 581
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "581"
+  },
+  "match": true
+ },
+ {
+  "gif": "steer_bias_net1_seed8000_ep3",
+  "arm": "Frozen SNNv2+noise",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 240
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "dynamic",
+   "fell": "0",
+   "steps": "240"
+  },
+  "match": true
+ },
+ {
+  "gif": "steer_bias_net1_seed8000_ep3",
+  "arm": "ThreshAdapt SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 297
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "297"
+  },
+  "match": true
+ },
+ {
+  "gif": "none_net0_seed8000_ep1",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 346
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "346"
+  },
+  "match": true
+ },
+ {
+  "gif": "none_net0_seed8000_ep1",
+  "arm": "Frozen SNNv2+escape",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 346
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "346"
+  },
+  "match": true
+ },
+ {
+  "gif": "none_net0_seed8000_ep1",
+  "arm": "Frozen SNNv2+noise",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 250
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "dynamic",
+   "fell": "0",
+   "steps": "250"
+  },
+  "match": true
+ },
+ {
+  "gif": "none_net0_seed8000_ep1",
+  "arm": "ThreshAdapt SNNv2",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 355
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "355"
+  },
+  "match": true
+ }
+]

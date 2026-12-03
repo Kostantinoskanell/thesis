@@ -1,0 +1,14 @@
+{
+ "exp": "steer_bias",
+ "arms": {
+  "Frozen SNNv2": {
+   "base": "Frozen SNNv2"
+  }
+ },
+ "eps": 30,
+ "mujoco": "3.17.0",
+ "python": "3.11.17",
+ "started": "2026-12-03T18:41:26+0200",
+ "n_units": 120,
+ "units_subset": []
+}

@@ -1,0 +1,58 @@
+{
+ "*v2": {
+  "Frozen SNNv2+escape": {
+   "base": "Frozen SNNv2",
+   "breaker": {
+    "mode": "escape",
+    "k_s": 2,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  },
+  "Frozen SNNv2+noise": {
+   "base": "Frozen SNNv2",
+   "breaker": {
+    "mode": "noise",
+    "eps": 0.1
+   }
+  }
+ },
+ "*p1": {
+  "Frozen SNN+escape": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "escape",
+    "k_s": 2,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  },
+  "Frozen SNN+noise": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "noise",
+    "eps": 0.1
+   }
+  }
+ },
+ "e1": {
+  "ThreshAdapt SNNv2+escape": {
+   "base": "ThreshAdapt SNNv2",
+   "params": {
+    "eta": 0.0009765625
+   },
+   "breaker": {
+    "mode": "escape",
+    "k_s": 2,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  }
+ }
+}

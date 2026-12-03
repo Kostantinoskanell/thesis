@@ -1,0 +1,3 @@
+{"*v2": {"Frozen SNNv2": {"base": "Frozen SNNv2"},
+         "ThreshAdapt SNNv2": {"base": "ThreshAdapt SNNv2", "params": {"eta": 0.0009765625}}},
+ "*p1": {"Frozen SNN": {"base": "Frozen SNN"}, "e-prop SNN": {"base": "e-prop SNN"}}}

@@ -1,0 +1,30 @@
+{
+ "exp": "drop",
+ "arms": {
+  "Frozen SNN": {
+   "base": "Frozen SNN"
+  },
+  "e-prop SNN": {
+   "base": "e-prop SNN"
+  }
+ },
+ "eps": 30,
+ "mujoco": "3.17.0",
+ "python": "3.11.17",
+ "started": "2026-12-03T15:53:07+0200",
+ "n_units": 120,
+ "units_subset": [
+  [
+   0,
+   7000
+  ],
+  [
+   0,
+   8000
+  ],
+  [
+   1,
+   31000
+  ]
+ ]
+}

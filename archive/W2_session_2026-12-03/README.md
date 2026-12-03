@@ -158,3 +158,14 @@ Newest entries at the bottom. Timestamps from `date`.
   16 levels (tier-1 per-update rounding: 24 %); its gain is NOT deadlock escape (timeouts +2.0; static collisions
   −10.1, falls −3.5; consistent on all 3 nets). Pre-registered write rule had a tie-toggling flaw → strict variant as
   a separately locked amendment. Tier-1 pulse-count erratum (~16× too high) pending.
+
+### 2026-12-03 21:55 — BL verified + committed
+* **Locks.** Prereg sha `d295e9cc…` (15:57) and choice `e17ea4fe…` (16:27) match. The screening run was launched ~80 s before the prereg, but its results came later (16:10). Noted in the BL README.
+* **Recomputed from raw CSVs (60 units):** E1 escape − Frozen +11.5 [6.3, 17.4]; ThreshAdapt − escape +7.1 [−1.3, 15.1]; ThreshAdapt+escape − escape +14.3 [7.6, 21.7]. These match the agent's report. Reference re-runs: 19,800/19,800 rows identical.
+* **GIFs viewed** (U116, dropout; strips). In U116 Frozen brakes with the stillness counter at 54 s, escape goes round the U, and noise/ThreshAdapt hit the back wall. In dropout, the escape arm's 3rd random turn hits an obstacle while e-prop reaches the goal.
+* **Reading.**
+  * The P1 e-prop dropout gain survives the deadlock control.
+  * E1 ThreshAdapt is about 60 % deadlock escape, but still adds +14 on top of an escape reflex.
+  * The cmd_latency "adapts" result is matched by ε-noise (secondary).
+  * D-A noiseless-arm claims weaken at n = 3.
+* **Amendments applied:** D32, D30, P1 README, DA README, ROADMAP row.
