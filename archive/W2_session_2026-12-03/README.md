@@ -91,3 +91,14 @@ Newest entries at the bottom. Timestamps from `date`.
 * ~12:00–14:40 the account's 5-hour API usage limit stopped L9c, D-A2 and L-C2 mid-work (their saved state
   kept). D-A2's evaluation processes kept running; L9c/L-C2 had no processes left. All three resumed at
   14:42. Lesson: 7 concurrent agents exhaust the 5-hour limit in ~3 h → from now on ≤ 3–4 agents at once.
+
+### 2026-12-03 15:18 — L-C2 verified + committed (a3e9cfd); S5 launched
+* **L-C2** (pre-registered, sha OK; I re-counted 12 000 unique episodes, seeds 86000–88999, 120 units/arm, and
+  recomputed success: teacher 81.4 / original 74.9 / L-C2 76.4 / L-C2 int8 75.8). **Negative**: closed-loop
+  DAgger on navigator command streams gives +1.5 [+0.1, +3.0] vs original (Holm p 0.087), still −5.0 vs teacher.
+  Yaw tracking −17 %, falls halved, moving-obstacle collisions unchanged. Exploratory: the gap looks like slower
+  forward speed (longer exposure), not late turns → D33 amended, next lever = speed tracking with a speed-matched
+  teacher control. Figure checked by eye.
+* **S5 launched** (`archive/S5_integral_threshold/`, ≤ 6 workers, ≤ 8 GB): R7's D34 — task-signed integral
+  threshold term driven by the D30 steering-asymmetry signal; fresh screening + evaluation units (motivated post
+  hoc after E5/E6), pre-registered. Agents running: L9c, D-A2, S5 (3, per the usage-limit lesson).
