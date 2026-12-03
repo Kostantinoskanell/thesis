@@ -81,3 +81,13 @@ Newest entries at the bottom. Timestamps from `date`.
   1.18 ms worst case per 40 ms decision. **C-sim only** — no synthesis/board. Exploratory: at P3's η the
   e-prop update is below one int8 LSB → ThreshAdapt is the plasticity worth the silicon. Found a dead
   anchor in F1's SR mode (no archived result affected; note added to F1). D38, ROADMAP F2 row.
+
+### 2026-12-03 14:42 — HR verified + committed (cf5dac5); usage-limit pause; agents resumed
+* **HR**: I re-ran `scripts/hr_headroom.py` → identical `pooled_models.json`. Verdict: **the plasticity
+  nulls are not a headroom effect** (split-half-corrected slopes flat, e-prop +0.00 [−0.05, +0.05]); P4's
+  ceilings leave +7–50 pts that local rules mostly cannot reach (e-prop 0–9 %, ThreshAdapt 37–50 % on
+  E1/latency); 41 % of SNN v2's layer-2 units are dormant on clean data. D25 outcome 2, ROADMAP HR row.
+  Caveat kept: e-prop/R-STDP reachability divides a PC-1 Δ by a PC-2 gap; post hoc.
+* ~12:00–14:40 the account's 5-hour API usage limit stopped L9c, D-A2 and L-C2 mid-work (their saved state
+  kept). D-A2's evaluation processes kept running; L9c/L-C2 had no processes left. All three resumed at
+  14:42. Lesson: 7 concurrent agents exhaust the 5-hour limit in ~3 h → from now on ≤ 3–4 agents at once.
