@@ -140,3 +140,9 @@ Newest entries at the bottom. Timestamps from `date`.
   own pooled rates, 77.9 − 7.9 = −70.0); no verdict changes. PPO replay-divergence note on L9/L9b (training noisier;
   evaluated policies stand). D31 amendment, ROADMAP L9c row.
 * Per-episode JSON (47 MB) stored gzipped (15 MB archive); contents verified identical.
+
+### 2026-12-03 19:42 — Second usage-limit pause (~17:40–19:40); agents resumed
+* All four agents (D-A2, S5, BL, E7) were stopped by the 5-hour API limit; their compute jobs kept running
+  (BL eval, D-A2 eval, E7 meta-ES), S5's evaluation had finished. Resumed at 19:42 with instructions to wait on
+  one blocking check instead of polling (polling re-reads each agent's long context and burns the quota).
+* No new results lost; nothing to verify yet.
