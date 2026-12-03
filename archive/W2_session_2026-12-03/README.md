@@ -146,3 +146,15 @@ Newest entries at the bottom. Timestamps from `date`.
   (BL eval, D-A2 eval, E7 meta-ES), S5's evaluation had finished. Resumed at 19:42 with instructions to wait on
   one blocking check instead of polling (polling re-reads each agent's long context and burns the quota).
 * No new results lost; nothing to verify yet.
+
+### 2026-12-03 19:46 — S5 verified + committed; D-A2 interim
+* **S5** (D34, pre-registered sha d1ca8d9a…, locked 15:25; clamp choice locked 15:44; first evaluation row 15:45).
+  I recomputed from the raw CSVs (120 units each): steer_bias Integral **+12.9 [+10.8, +14.9]**, gated −0.0,
+  ThreshAdapt −26.4, sign-shuffled −1.4; cmd_latency Integral **−3.1 [−4.6, −1.7]**, ThreshAdapt +3.1. Looked at the
+  steer_bias GIF frames (Frozen/gated detour to goal, ThreshAdapt static collision 30.2 s, Integral straighter path,
+  moving-obstacle hit 28.6 s). Verdict: protective + adaptive on one-sided pulls, but trades away the latency gain;
+  within-episode control, not learning. D34 merged, ROADMAP S5 row. Weight logs git-ignored (7.5 MB archive).
+* **D-A2 interim** (not yet verified/committed): accumulate-then-write restores ≈ 95 % of the e-prop gain at realistic
+  16 levels (tier-1 per-update rounding: 24 %); its gain is NOT deadlock escape (timeouts +2.0; static collisions
+  −10.1, falls −3.5; consistent on all 3 nets). Pre-registered write rule had a tie-toggling flaw → strict variant as
+  a separately locked amendment. Tier-1 pulse-count erratum (~16× too high) pending.
