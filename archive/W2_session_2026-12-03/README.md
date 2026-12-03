@@ -48,3 +48,27 @@ Newest entries at the bottom. Timestamps from `date`.
   new arm that tests W1's exploratory "update resolution is the limit" finding; revisit.
 * RAM watchdog (background, mine): wakes the lead when available RAM < 4 GB; samples logged to
   `/tmp`-free scratch.
+
+### 2026-12-03 10:26 — Tracks G, L-C, F verified + committed; L-C2 and HR launched
+* **G (thesis)** `bc30422`: chapters updated with S4b, E5/E6, L9b (missing since 28 Nov), CIM §10.4,
+  Limitations §10.3 (12 items). I recomputed its per-net P4 claims from the raw CSVs (DR−Frozen steer
+  −1.4/+7.3/−4.8, latency +3.1/+2.2/−1.1): match. Its archive-contradiction list → errata `dc6d21b`:
+  P4 header "103,200 episodes" → 61,200 (+2,700 sanity), L9b 65–81 → 63–81 %, R6 16-level note,
+  **D25 outcome: its pre-stated prediction is falsified** (DR absorbs +1.4 of +3.6), D30/D31 marked
+  "read amendments first".
+* **L-C** `a58755c`: 12 000/12 000 pre-registered episodes (prereg sha OK, exact seed set, no dups).
+  Recomputed myself from episodes.jsonl (120 units): success kin 81.8 / teacher 80.9 / spiking 75.1 /
+  int8 75.7; **H1 (spiking ≡ teacher ±5) fails: −5.87 [−7.37, −4.33], TOST p 0.86**; H2/H3 pass;
+  59 vs 170 µJ/m. Figures and a GIF frame checked by eye (upright, stepping). Leak fix = per-episode
+  `gc.collect()` wrapper `lc_run_gc.py` (`max_tasks_per_child` hangs on Py 3.11), 96/96 re-run rows
+  identical. D33 + ROADMAP L-C row.
+* **F (R7)** `3d8355b`: 55 papers; I spot-checked 3 arXiv records (IWTA 2304.08778, Kresse & Lampert
+  2511.07046, NIR2FPGA 2612.04296): all match. Reference files append-only (numstat 0 deletions).
+  Proposed D25 amendment + D34–D37 (renumbered; D33 was taken) kept as drafts in R7 until HR reports.
+* Launched **L-C2** (`archive/LC2_closed_loop_dagger/`, ≤ 4 workers, ≤ 6 GB, GPU ≤ 6 GB): DAgger of the
+  walker on navigator-issued command streams, pre-registered — tests D33's distribution-shift
+  hypothesis for the H1 gap. **HR** (`archive/HR_headroom/`, analysis only): D25 headroom regression
+  with regression-to-the-mean correction + "reachability" (fraction of ceiling gap captured per rule).
+* Queued (CPU/RAM-bound): R7's D34 IWTA-style integral threshold arm; M10/E7.
+* L9c's agent logged a debug entry (PPO replay divergence GPU vs NumPy → huge PPO ratios, possibly
+  affecting L9/L9b PPO) — to be checked when L9c reports.
