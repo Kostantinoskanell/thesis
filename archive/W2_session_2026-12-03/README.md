@@ -169,3 +169,20 @@ Newest entries at the bottom. Timestamps from `date`.
   * The cmd_latency "adapts" result is matched by ε-noise (secondary).
   * D-A noiseless-arm claims weaken at n = 3.
 * **Amendments applied:** D32, D30, P1 README, DA README, ROADMAP row.
+
+### 2026-12-03 22:35 — D-A2 verified + committed
+* **Locks.** Prereg `e5825d60…` (10:16) and amendment 1 `a4105fe3…` (14:43) match. Each was written before its runs started.
+* **Recomputed from raw CSVs (n = 120):**
+  * A1 realistic L16 +9.7 [7.5, 11.9];
+  * A2 L8 +2.7 [−0.4, 5.7];
+  * A3 linear +8.3;
+  * A4 anchor +0.7;
+  * A1 − tier-1 SR +7.2.
+  These match the agent's report. Device tests pass.
+* **GIFs viewed.**
+  * Ep 22: the frozen device turns into an obstacle in its dead sector (5.3 s); A1 threads the gap and reaches the goal at 16.1 s.
+  * Ep 21: both fail. Frozen hits a static obstacle; A1 wanders along the wall and is hit by a mover at 44.6 s.
+* **Reading.**
+  * A 12-bit accumulate-then-write buffer rescues 16-level devices; 8-level devices stay weak.
+  * Write ping-pong at the ½-step threshold is a real hardware cost. θ = 1 hysteresis is the next arm.
+  * The tier-1 pulse-count erratum is applied.

@@ -1,0 +1,58 @@
+{
+ "id": "D-A2 accumulate-then-write (sota_decisions D26)",
+ "frozen": "2026-12-03, before any screening episode and before any evaluation episode of an accumulate arm",
+ "question": "Tier 1 (archive/DA_device_plasticity, 120 units) found that e-prop on realistic 16-level memristive synapses with per-update stochastic-rounding (SR) writes keeps ~24 % of the ideal e-prop gain and 8-level harsh devices lose to the frozen net. Does accumulating e-prop updates in a per-synapse digital buffer and writing to the device only when |acc| >= theta device steps (D26) recover the 16-level (and 8-level) gain?",
+ "protocol": {
+  "task": "P1 protocol: old ALIF navigators assets/snn_seeds/snn_seed{0,1,2}.pt, sensor dropout 0.20 (beams 8-13 dead from t = 0.5 s; sensor_dropout_start is a beam index), 30 adaptation episodes per unit, env seed = seed*100 + ep, e-prop eta 0.005, anchor 0.005, plastic layers (0, -1) -- scripts/powered_retest.py, unchanged",
+  "units": "3 nets x evaluation seeds 7000-7039 = 120 paired units (same as tier 1)",
+  "machine": "PC 2 (Linux, MuJoCo 3.17.0); every contrast pairs rows generated on this machine",
+  "power": "120 units: tier-1 per-contrast MDE80 2.5-4.4 pts (two-sided alpha .05), i.e. ~25-45 % of the +10.2-pt ideal gain; fewer units would push the MDE above the 16-level SR effect itself, so 120 is kept"
+ },
+ "accumulator": {
+  "rule": "acc += q (q = ideal anchored e-prop update / nominal device step); write n = sign(acc)*floor(|acc| - theta + 1) pulses where |acc| >= theta; acc -= n (nominal carry, open loop, no read-back); device response, c2c noise, d2d variability and programming exactly as in tier 1",
+  "theta": "0.5 nominal steps -- fixed a priori from D26 ('write +-1 pulse when |acc| >= dG/2'), not tuned",
+  "buffer_rounding": "stochastic rounding of q into the fixed-point buffer -- fixed a priori (D28/D29/F1 precedent: round-to-nearest underflows), not tuned",
+  "buffer_format": "two's complement, 1 sign + 2 integer + (b - 3) fractional bits, range [-4, 4) steps, saturating; b chosen on screening units (below)",
+  "write_verify": "not tested (open-loop carry only); listed as future work",
+  "implementation": "src/nmc/controllers/eprop_device.py, tokens 'acc<b>' [th<theta>] [rn]; default path unchanged"
+ },
+ "screening": {
+  "purpose": "choose the buffer width b only",
+  "units": "nets 0-2 x seeds 6000-6001 (6 units), 10 episodes, sensor 0.20 -- never evaluated",
+  "devices": ["L16 nl2 s2 d5", "L8 nl3 s5 d5"],
+  "method": "closed loop with the float buffer (acc0); the identical update stream is fed to digital shadow buffers b in {8,10,12,14,16,20,24} (scripts/da2_screen.py)",
+  "metric": "E_b = ||(sum n_b + acc_b) - (sum n_ref + acc_ref)||_F / ||sum n_ref + acc_ref||_F per unit and plastic layer at the end of the run (ref = float buffer = exact integral)",
+  "rule": "b = smallest candidate with E_b <= 0.05 on every screening unit, both layers, both devices; if none passes, b = 0 (float64 buffer, cost reported as 32 bit/synapse as the realistic float-buffer equivalent)",
+  "closed_loop_success_on_screening": "logged, not used for any decision",
+  "output": "screening/screening_choice.json + sha256, written before evaluation starts"
+ },
+ "arms_new": {
+  "A1 (primary)": "e-prop dev L16 nl2 s2 d5 acc<b> SNN",
+  "A2 (primary)": "e-prop dev L8 nl3 s5 d5 acc<b> SNN",
+  "A3 (secondary, run third)": "e-prop dev L16 acc<b> SNN  (linear, noiseless)",
+  "A4 (control, run last)": "Anchor dev L16 nl2 s2 d5 acc<b> SNN  (eta = 0: only the anchor pull is accumulated and written; tests whether an A1 gain is deterministic dither toward W0 rather than learning)",
+  "execution_order": "A1+A2 interleaved first; then A3; then A4. Arms not complete for all 120 units when the session ends are reported as not run / incomplete, never analysed on a subset as if complete"
+ },
+ "arms_reused_from_tier1": {
+  "csv": "archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv (PC 2)",
+  "rows": ["Frozen SNN", "e-prop SNN", "Frozen dev L16 nl2 s2 d5 SNN", "Frozen dev L8 nl3 s5 d5 SNN", "Frozen dev L16 SNN", "e-prop dev L16 nl2 s2 d5 SNN", "e-prop dev L8 nl3 s5 d5 SNN", "e-prop dev L16 SNN", "Anchor dev L16 nl2 s2 d5 SNN"],
+  "condition": "reuse only if a re-run of 3 units of each matched Frozen dev arm (one per net) on this PC is 30/30 episode-identical to the tier-1 rows (scripts/da2_bitcheck.py); otherwise re-run the matched Frozen dev arms on all 120 units"
+ },
+ "primary_metric": "gain retained = mean_u(acc arm - matched Frozen dev) / mean_u(e-prop SNN - Frozen SNN), unit means over 30 episodes, paired bootstrap 95 % CI (10,000 resamples of units)",
+ "tests": {
+  "family_1_gain (Holm over A1, A2, A3)": "paired t-test acc arm vs matched Frozen dev (one-sided interpretation: significant only if delta > 0); Wilcoxon as check; bootstrap CI; MDE80",
+  "family_2_vs_SR (Holm over A1, A2, A3)": "paired t-test acc arm vs the tier-1 SR arm on the same device (e-prop dev <device> SNN); TOST +-5 pts",
+  "full_recovery_test": "per unit d_u = (acc - matched Frozen dev) - (e-prop SNN - Frozen SNN); TOST equivalence of mean d within +-5 pts (alpha .05)",
+  "control_A4": "paired t vs Frozen dev L16 nl2 s2 d5 and TOST +-5; passes if not significantly > 0",
+  "learning_curve": "DiD late-10 minus early-10 episodes, acc arm minus matched Frozen dev (reported, not a decision criterion)"
+ },
+ "verdict_per_device": {
+  "FULL recovery": "family-1 Holm p < .05 with delta > 0 AND full-recovery TOST p < .05",
+  "PARTIAL recovery": "family-1 Holm p < .05 with delta > 0 AND family-2 Holm p < .05 with acc > SR, but not full",
+  "NO improvement over SR": "family-2 not significant (and TOST +-5 vs SR reported: equivalent or inconclusive)",
+  "WORSE than SR": "family-2 Holm p < .05 with acc < SR",
+  "dither caveat": "if A4 shows a significant positive delta, any A1 recovery is labelled 'not attributable to learning'"
+ },
+ "secondary_reports": ["buffer memory cost: b bits x 70,144 plastic synapses (73x512 + 512x64) per network, vs the F1 FPGA shadow-register budget", "write pulses and write events per unit (energy/endurance proxy) vs tier-1 SR arms", "buffer saturation counts", "per-net breakdown (3 programmed networks per device)"],
+ "exploratory_policy": "anything not listed above, or chosen after seeing evaluation data, is labelled exploratory"
+}

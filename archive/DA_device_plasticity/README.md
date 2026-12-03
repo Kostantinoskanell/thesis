@@ -377,6 +377,7 @@ Float references: Frozen SNN 17.5 %, e-prop SNN 27.7 %. MDE80 2.5–4.4 pts per 
 3. L32 linear is driven by nets 1–2 (+14.3, +13.8; net 0 +2.8).
 4. A unit learns with ≈ 2×10⁷ write pulses per 30 episodes on each plastic layer
    (`grid_t1/weightlog_summary_lastep.csv`); this is the number a device-energy estimate would use.
+   *Erratum 2026-12-03:* these pulse counts summed a cumulative counter. A unit issues about 1–1.7×10⁶ pulses per plastic layer per 30 episodes, not 2×10⁷ (`docs/debug-log/2026-12-03_da-tier1-cumulative-pulse-counter.md`). No success result is affected.
 
 **Implication for hardware (Chapter 6, D26).** For on-chip e-prop on memristive synapses, target
 ≥ 32 conductance levels (≈ 5 bits); 16-level devices need an accumulate-then-write scheme (D26) to

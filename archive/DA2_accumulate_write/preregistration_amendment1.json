@@ -1,0 +1,15 @@
+{
+ "id": "D-A2 amendment 1 -- strict write threshold ('gt')",
+ "frozen": "2026-12-03 ~14:55, before any episode of the amended arms",
+ "status_of_original": "preregistration.json (sha256 e5825d60...) is unchanged; its arms A1-A4 and verdicts stand and are reported as pre-registered",
+ "what_was_seen_before_this_amendment": "A1/A2 success results and verdicts (interim read-out of the two complete primary arms), and the write-pulse side-car: A1 3.95e6 / A2 5.97e6 / A3 (partial) 3.1e8 pulses per layer per unit vs 1.3e6 for tier-1 SR",
+ "finding": "with fire = |acc| >= theta and theta = 0.5, a fixed-point buffer that lands exactly on +-0.5 steps fires, carries to -+0.5, and fires again at the next decision: +-1-pulse tie toggling every decision until an update moves it off the tie (unit test tests/test_eprop_device_acc.py::test_tie_toggling_and_strict_fix). This multiplies write traffic (endurance/energy) and, on noisy devices, injects c2c noise",
+ "amended_arms": {
+  "A5 (run first)": "e-prop dev L16 nl2 s2 d5 acc12 gt SNN",
+  "A6 (run second)": "e-prop dev L16 acc12 gt SNN"
+ },
+ "rule_change": "fire only if |acc| > 0.5 (strict); everything else identical (12-bit buffer, SR into the buffer, nominal carry, same devices and units 3 nets x 7000-7039)",
+ "label": "post-hoc-motivated (by pulse counts, after A1/A2 results were seen) -> SECONDARY; cannot change the primary verdicts",
+ "tests": "same as the original family-1/family-2 tests, as a separate Holm family of 2 (A5, A6) vs matched Frozen dev; plus paired A5 vs A1 and A6 vs A3 (gt vs >=), TOST +-5; write pulses vs A1/A3",
+ "question": "does the strict threshold remove the toggling write traffic while keeping the gain?"
+}

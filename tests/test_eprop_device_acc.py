@@ -1,0 +1,117 @@
+"""Unit tests for the D-A2 accumulate-then-write buffer (src/nmc/controllers/eprop_device.py,
+archive/DA2_accumulate_write/README.md).
+
+Run: pytest -q tests/test_eprop_device_acc.py
+"""
+import numpy as np
+import pytest
+
+from nmc.controllers.eprop_device import DeviceArray, DeviceConfig, parse_device_name
+
+
+def _arr(cfg, shape=(50, 40), seed=0):
+    W0 = np.random.default_rng(seed).uniform(-1, 1, shape)
+    W0[0, 0] = 1.0                                   # Wr = 1 -> one step = 2 / (N - 1)
+    mk = lambda k: np.random.default_rng([seed, k])
+    return DeviceArray(W0, cfg, mk(1), mk(2), mk(3), mk(4), rng_acc=mk(5))
+
+
+def test_parse_tokens():
+    m, c = parse_device_name("e-prop dev L16 nl2 s2 d5 acc16 SNN")
+    assert m == "e-prop" and c.acc_bits == 16 and c.acc_theta == 0.5 and c.acc_round == "stochastic"
+    assert (c.levels, c.nl_p, c.c2c, c.d2d) == (16, 2.0, 0.02, 0.05)
+    _, c = parse_device_name("e-prop dev L8 acc0 th1 SNN")
+    assert c.acc_bits == 0 and c.acc_theta == 1.0
+    _, c = parse_device_name("e-prop dev L16 acc24 rn SNN")
+    assert c.acc_round == "nearest"
+    # no tokens -> buffer off (the tier-1 code path)
+    _, c = parse_device_name("e-prop dev L16 nl2 s2 d5 SNN")
+    assert c.acc_bits is None
+    for bad in ("e-prop dev L16 th1 SNN", "e-prop dev L16 rn SNN", "e-prop dev Linf acc0 SNN",
+                "e-prop dev L16 acc2 SNN", "e-prop dev L16 foo SNN"):
+        with pytest.raises(ValueError):
+            parse_device_name(bad)
+
+
+def test_float_buffer_tracks_ideal_within_half_step():
+    """Linear noiseless device + float buffer, theta = 0.5: the device follows the integral of
+    the requested updates to within half a step (error feedback), with no clipping."""
+    cfg = DeviceConfig(levels=16, acc_bits=0)
+    arr = _arr(cfg)
+    step = 2 * arr.Wr / 15
+    rng = np.random.default_rng(1)
+    W_start = arr.read().copy()
+    total = np.zeros(arr.shape)
+    for _ in range(400):
+        dW = rng.normal(0, 0.03 * step, arr.shape) + 0.004 * step
+        total += dW
+        arr.update(dW)
+    # keep away from the bounds for the check
+    inside = (np.abs(W_start + total) < arr.Wr - step)
+    err = (arr.read() - W_start - total)[inside] / step
+    assert np.abs(err).max() <= 0.5 + 1e-9
+    assert np.allclose(err, -arr.acc[inside], atol=1e-9)    # residual is exactly what is held back
+
+
+def test_threshold_one_truncates():
+    cfg = DeviceConfig(levels=16, acc_bits=0, acc_theta=1.0)
+    mk = lambda k: np.random.default_rng(k)
+    arr = DeviceArray(np.array([[1.0, 0.0, 0.0]]), cfg, mk(1), mk(2), mk(3), mk(4), rng_acc=mk(5))
+    arr.g[...] = 0.4                     # mid-range, away from the bounds
+    step = 2 * arr.Wr / 15
+    g0 = arr.g.copy()
+    arr.update(np.array([[0.9, 1.0, -2.7]]) * step)
+    assert np.allclose((arr.g - g0) * 15, [0, 1, -2])
+    assert np.allclose(arr.acc, [[0.9, 0.0, -0.7]])
+
+
+def test_fixed_point_sr_is_unbiased_below_lsb():
+    """Updates of 0.3 LSB: the stochastically rounded 16-bit buffer keeps them in expectation."""
+    cfg = DeviceConfig(levels=16, acc_bits=16)
+    arr = _arr(cfg, shape=(200, 200))
+    lsb_w = 2 ** -13 * 2 * arr.Wr / 15
+    for _ in range(100):
+        arr.update(np.full(arr.shape, 0.3 * lsb_w))
+    mean_acc_lsb = (arr.acc / 2 ** -13).mean()
+    assert abs(mean_acc_lsb - 30.0) < 0.5
+    assert np.allclose(arr.acc / 2 ** -13, np.round(arr.acc / 2 ** -13))   # on the grid
+
+
+def test_fixed_point_nearest_has_deadband():
+    """Round-to-nearest into the buffer silently drops updates below LSB/2 (the D28 failure)."""
+    cfg = DeviceConfig(levels=16, acc_bits=16, acc_round="nearest")
+    arr = _arr(cfg, shape=(20, 20))
+    lsb_w = 2 ** -13 * 2 * arr.Wr / 15
+    for _ in range(1000):
+        arr.update(np.full(arr.shape, 0.4 * lsb_w))
+    assert np.all(arr.acc == 0) and arr.n_pulses == 0
+
+
+def test_fixed_point_saturates():
+    cfg = DeviceConfig(levels=16, acc_bits=8, acc_theta=8.0)   # threshold above range: never fires
+    arr = _arr(cfg, shape=(2, 2))
+    step = 2 * arr.Wr / 15
+    arr.update(np.full(arr.shape, 10 * step))
+    assert np.all(arr.acc <= 4 - 2 ** -5) and arr.n_acc_sat == 4
+
+
+def test_buffer_off_is_untouched():
+    cfg = DeviceConfig(levels=16)
+    arr = _arr(cfg)
+    assert arr.acc is None
+
+
+def test_tie_toggling_and_strict_fix():
+    """Documents the D-A2 finding: '>=' at theta = 0.5 toggles +-1 pulse every update once the
+    buffer sits exactly on the tie; the strict 'gt' variant does not."""
+    for strict, expect in ((False, 10), (True, 1)):
+        cfg = DeviceConfig(levels=16, acc_bits=12, acc_strict=strict)
+        mk = lambda k: np.random.default_rng(k)
+        arr = DeviceArray(np.array([[1.0, 0.0]]), cfg, mk(1), mk(2), mk(3), mk(4), rng_acc=mk(5))
+        step = 2 * arr.Wr / 15
+        arr.update(np.array([[0.0, 0.5 + 2 ** -9 * strict]]) * step)     # reach the tie (or just past it)
+        for _ in range(9):
+            arr.update(np.zeros((1, 2)))
+        assert arr.n_pulses == expect
+    _, c = parse_device_name("e-prop dev L16 nl2 s2 d5 acc12 gt SNN")
+    assert c.acc_strict
