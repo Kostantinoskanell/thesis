@@ -1,0 +1,29 @@
+Printing statistics.
+
+=== sr_lane ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1105 wires
+     1869 wire bits
+       16 public wires
+      262 public wire bits
+       13 ports
+      160 port bits
+      598 cells
+        1   BUFG
+       54   CARRY4
+        2   DSP48E1
+       41   FDRE
+      119   IBUF
+       33   INV
+      107   LUT2
+       39   LUT3
+       30   LUT4
+       76   LUT5
+       55   LUT6
+       41   OBUF
+
+End of script. Logfile hash: 733cbdada5, time: 3.09s, user: 3.09s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 57% 27x read_verilog (1 sec), 7% 12x techmap (0 sec), ...

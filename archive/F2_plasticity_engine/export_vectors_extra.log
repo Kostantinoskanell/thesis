@@ -1,0 +1,356 @@
+[cl_ta] 2168 decisions -> /home/ricky-stanicky/Bobot_Kanellos/thesis/fpga/hls/tv_f2/cl_ta  (4.3 s)
+{
+ "set": "cl_ta",
+ "net": 0,
+ "preset": "int8",
+ "kind": "closed",
+ "ta_eta_shift": 10,
+ "anchor": 0.005,
+ "ta": true,
+ "ep": false,
+ "episodes": [
+  {
+   "env_seed": 995200,
+   "steps": 138,
+   "reached": 0,
+   "collision": 1
+  },
+  {
+   "env_seed": 995201,
+   "steps": 174,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995202,
+   "steps": 542,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995203,
+   "steps": 463,
+   "reached": 0,
+   "collision": 1
+  },
+  {
+   "env_seed": 995204,
+   "steps": 539,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995205,
+   "steps": 312,
+   "reached": 1,
+   "collision": 0
+  }
+ ],
+ "delta_absmean": 0.011400868775741318,
+ "delta_absmax": 1.2996905994564034,
+ "decisions": 2168,
+ "stats": {
+  "max|P|": 0,
+  "max|ebar|": 0,
+  "max|L1|": 0,
+  "W0_frac_changed_end": 0.0,
+  "W0_absdiff_end": 0.0
+ },
+ "W0_changes_per_decision_mean": 0.0,
+ "W0_changes_total": 0,
+ "W2_changes_per_decision_mean": 0.0,
+ "W2_changes_total": 0,
+ "spikes_L0_mean": 150.83856088560884,
+ "spikes_L1_mean": 76.8620848708487,
+ "spikes_L0_p95": 194.0,
+ "dth_absmean_end": 0.022335082292556763,
+ "seconds": 4.3
+}
+[ol_ep] 749 decisions -> /home/ricky-stanicky/Bobot_Kanellos/thesis/fpga/hls/tv_f2/ol_ep  (29.7 s)
+{
+ "set": "ol_ep",
+ "net": 0,
+ "preset": "int8",
+ "kind": "open",
+ "ta_eta_shift": 8,
+ "anchor": 0.005,
+ "ta": false,
+ "ep": true,
+ "decisions": 749,
+ "stats": {
+  "max|P|": 523,
+  "max|ebar|": 86013,
+  "max|L1|": 6982,
+  "W0_frac_changed_end": 0.428515625,
+  "W0_absdiff_end": 0.9462983630952381
+ },
+ "W0_changes_per_decision_mean": 864.3124165554073,
+ "W0_changes_total": 647370,
+ "W2_changes_per_decision_mean": 3.485981308411215,
+ "W2_changes_total": 2611,
+ "spikes_L0_mean": 169.47263017356477,
+ "spikes_L1_mean": 73.9479305740988,
+ "spikes_L0_p95": 218.0,
+ "dth_absmean_end": 0.0,
+ "seconds": 29.7
+}
+[cl_net1_int8] 1918 decisions -> /home/ricky-stanicky/Bobot_Kanellos/thesis/fpga/hls/tv_f2/cl_net1_int8  (68.9 s)
+{
+ "set": "cl",
+ "net": 1,
+ "preset": "int8",
+ "kind": "closed",
+ "ta_eta_shift": 10,
+ "anchor": 0.005,
+ "ta": true,
+ "ep": true,
+ "episodes": [
+  {
+   "env_seed": 995200,
+   "steps": 160,
+   "reached": 0,
+   "collision": 1
+  },
+  {
+   "env_seed": 995201,
+   "steps": 185,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995202,
+   "steps": 416,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995203,
+   "steps": 507,
+   "reached": 0,
+   "collision": 1
+  },
+  {
+   "env_seed": 995204,
+   "steps": 363,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995205,
+   "steps": 287,
+   "reached": 1,
+   "collision": 0
+  }
+ ],
+ "delta_absmean": 0.010663887799356477,
+ "delta_absmax": 1.1091412024969616,
+ "decisions": 1918,
+ "stats": {
+  "max|P|": 595,
+  "max|ebar|": 86013,
+  "max|L1|": 14636,
+  "W0_frac_changed_end": 0.0006324404761904762,
+  "W0_absdiff_end": 0.0006324404761904762
+ },
+ "W0_changes_per_decision_mean": 0.3993743482794578,
+ "W0_changes_total": 766,
+ "W2_changes_per_decision_mean": 0.6642335766423357,
+ "W2_changes_total": 1274,
+ "spikes_L0_mean": 146.3065693430657,
+ "spikes_L1_mean": 62.424921793534935,
+ "spikes_L0_p95": 196.0,
+ "dth_absmean_end": 0.021634493197780102,
+ "seconds": 68.9
+}
+[cl_net2_int8] 1661 decisions -> /home/ricky-stanicky/Bobot_Kanellos/thesis/fpga/hls/tv_f2/cl_net2_int8  (63.6 s)
+{
+ "set": "cl",
+ "net": 2,
+ "preset": "int8",
+ "kind": "closed",
+ "ta_eta_shift": 10,
+ "anchor": 0.005,
+ "ta": true,
+ "ep": true,
+ "episodes": [
+  {
+   "env_seed": 995200,
+   "steps": 153,
+   "reached": 0,
+   "collision": 1
+  },
+  {
+   "env_seed": 995201,
+   "steps": 176,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995202,
+   "steps": 549,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995203,
+   "steps": 114,
+   "reached": 0,
+   "collision": 0
+  },
+  {
+   "env_seed": 995204,
+   "steps": 382,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995205,
+   "steps": 287,
+   "reached": 1,
+   "collision": 0
+  }
+ ],
+ "delta_absmean": 0.014571553265700712,
+ "delta_absmax": 1.3321054397974172,
+ "decisions": 1661,
+ "stats": {
+  "max|P|": 1197,
+  "max|ebar|": 74184,
+  "max|L1|": 14553,
+  "W0_frac_changed_end": 0.0004836309523809524,
+  "W0_absdiff_end": 0.0004836309523809524
+ },
+ "W0_changes_per_decision_mean": 0.6381697772426249,
+ "W0_changes_total": 1060,
+ "W2_changes_per_decision_mean": 0.8880192655027093,
+ "W2_changes_total": 1475,
+ "spikes_L0_mean": 141.9873570138471,
+ "spikes_L1_mean": 69.60264900662251,
+ "spikes_L0_p95": 185.0,
+ "dth_absmean_end": 0.023227722151204944,
+ "seconds": 63.6
+}
+[cl_net0_int6] 1941 decisions -> /home/ricky-stanicky/Bobot_Kanellos/thesis/fpga/hls/tv_f2/cl_net0_int6  (80.4 s)
+{
+ "set": "cl",
+ "net": 0,
+ "preset": "int6",
+ "kind": "closed",
+ "ta_eta_shift": 10,
+ "anchor": 0.005,
+ "ta": true,
+ "ep": true,
+ "episodes": [
+  {
+   "env_seed": 995200,
+   "steps": 159,
+   "reached": 0,
+   "collision": 1
+  },
+  {
+   "env_seed": 995201,
+   "steps": 168,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995202,
+   "steps": 449,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995203,
+   "steps": 474,
+   "reached": 0,
+   "collision": 1
+  },
+  {
+   "env_seed": 995204,
+   "steps": 393,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995205,
+   "steps": 298,
+   "reached": 1,
+   "collision": 0
+  }
+ ],
+ "delta_absmean": 0.010595549997868752,
+ "delta_absmax": 1.3832269884716788,
+ "decisions": 1941,
+ "stats": {
+  "max|P|": 1447,
+  "max|ebar|": 74184,
+  "max|L1|": 16033,
+  "W0_frac_changed_end": 0.00013020833333333333,
+  "W0_absdiff_end": 0.00013020833333333333
+ },
+ "W0_changes_per_decision_mean": 0.11591962905718702,
+ "W0_changes_total": 225,
+ "W2_changes_per_decision_mean": 0.2158681092220505,
+ "W2_changes_total": 419,
+ "spikes_L0_mean": 148.2076249356002,
+ "spikes_L1_mean": 76.75785677485833,
+ "spikes_L0_p95": 196.0,
+ "dth_absmean_end": 0.022481079155113548,
+ "seconds": 80.4
+}
+[ol_net0_int6] 749 decisions -> /home/ricky-stanicky/Bobot_Kanellos/thesis/fpga/hls/tv_f2/ol_net0_int6  (29.9 s)
+{
+ "set": "ol",
+ "net": 0,
+ "preset": "int6",
+ "kind": "open",
+ "ta_eta_shift": 8,
+ "anchor": 0.005,
+ "ta": true,
+ "ep": true,
+ "decisions": 749,
+ "stats": {
+  "max|P|": 545,
+  "max|ebar|": 84860,
+  "max|L1|": 7437,
+  "W0_frac_changed_end": 0.26571800595238093,
+  "W0_absdiff_end": 0.3588355654761905
+ },
+ "W0_changes_per_decision_mean": 281.38584779706275,
+ "W0_changes_total": 210758,
+ "W2_changes_per_decision_mean": 1.136181575433912,
+ "W2_changes_total": 851,
+ "spikes_L0_mean": 159.59546061415222,
+ "spikes_L1_mean": 69.31108144192257,
+ "spikes_L0_p95": 208.60000000000002,
+ "dth_absmean_end": 0.08196737064281479,
+ "seconds": 29.9
+}
+[ol_net1_int4] 794 decisions -> /home/ricky-stanicky/Bobot_Kanellos/thesis/fpga/hls/tv_f2/ol_net1_int4  (44.7 s)
+{
+ "set": "ol",
+ "net": 1,
+ "preset": "int4",
+ "kind": "open",
+ "ta_eta_shift": 8,
+ "anchor": 0.005,
+ "ta": true,
+ "ep": true,
+ "decisions": 794,
+ "stats": {
+  "max|P|": 785,
+  "max|ebar|": 96689,
+  "max|L1|": 9198,
+  "W0_frac_changed_end": 0.11763392857142857,
+  "W0_absdiff_end": 0.12806919642857142
+ },
+ "W0_changes_per_decision_mean": 71.44962216624685,
+ "W0_changes_total": 56731,
+ "W2_changes_per_decision_mean": 0.26448362720403024,
+ "W2_changes_total": 210,
+ "spikes_L0_mean": 218.0352644836272,
+ "spikes_L1_mean": 55.18765743073048,
+ "spikes_L0_p95": 256.0,
+ "dth_absmean_end": 0.08260072517441586,
+ "seconds": 44.7
+}

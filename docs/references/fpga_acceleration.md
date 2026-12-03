@@ -96,3 +96,44 @@
   sparsity. *Why relevant:* the sparsity-scaling measurement to replicate for SNN v2.
 - (Cross-listed from memristors_hardware.md) Kresse & Lampert 2025, arXiv 2511.07046 — QAT policies
   synthesised to an Artix-7 at µs/µJ per action.
+
+## F2 sweep (2026-12-03): on-chip plasticity engines, e-prop hardware, stochastic rounding — see `archive/F2_plasticity_engine/README.md` §8
+All entries checked against the arXiv abstract pages on 2026-12-03.
+- **FireFly-P — Li T., Li J. et al. (2026)**, arXiv 2601.21222, accepted at ISCAS 2026 — offline-optimised
+  plasticity rule + dual-engine FPGA (forward engine + plasticity engine), Cmod A7-35T, ~10k LUT,
+  0.713 W, ~8 µs inference + update; UR5e reaching task. *Why relevant:* the same forward/plasticity
+  split as our F2 `snn_core` + `plast_engine`; its decay term plays the role of our elastic anchor.
+  https://arxiv.org/abs/2601.21222
+- **ReckOn — Frenkel & Indiveri (2022)**, ISSCC 2022, arXiv 2208.09759 — 28 nm spiking RNN processor with
+  a modified e-prop whose memory scales with neurons, not synapses (open Verilog on GitHub).
+  *Why relevant:* the reference e-prop silicon; our rank-1 SNN v2 e-prop reaches the same
+  "no per-synapse eligibility" property for a feed-forward ALIF net. https://arxiv.org/abs/2208.09759
+- **Linares-Barranco, Prono, Lengenstein, Indiveri & Frenkel (2024)**, arXiv 2405.12849 (ICECS 2024) —
+  ReckOn ported to a Zynq UltraScale+ MPSoC (Pynq-ZU) with a Python framework, online-adaptive robot
+  arm control, up to 3.8 M events/s. *Why relevant:* the closest published "e-prop on a Zynq board
+  in a control loop", on the board class D28 prefers. https://arxiv.org/abs/2405.12849
+- **Barocci, Fra, Macii & Urgese (2026)**, arXiv 2605.12217 (ECML-PKDD 2024 workshop, LNCS 2026) —
+  heterogeneous SoC: ReckOn + X-HEEP RISC-V + Zynq UltraScale ARM, online learning validated
+  against the taped-out chip. *Why relevant:* PS/PL partitioning of an on-chip-learning SNN on Zynq,
+  like our PS (critic, third factor) / PL (forward + engine) split. https://arxiv.org/abs/2605.12217
+- **Spiker-LL (2026)**, arXiv 2605.18003 (already listed above) — picks the STSF local rule over e-prop
+  explicitly to avoid per-synapse eligibility traces. *Why relevant:* our rank-1 factorisation removes
+  that objection for SNN v2's plastic layers. https://arxiv.org/abs/2605.18003
+- **Mirsadeghi, Mirbagheri & Kheradpisheh (2026)**, arXiv 2604.23218 — multiplication-free spike-time
+  learning rule implemented on an Artix-7 for on-chip SNN training (no resource figures in the
+  abstract). *Why relevant:* the multiplier-free direction for the update datapath (our SR lane still
+  uses 2 DSP48E1 per lane). https://arxiv.org/abs/2604.23218
+- **Fan & Levy (2025)**, arXiv 2507.07284 — open-source SNN accelerator + PyTorch compiler on a low-end
+  Artix-7 at 100 MHz, ~0.52 ms per MNIST image. *Why relevant:* recent low-end-FPGA design point and
+  open toolflow for the related-work table. https://arxiv.org/abs/2507.07284
+- **Hopkins, Mikaitis, Lester & Furber (2020)**, Phil. Trans. R. Soc. A (doi 10.1098/rsta.2019.0052),
+  arXiv 1904.11263 — stochastic rounding makes reduced-precision fixed-point neural ODE solvers
+  (incl. Izhikevich) accurate; SpiNNaker-2 context. *Why relevant:* the numerical argument behind
+  our SR write-back and FeNN's SR state. https://arxiv.org/abs/1904.11263
+- **Gupta, Agrawal, Gopalakrishnan & Narayanan (2015)**, ICML 2015, arXiv 1502.02551 — training with
+  16-bit fixed point works only with stochastic rounding; FPGA prototype. *Why relevant:* the classic
+  result that sub-LSB updates need SR (our int8 e-prop freezes with round-to-nearest, F1 §4.2).
+  https://arxiv.org/abs/1502.02551
+- **Marsaglia (2003)**, "Xorshift RNGs", J. Statistical Software 8(14), doi 10.18637/jss.v008.i14 —
+  the xorshift32 (13, 17, 5) generator used per lane in `plast_engine.cpp` / `sr_lane.sv`.
+  *Why relevant:* the multiplier-free random source of the SR write-back.

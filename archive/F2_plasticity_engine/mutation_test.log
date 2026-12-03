@@ -1,0 +1,15 @@
+## flip 1 bit of the lane-15 RNG seed in pe.bin
+[ol-mutant] 749 decisions x 38 words (STEP + PE_LEARN, flags 3): 11418 mismatching words, 749 mismatching decisions (first 0), actions equal 666/749, W0 changes 732771, W2 changes 3304, LEARNs 749
+F2 C-SIM FAIL
+## Lout[decision 200][1] += 1 (Q.16)
+[ol-mutant] 749 decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 749/749, W0 changes 723317, W2 changes 3199, LEARNs 749
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+## Lout[decision 200][1] += 16 (Q.16)
+[ol-mutant] 749 decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 749/749, W0 changes 723317, W2 changes 3199, LEARNs 749
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+## Lout[decision 200][1] += 256 (Q.16)
+[ol-mutant] 749 decisions x 38 words (STEP + PE_LEARN, flags 3): 7680 mismatching words, 549 mismatching decisions (first 200), actions equal 655/749, W0 changes 720789, W2 changes 3274, LEARNs 749
+F2 C-SIM FAIL
+## anchor coefficient ANC += 1 (header word 25)
+[ol-mutant] 749 decisions x 38 words (STEP + PE_LEARN, flags 3): 10503 mismatching words, 737 mismatching decisions (first 12), actions equal 628/749, W0 changes 701630, W2 changes 2975, LEARNs 749
+F2 C-SIM FAIL

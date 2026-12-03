@@ -1,5 +1,7 @@
 # F1 — fixed-point golden model, quantisation study, FPGA groundwork (D1 / M7′)
 
+> *Note 2026-12-03 (W2, F2): `EPropInt(round_mode="stochastic")` rounds the elastic anchor away (it acts only when |W0 − W| ≥ 100 LSB). No archived F1 result is affected (the e-prop vectors use the shadow mode). Use F2's `EPropSRInt` for the SR variant — `../F2_plasticity_engine/`, `docs/debug-log/2026-12-03_f2-weight-bound-width-and-dead-anchor.md`.*
+
 **Date:** 2026-11-27 (PC 2, Linux, MuJoCo 3.17.0) · **Track:** D of the W1 weekend plan ·
 **Builds on:** `../P2_snn_v2/` (SNN v2), `../P3_adaptation/` (ThreshAdapt / e-prop parameters),
 `../R1_thesis_review/README.md` §5 + Phase D, D28 (`docs/references/sota_decisions.md`) ·

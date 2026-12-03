@@ -1,0 +1,3 @@
+board,mhz,bram_sr,bram_shadow,bram_avail,dsp,dsp_avail,latency_ms,sr_lane_lut_x16,lut_avail
+Zynq-7020,100,117,161,140,126,220,1.17838,4912,53200
+ZU3EG,200,117,161,216,126,360,0.58919,4912,70560

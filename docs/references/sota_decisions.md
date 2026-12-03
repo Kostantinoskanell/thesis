@@ -1467,3 +1467,20 @@ thing" must have an entry saying why and when to revisit._
   costs moving-obstacle collisions. Next lever (proposed): device-free PPO / DAgger on navigator-issued
   command sequences (closed-loop distribution shift), not more walker capacity.
 
+## D38. FPGA plasticity engine: separate PL IP sharing the forward core's BRAM; ThreshAdapt int24 + rank-1 e-prop with per-lane xorshift32 SR; ThreshAdapt first (PROPOSED — decided autonomously 2026-12-03 in W2 by Track F2, verified by the lead in C-sim; revisit)
+*(D34–D37 are reserved for the R7 proposals, `archive/R7_literature_2026-12-03/`.)*
+* **Context.** D29 chose SR e-prop for a Zynq-7020; that needs a hardware random source, an anchor that survives
+  rounding, and an update that sees every tick's state (R1 §5).
+* **Options.** (a) plasticity inside `snn_core`; (b) a separate engine IP sharing true-dual-port BRAM and reading the
+  forward recordings; (c) plasticity on the ARM. Random source: (i) counter hash (~4 DSP/lane), (ii) per-lane
+  xorshift32, (iii) 1-bit LFSR.
+* **Choice.** (b) with (ii); anchor and update rounded together below one LSB (fixes F1's dead SR anchor);
+  ThreshAdapt enabled first (2.1k cycles, 2 DSP); e-prop only for rules with more signal than P3 e-prop. F1 shadow
+  path stays the UltraScale+ variant.
+* **Why.** Bit-exact in closed loop (0 / 12 781 decisions; lead re-ran `make csim_f2` + 28 tests); fits a 7020 at
+  117 BRAM36 / 126 DSP (estimate) where the shadow variant needs 115 % BRAM; worst case 1.18 ms vs 40 ms period;
+  xorshift32 needs no DSP and matches ideal-SR variance; at P3's η the e-prop signal is < 1 LSB either way.
+* **Fallback.** ZU3EG/KV260: shadow variant (75 % BRAM). Tight 7020: shift-add anchor (−32 DSP), 24-bit post₀
+  (−16 DSP). Latency: 64-lane backprop (+48 DSP, 0.39 ms).
+* **Caveat.** No synthesis, co-simulation or board: II, Fmax and LUT/FF beyond the SR lane are unverified.
+

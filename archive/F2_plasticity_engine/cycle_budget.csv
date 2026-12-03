@@ -1,0 +1,15 @@
+phase,item,cycles
+forward (STEP),stream in + sigma-delta,84.0
+forward (STEP),layer-0 current W0.x (16 MAC lanes),3596.0
+forward (STEP),neuron updates 2 x T x 512,5240.0
+forward (STEP),layer-1 event-driven accumulation,5208.0
+forward (STEP),readout accumulation,138.0
+forward (STEP),argmax + stream out,47.0
+plasticity (PE_LEARN),Lout in + spike counts (1024),1040.0
+plasticity (PE_LEARN),"ThreshAdapt (1024 neurons, DTH fused)",1036.0
+plasticity (PE_LEARN),L1 = s2 W2.Lout,524.0
+plasticity (PE_LEARN),per tick: q (512),2620.0
+plasticity (PE_LEARN),per tick: L0 = W1T.q (512 x 512),87040.0
+plasticity (PE_LEARN),W0 SR write-back (512 x 105),3596.0
+plasticity (PE_LEARN),readout SR write-back (4 x 512),140.0
+plasticity (PE_LEARN),checksums (diagnostic only),4743.0

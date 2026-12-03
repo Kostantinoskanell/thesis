@@ -1,0 +1,10 @@
+[tv_f2/cl/] 2052 decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 2052/2052, W0 changes 1313, W2 changes 1873, LEARNs 2052
+[tv_f2/cl_net0_int6/] 1941 decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 1941/1941, W0 changes 225, W2 changes 419, LEARNs 1941
+[tv_f2/cl_net1_int8/] 1918 decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 1918/1918, W0 changes 766, W2 changes 1274, LEARNs 1918
+[tv_f2/cl_net2_int8/] 1661 decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 1661/1661, W0 changes 1060, W2 changes 1475, LEARNs 1661
+[tv_f2/cl_ta/] 2168 decisions x 38 words (STEP + PE_LEARN, flags 1): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 2168/2168, W0 changes 0, W2 changes 0, LEARNs 2168
+[tv_f2/ol/] 749 decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 749/749, W0 changes 723317, W2 changes 3199, LEARNs 749
+[tv_f2/ol_ep/] 749 decisions x 38 words (STEP + PE_LEARN, flags 2): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 749/749, W0 changes 647370, W2 changes 2611, LEARNs 749
+[tv_f2/ol_net0_int6/] 749 decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 749/749, W0 changes 210758, W2 changes 851, LEARNs 749
+[tv_f2/ol_net1_int4/] 794 decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 794/794, W0 changes 56731, W2 changes 210, LEARNs 794
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)

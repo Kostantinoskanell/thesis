@@ -1,0 +1,17 @@
+{
+ "forward_cycles_median": 14304.0,
+ "forward_cycles_max": 17099,
+ "learn_cycles": 100739,
+ "learn_cycles_no_diag": 95996,
+ "learn_cycles_64lane": 39299,
+ "bram": {
+  "sr": 117,
+  "shadow": 161
+ },
+ "dsp": {
+  "E1": 126,
+  "E2": 126
+ },
+ "sr_lane_lut": 307,
+ "sr_lane_ff": 41
+}

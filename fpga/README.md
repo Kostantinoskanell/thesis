@@ -1,9 +1,15 @@
 # FPGA track (H3): the whole SNN v2 + plasticity engine in programmable logic
 
-**Status (2026-11-27):** D1 done in simulation (bit-exact Python integer golden model,
+**Status (2026-12-03):** D1 done in simulation (bit-exact Python integer golden model,
 quantisation study, memory budget) and a first HLS C++ core with a g++ C-simulation testbench
-that is bit-exact with the golden model. No Xilinx toolchain is installed on the development PCs,
-so nothing is synthesised yet. Evidence and numbers: [`archive/F1_fixed_point/`](../archive/F1_fixed_point/README.md).
+that is bit-exact with the golden model (F1). **F2 (2026-12-03):** a separate plasticity-engine IP
+(`hls/plast_engine.*`: ThreshAdapt with 24-bit offsets + rank-1 e-prop with per-lane xorshift32
+stochastic rounding, no shadow weights = D29 for a Zynq-7020) next to the forward core, sharing
+its BRAM; forward + plasticity C-simulated bit-exact over closed-loop MuJoCo episodes; static
+latency/resource estimate; the SR lane unit as hand-written SystemVerilog, checked with Verilator
+(pip wheel). No Xilinx toolchain is installed on the development PCs, so nothing is synthesised
+with Vivado/Vitis yet. Evidence and numbers: [`archive/F1_fixed_point/`](../archive/F1_fixed_point/README.md),
+[`archive/F2_plasticity_engine/`](../archive/F2_plasticity_engine/README.md).
 Plan of record: `archive/R1_thesis_review/README.md` §5 + Phase D, decision D28 in
 `docs/references/sota_decisions.md`. This file replaces the old "PL computes only the R-STDP
 weight update" scope, which R1 §5 rejected.
@@ -20,13 +26,14 @@ weight update" scope, which R1 §5 rejected.
                                                         * TD critic (linear, 37-d), softmax of the 4 logits,
                                                           third factor Lout = delta (onehot - pi) for e-prop
                                                         * AXI-DMA + AXI-Lite driver (PYNQ overlay)
-                                                      PL (Vitis HLS core, fpga/hls/):
+                                                      PL (Vitis HLS, fpga/hls/; two IPs sharing BRAM):
                                                         * sigma-delta LiDAR encoder (64 event channels)
                                                         * ALIF 105 -> 512 -> 512 -> 4 leaky readout, T = 5,
                                                           time-multiplexed, event-driven layer 1 / readout
-                                                        * ThreshAdapt engine (per-neuron thresholds)
-                                                        * e-prop engine: rank-1 updates of the input layer
-                                                          and readout (ABCD weight-update datapath)
+                                                        -- plasticity engine plast_engine (F2) --
+                                                        * ThreshAdapt (per-neuron thresholds, int24 offsets)
+                                                        * e-prop: rank-1 updates of the input layer and
+                                                          readout, SR write-back with lane LFSRs (ABCD unit)
  action (argmax) ◀── UDP ───────────────────────────── PS reads the 4 readout sums + spike statistics
 ```
 
@@ -84,10 +91,30 @@ int8 / int6 / int4 presets (6,840 decisions), in three modes:
 
 See `archive/F1_fixed_point/README.md` §5.
 
-**Not yet done:** synthesis (Vitis HLS not installed), stochastic-rounding write-back in C++ (in
-Python: `round_mode="stochastic"`), DMA/PYNQ driver, cocotb/RTL co-simulation.
+**F2 additions** (see `archive/F2_plasticity_engine/README.md`):
 
-**Latency estimate (unsynthesised, 100 MHz, 16 lanes):** layer-0 current 512 × 105 / 16 ≈ 3.4 k
+| file | content |
+|---|---|
+| `plast_engine.h/.cpp` | plasticity-engine IP `plast_engine(s_in, s_out, cmd, flags, status, W0, W1T, W2T, REC_V, REC_Z1, REC_X, DTH)`: AXI4-Stream + AXI4-Lite like `snn_core`, shared memories as `INTERFACE bram` ports (port B of the forward core's true-dual-port BRAMs). Commands PE_LOAD, PE_TA_RESET, PE_LEARN (flags bit 0 ThreshAdapt, bit 1 e-prop) |
+| `snn_system.h/.cpp` | C-sim glue: forward core + engine on the same memories (`#include "snn_core.cpp"` models the shared BRAM; `snn_core.cpp` unchanged) |
+| `tb_plast_engine.cpp` | testbench: per decision STEP (forward, TA off in the core) + PE_LEARN with the recorded third factor, 31 + 7 words compared |
+| `tv_f2/<set>/` | vectors (git-ignored) from `scripts/f2_export_vectors.py`; `make tv_f2`, `make csim_f2` |
+| `../hdl/sr_lane.sv`, `../hdl/tb_sr_lane.cpp` | one SR write-back lane in SystemVerilog + Verilator testbench (`scripts/f2_rtl_check.py`) |
+
+**F2 C-sim result:** 0 mismatching words over 12,781 decisions in 9 vector sets: 5 closed-loop sets
+(30 MuJoCo episodes, 9,740 decisions, nets 0/1/2, int8 and int6, the golden model driving the
+robot; flags TA + e-prop and TA only) and 4 open-loop stress sets (matched η: up to 966 int8
+weight changes per decision; int8/int6/int4; flags TA + e-prop and e-prop only).
+Verilator: `sr_lane.sv` bit-exact on 80,896 per-synapse vectors (3 lanes).
+
+**Not yet done:** synthesis (Vitis HLS / Vivado not installed), DMA/PYNQ driver, co-simulation of the
+HLS output. The F1 `snn_core` e-prop path (CMD_EP_LOAD / CMD_LEARN, shadow weights) is kept as the
+UltraScale+ variant; the F2 engine is the Zynq-7020 variant.
+
+**Latency estimate (unsynthesised, 100 MHz, 16 lanes; F2 refines it in
+`archive/F2_plasticity_engine/resource_estimate.md`: forward 14.3k cycles median / 17.1k max,
+PE_LEARN TA + e-prop 101k cycles = 1.0 ms, 0.39 ms with a 64-lane W1T.q backprop, TA only 2.1k
+cycles; total ≤ 1.2 ms = 3 % of the 40 ms period):** layer-0 current 512 × 105 / 16 ≈ 3.4 k
 cycles (the C++ requests a 16-way unroll with a cyclic partition of W0; unsynthesised, so the achieved II is unverified), neuron
 updates 2 × 5 × 512 = 5.1 k cycles, event-driven layer-1 accumulation ≈ 160 spikes × 512 / 16 ≈
 5.1 k cycles → ≈ 14 k cycles ≈ 0.14 ms per decision, i.e. < 1 % of the 40 ms decision period.
@@ -95,13 +122,17 @@ H3d (≤ 5 ms added loop latency) is therefore dominated by UDP/Linux, not the c
 
 ## 4. Board (D28) and memory budget
 
-Full table: `archive/F1_fixed_point/memory_budget.md` (`scripts/f1_memory_budget.py`).
+Full table: `archive/F1_fixed_point/memory_budget.md` (`scripts/f1_memory_budget.py`); F2 adds the
+recording memories and the engine (`archive/F2_plasticity_engine/resource_estimate.md`; DSP estimate
+126 DSP48 = 57 % of a 7020, 35 % of a ZU3EG; one SR lane 307 LUT / 41 FF / 2 DSP48E1 by yosys).
 
 | scenario (int8 weights) | BRAM36 (16 lanes) | Zynq-7020 (140) | ZU3EG (216) | KV260 / Pynq-ZU (144 BRAM + 64 URAM) |
 |---|---|---|---|---|
 | frozen inference | 81 | fits (58 %) | fits (38 %) | fits |
 | + ThreshAdapt (16-bit state) | 84 | fits (60 %) | fits (39 %) | fits |
 | + e-prop rank-1, stochastic rounding (no shadow) | 101 | fits (72 %) | fits (47 %) | fits |
+| F2 full system incl. recordings + engine traces, SR | 117 | fits (84 %) | fits (54 %) | fits |
+| F2 full system, 16-guard-bit shadow | 161 | **NO (115 %)** | fits (75 %) | fits |
 | + e-prop rank-1, 16-guard-bit shadow weights | 143 | **NO (102 %)** | fits (66 %) | fits |
 | + per-synapse eligibility (plastic layers, 16 bit) | 171 | NO | fits (79 %) | fits |
 | all 318k synapses plastic + eligibility | 519 | NO | NO | fits (55 BRAM + 64 URAM) |
@@ -122,6 +153,37 @@ fit a 7020 even for inference.
 | H3d | ≤ 5 ms added loop latency (HIL, UDP) | latency percentiles of the UDP round trip vs the software controller | needs board |
 | H3e (expected negative) | board static power dominates system energy | idle vs active power | needs board |
 
+## 5b. Next hardware step: HIL plan (for whoever gets a board)
+
+Goal: H3c/H3d on hardware, then H3a/H3b/H3e with the power rig. Everything up to the bitstream is
+reproducible without a board; the steps below assume Vivado/Vitis (free WebPACK/Standard licence,
+installed by the student, not by an agent) and a PYNQ-Z2 (Zynq-7020) or Kria KV260 / Pynq-ZU.
+
+1. **Synthesis + co-sim (no board).** `vitis_hls`: top `snn_core` and top `plast_engine` as two IPs
+   (`INTERFACE bram` ports of the engine -> BRAM ports in the block design; the forward core's big
+   arrays move to external `bram` ports too so both IPs see the same true-dual-port BRAMs).
+   C/RTL co-simulation with the existing testbenches (`tb_snn_core.cpp`, `tb_plast_engine.cpp` drive
+   the same vectors). Compare II/latency/resources with `archive/F2_plasticity_engine/resource_estimate.md`.
+2. **Block design.** Zynq PS + AXI-DMA (MM2S/S2MM to the two AXI-Stream pairs through an AXIS switch)
+   + AXI-Lite (cmd/flags/status of both IPs) + an AXI GPIO pin toggled at STEP start / LEARN end
+   (latency + power synchronisation). 100 MHz on the 7020.
+3. **PS driver (`fpga/pynq/`, PYNQ Python first, C later).** `load(params.bin, pe.bin)`;
+   per decision `step(frame) -> (S[4], action, stats)`, then `learn(Lout[4]) -> 7 words`. First test:
+   replay `tv_f2/cl` on the board and require 0 mismatching words (the same check as the C-sim).
+4. **UDP HIL with MuJoCo.** Host PC runs `Go2NavEnv` + walker; per 40 ms decision it sends the
+   37-float observation + reward + done (UDP, one datagram, sequence number + host timestamp); the
+   PS quantises (`quantise_direct`, `quantise_nearness`, the exact golden code), runs STEP, returns
+   the action, then computes the TD error (float critic on the ARM), Lout, and runs LEARN while the
+   host simulates the next 40 ms. Log both sides. A host-side "golden shadow" re-runs
+   `FxpPlasticController` on the received frames and flags any divergence (bit-exactness in the loop).
+5. **Measurements.** H3d: round-trip latency percentiles (p50/p95/p99) of UDP + STEP vs the software
+   controller on the host; target ≤ 5 ms added. H3c: the F1 paired protocol (P1 statistics, TOST ±5)
+   with the board in the loop on a reduced unit set (MuJoCo time is the bottleneck, not the board).
+6. **Power (D4, section 6).** INA228 on the board's DC input, GPIO-synchronised windows: idle (PL not
+   configured), idle (PL configured, clocks running), back-to-back STEP, back-to-back STEP + LEARN,
+   dense-update variant (H3b), and the same network as event-driven code on the ARM (H3a).
+   Energy/decision = ∫(P − P_idle) dt over the GPIO window, ≥ 1,000 decisions per condition.
+
 ## 6. Power rig (D4)
 
 INA228 (20-bit, I²C, up to ~1 kHz conversion with short averaging) on the board's DC input via a
@@ -136,9 +198,10 @@ external rig.
 |---|---|---|
 | D1 | fixed-point golden model + quantisation study + memory budget | **done in simulation** (F1) |
 | D2 | HLS core: forward + ThreshAdapt + e-prop rank-1 / ABCD engine (done, C-sim bit-exact); synthesis + co-sim | C-sim done, synthesis open |
+| D2′ | F2: separate plasticity-engine IP (TA + e-prop SR, D29 Zynq-7020 variant), closed-loop C-sim bit-exact, static resource/latency estimate, SR lane RTL + Verilator | **done in simulation** (F2) |
 | D3 | UDP HIL with MuJoCo (PYNQ overlay, latency percentiles) | not started |
 | D4 | INA228 power rig, H3a–H3e | not started |
-| D5 | memristor-style synapse unit (bounded, LFSR stochastic rounding, device-fitted curve; D-A link) | not started |
+| D5 | memristor-style synapse unit (bounded, LFSR stochastic rounding, device-fitted curve; D-A link) | SR lane (`hdl/sr_lane.sv`, bounded, xorshift32 SR) done in F2; device-fitted curve open |
 
 ## 8. Related designs (see `docs/references/fpga_acceleration.md`)
 
@@ -149,6 +212,9 @@ external rig.
 * **hls4ml SNN** (Dillon, arXiv 2606.10008) — clock-driven HLS SNN inference with ap_fixed, ~34 µs:
   a flow to cross-check this core against.
 * **Spiker+ / Spiker-LL** (Carpegna et al.) — open inference core + local learning on PYNQ-Z2.
+* **ReckOn** (Frenkel & Indiveri, ISSCC 2022, arXiv 2208.09759) and its Zynq UltraScale+ port for
+  robot-arm control (Linares-Barranco et al., arXiv 2405.12849) — e-prop hardware whose memory
+  scales with neurons; the closest published "on-chip e-prop in a control loop on a Zynq".
 * **FeNN** (Aizaz, Knight & Nowotny, NICE 2025) — stochastic rounding + saturation for
   low-precision SNN state: the reason the golden model tests 8-bit vs 16-bit vs SR state.
 
@@ -156,6 +222,6 @@ external rig.
 
 ```
 hls/    Vitis-HLS-style C++ core + g++ C-sim testbench (this file §3)
-hdl/    (empty) hand-written SystemVerilog for the LFSR / stochastic synapse unit (D5)
+hdl/    hand-written SystemVerilog: sr_lane.sv (SR write-back lane, F2) + Verilator testbench
 pynq/   (empty) PS-side driver, UDP server, HIL client (D3)
 ```
