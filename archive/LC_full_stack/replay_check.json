@@ -1,0 +1,96 @@
+{
+ "c_snn": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 401,
+   "t": 16.04,
+   "path_m": 6.328003009449054
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 401,
+   "t": 16.04,
+   "path_m": 6.328003009449054
+  },
+  "match": true,
+  "replay_topdown": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 401,
+   "t": 16.04,
+   "path_m": 6.328003009449054
+  },
+  "match_topdown": true
+ },
+ "a_kin": {
+  "replay_topdown": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 106,
+   "t": 4.24,
+   "path_m": 1.7520000000000016
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 106,
+   "t": 4.24,
+   "path_m": 1.7520000000000016
+  },
+  "match_topdown": true
+ },
+ "b_teacher": {
+  "replay_topdown": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 300,
+   "t": 12.0,
+   "path_m": 5.311581048179836
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 300,
+   "t": 12.0,
+   "path_m": 5.311581048179836
+  },
+  "match_topdown": true
+ },
+ "d_snn8": {
+  "replay_topdown": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 427,
+   "t": 17.08,
+   "path_m": 6.1409578601895065
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 427,
+   "t": 17.08,
+   "path_m": 6.1409578601895065
+  },
+  "match_topdown": true
+ }
+}

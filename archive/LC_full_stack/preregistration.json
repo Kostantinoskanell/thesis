@@ -1,0 +1,78 @@
+{
+ "title": "L-C full-stack demo (R4): SNN v2 navigator -> velocity command -> walker -> MuJoCo Go2",
+ "written_utc": "2026-11-28T04:23:15+00:00",
+ "status": "written before any evaluation episode (seeds 14000-16999 never run before this file)",
+ "pilot": {
+  "purpose": "timing + smoke + determinism only, NOT evaluation data, never analysed for claims",
+  "seeds": "net k: 11900+1000k+i, i<20 -> 11900-11919, 12900-12919, 13900-13919 (4 arms each, 240 eps)",
+  "file": "archive/LC_full_stack/pilot/pilot_episodes.jsonl",
+  "timing": "240 episodes in 14 s on 8 workers (~0.3-0.5 s per episode); rerun of 8 episodes bit-identical",
+  "note": "pilot seeds 12900-12919/13900-13919 lie inside the originally planned 12000+ range, so the evaluation range was moved to 14000+ to stay disjoint from the pilot"
+ },
+ "world": {
+  "env": "Go2NavEnv (src/nmc/envs/go2_nav_env.py) via p2_shifts make_env('none', make_env_cfg('none', 0)): 10 m arena, 8 static + 3 dynamic cylinder obstacles (r 0.4 m, 0.15-0.4 m/s), random start/goal (>= 4 m apart), goal radius 0.6 m, 60 s limit, no shift, no sensor faults",
+  "fact": "the navigator's world IS a MuJoCo scene with the legged Go2 in it (D3); the LiDAR (32 rays, 8 m, mj_ray on geom group 4) is cast from the trunk pose every decision, collision = MuJoCo contact between any robot geom and an obstacle/wall, fall = trunk height < 0.15 m or up_z < 0.3",
+  "rates": "navigator 25 Hz (1 decision per env step); walker 50 Hz (2 ticks per decision, command held = zero-order hold); physics 250 Hz (5 substeps per tick)",
+  "commands": "navigator action -> env ACTIONS table: forward (0.6, 0, 0), left (0.3, 0, +1.0), right (0.3, 0, -1.0), brake (0, 0, 0) [vx m/s, vy m/s, wz rad/s]; all inside the walkers' training range (teacher |vx|<=~1.5, |wz|<=1.2; L9 distillation mixture |vx|<=1.2, |wz|<=1.0), so no clipping, scaling or yaw-rate limiting is applied"
+ },
+ "arms": {
+  "a_kin": "navigator on a kinematic unicycle in the SAME MuJoCo arena: trunk moved by the commanded (vx, wz) at 50 Hz (midpoint heading), legs frozen in the home pose, trunk at home height, obs vx/yaw_rate = commanded values, collision = the same MuJoCo contact check (mj_forward), cannot fall. (The P2 numbers were obtained in condition b; P2 has no kinematic run. The old kinematic env nav_env.py is PyBullet with a different layout generator, so it is not used.) Implemented by replacing bot.step on the env instance; env code untouched.",
+  "b_teacher": "navigator -> Playground MLP teacher walker (Go2RLWalker, NumpyGo2Policy, float64) = exactly the P2 / T2 training and evaluation condition",
+  "c_snn": "navigator -> L9 spiking walker t2c_sp (PopSAN T2, carried state, lambda 0.3), float32 weights; walker checkpoint data/l9_final/t2c_sp_s{k}.pt with k = navigator net index; walker state reset at episode start, carried across ticks and decisions",
+  "d_snn8": "as c with int8 per-tensor symmetric weights (l9_variants 'q8', F1 quantise_weights) = the D31 deployment path",
+  "navigator": "frozen SNN v2 nets 0, 1, 2 (assets/snn_v2/snn_v2_seed{k}.pt, SNNv2Controller, float), fresh controller per episode (evaluator behaviour)"
+ },
+ "evaluation_units": {
+  "seeds": "net k uses env seeds 14000+1000k+i, i in [0, 1000) -> 14000-14999, 15000-15999, 16000-16999; disjoint from P1/P3/P4 (7000-9xxx), E56 (9500-9639), S4b (9200-9359), T2 eval (30000-30149), T2/S5 training (20000-29xxx, 121000+), L9 walk-test (100-152, 9000-9104), old L-C demo (77000+), pilot (above)",
+  "pairing": "every arm runs the identical (net, env seed) episode list -> paired by env seed",
+  "unit": "unit = (net, block of 25 consecutive seeds): 3 nets x 40 blocks = 120 units of 25 episodes per arm (3000 episodes per arm, 12000 total); unit metric = mean over its episodes (rates) or ratio of sums (energy per metre)",
+  "size_rationale": "pilot ~0.4 s/episode -> 12000 episodes ~15 min on 8 workers, far inside the 3 h budget; N chosen for TOST power at +-5 pts, not tuned on outcomes"
+ },
+ "metrics": {
+  "success": "reached goal (distance < 0.6 m) before collision/fall/60 s",
+  "collision": "episode ended by robot-obstacle/wall contact (static/dynamic kind recorded)",
+  "fall": "episode ended by a fall",
+  "time_to_goal": "env time at goal, on episodes successful in BOTH arms of a contrast (paired)",
+  "path_length": "sum of trunk xy displacement per 50 Hz tick; on episodes successful in both arms; also path / initial goal distance",
+  "energy_per_metre": "per unit: sum over episodes of (E_nav x decisions + E_walk x ticks) / sum path_m, in uJ/m. E_nav = per-episode SNN v2 nJ/decision from measured spikes + sigma-delta events (energy_v2.snn_events_energy, int8, layer-1 current held, P2 accounting); E_walk = L9 E1-v2 int8 nJ/step (l9_energy.energy_row): spiking arms from that episode's closed-loop spike rates, teacher = its fixed int8 price (1143.2 nJ; it runs float, priced int8 as in L9), kinematic = 0 (no locomotion controller; navigator only). HEADLINE scenario = each layer's archived headline: navigator state in SRAM (P2 881 nJ), walker state in registers (L9 26.3 nJ); secondary: both SRAM, both registers. Also reported split into navigator and walker parts, and per successful-episode metre.",
+  "tracking": "per 50 Hz tick |v_xy,body - c_xy| (m/s) and |wz - c_wz| (rad/s), mean over ticks (includes transients after the navigator switches commands); 'settled' = ticks whose command has been unchanged for >= 0.5 s. Zero by construction in arm a."
+ },
+ "statistics": {
+  "protocol": "P1: paired units, two-sided paired t on unit means (Wilcoxon as check), 95 % bootstrap CI (10,000 resamples of units) of the mean paired difference, TOST via paired t at the stated margin, Holm within each family",
+  "primary_family_success": {
+   "H1": "(c) - (b) success: TOST-equivalent at +-5 pts (pre-registered hypothesis: equivalent)",
+   "H2": "(c) - (a) success within 10 pts: non-inferiority, one-sided paired t of delta > -10 pts (and 95 % CI lower bound > -10)",
+   "H3": "(d) - (a) success within 10 pts: as H2",
+   "holm": "Holm over H1-H3 (H1 uses the TOST p)"
+  },
+  "secondary_family": "Holm over: (d)-(c) success TOST +-5 (int8 = float); (b)-(a) success difference; (c)-(b) fall rate; (c)-(b) collision; (c)-(b) energy per metre (headline); (c)-(b) tracking xy; (c)-(b) time to goal; (c)-(b) path length",
+  "descriptive": "every metric for every arm with 95 % bootstrap CI over units; per-net breakdown",
+  "honesty": "report all results whatever their direction; any analysis not listed here is exploratory"
+ },
+ "deliverable_rules": {
+  "gif": "full-stack GIF = arm c, net 0, first evaluation seed (14000), whatever its outcome; plus a 4-arm side-by-side of the same episode; frames checked by eye; replay outcome must match the logged row",
+  "trajectory_figure": "net 0 seed 14000 and the next two seeds (14001, 14002), all arms overlaid"
+ },
+ "code_sha256": {
+  "scripts/lc_core.py": "c4e3f501581d3ce88675edde8fc8a1b26c01e4209baa8792045a728d0f5e2f0a",
+  "scripts/lc_run.py": "763ad7c872a7ee036f7a3870f0279150cc6c34cd466e2e11cd89421eab06b1a8",
+  "scripts/lc_prereg.py": "6590b3669a6a04008ca4e37ae41d0ded0576640bd9b0e7302d2b86d103400483",
+  "src/nmc/envs/go2_nav_env.py": "9db7294a8d639b4e4c08dceb732e7e366e13ddcabc3b9f08585ac22f3b3fb0d2",
+  "src/nmc/platform/go2_rl_walker.py": "cad5507d4fbfc432f9476ec62f34e65b7a66cef4ae6b723c0d4ef6c2a05d411b",
+  "src/nmc/controllers/snn_v2.py": "d6b70732748f04cd7b20d635b3ad145405b000b4dc15129636c5086a7c5581fb",
+  "scripts/p2_shifts.py": "1178a8235e33acd9259e3017b13d4a2ef4428014e16935da0f4a720ed5e2934a",
+  "src/nmc/locomotion/np_popsan.py": "7411061c216de949c0c976433d489350accf6c54c811e2a56c22801137b09be7",
+  "src/nmc/locomotion/l9_io.py": "167dc74976f26e8efb8603e0c29198d9e1503bb63083b3c414242d3d6d7a0631",
+  "scripts/l9_variants.py": "5a3393cb04971dccb0df599987de2433dba57f15aa6e6aafde7fe0e21654e2d6",
+  "scripts/l9_energy.py": "96c7e90ae27d9a5094a018ed3cee844c3f759b010d273d4351190486bbd3e97f",
+  "scripts/la_energy.py": "57e8a7d9e591fffe3bef452c0ec01ea267cec4d6bac18a21847a8dbecc321e43",
+  "src/nmc/eval/energy_v2.py": "6f8b3ee103614acfd19a401126b36d12667b76a2f8212b213a69b3387b4ae7ca",
+  "assets/go2_policy_export.npz": "3ec53111e6eb6a0fc2e9cea8897c74de31b04b1d2888b6a21aae2b467dce7be6",
+  "assets/snn_v2/snn_v2_seed0.pt": "a7dad956c5811eff0c9c6326ac61f7a27e7367f6e4069927d75422c348b20267",
+  "assets/snn_v2/snn_v2_seed1.pt": "4fb0731958aff16425a988a398c26380cc4b42ff161b125e28723792a0ae9c49",
+  "assets/snn_v2/snn_v2_seed2.pt": "6d42273c9c572be7e5ae81fb21f36aac19161d8f54670e14845208541539b8bb",
+  "data/l9_final/t2c_sp_s0.pt": "a732d25d7eabf2dc608045a19a92534e7393619637717377c73925f0d7c12419",
+  "data/l9_final/t2c_sp_s1.pt": "1b26b03915f00937c99b864ce62e46d0c72c2253b7bc96322b61d269e7e1bbdf",
+  "data/l9_final/t2c_sp_s2.pt": "9c7f65362ddc762141548dca6cc796f848684d31d3a7734af4412ca01918d7d4"
+ }
+}

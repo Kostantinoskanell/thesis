@@ -27,3 +27,4 @@ Naming convention: `YYYY-MM-DD_short-slug.md`.
 - [2026-11-26 P1 dropout onset erratum](2026-11-26_p1-dropout-onset-erratum.md) — 'start=8' is a beam index; the fault starts at 0.5 s
 - [2026-11-28 — L9 friction shift inert (foot/floor contact priority)](2026-11-28_l9-friction-shift-inert.md)
 - [2026-11-28 — L9b: importing `l9_calib.py` runs a calibration on sys.argv (no main guard)](2026-11-28_l9-calib-import-side-effect.md)
+- [2026-12-03 — L-C: lc_run.py workers leak ~18 MB/episode (closure reference cycle → OOM); `max_tasks_per_child` recycling hangs on Python 3.11; fixed by per-episode `gc.collect()` wrapper `lc_run_gc.py` (execution-only, 96/96 rows bit-identical)](2026-12-03_lc-worker-memory-leak.md)

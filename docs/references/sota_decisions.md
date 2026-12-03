@@ -1448,3 +1448,22 @@ thing" must have an entry saying why and when to revisit._
 * *Outcome.* ThreshAdapt adapts under cmd_latency (+3.6 vs Frozen, +2.2 vs DR, 50% of the ceiling); not under
   steer_bias (harmful) or lidar_yaw (null). DR-frozen is a weak control (≤ +1.4 under E2/E3). E1 deficit is
   mostly OOD (trap ceiling +50), and ThreshAdapt's E1 gain is not reproduced by DR exposure (+8.3).
+
+## D33. L-C execution fix and reading of the full-stack result (decided autonomously 2026-12-03 in W2; revisit)
+* **Context.** The pre-registered L-C runner (`scripts/lc_run.py`, hash-locked) leaked ~18 MB per episode
+  (closure reference cycle `bot → bot.step → bot` keeps each MuJoCo model alive until the cyclic GC runs);
+  with 8 workers this OOM-killed the W1 session and nearly a second run.
+* **Options.** (a) edit the locked runner; (b) `ProcessPoolExecutor(max_tasks_per_child)` recycling;
+  (c) execution-only wrapper calling `gc.collect()` after every episode; (d) `multiprocessing.Pool(maxtasksperchild)`.
+* **Choice.** (c), `scripts/lc_run_gc.py`: same pool, same fork start, hash-locked scripts untouched. (b) was
+  tried and hangs on CPython 3.11 (retired workers are not respawned; reproduced with a trivial task).
+* **Why.** Keeps the pre-registration intact; verified by re-running 96 logged episodes (all arms, nets 0–2,
+  incl. trajectory rows): identical on every field except wall time. Cost: a few ms per episode.
+* **Fallback.** (d).
+* **Outcome.** 12 000/12 000 pre-registered episodes. The spiking walker is **not** equivalent to the MLP teacher
+  inside the full stack (−5.9 pts [−7.4, −4.3]; H1 fails), but stays within 10 pts of a kinematic robot
+  (H2/H3 pass) at 35 % of the teacher stack's compute energy per metre. For the thesis: the walker's 0/420
+  held-out falls in isolation (L9) do not transfer to navigation, where its worse yaw tracking (exploratory)
+  costs moving-obstacle collisions. Next lever (proposed): device-free PPO / DAgger on navigator-issued
+  command sequences (closed-loop distribution shift), not more walker capacity.
+
