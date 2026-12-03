@@ -294,6 +294,69 @@ L-B weak-leg adaptation (body shifts that cause falls), E5 onset/offset, E6 dose
 response, E7 held-out family + M10 meta-ES (lower priority now that both learning rules
 are null on SNN v2), CIM discussion paragraph, a short full-stack demo video (L-C).
 
+## 6b. Full experiment catalogue (everything designed so far, with status)
+
+The detailed design is in `archive/R4_experiment_design/README.md` §3–§5 (read it). Every
+navigation experiment uses the same arms: Frozen SNN v2, DR-frozen SNN v2, e-prop,
+R-STDP, ThreshAdapt, homeostatic per-ray input gate, (meta-learned ABCD rule), offline-
+retrain ceiling, and mechanism controls for any winner (TD-shuffle, per-episode reset,
+neuron-shuffle, no-shift pair). Work through this list after §6 A–G, choosing by expected
+thesis value; record why in the weekend log.
+
+| id | experiment | status 27 Nov | what is left |
+|---|---|---|---|
+| E1 | repeated trap map (20 layouts, cross-episode learning) | done (P3) | DR/ceiling (Track B); E6 dose-response of ThreshAdapt over trap difficulty; per-layout-type analysis (cul-de-sac vs sliding door vs zigzag) |
+| E2a | actuator asymmetry (one leg weak → pulls to one side) | screened: causes **falls**, not nav errors | run as **L-B** on the walker |
+| E2b | payload / torque loss | screened: falls | L-B |
+| E2c | command latency (1 s) | done (P3): ThreshAdapt +3.5 | DR/ceiling; E6 latency sweep (0.25–2 s) |
+| E2d | ice / sand | old nets only (M4c, null at rigor) | optional on SNN v2 |
+| — | steer bias 0.7 rad/s | done (P3): ThreshAdapt −25.8 | Track C gate must fix it |
+| E3a | LiDAR mount yaw 30° | done (P3): all ≡ | adaptive-threshold sigma-delta arm (S4) |
+| E3b | Gaussian range noise | implemented (`range_noise`), **not run** | screen severity on screening seeds → full run with all arms |
+| E3c | stale scans (k-step delay) | implemented (`lidar_stale`), **not run** | same |
+| E3d | halved scan rate | implemented (`scan_rate`), **not run** | same |
+| E4 | world shifts: faster obstacles, pursuers, denser crowds | **not implemented** | implement additively in `go2_nav_env.py`, screen, run; report dynamic-collision rate |
+| E5 | onset → offset → second shift within a block | not run | forgetting / drift after offset, transfer; most relevant for ThreshAdapt (does drift hurt after the shift ends?) |
+| E6 | severity sweep (dose-response) | not run | for every shift where an arm has an effect (traps, latency, steer bias): effect vs severity slope |
+| E7 | held-out fault family + meta-learned rule (M10 ES, ABCD) | not run | lower priority (learning rules null on SNN v2); run a cheap version only if A–G are done |
+| S4 | homeostatic per-ray input gate + adaptive-threshold sigma-delta encoder | not run | Track C |
+| D-A (i) | device-aware e-prop, P1 dropout, old nets | pilot done | Track A powered grid |
+| D-A (ii) | device-aware plasticity on SNN v2 at the strongest R4 effect | not run | after Track C: device-aware **threshold** adaptation (thresholds stored as memristive states) on traps / latency — new and directly hardware-relevant |
+| L-A | CPG + spiking residual walker | done, 1 seed | Track E (seeds, held-out test, PPO) |
+| L-B | weak-leg adaptation (60 % torque on one leg): per-leg CPG amplitude/phase/threshold adaptation vs frozen vs DR walker vs weight plasticity | not run | after Track E; heading drift, speed, falls, adaptation curve, **video** |
+| L-C | full stack: SNN v2 navigator → spiking walker | not run | end of weekend if time: one video + energy per metre |
+| CIM | compute-in-memory paragraph for the energy chapter | not written | Track G, cite measured per-MAC figures only |
+| M12 | navigator base improvement (RL fine-tune / dynamic-obstacle-aware teacher) | not run | backlog |
+
+## 6c. Archiving checklist — mandatory for EVERY experiment, no exceptions
+
+The student explicitly asked for **heavy archiving, utmost detail, md + small GIFs for
+everything**. Treat an experiment as unfinished until all of this exists:
+
+1. `archive/<ID>/README.md`: question/hypothesis, design, pre-registered criteria (written
+   **before** running, with the date), exact reproduce commands, environment/commit hash,
+   results tables with 95 % CIs and Holm p, verdict against each criterion, mechanism
+   controls, caveats/threats to validity, negative results stated plainly, file list.
+2. Raw data: per-episode CSVs, run logs, JSON configs, seeds used, η/severity choice files
+   (hash-lock them when they are pre-registered).
+3. Figures (PNG, readable, legends never covering data): forest plot of Δ vs Frozen,
+   learning curves (success per episode index), per-net / per-layout breakdown,
+   failure-composition bars (reached / static collision / dynamic collision / timeout /
+   fall), energy where relevant.
+4. **GIFs (small, ~80–90 dpi, < 400 KB each), at least two per experiment:**
+   - an **episode replay** of the robot (top-down map + LiDAR rays + trajectory; side by
+     side Frozen vs the winning arm, same seed), labelled with arm/episode/outcome;
+   - an **animated key figure** (forest plot or learning curves built up frame by frame);
+   - for locomotion: a walking video GIF (MuJoCo replay) for every policy claimed to walk,
+     forward and backward, plus a frame strip PNG.
+   - for literature/reviews/statistics/energy work too: an animated summary figure.
+   State in the README whether a replay is typical or a best case.
+5. Debug-log entry for every non-trivial problem (`docs/debug-log/`, + index line).
+6. Decision entry in `docs/references/sota_decisions.md` when a method choice was made,
+   with the papers that justified it; references added to `docs/references/<topic>.md`.
+7. ROADMAP row + R4 phases table updated; weekend log updated; memory updated at day end.
+8. Local commit (no push), excluding `data/`, `assets/`, audio/video.
+
 ## 7. How to work
 
 - **Parallel subagents.** Launch independent tracks as background subagents with
