@@ -1225,6 +1225,20 @@ thing" must have an entry saying why and when to revisit._
   gain", but the trap deficit is mostly OOD, ceiling +50.4). The headroom regression and the
   trainability measurement have **not been run** yet — until they are, P1 → P2 may only be called
   "consistent with" headroom.
+* **Outcome 2 — 2026-12-03 (W2, Track HR, `archive/HR_headroom/`; lead re-ran `scripts/hr_headroom.py`,
+  identical output).** Headroom regression run as specified, with a split-half frozen regressor to remove
+  regression to the mean (the naive Δ~F slope is biased to −0.77 under a simulated true null). Pooled slopes
+  (net random effect): e-prop +0.00 [−0.05, +0.05], R-STDP −0.03 [−0.10, +0.04], ThreshAdapt −0.06
+  [−0.16, +0.04] (PC 1) / −0.10 [−0.18, −0.02] (PC 2). Between conditions, e-prop −0.07 [−0.23, +0.10],
+  which cannot be told apart from 0 or from the −0.19 implied by P1 → P2. On E1 (the only setting with real
+  between-unit variance) all slopes are flat. Share of P4's offline ceiling gap (+7.2 to +50.4 pts) captured:
+  e-prop 0–9 %, R-STDP ≤ 11 % (−18 % steer_bias), ThreshAdapt 37 % (E1) / 50 % (latency) / ≈ 0 (yaw) /
+  −107 % (steer_bias); e-prop/R-STDP fractions divide a PC-1 Δ by a PC-2 gap (not row-paired; caveat).
+  Trainability (descriptive): surrogate derivative not lower on SNN v2, but **41 % of its 2nd hidden layer is
+  dormant on clean data** (P1 nets 7–9 %) → ~40 % of readout synapses cannot move under e-prop.
+  **Fallback invoked: the nulls are not explained by headroom.** Restated (with R7): large offline headroom,
+  little of it reachable by local TD-driven rules; candidates: credit assignment and dormant-unit plasticity
+  loss. Post hoc relative to P1–P3 (estimators chosen 2026-12-03); exploratory beyond "the pooled slope is flat".
 
 ## D26. D-A tier 2: accumulate-then-write arm + reference-offset sensitivity (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
 * **Context.** The D-A pilot shows that harsh 8-level devices break e-prop (−10). Demirag et al.
