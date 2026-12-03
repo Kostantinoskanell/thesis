@@ -8,37 +8,35 @@ truth; these chapters only *report* them.
 
 | file | chapter | content |
 |---|---|---|
-| [00_abstract.md](00_abstract.md) | Abstract | draft, with filled (W1, 2026-11-28) slots |
+| [00_abstract.md](00_abstract.md) | Abstract | rewritten 2026-12-03 with all W1 results (≈ 340 words) |
 | [01_introduction.md](01_introduction.md) | 1 Introduction | motivation, system, research questions (H1/H1′, H2, HL, H3, D-A, H4), contributions, non-claims |
 | [02_background.md](02_background.md) | 2 Background | neurons, training, encodings, plasticity, spiking locomotion, navigation, energy accounting, hardware, statistics; citations from `docs/references/` only |
-| [03_platform.md](03_platform.md) | 3 Platform | Go2 in MuJoCo, RL walker, `Go2NavEnv`, shift families and severity screening, A\*/MPC teachers, Isaac Lab testbed, evaluation protocol |
+| [03_platform.md](03_platform.md) | 3 Platform | Go2 in MuJoCo, RL walker, `Go2NavEnv`, shift families and severity screening, A\*/MPC teachers, Isaac Lab testbed, evaluation protocol, PC 1 / PC 2 table |
 | [04_navigator.md](04_navigator.md) | 4 The spiking navigator | the SNN gap story 54 % → 80.9 % (S1, S2 failure, S5, S3), SNN v2 spec card |
-| [05_plasticity.md](05_plasticity.md) | 5 Online plasticity | history → P1 → P2 → P3 → DR-frozen / ceilings (filled W1) → interpretation |
-| [06_device_aware_learning.md](06_device_aware_learning.md) | 6 Device-aware learning | memristive e-prop model, verification, pilot, powered grid (filled (W1, 2026-11-28)) |
-| [07_locomotion.md](07_locomotion.md) | 7 Spiking locomotion | PPO failure, distillation + DAgger, R-STDP on the gait, L5/L8 energy, L-A CPG residual (1 seed) |
-| [08_energy.md](08_energy.md) | 8 Energy | M6 → E1 v2 → QNN twin → SNN v2 881 nJ; cost of learning; locomotion; CIM framing |
-| [09_fpga.md](09_fpga.md) | 9 FPGA | reframed H3, architecture, memory budget, H3a–H3e, golden model + HLS (filled (W1, 2026-11-28)) |
-| [10_discussion.md](10_discussion.md) | 10 Discussion | answers so far, synthesis, threats to validity, process lessons |
-| [11_future_work.md](11_future_work.md) | 11 Future work | M10 meta-ES, E5–E7, S4, L7, L-B, L-C, FPGA D3–D5, real robot |
+| [05_plasticity.md](05_plasticity.md) | 5 Online plasticity | P1 → P2 → P3 → P4 DR-frozen / ceilings → S4′ gate → S4b held-out shifts → E5/E6 dose-response → interpretation |
+| [06_device_aware_learning.md](06_device_aware_learning.md) | 6 Device-aware learning | memristive e-prop model, verification, pilot, powered grid tier 1, D-A2 slot (W2) |
+| [07_locomotion.md](07_locomotion.md) | 7 Spiking locomotion | PPO failure, distillation + DAgger, R-STDP on the gait, L5/L8 energy, L-A (1 seed), L9 MuJoCo walker, L9b follow-ups, L9c / L-C slots (W2) |
+| [08_energy.md](08_energy.md) | 8 Energy | M6 → E1 v2 → QNN twin → SNN v2 881 nJ; cost of learning; locomotion incl. L9; CIM pointer |
+| [09_fpga.md](09_fpga.md) | 9 FPGA | reframed H3, architecture, memory budget, H3a–H3e, golden model + HLS (F1), F2 slot (W2) |
+| [10_discussion.md](10_discussion.md) | 10 Discussion | answers, synthesis, **limitations (§10.3)**, **compute-in-memory (§10.4)**, process lessons, literature |
+| [11_future_work.md](11_future_work.md) | 11 Future work | M10 meta-ES, E7, adaptive gate, stronger DR, headroom regression, L-B, tier-2 devices, FPGA D3–D5, real robot |
 
 ## Chapter status
 
-| chapter | status | words (approx.) | waiting on |
+| chapter | status | words (`wc -w`, 2026-12-03) | waiting on |
 |---|---|---|---|
-| 00 Abstract | draft | 495 | W1 results; trim to ≤ 300 words |
-| 01 Introduction | outline + key paragraphs | 1,078 | final contribution list after W1 |
-| 02 Background | outline + key paragraphs | 1,657 | key paragraphs §2.5, §2.8; citations of §2.10 to be added to `docs/references/` |
-| 03 Platform | outline + draft paragraphs | 1,112 | compute table (§3.8) |
+| 00 Abstract | draft, all W1 results | 420 (body ≈ 340) | trim ~40 words; W2 results |
+| 01 Introduction | outline + key paragraphs; contributions updated | 1,274 | W2 results |
+| 02 Background | outline + key paragraphs | 1,657 | key paragraphs §2.5, §2.8; R6/TTAB/TEMPO citations could be added to §2.10 |
+| 03 Platform | outline + draft paragraphs; compute table filled | 1,332 | PC 1 RAM / MuJoCo version not recorded |
 | 04 Navigator | **results draft** | 2,599 | optional TOST SNN v2 vs MLP; side-by-side render |
-| 05 Plasticity | **results draft** (§5.1–5.4, 5.6–5.7); filled (W1, 2026-11-28) §5.5 | 4,647 | Track B (`archive/P4_dr_ceiling/`), Track C (`archive/S4_homeostatic_gate/`) |
-| 06 Device-aware learning | **results draft** (pilot); filled (W1, 2026-11-28) §6.5 | 2,257 | Track A (D-A tier-1 grid) |
-| 07 Locomotion | **results draft** | 2,416 | Track E (blocked on PC 2: no Isaac Lab) |
-| 08 Energy | **results draft** | 1,901 | SNN v2 per-task energy; learning-cost re-pricing on SNN v2 |
-| 09 FPGA | plan + filled (W1, 2026-11-28) | 1,208 | Track D (`archive/F1_fixed_point/`) |
-| 10 Discussion | outline + draft paragraphs | 1,125 | everything above |
-| 11 Future work | outline | 495 | — |
-
-*(Word counts measured with `wc -w` on 2026-11-27, including tables and source tags.)*
+| 05 Plasticity | **results draft**, §5.5.4 S4b and §5.5.5 E5/E6 added | 7,568 | headroom regression (`TODO`) |
+| 06 Device-aware learning | **results draft** (pilot + tier-1 grid) | 3,153 | `TODO(W2)` D-A2 (`archive/DA2_accumulate_write/`); SNN v2 re-scope decision |
+| 07 Locomotion | **results draft**, §7.9 L9b added | 3,935 | `TODO(W2)` L9c (`archive/L9c_device_walker/`), L-C (`archive/LC_full_stack/`) |
+| 08 Energy | **results draft**, L9 rows added | 2,156 | SNN v2 per-task energy; learning-cost re-pricing on SNN v2 |
+| 09 FPGA | plan + F1 results | 1,613 | `TODO(W2)` F2 (`archive/F2_plasticity_engine/`) |
+| 10 Discussion | **draft**; limitations + CIM written | 4,342 | W2 results (H3/HL rows) |
+| 11 Future work | outline, updated | 792 | — |
 
 ## Conventions
 
@@ -48,9 +46,11 @@ Numbers are copied from the archive README tables; unit means and paired Δ of P
 D-A pilot were additionally recomputed from the episode CSVs (all matched to the reported
 precision). Values marked *derived* are arithmetic on archived counts, not archived numbers.
 
-**Placeholders.** `TODO(W1)` slots (weekend results, 27–29 Nov 2026) were all filled on 2026-11-28 from verified archives;
-fill only from the corresponding archive after verification, never from memory. Plain `TODO` =
-open item not scheduled this weekend. `[cite-TODO]` = a work cited in an archive but not yet in
+**Placeholders.** `TODO(W1)` slots (weekend results, 27–29 Nov 2026) were all filled on 2026-11-28
+(P4, S4′, D-A grid, F1, L9) and 2026-12-03 (S4b, E5/E6, L9b were added as new sections; no
+`TODO(W1)` remains). `TODO(W2)` = result of a run in progress in the W2 session from 3 Dec 2026
+(L-C, L9c, F2, D-A2); fill only from the corresponding archive after verification, never from
+memory. Plain `TODO` = open item not scheduled. `[cite-TODO]` = a work cited in an archive but not yet in
 `docs/references/` (must be added and verified first).
 
 **Statistical language.**
@@ -71,7 +71,7 @@ figures are copied here. Captions end with their source tag.
 three first-generation ALIF navigators used in P1 and D-A; MLP r9 = the T2 MLP student (round 9 +
 motion channels); ThreshAdapt = per-neuron homeostatic threshold adaptation (M14 rule).
 
-## Known archive discrepancies (found while drafting, 2026-11-27)
+## Known archive discrepancies (items 1–13 found while drafting, 2026-11-27; items 14–24 on 2026-12-03)
 
 These do not change any conclusion, but the thesis must quote one consistent value. Paths are
 repo-relative.
@@ -118,7 +118,51 @@ repo-relative.
     ("Pilot results so far", 7 Frozen units, e.g. e-prop L64 +7.1, L8 −10.5) above the final table
     (8 units, +6.7, −10.0). Cite only the final table / `pilot_table.md`.
 13. **`fpga/README.md`** still describes the superseded "PL does only the R-STDP update" plan
-    (R1 §5 replaced it).
+    (R1 §5 replaced it). *(Resolved: F1 rewrote it, see Chapter 9 status.)*
+
+Found 2026-12-03 (W2 Track G), not fixed in the archives:
+
+14. **`archive/P4_dr_ceiling/README.md` line 7** says "103,200 evaluation episodes"; its own §1 table
+    and §10 log give 28,800 reference + 32,400 new = 61,200 main episodes (+ 2,700 sanity, + 4,200
+    training collection). 103,200 is not explained anywhere. Chapters quote 61,200.
+15. **P4 TL;DR 5 / §4.4(3) and D32**: "DR helps on the end gaps, ThreshAdapt on the U cul-de-sacs".
+    P4's own per-layout table (`analysis/criteria_p4.md`) and P3 §3 show ThreshAdapt also large on
+    end gaps 121 / 120 / 17 (+47 / +53 / +32 pts on PC 2; +48 / +46 / +35 on PC 1); it does nothing
+    only on end gaps 75 / 79, which are where DR gains most. Chapter 5 §5.5.2 uses the precise version.
+16. **`archive/L9b_walker_followups/README.md` §3** says the untuned walker falls "in 65–81 % of
+    held-out episodes" at 16/8 levels; L9 §5b includes L16 s2 d5 r1 at 529/840 = 63.0 % (L9 TL;DR:
+    "+63 to +81 pts"). Chapter 7 uses +63 to +81.
+17. **`archive/R6_literature_2026-11-28/README.md` Topic 4, implication 1** still reads "Our D-A
+    result (16 levels OK, …)"; only the context note at the top carries the 2026-11-28 erratum.
+18. **D25's pre-stated prediction** ("DR-frozen absorbs most of the cmd_latency ThreshAdapt gain, less
+    of the trap gain") was falsified by P4 (DR +1.4 of +3.6 under latency, +8.3 of +18.6 on E1), but
+    neither the P4 README, D25 nor D32 records the outcome. D25's headroom regression was never run.
+    Chapter 5 §5.5.2 and Chapter 10 §10.2(a) report it.
+19. **D31 main text** still says "16-level memristors are not usable"; the L9b amendment inside the
+    same entry revises it (fine-tuned: 7.4 % falls). The main text is not marked as superseded.
+20. **D30 "Result" bullet** lists the S4′ latency pass (+1.4 [+0.1, +2.7]) as met; the E5/E6
+    amendment in the same entry reports its non-replication (+0.8 [−0.8, +2.3]). Not a conflict, but
+    anyone reading only the "Result" bullet gets the wrong picture.
+21. **S4b, E56, L9, L9b, P4 README headers** say "Nothing here is committed (the lead commits)"; all
+    were committed in W1 (W1 log). Cosmetic.
+22. **`docs/references/compute_environments.md`** lacks PC 1's RAM and MuJoCo version, which the
+    reproducibility discussion would need.
+23. **Frozen SNN v2 at steer_bias 0.7 rad/s** is 46.4 % (P4/S4′, seeds 8000–8039), 50.4 % (E6, seeds
+    9500–9539) and 48.2 % (E5 window, seeds 9600–9639); ThreshAdapt − Frozen −25.1 / −29.6 / −26.8.
+    Different seeds, all PC 2; not a conflict, but always quote the study with the number.
+24. **`competition/`** slides/report may still quote the pilot's "16-level +8.8" (flagged by the W1
+    lead, rule 3: not touched; not checked here).
+
+Thesis numbers that disagreed with their archive source and were corrected on 2026-12-03:
+05 §5.5.2 cmd_latency Frozen 49.8 → 49.7 % (the CSV value is exactly 49.75 %, a rounding tie; the
+archives print 49.7, so the thesis now does too); 05 §5.5.2 "effects have the same sign on all three
+nets" was false for DR-frozen − Frozen (recomputed per net: consistent only on E1 and no shift); 05 §5.5.3 "all three networks agree in
+sign" was not true for the no-shift cell (+2.0 / −0.3 / −1.3); 07 §7.8 device falls "+65–81" → "+63 to +81" pts;
+07 §7.8 L-C demo fall attributed to the MLP walker → spiking walker; 07 §7.8 PPO ΔCoT sign;
+09 §9.3 / Table 9.1 (SNN v2 int8 "not yet checked", e-prop trace memory 55,808) → F1 results;
+05 §5.4.7, 10 §10.1/§10.3, 00, 11 stale statements (missing DR/ceilings, "H3 not started",
+"locomotion single-seed", E5/E6/PPO/encoder listed as future work); 06 src tag "Proposed powered
+grid" → "Powered grid design".
 
 ## Rules for editing these chapters
 

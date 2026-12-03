@@ -5,6 +5,7 @@
 > C-simulated only. Vivado/Vitis are not installed on the weekend PC and will not be installed
 > (licence acceptance), so nothing is synthesised [src: WEEKEND_PROMPT_2026-11-28.md §4 rule 4].
 > `fpga/README.md` was rewritten by F1 and now matches the R1 §5 plan (whole SNN + plasticity in PL).
+> §9.6.1 has a `TODO(W2)` slot for F2 (the plasticity engine in HLS, in progress on 3 Dec 2026).
 
 ## 9.1 Why the question changed
 
@@ -53,18 +54,20 @@ Zynq-7020: 140 BRAM36 ≈ 630 KB [src: archive/R1_thesis_review/README.md §5].
 | old ALIF navigator weights (73→512→512→64) | 332,288 | 332 KB | archive/R1_thesis_review/README.md §5 |
 | old net, eligibility traces of plastic layers (input + readout) | ≈ 70k | 70 KB | same |
 | **SNN v2 weights (105→512→512→4)** | **317,952** | ≈ 318 KB *(derived: 1 byte per weight)* | archive/P2_snn_v2/README.md §1 |
-| SNN v2, e-prop traces of plastic layers (105×512 + 512×4) | 55,808 *(derived)* | ≈ 56 KB *(derived)* | derived from archive/P2_snn_v2/README.md §3 |
+| SNN v2, e-prop eligibility traces | none needed: for SNN v2 the e-prop update is exactly rank-1 per decision (§9.5) | 0 | archive/F1_fixed_point/README.md TL;DR 4 |
 | SNN v2, ThreshAdapt state | 1,024 offsets (+ rate estimates) | ≈ 1–3 KB *(derived)* | archive/M14_new_arms/README.md |
 
-*Table 9.1 — Rows marked "derived" are arithmetic on archived counts, not archived numbers.*
+*Table 9.1 — Rows marked "derived" are arithmetic on archived counts, not archived numbers. The
+full per-item BRAM36 budget (lanes, banking, URAM boards) is in
+archive/F1_fixed_point/memory_budget.md and summarised in §9.5.*
 
 The R1 review concluded that the old network fits at int8 with ~35 % BRAM spare and does not fit
 at 16-bit weights, so **int8 is mandatory** [src: archive/R1_thesis_review/README.md §5]. SNN v2
 is slightly smaller. A 256-neuron e-prop core already fills ~80 % of a Zynq-7020 in the literature,
 so the 1,024-neuron network must be time-multiplexed [src: archive/R1_thesis_review/README.md §4].
 int8 post-training quantisation did not hurt the old navigators in closed loop (E1b, |Δ| ≤ 3.7
-pts, n.s.) [src: archive/E1_energy_v2/README.md "Method"]; it has **not** yet been checked for
-SNN v2 (§9.5).
+pts, n.s.) [src: archive/E1_energy_v2/README.md "Method"]; for SNN v2 the closed-loop check is in
+§9.5 (int8 TOST-equivalent to float).
 
 ## 9.4 Hypotheses (H3a–H3e)
 
@@ -130,6 +133,15 @@ int8 input weights change, plus a saturation stress test with > 10⁶ saturation
 [src: archive/F1_fixed_point/README.md TL;DR 6, §5]. **Nothing is synthesised** (no Vitis on the
 weekend PC). The latency figures are estimates: ≈ 14k cycles ≈ 0.14 ms per inference at 100 MHz with
 16 lanes; the e-prop LEARN pass ≈ 82k cycles ≈ 0.8 ms; both well inside the 40 ms control period.
+
+### 9.6.1 Plasticity engine in HLS (F2) — `TODO(W2)`
+
+F1 C-simulated the forward pass with ThreshAdapt and rank-1 e-prop at the golden model's numerics.
+A dedicated plasticity-engine track (ThreshAdapt with 24-bit offsets, rank-1 e-prop with stochastic
+rounding, bit-exact C-sim, resource estimate, HIL plan) started on 3 Dec 2026
+(`archive/F2_plasticity_engine/`, W2). `TODO(W2)`: fill after verification (bit-exactness against
+the golden model in LEARN mode, resource estimate vs the 60 % / 72 % BRAM figures above, and whether
+anything is synthesised — so far no Xilinx toolchain is installed).
 
 ## 9.7 Later phases (not this weekend)
 

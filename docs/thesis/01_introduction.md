@@ -1,7 +1,8 @@
 # Chapter 1 — Introduction
 
 > Status: **outline + key paragraphs**. Citations restricted to works in `docs/references/*.md`.
-> Final contribution list depends on the weekend results (filled 2026-11-28 from Chapters 5, 6, 7, 9).
+> Contribution list updated 2026-12-03 from Chapters 5, 6, 7, 9 (all verified W1 results); revisit after
+> the W2 runs (L-C, L9c, F2, D-A2).
 
 ## 1.1 Motivation
 
@@ -59,7 +60,7 @@ archive/R4_experiment_design/README.md §2]
 * **H4 (original, refuted).** The SNN degrades more gracefully under sensor noise. Kept as an
   honest negative (Chapter 10).
 
-## 1.4 Contributions (draft; status as of 27 Nov 2026)
+## 1.4 Contributions (draft; status as of 3 Dec 2026)
 
 1. **A spiking navigator that matches its MLP counterpart under sensor faults** — 80.9 ± 1.4 %
    vs 81.3 %, paired Δ −0.4 [−5.8, +5.1] (no detectable difference; equivalence within ±5 not
@@ -72,14 +73,24 @@ archive/R4_experiment_design/README.md §2]
    shifts; homeostatic threshold adaptation is the only mechanism with effects, and its sign
    depends on the shift (+19.9 trap, +3.5 latency, −25.8 steer bias) (Chapter 5) [src:
    archive/P1_powered_retest/README.md; archive/P3_adaptation/README.md]. Against DR-frozen and
-   offline-retrain controls it "adapts" under latency only; an efference-copy gate makes it safe
-   under steering bias (Chapter 5 §5.5).
+   offline-retrain controls it "adapts" under latency only (half of a small ceiling gap); its harm
+   and its gain both grow with shift severity, and it leaves no lasting trace once a shift ends. An
+   efference-copy gate keeps it TOST-equivalent to frozen on all nine shifts tested (five held out;
+   on the one held-out shift where ungated adaptation hurt, the harm was only partly removed) but
+   also removes most of the latency gain — protective, not adaptive (Chapter 5 §5.5) [src:
+   archive/P4_dr_ceiling/README.md; archive/S4_homeostatic_gate/README.md;
+   archive/S4b_gate_heldout/README.md; archive/E56_dose_onset/README.md].
 3. **A device-aware e-prop model** and a powered grid (120 units) showing that realistic
-   32-level memristive devices keep the full learning gain, 16-level devices about a quarter,
-   and harsh 8-level devices break it (Chapter 6).
+   32-level memristive devices keep essentially all of the learning gain (91 % [68, 118]), 16-level
+   devices about a quarter, and harsh 8-level devices break it; update resolution, not static
+   programming error, appears to be the limit (exploratory) (Chapter 6) [src:
+   archive/DA_device_plasticity/README.md "Powered grid tier 1 — result"].
 4. **A spiking Go2 walker** distilled from an MLP teacher, with a documented account of why direct
    PPO fails; re-built in the navigator's own simulator (MuJoCo, 3 seeds, held-out test) where it
-   walks without falls at 26 nJ per step (int8), at worse velocity tracking (Chapter 7).
+   walks without falls at 26 nJ per step (int8), at worse velocity tracking; device-aware
+   fine-tuning makes it usable on 16-level memristive weights (7.4 % vs 69 % held-out falls),
+   though not float-equivalent (Chapter 7) [src: archive/L9_mujoco_spiking_walker/README.md;
+   archive/L9b_walker_followups/README.md].
 5. **An energy accounting** that moves the navigator's claim from "10.4× cheaper" to "2.7× below a
    dense and 1.37× below a sparse int8 MLP, and 0.83× of its own sparse 3-bit twin" — i.e. the
    saving is sparse event-driven computation, not spiking per se (Chapter 8).
@@ -92,8 +103,11 @@ archive/R4_experiment_design/README.md §2]
 * No "first" claim for spiking legged locomotion (Jiang et al. 2023 did A1, Cassie and MIT Humanoid
   in simulation) [sota_review_2026-11.md correction]; "spiking Go2" is a platform statement only.
 * No claim that hand-designed R-STDP or e-prop adapts a strong pretrained navigator.
-* No measured energy yet; all energies are analytical.
-* No real-robot result.
+* No measured energy yet; all energies are analytical, and no FPGA design is synthesised.
+* No real-robot result, and no result checked in a second physics engine for the same controller
+  (limitations in Chapter 10 §10.3).
+* No claim that homeostatic threshold adaptation "learns": its effects are within-episode or
+  seconds-long, and the trap-map gain does not meet the pre-registered learning criterion.
 
 ## 1.6 Structure of the thesis
 

@@ -125,6 +125,22 @@ Chapter 8 §8.2.
 
 * Navigation: Python 3.11, PyTorch (CPU), MuJoCo ≥ 3.10; GPU training of SNN students with a fused
   Triton ALIF kernel [src: WEEKEND_PROMPT_2026-11-28.md §2, §5; archive/P2_snn_v2/README.md §1].
-* Locomotion: Isaac Lab + rsl_rl in WSL2 (GPU).
-* `TODO`: machine specs table from `docs/references/compute_environments.md` (PC 1 laptop, PC 2).
+* Locomotion: Isaac Lab + rsl_rl in WSL2 (GPU) for the L-track up to L-A; MuJoCo (CPU rollouts,
+  GPU training) for L9/L9b, because Isaac Lab could not be installed on PC 2 (it needs an EULA
+  acceptance) [src: archive/L9_mujoco_spiking_walker/README.md §1].
+
+| | PC 1 (until 26 Nov 2026) | PC 2 (from 27 Nov 2026) |
+|---|---|---|
+| OS | Windows (science stack, conda `nmc`) + WSL2 (RL and GPU SNN training) | Ubuntu 26.04.1 LTS, native |
+| CPU / RAM | 20 cores (thread-capped runs) / — | 20 logical cores / 30 GiB |
+| GPU | RTX 4060 (WSL2) | RTX 5060 Ti 16 GB |
+| Python / env | 3.11 (Windows, torch CPU), 3.12 (WSL venvs) | 3.11, one `uv` venv, torch CUDA |
+| MuJoCo | Windows build (version not pinned) | **3.17.0, pinned** |
+| studies run | training of all navigators up to SNN v2; P1, P2, P3, D-A pilot, M-series, Isaac L-track | P4 (incl. DR and ceiling training), S4′, S4b, E5/E6, D-A grid, F1, L9, L9b (incl. walker training), and the W2 runs |
+
+*Table 3.x — [src: docs/references/compute_environments.md; archive/W1_weekend_2026-11-28/README.md
+"Step 0"]. PC-1 rows are not bit-reproducible on PC 2 (platform floating point amplified by contact
+dynamics; each machine is deterministic on its own); PC-1 and PC-2 rows are therefore never paired
+(Chapter 10 §10.3 item 3). `TODO`: PC 1 RAM and exact MuJoCo version are not recorded in
+`compute_environments.md`.*
 * Reproducibility: every archive README lists the exact commands; tests in `tests/`.

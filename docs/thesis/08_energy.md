@@ -2,7 +2,8 @@
 
 > Status: **draft (results prose)**. All energies are **analytical estimates** (45 nm
 > Horowitz arithmetic + an SRAM/DRAM access model), not measurements; the measured FPGA number
-> is Chapter 9's job. Numbers copied from the cited archives and rechecked on 2026-11-27.
+> is Chapter 9's job. Numbers copied from the cited archives and rechecked on 2026-11-27; L9/L9b
+> walker rows and the CIM pointer added 2026-12-03.
 
 ## 8.1 Why the accounting matters more than the network
 
@@ -141,8 +142,16 @@ archive/LA_cpg_residual/README.md §4.1]
 | L8 sparse T = 1 + carry, λ 0.1 | v2 int8 + SRAM | 79.2 nJ | **1.61×** (int8 MLP 127.4) | forward 3/3; commands 4/5 (seed 0), 5/5 (seed 1) | 2 |
 | L-A no-CPG T = 2, λ 0.3 | v2 int8 + SRAM | 80.0 nJ | **1.59×** | 17/17 batched | 1, test-set selection |
 | L-A CPG + SNN T = 3, λ 0.3 | v2 + CPG cost | 152.9 nJ | 0.83× | 17/17 batched | 1, test-set selection |
+| **L9 `t2c_sp` (MuJoCo), no-CPG T = 2, λ 0.3** | v2 int8, state in registers (36.1 nJ with state in SRAM) | **26.3 nJ** | **4.8×** (int8 MLP 127.4) | 0/420 held-out falls | 3, pre-registered selection, held-out |
+| L9 CPG + SNN T = 2, λ 0.3 (MuJoCo) | v2 + CPG cost | 60.5 nJ | 2.1× | 24/420 falls (fails "walks") | 3 |
+| L9b `t2c_sp` after pre-registered PPO (MuJoCo) | v2 int8 | 32.9 nJ | 3.9× | 3/420 falls | 3 |
 
-*Table 8.3 — Spiking walkers vs the MLP teacher.*
+*Table 8.3 — Spiking walkers vs the MLP teacher [L9 rows: src: archive/L9_mujoco_spiking_walker/README.md
+§4; archive/L9b_walker_followups/README.md §2]. Isaac and MuJoCo walkers have different teachers and
+different CoT scales and are not compared with each other; within MuJoCo the int8 MLP reference
+(48-128³-12, 127.4 nJ) is the same network size as L8's. The L9 energy margin is at worse velocity
+tracking than the teacher (+0.046 m/s, not equivalent), while the non-spiking MLP student of the
+same size tracks like the teacher. "vs MLP" for the CPG row is derived (127.4 / 60.5).*
 
 * The PopSAN population encoder triples the first layer (480 × 128) and every SynOp is a weight
   fetch with no reuse, so a dense-firing walker at any T ≥ 2 costs 3–12× an int8 MLP under v2 —
@@ -164,6 +173,7 @@ archive/LA_cpg_residual/]*
 |---|---|---|---|
 | navigation (SNN v2) | 881 nJ/decision at 80.9 % success | v2, measured closed-loop activity | 2.70× vs dense int8 MLP; 1.37× vs sparse; 0.83× vs own sparse 3-bit twin |
 | locomotion (L8 / L-A) | 79–80 nJ/step | v2 | ≈ 1.6× vs int8 MLP, at higher CoT (0.236 vs 0.154 single-env for L-A no-CPG T2) |
+| locomotion (L9, MuJoCo) | 26.3 nJ/step, 0/420 held-out falls | v2 | 4.8× vs int8 MLP, at worse tracking (+0.046 m/s) and CoT +4 % (≡ within ±10 %) |
 
 The earlier layer-specific message ("sparse coding suits discrete navigation, not continuous
 motor control") holds in a weaker form: both layers *can* beat a dense int8 MLP once sparsity is
@@ -178,6 +188,9 @@ E1 shows that the SNN's energy is dominated by weight fetches from SRAM. In-memo
 figures, so the point is made qualitatively and no quantitative CIM scenario is reported [src:
 archive/R4_experiment_design/README.md §3 "CIM framing"; archive/R5_prodromakis_link/README.md].
 Chapter 6 asks the complementary question: whether on-chip learning survives such devices.
+Chapter 10 §10.4 develops the discussion: why removing weight movement attacks the term on which the
+SNN's advantage in this model is built, the device-resolution target for on-chip e-prop, and the
+inference/learning precision asymmetry seen both on memristive devices and in fixed point.
 
 ## 8.9 What goes in the thesis, and how to phrase it
 

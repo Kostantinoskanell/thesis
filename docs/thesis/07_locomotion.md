@@ -1,11 +1,13 @@
 # Chapter 7 — A spiking locomotion policy for the Go2
 
 > Status: **draft (results prose)**. Numbers copied from the cited archives and rechecked
-> against their tables on 2026-11-27. **Every L-track result below is from one training seed per
-> configuration**, except the T = 1 carry replicate in L8 (§7.5); this is flagged at every claim.
-> L-A arm selection used the same 17-episode test that reports the results, so L-A numbers are
-> optimistic. The weekend MuJoCo port (L9, §7.8; Isaac Lab is not installable on the weekend PC)
-> supplies multi-seed, held-out and PPO results [src: archive/L9_mujoco_spiking_walker/README.md].
+> against their tables on 2026-11-27 (§7.1–§7.7) and 2026-12-03 (§7.8–§7.9). **Every Isaac-Lab
+> L-track result (§7.2–§7.6) is from one training seed per configuration**, except the T = 1 carry
+> replicate in L8 (§7.5); this is flagged at every claim. L-A arm selection used the same 17-episode
+> test that reports the results, so L-A numbers are optimistic. The weekend MuJoCo port (L9, §7.8;
+> Isaac Lab is not installable on the weekend PC) and its follow-ups (L9b, §7.9) supply 3-seed,
+> held-out, pre-registered results. §7.10 holds `TODO(W2)` slots for the device-walker study (L9c)
+> and the full-stack run (L-C), both in progress on 3 Dec 2026.
 
 ## 7.1 Question (HL)
 
@@ -234,20 +236,97 @@ episodes). Pre-registration sha `c2e88200…` (before any held-out episode), cho
   replicating L-A in a second simulator: the CPG smooths the gait, sparsity gives the energy win.
 * **Fixed point:** int8 and int6 are TOST-equivalent to float; int4 per tensor breaks it (+21.9 pts
   falls). **Memristive programming:** 64 levels fine; 16 and 8 levels destroy the walker
-  (+65–81 pts falls). Locomotion needs finer weights than navigation (Chapter 6: the navigator's
-  learning gain already needs 32 levels).
+  (+63 to +81 pts falls over the 16- and 8-level configurations, 840 episodes each); write noise and
+  d2d add little on top of the level count, and nonlinearity is inert for frozen weights. An
+  exploratory follow-up refuted a "no zero level" explanation (17 levels are as bad as 16). As
+  distilled, the walker needs ≥ 64 levels; §7.9 shows device-aware fine-tuning relaxes this. (The
+  navigator's *learning* gain needs ≥ 32 levels, Chapter 6; the two are different networks and
+  different uses of the devices — stored vs learned weights — and are not directly comparable.)
 * **L-B weak leg:** ThreshAdapt *raises* falls under a weak rear-left leg, 33.1 → 57.6 % (+24.5
   [+17.1, +32.9], Holm p < 1e-3); a D30-style left/right efference gate never closes under this shift
   (≤ 1.6 % of steps), so it does not help. Threshold homeostasis should not be used on the walker.
-* **Exploratory:** L-C demo — frozen SNN v2 navigator on the spiking walker reached 16/20 goals vs
-  17/20 on the MLP walker (one fall); L7-style BC-regularised PPO (3 seeds) lowered CoT by 0.106
-  [0.078, 0.137] to the teacher's level at +3/420 falls, gait checked by video.
+* **Exploratory:** L-C demo (20 episodes) — the frozen SNN v2 navigator reached 16/20 goals on the
+  spiking walker (3 collisions, 1 fall) vs 17/20 on the stock MLP walker (3 collisions, 0 falls); far
+  too small for any claim. L7-style BC-regularised PPO (3 seeds, settings chosen after one smoke
+  test) changed CoT by −0.106 [−0.137, −0.078] to the teacher's level at +3/420 falls, gait checked by
+  video; §7.9 repeats it pre-registered.
 
 **Caveats.** Mechanical CoT in MuJoCo (~2) is not comparable to Isaac (~0.15): the XML joint
-damping absorbs most actuator power. Energy is analytical. The friction shift was inert in the
-first L-B run (contact-priority bug, fixed and re-run; debug-log 2026-11-28).
+damping absorbs most actuator power (105 W of 110 W at 0.5 m/s), so CoT is compared only within
+MuJoCo. Energy is analytical (E1-v2), from closed-loop held-out spike rates. The friction shift was
+inert in the first L-B run (contact-priority bug, fixed additively and re-run with the
+pre-registered rule unchanged; debug-log 2026-11-28). Why the MuJoCo walker fires so much more
+sparsely than the Isaac one (hidden 3.2 % vs 15.6 % in L-A) is untested (candidate causes: longer
+training on a larger union, training from scratch, a different teacher) [src:
+archive/L9_mujoco_spiking_walker/README.md §4, §8].
 
-## 7.9 Summary
+## 7.9 Follow-ups on the MuJoCo walker (L9b): PPO, device-aware fine-tuning, a reafference gate
+
+> PC 2, 28 Nov 2026; five confirmatory tests, each sha256-locked before its held-out run; verdicts
+> on L9's held-out set (pre-registered), with every test repeated on a **fresh** replication set
+> (`heldout_b`, reset seeds 9200–9359) because L9's held-out set had already been looked at; fall
+> counts, PPO metrics and gate contrasts recomputed from the per-episode files by the lead [src:
+> archive/L9b_walker_followups/README.md].
+
+**Device-aware fine-tuning (pre-registered, sha `51620163…`).** `t2c_sp` was fine-tuned with the
+D-A device programming in its forward pass (nearest of L levels, 2 % programming error, 5 % d2d,
+redrawn every optimiser step; straight-through gradients to float shadow weights) plus one DAgger
+round collected on a simulated chip never used in evaluation. Evaluation programs fine-tuned and
+untuned walkers with the *same* chips (5 chips for noisy devices), paired by seed × chip × episode.
+
+| held-out falls | float | L64 | L32 | L32 s2 d5 | L16 | L16 s2 d5 | L8 |
+|---|---|---|---|---|---|---|---|
+| untuned `t2c_sp` | 0.0 % | 0.2 % | 6.2 % | 51.3 % | 69.0 % | 70.4 % | 80.5 % |
+| dq16 (tuned at L16 s2 d5) | 8.6 % | 9.8 % | 9.5 % | 21.0 % | **7.4 %** | **16.4 %** | 30.2 % |
+| dq32 (tuned at L32 s2 d5) | 1.7 % | 6.4 % | **2.9 %** | **14.4 %** | 8.1 % | 25.1 % | 51.2 % |
+
+*Table 7.3 — [src: archive/L9b_walker_followups/README.md §3]. Bold = the tuned walker on its own
+target grid.*
+
+* Three of four pre-registered hypotheses hold (tuned − untuned under the same programming, 95 % CI
+  upper bound < 0 and Holm p < 0.05): L16 −61.7 pts [−76.4, −42.1]; noisy L16 −54.0 [−65.7, −42.8];
+  noisy L32 −36.9 [−46.6, −27.0]; replication within 2 pts. Noise-free L32 does **not** hold (−3.3
+  [−10.0, +2.9]; the untuned walker already falls only 6 % there).
+* **Not float-equivalent:** no arm × device meets the descriptive "survives" margins (≤ +5 pts falls
+  and ≤ +0.03 m/s planar error vs the float walker). A second device-DAgger round (recipe chosen
+  post hoc, test pre-registered) brings L16 to 2.4 % and noisy L16 to 9.8 % falls, but by tracking
+  worse (task failures unchanged; planar error +0.037 m/s vs float at L16).
+* A tuned walker is **tied to its level grid**: dq16 in float falls 8.6 %; dq32 at L64 falls more
+  (6.4 %) than at its own L32 (2.9 %).
+* The 2 % programming error matters as much as the level count: untuned L32 falls 6 % noise-free
+  vs 51 % with noise. Energy stays 29–32 nJ/step under the target device (the untuned walker's
+  firing *rises* to 50–56 nJ at L16).
+
+**Pre-registered PPO with a fall penalty (sha `572260ee…`).** Decaying BC, asymmetric privileged
+critic, −5 terminal reward at a fall, 12.3 M samples per seed, 3 seeds, final iterate (no
+selection). Verdict set: CoT −0.199 [−0.244, −0.154] (−9 %, now 5 % *below* the teacher), planar
+error −0.024 [−0.033, −0.016] m/s (about half the gap to the teacher), falls +0.7 [+0.0, +1.9] pts
+(3/420): all three criteria met. **On the replication set the falls criterion fails** (5 vs 1 /
+420, upper bound +3.6 > +2 pts). The fall penalty did not remove the falls (all at fwd 0.8–1.0);
+part of the CoT gain is walking closer to the commanded speed (joint power rises 119 → 123 W);
+compute rises 26.3 → 32.9 nJ/step (still 3.9× below the int8 MLP). Trot preserved on video.
+
+**L-B gate with other signals.** Two further efference-copy signals (fore-aft and leg-deviation
+asymmetry of the walker's own targets) closed on ≤ 0.3 % of weak-leg steps in the pre-registered
+screen and were not tested: the walker does not change its commands for a weak leg, so no
+command-based signal can see the fault. A post-hoc **reafference** signal (servo tracking error;
+held-out test pre-registered) closes on 20.5 % of weak-leg steps and removes about 80 % of
+ThreshAdapt's harm (−19.8 pts [−28.6, −11.4] vs ThreshAdapt; replication −17.4), but it still
+falls more than doing nothing (+4.8 [+0.7, +8.6] vs Frozen; criterion G2 fails). Verdict: "reduces
+harm", not "works". There is still no setting in which threshold homeostasis helps the walker.
+
+## 7.10 Pending (W2): device walker and full stack
+
+* **L9c — device walker** (`archive/L9c_device_walker/`, running 3 Dec 2026): write-verify
+  programming with k = 0/1/3 retries at L16/L32 for the untuned and L9b-tuned walkers, PPO with
+  device programming in the loop, and (exploratory) on-chip adaptation; pre-registered on a fresh
+  held-out set. `TODO(W2)`: fill after verification.
+* **L-C — full stack** (`archive/LC_full_stack/`, running 3 Dec 2026): the SNN v2 navigator commanding
+  the spiking walker `t2c_sp` (float and int8) vs the MLP teacher walker and a kinematic-unicycle
+  reference; success, falls, energy per metre; fresh seeds ≥ 12000. `TODO(W2)`: fill after
+  verification. Until then the only full-stack evidence is the 20-episode exploratory demo of §7.8.
+
+## 7.11 Summary
 
 | step | result | claim strength | source |
 |---|---|---|---|
@@ -256,3 +335,6 @@ first L-B run (contact-priority bug, fixed and re-run; debug-log 2026-11-28).
 | R-STDP on the gait | destabilises (episodes collapse) | qualitative, small n | archive/L4_gait_check/rstdp_terrain_result.md |
 | L8 temporal shrink | T = 2–3 with carry robust; sparse T = 1 carry 79.2 nJ (1.61×) | energy replicated (2 seeds); robustness not | archive/L8_temporal_shrink/README.md |
 | L-A CPG residual | HL not supported; no-CPG control 80.0 nJ (1.59×), CoT 0.236 | single seed, test-set selection | archive/LA_cpg_residual/README.md |
+| L9 MuJoCo walker `t2c_sp` | 0/420 held-out falls, 26.3 nJ/step int8 (4.8× below int8 MLP) at worse tracking (+0.046 m/s, not ≡); CPG arms: lower CoT, more falls, 2.3× energy; int8 ≡ float; ≥ 64 device levels needed as distilled; ThreshAdapt harmful under a weak leg (+24.5 pts falls) | 3 seeds, pre-registered selection, held-out | archive/L9_mujoco_spiking_walker/README.md |
+| L9b follow-ups | device-aware fine-tuning: L16 falls 69.0 → 7.4 %, noisy L16 70.4 → 16.4 % (not float-equivalent); pre-registered PPO: CoT −9 %, tracking −0.024 m/s, falls criterion fails on replication; reafference gate reduces but does not remove ThreshAdapt harm | 3 seeds, pre-registered, replicated on a fresh set | archive/L9b_walker_followups/README.md |
+| L9c, L-C | `TODO(W2)` | — | archive/L9c_device_walker/, archive/LC_full_stack/ |

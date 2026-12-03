@@ -3,13 +3,18 @@
 > Status: **draft** for §6.1–§6.4 (pilot) and **§6.5 powered grid (120 units, 2026-11-28,
 > verified)**. §6.5 corrects the pilot's 16-level reading. Pilot numbers copied from `archive/DA_device_plasticity/README.md` and
 > `pilot_table.md`, and recomputed from `episodes_pilot.csv` (unit means, paired Δ) on
-> 2026-11-27.
+> 2026-11-27. Grid numbers from the same README ("Powered grid tier 1 — result") and
+> `grid_t1/grid_t1_analysis.md`. §6.5.5 (accumulate-then-write, D-A2) is a `TODO(W2)` slot; the
+> run is in progress (3 Dec 2026). §6.6 links to the walker result of Chapter 7 §7.9 (L9b).
 >
-> Citation note: the device-model references (NeuroSim; Serb et al. 2016; Burr et al. 2015;
-> Gokmen & Vlasov 2016; Gupta et al. 2015; Alibart et al. 2012; Luo, Peng & Yu 2019; Guo,
-> Prodromakis, Wang et al. 2025) are cited in the archive but are **not yet in
-> `docs/references/`**. They are marked `[cite-TODO]` and must be added and verified before the
-> chapter is final.
+> Citation note (updated 2026-12-03): of the device-model references cited in the archive, two are
+> now in `docs/references/`: NeuroSim, in its current version V1.5 (Read et al. 2025,
+> `memristors_hardware.md`; the archive cites the 2018 TCAD paper and the 2019 V3.0 benchmark
+> table, which are not yet listed), and Guo, Prodromakis, Wang et al. 2025
+> (`neuromorphic_robotics.md`). Serb et al. 2016, Burr et al. 2015, Gokmen & Vlasov 2016, Gupta et
+> al. 2015, Alibart et al. 2012 and Luo, Peng & Yu 2019 are still `[cite-TODO]` and must be added and
+> verified before the chapter is final. Demirag et al. 2021 and Rasch et al. 2024, used in §6.5.5
+> and §6.6, are listed.
 
 ## 6.1 Question
 
@@ -146,8 +151,8 @@ archive/DA_device_plasticity/fig_da_pilot.png]*
 
 ### 6.5.1 Design (pre-registered in the archive before launch)
 
-[src: archive/DA_device_plasticity/README.md "Proposed powered grid";
-WEEKEND_PROMPT_2026-11-28.md §6 Track A]
+[src: archive/DA_device_plasticity/README.md "Powered grid design"; WEEKEND_PROMPT_2026-11-28.md §6
+Track A]
 
 * **15 arms:** e-prop dev + Frozen dev at L64 / L32 / L16 / L8, linear and noiseless (8 arms);
   L32 nl2 s2 d5, L16 nl2 s2 d5, L8 nl3 s5 d5, e-prop + Frozen dev (6 arms); Anchor dev L16 nl2
@@ -174,18 +179,23 @@ Deviation from the design: the float `Frozen SNN` / `e-prop SNN` rows were re-ru
 reused, because PC-1 rows are not bit-reproducible on Linux. The ideal gain replicates P1:
 **+10.2 [+8.6, +11.8]** (P1: +10.1). Frozen-dev arms were verified not to learn (0 write pulses).
 
-| device | e-prop dev | matched Frozen dev | Δ [95 % CI] | Holm p | gain retained [95 % CI] |
-|---|---|---|---|---|---|
-| L64 linear | 26.8 % | 19.3 % | +7.5 [+5.8, +9.3] | 1e-13 | 74 % [55, 96] |
-| L32 linear | 26.1 % | 15.9 % | +10.3 [+8.4, +12.2] | 6e-18 | **101 % [78, 129]** |
-| L16 linear | 22.1 % | 19.8 % | +2.3 [+0.5, +4.1] | 0.028 | 23 % [5, 42] |
-| L8 linear | 14.6 % | 31.3 % | −16.7 [−19.8, −13.8] | 3e-18 | negative |
-| L32 nl2 s2 d5 | 25.3 % | 16.0 % | +9.3 [+7.1, +11.4] | 5e-13 | **91 % [68, 118]** |
-| L16 nl2 s2 d5 | 20.4 % | 18.0 % | +2.4 [+0.4, +4.5] | 0.028 | 24 % [3, 46] |
-| L8 nl3 s5 d5 | 7.2 % | 19.9 % | −12.8 [−15.6, −10.1] | 1e-14 | negative |
-| Anchor L16 nl2 s2 d5 | (η = 0) | 18.0 % | −1.1 [−3.0, +0.8] | 0.29 (TOST p 6e-5) | ≈ 0 ✓ |
+| device | e-prop dev | matched Frozen dev | Δ [95 % CI] | Holm p | TOST ±5 p | gain retained [95 % CI] | rel. programming error L0 / L2 |
+|---|---|---|---|---|---|---|---|
+| L64 linear | 26.8 % | 19.3 % | +7.5 [+5.8, +9.3] | 1e-13 | 1 | 74 % [55, 96] | 0.07 / 0.12 |
+| L32 linear | 26.1 % | 15.9 % | +10.3 [+8.4, +12.2] | 6e-18 | 1 | **101 % [78, 129]** | 0.13 / 0.25 |
+| L16 linear | 22.1 % | 19.8 % | +2.3 [+0.5, +4.1] | 0.028 | 0.002 | 23 % [5, 42] | 0.28 / 0.54 |
+| L8 linear | 14.6 % | 31.3 % | −16.7 [−19.8, −13.8] | 3e-18 | 1 | negative | 0.63 / 1.37 |
+| L32 nl2 s2 d5 | 25.3 % | 16.0 % | +9.3 [+7.1, +11.4] | 5e-13 | 1 | **91 % [68, 118]** | 0.31 / 0.58 |
+| L16 nl2 s2 d5 | 20.4 % | 18.0 % | +2.4 [+0.4, +4.5] | 0.028 | 0.010 | 24 % [3, 46] | 0.40 / 0.75 |
+| L8 nl3 s5 d5 | 7.2 % | 19.9 % | −12.8 [−15.6, −10.1] | 1e-14 | 1 | negative | 0.95 / 1.90 |
+| Anchor L16 nl2 s2 d5 (η = 0) | 16.9 % | 18.0 % | −1.1 [−3.0, +0.8] | 0.29 | 6e-5 | −10 % (≈ 0) | — |
 
-*Figure 6.2: gain retained vs levels [src: archive/DA_device_plasticity/grid_t1/fig_retention.png].*
+*Table 6.3 — Tier-1 grid, 120 paired units per contrast (3 nets × seeds 7000–7039 × 30 episodes,
+61,200 episodes, PC 2). Float references: Frozen SNN 17.5 %, e-prop SNN 27.7 %. MDE80 2.5–4.4 pts
+per contrast [src: archive/DA_device_plasticity/README.md "Powered grid tier 1 — result"].*
+
+![D-A grid tier 1](../../archive/DA_device_plasticity/grid_t1/fig_retention.png)
+*Figure 6.2 — Gain retained vs levels [src: archive/DA_device_plasticity/grid_t1/fig_retention.png].*
 
 **Reading.** The learning gain survives realistic devices **at 32 levels** (≈ 5 bits), with
 nonlinearity ν = 2, 2 % cycle-to-cycle and 5 % device-to-device variation. At 16 levels the gain
@@ -196,11 +206,18 @@ dithering. *Exploratory:* realistic L32 has about the same static programming er
 (0.31 vs 0.28 relative) yet keeps 91 % vs 23 % of the gain, so update resolution, not programming
 error, is what limits learning — which points to accumulate-then-write schemes (D26) for 16-level
 devices. Device-cost contrasts rest on 3 programmed networks (programming is deterministic per
-net); the apparent +13.8 of "Frozen dev L8" comes from one network.
+net); the apparent +13.8 of "Frozen dev L8" over the float Frozen net (*derived*: 31.3 − 17.5) comes
+from net 2 alone (+34.3; nets 0/1 −0.9, +8.1), which also inflates the L8 "vs matched" deficit
+(against the float Frozen net, e-prop dev L8 is −2.7 / −5.0 / −1.0 per net). Likewise, L32 linear is
+driven by nets 1–2 (+14.3, +13.8; net 0 +2.8). *Also exploratory:* one unit learns with ≈ 2×10⁷
+write pulses per 30 episodes on each plastic layer — the number a device write-energy or endurance
+estimate would start from [src: archive/DA_device_plasticity/README.md "Exploratory observations"].
 
-**Tier 2** (one-factor sweeps at L32: nonlinearity, c2c, range, read noise; 60 units) is
-recommended only after reading the tier-1 retention curve and is **not** part of this weekend
-[src: archive/DA_device_plasticity/README.md "Proposed powered grid"].
+**Tier 2** (one-factor sweeps at L32: nonlinearity, c2c, range, read noise; 60 units) was designed
+but **not** launched [src: archive/DA_device_plasticity/README.md "Powered grid design"]. Consequence
+for the claims above: the maximum c2c at which the gain survives — one of the pre-registered
+read-outs — is **not** answered by tier 1 (c2c was varied only jointly with levels, nonlinearity and
+d2d), and read noise was never on.
 
 ### 6.5.4 SNN v2 device run — not started
 
@@ -208,6 +225,18 @@ The R4 D-A row also asks for a device-aware run on SNN v2 under the strongest R4
 synaptic e-prop gives no gain on SNN v2 (Chapter 5, §5.3–§5.4), there is no ideal gain to retain
 there; this part should be re-scoped (e.g. device-aware ThreshAdapt, whose state is 1,024
 threshold offsets rather than synapses) or dropped. `TODO`: decision for the student.
+
+### 6.5.5 Accumulate-then-write at 16 and 8 levels (D-A2) — `TODO(W2)`
+
+The exploratory reading above (update resolution, not static programming error, limits learning)
+predicts that accumulating e-prop updates digitally per synapse and writing one pulse only when the
+accumulator exceeds half a device step — the fix Demirag et al. (2021) used for e-prop on PCM
+[src: docs/references/memristors_hardware.md "R6 sweep"; docs/references/sota_decisions.md D26] —
+should recover the gain on the realistic L16 and harsh L8 devices. A pre-registered run of exactly
+this arm against the matched Frozen-dev baselines (P1 protocol) started on 3 Dec 2026
+(`archive/DA2_accumulate_write/`, W2). `TODO(W2)`: fill from that archive after verification
+(gain retained at L16 nl2 s2 d5 and L8 nl3 s5 d5 vs tier 1's 24 % and negative; extra state per
+synapse; whether the anchor-only check still passes).
 
 ## 6.6 Discussion paragraphs (draft)
 
@@ -218,12 +247,28 @@ conductances. The powered grid shows that a credit-assigned online rule keeps it
 compensates the programming error did not survive powering (device-cost contrasts are small and
 rest on 3 programmed networks).
 
+**Inference vs learning on the same devices.** The walker of Chapter 7 gives the complementary
+data point for *frozen* weights programmed into the same device model: as distilled, it needs ≥ 64
+levels (16 levels: 69.0 % held-out falls), and only device-aware fine-tuning for the target level
+count brings 16-level programming down to 7.4 % falls (16.4 % with 2 % write noise and 5 % d2d), still
+not float-equivalent [src: archive/L9_mujoco_spiking_walker/README.md §5b;
+archive/L9b_walker_followups/README.md §3]. So the precision a crossbar must offer depends on the
+network and on whether the weights are learned on-chip or merely stored; the two numbers are from
+different networks and tasks and must not be merged into one "levels needed" figure. Chapter 10
+§10.4 discusses both in the compute-in-memory context.
+
 **Volatile devices as adaptive encoders.** The second Prodromakis link is an
 adaptive-threshold delta-modulation encoder built from volatile memristors (Guo, Prodromakis,
-Wang et al. 2025 `[cite-TODO]`), structurally the sigma-delta encoder of SNN v2 with a
+Wang et al. 2025; `neuromorphic_robotics.md`), structurally the sigma-delta encoder of SNN v2 with a
 self-adapting threshold [src: archive/R5_prodromakis_link/README.md]. Its software analogue is an
-arm of S4′ (Chapter 5 §5.5.3: equivalent accuracy, 28–40 % fewer input events).
+arm of S4′ (Chapter 5 §5.5.3: TOST-equivalent accuracy on lidar_yaw and sensor bias, inconclusive on
+the trained faults (−2.2 [−5.8, +1.3], TOST p 0.068), 28–40 % fewer input events).
 
 **Honest scope.** The model is a behavioural device model (NeuroSim-style), not a circuit or
-physics simulation; read noise and IR drop are not modelled in the pilot; the plastic layers are
-those of the old networks.
+physics simulation. Read noise was off in the pilot and in tier 1; IR drop, conductance drift,
+retention and endurance are not modelled; the mid-scale reference conductance is assumed exact,
+although reference precision is a first-order issue in real arrays (Rasch et al. 2024)
+[src: docs/references/memristors_hardware.md "R6 sweep"]. Write-and-verify is used only for the
+initial programming, never inside the online loop (where it would be far costlier). The plastic
+layers are those of the old networks, under one fault (dropout 0.20); no device run exists on SNN v2
+(§6.5.4).
