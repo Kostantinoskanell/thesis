@@ -72,3 +72,12 @@ Newest entries at the bottom. Timestamps from `date`.
 * Queued (CPU/RAM-bound): R7's D34 IWTA-style integral threshold arm; M10/E7.
 * L9c's agent logged a debug entry (PPO replay divergence GPU vs NumPy → huge PPO ratios, possibly
   affecting L9/L9b PPO) — to be checked when L9c reports.
+
+### 2026-12-03 10:38 — Track F2 verified + committed (740a215)
+* I re-ran `make -C fpga/hls csim` (F1, still PASS), `make csim_f2` (PASS, 0 mismatching words incl.
+  closed-loop sets) and pytest (28/28). Cycle-budget figure checked by eye. Vector files (weight slices)
+  stay git-ignored; checked the commit contains no vectors.
+* Plasticity engine bit-exact over 12 781 decisions; estimate fits a Zynq-7020 (84 % BRAM, 57 % DSP),
+  1.18 ms worst case per 40 ms decision. **C-sim only** — no synthesis/board. Exploratory: at P3's η the
+  e-prop update is below one int8 LSB → ThreshAdapt is the plasticity worth the silicon. Found a dead
+  anchor in F1's SR mode (no archived result affected; note added to F1). D38, ROADMAP F2 row.
