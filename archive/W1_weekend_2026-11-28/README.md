@@ -1,6 +1,42 @@
 # W1 — Autonomous weekend session, 28–29 Nov 2026 (PC 2)
 
-> **Monday brief:** written Sunday evening, will appear here.
+> **Monday brief** (written late, Thu 3 Dec 2026 — the W1 session was OOM-killed Sat 28 Nov 06:27,
+> see the end of this log and `../W2_session_2026-12-03/README.md`). All numbers below were verified
+> against raw data before their commits; sources in the entries below.
+>
+> **5 most important findings**
+> 1. **On-line plasticity on a strong navigator is protective at best, not adaptive.** Against
+>    DR-frozen + offline-retrain ceilings (P4), ThreshAdapt "adapts" only under cmd_latency (+2.2 pts vs
+>    DR-frozen, ≈ 50 % of the ceiling); the trap-map gain is mostly out-of-distribution (ceiling +50.4).
+>    e-prop / R-STDP stay null on SNN v2. (D32)
+> 2. **A homeostatic gate makes threshold adaptation safe but mostly cancels its benefit.** S4′ removes
+>    the steer_bias loss (+0.9, TOST-equivalent to Frozen) and keeps the trap gain (+19.8), does no harm
+>    on 5 held-out shifts; but under E6 dose-response it keeps only 15–18 % of the latency gain, and the
+>    S4′ latency pass did not replicate. (D30 + amendments)
+> 3. **Memristive on-chip e-prop needs ≥ 32 levels.** D-A tier-1 (120 units): ideal gain +10.2; L32
+>    keeps ≈ 100 % (realistic 91 %), L16 only ≈ 24 %, L8 breaks. **Erratum:** the pilot's 16-level
+>    +8.8 is +2.4 at 120 units. Update resolution, not programming error, is the limit (exploratory).
+> 4. **The FPGA path is numerically de-risked.** int8 fixed-point SNN v2 ≡ float in closed loop
+>    (−0.4 pts, TOST-equivalent, 120 units), int4 loses 10 pts; HLS C++ forward core bit-exact in C-sim;
+>    plasticity needs ≥ 24-bit state or stochastic rounding (int8 RTN silently freezes learning). (D29)
+> 5. **Locomotion moved to MuJoCo and the spiking walker works there.** t2c_sp: 0/420 held-out falls,
+>    26 nJ/step int8 (4.8× below int8 MLP, at worse tracking); 16-level devices break it, device-aware
+>    fine-tuning repairs most of it (falls 69 → 7 %); ThreshAdapt hurts under a weak leg (+24.5 pts
+>    falls) and no gate fully fixes that. (D31)
+>
+> **What you must decide**
+> * `competition/` slides/report may still quote the pilot +8.8 — fix when you lift the hold (rule 3).
+> * Accept or revisit the autonomous decisions D29–D32 and "pin MuJoCo 3.17.0, never pair PC-1 with
+>   PC-2 rows" (PC-1 archive is not bit-reproducible on Linux).
+> * Isaac Lab track E (L-A seeds 1–2) needs the Isaac EULA on PC 2 — or accept MuJoCo (L9) as the
+>   locomotion platform.
+> * SSH on PC 2 accepts passwords from the internet (21 606 failed attempts) — switch to keys.
+>
+> **What to push:** all W1 commits `8191263 … eec7e13` (23, local only; nothing pushed).
+>
+> **Next week (recommended):** finish L-C + L9c (running in W2); FPGA plasticity engine + HIL with a
+> board; D-A tier 2 with accumulate-then-write (D26); write the plasticity chapter around "headroom"
+> (gains vanish on strong DR-trained nets).
 
 Running, timestamped log. Plan: `../../WEEKEND_PROMPT_2026-11-28.md` §6 (tracks A–G).
 Newest entries at the bottom.
@@ -244,3 +280,9 @@ Newest entries at the bottom.
   untuned and L9b fine-tuned walkers; PPO with device programming in the loop starting from dq16;
   and, if time allows, exploratory on-chip adaptation. Pre-registered; uses a new fresh held-out set.
 * Running: L-C (8 workers) and L9c (8 workers + GPU), 16 of 18 allowed workers.
+
+### 2026-11-28 06:27 — SESSION ENDED (OOM) — entry added 3 Dec
+* The kernel OOM killer fired at 06:27:01 (one python process, 3.7 GB RSS) with L-C (8 workers) and
+  L9c (8 workers + GPU) running. Cause found on 3 Dec: L-C workers leak ~1 GB/min (MuJoCo env per
+  episode + closure cycle). L-C stopped at 4111/12000 episodes; L9c had only smoke pilots.
+  Continued in `../W2_session_2026-12-03/README.md`.

@@ -1,0 +1,42 @@
+# W2 — Autonomous session from 3 Dec 2026 (PC 2)
+
+> **Return brief:** will be written here when the student is back / at each day's end.
+
+Same plan as W1: `../../WEEKEND_PROMPT_2026-11-28.md` (§6 tracks + backlog). W1 log:
+`../W1_weekend_2026-11-28/README.md` (its Monday brief was written on 3 Dec, see there).
+Newest entries at the bottom. Timestamps from `date`.
+
+## Log
+
+### 2026-12-03 09:50 — What happened since W1 (found on start)
+* The W1 session stopped **Sat 28 Nov 06:27**: the kernel OOM killer fired (30 GB RAM; L-C 8 workers +
+  L9c 8 workers + GPU). Nothing ran from then until the student returned (machine idle until the
+  1 Dec reboot). Last W1 commit `eec7e13`.
+* Left unfinished: L-C at 4111/12000 episodes (uncommitted, resumable), L9c only two 3-iteration
+  PPO smoke pilots, Monday brief never written.
+* **Security note for the student:** sshd accepts password logins from the internet — 21 606 failed
+  password attempts in the W1 boot (27 Nov–1 Dec). Recommend key-only SSH or VPN. Not changed by me
+  (system security settings are the student's).
+
+### 2026-12-03 09:55 — L-C resumed, then stopped: worker memory leak (cause of the W1 OOM)
+* Resumed `scripts/lc_run.py` (8 workers). Within 4 min each worker was at 3.3 GB and available RAM
+  hit 0.6 GB → stopped it (data file intact: 8567 valid lines, no partial line).
+* Cause: `lc_core.run_episode` builds a MuJoCo env per episode and replaces `bot.step` with a
+  closure → reference cycle holding C-side MuJoCo memory that the cyclic GC frees too late. This is
+  what OOM-killed W1.
+* `lc_run.py` is hash-locked in the L-C pre-registration, so it is not edited; an execution-only
+  wrapper `scripts/lc_run_recycle.py` (worker recycling) was written — its first test hung; handed to
+  the L-C agent to fix and prove bit-identical rows before resuming.
+* My error: `pkill -f 'scripts/lc_run.py'` also matched my own shell and killed it. Lesson: kill by
+  exact PID only (added to every agent brief).
+
+### 2026-12-03 10:10 — Parallel tracks launched (background subagents; none commits, I verify + commit)
+| track | what | archive | resources |
+|---|---|---|---|
+| L-C | fix leak (execution-only), finish 12000 pre-registered episodes, analysis, GIFs | `archive/LC_full_stack/` | ≤ 6 workers, ≤ 10 GB |
+| L9c | device walker: write-verify k=0/1/3 at L16/L32, PPO with devices in the loop, (expl.) on-chip adaptation; pre-registered on fresh heldout_c | `archive/L9c_device_walker/` | ≤ 6 workers + GPU, ≤ 10 GB |
+| F2 | FPGA plasticity engine in HLS C++ (ThreshAdapt 24-bit + rank-1 e-prop SR), bit-exact C-sim, resource estimate, fpga/README, HIL plan | `archive/F2_plasticity_engine/` | ≤ 2 cores |
+| G | thesis chapters updated with all W1 results, CIM discussion, limitations, consistency check | `docs/thesis/` | — |
+| F | literature follow-up R7 (headroom/DR, protective-vs-adaptive homeostasis, device-in-the-loop training, spiking quadrupeds, FPGA learning engines, TTA baselines) | `archive/R7_literature_2026-12-03/` | web |
+* RAM budget is now explicit (W1 lesson): ≤ 12 workers total, each heavy track ≤ 10 GB, stop if
+  available < 6 GB. Backlog (M10 meta-ES / E7, L-B extensions) waits for CPU/RAM to free up.
