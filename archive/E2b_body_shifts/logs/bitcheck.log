@@ -1,0 +1,12 @@
+  bitcheck ThreshAdapt gated SNNv2 net0 seed9203 payload: 30/30 identical (ref n=30; archive/S4b_gate_heldout/runs/payload/episodes_payload.csv)
+  bitcheck ThreshAdapt SNNv2 net1 seed9201 torque_loss: 30/30 identical (ref n=30; archive/S4b_gate_heldout/runs/torque_loss/episodes_torque_loss.csv)
+  bitcheck Frozen SNNv2@DR net0 seed8000 steer_bias: 30/30 identical (ref n=30; archive/P4_dr_ceiling/new/p4_steer_bias/episodes_p4_steer_bias.csv)
+  bitcheck ThreshAdapt gated SNNv2 net2 seed9202 terrain: 30/30 identical (ref n=30; archive/S4b_gate_heldout/runs/terrain/episodes_terrain.csv)
+  bitcheck Frozen SNNv2 net0 seed9200 actuator_asym: 30/30 identical (ref n=30; archive/S4b_gate_heldout/runs/actuator_asym/episodes_actuator_asym.csv)
+  bitcheck Frozen SNNv2+escape net0 seed8000 steer_bias: 30/30 identical (ref n=30; archive/BL_deadlock_baselines/eval/steer_bias/episodes_steer_bias.csv)
+  bitcheck ThreshIntegral SNNv2 net0 seed4200 steer_bias: 30/30 identical (ref n=30; archive/S5_integral_threshold/runs/ev_steer_bias/episodes_ev_steer_bias.csv)
+  bitcheck ThreshIntegral SNNv2 net2 seed9790 payload: 10/10 identical (ref n=10; p2_runner.run_task (same process family, same unit))
+  bitcheck Frozen SNNv2@DR net1 seed9790 terrain: 10/10 identical (ref n=10; p2_runner.run_task (same process family, same unit))
+  bitcheck R-STDP SNNv2 net1 seed9790 torque_loss: 10/10 identical (ref n=10; p2_runner.run_task (same process family, same unit))
+  bitcheck e-prop SNNv2 net0 seed9790 actuator_asym: 10/10 identical (ref n=10; p2_runner.run_task (same process family, same unit))
+BITCHECK ALL OK

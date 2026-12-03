@@ -35,3 +35,4 @@ Naming convention: `YYYY-MM-DD_short-slug.md`.
 - [2026-12-03 — L-C2: agent session cut by an API usage limit mid-pipeline; nohup'd training finished alone; resume audit (row counts, seed ranges, hashes) — nothing rerun or overwritten](2026-12-03_lc2-session-cut-resume.md)
 - [2026-12-03 — L9b/L9c: paired Δ task failure computed on both-survived episodes only (L9b columns understated; verdicts unchanged)](2026-12-03_l9b-taskfail-both-survived.md)
 - [2026-12-03 — E7: pre-registered 'meta-rule > DR-frozen' passes against a hold-out-degraded control (−5.9 vs Frozen); shuffled-modulator control keeps the gain → reward-free perturbation, not learning](2026-12-03_e7-criterion-pass-degraded-control.md)
+- [2026-12-04 — E2b: memory watcher summed the wrong process group (`ps -g` is not PGID); a `pkill -f` killed its own shell — never use pkill -f](2026-12-04_e2b-memwatch-pgid.md)

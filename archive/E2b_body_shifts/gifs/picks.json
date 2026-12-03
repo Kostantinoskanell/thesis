@@ -1,0 +1,122 @@
+{
+ "actuator_asym_A": {
+  "shift": "actuator_asym",
+  "rule": "A",
+  "pick": [
+   0,
+   9200,
+   0,
+   [
+    "static",
+    "success",
+    "success",
+    "success"
+   ]
+  ]
+ },
+ "actuator_asym_B": {
+  "shift": "actuator_asym",
+  "rule": "B",
+  "pick": [
+   0,
+   9200,
+   4,
+   [
+    "moving",
+    "fall",
+    "static",
+    "static"
+   ]
+  ]
+ },
+ "torque_loss_A": {
+  "shift": "torque_loss",
+  "rule": "A",
+  "pick": [
+   0,
+   9200,
+   0,
+   [
+    "fall",
+    "success",
+    "success",
+    "success"
+   ]
+  ]
+ },
+ "torque_loss_B": {
+  "shift": "torque_loss",
+  "rule": "B",
+  "pick": [
+   0,
+   9200,
+   6,
+   [
+    "moving",
+    "success",
+    "moving",
+    "moving"
+   ]
+  ]
+ },
+ "payload_A": {
+  "shift": "payload",
+  "rule": "A",
+  "pick": [
+   0,
+   9200,
+   0,
+   [
+    "fall",
+    "success",
+    "success",
+    "success"
+   ]
+  ]
+ },
+ "payload_B": {
+  "shift": "payload",
+  "rule": "B",
+  "pick": [
+   0,
+   9207,
+   5,
+   [
+    "moving",
+    "success",
+    "success",
+    "success"
+   ]
+  ]
+ },
+ "terrain_A": {
+  "shift": "terrain",
+  "rule": "A",
+  "pick": [
+   0,
+   9200,
+   0,
+   [
+    "fall",
+    "success",
+    "success",
+    "success"
+   ]
+  ]
+ },
+ "terrain_B": {
+  "shift": "terrain",
+  "rule": "B",
+  "pick": [
+   2,
+   9203,
+   15,
+   [
+    "moving",
+    "fall",
+    "fall",
+    "success"
+   ]
+  ]
+ }
+}

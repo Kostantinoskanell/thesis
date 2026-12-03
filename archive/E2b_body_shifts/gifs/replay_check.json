@@ -1,0 +1,499 @@
+{
+ "actuator_asym_A_net0_seed9200_ep0": {
+  "rule": "A",
+  "arms": {
+   "Frozen SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 1,
+     "collision_kind": "static",
+     "fell": 0,
+     "steps": 123,
+     "t_collapse": -1.0,
+     "h_min": 0.2526
+    },
+    "logged_out": "static",
+    "logged_out_collapse": "static",
+    "match": true
+   },
+   "ThreshAdapt SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 305,
+     "t_collapse": -1.0,
+     "h_min": 0.2441
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshAdapt gated SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 305,
+     "t_collapse": -1.0,
+     "h_min": 0.2441
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshIntegral SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 305,
+     "t_collapse": -1.0,
+     "h_min": 0.2441
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   }
+  },
+  "gif_bytes": 288303
+ },
+ "actuator_asym_B_net0_seed9200_ep4": {
+  "rule": "B",
+  "arms": {
+   "Frozen SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 1,
+     "collision_kind": "dynamic",
+     "fell": 0,
+     "steps": 1338,
+     "t_collapse": 6.04,
+     "h_min": 0.1588
+    },
+    "logged_out": "moving",
+    "logged_out_collapse": "fall",
+    "match": true
+   },
+   "ThreshAdapt SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 1,
+     "steps": 692,
+     "t_collapse": 6.04,
+     "h_min": 0.1564
+    },
+    "logged_out": "fall",
+    "logged_out_collapse": "fall",
+    "match": true
+   },
+   "ThreshAdapt gated SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 1,
+     "collision_kind": "static",
+     "fell": 0,
+     "steps": 200,
+     "t_collapse": -1.0,
+     "h_min": 0.2467
+    },
+    "logged_out": "static",
+    "logged_out_collapse": "static",
+    "match": true
+   },
+   "ThreshIntegral SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 1,
+     "collision_kind": "static",
+     "fell": 0,
+     "steps": 212,
+     "t_collapse": -1.0,
+     "h_min": 0.2294
+    },
+    "logged_out": "static",
+    "logged_out_collapse": "static",
+    "match": true
+   }
+  },
+  "gif_bytes": 364706
+ },
+ "torque_loss_A_net0_seed9200_ep0": {
+  "rule": "A",
+  "arms": {
+   "Frozen SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 1,
+     "steps": 373,
+     "t_collapse": 10.68,
+     "h_min": 0.1842
+    },
+    "logged_out": "fall",
+    "logged_out_collapse": "fall",
+    "match": true
+   },
+   "ThreshAdapt SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 461,
+     "t_collapse": -1.0,
+     "h_min": 0.2102
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshAdapt gated SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 461,
+     "t_collapse": -1.0,
+     "h_min": 0.2102
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshIntegral SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 461,
+     "t_collapse": -1.0,
+     "h_min": 0.2102
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   }
+  },
+  "gif_bytes": 383941
+ },
+ "torque_loss_B_net0_seed9200_ep6": {
+  "rule": "B",
+  "arms": {
+   "Frozen SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 1,
+     "collision_kind": "dynamic",
+     "fell": 0,
+     "steps": 389,
+     "t_collapse": 12.16,
+     "h_min": 0.1851
+    },
+    "logged_out": "moving",
+    "logged_out_collapse": "fall",
+    "match": true
+   },
+   "ThreshAdapt SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 331,
+     "t_collapse": -1.0,
+     "h_min": 0.2365
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshAdapt gated SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 1,
+     "collision_kind": "dynamic",
+     "fell": 0,
+     "steps": 401,
+     "t_collapse": -1.0,
+     "h_min": 0.2125
+    },
+    "logged_out": "moving",
+    "logged_out_collapse": "moving",
+    "match": true
+   },
+   "ThreshIntegral SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 1,
+     "collision_kind": "dynamic",
+     "fell": 0,
+     "steps": 409,
+     "t_collapse": -1.0,
+     "h_min": 0.191
+    },
+    "logged_out": "moving",
+    "logged_out_collapse": "moving",
+    "match": true
+   }
+  },
+  "gif_bytes": 297487
+ },
+ "payload_A_net0_seed9200_ep0": {
+  "rule": "A",
+  "arms": {
+   "Frozen SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 1,
+     "steps": 358,
+     "t_collapse": -1.0,
+     "h_min": 0.1693
+    },
+    "logged_out": "fall",
+    "logged_out_collapse": "fall",
+    "match": true
+   },
+   "ThreshAdapt SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 414,
+     "t_collapse": -1.0,
+     "h_min": 0.1765
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshAdapt gated SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 652,
+     "t_collapse": -1.0,
+     "h_min": 0.1749
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshIntegral SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 421,
+     "t_collapse": -1.0,
+     "h_min": 0.1765
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   }
+  },
+  "gif_bytes": 290397
+ },
+ "payload_B_net0_seed9207_ep5": {
+  "rule": "B",
+  "arms": {
+   "Frozen SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 1,
+     "collision_kind": "dynamic",
+     "fell": 0,
+     "steps": 622,
+     "t_collapse": 13.44,
+     "h_min": 0.1511
+    },
+    "logged_out": "moving",
+    "logged_out_collapse": "fall",
+    "match": true
+   },
+   "ThreshAdapt SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 456,
+     "t_collapse": -1.0,
+     "h_min": 0.2081
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshAdapt gated SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 415,
+     "t_collapse": -1.0,
+     "h_min": 0.2135
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshIntegral SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 420,
+     "t_collapse": -1.0,
+     "h_min": 0.2151
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   }
+  },
+  "gif_bytes": 303867
+ },
+ "terrain_A_net0_seed9200_ep0": {
+  "rule": "A",
+  "arms": {
+   "Frozen SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 1,
+     "steps": 274,
+     "t_collapse": -1.0,
+     "h_min": 0.1642
+    },
+    "logged_out": "fall",
+    "logged_out_collapse": "fall",
+    "match": true
+   },
+   "ThreshAdapt SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 302,
+     "t_collapse": -1.0,
+     "h_min": 0.2485
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshAdapt gated SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 302,
+     "t_collapse": -1.0,
+     "h_min": 0.2485
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   },
+   "ThreshIntegral SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 302,
+     "t_collapse": -1.0,
+     "h_min": 0.2485
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   }
+  },
+  "gif_bytes": 326925
+ },
+ "terrain_B_net2_seed9203_ep15": {
+  "rule": "B",
+  "arms": {
+   "Frozen SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 1,
+     "collision_kind": "dynamic",
+     "fell": 0,
+     "steps": 402,
+     "t_collapse": 9.32,
+     "h_min": 0.1714
+    },
+    "logged_out": "moving",
+    "logged_out_collapse": "fall",
+    "match": true
+   },
+   "ThreshAdapt SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 1,
+     "steps": 216,
+     "t_collapse": -1.0,
+     "h_min": 0.1869
+    },
+    "logged_out": "fall",
+    "logged_out_collapse": "fall",
+    "match": true
+   },
+   "ThreshAdapt gated SNNv2": {
+    "replay": {
+     "reached": 0,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 1,
+     "steps": 258,
+     "t_collapse": -1.0,
+     "h_min": 0.1931
+    },
+    "logged_out": "fall",
+    "logged_out_collapse": "fall",
+    "match": true
+   },
+   "ThreshIntegral SNNv2": {
+    "replay": {
+     "reached": 1,
+     "collision": 0,
+     "collision_kind": "",
+     "fell": 0,
+     "steps": 278,
+     "t_collapse": -1.0,
+     "h_min": 0.2689
+    },
+    "logged_out": "success",
+    "logged_out_collapse": "success",
+    "match": true
+   }
+  },
+  "gif_bytes": 220084
+ },
+ "_note": "GIFs re-encoded after rendering (every 2nd/3rd frame, 0.75-0.85 scale) to stay < 400 KB; replay outcomes unchanged"
+}

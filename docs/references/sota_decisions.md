@@ -1392,6 +1392,7 @@ thing" must have an entry saying why and when to revisit._
   * *Open (not run).* A selective gate (slower β / higher lo) would need fresh screening units and a
     new held-out test. Status stays PROPOSED.
 * **BL amendment 2026-12-03 (W2, `archive/BL_deadlock_baselines/`).** Read the gate's 'protective' cmd_latency effect against BL. 10 % random actions recover 86 % of ThreshAdapt's +3.6 latency gain (noise − Frozen +3.1; ThreshAdapt − noise +0.5 [−1.0, +2.1], TOST-equivalent). So the latency gain may come from breaking oscillation or limit cycles rather than from adaptation. The gate result is unchanged; its interpretation as adaptation is weakened.
+* **E2b amendment 2026-12-04 (W2, `archive/E2b_body_shifts/`, prereg sha `99eadb02…`; 4 body shifts × 120 units, 60 fresh; lead recomputed actuator_asym/torque_loss contrasts and viewed GIFs).** The gate is **PROTECTIVE** on all 4 body shifts (TOST ±5, Holm over 8, p ≤ 8e-5; actuator_asym −1.2 [−3.2, +0.7], fresh units −0.6), where ungated ThreshAdapt hurts (−3.7 [−5.6, −1.8]). Still, no held-out ThreshAdapt *gain* exists for the gate to keep. Accept it as a safety layer, not as an adaptation mechanism.
 
 ## D31. Locomotion layer: the MuJoCo-distilled spiking walker `t2c_sp` (PopSAN T = 2, carried state, λ = 0.3), int8 weights (PROPOSED — decided autonomously 2026-11-28 in W1 by Track E′/L9, pre-registered selection; revisit)
 > **Read the L9b amendment at the end of this entry first (2026-12-03 note):** device-aware
@@ -1526,6 +1527,7 @@ thing" must have an entry saying why and when to revisit._
 * **Caveats.** Design motivated after E5/E6 (fresh units used). Held-out shifts (actuator_asym, S4b set) untested.
 * **Fallback.** D30 alone. Candidate fix: latency-aware drive (integrate only while sign(s) is stable longer than
   the β window) — needs new screening.
+* **E2b held-out test 2026-12-04 (W2, `archive/E2b_body_shifts/`).** **PROTECTIVE but not adaptive.** TOST-equivalent to Frozen on actuator_asym, torque_loss, payload and ice. actuator_asym is +0.6 [−1.2, +2.3], so the gain R7 predicted does not appear. The integral trim is about ¼ of its steer_bias size. It beats ungated ThreshAdapt (+4.3 [+2.3, +6.2]) but not D30 (+1.8, n.s.). The gain stays specific to steer_bias, the shift that motivated the design.
 
 ## D38. FPGA plasticity engine: separate PL IP sharing the forward core's BRAM; ThreshAdapt int24 + rank-1 e-prop with per-lane xorshift32 SR; ThreshAdapt first (PROPOSED — decided autonomously 2026-12-03 in W2 by Track F2, verified by the lead in C-sim; revisit)
 *(D34–D37 are reserved for the R7 proposals, `archive/R7_literature_2026-12-03/`.)*

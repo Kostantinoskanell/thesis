@@ -197,3 +197,18 @@ Newest entries at the bottom. Timestamps from `date`.
   These match the agent's report.
 * **GIF viewed** (all-fail strip). Every non-ceiling arm drifts right and clips the bottom-right obstacles at 23–27 s. The ceiling bends left early and reaches the goal at 30 s.
 * **Reading.** The criterion is met only formally. **H1 is not supported**: the effect is reward-independent and measured against a degraded DR3 control. New D39, D25 amendment, M10/M11 rows. data/e7 and assets/snn_v2_dr3 are not committed (rules).
+
+### 2026-12-04 00:41 — Third usage-limit pause (~23:15–00:40); E4 + L-B resumed
+The background runs survived the pause. E4 and L-B were resumed with SendMessage.
+
+### 2026-12-04 01:35 — E2b verified + committed
+* **Lock and timing.** Prereg `99eadb02…` (19:54:13); main run launched 19:54:27, starting from 0 tasks done.
+* **Recomputed from raw CSVs (120 units):**
+  * actuator_asym: ThreshAdapt −3.7 [−5.5, −1.9], R-STDP −3.1, DR −2.6, gated −1.2, integral +0.6, e-prop +1.2;
+  * torque_loss: escape −1.8, all others null.
+
+  These match the agent's report.
+* **GIF viewed** (actuator_asym B). Frozen crouches at h 0.17 m for about 45 s and is hit by a mover at 53.5 s (logged as a moving collision; really a collapse). ThreshAdapt rolls over at 27.7 s. D30 and D34 stay upright and walk into a static disc at 8 s.
+* **Reading.** No arm helps on body shifts. D30 and D34 are protective only. Body shifts are a locomotion problem.
+* **Rule slip.** The agent used `pkill -f` once; it matched only its own watcher and shell. Debug-log entry kept.
+* **Applied:** D30 and D34 amendments, ROADMAP row.
