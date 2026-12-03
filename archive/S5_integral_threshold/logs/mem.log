@@ -1,0 +1,75 @@
+15:46 avail_MB 14619 workers_RSS_MB 5611   [33/2100] ev_steer_bias | ThreshAdapt SNNv2 net0 seed4202:
+15:48 avail_MB 13727 workers_RSS_MB 5713   [65/2100] ev_steer_bias | ThreshAdapt SNNv2 net0 seed4204:
+15:50 avail_MB 13461 workers_RSS_MB 5711   [98/2100] ev_steer_bias | ThreshIntegral SNNv2 net1 seed42
+15:52 avail_MB 13114 workers_RSS_MB 5829   [133/2100] ev_steer_bias | ThreshIntegral SNNv2 net2 seed4
+15:54 avail_MB 11195 workers_RSS_MB 5673   [161/2100] ev_steer_bias | ThreshAdapt SNNv2 net2 seed4210
+15:56 avail_MB 10072 workers_RSS_MB 5726   [190/2100] ev_steer_bias | ThreshIntegral signshuf SNNv2 n
+15:58 avail_MB 10433 workers_RSS_MB 5710   [212/2100] ev_steer_bias | ThreshIntegral signshuf SNNv2 n
+16:00 avail_MB 10548 workers_RSS_MB 5803   [235/2100] ev_steer_bias | ThreshIntegral signshuf SNNv2 n
+16:02 avail_MB 12109 workers_RSS_MB 5908   [261/2100] ev_steer_bias | Frozen SNNv2 net1 seed4217: 0.4
+16:04 avail_MB 12431 workers_RSS_MB 5709   [282/2100] ev_steer_bias | Frozen SNNv2 net2 seed4218: 0.5
+16:06 avail_MB 12691 workers_RSS_MB 5707   [307/2100] ev_steer_bias | Frozen SNNv2 net1 seed4220: 0.2
+16:08 avail_MB 12056 workers_RSS_MB 5891   [330/2100] ev_steer_bias | ThreshIntegral signshuf SNNv2 n
+16:10 avail_MB 16296 workers_RSS_MB 5690   [355/2100] ev_steer_bias | Frozen SNNv2 net2 seed4223: 0.4
+16:12 avail_MB 15941 workers_RSS_MB 5800   [379/2100] ev_steer_bias | ThreshAdapt SNNv2 net0 seed4225
+16:14 avail_MB 15918 workers_RSS_MB 5825   [406/2100] ev_steer_bias | ThreshIntegral SNNv2 net2 seed4
+16:16 avail_MB 16037 workers_RSS_MB 5840   [430/2100] ev_steer_bias | ThreshAdapt gated SNNv2 net2 se
+16:18 avail_MB 16053 workers_RSS_MB 5657   [456/2100] ev_steer_bias | Frozen SNNv2 net1 seed4230: 0.3
+16:20 avail_MB 15859 workers_RSS_MB 5837   [483/2100] ev_steer_bias | ThreshAdapt SNNv2 net0 seed4232
+16:22 avail_MB 14469 workers_RSS_MB 5810   [510/2100] ev_steer_bias | ThreshIntegral SNNv2 net2 seed4
+16:24 avail_MB 13839 workers_RSS_MB 5798   [533/2100] ev_steer_bias | ThreshAdapt gated SNNv2 net1 se
+16:26 avail_MB 17635 workers_RSS_MB 5754   [564/2100] ev_steer_bias | ThreshIntegral SNNv2 net1 seed4
+16:28 avail_MB 12741 workers_RSS_MB 5681   [590/2100] ev_steer_bias | ThreshIntegral SNNv2 net0 seed4
+16:30 avail_MB 13138 workers_RSS_MB 5723   [617/2100] ev_cmd_latency | ThreshAdapt gated SNNv2 net0 s
+16:32 avail_MB 14149 workers_RSS_MB 5782   [648/2100] ev_cmd_latency | ThreshAdapt gated SNNv2 net0 s
+16:34 avail_MB 13107 workers_RSS_MB 5734   [675/2100] ev_cmd_latency | ThreshIntegral signshuf SNNv2 
+16:36 avail_MB 15348 workers_RSS_MB 5761   [705/2100] ev_cmd_latency | ThreshAdapt SNNv2 net2 seed420
+16:38 avail_MB 14001 workers_RSS_MB 5728   [735/2100] ev_cmd_latency | ThreshIntegral signshuf SNNv2 
+16:40 avail_MB 13761 workers_RSS_MB 5669   [762/2100] ev_cmd_latency | ThreshAdapt gated SNNv2 net2 s
+16:42 avail_MB 13492 workers_RSS_MB 5715   [782/2100] ev_cmd_latency | ThreshAdapt SNNv2 net0 seed421
+16:44 avail_MB 13701 workers_RSS_MB 5708   [809/2100] ev_cmd_latency | ThreshAdapt SNNv2 net2 seed421
+16:46 avail_MB 13892 workers_RSS_MB 5734   [837/2100] ev_cmd_latency | ThreshIntegral SNNv2 net1 seed
+16:48 avail_MB 13461 workers_RSS_MB 5798   [869/2100] ev_cmd_latency | ThreshIntegral SNNv2 net2 seed
+16:50 avail_MB 13865 workers_RSS_MB 5724   [896/2100] ev_cmd_latency | ThreshAdapt gated SNNv2 net1 s
+16:52 avail_MB 13684 workers_RSS_MB 5774   [925/2100] ev_cmd_latency | ThreshIntegral signshuf SNNv2 
+16:54 avail_MB 13748 workers_RSS_MB 5738   [950/2100] ev_cmd_latency | ThreshIntegral SNNv2 net0 seed
+16:56 avail_MB 13710 workers_RSS_MB 5782   [978/2100] ev_cmd_latency | ThreshIntegral signshuf SNNv2 
+16:58 avail_MB 13754 workers_RSS_MB 5806   [1003/2100] ev_cmd_latency | ThreshAdapt gated SNNv2 net2 
+17:00 avail_MB 13683 workers_RSS_MB 5810   [1029/2100] ev_cmd_latency | ThreshIntegral signshuf SNNv2
+17:02 avail_MB 13580 workers_RSS_MB 5813   [1056/2100] ev_cmd_latency | Frozen SNNv2 net1 seed4230: 0
+17:04 avail_MB 13639 workers_RSS_MB 5773   [1086/2100] ev_cmd_latency | Frozen SNNv2 net0 seed4232: 0
+17:06 avail_MB 13665 workers_RSS_MB 5649   [1114/2100] ev_cmd_latency | ThreshIntegral SNNv2 net0 see
+17:08 avail_MB 13569 workers_RSS_MB 5777   [1145/2100] ev_cmd_latency | ThreshAdapt SNNv2 net1 seed42
+17:10 avail_MB 13721 workers_RSS_MB 5763   [1178/2100] ev_cmd_latency | ThreshAdapt gated SNNv2 net1 
+17:12 avail_MB 13470 workers_RSS_MB 5761   [1206/2100] ev_e1 | ThreshIntegral SNNv2 net0 seed4300: 0.
+17:14 avail_MB 13603 workers_RSS_MB 5811   [1230/2100] ev_e1 | ThreshIntegral SNNv2 net2 seed4301: 0.
+17:16 avail_MB 13996 workers_RSS_MB 5796   [1259/2100] ev_e1 | ThreshIntegral SNNv2 net2 seed4303: 0.
+17:18 avail_MB 13567 workers_RSS_MB 5709   [1282/2100] ev_e1 | ThreshIntegral SNNv2 net1 seed4305: 0.
+17:20 avail_MB 13585 workers_RSS_MB 5714   [1296/2100] ev_e1 | ThreshIntegral signshuf SNNv2 net0 see
+17:22 avail_MB 13810 workers_RSS_MB 5662   [1307/2100] ev_e1 | ThreshAdapt SNNv2 net0 seed4307: 0.93 
+17:24 avail_MB 14185 workers_RSS_MB 5570   [1321/2100] ev_e1 | ThreshIntegral signshuf SNNv2 net2 see
+17:26 avail_MB 13805 workers_RSS_MB 5648   [1334/2100] ev_e1 | ThreshIntegral SNNv2 net1 seed4308: 0.
+17:28 avail_MB 13898 workers_RSS_MB 5648   [1344/2100] ev_e1 | ThreshIntegral signshuf SNNv2 net1 see
+17:30 avail_MB 13981 workers_RSS_MB 5765   [1356/2100] ev_e1 | Frozen SNNv2 net1 seed4310: 0.27 (0.8 
+17:32 avail_MB 13785 workers_RSS_MB 5779   [1378/2100] ev_e1 | ThreshIntegral signshuf SNNv2 net2 see
+17:34 avail_MB 13894 workers_RSS_MB 5734   [1396/2100] ev_e1 | ThreshIntegral SNNv2 net1 seed4312: 0.
+17:36 avail_MB 14022 workers_RSS_MB 5704   [1424/2100] ev_e1 | ThreshIntegral SNNv2 net2 seed4314: 0.
+17:38 avail_MB 13849 workers_RSS_MB 5724   [1446/2100] ev_e1 | ThreshAdapt gated SNNv2 net1 seed4316:
+17:40 avail_MB 13875 workers_RSS_MB 5744   [1457/2100] ev_e1 | ThreshAdapt SNNv2 net1 seed4317: 0.20 
+17:42 avail_MB 13567 workers_RSS_MB 5738   [1471/2100] ev_e1 | ThreshIntegral SNNv2 net0 seed4318: 0.
+17:44 avail_MB 13766 workers_RSS_MB 5747   [1494/2100] ev_e1 | ThreshAdapt SNNv2 net2 seed4319: 0.17 
+17:46 avail_MB 13814 workers_RSS_MB 5694   [1528/2100] ev_lidar_yaw | ThreshAdapt SNNv2 net2 seed4201
+17:48 avail_MB 13603 workers_RSS_MB 5766   [1571/2100] ev_lidar_yaw | ThreshIntegral SNNv2 net1 seed4
+17:50 avail_MB 13781 workers_RSS_MB 5806   [1615/2100] ev_lidar_yaw | Frozen SNNv2 net2 seed4207: 0.4
+17:52 avail_MB 13564 workers_RSS_MB 5747   [1654/2100] ev_lidar_yaw | ThreshAdapt gated SNNv2 net0 se
+17:54 avail_MB 15189 workers_RSS_MB 5748   [1702/2100] ev_lidar_yaw | Frozen SNNv2 net1 seed4213: 0.6
+17:56 avail_MB 15741 workers_RSS_MB 5754   [1750/2100] ev_lidar_yaw | Frozen SNNv2 net2 seed4216: 0.6
+17:58 avail_MB 14395 workers_RSS_MB 5818   [1792/2100] ev_lidar_yaw | ThreshAdapt SNNv2 net1 seed4219
+18:00 avail_MB 14669 workers_RSS_MB 5674   [1829/2100] ev_none | Frozen SNNv2 net2 seed4201: 0.77 (0.
+18:02 avail_MB 14073 workers_RSS_MB 5687   [1869/2100] ev_none | ThreshIntegral SNNv2 net1 seed4204: 
+18:04 avail_MB 14210 workers_RSS_MB 5694   [1905/2100] ev_none | Frozen SNNv2 net0 seed4207: 0.83 (0.
+18:06 avail_MB 13952 workers_RSS_MB 5729   [1940/2100] ev_none | ThreshAdapt gated SNNv2 net0 seed420
+18:08 avail_MB 13839 workers_RSS_MB 5725   [1981/2100] ev_none | Frozen SNNv2 net0 seed4212: 0.83 (0.
+18:10 avail_MB 14217 workers_RSS_MB 5755   [2016/2100] ev_none | ThreshAdapt SNNv2 net1 seed4214: 0.7
+18:12 avail_MB 14080 workers_RSS_MB 5744   [2049/2100] ev_none | Frozen SNNv2 net2 seed4216: 0.90 (0.
+18:14 avail_MB 13868 workers_RSS_MB 5679   [2088/2100] ev_none | ThreshIntegral SNNv2 net0 seed4219: 

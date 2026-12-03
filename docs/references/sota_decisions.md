@@ -1503,6 +1503,26 @@ thing" must have an entry saying why and when to revisit._
   a speed-matched teacher control. Cost seen: high-speed walking erodes slightly (falls at fwd ≥ 0.8 m/s;
   replication non-inferiority fails). D31 unchanged; `lc2_s*` is an optional variant.
 
+## D34. Task-signed integral threshold term (IWTA-style) on top of D30 (PROPOSED in R7, tested pre-registered 2026-12-03 in W2, `archive/S5_integral_threshold/`, prereg sha `d1ca8d9a…`; lead re-checked locks/timing and recomputed the steer_bias and latency contrasts; revisit)
+* **Context.** ThreshAdapt pulls firing rates toward clean statistics — wrong under a one-sided pull (steer_bias
+  −26); the D30 gate makes it safe (≡ Frozen) but only protective. R7 found IWTA (Stroobants 2023): threshold drift
+  as the integral term of a controller.
+* **Choice.** I_j ← clip((1−2⁻⁸)I_j + 2⁻⁹·sign(s)·c·k_j, ±2⁻⁴) added to the D30-gated Δθ_j; s, c = D30
+  steering-asymmetry signal and gate closure; k_j = frozen net's surrogate-gradient loading on the left − right
+  vote, fixed per net from no-shift screening data (one MAC + one int8 loading per neuron). Clamp chosen on fresh
+  screening seeds (choice sha `6b3f11d3…`).
+* **Result (fresh units, 63 000 episodes, Δ vs Frozen).** steer_bias **+12.9 [+10.9, +14.9]** (55 % of the P4
+  ceiling gap; gated −0.0; sign-shuffled control −1.4 → the task sign carries it, via −11.9 static collisions);
+  cmd_latency **−3.1 [−4.7, −1.6]** (loses ThreshAdapt's +3.1; non-inferior only at the 5-pt margin); E1 +15.4
+  (gated +18.6; ≈ gated without sliding-door layouts); yaw +2.1; no shift ≡ (+0.6). Pre-registered verdict
+  "protective and adaptive" (C1–C6 pass).
+* **Reading.** A trade, not a free gain: one-sided pulls gain, the latency gain is lost (weaving under delay trips
+  the gate, the trim alternates — GIF). Present from episode 1 → within-episode adaptive control, not
+  cross-episode learning. E1 gains of all threshold arms are mostly timeouts → outcomes (AU audit; BL pending).
+* **Caveats.** Design motivated after E5/E6 (fresh units used). Held-out shifts (actuator_asym, S4b set) untested.
+* **Fallback.** D30 alone. Candidate fix: latency-aware drive (integrate only while sign(s) is stable longer than
+  the β window) — needs new screening.
+
 ## D38. FPGA plasticity engine: separate PL IP sharing the forward core's BRAM; ThreshAdapt int24 + rank-1 e-prop with per-lane xorshift32 SR; ThreshAdapt first (PROPOSED — decided autonomously 2026-12-03 in W2 by Track F2, verified by the lead in C-sim; revisit)
 *(D34–D37 are reserved for the R7 proposals, `archive/R7_literature_2026-12-03/`.)*
 * **Context.** D29 chose SR e-prop for a Zynq-7020; that needs a hardware random source, an anchor that survives
@@ -1519,4 +1539,3 @@ thing" must have an entry saying why and when to revisit._
 * **Fallback.** ZU3EG/KV260: shadow variant (75 % BRAM). Tight 7020: shift-add anchor (−32 DSP), 24-bit post₀
   (−16 DSP). Latency: 64-lane backprop (+48 DSP, 0.39 ms).
 * **Caveat.** No synthesis, co-simulation or board: II, Fmax and LUT/FF beyond the SR lane are unverified.
-

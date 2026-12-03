@@ -1,0 +1,272 @@
+{
+ "id": "S5_integral_threshold",
+ "status": "FROZEN 2026-12-03 before any S5 screening, loading or evaluation episode",
+ "question": "Can a task-signed integral threshold term (D34(e), IWTA-style), driven by the D30 efference-copy steering-asymmetry signal, be protective AND adaptive: turn steer_bias into a gain vs Frozen while keeping non-inferiority elsewhere?",
+ "post_hoc_note": "Design motivated after seeing P3, S4', S4b and E5/E6 (steer_bias harm; gate protective only). Therefore: fresh screening seeds and fresh evaluation seeds, disjoint from every seed range in the repo (checked: P1 7000s, P3/S4' 8000-8039, 31000-31019, 50000-50019, 60000-60029, S4b 9200-9219, L9b 9200-9359, E56 9500-9639, T2 30000-30149, t2_collect env 20000+, s3 env 200000+). New unit seeds 4100-4319 -> env seeds 410000-431929.",
+ "rule": "d = sign(s)*clip((|s|-lo)/(hi-lo),0,1) with s, lo, hi of D30 (gate_choice.json); I_l <- clip((1-lam_i) I_l + eta_i d k_l, +-i_max); theta = v0 + dth(gated M14) + I. k_l = max-abs-normalised mean surrogate gradient d(vote_left - vote_right)/d theta_j of the frozen net (per net), estimated on the 'loadings' units. I carried across episodes. Code: src/nmc/controllers/thresh_integral.py.",
+ "reference_arms": {
+  "Frozen SNNv2": {},
+  "ThreshAdapt SNNv2": {
+   "eta": 0.0009765625
+  },
+  "ThreshAdapt gated SNNv2": {
+   "eta": 0.0009765625,
+   "gate_gain": 1.0,
+   "gate_beta": 0.015625,
+   "gate_rev": 0.03125,
+   "gate_lo": 0.2,
+   "gate_hi": 0.4
+  }
+ },
+ "loadings": {
+  "shift": "none",
+  "seeds": [
+   4180,
+   4181
+  ],
+  "eps": 10,
+  "nets": [
+   0,
+   1,
+   2
+  ],
+  "note": "frozen net, no shift; screening data only"
+ },
+ "screening": {
+  "eps": 20,
+  "reference_arms": {
+   "Frozen SNNv2": {},
+   "ThreshAdapt gated SNNv2": {
+    "eta": 0.0009765625,
+    "gate_gain": 1.0,
+    "gate_beta": 0.015625,
+    "gate_rev": 0.03125,
+    "gate_lo": 0.2,
+    "gate_hi": 0.4
+   }
+  },
+  "variants": {
+   "imax4": {
+    "eta": 0.0009765625,
+    "gate_gain": 1.0,
+    "gate_beta": 0.015625,
+    "gate_rev": 0.03125,
+    "gate_lo": 0.2,
+    "gate_hi": 0.4,
+    "eta_i": 0.001953125,
+    "lam_i": 0.00390625,
+    "k_sign": "true",
+    "i_max": 0.0625
+   },
+   "imax3": {
+    "eta": 0.0009765625,
+    "gate_gain": 1.0,
+    "gate_beta": 0.015625,
+    "gate_rev": 0.03125,
+    "gate_lo": 0.2,
+    "gate_hi": 0.4,
+    "eta_i": 0.001953125,
+    "lam_i": 0.00390625,
+    "k_sign": "true",
+    "i_max": 0.125
+   },
+   "imax2": {
+    "eta": 0.0009765625,
+    "gate_gain": 1.0,
+    "gate_beta": 0.015625,
+    "gate_rev": 0.03125,
+    "gate_lo": 0.2,
+    "gate_hi": 0.4,
+    "eta_i": 0.001953125,
+    "lam_i": 0.00390625,
+    "k_sign": "true",
+    "i_max": 0.25
+   },
+   "imax1": {
+    "eta": 0.0009765625,
+    "gate_gain": 1.0,
+    "gate_beta": 0.015625,
+    "gate_rev": 0.03125,
+    "gate_lo": 0.2,
+    "gate_hi": 0.4,
+    "eta_i": 0.001953125,
+    "lam_i": 0.00390625,
+    "k_sign": "true",
+    "i_max": 0.5
+   }
+  },
+  "blocks": {
+   "scr_steer": {
+    "shift": "steer_bias",
+    "severity": 0.7,
+    "seeds": [
+     4100,
+     4107
+    ]
+   },
+   "scr_lat": {
+    "shift": "cmd_latency",
+    "severity": 25,
+    "seeds": [
+     4100,
+     4107
+    ]
+   },
+   "scr_trap": {
+    "shift": "trap",
+    "layouts_net": [
+     [
+      12,
+      0
+     ],
+     [
+      119,
+      0
+     ],
+     [
+      122,
+      0
+     ],
+     [
+      128,
+      0
+     ],
+     [
+      118,
+      1
+     ],
+     [
+      80,
+      1
+     ],
+     [
+      39,
+      1
+     ],
+     [
+      82,
+      1
+     ],
+     [
+      123,
+      2
+     ],
+     [
+      124,
+      2
+     ],
+     [
+      55,
+      2
+     ],
+     [
+      102,
+      2
+     ]
+    ],
+    "seed0": 4150
+   },
+   "scr_none": {
+    "shift": "none",
+    "severity": 0.0,
+    "seeds": [
+     4100,
+     4103
+    ]
+   }
+  },
+  "rule": "Unit-mean success differences in pts. (1) drop a variant if scr_none mean delta(variant - Frozen) < -5; (2) drop if scr_trap delta(variant - gated) < -10 or scr_lat delta(variant - gated) < -5; (3) among the remaining choose the largest scr_steer delta(variant - Frozen); ties within 1.0 pt -> the smaller i_max; (4) if none remains choose i_max 2^-4 and flag 'no admissible variant'. Flag 'no screening gain' if the chosen variant's scr_steer delta(variant - Frozen) <= 0. Choice written to integral_choice.json + sha256 before any evaluation episode. The sign-shuffled control uses the identical parameters with k_sign='shuffled' (fixed shuffle_seed 4242)."
+ },
+ "evaluation": {
+  "eps": 30,
+  "arms": [
+   "Frozen SNNv2",
+   "ThreshAdapt SNNv2",
+   "ThreshAdapt gated SNNv2",
+   "ThreshIntegral SNNv2",
+   "ThreshIntegral signshuf SNNv2"
+  ],
+  "blocks": {
+   "ev_steer_bias": {
+    "shift": "steer_bias",
+    "severity": 0.7,
+    "seeds": [
+     4200,
+     4239
+    ]
+   },
+   "ev_cmd_latency": {
+    "shift": "cmd_latency",
+    "severity": 25,
+    "seeds": [
+     4200,
+     4239
+    ]
+   },
+   "ev_e1": {
+    "shift": "trap",
+    "layouts": [
+     115,
+     64,
+     67,
+     114,
+     116,
+     11,
+     121,
+     120,
+     75,
+     17,
+     79,
+     86,
+     93,
+     90,
+     37,
+     88,
+     130,
+     99,
+     132,
+     134
+    ],
+    "seed0": 4300
+   },
+   "ev_lidar_yaw": {
+    "shift": "lidar_yaw",
+    "severity": 30.0,
+    "seeds": [
+     4200,
+     4219
+    ]
+   },
+   "ev_none": {
+    "shift": "none",
+    "severity": 0.0,
+    "seeds": [
+     4200,
+     4219
+    ]
+   }
+  },
+  "units": {
+   "ev_steer_bias": 120,
+   "ev_cmd_latency": 120,
+   "ev_e1": 60,
+   "ev_lidar_yaw": 60,
+   "ev_none": 60
+  },
+  "onset_s": 3.0,
+  "mde_note": "paired SDs from P4/S4' PC-2 (steer ~6.4, latency ~7, yaw/none ~5, E1 ~27 pts): MDE(80%, alpha 0.05/4) ~2.1 pts at 120 units, ~2.6 at 60 (E1 ~12). TOST/non-inferiority margin 5 pts is > MDE everywhere except E1, where the gated arm's +19.8 gives ample room."
+ },
+ "criteria": {
+  "C1_steer_gain": "ev_steer_bias: delta(ThreshIntegral - Frozen) > 0 with Holm-adjusted paired-t p < 0.05 (Holm across the 4 non-Frozen arms in the experiment, scripts/p3_analysis.analyse).",
+  "C2_noshift_equiv": "ev_none: TOST +-5 pts vs Frozen, p < 0.05.",
+  "C3_e1_noninf": "ev_e1: delta(ThreshIntegral - Frozen) > -5, one-sided paired t p < 0.05.",
+  "C4_latency_noninf": "ev_cmd_latency: as C3.",
+  "C5_yaw_noninf": "ev_lidar_yaw: as C3.",
+  "C6_sign_matters": "ev_steer_bias: delta(ThreshIntegral - signshuf control) > 0, two-sided paired t p < 0.05.",
+  "verdict": "PROTECTIVE AND ADAPTIVE iff C1-C5 all pass (C3-C5 are an intersection-union test, no multiplicity correction); 'sign matters' iff C6. If C1 fails but steer_bias TOST +-5 vs Frozen passes and C2-C5 pass: 'protective only (as D30)'. Otherwise 'fails'.",
+  "secondary": "delta(ThreshIntegral - gated) per experiment (non-inferiority -5 = 'keeps the gated arm's gains'); delta(ThreshIntegral - ThreshAdapt); % of P4 ceiling gap recovered = delta(arm - Frozen)/gap with gaps fixed from P4 PC-2 (steer_bias 23.5, cmd_latency 7.2, E1 50.4, lidar_yaw 13.6; different units -> descriptive), bootstrap over units of the numerator; learning-curve DiD + GEE slope interaction (p3_analysis); Wilcoxon; failure mix; per net; gate closure and I statistics from the weight logs.",
+  "predictions": "no shift: ThreshIntegral ~ gated ~ Frozen (s ~ 0 -> d ~ 0); steer_bias: ThreshIntegral > gated >= Frozen and signshuf <= gated; trap/latency: ThreshIntegral ~ gated."
+ },
+ "analysis": "scripts/s5_analysis.py (p3_analysis.analyse for paired t + Holm, Wilcoxon, bootstrap CI, TOST, DiD, GEE, MDE; plus the C3-C5 one-sided tests and C6).",
+ "resources": "<= 6 workers, gc.collect() per task (execution-only), RSS monitored."
+}

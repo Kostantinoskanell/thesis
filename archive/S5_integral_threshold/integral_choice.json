@@ -1,0 +1,53 @@
+{
+ "variant": "imax4",
+ "arm": "ThreshIntegral SNNv2",
+ "params": {
+  "eta": 0.0009765625,
+  "gate_gain": 1.0,
+  "gate_beta": 0.015625,
+  "gate_rev": 0.03125,
+  "gate_lo": 0.2,
+  "gate_hi": 0.4,
+  "eta_i": 0.001953125,
+  "lam_i": 0.00390625,
+  "k_sign": "true",
+  "i_max": 0.0625
+ },
+ "flags": [],
+ "prereg_sha256": "d1ca8d9a1d9c88e0466f00ea18e29b4772fab7390b2154d3a3a1657a7fad9a9c",
+ "screening": [
+  {
+   "variant": "imax4",
+   "steer_d_vs_F": 7.5,
+   "lat_d_vs_G": -3.541666666666668,
+   "trap_d_vs_G": 10.833333333333334,
+   "none_d_vs_F": -1.25,
+   "admissible": true
+  },
+  {
+   "variant": "imax3",
+   "steer_d_vs_F": 5.208333333333333,
+   "lat_d_vs_G": -8.333333333333336,
+   "trap_d_vs_G": 5.416666666666667,
+   "none_d_vs_F": -3.3333333333333335,
+   "admissible": false
+  },
+  {
+   "variant": "imax2",
+   "steer_d_vs_F": -7.5,
+   "lat_d_vs_G": -3.7500000000000004,
+   "trap_d_vs_G": 1.6666666666666672,
+   "none_d_vs_F": -2.5,
+   "admissible": true
+  },
+  {
+   "variant": "imax1",
+   "steer_d_vs_F": -10.416666666666666,
+   "lat_d_vs_G": -7.291666666666667,
+   "trap_d_vs_G": 0.41666666666666724,
+   "none_d_vs_F": -2.0833333333333335,
+   "admissible": false
+  }
+ ],
+ "gated_steer_d_vs_F": -3.9583333333333335
+}

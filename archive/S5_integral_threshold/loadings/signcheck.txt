@@ -1,0 +1,11 @@
+Static sign check (loading units: no shift, unit seed 4180, 2 episodes per net, frozen-net inputs replayed
+offline with fixed thresholds theta = 1 + a*k on layers 0 and 1). Action mix per a:
+net0 a=-0.500: fwd 0.10 left 0.05 right 0.85 | a=-0.250: fwd 0.44 left 0.09 right 0.47 | a=-0.125: fwd 0.62 left 0.13 right 0.26
+net0 a=+0.000: fwd 0.67 left 0.18 right 0.15 | a=+0.125: fwd 0.57 left 0.33 right 0.09 | a=+0.250: fwd 0.43 left 0.52 right 0.05 | a=+0.500: fwd 0.21 left 0.79 right 0.00
+net1 a=-0.500: fwd 0.25 left 0.07 right 0.69 | a=-0.250: fwd 0.68 left 0.08 right 0.24 | a=-0.125: fwd 0.79 left 0.09 right 0.12
+net1 a=+0.000: fwd 0.83 left 0.12 right 0.05 | a=+0.125: fwd 0.77 left 0.20 right 0.02 | a=+0.250: fwd 0.65 left 0.34 right 0.01 | a=+0.500: fwd 0.33 left 0.67 right 0.00
+net2 a=-0.500: fwd 0.09 left 0.06 right 0.85 | a=-0.250: fwd 0.46 left 0.08 right 0.46 | a=-0.125: fwd 0.67 left 0.11 right 0.21
+net2 a=+0.000: fwd 0.72 left 0.15 right 0.10 | a=+0.125: fwd 0.69 left 0.24 right 0.06 | a=+0.250: fwd 0.58 left 0.39 right 0.03 | a=+0.500: fwd 0.39 left 0.60 right 0.00
+Reading: I = +a*k moves the policy monotonically toward LEFT for a > 0 and RIGHT for a < 0 on all 3 nets
+(the intended sign: d = sign(s)*c, s > 0 = persistent left). Screened i_max 2^-4..2^-1 spans a weak to a
+dominant steering trim.

@@ -1,0 +1,23 @@
+archive/S5_integral_threshold/logs/gif_a.log:Frozen SNNv2: replay matches CSV for episodes 0..0: True (goal)
+archive/S5_integral_threshold/logs/gif_a.log:ThreshAdapt SNNv2: replay matches CSV for episodes 0..0: True (static collision)
+archive/S5_integral_threshold/logs/gif_a.log:ThreshAdapt gated SNNv2: replay matches CSV for episodes 0..0: True (goal)
+archive/S5_integral_threshold/logs/gif_a.log:ThreshIntegral SNNv2: replay matches CSV for episodes 0..0: True (dynamic collision)
+archive/S5_integral_threshold/logs/gif_a.log:gif_steer_bias_net2_seed4204_ep1.gif: 134 frames, dpi 80, 921 KB
+archive/S5_integral_threshold/logs/gif_a.log:gif_steer_bias_net2_seed4204_ep1.gif: 98 frames, dpi 70, 581 KB
+archive/S5_integral_threshold/logs/gif_a.log:gif_steer_bias_net2_seed4204_ep1.gif: 75 frames, dpi 62, 392 KB
+archive/S5_integral_threshold/logs/gif_a.log:gif_steer_bias_net2_seed4204_ep1.gif: 59 frames, dpi 55, 282 KB
+archive/S5_integral_threshold/logs/gif_a.log:/home/ricky-stanicky/Bobot_Kanellos/thesis/archive/S5_integral_threshold/gif_steer_bias_net2_seed4204_ep1.gif all replays match: True
+archive/S5_integral_threshold/logs/gif_b.log:Frozen SNNv2: replay matches CSV for episodes 0..6: True (goal)
+archive/S5_integral_threshold/logs/gif_b.log:ThreshAdapt SNNv2: replay matches CSV for episodes 0..6: True (static collision)
+archive/S5_integral_threshold/logs/gif_b.log:ThreshAdapt gated SNNv2: replay matches CSV for episodes 0..6: True (goal)
+archive/S5_integral_threshold/logs/gif_b.log:ThreshIntegral SNNv2: replay matches CSV for episodes 0..6: True (static collision)
+archive/S5_integral_threshold/logs/gif_b.log:gif_steer_bias_net0_seed4200_ep7.gif: 57 frames, dpi 80, 446 KB
+archive/S5_integral_threshold/logs/gif_b.log:gif_steer_bias_net0_seed4200_ep7.gif: 43 frames, dpi 70, 301 KB
+archive/S5_integral_threshold/logs/gif_b.log:/home/ricky-stanicky/Bobot_Kanellos/thesis/archive/S5_integral_threshold/gif_steer_bias_net0_seed4200_ep7.gif all replays match: True
+archive/S5_integral_threshold/logs/gif_c.log:Frozen SNNv2: replay matches CSV for episodes 0..6: True (goal)
+archive/S5_integral_threshold/logs/gif_c.log:ThreshAdapt SNNv2: replay matches CSV for episodes 0..6: True (goal)
+archive/S5_integral_threshold/logs/gif_c.log:ThreshAdapt gated SNNv2: replay matches CSV for episodes 0..6: True (dynamic collision)
+archive/S5_integral_threshold/logs/gif_c.log:ThreshIntegral SNNv2: replay matches CSV for episodes 0..6: True (dynamic collision)
+archive/S5_integral_threshold/logs/gif_c.log:gif_cmd_latency_net0_seed4200_ep7.gif: 65 frames, dpi 80, 513 KB
+archive/S5_integral_threshold/logs/gif_c.log:gif_cmd_latency_net0_seed4200_ep7.gif: 49 frames, dpi 70, 351 KB
+archive/S5_integral_threshold/logs/gif_c.log:/home/ricky-stanicky/Bobot_Kanellos/thesis/archive/S5_integral_threshold/gif_cmd_latency_net0_seed4200_ep7.gif all replays match: True

@@ -1,0 +1,159 @@
+{
+ "experiment": "scr_none",
+ "eps": 20,
+ "arms": {
+  "Frozen SNNv2": {},
+  "ThreshAdapt gated SNNv2": {
+   "eta": 0.0009765625,
+   "gate_gain": 1.0,
+   "gate_beta": 0.015625,
+   "gate_rev": 0.03125,
+   "gate_lo": 0.2,
+   "gate_hi": 0.4
+  },
+  "ThreshIntegral SNNv2@imax4": {
+   "eta": 0.0009765625,
+   "gate_gain": 1.0,
+   "gate_beta": 0.015625,
+   "gate_rev": 0.03125,
+   "gate_lo": 0.2,
+   "gate_hi": 0.4,
+   "eta_i": 0.001953125,
+   "lam_i": 0.00390625,
+   "k_sign": "true",
+   "i_max": 0.0625
+  },
+  "ThreshIntegral SNNv2@imax3": {
+   "eta": 0.0009765625,
+   "gate_gain": 1.0,
+   "gate_beta": 0.015625,
+   "gate_rev": 0.03125,
+   "gate_lo": 0.2,
+   "gate_hi": 0.4,
+   "eta_i": 0.001953125,
+   "lam_i": 0.00390625,
+   "k_sign": "true",
+   "i_max": 0.125
+  },
+  "ThreshIntegral SNNv2@imax2": {
+   "eta": 0.0009765625,
+   "gate_gain": 1.0,
+   "gate_beta": 0.015625,
+   "gate_rev": 0.03125,
+   "gate_lo": 0.2,
+   "gate_hi": 0.4,
+   "eta_i": 0.001953125,
+   "lam_i": 0.00390625,
+   "k_sign": "true",
+   "i_max": 0.25
+  },
+  "ThreshIntegral SNNv2@imax1": {
+   "eta": 0.0009765625,
+   "gate_gain": 1.0,
+   "gate_beta": 0.015625,
+   "gate_rev": 0.03125,
+   "gate_lo": 0.2,
+   "gate_hi": 0.4,
+   "eta_i": 0.001953125,
+   "lam_i": 0.00390625,
+   "k_sign": "true",
+   "i_max": 0.5
+  }
+ },
+ "launches": [
+  {
+   "time": "2026-12-03T15:26:35+0200",
+   "mujoco": "3.17.0",
+   "python": "3.11.17",
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+   "host": "ricky-stanicky-B860-DS3H-WIFI6E",
+   "prereg_sha256": "d1ca8d9a1d9c88e0466f00ea18e29b4772fab7390b2154d3a3a1657a7fad9a9c"
+  }
+ ],
+ "units": [
+  [
+   0,
+   4100,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   1,
+   4100,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   2,
+   4100,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   0,
+   4101,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   1,
+   4101,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   2,
+   4101,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   0,
+   4102,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   1,
+   4102,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   2,
+   4102,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   0,
+   4103,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   1,
+   4103,
+   "none",
+   0.0,
+   3.0
+  ],
+  [
+   2,
+   4103,
+   "none",
+   0.0,
+   3.0
+  ]
+ ]
+}
