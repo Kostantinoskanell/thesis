@@ -112,3 +112,22 @@ Newest entries at the bottom. Timestamps from `date`.
   flags, seed overlaps, outcome definitions, unavoidable collisions, timeouts), failure-case GIFs with replay
   checks, frames inspected. L9c, D-A2, S5 told to add failure GIFs and describe them. Memory updated.
 * Agents running: L9c, D-A2, S5, AU.
+
+### 2026-12-03 15:49 — AU verified + committed (3a4e0c8); caveats (53fd84d); BL launched
+* **AU result: no implementation bugs** (12 shifts act at t = 3 s with documented sign/size, ice/sand works here,
+  latency = 25 decisions, frozen arms make 0 writes, gate closes, no seed overlaps, all traps solvable, 27/27
+  replays of PC-2 rows reproduce). **But interpretation problems:**
+  1. The biggest plasticity gains are mostly timeouts → outcomes, and frozen timeouts are **standstill deadlocks**.
+     I recomputed: E1 ThreshAdapt − Frozen = +18.6 success / −22.8 timeouts / +4.5 collisions; dropout e-prop
+     +10.2 success of which −7.0 timeouts. I looked at the U-trap strip: Frozen brakes at the trap mouth from
+     11.6 s to the 60 s timeout; ThreshAdapt creeps in and hits the back wall at 38.7 s; the ceiling net at 12.5 s.
+  2. Moving obstacles cause ~90 % of no-shift failures in every arm (avoidable in counterfactual replays).
+  3. The 5 sliding-door trap maps are inert for every arm, incl. the ceiling.
+  4. D-A noiseless-device rows have n_eff = 3 programmed nets, not 120 units.
+  5. The fall detector misses collapsed robots (trunk 0.175 m for 35 s before the fall flag).
+* Dated caveats added to P1, P3, P4, D-A READMEs and a D32 audit amendment; numbers unchanged.
+* **BL launched** (`archive/BL_deadlock_baselines/`, ≤ 5 workers, ≤ 6 GB): Frozen + escape reflex and Frozen +
+  small noise (non-learning deadlock breakers) vs the plastic arms on the identical PC-2 units, pre-registered;
+  5-way outcome split; D-A net-level re-analysis. This decides whether the H1 "adaptation" claims survive.
+* Never-run list from AU (order): escape baseline (now BL) → E7 + M10 meta-ES / M11 eval → body shifts with all
+  arms → E4 world shifts (not implemented) → L-B as designed → D-A tier 2 → L-A seeds 1–2 → FPGA synthesis.
