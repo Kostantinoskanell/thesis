@@ -1,5 +1,7 @@
 # L9 — Spiking Go2 walker in MuJoCo (the L-track ported to the navigator's simulator)
 
+> *Note 2026-12-03 (W2): L9's exploratory PPO used code with a rare GPU-vs-NumPy replay divergence (PPO ratios explode for ~1/256 envs); training noisier than intended, evaluated policies stand. See `docs/debug-log/2026-12-03_l9-ppo-replay-divergence.md`.*
+
 _2026-11-27 21:09 → 2026-11-28 · Weekend Track E′ · PC 2 (Linux, MuJoCo 3.17.0, RTX 5060 Ti) · nothing committed (the lead commits)_
 
 ![energy vs tracking](figures/fig_energy_vs_tracking.png)

@@ -1,0 +1,155 @@
+[t2c_sp_s0_dq16/dev:L32 s2 d5@0] heldout_c: falls 24/140, xy_err 0.202, 16s, rss 901 MB
+[t2c_sp_s0_dq16/dev:L16 s2 d5@1] heldout_c: falls 2/140, xy_err 0.191, 18s, rss 902 MB
+[t2c_sp_s0_dq16/dev:L16 s2 d5@0] heldout_c: falls 23/140, xy_err 0.216, 18s, rss 901 MB
+[t2c_sp_s0_dq16/devwv:L16 s2 d5 k3@0] heldout_c: falls 26/140, xy_err 0.186, 19s, rss 901 MB
+[t2c_sp_s0_dq16] heldout_c: falls 13/140, xy_err 0.182, 20s, rss 901 MB
+[t2c_sp_s0_dq16/dev:L16@0] heldout_c: falls 9/140, xy_err 0.157, 20s, rss 901 MB
+[t2c_sp_s0_dq16/dev:L32 s2 d5@1] heldout_c: falls 12/140, xy_err 0.194, 18s, rss 901 MB
+[t2c_sp_s0_dq16/dev:L16 s2 d5@2] heldout_c: falls 14/140, xy_err 0.203, 18s, rss 901 MB
+[t2c_sp_s0_dq16/dev:L32 s2 d5@2] heldout_c: falls 31/140, xy_err 0.222, 18s, rss 902 MB
+[t2c_sp_s0_dq16/devwv:L16 s2 d5 k3@1] heldout_c: falls 6/140, xy_err 0.195, 20s, rss 902 MB
+[t2c_sp_s0_dq16/dev:L16 s2 d5@3] heldout_c: falls 18/140, xy_err 0.226, 18s, rss 901 MB
+[t2c_sp_s0_dq16/devwv:L16 s2 d5 k3@2] heldout_c: falls 13/140, xy_err 0.185, 21s, rss 902 MB
+[t2c_sp_s0_dq16/dev:L16 s2 d5@4] heldout_c: falls 23/140, xy_err 0.212, 15s, rss 902 MB
+[t2c_sp_s0_dq16/dev:L32 s2 d5@3] heldout_c: falls 26/140, xy_err 0.229, 17s, rss 900 MB
+[t2c_sp_s0_dq16/dev:L32 s2 d5@4] heldout_c: falls 38/140, xy_err 0.204, 17s, rss 902 MB
+[t2c_sp_s0_dq16/devwv:L16 s2 d5 k3@3] heldout_c: falls 14/140, xy_err 0.194, 21s, rss 901 MB
+[t2c_sp_s0_dq16/devwv:L16 s2 d5 k3@4] heldout_c: falls 8/140, xy_err 0.194, 19s, rss 902 MB
+[t2c_sp_s0_cppo16] heldout_c: falls 1/140, xy_err 0.112, 20s, rss 901 MB
+[t2c_sp_s0_cppo16/dev:L16@0] heldout_c: falls 32/140, xy_err 0.274, 15s, rss 901 MB
+[t2c_sp_s0_cppo16/dev:L32 s2 d5@0] heldout_c: falls 58/140, xy_err 0.332, 16s, rss 902 MB
+[t2c_sp_s0_cppo16/dev:L16 s2 d5@0] heldout_c: falls 42/140, xy_err 0.376, 20s, rss 901 MB
+[t2c_sp_s0_cppo16/devwv:L16 s2 d5 k3@0] heldout_c: falls 48/140, xy_err 0.405, 16s, rss 901 MB
+[t2c_sp_s0_cppo16/dev:L16 s2 d5@1] heldout_c: falls 16/140, xy_err 0.350, 19s, rss 901 MB
+[t2c_sp_s0_cppo16/dev:L32 s2 d5@1] heldout_c: falls 2/140, xy_err 0.198, 16s, rss 901 MB
+[t2c_sp_s0_cppo16/devwv:L16 s2 d5 k3@1] heldout_c: falls 19/140, xy_err 0.358, 20s, rss 902 MB
+[t2c_sp_s0_cppo16/dev:L16 s2 d5@2] heldout_c: falls 79/140, xy_err 0.359, 16s, rss 902 MB
+[t2c_sp_s0_cppo16/dev:L32 s2 d5@2] heldout_c: falls 44/140, xy_err 0.265, 18s, rss 902 MB
+[t2c_sp_s0_cppo16/devwv:L16 s2 d5 k3@2] heldout_c: falls 23/140, xy_err 0.315, 20s, rss 907 MB
+[t2c_sp_s0_cppo16/dev:L32 s2 d5@3] heldout_c: falls 57/140, xy_err 0.270, 17s, rss 902 MB
+[t2c_sp_s0_cppo16/dev:L16 s2 d5@3] heldout_c: falls 24/140, xy_err 0.329, 20s, rss 901 MB
+[t2c_sp_s0_cppo16/devwv:L16 s2 d5 k3@3] heldout_c: falls 19/140, xy_err 0.298, 18s, rss 902 MB
+[t2c_sp_s0_cppo16/dev:L16 s2 d5@4] heldout_c: falls 41/140, xy_err 0.340, 19s, rss 902 MB
+[t2c_sp_s0_cppo16/dev:L32 s2 d5@4] heldout_c: falls 38/140, xy_err 0.230, 20s, rss 901 MB
+[t2c_sp_s0_dppo16] heldout_c: falls 3/140, xy_err 0.191, 18s, rss 901 MB
+[t2c_sp_s0_cppo16/devwv:L16 s2 d5 k3@4] heldout_c: falls 28/140, xy_err 0.339, 19s, rss 907 MB
+[t2c_sp_s0_dppo16/dev:L16@0] heldout_c: falls 0/140, xy_err 0.156, 23s, rss 902 MB
+[t2c_sp_s0_dppo16/dev:L32 s2 d5@0] heldout_c: falls 0/140, xy_err 0.173, 16s, rss 901 MB
+[t2c_sp_s0_dppo16/dev:L16 s2 d5@0] heldout_c: falls 1/140, xy_err 0.171, 21s, rss 901 MB
+[t2c_sp_s0_dppo16/devwv:L16 s2 d5 k3@0] heldout_c: falls 5/140, xy_err 0.178, 21s, rss 907 MB
+[t2c_sp_s0_dppo16/dev:L32 s2 d5@1] heldout_c: falls 3/140, xy_err 0.174, 20s, rss 901 MB
+[t2c_sp_s0_dppo16/dev:L16 s2 d5@1] heldout_c: falls 0/140, xy_err 0.176, 21s, rss 901 MB
+[t2c_sp_s0_dppo16/dev:L16 s2 d5@2] heldout_c: falls 2/140, xy_err 0.189, 16s, rss 901 MB
+[t2c_sp_s0_dppo16/devwv:L16 s2 d5 k3@1] heldout_c: falls 0/140, xy_err 0.158, 21s, rss 901 MB
+[t2c_sp_s0_dppo16/dev:L32 s2 d5@2] heldout_c: falls 6/140, xy_err 0.185, 19s, rss 901 MB
+[t2c_sp_s0_dppo16/devwv:L16 s2 d5 k3@2] heldout_c: falls 0/140, xy_err 0.168, 20s, rss 901 MB
+[t2c_sp_s0_dppo16/dev:L32 s2 d5@3] heldout_c: falls 17/140, xy_err 0.183, 20s, rss 902 MB
+[t2c_sp_s0_dppo16/dev:L16 s2 d5@3] heldout_c: falls 8/140, xy_err 0.191, 21s, rss 902 MB
+[t2c_sp_s0_dppo16/dev:L16 s2 d5@4] heldout_c: falls 3/140, xy_err 0.182, 21s, rss 902 MB
+[t2c_sp_s0_dppo16/devwv:L16 s2 d5 k3@3] heldout_c: falls 5/140, xy_err 0.170, 22s, rss 901 MB
+[t2c_sp_s0_dppo16/dev:L32 s2 d5@4] heldout_c: falls 7/140, xy_err 0.210, 20s, rss 901 MB
+[t2c_sp_s0_dppo16/devwv:L16 s2 d5 k3@4] heldout_c: falls 11/140, xy_err 0.176, 20s, rss 901 MB
+[t2c_sp_s1_dq16/dev:L16@0] heldout_c: falls 19/140, xy_err 0.153, 20s, rss 901 MB
+[t2c_sp_s1_dq16] heldout_c: falls 4/140, xy_err 0.158, 20s, rss 901 MB
+[t2c_sp_s1_dq16/dev:L16 s2 d5@0] heldout_c: falls 39/140, xy_err 0.202, 14s, rss 902 MB
+[t2c_sp_s1_dq16/dev:L32 s2 d5@0] heldout_c: falls 12/140, xy_err 0.195, 17s, rss 901 MB
+[t2c_sp_s1_dq16/devwv:L16 s2 d5 k3@0] heldout_c: falls 25/140, xy_err 0.159, 17s, rss 901 MB
+[t2c_sp_s1_dq16/devwv:L16 s2 d5 k3@1] heldout_c: falls 19/140, xy_err 0.170, 16s, rss 902 MB
+[t2c_sp_s1_dq16/dev:L16 s2 d5@1] heldout_c: falls 20/140, xy_err 0.192, 19s, rss 902 MB
+[t2c_sp_s1_dq16/dev:L16 s2 d5@2] heldout_c: falls 30/140, xy_err 0.228, 17s, rss 902 MB
+[t2c_sp_s1_dq16/dev:L32 s2 d5@1] heldout_c: falls 15/140, xy_err 0.184, 20s, rss 902 MB
+[t2c_sp_s1_dq16/dev:L32 s2 d5@2] heldout_c: falls 29/140, xy_err 0.188, 18s, rss 901 MB
+[t2c_sp_s1_dq16/devwv:L16 s2 d5 k3@2] heldout_c: falls 9/140, xy_err 0.193, 18s, rss 902 MB
+[t2c_sp_s1_dq16/dev:L16 s2 d5@4] heldout_c: falls 17/140, xy_err 0.203, 15s, rss 902 MB
+[t2c_sp_s1_dq16/dev:L16 s2 d5@3] heldout_c: falls 37/140, xy_err 0.236, 20s, rss 902 MB
+[t2c_sp_s1_dq16/devwv:L16 s2 d5 k3@3] heldout_c: falls 27/140, xy_err 0.192, 18s, rss 901 MB
+[t2c_sp_s1_dq16/dev:L32 s2 d5@3] heldout_c: falls 25/140, xy_err 0.185, 19s, rss 901 MB
+[t2c_sp_s1_dq16/dev:L32 s2 d5@4] heldout_c: falls 6/140, xy_err 0.189, 20s, rss 901 MB
+[t2c_sp_s1_dq16/devwv:L16 s2 d5 k3@4] heldout_c: falls 20/140, xy_err 0.188, 19s, rss 902 MB
+[t2c_sp_s1_cppo16/dev:L16 s2 d5@0] heldout_c: falls 112/140, xy_err 0.496, 12s, rss 902 MB
+[t2c_sp_s1_cppo16/dev:L16@0] heldout_c: falls 35/140, xy_err 0.313, 14s, rss 901 MB
+[t2c_sp_s1_cppo16] heldout_c: falls 0/140, xy_err 0.110, 17s, rss 901 MB
+[t2c_sp_s1_cppo16/dev:L32 s2 d5@0] heldout_c: falls 32/140, xy_err 0.277, 15s, rss 902 MB
+[t2c_sp_s1_cppo16/devwv:L16 s2 d5 k3@0] heldout_c: falls 85/140, xy_err 0.432, 14s, rss 902 MB
+[t2c_sp_s1_cppo16/dev:L16 s2 d5@1] heldout_c: falls 60/140, xy_err 0.400, 15s, rss 901 MB
+[t2c_sp_s1_cppo16/devwv:L16 s2 d5 k3@1] heldout_c: falls 42/140, xy_err 0.356, 15s, rss 901 MB
+[t2c_sp_s1_cppo16/dev:L32 s2 d5@1] heldout_c: falls 32/140, xy_err 0.270, 18s, rss 902 MB
+[t2c_sp_s1_cppo16/dev:L16 s2 d5@2] heldout_c: falls 44/140, xy_err 0.389, 18s, rss 901 MB
+[t2c_sp_s1_cppo16/dev:L32 s2 d5@2] heldout_c: falls 11/140, xy_err 0.226, 20s, rss 902 MB
+[t2c_sp_s1_cppo16/devwv:L16 s2 d5 k3@2] heldout_c: falls 40/140, xy_err 0.366, 15s, rss 907 MB
+[t2c_sp_s1_cppo16/dev:L16 s2 d5@3] heldout_c: falls 89/140, xy_err 0.484, 15s, rss 901 MB
+[t2c_sp_s1_cppo16/devwv:L16 s2 d5 k3@3] heldout_c: falls 87/140, xy_err 0.460, 14s, rss 902 MB
+[t2c_sp_s1_cppo16/dev:L16 s2 d5@4] heldout_c: falls 90/140, xy_err 0.414, 11s, rss 902 MB
+[t2c_sp_s1_cppo16/dev:L32 s2 d5@3] heldout_c: falls 18/140, xy_err 0.288, 20s, rss 901 MB
+[t2c_sp_s1_cppo16/devwv:L16 s2 d5 k3@4] heldout_c: falls 65/140, xy_err 0.351, 15s, rss 901 MB
+[t2c_sp_s1_cppo16/dev:L32 s2 d5@4] heldout_c: falls 12/140, xy_err 0.240, 22s, rss 901 MB
+[t2c_sp_s1_dppo16/dev:L16@0] heldout_c: falls 0/140, xy_err 0.140, 17s, rss 901 MB
+[t2c_sp_s1_dppo16] heldout_c: falls 2/140, xy_err 0.170, 22s, rss 901 MB
+[t2c_sp_s1_dppo16/dev:L16 s2 d5@0] heldout_c: falls 0/140, xy_err 0.156, 19s, rss 902 MB
+[t2c_sp_s1_dppo16/dev:L32 s2 d5@0] heldout_c: falls 2/140, xy_err 0.164, 21s, rss 901 MB
+[t2c_sp_s1_dppo16/devwv:L16 s2 d5 k3@0] heldout_c: falls 3/140, xy_err 0.160, 20s, rss 901 MB
+[t2c_sp_s1_dppo16/dev:L16 s2 d5@1] heldout_c: falls 11/140, xy_err 0.164, 19s, rss 902 MB
+[t2c_sp_s1_dppo16/devwv:L16 s2 d5 k3@1] heldout_c: falls 4/140, xy_err 0.153, 17s, rss 901 MB
+[t2c_sp_s1_dppo16/dev:L32 s2 d5@1] heldout_c: falls 11/140, xy_err 0.180, 19s, rss 902 MB
+[t2c_sp_s1_dppo16/dev:L16 s2 d5@2] heldout_c: falls 8/140, xy_err 0.186, 17s, rss 901 MB
+[t2c_sp_s1_dppo16/dev:L32 s2 d5@2] heldout_c: falls 14/140, xy_err 0.175, 20s, rss 901 MB
+[t2c_sp_s1_dppo16/devwv:L16 s2 d5 k3@2] heldout_c: falls 2/140, xy_err 0.163, 21s, rss 902 MB
+[t2c_sp_s1_dppo16/dev:L32 s2 d5@3] heldout_c: falls 6/140, xy_err 0.168, 17s, rss 901 MB
+[t2c_sp_s1_dppo16/dev:L16 s2 d5@3] heldout_c: falls 1/140, xy_err 0.161, 20s, rss 902 MB
+[t2c_sp_s1_dppo16/devwv:L16 s2 d5 k3@3] heldout_c: falls 0/140, xy_err 0.154, 20s, rss 907 MB
+[t2c_sp_s1_dppo16/dev:L16 s2 d5@4] heldout_c: falls 0/140, xy_err 0.165, 22s, rss 901 MB
+[t2c_sp_s1_dppo16/dev:L32 s2 d5@4] heldout_c: falls 1/140, xy_err 0.172, 19s, rss 902 MB
+[t2c_sp_s1_dppo16/devwv:L16 s2 d5 k3@4] heldout_c: falls 1/140, xy_err 0.168, 20s, rss 906 MB
+[t2c_sp_s2_dq16/dev:L16@0] heldout_c: falls 7/140, xy_err 0.170, 19s, rss 901 MB
+[t2c_sp_s2_dq16] heldout_c: falls 13/140, xy_err 0.231, 22s, rss 901 MB
+[t2c_sp_s2_dq16/dev:L16 s2 d5@0] heldout_c: falls 21/140, xy_err 0.245, 20s, rss 901 MB
+[t2c_sp_s2_dq16/dev:L32 s2 d5@0] heldout_c: falls 32/140, xy_err 0.262, 19s, rss 902 MB
+[t2c_sp_s2_dq16/devwv:L16 s2 d5 k3@0] heldout_c: falls 29/140, xy_err 0.215, 17s, rss 901 MB
+[t2c_sp_s2_dq16/dev:L16 s2 d5@1] heldout_c: falls 12/140, xy_err 0.221, 21s, rss 901 MB
+[t2c_sp_s2_dq16/dev:L32 s2 d5@1] heldout_c: falls 28/140, xy_err 0.259, 19s, rss 902 MB
+[t2c_sp_s2_dq16/devwv:L16 s2 d5 k3@1] heldout_c: falls 17/140, xy_err 0.210, 20s, rss 902 MB
+[t2c_sp_s2_dq16/dev:L32 s2 d5@2] heldout_c: falls 47/140, xy_err 0.321, 16s, rss 902 MB
+[t2c_sp_s2_dq16/dev:L16 s2 d5@2] heldout_c: falls 23/140, xy_err 0.264, 19s, rss 901 MB
+[t2c_sp_s2_dq16/devwv:L16 s2 d5 k3@2] heldout_c: falls 4/140, xy_err 0.249, 20s, rss 901 MB
+[t2c_sp_s2_dq16/dev:L16 s2 d5@3] heldout_c: falls 34/140, xy_err 0.219, 19s, rss 902 MB
+[t2c_sp_s2_dq16/dev:L32 s2 d5@3] heldout_c: falls 49/140, xy_err 0.293, 18s, rss 902 MB
+[t2c_sp_s2_dq16/dev:L16 s2 d5@4] heldout_c: falls 21/140, xy_err 0.216, 15s, rss 902 MB
+[t2c_sp_s2_dq16/devwv:L16 s2 d5 k3@3] heldout_c: falls 14/140, xy_err 0.189, 19s, rss 901 MB
+[t2c_sp_s2_dq16/dev:L32 s2 d5@4] heldout_c: falls 63/140, xy_err 0.283, 19s, rss 902 MB
+[t2c_sp_s2_dq16/devwv:L16 s2 d5 k3@4] heldout_c: falls 8/140, xy_err 0.189, 22s, rss 901 MB
+[t2c_sp_s2_cppo16/dev:L16 s2 d5@0] heldout_c: falls 71/140, xy_err 0.443, 16s, rss 901 MB
+[t2c_sp_s2_cppo16] heldout_c: falls 1/140, xy_err 0.113, 21s, rss 901 MB
+[t2c_sp_s2_cppo16/dev:L16@0] heldout_c: falls 45/140, xy_err 0.358, 18s, rss 902 MB
+[t2c_sp_s2_cppo16/dev:L32 s2 d5@0] heldout_c: falls 9/140, xy_err 0.235, 17s, rss 902 MB
+[t2c_sp_s2_cppo16/devwv:L16 s2 d5 k3@0] heldout_c: falls 37/140, xy_err 0.379, 17s, rss 907 MB
+[t2c_sp_s2_cppo16/dev:L16 s2 d5@1] heldout_c: falls 67/140, xy_err 0.394, 17s, rss 901 MB
+[t2c_sp_s2_cppo16/dev:L32 s2 d5@1] heldout_c: falls 55/140, xy_err 0.321, 17s, rss 902 MB
+[t2c_sp_s2_cppo16/dev:L16 s2 d5@2] heldout_c: falls 89/140, xy_err 0.447, 15s, rss 901 MB
+[t2c_sp_s2_cppo16/devwv:L16 s2 d5 k3@1] heldout_c: falls 35/140, xy_err 0.362, 15s, rss 907 MB
+[t2c_sp_s2_cppo16/dev:L32 s2 d5@2] heldout_c: falls 33/140, xy_err 0.323, 15s, rss 902 MB
+[t2c_sp_s2_cppo16/devwv:L16 s2 d5 k3@2] heldout_c: falls 65/140, xy_err 0.386, 16s, rss 907 MB
+[t2c_sp_s2_cppo16/dev:L16 s2 d5@3] heldout_c: falls 48/140, xy_err 0.393, 16s, rss 901 MB
+[t2c_sp_s2_cppo16/dev:L16 s2 d5@4] heldout_c: falls 75/140, xy_err 0.404, 15s, rss 902 MB
+[t2c_sp_s2_cppo16/dev:L32 s2 d5@3] heldout_c: falls 29/140, xy_err 0.229, 19s, rss 901 MB
+[t2c_sp_s2_cppo16/dev:L32 s2 d5@4] heldout_c: falls 64/140, xy_err 0.246, 17s, rss 901 MB
+[t2c_sp_s2_cppo16/devwv:L16 s2 d5 k3@3] heldout_c: falls 35/140, xy_err 0.382, 21s, rss 907 MB
+[t2c_sp_s2_cppo16/devwv:L16 s2 d5 k3@4] heldout_c: falls 41/140, xy_err 0.378, 15s, rss 902 MB
+[t2c_sp_s2_dppo16] heldout_c: falls 6/140, xy_err 0.206, 16s, rss 901 MB
+[t2c_sp_s2_dppo16/dev:L16@0] heldout_c: falls 5/140, xy_err 0.154, 16s, rss 902 MB
+[t2c_sp_s2_dppo16/dev:L16 s2 d5@0] heldout_c: falls 11/140, xy_err 0.196, 18s, rss 901 MB
+[t2c_sp_s2_dppo16/dev:L32 s2 d5@0] heldout_c: falls 5/140, xy_err 0.230, 22s, rss 902 MB
+[t2c_sp_s2_dppo16/devwv:L16 s2 d5 k3@0] heldout_c: falls 9/140, xy_err 0.164, 21s, rss 902 MB
+[t2c_sp_s2_dppo16/dev:L16 s2 d5@1] heldout_c: falls 4/140, xy_err 0.176, 19s, rss 901 MB
+[t2c_sp_s2_dppo16/dev:L32 s2 d5@1] heldout_c: falls 9/140, xy_err 0.196, 18s, rss 901 MB
+[t2c_sp_s2_dppo16/devwv:L16 s2 d5 k3@1] heldout_c: falls 0/140, xy_err 0.158, 21s, rss 901 MB
+[t2c_sp_s2_dppo16/dev:L16 s2 d5@2] heldout_c: falls 2/140, xy_err 0.213, 21s, rss 902 MB
+[t2c_sp_s2_dppo16/dev:L32 s2 d5@2] heldout_c: falls 0/140, xy_err 0.250, 18s, rss 901 MB
+[t2c_sp_s2_dppo16/devwv:L16 s2 d5 k3@2] heldout_c: falls 4/140, xy_err 0.174, 20s, rss 901 MB
+[t2c_sp_s2_dppo16/dev:L16 s2 d5@3] heldout_c: falls 1/140, xy_err 0.169, 22s, rss 902 MB
+[t2c_sp_s2_dppo16/dev:L32 s2 d5@3] heldout_c: falls 8/140, xy_err 0.206, 22s, rss 901 MB
+[t2c_sp_s2_dppo16/devwv:L16 s2 d5 k3@3] heldout_c: falls 3/140, xy_err 0.161, 18s, rss 907 MB
+[t2c_sp_s2_dppo16/devwv:L16 s2 d5 k3@4] heldout_c: falls 0/140, xy_err 0.170, 15s, rss 901 MB
+[t2c_sp_s2_dppo16/dev:L32 s2 d5@4] heldout_c: falls 18/140, xy_err 0.209, 20s, rss 902 MB
+[t2c_sp_s2_dppo16/dev:L16 s2 d5@4] heldout_c: falls 11/140, xy_err 0.200, 21s, rss 901 MB
+saved archive/L9c_device_walker/results/heldout_c/ppo_heldout_c.json (153 jobs, 521s)
+done

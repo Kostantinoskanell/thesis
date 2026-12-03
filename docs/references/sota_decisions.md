@@ -1444,6 +1444,13 @@ thing" must have an entry saying why and when to revisit._
       off on the walker.
     * ThreshAdapt also costs +0.074 m/s tracking with no shift.
 
+* **Amendment 2026-12-03 (L9c, `archive/L9c_device_walker/`, 2 sha256 locks; lead re-checked locks/timing and
+  recomputed the falls from the per-episode file).** Weight precision: 16-level memristors (2 % programming error,
+  5 % d2d) are usable if the walker is device-tuned (L9b) **and** then PPO-fine-tuned with fresh simulated chips in
+  the loop (dPPO16: 3.0 % held-out falls on noisy chips vs 15.9 % for dq16, +10 nJ/step); float-only further
+  training of a device-tuned walker breaks it (45 %). At 32 levels use write-verify with ~3 retries (one-time cost,
+  1.7 attempts/device; dq32 ≡ noise-free L32, 3.5 % falls). On-chip gradient adaptation not recommended below 32
+  levels. Neither option is float-equivalent on tracking yet (+0.02–0.05 m/s).
 ## D32. Closing R4 phase 1 with DR-frozen and offline-retrain ceilings (PROPOSED — decided autonomously 2026-11-27 in W1 by Track B; verified by the lead; revisit)
 * *Context.* The R4 "adapts" criterion needs Δ vs a DR-frozen net and the % of an offline-retrain ceiling;
   P3 had neither. Archived PC-1 rows are not bit-reproducible on PC 2.

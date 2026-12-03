@@ -1,0 +1,59 @@
+{
+ "code_sha256": {
+  "scripts/l9_analysis.py": "787d9721753a2d1fbcdd7d1150ac982405a3e0f1dc6e8969492275a662afe173",
+  "scripts/l9_energy.py": "96c7e90ae27d9a5094a018ed3cee844c3f759b010d273d4351190486bbd3e97f",
+  "scripts/l9_stats.py": "4c5d00c53a34b45e2df3be42a8139455ab107edbd7d437e71246924121473e64",
+  "scripts/l9_variants.py": "5a3393cb04971dccb0df599987de2433dba57f15aa6e6aafde7fe0e21654e2d6",
+  "scripts/l9_walktest.py": "ea19a4476f195c6373497d82a40d8fbb03f0453982c37371a324f79dd6177707",
+  "scripts/l9c_device.py": "509b364062ab7b456adac4730a61e1701937288bb1f14ea833ef29ec78aa0bf5",
+  "scripts/l9c_walktest.py": "bc7dae8343048f6c18bad506030bf4455baa9e9573a1a8f577bdc8d1a6e39db3",
+  "src/nmc/controllers/eprop_device.py": "b41f40f8abf4181c9bfb9679af2bb6d8134e910bff99f1d640636fc8864e4c81",
+  "src/nmc/locomotion/l9_protocol.py": "728b999676593874d2db5bd089823a9e8705b07a81b300151473a5e11e080fcc",
+  "src/nmc/locomotion/l9b_protocol.py": "d7a8a5b60083ed49bf1db0058edf32932e10eed7243548a859d9dec19cfcbdf6",
+  "src/nmc/locomotion/l9c_protocol.py": "fcbf265ef9dcae7f23e652c987d2eba32626eb0a84c908502bd6120fcbc1d8f6",
+  "src/nmc/locomotion/mujoco_walker.py": "d51009204b11c87b5245c3ce841a801dd96aa84ac91ea8c7a738c0a1502cb603",
+  "src/nmc/locomotion/np_popsan.py": "7411061c216de949c0c976433d489350accf6c54c811e2a56c22801137b09be7"
+ },
+ "device_model": "scripts/l9c_device.py docstring: L9/L9b/D-A DeviceArray programming (nearest of L uniform levels, N(0, sigma_prog = c2c) residual error, d2d 5 % conductance window clip, same seeds per layer x chip) followed by K verify-and-retry passes; verify accepts |g - g*| <= half a level step (0.5/(L-1)); failing devices are re-programmed from scratch with a fresh N(0, sigma_prog) draw, last attempt kept; K = 0 is bit-identical to L9's 'dev:' (selftest). Tolerance fixed a priori (not tuned).",
+ "devices": {
+  "L16 s2 d5": "chips 0-4, k in {0, 1, 3}",
+  "L32 s2 d5": "chips 0-4, k in {0, 1, 3}",
+  "references": "float, L16@0, L32@0 (noise-free programming: deterministic, 1 chip; retries are inert there)"
+ },
+ "frozen_utc": "2026-12-03T08:15:16Z",
+ "held_out_status": "no heldout_c episode of any policy has been run. Smoke test only (pilot_c, base s0, chip 0, L32 s2 d5): k0 11/30 falls, k3 0/30 -- seen before this lock; it fixed nothing (tolerance and K values were set before it), but it is disclosed.",
+ "hypotheses": {
+  "E": "equivalence to noise-free programming (secondary, per policy at its own grid: dq16 @ L16, dq32 @ L32, base @ L32): falls (k3 noisy - noise-free) 90 % CI inside +-5 pts (TOST). Paired by seed x episode, each noisy chip compared to the single noise-free programming of the same seed.",
+  "S": "'survives' (secondary, L9b margins) for every policy x noisy device at k3: vs the FLOAT base walker, Delta falls 95 % CI upper <= +5 pts AND Delta planar error 95 % CI upper <= +0.03 m/s",
+  "W1": "dq16 @ L16 s2 d5: Delta falls (k3 - k0) < 0",
+  "W2": "dq32 @ L32 s2 d5: Delta falls (k3 - k0) < 0",
+  "W3": "base @ L32 s2 d5: Delta falls (k3 - k0) < 0",
+  "W4": "base @ L16 s2 d5: Delta falls (k3 - k0) < 0",
+  "decision": "each W holds iff 95 % CI upper < 0 AND Holm-adjusted (over W1-W4) permutation p < 0.05 (L9b rule)",
+  "reported": [
+   "k1 vs k0 and k3 vs k1 (dose-response), descriptive",
+   "task failure, planar / yaw error, CoT (translational), int8 nJ/step per cell; paired Delta (k3 - k0) for task failure, planar error, CoT, nJ",
+   "programming overhead: fraction of devices failing verify after each pass, attempts per device",
+   "dq16r2 rows (descriptive)"
+  ]
+ },
+ "name": "L9c experiment 1: write-verify programming with k = 0 / 1 / 3 retries for the spiking Go2 walker",
+ "policies": {
+  "base": "data/l9_final/t2c_sp_s{k}.pt (L9 distilled walker, un-fine-tuned)",
+  "dq16": "data/l9b_qat/t2c_sp_s{k}_dq16.pt (L9b device-aware fine-tuned at L16 s2 d5)",
+  "dq16r2": "data/l9b_qat/t2c_sp_s{k}_dq16r2.pt (L9b 2nd device-DAgger round) -- DESCRIPTIVE only",
+  "dq32": "data/l9b_qat/t2c_sp_s{k}_dq32.pt (L9b device-aware fine-tuned at L32 s2 d5)",
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "question": "L9b found that the 2 % programming error matters as much as the level count (untuned walker: L32 noise-free 6 % falls vs L32 s2 d5 51 %). Does a write-verify-retry programming loop (Alibart et al. 2012 style adaptive tuning; the 'write-verify-retry' proposed in L9b's 'Next') remove that part of the damage, for the untuned and for the device-fine-tuned walkers?",
+ "sets": {
+  "smoke": "pilot_c (seeds 190-192, canonical) -- code smoke tests only",
+  "verdict": "heldout_c (src/nmc/locomotion/l9c_protocol.py): FRESH, 140 episodes (10 canonical commands x seeds 17000-17009, 6 novel x 17100-17104, 10 switching 17150-17159); never run before this lock"
+ },
+ "statistics": "unit = training seed x heldout_c episode; device comparisons paired by seed x chip x episode, each (seed, chip) one bootstrap 'seed' (L9 phase 2b / L9b convention); hierarchical bootstrap 10,000 reps, 95 % percentile CI, 90 % CI for TOST (scripts/l9_stats.py, unchanged); p for Holm = sign-flip permutation on per-episode means (20,000 flips); planar error / CoT compared on episodes in which both sides survived (L9 convention) and therefore ALSO task failure (fell or planar err > 0.35 m/s) is reported; energy = E1-v2 int8 nJ/step from closed-loop spike rates (scripts/l9_energy.py).",
+ "variants": "'devwv:L{16|32} s2 d5 k{0|1|3}@{0..4}', 'dev:L16@0', 'dev:L32@0', '' (float); every policy x seed runs every variant, so k0/k1/k3 share the chip (d2d windows and pass-0 errors) and episodes"
+}

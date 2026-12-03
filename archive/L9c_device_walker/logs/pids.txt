@@ -1,0 +1,14 @@
+dppo16_s0 144670
+dppo16_s1 144671
+dppo16_s2 144672
+eval_wv 145861
+cppo16_s0 196125
+cppo16_s1 196126
+cppo16_s2 196127
+# 10:5x cppo16 s0-2 (196125-7) killed after ~1 min: 6 PPO procs x 2.3 GB = 14 GB > 10 GB budget; relaunched after dPPO
+cppo16_s0 271570 (relaunch 14:4x after API cut-off)
+cppo16_s1 271571 (relaunch 14:4x after API cut-off)
+cppo16_s2 271572 (relaunch 14:4x after API cut-off)
+onchip_all 275018
+eval_onchip 336630
+eval_ppo 421322

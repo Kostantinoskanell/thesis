@@ -1,5 +1,9 @@
 # L9b — Follow-ups on the MuJoCo spiking walker (PPO + fall penalty, device-aware fine-tuning, a new L-B gate signal)
 
+> **Errata 2026-12-03 (W2, found by L9c; lead checked H1 against this README's own pooled task-failure rates: 77.9 − 7.9 = −70.0).**
+> (1) The "Δ task failures" columns were computed on episodes **both** arms survived (`l9_stats.paired` default), which is wrong for an outcome that includes falls. Corrected (all episodes, L9 held-out set): H1 −23.6 → **−70.0 [−81.7, −55.7]**; H2 −39.5 → **−62.8 [−70.2, −55.2]**; H3 −5.5 → **−8.6 [−23.8, +2.9]**; H4 −25.2 → **−46.9 [−54.4, −39.3]**; R1 +2.1 → **−2.2 [−6.4, +1.8]** (§3b "task failures unchanged" stays qualitatively true); R2 +0.5 → **−3.8 [−8.3, 0.0]**. No verdict changes (all H/R decisions are on falls); pooled task-failure rates in the cell tables were already correct. `docs/debug-log/2026-12-03_l9b-taskfail-both-survived.md`.
+> (2) PPO training (PPO-fp, and L9's PPO) suffered a rare GPU-vs-NumPy replay divergence of the spiking actor (~10 % of iterations, PPO ratios up to 9e10): training was noisier than intended; held-out numbers measure the final policies and stand. Fix flag `--pg-mask-diverged` (L9c). `docs/debug-log/2026-12-03_l9-ppo-replay-divergence.md`.
+
 _2026-11-28 04:16 → 06:30 EET · Weekend Track L9b · PC 2 (Linux, MuJoCo 3.17.0, RTX 5060 Ti) · nothing committed (the lead commits)_
 
 Builds on `archive/L9_mujoco_spiking_walker` (the walker `t2c_sp`, its harness, its protocol and its

@@ -30,3 +30,5 @@ Naming convention: `YYYY-MM-DD_short-slug.md`.
 - [2026-12-03 — L-C: lc_run.py workers leak ~18 MB/episode (closure reference cycle → OOM); `max_tasks_per_child` recycling hangs on Python 3.11; fixed by per-episode `gc.collect()` wrapper `lc_run_gc.py` (execution-only, 96/96 rows bit-identical)](2026-12-03_lc-worker-memory-leak.md)
 - [2026-12-03 — F2: int8 weight-bound port wrapped in the SR lane RTL (bound inactive at int8 anyway); F1 SR mode rounds the anchor away (dead anchor); F2 engine fixes both additively](2026-12-03_f2-weight-bound-width-and-dead-anchor.md)
 - [2026-12-03 — L-C2: agent session cut by an API usage limit mid-pipeline; nohup'd training finished alone; resume audit (row counts, seed ranges, hashes) — nothing rerun or overwritten](2026-12-03_lc2-session-cut-resume.md)
+- [2026-12-03 — L9/L9b/L9c PPO: rare GPU-vs-NumPy replay divergence of the spiking actor → PPO ratios up to 1e10; additive `--pg-mask-diverged` fix](2026-12-03_l9-ppo-replay-divergence.md)
+- [2026-12-03 — L9b/L9c: paired Δ task failure computed on both-survived episodes only (L9b columns understated; verdicts unchanged)](2026-12-03_l9b-taskfail-both-survived.md)
