@@ -4,7 +4,7 @@
 **Builds on:** `../P3_adaptation/` (phase-1 units, hash-locked η), `../P2_snn_v2/` (SNN v2),
 `../T2_student_v2/` (recipe), `../R4_shifts/` (shifts, E1 layouts) · **Machine:** PC 2 (Linux,
 Python 3.11, torch 2.11 CUDA, **MuJoCo 3.17.0**, recorded in every `run_*.json`) · **Status:**
-done (training, 103,200 evaluation episodes, analysis, figures). Nothing here is committed.
+done (training, 61,200 evaluation episodes = 28,800 PC-2 reference re-runs + 32,400 new-arm episodes, plus 2,700 sanity episodes; analysis, figures). Committed in 00dd841. *(Erratum 2026-12-03, W2: the header said "103,200 evaluation episodes", which no file supports; recounted from the per-run CSVs — `analysis/*_merged.csv` are concatenations of the same rows.)*
 
 ![success](fig_p4_success.png)
 

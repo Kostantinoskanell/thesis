@@ -17,7 +17,7 @@ weekend prompt §3):
   only mechanism with effects, and its sign depends on the shift: trap maps +19.9, cmd_latency +3.5,
   lidar_yaw ≡, **steer_bias −25.8** (static collisions 26 → 50 % from episode 1).
 * DR-frozen and the offline-retrain ceiling are still missing (Track B).
-* D-A: realistic 16-level memristive e-prop keeps +8.8 (pilot). Harsh 8-level devices break
+* D-A: realistic 16-level memristive e-prop keeps +8.8 (pilot) *(superseded 2026-11-28: +2.4 [+0.4, +4.5] ≈ 24 % of the ideal gain at 120 units, D-A tier 1)*. Harsh 8-level devices break
   learning (−10). *(Lead's note 2026-11-28: the 120-unit grid corrects this — L16 keeps only
   ≈ 24 % (+2.4), L32 keeps 91–101 %. The accumulate-then-write implication below is strengthened.)*
 
@@ -208,7 +208,7 @@ it runs, it must be compared against DR-frozen, not only frozen.
   non-ideality set is the standard one.
 
 **Implications.**
-1. Our D-A result (16 levels OK, 8 levels harsh → −10) matches Demirag 2021: per-step writes of
+1. Our D-A result (16 levels OK — *superseded by D-A tier 1: 16 levels keep only ≈ 24 % of the gain, ≥ 32 needed; the Demirag match now holds for 16 as well as 8 levels* — 8 levels harsh → −10) matches Demirag 2021: per-step writes of
    small e-prop updates fail on coarse devices. The **standard fix is accumulate-then-write**
    (digital eligibility × learning signal accumulated per synapse, one pulse when |acc| > ΔG/2).
    This is cheap on the FPGA, since the eligibility register already exists. It is the obvious

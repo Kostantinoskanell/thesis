@@ -161,7 +161,7 @@ everything else is L9's):
 ## 3. Follow-up 2 — device-aware fine-tuning for coarse memristive programming (pre-registered, new)
 
 **Problem (L9 §5b).** Programming every synaptic layer of `t2c_sp` into 16- or 8-level memristors
-(D-A device model, write-and-verify to the nearest level) made it fall in 65–81 % of held-out
+(D-A device model, write-and-verify to the nearest level) made it fall in 63–81 % of held-out *(corrected 2026-12-03 from "65–81 %": L9 §5b has 63.0 % for L16 s2 d5 r1)*
 episodes, while 64 levels was fine. D-A's navigator, by contrast, needs ≥ 32 levels for *learning*.
 So the walker was the part of the stack that ruled out 16-level devices.
 

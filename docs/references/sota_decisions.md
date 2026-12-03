@@ -1219,6 +1219,12 @@ thing" must have an entry saying why and when to revisit._
   literature. The predictions are falsifiable by Track B.
 * **Fallback.** If the headroom regression is flat, say so: the null is then not explained by
   headroom, and plasticity loss / credit assignment stay the candidate explanations.
+* **Outcome 2026-12-03 (W2, from P4 / D32).** The pre-stated prediction is **falsified** for
+  cmd_latency: DR-frozen absorbs only +1.4 of ThreshAdapt's +3.6 (ThreshAdapt − DR-frozen +2.2
+  [+0.7, +3.7]); for traps DR-frozen +8.3 vs ThreshAdapt +19.8 (consistent with "less of the trap
+  gain", but the trap deficit is mostly OOD, ceiling +50.4). The headroom regression and the
+  trainability measurement have **not been run** yet — until they are, P1 → P2 may only be called
+  "consistent with" headroom.
 
 ## D26. D-A tier 2: accumulate-then-write arm + reference-offset sensitivity (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
 * **Context.** The D-A pilot shows that harsh 8-level devices break e-prop (−10). Demirag et al.
@@ -1306,6 +1312,9 @@ thing" must have an entry saying why and when to revisit._
 *Source: `archive/F1_fixed_point/README.md`. Refines D28 (≥ 16-bit was not enough for ThreshAdapt: λ-decay deadband at 16 bit → 24-bit offsets or 16-bit + SR).*
 
 ## D30. S4′ homeostatic gate: efference-copy (own steering asymmetry) third factor, replacing D24's looming gate (PROPOSED — decided autonomously 2026-11-27 in W1 by Track C, tested pre-registered; revisit)
+> **Read the amendments at the end of this entry first (2026-12-03 note):** S4b and E5/E6 supersede
+> parts of the main text — the latency pass did not replicate, the gate is protective (keeps 15–18 %
+> of the latency gain under E6), not adaptive.
 * **Context.** D24 proposed a looming/TTC gate plus a collision reset. The S4′ diagnosis measured the
   premise and rejected it: steer_bias collisions are slow (0.13 m/s closing speed in the last second
   vs 0.27–0.38 before trap collisions), and looming is *rarer* under steer_bias. The harm is not a
@@ -1368,6 +1377,9 @@ thing" must have an entry saying why and when to revisit._
     new held-out test. Status stays PROPOSED.
 
 ## D31. Locomotion layer: the MuJoCo-distilled spiking walker `t2c_sp` (PopSAN T = 2, carried state, λ = 0.3), int8 weights (PROPOSED — decided autonomously 2026-11-28 in W1 by Track E′/L9, pre-registered selection; revisit)
+> **Read the L9b amendment at the end of this entry first (2026-12-03 note):** device-aware
+> fine-tuning changes the 16-level verdict (falls 69 → 7 %), and PPO-fp fails falls non-inferiority
+> on replication.
 * **Context.**
   * All earlier spiking walkers lived in Isaac Lab (not installable on PC 2).
   * The navigator runs in MuJoCo on the Playground MLP walker.
