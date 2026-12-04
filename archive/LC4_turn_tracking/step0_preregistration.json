@@ -1,0 +1,26 @@
+{
+ "title": "L-C4 step 0: in-stack yaw-rate deficit of the spiking walkers vs the teacher",
+ "status": "written before any step-0 probe episode; the recorder's parity with archived rows was checked first (48/48 L-C3 / L-C rows identical on every archived field except wall_s, parity/parity.json)",
+ "episodes": "arms b_teacher, c_snn (t2c_sp_s{k}), e_lc2 (lc2_s{k}); navigator net k; env seeds 96000 + 1000k + i, i < 100 (900 episodes); in-stack turn recorder (scripts/lc4_core.py)",
+ "metric": "Y(arm) = tick-weighted mean over all turn ticks (|c_wz| > 0.5) of the achieved yaw rate toward the commanded side (gyro z * sign(c_wz)), pooled over the arm's 300 episodes; deficit D(arm) = 1 - Y(arm) / Y(teacher). 95 % CI by bootstrap over env seeds (paired across arms; 10 000 resamples, default_rng(0)).",
+ "rule": "CONTINUE to step 1 iff max(D(c_snn), D(e_lc2)) >= 0.15 AND the 95 % CI lower bound of that D > 0.05; otherwise STOP and report (the in-stack yaw deficit is small).",
+ "descriptive": [
+  "forward speed in turns (navigator commands 0.3 m/s) and on pure forward ticks per arm",
+  "yaw rate by ticks since turn onset (bins 0-1, 2-4, 5-9, 10-24, 25+)",
+  "turn bout length and turn fraction per arm",
+  "same metrics for the L-C3 exploratory walkers are NOT part of step 0"
+ ],
+ "seed_scan": "logs/seed_scan.txt: 23,333 json/jsonl/csv files under archive/, data/, competition/; no seed in 96000-129999 except P2 123xxx; 121000 is a T2/S5 training constant; L-C3 used 90000-95999",
+ "written_utc": "2026-12-04T12:16:09Z",
+ "threshold": 0.15,
+ "ci_lower": 0.05,
+ "code_sha256": {
+  "scripts/lc4_core.py": "8991e67827d01b3cc8efc5f233842b8b1d2ad0f8cae37aa0d722e26426bd3914",
+  "scripts/lc4_run.py": "f72b58cdf9a7d6e9233b1631c92ef0c15016da65b1ede0488a26b10b2c09d1ba",
+  "scripts/lc4_step0.py": "e4cb22d8a688f7d7024f60455229fe0e116d5245640f5f7347bfe5e4baba334f",
+  "scripts/lc4_parity.py": "49cf8ad6dfcc7592266d6e1d5d7202f8e878b22d71e66e0c9ea2dbf3c95a5561",
+  "scripts/lc3_core.py": "19e7507e1c4bef2e9ad6bf8bc7cf925a32239cb4777f7ad49e5c2e8b691b2365",
+  "scripts/lc2_core.py": "8085dffdc6d98b53e039d6d038888de4fdecfbf55a5ea469774701bf4c96b597",
+  "scripts/lc_core.py": "c4e3f501581d3ce88675edde8fc8a1b26c01e4209baa8792045a728d0f5e2f0a"
+ }
+}

@@ -1,0 +1,4 @@
+{"episodes": {"allfail": [0, 103002], "improve": [0, 103011]}, "allfail_b_teacher": true, "allfail_c_snn": true, "allfail_e_lc2": true, "allfail_y_lc4": true, "improve_b_teacher": true, "improve_c_snn": true, "improve_e_lc2": true, "improve_y_lc4": true, "improve_y_lc4_chase": true, "turn_chase_window_decisions": [0, 50, 0]}
+lc4_4arms_allfail_net0_seed103002.gif: 43 -> 19 frames, 864x216, 82 KB
+lc4_4arms_improve_net0_seed103011.gif: 238 -> 84 frames, 864x216, 315 KB
+lc4_turn_chase_net0_seed103011.gif: 50 -> 30 frames, 432x216, 214 KB

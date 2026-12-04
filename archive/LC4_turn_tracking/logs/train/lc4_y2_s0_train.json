@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "kind": "snn",
+  "data": "data/l9_data/teacher_0.npz,data/l9_data/teacher_1.npz,data/l9_data/teacher_2.npz,data/l9_final/own_t2c_sp_s0.npz,data/lc4_data/yw_r1_s0.npz,data/lc4_data/yw_r2_s0.npz",
+  "label_key": "label",
+  "out": "assets/lc4/y2_dagger_yw/lc4_y2_s0.pt",
+  "init": "data/lc2_final/lc2_s0.pt",
+  "T": 2,
+  "carry": true,
+  "lam": 0.3,
+  "enc_lam": 0.3,
+  "epochs": 10,
+  "lr": 0.0005,
+  "lr_final": 5e-05,
+  "win_batch": 32,
+  "window": 32,
+  "burn_in": 8,
+  "batch": 512,
+  "seed": 400,
+  "name": "lc4_y2_s0",
+  "no_graph": false,
+  "device": "cuda",
+  "final_val_mse": 0.0349876843392849
+ },
+ "log": [
+  {
+   "epoch": 0,
+   "train_mse": 0.030431467192178863,
+   "activity": 0.06329950056146345,
+   "val_mse": 0.035645052790641785,
+   "val_activity": 0.045376744121313095
+  },
+  {
+   "epoch": 1,
+   "train_mse": 0.030266876518000526,
+   "activity": 0.06301332112352731,
+   "val_mse": 0.03596345707774162,
+   "val_activity": 0.0454292967915535
+  },
+  {
+   "epoch": 2,
+   "train_mse": 0.030004609481796608,
+   "activity": 0.06321244225823634,
+   "val_mse": 0.035693541169166565,
+   "val_activity": 0.045438364148139954
+  },
+  {
+   "epoch": 3,
+   "train_mse": 0.02956024657303344,
+   "activity": 0.06303582718682817,
+   "val_mse": 0.03569784387946129,
+   "val_activity": 0.04558340832591057
+  },
+  {
+   "epoch": 4,
+   "train_mse": 0.029249629157990332,
+   "activity": 0.06288044554714099,
+   "val_mse": 0.035295337438583374,
+   "val_activity": 0.045774906873703
+  },
+  {
+   "epoch": 5,
+   "train_mse": 0.029280863261477216,
+   "activity": 0.06294356308205398,
+   "val_mse": 0.03511862829327583,
+   "val_activity": 0.045481786131858826
+  },
+  {
+   "epoch": 6,
+   "train_mse": 0.029265384360181397,
+   "activity": 0.06292019278128404,
+   "val_mse": 0.03514083847403526,
+   "val_activity": 0.04542938619852066
+  },
+  {
+   "epoch": 7,
+   "train_mse": 0.028831277142622926,
+   "activity": 0.06277405500062912,
+   "val_mse": 0.034939978271722794,
+   "val_activity": 0.04555600509047508
+  },
+  {
+   "epoch": 8,
+   "train_mse": 0.02872556962869178,
+   "activity": 0.06272745946955832,
+   "val_mse": 0.034996990114450455,
+   "val_activity": 0.04542424529790878
+  },
+  {
+   "epoch": 9,
+   "train_mse": 0.02881189845101023,
+   "activity": 0.0628402814575554,
+   "val_mse": 0.0349876843392849,
+   "val_activity": 0.04554307088255882
+  }
+ ],
+ "seconds": 298.2343680858612
+}

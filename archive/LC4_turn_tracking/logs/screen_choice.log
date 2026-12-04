@@ -1,0 +1,8 @@
+b_teacher        succ 81.8 fall 0.44 yaw 1.026 turnvx 0.285 fwdvx 0.510 speed 0.464 dyn 15.9 stat 1.9
+c_snn            succ 75.9 fall 2.67 yaw 0.815 turnvx 0.263 fwdvx 0.427 speed 0.399 dyn 19.4 stat 2.1
+e_lc2            succ 79.3 fall 0.67 yaw 0.741 turnvx 0.284 fwdvx 0.450 speed 0.417 dyn 17.9 stat 2.1
+Y1b_ppo_yaw4_v1  succ 77.4 fall 3.11 yaw 0.835 turnvx 0.311 fwdvx 0.486 speed 0.452 dyn 17.7 stat 1.9
+Y1a_ppo_yaw2     succ 76.7 fall 3.44 yaw 0.823 turnvx 0.305 fwdvx 0.478 speed 0.445 dyn 17.6 stat 2.3
+Y2_dagger_yw     succ 76.8 fall 2.11 yaw 0.873 turnvx 0.264 fwdvx 0.424 speed 0.396 dyn 18.7 stat 2.4
+{"fall_guard_pass": {"Y1a_ppo_yaw2": false, "Y1b_ppo_yaw4_v1": false, "Y2_dagger_yw": true}, "yaw_check_pass": {"Y1a_ppo_yaw2": true, "Y1b_ppo_yaw4_v1": true, "Y2_dagger_yw": true}, "chosen": "Y2_dagger_yw", "fallback": null} 
+sha256 fe0724f3323a5e4ffece1d63ac4fba766ab2b1071376e7e24085a4eb4a193f6b

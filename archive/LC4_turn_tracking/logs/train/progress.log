@@ -1,0 +1,12 @@
+[2026-12-04 14:25:55] s0 Y1a PPO yaw2 start
+[2026-12-04 14:33:47] s0 Y1b PPO yaw4 speed1 start
+[2026-12-04 14:41:38] s0 Y2 yaw-weighted distillation start
+[2026-12-04 14:46:40] s0 done
+[2026-12-04 14:46:40] s1 Y1a PPO yaw2 start
+[2026-12-04 14:54:15] s1 Y1b PPO yaw4 speed1 start
+[2026-12-04 15:02:00] s1 Y2 yaw-weighted distillation start
+[2026-12-04 15:07:03] s1 done
+[2026-12-04 15:07:03] s2 Y1a PPO yaw2 start
+[2026-12-04 15:14:41] s2 Y1b PPO yaw4 speed1 start
+[2026-12-04 15:22:20] s2 Y2 yaw-weighted distillation start
+[2026-12-04 15:27:24] s2 done

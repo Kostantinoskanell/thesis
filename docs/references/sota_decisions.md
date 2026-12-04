@@ -1535,6 +1535,12 @@ thing" must have an entry saying why and when to revisit._
   * **Speed fix (P1, P2).** The pre-registered pick (S3, speed-weighted DAgger) was the only candidate that passed the fall guard, and it barely sped up (+0.02 m/s). It does not help: −1.1 vs original, −3.1 vs LC2.
   * **Exploratory walkers at teacher speed** (PPO with a speed reward; forward-command gain) recover nothing over LC2 (−1.7 / −0.5 pts). They trade fewer moving collisions for more falls and static collisions.
   * **Revised lever (proposed):** yaw-rate tracking and turn-time deceleration plus fall robustness at navigator commands, not forward speed alone. Isolated runs suggest the spiking walkers yaw at about half the teacher's rate (a hypothesis). D31 unchanged; LC2 stays the best spiking variant.
+* **Amendment 2026-12-04 (L-C4, `archive/LC4_turn_tracking/`; step-0 lock `cf37f686…`, prereg `7543ed22…`, choice `fe0724f3…`; 15,000 evaluation episodes on fresh seeds; lead recomputed arm success and viewed GIFs).**
+  * **In-stack turning.** The spiking walkers' turn yaw is 21–28 % below the teacher's, mostly onset lag (100–180 ms to full rate). They do slow down in turns, which corrects L-C3's isolated-chain reading.
+  * **LC4 walker** (yaw-weighted DAgger): turn yaw +0.13 rad/s, and the onset gap at 40–80 ms is halved. But forward speed drops (−0.021 m/s) and moving collisions rise (+2.0 pts).
+  * **Success:** −0.9 [−2.4, +0.5] vs LC2 (n.s.); −4.2 vs the teacher (TOST fails).
+  * **Conclusion.** Single-axis tracking fixes (L-C3 speed, L-C4 yaw) do not close the gap; the residual onset lag is plausibly architectural (carried state, T = 2). D31 unchanged; LC2 remains the best spiking variant.
+  * **Next (optional, student's call):** a latency-oriented walker architecture, or accept the ~4–6 pt gap at about ⅓ of the energy.
 
 ## D34. Task-signed integral threshold term (IWTA-style) on top of D30 (PROPOSED in R7, tested pre-registered 2026-12-03 in W2, `archive/S5_integral_threshold/`, prereg sha `d1ca8d9a…`; lead re-checked locks/timing and recomputed the steer_bias and latency contrasts; revisit)
 * **Context.** ThreshAdapt pulls firing rates toward clean statistics — wrong under a one-sided pull (steer_bias

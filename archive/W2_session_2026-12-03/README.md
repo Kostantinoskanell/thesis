@@ -343,3 +343,12 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
 * **Locks.** Prereg `724b9d60…` (12:39) was written before the first weights (14:00). choice `06daae6c…` says the target was not met.
 * **Checked.** summary.txt per-cell agreement: Frozen 0.437, sd D1 0.477 (+4.0), D2-La − D2-L0 +3.8. These match the agent's report. Figures viewed.
 * **Reading.** The label bug is real, but fidelity is still far from T1, so there was no closed loop. I paused the M12 chain: the remaining levers are design and capacity decisions for the student. D40 amendment 2, M12 row, thesis Ch11 and the brief are updated.
+
+### 2026-12-04 — Push attempt: GitHub 403
+The credentials on this PC are for `stathis-liap`, which has no write access to Kostantinoskanell/thesis. The student is pushing manually.
+
+### 2026-12-04 — L-C4 verified + committed
+* **Locks.** Step-0 lock (14:16), prereg (14:25) and choice (15:35 local) were all written before the evaluation.
+* **Recomputed (120 units):** teacher 81.4, original 75.5, LC2 78.1, LC4 77.2, slowed teacher 80.4. LC4 − LC2 = −0.9 and LC4 − teacher = −4.2, matching the agent's report.
+* **GIF viewed** (seed 103011). LC4 and the original detour left around the cluster and reach the goal. The teacher hits a static obstacle and LC2 is hit by a mover in the centre.
+* **Reading.** The yaw fix works mechanically but doesn't raise success. The walker gap needs an architectural change, or should be accepted. D33 amended, ROADMAP row added.

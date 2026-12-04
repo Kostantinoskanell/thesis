@@ -1,0 +1,139 @@
+{
+ "frozen_utc": "2026-12-04T13:35:15Z",
+ "rule": "(fixed before any screening episode):\n  1. fall guard: eligible iff screening fall % <= the ORIGINAL walker t2c_sp's screening fall % (the deployed D31\n     walker; \"no more falls than the stack uses today\");\n  2. manipulation check: eligible iff pooled in-stack turn yaw Y >= Y(e_lc2) + 0.03 rad/s;\n  3. among eligible: maximise screening success; ties within 0.5 pts -> higher Y, then lower walker nJ/step;\n  4. fallbacks (flagged): nobody passes 2 -> max success among those passing 1; nobody passes 1 -> lowest fall %.",
+ "screening_summary": {
+  "b_teacher": {
+   "n": 900,
+   "speed": 0.4644685219757681,
+   "success": 81.77777777777777,
+   "fall": 0.4444444444444444,
+   "coll_dynamic": 15.88888888888889,
+   "coll_static": 1.8888888888888888,
+   "hazard_dyn_100s": 1.343626325304148,
+   "walk_nj_step": 1143.2224819058752,
+   "turn_wz_signed": 1.0263183906339233,
+   "turn_vx": 0.2852006724875345,
+   "fwd_vx": 0.5103290346856958,
+   "age_wz": [
+    0.5399376125408906,
+    1.0510973214744468,
+    1.128423434814185,
+    1.1342115205067895,
+    1.1247010212261974
+   ]
+  },
+  "c_snn": {
+   "n": 900,
+   "speed": 0.39939447526394667,
+   "success": 75.88888888888889,
+   "fall": 2.6666666666666665,
+   "coll_dynamic": 19.444444444444443,
+   "coll_static": 2.111111111111111,
+   "hazard_dyn_100s": 1.422505169790218,
+   "walk_nj_step": 32.83288063898713,
+   "turn_wz_signed": 0.8149883286233842,
+   "turn_vx": 0.2634890370990803,
+   "fwd_vx": 0.42730091414729165,
+   "age_wz": [
+    0.29372110387972983,
+    0.5971806085429461,
+    1.0690380814031335,
+    1.1223086704200118,
+    1.087164815564628
+   ]
+  },
+  "e_lc2": {
+   "n": 900,
+   "speed": 0.4169120905647126,
+   "success": 79.33333333333333,
+   "fall": 0.6666666666666666,
+   "coll_dynamic": 17.88888888888889,
+   "coll_static": 2.111111111111111,
+   "hazard_dyn_100s": 1.3456902806056772,
+   "walk_nj_step": 30.374020127058028,
+   "turn_wz_signed": 0.7411638638541364,
+   "turn_vx": 0.28418945943704066,
+   "fwd_vx": 0.4498836076793974,
+   "age_wz": [
+    0.23782838045175347,
+    0.5709125375400443,
+    0.9406036843352232,
+    1.010339679880407,
+    0.9692394880746689
+   ]
+  },
+  "Y1b_ppo_yaw4_v1": {
+   "n": 900,
+   "speed": 0.45178295906748844,
+   "success": 77.44444444444444,
+   "fall": 3.111111111111111,
+   "coll_dynamic": 17.666666666666668,
+   "coll_static": 1.8888888888888888,
+   "hazard_dyn_100s": 1.449803957326527,
+   "walk_nj_step": 33.06860847541531,
+   "turn_wz_signed": 0.8353757601666546,
+   "turn_vx": 0.3110613616969003,
+   "fwd_vx": 0.4862312688756977,
+   "age_wz": [
+    0.2819575510001905,
+    0.6241934136766015,
+    1.0157377618097352,
+    1.1215483125266,
+    1.0894758412688048
+   ]
+  },
+  "Y1a_ppo_yaw2": {
+   "n": 900,
+   "speed": 0.44507549423447895,
+   "success": 76.66666666666667,
+   "fall": 3.4444444444444446,
+   "coll_dynamic": 17.555555555555557,
+   "coll_static": 2.3333333333333335,
+   "hazard_dyn_100s": 1.428013651087459,
+   "walk_nj_step": 33.37420898319996,
+   "turn_wz_signed": 0.8233797206877621,
+   "turn_vx": 0.30521243746309096,
+   "fwd_vx": 0.47802121427011945,
+   "age_wz": [
+    0.27833624717692074,
+    0.6030217007718296,
+    0.9906751939067696,
+    1.109135889137422,
+    1.0883714868959427
+   ]
+  },
+  "Y2_dagger_yw": {
+   "n": 900,
+   "speed": 0.3961519183068983,
+   "success": 76.77777777777777,
+   "fall": 2.111111111111111,
+   "coll_dynamic": 18.666666666666668,
+   "coll_static": 2.4444444444444446,
+   "hazard_dyn_100s": 1.3593904752040702,
+   "walk_nj_step": 29.20635821966533,
+   "turn_wz_signed": 0.8726469860866494,
+   "turn_vx": 0.26380630725168946,
+   "fwd_vx": 0.4238653209144467,
+   "age_wz": [
+    0.3613017271012562,
+    0.8722932899417344,
+    1.0967690256903972,
+    1.0724156842046615,
+    1.0612757817409242
+   ]
+  }
+ },
+ "fall_guard_pass": {
+  "Y1a_ppo_yaw2": false,
+  "Y1b_ppo_yaw4_v1": false,
+  "Y2_dagger_yw": true
+ },
+ "yaw_check_pass": {
+  "Y1a_ppo_yaw2": true,
+  "Y1b_ppo_yaw4_v1": true,
+  "Y2_dagger_yw": true
+ },
+ "chosen": "Y2_dagger_yw",
+ "fallback": null,
+ "y_lc4_ckpt": "assets/lc4/y2_dagger_yw/lc4_y2_s{k}.pt"
+}

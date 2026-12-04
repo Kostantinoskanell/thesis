@@ -1,0 +1,206 @@
+{
+ "episodes": {
+  "allfail": [
+   0,
+   103002
+  ],
+  "improve": [
+   0,
+   103011
+  ]
+ },
+ "allfail_b_teacher": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 113,
+   "t": 4.52,
+   "path_m": 1.816106759044802
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 113,
+   "t": 4.52,
+   "path_m": 1.816106759044802
+  },
+  "match": true
+ },
+ "allfail_c_snn": {
+  "replay": {
+   "reached": 0,
+   "collision": 0,
+   "kind": "",
+   "fell": 1,
+   "decisions": 122,
+   "t": 4.88,
+   "path_m": 1.4528062559626402
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 0,
+   "kind": "",
+   "fell": 1,
+   "decisions": 122,
+   "t": 4.88,
+   "path_m": 1.4528062559626402
+  },
+  "match": true
+ },
+ "allfail_e_lc2": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 126,
+   "t": 5.04,
+   "path_m": 1.9057875642193733
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 126,
+   "t": 5.04,
+   "path_m": 1.9057875642193733
+  },
+  "match": true
+ },
+ "allfail_y_lc4": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 127,
+   "t": 5.08,
+   "path_m": 1.8413546240309684
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 127,
+   "t": 5.08,
+   "path_m": 1.8413546240309684
+  },
+  "match": true
+ },
+ "improve_b_teacher": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "static",
+   "fell": 0,
+   "decisions": 410,
+   "t": 16.4,
+   "path_m": 5.320611892799837
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "static",
+   "fell": 0,
+   "decisions": 410,
+   "t": 16.4,
+   "path_m": 5.320611892799837
+  },
+  "match": true
+ },
+ "improve_c_snn": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 649,
+   "t": 25.96,
+   "path_m": 9.797209202944238
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 649,
+   "t": 25.96,
+   "path_m": 9.797209202944238
+  },
+  "match": true
+ },
+ "improve_e_lc2": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 440,
+   "t": 17.6,
+   "path_m": 6.219516264249036
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 440,
+   "t": 17.6,
+   "path_m": 6.219516264249036
+  },
+  "match": true
+ },
+ "improve_y_lc4": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 711,
+   "t": 28.44,
+   "path_m": 9.57875620110442
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 711,
+   "t": 28.44,
+   "path_m": 9.57875620110442
+  },
+  "match": true
+ },
+ "improve_y_lc4_chase": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 711,
+   "t": 28.44,
+   "path_m": 9.57875620110442
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 711,
+   "t": 28.44,
+   "path_m": 9.57875620110442
+  },
+  "match": true
+ },
+ "turn_chase_window_decisions": [
+  0,
+  50,
+  0
+ ]
+}
