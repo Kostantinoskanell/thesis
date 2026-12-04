@@ -5,7 +5,8 @@
 > C-simulated only. Vivado/Vitis are not installed on the weekend PC and will not be installed
 > (licence acceptance), so nothing is synthesised [src: WEEKEND_PROMPT_2026-11-28.md §4 rule 4].
 > `fpga/README.md` was rewritten by F1 and now matches the R1 §5 plan (whole SNN + plasticity in PL).
-> §9.6.1 has a `TODO(W2)` slot for F2 (the plasticity engine in HLS, in progress on 3 Dec 2026).
+> §9.6.1 (filled 2026-12-04) reports F2, the plasticity engine in HLS (W2): bit-exact in C-simulation,
+> resource estimate only.
 
 ## 9.1 Why the question changed
 
@@ -134,14 +135,68 @@ int8 input weights change, plus a saturation stress test with > 10⁶ saturation
 weekend PC). The latency figures are estimates: ≈ 14k cycles ≈ 0.14 ms per inference at 100 MHz with
 16 lanes; the e-prop LEARN pass ≈ 82k cycles ≈ 0.8 ms; both well inside the 40 ms control period.
 
-### 9.6.1 Plasticity engine in HLS (F2) — `TODO(W2)`
+### 9.6.1 Plasticity engine in HLS (F2)
 
-F1 C-simulated the forward pass with ThreshAdapt and rank-1 e-prop at the golden model's numerics.
-A dedicated plasticity-engine track (ThreshAdapt with 24-bit offsets, rank-1 e-prop with stochastic
-rounding, bit-exact C-sim, resource estimate, HIL plan) started on 3 Dec 2026
-(`archive/F2_plasticity_engine/`, W2). `TODO(W2)`: fill after verification (bit-exactness against
-the golden model in LEARN mode, resource estimate vs the 60 % / 72 % BRAM figures above, and whether
-anything is synthesised — so far no Xilinx toolchain is installed).
+> W2, PC 2, 3 Dec 2026 (g++ only); verified by the lead, who re-ran `make -C fpga/hls csim` (F1, still
+> PASS), `make csim_f2` (PASS, 0 mismatching words) and the 28 unit tests [src:
+> archive/F2_plasticity_engine/README.md; archive/W2_session_2026-12-03/README.md entry 3 Dec 10:38;
+> docs/references/sota_decisions.md D38]. **C-simulation only — nothing synthesised with Vivado/Vitis, no
+> co-simulation, no board.** All resource and latency numbers are estimates.
+
+**Design.** The D29 choice for a Zynq-7020 — ThreshAdapt with 24-bit offsets plus rank-1 e-prop with
+stochastic rounding and no shadow weights — as a separate time-multiplexed IP (`plast_engine`) next to
+the unchanged F1 forward core, sharing its weight, recording and threshold-offset memories through the
+second port of true-dual-port BRAMs; it never runs concurrently with the forward STEP. The ARM computes
+the TD third factor. The SR write-back uses 16 lanes with one xorshift32 register each (no DSP; F1's
+counter-hash RNG would cost ≈ 4 DSP48 per lane) and rounds the elastic anchor together with the update
+below one LSB [src: archive/F2_plasticity_engine/README.md §1].
+
+**Bit-exactness.** **0 mismatching words over 12,781 decisions** (31 forward + 7 engine words per
+decision): 5 closed-loop sets (30 MuJoCo episodes, 9,740 decisions, nets 0/1/2, int8 and int6), in which
+the golden model with plasticity on drove the Go2 and the C++ system replayed the frames and the ARM's
+third factor and made every decision identically, plus 4 open-loop stress sets (up to 966 int8 weight
+changes per decision; int8/int6/int4). The flag paths TA + e-prop, TA only and e-prop only are covered,
+and a mutation test catches a 1-bit RNG-seed flip, a +1 in the anchor coefficient and a +256 (Q.16)
+change of one third-factor word. "Closed loop" here means replay: the C++ was not itself linked into the
+simulator loop [src: same TL;DR 3, §3, §7].
+
+**Optional RTL check.** One SR lane hand-written in SystemVerilog is bit-exact on 80,896 per-synapse
+vectors in Verilator; open-source yosys (`synth_xilinx -family xc7`, not Vivado) maps it to 307 LUT,
+41 FF and 2 DSP48E1. The RTL run found a port-width bug (the weight bound wrapped as an int8 port) that
+the C++ could not show [src: same TL;DR 4, §6].
+
+| quantity (estimate, II = 1, 16 lanes) | Zynq-7020 @ 100 MHz | ZU3EG @ 200 MHz |
+|---|---|---|
+| forward STEP, median / max decision | 0.14 / 0.17 ms | 0.07 / 0.09 ms |
+| PE_LEARN, ThreshAdapt + e-prop | 1.01 ms (87k of 101k cycles are the W1ᵀ·q backprop) | 0.50 ms |
+| PE_LEARN, ThreshAdapt only | 0.02 ms | 0.01 ms |
+| worst case per decision | 1.18 ms = **3.0 % of 40 ms** | 0.59 ms |
+| BRAM36, SR write-back (incl. recordings, traces, anchor copy) | 117 / 140 (**84 %**) | 117 / 216 (54 %) |
+| BRAM36, 16-guard-bit shadow write-back | 161 / 140 (**115 %, does not fit**) | 161 / 216 (75 %) |
+| DSP48 | 126 / 220 (57 %) | 126 / 360 (35 %) |
+
+*Table 9.2 — F2 static estimate, not synthesis [src: archive/F2_plasticity_engine/README.md §5]. Board
+figures are from vendor product tables and must be checked against the datasheets.*
+
+The F2 BRAM figures are **not directly comparable** with F1's memory budget in §9.5 (60 % inference +
+ThreshAdapt, 72 % with SR e-prop): F2 counts the engine's recordings, traces and int8 anchor copy as well.
+Both agree that the SR variant fits a 7020 and the shadow variant does not.
+
+**Numerics findings (exploratory datapath checks, not learning studies).** Every plasticity signal fits
+the assumed widths, and the SR write-back is unbiased with the predicted noise (realised − expected change
+has mean ≈ 0, variance ratio 0.91–1.05). **At the P3 learning rate the accumulated e-prop signal is far
+below one int8 LSB**: 46 LSB summed over 53,760 input weights in 2,052 decisions, so a shadow-register
+variant changes no int8 weight and the SR variant flips 41 weights by ±1 around a near-zero expectation.
+This is consistent with e-prop being null on SNN v2 (Chapter 5). **ThreshAdapt costs 2.1k cycles, 2 DSP
+and about 5 BRAM36** and can ship first; plastic synaptic weights are justified only for rules with a
+stronger signal [src: same TL;DR 6, §4–§5; D38]. F2 also found that F1's SR mode had a dead anchor (at
+anchor 0.005 the term rounds to 0 unless |W0 − W| ≥ 100 LSB); no archived F1 result is affected (F1 code
+unchanged) [src: same §1.3].
+
+<!-- PROPOSED FRAMING (W2), student to confirm -->
+*Proposed reading (W2), student to confirm:* given the W2 plasticity results (Chapter 5 §5.6), the
+silicon worth building first is the ThreshAdapt path with the D30 gate as a protective safety layer, not
+the e-prop engine. Synthesis needs a licensed Xilinx toolchain — a decision for the student.
 
 ## 9.7 Later phases (not this weekend)
 

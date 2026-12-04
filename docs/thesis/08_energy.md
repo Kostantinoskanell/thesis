@@ -3,7 +3,8 @@
 > Status: **draft (results prose)**. All energies are **analytical estimates** (45 nm
 > Horowitz arithmetic + an SRAM/DRAM access model), not measurements; the measured FPGA number
 > is Chapter 9's job. Numbers copied from the cited archives and rechecked on 2026-11-27; L9/L9b
-> walker rows and the CIM pointer added 2026-12-03.
+> walker rows and the CIM pointer added 2026-12-03; W2 rows (full-stack energy per metre from L-C/L-C2,
+> the L9c device walker, the D-A2 buffer cost) added 2026-12-04.
 
 ## 8.1 Why the accounting matters more than the network
 
@@ -128,7 +129,11 @@ reduction and is the quantified target for the plasticity engine (H3b, Chapter 9
 v1 accounting and the old network; re-pricing e-prop and ThreshAdapt on SNN v2 under v2
 accounting is open (`TODO`). ThreshAdapt's state is only 1,024 threshold offsets per net (two
 512-neuron hidden layers), so its update cost is per neuron, not per synapse [src:
-archive/M14_new_arms/README.md table; archive/P2_snn_v2/README.md §3].
+archive/M14_new_arms/README.md table; archive/P2_snn_v2/README.md §3]. *W2 hardware-side numbers
+(not energies):* the F2 engine estimate puts ThreshAdapt at 2.1k cycles and 2 DSP per decision against
+101k cycles for ThreshAdapt + e-prop on a Zynq-7020 (Chapter 9 §9.6.1), and an accumulate-then-write
+buffer for on-device e-prop costs 12 bits per plastic synapse (0.84 Mbit for the old net) plus, with a
+½-step threshold, 3× the write pulses of per-update writes (Chapter 6 §6.5.5).
 
 ## 8.6 Locomotion: dense firing loses once memory is counted
 
@@ -145,9 +150,11 @@ archive/LA_cpg_residual/README.md §4.1]
 | **L9 `t2c_sp` (MuJoCo), no-CPG T = 2, λ 0.3** | v2 int8, state in registers (36.1 nJ with state in SRAM) | **26.3 nJ** | **4.8×** (int8 MLP 127.4) | 0/420 held-out falls | 3, pre-registered selection, held-out |
 | L9 CPG + SNN T = 2, λ 0.3 (MuJoCo) | v2 + CPG cost | 60.5 nJ | 2.1× | 24/420 falls (fails "walks") | 3 |
 | L9b `t2c_sp` after pre-registered PPO (MuJoCo) | v2 int8 | 32.9 nJ | 3.9× | 3/420 falls | 3 |
+| L9c dPPO16 on noisy 16-level chips (MuJoCo, W2) | v2 int8, closed-loop rates on the chip | 41.8 nJ | 3.0× (*derived*: 127.4 / 41.8) | 3.0 % falls on `heldout_c` chips | 3 |
 
 *Table 8.3 — Spiking walkers vs the MLP teacher [L9 rows: src: archive/L9_mujoco_spiking_walker/README.md
-§4; archive/L9b_walker_followups/README.md §2]. Isaac and MuJoCo walkers have different teachers and
+§4; archive/L9b_walker_followups/README.md §2; L9c row: archive/L9c_device_walker/README.md §4 (the archive
+states "still 3× below the int8 MLP")]. Isaac and MuJoCo walkers have different teachers and
 different CoT scales and are not compared with each other; within MuJoCo the int8 MLP reference
 (48-128³-12, 127.4 nJ) is the same network size as L8's. The L9 energy margin is at worse velocity
 tracking than the teacher (+0.046 m/s, not equivalent), while the non-spiking MLP student of the
@@ -174,6 +181,17 @@ archive/LA_cpg_residual/]*
 | navigation (SNN v2) | 881 nJ/decision at 80.9 % success | v2, measured closed-loop activity | 2.70× vs dense int8 MLP; 1.37× vs sparse; 0.83× vs own sparse 3-bit twin |
 | locomotion (L8 / L-A) | 79–80 nJ/step | v2 | ≈ 1.6× vs int8 MLP, at higher CoT (0.236 vs 0.154 single-env for L-A no-CPG T2) |
 | locomotion (L9, MuJoCo) | 26.3 nJ/step, 0/420 held-out falls | v2 | 4.8× vs int8 MLP, at worse tracking (+0.046 m/s) and CoT +4 % (≡ within ±10 %) |
+| full stack (L-C, W2) | SNN v2 + spiking walker: 59.2 µJ/m at 75.1 % success | v2, navigator weights in SRAM, walker state in registers | 0.35× of SNN v2 + MLP teacher walker (170.2 µJ/m, 80.9 %), **at 5.9 pts lower success** |
+
+**Full stack per metre (W2, L-C; analytical).** With both layers spiking, the compute energy per metre
+travelled is 59.2 [58.8, 59.6] µJ/m against 170.2 [169.5, 170.9] µJ/m for SNN v2 driving the MLP teacher
+walker (−111.0 µJ/m, −65 %); int8 walker weights give 58.6 µJ/m. Once the walker is spiking the navigator
+dominates (55.0 of 59.2 µJ/m), and because the spiking walker is slower the navigator spends more
+decisions per metre (55.0 vs 47.0 µJ/m). The teacher walker runs in float but is priced as int8, which
+favours it [src: archive/LC_full_stack/README.md "Energy", "Caveats" 4]. After closed-loop DAgger the
+walker fires slightly less (30.4 vs 32.9 nJ/step) and the stack costs 55.5 vs 170.0 µJ/m on fresh seeds
+[src: archive/LC2_closed_loop_dagger/README.md "Full stack"]. As everywhere in this chapter, the energy
+margin comes with a quality cost: here −5.9 pts of task success (Chapter 7 §7.10.2).
 
 The earlier layer-specific message ("sparse coding suits discrete navigation, not continuous
 motor control") holds in a weaker form: both layers *can* beat a dense int8 MLP once sparsity is
@@ -202,5 +220,6 @@ inference/learning precision asymmetry seen both on memristive devices and in fi
    "Interpretation"].
 3. Always state where neuron state lives (registers vs SRAM) and whether the comparison ANN skips
    zeros.
-4. Locomotion: pair every nJ number with its CoT, falls, and seed count.
+4. Locomotion: pair every nJ number with its CoT, falls, and seed count; full stack: pair every µJ/m
+   number with its success rate (59 vs 170 µJ/m at 75.1 vs 80.9 %).
 5. All numbers are analytical; the FPGA measurement (Chapter 9, H3a) replaces them.

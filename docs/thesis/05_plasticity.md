@@ -5,7 +5,10 @@
 > from the verified archives. Numbers copied from the cited archive files and rechecked against
 > their tables; for P1–P3 the unit means and paired Δ were also recomputed from the episode CSVs
 > (2026-11-27). P1–P3 ran on PC 1 (Windows); P4, S4′, S4b and E5/E6 on PC 2 (Linux, MuJoCo 3.17.0).
-> Rows from the two machines are never paired (§5.5.1, Chapter 10 §10.3).
+> Rows from the two machines are never paired (§5.5.1, Chapter 10 §10.3). **§5.6 (added 2026-12-04)**
+> reports the W2 studies (audit AU, deadlock controls BL, headroom HR, integral threshold S5, body shifts
+> E2b, world shifts E4, held-out family E7/E7b); the former §5.6/§5.7 are now §5.7/§5.8. §5.6.8 holds a
+> **proposed** W2 reframing that the student has not yet accepted; the existing framing is kept.
 
 ## 5.1 The question, and how it changed
 
@@ -48,7 +51,8 @@ The question was therefore restated in two steps:
   mechanism × shift matrix of paired effects [src: archive/R4_experiment_design/README.md §2].
 
 This chapter reports the three powered studies that followed: P1 on the old networks, P2 on
-SNN v2, and P3 (R4 phase 1) on new, unanticipated shifts.
+SNN v2, and P3 (R4 phase 1) on new, unanticipated shifts; then the controls that closed R4 phase 1
+(§5.5) and the W2 audit, controls and the first test of H1 in its R1 form (§5.6).
 
 ### 5.1.1 Statistical protocol (applies to every table below)
 
@@ -151,7 +155,9 @@ inconsistent [src: archive/M11_dr_alif/README.md "Closed-loop result"]. On these
 
 **P1 verdict.** On a weak network (17.5 % under dropout, ≈ 50 % without a fault), online e-prop
 with a TD third factor gives a large, replicated, credit-dependent, mostly within-episode and
-fault-specific gain. R-STDP is an equivalence-tested null.
+fault-specific gain. R-STDP is an equivalence-tested null. *(W2: the gain is not a deadlock-escape
+effect — non-learning deadlock breakers on the identical PC-2 units reach only 8–14 % of it; e-prop −
+escape reflex +8.8 [+7.1, +10.4], §5.6.2.)*
 
 ## 5.3 P2: the same question on SNN v2
 
@@ -214,7 +220,7 @@ archive/P2_snn_v2/README.md]*
 * Total **75,600 episodes**, including 10,800 for calibration.
 * **Pre-registered criteria** (R4 §5, unchanged): E1 — an arm *learns* iff DiD vs Frozen > 0
   with Holm p < 0.05 **and** GEE slope interaction > 0. E2/E3 — an arm *adapts* iff Δ vs Frozen
-  > 0 (Holm p < 0.05) **and** Δ vs DR-frozen ≥ 0 (the second half is pending, §5.5).
+  > 0 (Holm p < 0.05) **and** Δ vs DR-frozen ≥ 0 (the second half was missing at P3 time and was added by P4, §5.5).
 
 ### 5.4.2 Learning-rate calibration (pre-registration step)
 
@@ -254,6 +260,10 @@ picked the highest trap-task success among the rest.
   static collision in a narrow passage.
 
 [src: archive/P3_adaptation/README.md §3]
+
+*(W2: the frozen E1 timeouts are mostly standstill deadlocks, the sliding-door layouts are inert for
+every arm including the ceiling, and a non-learning escape reflex reaches ≈ 60 % of the ThreshAdapt gain;
+§5.6.1–§5.6.2.)*
 
 ![E1 replay](../../archive/P3_adaptation/gif_e1_ep1_vs_ep30_31003_net2.gif)
 *Figure 5.3 — E1 layout 114, net 2: Frozen (0/30) vs ThreshAdapt (29/30), episode 1 vs 30.
@@ -340,7 +350,8 @@ compensates any shift (e-prop ≡ frozen in 4/4 settings; R-STDP mildly harmful 
 while threshold adaptation is the only mechanism with effects, and its sign depends on the shift
 [src: archive/P3_adaptation/README.md §6]. **H1′ is not supported as stated.** Any positive claim
 about threshold adaptation must be shift-specific and must be reported together with the
-steer-bias harm.
+steer-bias harm. *(W2: H1′'s third clause — no plasticity fixes a world-level change — was tested in E4
+and is supported; the body shifts were run with every arm in E2b and nothing helped; §5.6.5–§5.6.6.)*
 
 ### 5.4.7 Caveats
 
@@ -406,7 +417,10 @@ cmd_latency.
 **Reading.**
 * Under the pre-registered R4 criterion, threshold adaptation **adapts under command latency only**,
   recovering half of what offline retraining achieves. It is harmful under steer_bias (§5.5.3 gives
-  the mechanism and a gate) and null under LiDAR yaw.
+  the mechanism and a gate) and null under LiDAR yaw. *(W2 caveat: 10 % random actions reproduce this
+  latency gain — noise − Frozen +3.1, ThreshAdapt − noise +0.5 [−1.0, +2.1], TOST-equivalent but with a
+  ±5 bound wider than the whole effect — so the verdict needs a noise control before it is called
+  adaptation; §5.6.2.)*
 * **The DR control is weak** under E2/E3 (within ±1.4 pts of Frozen while the ceilings gain 7–24),
   so "≥ DR-frozen" is an easy bar. Likely causes, untested: dilution (each shift class ≈ 7 % of a DR
   net's training episodes) and a navigator that resets its state every decision, so it cannot
@@ -420,14 +434,17 @@ cmd_latency.
   where ThreshAdapt gains most (115: −15 vs +45; 11: −6 vs +42); on end gaps 121 and 17 both help
   [src: archive/P4_dr_ceiling/analysis/criteria_p4.md "E1 per layout"]. ThreshAdapt turns timeouts
   into successes (27 → 5 %). Accurate wording: *homeostatic thresholds break stalls in unfamiliar
-  wall geometry*; they do not learn the trap (DiD criterion still not met).
+  wall geometry*; they do not learn the trap (DiD criterion still not met). *(W2 refinement: ≈ 60 % of
+  the gain is reproduced by a non-learning escape reflex, but ThreshAdapt adds +14.3 on top of it —
+  "part deadlock escape, part within-unit adaptation"; §5.6.2.)*
 * **A pre-stated prediction failed.** Before any P4 result, D25 predicted that DR-frozen would
   absorb *most* of the cmd_latency ThreshAdapt gain and less of the trap gain [src:
   docs/references/sota_decisions.md D25]. Observed: DR-frozen reaches +1.4 of ThreshAdapt's +3.6
   under latency (≈ 39 %, *derived*) and +8.3 of +18.6 on E1 (≈ 45 %, *derived*), so DR absorbed
   neither gain and, if anything, a larger share of the trap gain. The headroom regression that D25
-  also proposed (per-unit Δ vs per-unit frozen success, P1 + P2 + P3 pooled) has not been run
-  (`TODO`).
+  also proposed (per-unit Δ vs per-unit frozen success, P1 + P2 + P3 pooled) was run in W2 (HR,
+  §5.6.3): it is flat once regression to the mean is removed, so the nulls are not explained by
+  headroom.
 
 ### 5.5.3 Making threshold adaptation safe (S4′)
 
@@ -592,7 +609,304 @@ severity, and it leaves no lasting trace once the shift ends. The efference-copy
 on every shift tested so far (with small leaks on mild one-sided pulls), but it does so by switching
 adaptation off, and it gives up most of the one gain that met the R4 "adapts" criterion.
 
-## 5.6 Interpretation in the light of the literature
+## 5.6 W2: audit, deadlock controls, headroom, new arms and the H1 test
+
+> Added 2026-12-04 from the verified, committed W2 archives (3–4 Dec 2026, all on PC 2, MuJoCo 3.17.0).
+> For each study the lead re-checked the locks and their timing against the first result, recomputed
+> the headline contrasts from the raw episode files and looked at the replay GIFs [src:
+> archive/W2_session_2026-12-03/README.md log]. Earlier sections are left as they were reported; where
+> W2 changes their reading, a pointer to this section has been added.
+
+### 5.6.1 Audit of the listed experiments (AU)
+
+On the student's request, every listed experiment was checked for implementation and design problems,
+and failure cases were replayed as GIFs [src: archive/AU_experiment_audit/README.md].
+
+**No implementation bug was found.** All 12 navigation-env shifts act at the documented onset
+(t = 3.0 s) with the documented sign and size; the terrain shift really changes the foot–floor friction
+in the navigation env (0.6 → 0.2); frozen arms make no writes; the S4′ gate really gates; there are no
+seed overlaps; all 27 replays of PC-2 rows reproduce their logged rows [src: same TL;DR 1, 5, §3.1].
+**But five interpretation problems were found** (the numbers stand; their meaning changes):
+
+* **A — the largest plasticity "gains" are mostly timeouts turned into successes, and frozen timeouts
+  are standstill deadlocks.** E1 (PC-2 rows), Frozen → ThreshAdapt: success 27.4 → 46.0 %, timeouts
+  27.3 → 4.6 %, static collisions 29.9 → 34.7 %, dynamic 13.7 → 13.4 %. P1 dropout (PC-2 float rows of
+  the D-A grid), Frozen → e-prop: +10.2 success, of which −7.0 timeouts. In 9 of 16 replayed frozen E1
+  timeouts the robot brakes and stands motionless for 40–57 s, including every U- and V-trap timeout:
+  SNN v2 resets its state every decision and its event channels go silent when nothing moves, so a
+  braking robot in a static scene sees the same input every step — a fixed point that any slow drift
+  (threshold homeostasis, weight updates, device programming error) can break. No arm had controlled for
+  "just escape the deadlock" [src: same §3 problem A]. → BL, §5.6.2.
+* **B — moving obstacles set a failure floor that no controller moves.** With no shift, ≈ 90 % of all
+  failures are moving-obstacle collisions (16–20 % of episodes), in every L-C/L-C2 arm including the
+  kinematic robot with perfect tracking. They are avoidable in principle — in all 150 replayed kinematic
+  collisions some 4-action escape sequence existed, and 0/3000 spawns are unavoidable within 2 s — but
+  hard for a reactive LiDAR net: 127/150 are side hits, in 75/150 the robot was not moving towards the
+  obstacle, movers pass *through* static obstacles (so they can emerge from behind cover), and the
+  navigator has no obstacle-velocity input [src: same problem B]. → E4, §5.6.6.
+* **C — the 5 sliding-door E1 layouts are insensitive to every arm**, including the retrained ceiling
+  (Frozen 32–46 %, ceiling 30–50 %, ThreshAdapt 28–46 %, e-prop 31–50 %). They add noise to E1 contrasts
+  and shrink "% of ceiling recovered" (exploratory) [src: same problem C].
+* **D — the D-A noiseless-device rows have n_eff = 3 programmed nets, not 120 units** (Chapter 6 §6.5.3).
+* **E — the fall detector misses collapsed robots.** Under actuator_asym 0.6 one replayed robot sat at
+  0.175 m trunk height for 35 s while the fall flag (height < 0.15 m or tilt > 60°) fired only at
+  59.6 s. Success is unaffected; the fall/timeout split is [src: same problem E]. → E2b, §5.6.5.
+
+### 5.6.2 Do trivial deadlock breakers match the plasticity gains? (BL)
+
+> Pre-registered (sha `d295e9cc…`, 15:57; mechanical screening choice `e17ea4fe…`); evaluation on the
+> **identical** archived PC-2 units, so new arms pair with the existing Frozen and plastic rows (19,800 /
+> 19,800 re-run reference rows bit-identical); 55,980 episodes. *Timing caveat:* the screening run was
+> launched ≈ 80 s before the pre-registration file was written, but no screening result existed until
+> 16:10 — "pre-registered before results", not "before launch" [src: archive/BL_deadlock_baselines/README.md
+> §1 and lead timing check].
+
+Two non-learning breakers were added to the frozen net: an **escape reflex** (if the robot moved
+< 0.10 m in 2 s, turn left or right at random for 1 s) and **ε-noise** (10 % uniformly random actions),
+both chosen on fresh screening seeds.
+
+| contrast | units | Δ success [95 % CI] | Holm p | verdict |
+|---|---|---|---|---|
+| E1 escape − Frozen | 60 | **+11.5 [+6.2, +17.6]** | 0.002 | breaker helps (62 % [34, 109] of ThreshAdapt's +18.6) |
+| E1 ThreshAdapt − escape | 60 | +7.1 [−1.0, +15.4] | 0.21 (TOST p 1) | **inconclusive** (MDE80 ≈ 12) |
+| E1 ThreshAdapt − ε-noise | 60 | +12.2 [+4.6, +20.1] | 0.018 | plastic better |
+| E1 ThreshAdapt + escape − escape (secondary S1) | 60 | **+14.3 [+7.7, +21.3]** | 3e-4 | ThreshAdapt adds on top of the reflex |
+| dropout escape − Frozen (old nets) | 120 | +1.4 [+0.1, +2.8] | 0.15 | n.s. (deadlocks removed, robots crash instead: static +11.3) |
+| dropout e-prop − escape | 120 | **+8.8 [+7.1, +10.4]** | 1e-17 | plastic better |
+| dropout e-prop − ε-noise | 120 | **+9.3 [+7.7, +11.0]** | 2e-18 | plastic better |
+
+*Table 5.13 — BL primary contrasts and S1 [src: archive/BL_deadlock_baselines/README.md TL;DR, §3]. MDE80:
+E1 7–12 pts, dropout 2–2.4 pts.*
+
+* **The P1 e-prop gain is not a deadlock effect.** The breakers reproduce only 14 % [0, 27] (escape) and
+  8 % [−6, 20] (noise) of it; e-prop also lowers moving-obstacle collisions, which no breaker does, and
+  its gain is present in episodes 0–4. Of e-prop's −7.0 timeouts, −5.6 are deadlocks and −1.4
+  wandering loops (deadlock = ≥ 5 s within 0.10 m of one point).
+* **E1 ThreshAdapt is about 60 % deadlock escape, but not only that.** Once the reflex breaks deadlocks
+  for both arms, ThreshAdapt still adds +14.3, and ThreshAdapt + escape is the only E1 arm with a positive
+  learning-curve slope (+0.42 pts/episode vs Frozen, p 0.023). Without the sliding-door layouts the picture
+  is the same. Restated: **"part deadlock escape, part within-unit adaptation"** [src: same §4;
+  docs/references/sota_decisions.md D32 BL amendment].
+* **cmd_latency (secondary): ε-noise reproduces ThreshAdapt's "adapts" gain.** noise − Frozen = +3.1
+  [+1.5, +4.6]; ThreshAdapt − noise = +0.5 [−1.0, +2.1], TOST-equivalent — but the ±5 bound is wider than
+  ThreshAdapt's whole +3.6, so the equivalence is weak; noise reaches 86 % of the gain. In the GIF
+  ThreshAdapt drives a damped, almost straight path where noise still zig-zags, so the behaviours differ
+  even though the rates match. The latency verdict of §5.5.2 should no longer be called adaptation
+  without a further control [src: same TL;DR 3, §5, §8; D30 BL amendment].
+* Under steer_bias the escape reflex is inert ("brake" becomes a 0.7 rad/s spin) and noise costs −11.4;
+  with no shift escape is inert and noise costs −2.6.
+
+### 5.6.3 Is the null a headroom effect? (HR)
+
+> Analysis of existing episode CSVs plus 120 clean episodes; D25's question was fixed before P4 but the
+> estimator, the regression-to-the-mean correction and every slope bound were chosen on 3 Dec with all
+> data known, so **everything beyond "is the pooled slope flat?" is exploratory**; the lead re-ran
+> `scripts/hr_headroom.py` with identical output [src: archive/HR_headroom/README.md §1 "Post-hoc
+> status"; D25 outcome 2].
+
+* **The D25 regression is flat once regression to the mean is removed.** With a split-half frozen
+  regressor and net as a random effect, the pooled slope of Δ(plastic − frozen) on frozen success is
+  e-prop **+0.00 [−0.05, +0.05]** (690 units, 8 conditions), R-STDP −0.03 [−0.10, +0.04] (600 units),
+  ThreshAdapt −0.06 [−0.16, +0.04] (PC 1, 480 units) / −0.10 [−0.18, −0.02] (PC 2). The naive slopes are
+  all clearly negative, but in a simulation with a true slope of 0 the naive estimator gives −0.77.
+* The between-condition e-prop slope (−0.07 [−0.23, +0.10]) cannot be told apart from 0 or from the
+  −0.19 implied by the P1 → P2 contrast; within the P1 nets, the condition with the *most* headroom
+  (sensor bias, frozen 16 %) gives e-prop −2.8.
+* **Headroom exists, and the local rules do not reach it.** Share of P4's offline ceiling gap captured:
+
+| rule | E1 | cmd_latency | lidar_yaw | steer_bias |
+|---|---|---|---|---|
+| e-prop | 4 % [0, 9] | 9 % [−10, 29] | 7 % [−3, 18] | −0 % [−5, 4] |
+| R-STDP | 8 % [−2, 17] | 3 % [−23, 29] | 11 % [−3, 26] | −18 % [−27, −11] |
+| ThreshAdapt | 37 % [19, 55] | 50 % [28, 67] | −3 % [−15, 7] | −107 % [−127, −90] |
+
+*Table 5.14 — [src: archive/HR_headroom/README.md TL;DR 3]. Caveat: the e-prop and R-STDP fractions divide
+a PC-1 Δ by a PC-2 ceiling gap (not row-paired).*
+
+* **Trainability (descriptive):** no global low-surrogate-derivative signature, but **41 % [39–45 %
+  across nets] of SNN v2's second hidden layer never fires** on 16.6 k clean decisions (P1 nets 7 %, 9 %
+  at matched exposure); those units carry zero readout eligibility.
+* **Verdict, following D25's own fallback: the nulls are not explained by headroom.** Credit assignment
+  (P2: input e-prop updates 3,700× smaller on SNN v2) and dormant-unit plasticity loss remain the
+  candidate explanations [src: same TL;DR 4–5, §5].
+
+### 5.6.4 A task-signed integral threshold term (S5, D34)
+
+> Pre-registered (sha `d1ca8d9a…`, frozen before any loading, screening or evaluation episode; clamp
+> choice `6b3f11d3…` locked before evaluation); all-new screening and evaluation seeds; 63,000 evaluation
+> episodes (420 units × 5 arms × 30). The design was motivated post hoc (after E5/E6, from R7's IWTA
+> reference) [src: archive/S5_integral_threshold/README.md §3, §8].
+
+On top of the D30-gated update, each neuron gets an integral term I_j ← clip((1 − 2⁻⁸)I_j +
+2⁻⁹·sign(s)·c·k_j, ±2⁻⁴), driven by the D30 steering-asymmetry signal s and closure c, where k_j is the
+frozen net's surrogate-gradient loading on the left − right vote (one MAC and one int8 loading per neuron).
+A sign-shuffled control keeps magnitudes and timing but destroys the task sign.
+
+| experiment (units) | Frozen | ThreshAdapt Δ | D30-gated Δ | **Integral Δ** | sign-shuffled Δ | Integral % of P4 gap |
+|---|---|---|---|---|---|---|
+| steer_bias 0.7 (120) | 48.1 % | −26.4 [−28.3, −24.5] | −0.0 [−1.2, +1.1] | **+12.9 [+10.9, +14.9]** | −1.4 [−2.7, −0.1] | +55 % [46, 63] |
+| cmd_latency 25 (120) | 51.7 % | +3.1 [+1.8, +4.5] | +0.8 [−0.6, +2.2] | **−3.1 [−4.7, −1.6]** | +1.4 [+0.1, +2.8] | −44 % [−64, −22] |
+| E1 traps (60) | 27.8 % | +21.6 [+13.7, +29.8] | +18.6 [+11.2, +26.1] | +15.4 [+6.7, +23.9] | +20.8 [+13.7, +28.1] | +31 % [14, 47] |
+| lidar_yaw 30° (60) | 53.6 % | +3.6 [+1.6, +5.6] | +1.3 [−0.5, +3.1] | +2.1 [+0.2, +4.1] | +1.3 [−0.4, +3.1] | +16 % [1, 31] |
+| no shift (60) | 80.5 % | +0.9 | +0.6 | +0.6 [−1.2, +2.3] | +1.2 | — |
+
+*Table 5.15 — S5, fresh units [src: archive/S5_integral_threshold/README.md §6]. Frozen on steer_bias here
+(48.1 %) is on new seeds and is not the P4/S4′ value (46.4 %); see the README of this folder, item 23.*
+
+* The pre-registered verdict is **"protective and adaptive"** (C1–C6 pass): steer_bias turns from
+  "≡ Frozen" into +12.9 (Holm p 2e-22), and the sign carries it (Integral − control +14.2 [+12.2, +16.3]),
+  via −11.9 pts static collisions.
+* **It is a trade, not a free gain.** Under latency the arm is significantly *worse* than Frozen
+  (−3.1, Holm p 3e-4) and passes C4 only because its lower bound clears the −5 non-inferiority margin;
+  in the GIF, weaving under delay trips the gate and the trim alternates. On E1 it converts +9.4 pts
+  fewer timeouts than gated (≈ gated without the sliding-door layouts, −0.6 [−6.9, +5.3]).
+* **Within-episode control, not learning:** the steer_bias gain is present from episode 1 (DiD −1.7,
+  n.s.) [src: same TL;DR, §8].
+
+### 5.6.5 All arms on the body shifts (E2b)
+
+> Pre-registered (sha `99eadb02…`, frozen 19:54, before any evaluation episode); 8 arms × 4 shifts ×
+> 120 units (the 60 S4b units + 60 fresh) × 30 episodes = 115,200 episodes; the 21,600 re-run S4b rows
+> are identical to the archive. Shifts: actuator_asym × 0.6, torque_loss × 0.57, payload +9 kg, ice
+> (μ 0.2), onset 3 s. No body-shift ceiling nets exist, so no "% of ceiling" [src:
+> archive/E2b_body_shifts/README.md TL;DR, §1–§2].
+
+* **Nothing helps on body shifts (0/28 "helps"; realised MDE 3.1–4.5 pts), and three arms hurt:**
+  ThreshAdapt on actuator_asym **−3.7 [−5.6, −1.8]** (Holm p 0.004; fresh units alone −3.0 [−5.7, −0.2],
+  replicating S4b), R-STDP on actuator_asym **−3.1 [−5.0, −1.2]** (Holm p 0.04), and the BL escape
+  reflex on torque_loss (−1.8 [−2.6, −1.0]) and payload (−1.7 [−2.3, −1.1]). DR-frozen and e-prop are
+  ≡ Frozen.
+* **D30 gated and D34 integral are PROTECTIVE** (pre-registered: TOST ±5 on all 4 shifts, Holm-8
+  p ≤ 8e-5): D30 actuator_asym −1.2 [−3.2, +0.7] (fresh units −0.6), D34 +0.6 [−1.2, +2.3]. **D34 is not
+  adaptive here**: R7 predicted a gain on actuator_asym, and +0.6 is n.s.; its integral trim is about ¼
+  of its steer_bias size. D34 beats ungated ThreshAdapt (+4.3 [+2.3, +6.2]) but not D30 (+1.8, n.s.).
+* **Why nothing helps: the body shifts make the walker collapse.** Falls are 20–35 % of episodes; the
+  audit's collapse rule (trunk < 0.20 m for > 1 s) moves Frozen's actuator_asym falls from 20.1 to
+  25.4 %, 17 % of its "moving-obstacle collisions" are collapsed robots that a mover ran into (146/842),
+  and after relabelling every body-shift timeout is a collapse-stall (≤ 0.1 % timeouts left). The escape
+  reflex fires on sagging robots and tips them over (falls 52 → 69 % in those actuator_asym episodes;
+  *exploratory*). Body shifts are a locomotion problem; navigator plasticity has no lever on them
+  [src: same §3–§5].
+
+### 5.6.6 World shifts and the moving-obstacle floor (E4)
+
+> Implemented additively (defaults bit-identical: 14/14 golden digests, 270/270 archived rows);
+> pre-registered (sha `c5b478af…`, 21:59:07; mechanical severity choice `43c38c05…`, 22:27:31; evaluation
+> from 22:28:02); 100,800 evaluation episodes; SNN v2 arms 120 units, old P1 nets 60 units; MDE80 1.9–2.9
+> pts on SNN v2 [src: archive/E4_world_shifts/README.md §1–§2].
+
+E4 tests the third clause of H1′ — no plasticity should fix a purely world-level change — and measures
+audit problem B directly. Shifts at 3 s: every mover × 5 faster (0.75–2.0 m/s against a ≈ 0.5 m/s robot),
+one pursuer at 0.45 m/s, or a crowd of +9 movers.
+
+* **H1′ (third clause) is strongly supported (pre-registered verdict).** No plastic arm adapts on any
+  world shift; 10 of 12 plastic cells are TOST-equivalent to Frozen (every |Δ| ≤ 1.7 pts). The two
+  harmful cells: old-net e-prop on crowd **−5.9 [−8.0, −3.8]**, and DR-frozen on crowd −3.2 [−4.6, −1.7]
+  (a training control, not a plastic arm). The escape reflex is inert (no standstill deadlocks occur).
+  *Exploratory:* D34 integral is slightly negative on all three shifts and all three nets (−0.6 to
+  −1.7, n.s. after Holm).
+* **Problem B grows with the world (HB1 supported).** Frozen SNN v2 moving-obstacle collisions rise from
+  15.5 % (no shift) to **55.9 % / 43.2 % / 37.3 %** (fast / pursuer / crowd; +40.4 [+38.7, +42.2],
+  +27.7 [+26.4, +29.0], +21.8 [+20.3, +23.5], all Holm p < 1e-4); moving collisions are 88 % (no shift)
+  to 98 % (fast) of all SNN v2 failures.
+* **No SNN v2 arm moves the floor** (Δ moving-collision rate TOST-equivalent in 20/20 cells). Old-net
+  e-prop lowers moving collisions by 5.4–9.0 pts but swaps them for static collisions (+8.1 to +10.1),
+  so success does not improve.
+* **Anatomy, the same in every arm:** 76–87 % of moving collisions are side hits, and in 80–94 % the
+  mover ran into a robot that was not moving towards it; in the GIFs no arm shows evasion of a mover
+  approaching from the side. The lever is the navigator's input (an obstacle-velocity / looming channel,
+  M12) or the mover dynamics, not online plasticity [src: same TL;DR, §4–§5; D32 E4 amendment].
+* **Caveats.** The ×5 severity was **escalated mechanically** by the pre-registered rule because ×1.5 and
+  ×2 barely hurt Frozen (77.5 / 72.9 % vs 80.1 % on screening); at ×2 there was little to adapt to.
+  Avoidability of these collisions under ×5 or the pursuer was **not** measured, so part of this floor
+  may be physically unavoidable for a 0.5 m/s robot. The old nets have only 60 units [src: same §6].
+
+### 5.6.7 H1 on a held-out shift family (E7, E7b)
+
+> E7: pre-registered (sha `9e73b3b4…`, 16:40), meta-learned θ frozen at 19:53, held-out evaluation after
+> that; 32,400 held-out evaluation episodes (25,200 pre-registered); 120 units on the P4 units (3 nets ×
+> seeds 8000–8039); archived arms re-run bit-identically. E7b: pilot stop rule `9f0017aa…` fixed before
+> the ES, pre-registration `1104245d…` written before the held-out evaluation; 7,200 new held-out episodes
+> [src: archive/E7_heldout_family/README.md; archive/E7_heldout_family/e7b/README.md;
+> docs/references/sota_decisions.md D39].
+
+**Design (E7).** The four families are P4's DR shift families (steer_bias, cmd_latency, lidar_yaw, trap
+layouts), because SNN v2 trained on the old fault families. **steer_bias 0.7 rad/s is held out**
+(largest ceiling gap, +23.5; the frozen net spins rather than brakes, so no deadlock confound). DR3 = the
+P4 DR recipe minus steer_bias (3 seeds). The M10 ABCD rule (21 parameters) was ported to SNN v2 and
+meta-trained by OpenAI-ES on the DR3 nets, on training families only. Pre-registered criterion: rule on
+DR3 > DR3 frozen (Holm p < 0.05), with the % of the offline ceiling reported.
+
+| arm (held-out steer_bias, 120 units) | success [95 % CI] | contrast | Δ [95 % CI] |
+|---|---|---|---|
+| A Frozen SNN v2 | 46.4 % [44.6, 48.2] | | |
+| B DR3-frozen (steer_bias held out) | 40.5 % [38.6, 42.3] | B − A | −5.9 [−7.5, −4.4] |
+| C M10 rule on DR3 (E7) | 43.9 % [42.1, 45.6] | **C − B (H1)** | **+3.4 [+2.1, +4.8]**, Holm p 6e-6 |
+| H C with time-shuffled reward | 43.7 % [41.9, 45.4] | H − C | −0.2 [−1.3, +0.9], ≡ |
+| | | C − A | −2.5 [−4.1, −0.9] |
+| R E7b rule (reward-dependence-constrained ES) | 37.8 % [36.0, 39.5] | R − shuffled-reward twin | +0.1 [−1.0, +1.2], ≡ |
+| | | R − A / R − B | −8.6 [−10.2, −7.1] / −2.7 [−4.0, −1.4] |
+| F offline ceiling (P4) | 69.9 % [68.2, 71.4] | | |
+
+*Table 5.16 — [src: archive/E7_heldout_family/README.md §3; archive/E7_heldout_family/e7b/README.md §3].*
+
+* **E7: the pre-registered criterion is met formally (+3.4 over DR3, 3/3 nets), but H1 is not
+  supported.** The gain is reward-independent (the shuffled-reward control keeps all of it), present in
+  episode 1 with no cross-episode learning (DiD −1.6 [−5.0, +1.8]), itself TOST-equivalent to zero
+  within ±5, measured against a control that holding out the family made **worse** than plain SNN v2
+  (DR3 − Frozen −5.9, all static collisions — negative transfer; DR3 ≡ Frozen with no shift and on
+  cmd_latency), and the rule stays **below Frozen** (−2.5), recovering −11 % [−18, −4] of the ceiling.
+  The ES had turned the rule down (learning rates fell, the anchor rose, weights drift ≈ 1 %): a small,
+  reward-free perturbation that flips borderline turns, not credit assignment. *Exploratory:* the same θ
+  on plain SNN v2 gives +3.6 [+2.3, +5.0] vs Frozen, probably the same reward-free effect; it would need
+  replication [src: archive/E7_heldout_family/README.md TL;DR].
+* **E7b: forbidding reward-free gains leaves nothing.** With the fitness F = R − max(R_shuffled,
+  R_frozen), the ES found no reward-dependent rule even on the training families (rule − shuffled
+  −0.02 ± 0.10 return); the SNN v2 run stopped at the pre-registered 15-generation pilot (no signal) and
+  the DR3 run passed it only on the population-slope criterion, by shrinking the rule. On the held-out
+  family the rule is equivalent to its shuffled-reward twin, below Frozen and below DR3, at −37 %
+  [−45, −29] of the ceiling [src: archive/E7_heldout_family/e7b/README.md TL;DR].
+* **Recommended wording** (from the archive): *meta-learned on-line plasticity did not recover any of the
+  offline-retrain ceiling on a held-out family; a small reward-independent perturbation effect was
+  found.* Scope: one held-out family, one 21-parameter rule family, a small ES budget; a different rule
+  family (node perturbation, a learned critic as the third factor) or a much larger ES is untested.
+  Moving-obstacle collisions (≈ 25 %) are the same in every arm, including the ceiling.
+
+### 5.6.8 What W2 changes in this chapter
+
+**Unchanged by W2:** every pre-registered verdict of §5.2–§5.5 stands as reported; the BL, E2b, E4 and
+E7 reference rows reproduce the archived rows bit-identically.
+
+**Readings that change:**
+1. P1's e-prop gain survives the deadlock controls (§5.6.2); it remains the one synaptic-plasticity gain,
+   on weak networks, fast and mostly within-episode.
+2. E1 ThreshAdapt is "part deadlock escape, part within-unit adaptation" (≈ 60 % / +14.3), not
+   "breaks stalls" alone and not learning.
+3. The one R4 "adapts" cell (cmd_latency, +3.6, 50 % of a small ceiling gap) is matched by 10 % random
+   actions (secondary, weak equivalence); it should be reported with that control.
+4. The headroom regression has been run: flat (§5.6.3). The P1 → P2 contrast is **not** a headroom
+   effect; headroom exists but the local rules reach little of it.
+5. H1 in its R1 form has now been tested once: **not supported under this protocol** (§5.6.7).
+6. H1′'s third clause (world shifts) is supported; body shifts are a locomotion problem with no
+   navigator-plasticity lever (§5.6.5–§5.6.6).
+7. The D30 gate and the D34 integral term are protective on every held-out body and world shift tested;
+   D34's steer_bias gain stays specific to the shift that motivated it and costs the latency gain.
+
+<!-- PROPOSED FRAMING (W2), student to confirm -->
+> **Proposed framing (W2), pending the student's decision.** The lead's return brief proposes reading
+> the plasticity results as follows [src: archive/W2_session_2026-12-03/README.md "Return brief"]:
+> *online plasticity is protective at best, not adaptive* — no local rule produced a reward-dependent,
+> held-out adaptation gain (E7/E7b, E2b 0/28, E4 10/12 ≡, L-B, and the E1 gain is ≈ 60 % deadlock
+> escape); the survivors are the P1 e-prop dropout gain (fast, within-episode, not a deadlock effect),
+> D30/D34 as safety layers, and D34's steer_bias gain with its latency trade-off. *Headroom exists but
+> these rules do not reach it* (offline ceilings +7.2 to +50.4 pts; e-prop captures 0–9 %). *The
+> moving-obstacle collision floor is the main failure mode* (15.5 % with no shift, 37–56 % under E4),
+> and no arm moves it. This would replace the "adaptation map" framing of §5.4.6 and the summary
+> (§5.8) with "plasticity = safety layer, not adaptation". **Not adopted yet:** the existing framing text
+> of this chapter is kept as written until the student decides (decision listed in the brief; related
+> decision entries D30/D32/D34 amendments and D39 are themselves PROPOSED).
+
+## 5.7 Interpretation in the light of the literature
 
 *(Draft paragraphs; citations limited to works in `docs/references/`.)*
 
@@ -609,9 +923,14 @@ TD signal can find. The test-time-adaptation literature reports the same pattern
 turn negative as the source model gets stronger and more robust (TTAB, ICML 2023) — and argues that
 a domain-randomised policy *with memory* already adapts implicitly (Chen et al., ICLR 2022)
 [src: archive/R6_literature_2026-11-28/README.md Topic 2; docs/references/sota_decisions.md D25].
-Two cautions: this "headroom" reading is so far a qualitative two-point contrast (P1 vs P2), because
-the per-unit headroom regression has not been run, and the one prediction derived from it before
-P4 (DR-frozen absorbs the latency gain) failed (§5.5.2).
+Two cautions, both now resolved against the headroom reading: the one prediction derived from it
+before P4 (DR-frozen absorbs the latency gain) failed (§5.5.2), and the per-unit headroom regression,
+run in W2, is flat (e-prop +0.00 [−0.05, +0.05] after the regression-to-the-mean correction) while the
+offline ceilings leave +7.2 to +50.4 pts that e-prop reaches 0–9 % of (§5.6.3). The P1 → P2 contrast is
+therefore an observation, not a headroom mechanism; credit assignment (input-layer updates 3,700× smaller
+on SNN v2) and dormant units (41 % of SNN v2's second hidden layer never fires on clean data) are the
+remaining candidate explanations (exploratory). *(The first sentence of this paragraph is the student's
+original framing and is kept; see the proposed W2 framing in §5.6.8.)*
 
 **Adaptation through neuron state, not weights.** The only mechanism with effects on SNN v2
 adapts per-neuron thresholds, not synapses. This is consistent with work showing that
@@ -627,13 +946,16 @@ review used a meta-learned rule (FireFly-P; Hebbian Attractor Networks on a Go1;
 2020), a vector learning signal (Synaptic Motor Adaptation), or in-context adaptation [src:
 archive/R1_thesis_review/README.md §0, §4]. Hand-designed R-STDP and e-prop are therefore the
 motivating baselines for the meta-learned rule of H1 (Chapter 11), not the end of the story.
+*(W2: that meta-learned rule was tested on one held-out family in E7/E7b — the M10 ABCD rule, OpenAI-ES —
+and found only a reward-independent perturbation effect; §5.6.7. A different rule family remains
+untested.)*
 
 **Plastic networks and stability.** Loss of plasticity (Dohare et al. 2024) and the
 destabilisation of plastic locomotion controllers past their training horizon (Schmidgall &
 Hays 2021) frame the harmful arms (matched-η e-prop on SNN v2, R-STDP on the gait in Chapter 7)
 [src: docs/references/sota_review_2026-11.md §3].
 
-## 5.7 Summary
+## 5.8 Summary
 
 | study | network | shift | what the powered data say | source |
 |---|---|---|---|---|
@@ -646,3 +968,10 @@ Hays 2021) frame the harmful arms (matched-η e-prop on SNN v2, R-STDP on the ga
 | S4′ | SNN v2 ×3 | E1, steer bias, latency, yaw, none (PC 2) | efference-copy gate: E1 +19.8, steer_bias ≡ Frozen, latency +1.4 [+0.1, +2.7] (did not replicate in E6), no shift ≡; closed 70 % under steer_bias | archive/S4_homeostatic_gate/README.md |
 | S4b | SNN v2 ×3 | 5 held-out shifts (PC 2) | gate non-harmful on all 5 (pre-registered "generalises", weak: ThreshAdapt moved only actuator_asym, −4.4; gated −1.8 [−4.7, +1.0]) | archive/S4b_gate_heldout/README.md |
 | E6 / E5 | SNN v2 ×3 | steer bias 0.3–0.9, latency 10–35; onset/offset (PC 2) | ThreshAdapt harm and gain both scale with severity; gate ≡ Frozen on steer at all severities (leak −1.6 at 0.3) but keeps only 15–18 % of the latency gain; no drift cost, no transfer (memory of seconds) | archive/E56_dose_onset/README.md |
+| AU (W2) | all | all listed experiments | no implementation bugs; gains mostly timeouts → successes, frozen timeouts are standstill deadlocks; moving obstacles ≈ 90 % of no-shift failures; sliding doors inert; D-A noiseless n_eff = 3; fall detector misses collapse | archive/AU_experiment_audit/README.md |
+| BL (W2) | SNN v2 ×3, old ×3 | E1, dropout, latency, steer, none (PC 2) | escape reflex E1 +11.5 (≈ 60 % of ThreshAdapt's gain), ThreshAdapt + escape − escape +14.3; e-prop − escape +8.8 on dropout (not deadlock); latency ThreshAdapt ≈ ε-noise (secondary) | archive/BL_deadlock_baselines/README.md |
+| HR (W2, post hoc) | P1 + P2 + P3 pooled | all | headroom slope flat after RTM correction (e-prop +0.00 [−0.05, +0.05]); e-prop reaches 0–9 % of the ceiling gaps, ThreshAdapt 37–50 % on E1/latency; 41 % of SNN v2 layer 2 dormant | archive/HR_headroom/README.md |
+| S5 (W2) | SNN v2 ×3 | steer, latency, E1, yaw, none (fresh units) | D34 integral: steer_bias +12.9 [+10.9, +14.9] (sign control −1.4) but latency −3.1 [−4.7, −1.6]; within-episode control, not learning | archive/S5_integral_threshold/README.md |
+| E2b (W2) | SNN v2 ×3, 8 arms | 4 body shifts | 0/28 gains; ThreshAdapt −3.7, R-STDP −3.1 (actuator_asym); D30 and D34 PROTECTIVE on all 4; failures are walker collapses | archive/E2b_body_shifts/README.md |
+| E4 (W2) | SNN v2 ×3, old ×3 | fast ×5, pursuer, crowd | no plastic arm adapts (10/12 ≡); moving collisions 15.5 % → 37–56 %, unchanged by every SNN v2 arm; ×5 escalated mechanically | archive/E4_world_shifts/README.md |
+| E7 / E7b (W2) | DR3 ×3 + M10 rule | held-out steer_bias | criterion met formally (rule − DR3 +3.4 [+2.1, +4.8]) but **H1 not supported**: reward-free (shuffle ≡), below Frozen (−2.5), DR3 negatively transferred; E7b reward-constrained ES finds no reward-dependent rule (rule − shuffled +0.1) | archive/E7_heldout_family/README.md; e7b/README.md |

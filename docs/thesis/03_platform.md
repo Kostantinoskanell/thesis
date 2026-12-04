@@ -1,7 +1,8 @@
 # Chapter 3 — Platform: simulated Go2, environments, teachers and evaluation protocol
 
 > Status: **outline + draft paragraphs**. Numbers copied from the cited archives. This chapter
-> describes the *apparatus*; results are in Chapters 4–8.
+> describes the *apparatus*; results are in Chapters 4–8. W2 additions (2026-12-04): mover behaviour
+> and the fall-flag limitation found by the audit, the E4 world shifts, studies per shift family.
 
 ## 3.1 Two-layer architecture
 
@@ -40,9 +41,16 @@ on 2026-07-17 (decision D3) [src: docs/references/sota_decisions.md D3].
 
 * Observation (37-d): 32 LiDAR ranges (normalised by 8 m), goal dx/dy, heading error, vx, yaw rate.
 * LiDAR: 32 `mj_ray` casts filtered to obstacles and walls (11.25° spacing).
-* Static and dynamic obstacles (mocap cylinders; dynamic ones bounce off walls, ≤ 0.4 m/s).
+* Static and dynamic obstacles (mocap cylinders; dynamic ones bounce off walls, ≤ 0.4 m/s). Movers
+  bounce only at the arena margin and **pass through static obstacles and over the goal**, so they
+  can emerge from behind cover with no LiDAR warning; the navigator has no obstacle-velocity input
+  [src: archive/AU_experiment_audit/README.md §3 problem B].
 * Mid-episode shifts are pre-allocated and switched on at `shift_time_s`.
-* Failure modes: static collision, dynamic collision, fall, 60 s timeout.
+* Failure modes: static collision, dynamic collision, fall, 60 s timeout. The fall flag is trunk height
+  < 0.15 m or tilt > 60°; it misses robots that collapse and stay above 0.15 m (e.g. 0.175 m for 35 s
+  under actuator_asym), so such episodes end as timeouts or as collisions with a mover. E2b added a
+  secondary "collapsed" relabel (trunk < 0.20 m for > 1 s) [src: archive/AU_experiment_audit/README.md
+  §3 problem E; archive/E2b_body_shifts/README.md §3].
 * Speed ≈ 20× real time, which makes 10⁴–10⁵-episode studies feasible on a CPU.
 * **Defaults are bit-identical** across all later additions: the R4 shift implementation was
   verified on 42 recorded episodes with identical SHA-1 trajectory hashes before and after
@@ -57,14 +65,20 @@ on 2026-07-17 (decision D3) [src: docs/references/sota_decisions.md D3].
 |---|---|---|---|
 | trained sensor faults | LiDAR dropout, range bias, range loss, compass drift (one per episode, random onset, p_none 0.2) | T2 training and the 150-seed evaluation set | archive/T2_student_v2/README.md "Recipe" |
 | P1 faults | dropout of beams 8–13 from t = 0.5 s; sensor bias 3.0 | P1, P2 pilot, D-A | archive/P1_powered_retest/README.md |
-| E1 repeated trap map | 20 trap layouts (U cul-de-sacs, end gaps, sliding doors, zigzags, V funnels) | P3 | archive/R4_shifts/README.md §4 |
-| E2 body | steer_bias, actuator_asym, torque_loss, payload, cmd_latency, ice | P3 (steer_bias, cmd_latency) | archive/R4_shifts/README.md §1, §3 |
-| E3 sensing | lidar_yaw, range_noise, lidar_stale, scan_rate | P3 (lidar_yaw) | same |
+| E1 repeated trap map | 20 trap layouts (U cul-de-sacs, end gaps, sliding doors, zigzags, V funnels); the 5 sliding-door layouts are inert for every arm incl. the ceiling (W2 audit) | P3, P4, S4′, S5, BL | archive/R4_shifts/README.md §4; archive/AU_experiment_audit/README.md §3 C |
+| E2 body | steer_bias, actuator_asym, torque_loss, payload, cmd_latency, ice | P3 (steer_bias, cmd_latency); S4b (actuator_asym, torque_loss, payload, ice); E2b (the same four, all arms); E7 (steer_bias held out) | archive/R4_shifts/README.md §1, §3 |
+| E3 sensing | lidar_yaw, range_noise, lidar_stale, scan_rate | P3 (lidar_yaw); S4b (lidar_stale) | same |
+| E4 world (W2) | fast_movers (mover speed × factor), pursuer (one extra mover in pure pursuit), crowd (+n movers); random maps only, onset 3 s; added additively, defaults bit-identical (14/14 golden digests) | E4 (× 5, 0.45 m/s, +9) | archive/E4_world_shifts/README.md §1 |
 
 **Severity selection.** Severities were screened with frozen SNN v2 on seeds never used for
 evaluation (3 nets × 20 seeds, onset 3 s), targeting 20–60 % success. Chosen: steer_bias
 0.7 rad/s (47 %), cmd_latency 25 steps = 1.0 s (47 %), lidar_yaw 30° (43 %); no-shift baseline
-on the same seeds 72 % [src: archive/R4_shifts/README.md TL;DR item 2]. Realistic mount errors
+on the same seeds 72 % [src: archive/R4_shifts/README.md TL;DR item 2]. The W2 audit confirmed that
+all 12 shifts act at the documented onset with the documented sign and size, and that the terrain shift
+really changes the foot–floor friction in the navigation env [src: archive/AU_experiment_audit/README.md
+TL;DR 1]. E4's world-shift severities were chosen by the same 20–60 % band rule on fresh seeds; the
+fast-mover factor was escalated to × 5 because × 1.5 and × 2 left Frozen above 60 % [src:
+archive/E4_world_shifts/README.md §3]. Realistic mount errors
 (≤ 15°), staleness (≤ 0.4 s) and scan-rate reductions cost nothing measurable; actuator
 weakness, torque loss, payload and ice mostly make the *walker* fall, so they suit locomotion
 adaptation rather than navigator plasticity [src: archive/R4_shifts/README.md TL;DR item 4, §5].

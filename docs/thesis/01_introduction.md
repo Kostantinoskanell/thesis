@@ -1,8 +1,9 @@
 # Chapter 1 — Introduction
 
 > Status: **outline + key paragraphs**. Citations restricted to works in `docs/references/*.md`.
-> Contribution list updated 2026-12-03 from Chapters 5, 6, 7, 9 (all verified W1 results); revisit after
-> the W2 runs (L-C, L9c, F2, D-A2).
+> Contribution list updated 2026-12-03 from Chapters 5, 6, 7, 9 (all verified W1 results) and on
+> 2026-12-04 with the verified W2 results. A **proposed** W2 reframing of contribution 2 is marked below;
+> the existing text is kept until the student decides.
 
 ## 1.1 Motivation
 
@@ -60,7 +61,7 @@ archive/R4_experiment_design/README.md §2]
 * **H4 (original, refuted).** The SNN degrades more gracefully under sensor noise. Kept as an
   honest negative (Chapter 10).
 
-## 1.4 Contributions (draft; status as of 3 Dec 2026)
+## 1.4 Contributions (draft; status as of 4 Dec 2026)
 
 1. **A spiking navigator that matches its MLP counterpart under sensor faults** — 80.9 ± 1.4 %
    vs 81.3 %, paired Δ −0.4 [−5.8, +5.1] (no detectable difference; equivalence within ±5 not
@@ -80,34 +81,60 @@ archive/R4_experiment_design/README.md §2]
    also removes most of the latency gain — protective, not adaptive (Chapter 5 §5.5) [src:
    archive/P4_dr_ceiling/README.md; archive/S4_homeostatic_gate/README.md;
    archive/S4b_gate_heldout/README.md; archive/E56_dose_onset/README.md].
+   *W2 additions (Chapter 5 §5.6):* an audit and non-learning deadlock controls show the e-prop gain is
+   not deadlock escape (e-prop − escape reflex +8.8), while ≈ 60 % of the trap gain is (ThreshAdapt still
+   adds +14.3 on top of the reflex) and the latency gain is matched by 10 % random actions; the
+   headroom regression is flat; the first test of H1 in its R1 form (a meta-learned rule on a held-out
+   family, E7/E7b) finds only a reward-independent effect; no arm helps on body (0/28) or world shifts
+   (10/12 ≡), where the gate and an integral threshold term are protective.
+   <!-- PROPOSED FRAMING (W2), student to confirm -->
+   *Proposed W2 restatement (not yet adopted):* "a powered, controlled map showing that online
+   plasticity on a spiking navigator is protective at best, not adaptive: headroom exists but these
+   rules do not reach it, and the dominant failure — moving-obstacle collisions — is untouched by
+   every arm" (Chapter 10 §10.2(d)).
 3. **A device-aware e-prop model** and a powered grid (120 units) showing that realistic
    32-level memristive devices keep essentially all of the learning gain (91 % [68, 118]), 16-level
    devices about a quarter, and harsh 8-level devices break it; update resolution, not static
    programming error, appears to be the limit (exploratory) (Chapter 6) [src:
-   archive/DA_device_plasticity/README.md "Powered grid tier 1 — result"].
+   archive/DA_device_plasticity/README.md "Powered grid tier 1 — result"]. A pre-registered
+   accumulate-then-write arm confirms it: a 12-bit per-synapse buffer restores 95 % [70, 125] of the
+   gain on realistic 16-level devices, at the cost of 12 bits per synapse and write ping-pong (Chapter 6
+   §6.5.5) [src: archive/DA2_accumulate_write/README.md].
 4. **A spiking Go2 walker** distilled from an MLP teacher, with a documented account of why direct
    PPO fails; re-built in the navigator's own simulator (MuJoCo, 3 seeds, held-out test) where it
    walks without falls at 26 nJ per step (int8), at worse velocity tracking; device-aware
    fine-tuning makes it usable on 16-level memristive weights (7.4 % vs 69 % held-out falls),
-   though not float-equivalent (Chapter 7) [src: archive/L9_mujoco_spiking_walker/README.md;
-   archive/L9b_walker_followups/README.md].
+   though not float-equivalent, and PPO with simulated noisy chips in the loop brings noisy 16-level
+   falls to 3.0 % (Chapter 7) [src: archive/L9_mujoco_spiking_walker/README.md;
+   archive/L9b_walker_followups/README.md; archive/L9c_device_walker/README.md]. In the full
+   neuromorphic stack (SNN v2 driving the spiking walker, 12,000 pre-registered episodes) it uses 59
+   instead of 170 µJ/m but reaches the goal 5.9 pts less often than the MLP teacher walker; equivalence
+   was not shown (Chapter 7 §7.10.2) [src: archive/LC_full_stack/README.md].
 5. **An energy accounting** that moves the navigator's claim from "10.4× cheaper" to "2.7× below a
    dense and 1.37× below a sparse int8 MLP, and 0.83× of its own sparse 3-bit twin" — i.e. the
    saving is sparse event-driven computation, not spiking per se (Chapter 8).
 6. **An FPGA design and fixed-point golden model** for the navigator and its plasticity engine:
-   int8 TOST-equivalent to float in closed loop, HLS core bit-exact in C-simulation (Chapter 9).
+   int8 TOST-equivalent to float in closed loop, HLS forward core and a separate plasticity engine
+   (ThreshAdapt int24 + rank-1 stochastic-rounding e-prop) bit-exact in C-simulation, the engine over
+   12,781 decisions including closed-loop replays, with a resource estimate that fits a Zynq-7020; no
+   synthesis (Chapter 9) [src: archive/F1_fixed_point/README.md; archive/F2_plasticity_engine/README.md].
 7. **Methodological lessons** with documented errata (Chapter 10).
 
 ## 1.5 What this thesis does not claim
 
 * No "first" claim for spiking legged locomotion (Jiang et al. 2023 did A1, Cassie and MIT Humanoid
   in simulation) [sota_review_2026-11.md correction]; "spiking Go2" is a platform statement only.
-* No claim that hand-designed R-STDP or e-prop adapts a strong pretrained navigator.
+* No claim that hand-designed R-STDP or e-prop adapts a strong pretrained navigator, and no claim that
+  a meta-learned local rule does: on the one held-out family tested (E7/E7b) it did not (Chapter 5
+  §5.6.7).
 * No measured energy yet; all energies are analytical, and no FPGA design is synthesised.
 * No real-robot result, and no result checked in a second physics engine for the same controller
   (limitations in Chapter 10 §10.3).
 * No claim that homeostatic threshold adaptation "learns": its effects are within-episode or
-  seconds-long, and the trap-map gain does not meet the pre-registered learning criterion.
+  seconds-long, the trap-map gain does not meet the pre-registered learning criterion and is ≈ 60 %
+  reproduced by a non-learning escape reflex, and its latency gain is matched by random actions.
+* No claim that the spiking walker is equivalent to the MLP walker inside the navigation stack (L-C H1
+  failed).
 
 ## 1.6 Structure of the thesis
 
@@ -116,7 +143,7 @@ archive/R4_experiment_design/README.md §2]
 | 2 | Background: spiking neurons, training, encodings, plasticity, spiking locomotion, energy accounting, hardware, statistics |
 | 3 | Platform: Go2 in MuJoCo, navigation environment and shifts, teachers, evaluation protocol |
 | 4 | The spiking navigator: closing the gap from 54 % to 80.9 % |
-| 5 | Online plasticity: P1 → P2 → P3 → DR / ceilings |
+| 5 | Online plasticity: P1 → P2 → P3 → DR / ceilings → W2 audit, controls and the H1 test |
 | 6 | Device-aware learning on memristive synapses |
 | 7 | Spiking locomotion |
 | 8 | Energy per decision |

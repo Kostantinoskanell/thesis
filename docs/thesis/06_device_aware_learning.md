@@ -4,8 +4,10 @@
 > verified)**. §6.5 corrects the pilot's 16-level reading. Pilot numbers copied from `archive/DA_device_plasticity/README.md` and
 > `pilot_table.md`, and recomputed from `episodes_pilot.csv` (unit means, paired Δ) on
 > 2026-11-27. Grid numbers from the same README ("Powered grid tier 1 — result") and
-> `grid_t1/grid_t1_analysis.md`. §6.5.5 (accumulate-then-write, D-A2) is a `TODO(W2)` slot; the
-> run is in progress (3 Dec 2026). §6.6 links to the walker result of Chapter 7 §7.9 (L9b).
+> `grid_t1/grid_t1_analysis.md`. §6.5.5 (accumulate-then-write, D-A2) filled 2026-12-04 from the
+> verified W2 archive; its θ = 1 amendment is still running (`TODO(W2-amend2)`). W2 also added a
+> net-as-unit re-analysis of the noiseless tier-1 arms and a pulse-count erratum (§6.5.3). §6.6 links to
+> the walker results of Chapter 7 §7.9–§7.10 (L9b, L9c).
 >
 > Citation note (updated 2026-12-03): of the device-model references cited in the archive, two are
 > now in `docs/references/`: NeuroSim, in its current version V1.5 (Read et al. 2025,
@@ -192,7 +194,9 @@ reused, because PC-1 rows are not bit-reproducible on Linux. The ideal gain repl
 
 *Table 6.3 — Tier-1 grid, 120 paired units per contrast (3 nets × seeds 7000–7039 × 30 episodes,
 61,200 episodes, PC 2). Float references: Frozen SNN 17.5 %, e-prop SNN 27.7 %. MDE80 2.5–4.4 pts
-per contrast [src: archive/DA_device_plasticity/README.md "Powered grid tier 1 — result"].*
+per contrast [src: archive/DA_device_plasticity/README.md "Powered grid tier 1 — result"]. **W2 caveat:**
+the noiseless (linear) rows have n_eff = 3 programmed nets, so their CIs and p-values are too narrow;
+see the net-as-unit re-analysis below.*
 
 ![D-A grid tier 1](../../archive/DA_device_plasticity/grid_t1/fig_retention.png)
 *Figure 6.2 — Gain retained vs levels [src: archive/DA_device_plasticity/grid_t1/fig_retention.png].*
@@ -205,13 +209,29 @@ break learning. The anchor-only control is equivalent to zero, so the gain is le
 dithering. *Exploratory:* realistic L32 has about the same static programming error as linear L16
 (0.31 vs 0.28 relative) yet keeps 91 % vs 23 % of the gain, so update resolution, not programming
 error, is what limits learning — which points to accumulate-then-write schemes (D26) for 16-level
-devices. Device-cost contrasts rest on 3 programmed networks (programming is deterministic per
+devices (tested pre-registered in W2, §6.5.5: the buffer restores 95 % at realistic L16). Device-cost contrasts rest on 3 programmed networks (programming is deterministic per
 net); the apparent +13.8 of "Frozen dev L8" over the float Frozen net (*derived*: 31.3 − 17.5) comes
 from net 2 alone (+34.3; nets 0/1 −0.9, +8.1), which also inflates the L8 "vs matched" deficit
 (against the float Frozen net, e-prop dev L8 is −2.7 / −5.0 / −1.0 per net). Likewise, L32 linear is
-driven by nets 1–2 (+14.3, +13.8; net 0 +2.8). *Also exploratory:* one unit learns with ≈ 2×10⁷
-write pulses per 30 episodes on each plastic layer — the number a device write-energy or endurance
-estimate would start from [src: archive/DA_device_plasticity/README.md "Exploratory observations"].
+driven by nets 1–2 (+14.3, +13.8; net 0 +2.8). *Also exploratory:* one unit learns with ≈ 1–1.7×10⁶
+write pulses per plastic layer per 30 episodes (≈ 25–45 per synapse) — the number a device write-energy
+or endurance estimate would start from. *(Erratum, W2: the archive's original figure, ≈ 2×10⁷, summed a
+cumulative counter and was ≈ 16× too high; no success result is affected.)* [src:
+archive/DA_device_plasticity/README.md "Exploratory observations" item 4 and its erratum;
+docs/debug-log/2026-12-03_da-tier1-cumulative-pulse-counter.md].
+
+**W2 re-analysis with the programmed net as the unit** (n = 3, df 2) [src:
+archive/BL_deadlock_baselines/README.md §6; archive/DA_device_plasticity/README.md header notes]. The
+noiseless (linear) arms are deterministic per net, so their 120-unit CIs overstate the certainty. At
+n = 3 the ideal e-prop gain survives (p 0.01), as do "L64 linear e-prop dev > Frozen dev" (p 0.02) and
+"e-prop dev L32/L16 linear > the float Frozen net" (p 0.031 / 0.015). **"L32 linear keeps 101 %" does
+not** (per net 30 / 117 / 149 %, p 0.11), nor do "L16 linear +2.3" (p 0.33) and "L8 linear breaks
+learning" (p 0.23). The realistic arms seed programming noise and d2d per unit (120 instances) and are
+unaffected; realistic L32 is sign-consistent across nets (+4.6 / +12.8 / +10.4) and realistic L16 +2.4
+survives at df 2 (p 0.012). **The "32 levels keep the gain" conclusion therefore rests on the realistic
+L32 arm (91 %).** The audit also found that programming error alone breaks frozen-net standstill
+deadlocks (Frozen dev L16 − Frozen float timeouts −8.0 / −16.9 / −9.8 per net), so the matched
+Frozen-dev baselines already have fewer deadlocks than the float frozen net (Chapter 5 §5.6.1).
 
 **Tier 2** (one-factor sweeps at L32: nonlinearity, c2c, range, read noise; 60 units) was designed
 but **not** launched [src: archive/DA_device_plasticity/README.md "Powered grid design"]. Consequence
@@ -226,33 +246,88 @@ synaptic e-prop gives no gain on SNN v2 (Chapter 5, §5.3–§5.4), there is no 
 there; this part should be re-scoped (e.g. device-aware ThreshAdapt, whose state is 1,024
 threshold offsets rather than synapses) or dropped. `TODO`: decision for the student.
 
-### 6.5.5 Accumulate-then-write at 16 and 8 levels (D-A2) — `TODO(W2)`
+### 6.5.5 Accumulate-then-write at 16 and 8 levels (D-A2)
 
-The exploratory reading above (update resolution, not static programming error, limits learning)
-predicts that accumulating e-prop updates digitally per synapse and writing one pulse only when the
-accumulator exceeds half a device step — the fix Demirag et al. (2021) used for e-prop on PCM
-[src: docs/references/memristors_hardware.md "R6 sweep"; docs/references/sota_decisions.md D26] —
-should recover the gain on the realistic L16 and harsh L8 devices. A pre-registered run of exactly
-this arm against the matched Frozen-dev baselines (P1 protocol) started on 3 Dec 2026
-(`archive/DA2_accumulate_write/`, W2). `TODO(W2)`: fill from that archive after verification
-(gain retained at L16 nl2 s2 d5 and L8 nl3 s5 d5 vs tier 1's 24 % and negative; extra state per
-synapse; whether the anchor-only check still passes).
+> W2, PC 2, 3 Dec 2026; pre-registration sha `e5825d60…` frozen before any screening or evaluation
+> episode, amendment 1 `a4105fe3…` written before its runs (post-hoc-motivated, secondary); 120 paired
+> units per arm (P1 protocol: old nets 0–2 × seeds 7000–7039 × 30 episodes, dropout 0.20); the lead
+> recomputed the primary contrasts from the raw CSVs and viewed the replay GIFs [src:
+> archive/DA2_accumulate_write/README.md; archive/W2_session_2026-12-03/README.md entry 3 Dec 22:35].
+
+**Mechanism.** The anchored e-prop update, in units of the nominal device step, is stochastically
+rounded into a per-synapse **12-bit** digital buffer (width chosen on screening seeds by a pre-registered
+error rule); when |acc| ≥ ½ step the device receives round-to-nearest pulses and the nominal amount is
+subtracted (open loop, no read-back, as in Demirag et al. 2021). Devices, programming and RNG streams are
+identical to tier 1, so tier 1's Frozen-dev arms are the matched baselines [src: same "Design"].
+
+| arm | success | Δ vs matched Frozen dev [95 % CI] | Holm p | gain retained [95 % CI] | tier-1 SR retained | buffer − SR [95 % CI] | verdict |
+|---|---|---|---|---|---|---|---|
+| A1 L16 nl2 s2 d5 (realistic) | 27.6 % | **+9.7 [+7.5, +11.8]** | 4e-14 | **95 % [70, 125]** | 24 % [3, 46] | +7.2 [+5.2, +9.2] | **FULL recovery** (TOST vs ideal p 0.001) |
+| A2 L8 nl3 s5 d5 (harsh) | 22.6 % | +2.7 [−0.3, +5.6] | 0.083 | 26 % [−4, 56] | −125 % [−163, −95] | +15.4 [+13.6, +17.2] | better than SR; gain vs frozen device n.s. |
+| A3 L16 linear (noiseless) | 28.0 % | +8.3 [+6.5, +10.1] | 2e-14 | 81 % [60, 109] | 23 % [5, 42] | +6.0 [+4.1, +7.8] | FULL recovery as pre-registered, but n_eff = 3 (below) |
+| A4 anchor-only L16 realistic (η = 0) | — | +0.7 [−1.5, +2.8] | p 0.53 | — | — | — | ≈ 0 (TOST p 9e-5): no gain without TD credit |
+
+*Table 6.4 — D-A2 [src: archive/DA2_accumulate_write/README.md "Results", §6]. Ideal gain on these units
++10.2 [+8.5, +11.9]; matched baselines Frozen dev 18.0 % (A1), 19.9 % (A2), 19.7 % (A3). Power: MDE80
+2.6–4.3 pts per contrast.*
+
+* **16 levels are rescued.** With the buffer, realistic 16-level devices keep the whole ideal gain
+  (TOST-equivalent to it within ±5); per-update stochastic rounding kept a quarter. The static
+  programming error is identical in the SR and buffered arms, so this confirms tier 1's exploratory
+  reading: the 16-level limit was the per-update write resolution, not the level count.
+  *Exploratory:* A1 − ideal float e-prop = −0.1 [−2.2, +2.1].
+* **8 levels stay weak.** The buffer moves harsh 8-level devices from −125 % to 26 % of the gain, but the
+  gain over the matched frozen device is not significant. *Exploratory:* A2 − Frozen float = +5.1
+  [+3.3, +6.9], partly because the matched baseline itself sits 2.4 pts above the float frozen net.
+* **Not deadlock escape** (secondary outcome split, requested after the audit, §5.6.1): A1's +9.7 comes
+  from fewer static collisions (−10.1 [−12.3, −7.8]) and falls (−3.5 [−4.6, −2.4]); its timeouts *rise*
+  (+2.0 [+0.4, +3.6]). A1 is consistent across the three nets (+10.2 / +8.8 / +10.0; net-level mean +9.7
+  [+7.9, +11.5], df 2).
+* **The linear arm is weaker evidence than its table row.** A3's programming is deterministic per net,
+  so n_eff = 3; with net as the unit its gain is **not significant** (+8.3 [−2.3, +18.8]), and its flat
+  learning curve (DiD −1.8) plus its write traffic suggest part of it may be dither between two adjacent
+  levels rather than learning [src: same "Per-net view"].
+* **Cost.** 12 bit/synapse = 0.84 Mbit (103 KiB, ≈ 23 BRAM36) for the 70,144 plastic synapses of the
+  old net (0.67 Mbit ≈ 18 BRAM36 for SNN v2's 55,808) — 3× the bits of the 4-bit device weight it
+  serves, which erodes the density argument for 16-level devices; 32-level devices without a buffer are
+  the cheaper route where available [src: same "Write traffic and buffer cost"].
+* **Write ping-pong (found after the evaluation).** With θ = ½ step and nominal carry, the residual after
+  a write sits at the opposite threshold, and sign-alternating updates make most writes immediate
+  reversals (87.5–99 % on a screening unit). Write traffic per unit: realistic L16 3× the SR arm
+  (3.95×10⁶ vs 1.26×10⁶ pulses on the input layer), linear L16 235× (3.15×10⁸). A strict ">" threshold
+  (amendment 1, A5/A6, 120 units each) keeps the gain (88 % [63, 118] and 89 % [68, 116], each
+  TOST-equivalent to its "≥" twin) but cuts the traffic by only 7–24 %. A θ = 1-step hysteresis removes
+  the ping-pong on one screening unit (exploratory) but has **not** been tested for the gain [src: same
+  "Headline", §6].
+* `TODO(W2-amend2)`: the θ = 1 hysteresis arm (amendment 2, `archive/DA2_accumulate_write/amend2/`) is
+  still running and not verified; fill from that archive only after the lead verifies and commits it.
+
+**Hardware guidance (D26 outcome).** ≥ 32 levels without a buffer, or 16 levels plus a 12-bit buffer
+(with hysteresis, pending the θ = 1 test). The reference-offset sensitivity (D26 (d)) is still open
+[src: docs/references/sota_decisions.md D26 "Outcome 2026-12-03"].
 
 ## 6.6 Discussion paragraphs (draft)
 
 **Why it matters for hardware.** The FPGA chapter (9) stores weights digitally at int8; the
 device-aware result asks what happens one step further, when plastic weights are analog
 conductances. The powered grid shows that a credit-assigned online rule keeps its full gain on realistic
-32-level devices but only a quarter of it at 16 levels; the pilot's suggestion that learning also
-compensates the programming error did not survive powering (device-cost contrasts are small and
-rest on 3 programmed networks).
+32-level devices but only a quarter of it at 16 levels when every update is written as a stochastically
+rounded pulse; a 12-bit accumulate-then-write buffer restores the 16-level gain (95 % [70, 125]) at the
+price of 12 extra bits per synapse and, with a ½-step threshold, 3× the write traffic (§6.5.5). Harsh
+8-level devices stay weak either way. The pilot's suggestion that learning also compensates the
+programming error did not survive powering (device-cost contrasts are small and rest on 3 programmed
+networks).
 
 **Inference vs learning on the same devices.** The walker of Chapter 7 gives the complementary
 data point for *frozen* weights programmed into the same device model: as distilled, it needs ≥ 64
 levels (16 levels: 69.0 % held-out falls), and only device-aware fine-tuning for the target level
 count brings 16-level programming down to 7.4 % falls (16.4 % with 2 % write noise and 5 % d2d), still
 not float-equivalent [src: archive/L9_mujoco_spiking_walker/README.md §5b;
-archive/L9b_walker_followups/README.md §3]. So the precision a crossbar must offer depends on the
+archive/L9b_walker_followups/README.md §3]. In W2, PPO with a fresh simulated noisy chip in every rollout
+brought noisy 16-level falls to 3.0 %, write-verify with 3 retries made a 32-level-tuned walker
+equivalent to noise-free programming, and on-chip gradient adaptation through 16-level devices bought
+no more than write-verify (exploratory) — the inference-side echo of this chapter's "≥ 32 levels, or
+buffer the updates" [src: archive/L9c_device_walker/README.md TL;DR; Chapter 7 §7.10.1]. So the precision a crossbar must offer depends on the
 network and on whether the weights are learned on-chip or merely stored; the two numbers are from
 different networks and tasks and must not be merged into one "levels needed" figure. Chapter 10
 §10.4 discusses both in the compute-in-memory context.
@@ -269,6 +344,7 @@ physics simulation. Read noise was off in the pilot and in tier 1; IR drop, cond
 retention and endurance are not modelled; the mid-scale reference conductance is assumed exact,
 although reference precision is a first-order issue in real arrays (Rasch et al. 2024)
 [src: docs/references/memristors_hardware.md "R6 sweep"]. Write-and-verify is used only for the
-initial programming, never inside the online loop (where it would be far costlier). The plastic
+initial programming, never inside the online loop (where it would be far costlier); the D-A2 buffer is
+open loop (no read-back), and drift/refresh are not modelled. The plastic
 layers are those of the old networks, under one fault (dropout 0.20); no device run exists on SNN v2
 (§6.5.4).

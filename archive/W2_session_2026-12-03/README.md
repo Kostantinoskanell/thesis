@@ -9,7 +9,7 @@
 >      * the P1 e-prop dropout gain, which is not a deadlock effect, but is fast and within-episode;
 >      * D30/D34 as safety layers (protective on all body shifts);
 >      * D34's steer_bias gain, which carries a latency trade-off.
-> 2. **Headroom exists but is not reachable by these rules.** The offline ceilings are +23 pts (E7, HR, D25 outcome 2).
+> 2. **Headroom exists but is not reachable by these rules.** The offline ceilings are +7.2 to +50.4 pts above Frozen, depending on the shift (HR); steer_bias is +23.5 (E7). e-prop captures 0–9 % (HR, D25 outcome 2).
 > 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. AV (running) tests whether these collisions are avoidable at all; it is the key input for M12.
 > 4. **Hardware results are positive.**
 >    * D-A2: a 12-bit accumulate-then-write buffer gives 16-level memristors 95 % of the ideal e-prop gain. Caveat: write ping-pong. The θ = 1 arm is running.
@@ -278,3 +278,10 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
   These match the agent's report.
 * **GIF viewed** (diverging case). The shuffled twin and DR3 hit the obstacle beside the start at 5.7–5.9 s, Frozen at 7.2 s. The rule swings slightly wider and reaches the goal at 11.4 s. This is the same borderline-turn flip as in E7, not reward-driven.
 * **Reading.** H1 is not supported, now under a fitness that forbids reward-free gains. D39 amended, E7b ROADMAP row added.
+
+### 2026-12-04 07:20 — G2 thesis update verified + committed
+* G2 filled every TODO(W2) slot in `docs/thesis/*`; `TODO(W2-amend2)` is left for the D-A2 θ = 1 arm, and AV is cited only as pending.
+* **Spot-checked numbers.** Ten headline numbers (BL, D-A2, E7, E7b, L-B, E4, E2b) are present verbatim, matching the archives. Five `PROPOSED FRAMING (W2), student to confirm` markers are in place, and the original framing text is kept.
+* **Consistency pass:** 9 thesis/archive disagreements fixed, 2 flagged for the student. Archive discrepancies 25–32 are listed in docs/thesis/README.md.
+  * The last-digit CI differences between my log and the archive READMEs come from bootstrap resampling. The thesis quotes the archive values.
+  * My brief's "+23 pts ceiling" was corrected: +23.5 is steer_bias only, and HR gives +7.2 to +50.4.
