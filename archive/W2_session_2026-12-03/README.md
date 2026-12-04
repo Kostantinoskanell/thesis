@@ -12,7 +12,7 @@
 > 2. **Headroom exists but is not reachable by these rules.** The offline ceilings are +7.2 to +50.4 pts above Frozen, depending on the shift (HR); steer_bias is +23.5 (E7). e-prop captures 0–9 % (HR, D25 outcome 2).
 > 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. AV (running) tests whether these collisions are avoidable at all; it is the key input for M12.
 > 4. **Hardware results are positive.**
->    * D-A2: a 12-bit accumulate-then-write buffer gives 16-level memristors 95 % of the ideal e-prop gain. Caveat: write ping-pong. The θ = 1 arm is running.
+>    * D-A2: a 12-bit accumulate-then-write buffer gives 16-level memristors 95 % of the ideal e-prop gain. It costs about 3× SR write traffic. θ = 1 hysteresis loses most of the gain (38 %), so the write ping-pong is useful dither.
 >    * L9c: device-in-the-loop PPO walker.
 >    * F2: FPGA plasticity engine, bit-exact.
 >    * L-C: full stack at −65 % energy/m, though not equivalent to the teacher.
