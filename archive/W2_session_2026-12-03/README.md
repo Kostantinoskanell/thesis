@@ -1,6 +1,35 @@
 # W2 — Autonomous session from 3 Dec 2026 (PC 2)
 
-> **Return brief:** will be written here when the student is back / at each day's end.
+> **Return brief (interim, updated 2026-12-04 06:40; refreshed as tracks land).**
+>
+> **Bottom line.** In W2 I verified and committed 20 tracks, and every claim was re-checked by me from raw data plus GIF frames. Together they change the thesis story:
+> 1. **Online plasticity is protective at best; it does not adapt.**
+>    * No local rule produces a reward-dependent, held-out adaptation gain. This was tested on: E7 (H1), E7b (meta-ES constrained to reward-dependence), E2b (body shifts, 0/28), E4 (world shifts, 10/12 ≡), L-B (walker weak leg: rules hurt, DR helps), and BL (the E1 gain is ≈60 % deadlock escape).
+>    * The survivors:
+>      * the P1 e-prop dropout gain, which is not a deadlock effect, but is fast and within-episode;
+>      * D30/D34 as safety layers (protective on all body shifts);
+>      * D34's steer_bias gain, which carries a latency trade-off.
+> 2. **Headroom exists but is not reachable by these rules.** The offline ceilings are +23 pts (E7, HR, D25 outcome 2).
+> 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. AV (running) tests whether these collisions are avoidable at all; it is the key input for M12.
+> 4. **Hardware results are positive.**
+>    * D-A2: a 12-bit accumulate-then-write buffer gives 16-level memristors 95 % of the ideal e-prop gain. Caveat: write ping-pong. The θ = 1 arm is running.
+>    * L9c: device-in-the-loop PPO walker.
+>    * F2: FPGA plasticity engine, bit-exact.
+>    * L-C: full stack at −65 % energy/m, though not equivalent to the teacher.
+>
+> **Decisions for you:**
+> * Accept the reframing "plasticity = safety layer, not adaptation" (D39, D32/D30/D34 amendments) for the thesis chapters. docs/thesis is **not yet** updated with the W2 results.
+> * M12 (a dynamic-obstacle-aware navigator / velocity input) as the next big lever, after AV reports.
+> * Push: nothing has been pushed; all commits are local (`git log c0f72f7..HEAD`).
+> * Security: sshd still accepts password logins (see the first entry).
+> * FPGA synthesis needs a licensed toolchain: your call.
+>
+> **Rule slips** (all logged):
+> * my `pkill -f` on 3 Dec;
+> * the E2b agent's `pkill -f` once (own processes only);
+> * the BL screening run started 80 s before its prereg was written (results came after it).
+>
+> Usage limit hit 3 times; runs survived each pause.
 
 Same plan as W1: `../../WEEKEND_PROMPT_2026-11-28.md` (§6 tracks + backlog). W1 log:
 `../W1_weekend_2026-11-28/README.md` (its Monday brief was written on 3 Dec, see there).
