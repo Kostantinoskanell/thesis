@@ -1,0 +1,42 @@
+fast_movers_B_net0_seed53000_ep1 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 200} match
+fast_movers_B_net0_seed53000_ep1 ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 200} match
+fast_movers_B_net0_seed53000_ep1 ThreshAdapt gated SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 201} match
+fast_movers_B_net0_seed53000_ep1 ThreshIntegral SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 201} match
+fast_movers_B_net0_seed53000_ep1 Frozen SNNv2+escape {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 200} match
+fast_movers_B_net0_seed53000_ep1 Frozen SNNv2@DR {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 200} match
+fast_movers_B_net0_seed53000_ep1.gif 185 KB, 42 frames
+fast_movers_A_net0_seed53000_ep13 Frozen SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 371} match
+fast_movers_A_net0_seed53000_ep13 ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 150} match
+fast_movers_A_net0_seed53000_ep13 ThreshAdapt gated SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 388} match
+fast_movers_A_net0_seed53000_ep13 ThreshIntegral SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 373} match
+fast_movers_A_net0_seed53000_ep13 Frozen SNNv2+escape {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 371} match
+fast_movers_A_net0_seed53000_ep13 Frozen SNNv2@DR {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 399} match
+fast_movers_A_net0_seed53000_ep13.gif 326 KB, 81 frames
+pursuer_A_net0_seed53000_ep2 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 279} match
+pursuer_A_net0_seed53000_ep2 ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 300} match
+pursuer_A_net0_seed53000_ep2 ThreshAdapt gated SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 304} match
+pursuer_A_net0_seed53000_ep2 ThreshIntegral SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 271} match
+pursuer_A_net0_seed53000_ep2 Frozen SNNv2+escape {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 279} match
+pursuer_A_net0_seed53000_ep2 Frozen SNNv2@DR {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 287} match
+pursuer_A_net0_seed53000_ep2.gif 227 KB, 62 frames
+pursuer_B_net0_seed53000_ep7 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 234} match
+pursuer_B_net0_seed53000_ep7 ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 229} match
+pursuer_B_net0_seed53000_ep7 ThreshAdapt gated SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 226} match
+pursuer_B_net0_seed53000_ep7 ThreshIntegral SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 219} match
+pursuer_B_net0_seed53000_ep7 Frozen SNNv2+escape {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 234} match
+pursuer_B_net0_seed53000_ep7 Frozen SNNv2@DR {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 218} match
+pursuer_B_net0_seed53000_ep7.gif 182 KB, 48 frames
+crowd_B_net0_seed53000_ep0 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 317} match
+crowd_B_net0_seed53000_ep0 ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 323} match
+crowd_B_net0_seed53000_ep0 ThreshAdapt gated SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 319} match
+crowd_B_net0_seed53000_ep0 ThreshIntegral SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 297} match
+crowd_B_net0_seed53000_ep0 Frozen SNNv2+escape {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 317} match
+crowd_B_net0_seed53000_ep0 Frozen SNNv2@DR {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 336} match
+crowd_B_net0_seed53000_ep0.gif 236 KB, 69 frames
+crowd_A_net0_seed53000_ep7 Frozen SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 512} match
+crowd_A_net0_seed53000_ep7 ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 169} match
+crowd_A_net0_seed53000_ep7 ThreshAdapt gated SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 490} match
+crowd_A_net0_seed53000_ep7 ThreshIntegral SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 585} match
+crowd_A_net0_seed53000_ep7 Frozen SNNv2+escape {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 512} match
+crowd_A_net0_seed53000_ep7 Frozen SNNv2@DR {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 438} match
+crowd_A_net0_seed53000_ep7.gif 353 KB, 118 frames

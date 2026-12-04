@@ -1,0 +1,5500 @@
+{
+ "all_ok": true,
+ "n_rows": 270,
+ "n_identical": 270,
+ "time": "2026-12-04T03:47:02+0200",
+ "mujoco": "3.17.0",
+ "python": "3.11.17",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+ "host": "ricky-stanicky-B860-DS3H-WIFI6E",
+ "go2_nav_env_sha256": "7ea785b8229ca9871e61e5d1246113679520e55de2973f6c42da47985a301743",
+ "p2_shifts_sha256": "a0ef90279fd244585b1606aaa7b82ed3d3b6c197a2913a4bd0d51e1be228421f",
+ "e4_runner_sha256": "cb9d205f55e21163032d017cf270eeda85de365da47ffe5d0db0c8bff20c3093",
+ "bl_runner_sha256": "0ae1a54827735e6fb09b76d1adaeea34c576d7cdf4456d4953dc29542ebcfdc4",
+ "checks": [
+  {
+   "arm": "ThreshAdapt gated SNNv2",
+   "net": 2,
+   "seed": 9202,
+   "shift": "terrain",
+   "severity": 0.2,
+   "onset_s": 3.0,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/S4b_gate_heldout/runs/terrain/episodes_terrain.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 598,
+      "env_seed": 920200
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "598",
+      "env_seed": "920200"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 347,
+      "env_seed": 920201
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "347",
+      "env_seed": "920201"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 73,
+      "env_seed": 920202
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "73",
+      "env_seed": "920202"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 332,
+      "env_seed": 920203
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "332",
+      "env_seed": "920203"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 322,
+      "env_seed": 920204
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "322",
+      "env_seed": "920204"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 276,
+      "env_seed": 920205
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "276",
+      "env_seed": "920205"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 444,
+      "env_seed": 920206
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "444",
+      "env_seed": "920206"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 473,
+      "env_seed": 920207
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "473",
+      "env_seed": "920207"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 163,
+      "env_seed": 920208
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "163",
+      "env_seed": "920208"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 267,
+      "env_seed": 920209
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "267",
+      "env_seed": "920209"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 80,
+      "env_seed": 920210
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "80",
+      "env_seed": "920210"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 209,
+      "env_seed": 920211
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "209",
+      "env_seed": "920211"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 356,
+      "env_seed": 920212
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "356",
+      "env_seed": "920212"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 322,
+      "env_seed": 920213
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "322",
+      "env_seed": "920213"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 340,
+      "env_seed": 920214
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "340",
+      "env_seed": "920214"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 80,
+      "env_seed": 920215
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "80",
+      "env_seed": "920215"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 270,
+      "env_seed": 920216
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "270",
+      "env_seed": "920216"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 306,
+      "env_seed": 920217
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "306",
+      "env_seed": "920217"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 169,
+      "env_seed": 920218
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "169",
+      "env_seed": "920218"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 121,
+      "env_seed": 920219
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "121",
+      "env_seed": "920219"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 298,
+      "env_seed": 920220
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "298",
+      "env_seed": "920220"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 269,
+      "env_seed": 920221
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "269",
+      "env_seed": "920221"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 72,
+      "env_seed": 920222
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "72",
+      "env_seed": "920222"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 386,
+      "env_seed": 920223
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "386",
+      "env_seed": "920223"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 156,
+      "env_seed": 920224
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "156",
+      "env_seed": "920224"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 168,
+      "env_seed": 920225
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "168",
+      "env_seed": "920225"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 574,
+      "env_seed": 920226
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "574",
+      "env_seed": "920226"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 294,
+      "env_seed": 920227
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "294",
+      "env_seed": "920227"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 161,
+      "env_seed": 920228
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "161",
+      "env_seed": "920228"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 489,
+      "env_seed": 920229
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "489",
+      "env_seed": "920229"
+     }
+    }
+   ],
+   "wall_s": 13.4,
+   "mean_steps": 280.5
+  },
+  {
+   "arm": "Frozen SNNv2",
+   "net": 0,
+   "seed": 8000,
+   "shift": "none",
+   "severity": 0.0,
+   "onset_s": 3.0,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/P4_dr_ceiling/ref_pc2/none/episodes_none.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 442,
+      "env_seed": 800000
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "442",
+      "env_seed": "800000"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 346,
+      "env_seed": 800001
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "346",
+      "env_seed": "800001"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 556,
+      "env_seed": 800002
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "556",
+      "env_seed": "800002"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 134,
+      "env_seed": 800003
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "134",
+      "env_seed": "800003"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 239,
+      "env_seed": 800004
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "239",
+      "env_seed": "800004"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 452,
+      "env_seed": 800005
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "452",
+      "env_seed": "800005"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 279,
+      "env_seed": 800006
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "279",
+      "env_seed": "800006"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 260,
+      "env_seed": 800007
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "260",
+      "env_seed": "800007"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 405,
+      "env_seed": 800008
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "405",
+      "env_seed": "800008"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 379,
+      "env_seed": 800009
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "379",
+      "env_seed": "800009"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 275,
+      "env_seed": 800010
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "275",
+      "env_seed": "800010"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 341,
+      "env_seed": 800011
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "341",
+      "env_seed": "800011"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 216,
+      "env_seed": 800012
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "216",
+      "env_seed": "800012"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 301,
+      "env_seed": 800013
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "301",
+      "env_seed": "800013"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 221,
+      "env_seed": 800014
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "221",
+      "env_seed": "800014"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 260,
+      "env_seed": 800015
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "260",
+      "env_seed": "800015"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 322,
+      "env_seed": 800016
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "322",
+      "env_seed": "800016"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 244,
+      "env_seed": 800017
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "244",
+      "env_seed": "800017"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 293,
+      "env_seed": 800018
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "293",
+      "env_seed": "800018"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 401,
+      "env_seed": 800019
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "401",
+      "env_seed": "800019"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 493,
+      "env_seed": 800020
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "493",
+      "env_seed": "800020"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 290,
+      "env_seed": 800021
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "290",
+      "env_seed": "800021"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 256,
+      "env_seed": 800022
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "256",
+      "env_seed": "800022"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 235,
+      "env_seed": 800023
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "235",
+      "env_seed": "800023"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 332,
+      "env_seed": 800024
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "332",
+      "env_seed": "800024"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 117,
+      "env_seed": 800025
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "117",
+      "env_seed": "800025"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 362,
+      "env_seed": 800026
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "362",
+      "env_seed": "800026"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 250,
+      "env_seed": 800027
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "250",
+      "env_seed": "800027"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 431,
+      "env_seed": 800028
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "431",
+      "env_seed": "800028"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 309,
+      "env_seed": 800029
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "309",
+      "env_seed": "800029"
+     }
+    }
+   ],
+   "wall_s": 14.6,
+   "mean_steps": 314.7
+  },
+  {
+   "arm": "Frozen SNNv2",
+   "net": 1,
+   "seed": 8001,
+   "shift": "cmd_latency",
+   "severity": 25.0,
+   "onset_s": 3.0,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/P4_dr_ceiling/ref_pc2/cmd_latency/episodes_cmd_latency.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 371,
+      "env_seed": 800100
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "371",
+      "env_seed": "800100"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 631,
+      "env_seed": 800101
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "631",
+      "env_seed": "800101"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 460,
+      "env_seed": 800102
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "460",
+      "env_seed": "800102"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 199,
+      "env_seed": 800103
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "199",
+      "env_seed": "800103"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 217,
+      "env_seed": 800104
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "217",
+      "env_seed": "800104"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 574,
+      "env_seed": 800105
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "574",
+      "env_seed": "800105"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 279,
+      "env_seed": 800106
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "279",
+      "env_seed": "800106"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 366,
+      "env_seed": 800107
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "366",
+      "env_seed": "800107"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 783,
+      "env_seed": 800108
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "783",
+      "env_seed": "800108"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 513,
+      "env_seed": 800109
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "513",
+      "env_seed": "800109"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 583,
+      "env_seed": 800110
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "583",
+      "env_seed": "800110"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 344,
+      "env_seed": 800111
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "344",
+      "env_seed": "800111"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 378,
+      "env_seed": 800112
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "378",
+      "env_seed": "800112"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 71,
+      "env_seed": 800113
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "71",
+      "env_seed": "800113"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 180,
+      "env_seed": 800114
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "180",
+      "env_seed": "800114"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 614,
+      "env_seed": 800115
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "614",
+      "env_seed": "800115"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 664,
+      "env_seed": 800116
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "664",
+      "env_seed": "800116"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 496,
+      "env_seed": 800117
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "496",
+      "env_seed": "800117"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 278,
+      "env_seed": 800118
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "278",
+      "env_seed": "800118"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 525,
+      "env_seed": 800119
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "525",
+      "env_seed": "800119"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 304,
+      "env_seed": 800120
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "304",
+      "env_seed": "800120"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 233,
+      "env_seed": 800121
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "233",
+      "env_seed": "800121"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 221,
+      "env_seed": 800122
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "221",
+      "env_seed": "800122"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 373,
+      "env_seed": 800123
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "373",
+      "env_seed": "800123"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 345,
+      "env_seed": 800124
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "345",
+      "env_seed": "800124"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 357,
+      "env_seed": 800125
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "357",
+      "env_seed": "800125"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 183,
+      "env_seed": 800126
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "183",
+      "env_seed": "800126"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 178,
+      "env_seed": 800127
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "178",
+      "env_seed": "800127"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 283,
+      "env_seed": 800128
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "283",
+      "env_seed": "800128"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 291,
+      "env_seed": 800129
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "291",
+      "env_seed": "800129"
+     }
+    }
+   ],
+   "wall_s": 18.2,
+   "mean_steps": 376.46666666666664
+  },
+  {
+   "arm": "ThreshAdapt SNNv2",
+   "net": 2,
+   "seed": 8002,
+   "shift": "cmd_latency",
+   "severity": 25.0,
+   "onset_s": 3.0,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/P4_dr_ceiling/ref_pc2/cmd_latency/episodes_cmd_latency.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 238,
+      "env_seed": 800200
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "238",
+      "env_seed": "800200"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 264,
+      "env_seed": 800201
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "264",
+      "env_seed": "800201"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 203,
+      "env_seed": 800202
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "203",
+      "env_seed": "800202"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 283,
+      "env_seed": 800203
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "283",
+      "env_seed": "800203"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 384,
+      "env_seed": 800204
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "384",
+      "env_seed": "800204"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 373,
+      "env_seed": 800205
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "373",
+      "env_seed": "800205"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 773,
+      "env_seed": 800206
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "773",
+      "env_seed": "800206"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 514,
+      "env_seed": 800207
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "514",
+      "env_seed": "800207"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 266,
+      "env_seed": 800208
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "266",
+      "env_seed": "800208"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 284,
+      "env_seed": 800209
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "284",
+      "env_seed": "800209"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 240,
+      "env_seed": 800210
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "240",
+      "env_seed": "800210"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 580,
+      "env_seed": 800211
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "580",
+      "env_seed": "800211"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 411,
+      "env_seed": 800212
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "411",
+      "env_seed": "800212"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 673,
+      "env_seed": 800213
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "673",
+      "env_seed": "800213"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 288,
+      "env_seed": 800214
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "288",
+      "env_seed": "800214"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 179,
+      "env_seed": 800215
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "179",
+      "env_seed": "800215"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 225,
+      "env_seed": 800216
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "225",
+      "env_seed": "800216"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 808,
+      "env_seed": 800217
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "808",
+      "env_seed": "800217"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 189,
+      "env_seed": 800218
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "189",
+      "env_seed": "800218"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 212,
+      "env_seed": 800219
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "212",
+      "env_seed": "800219"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 127,
+      "env_seed": 800220
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "127",
+      "env_seed": "800220"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 1142,
+      "env_seed": 800221
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "1142",
+      "env_seed": "800221"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 533,
+      "env_seed": 800222
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "533",
+      "env_seed": "800222"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 425,
+      "env_seed": 800223
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "425",
+      "env_seed": "800223"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 693,
+      "env_seed": 800224
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "693",
+      "env_seed": "800224"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 438,
+      "env_seed": 800225
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "438",
+      "env_seed": "800225"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 177,
+      "env_seed": 800226
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "177",
+      "env_seed": "800226"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 699,
+      "env_seed": 800227
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "699",
+      "env_seed": "800227"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 358,
+      "env_seed": 800228
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "358",
+      "env_seed": "800228"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 72,
+      "env_seed": 800229
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "72",
+      "env_seed": "800229"
+     }
+    }
+   ],
+   "wall_s": 19.5,
+   "mean_steps": 401.7
+  },
+  {
+   "arm": "Frozen SNNv2@DR",
+   "net": 0,
+   "seed": 8000,
+   "shift": "steer_bias",
+   "severity": 0.7,
+   "onset_s": 3.0,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/P4_dr_ceiling/new/p4_steer_bias/episodes_p4_steer_bias.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 582,
+      "env_seed": 800000
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "582",
+      "env_seed": "800000"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 900,
+      "env_seed": 800001
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "900",
+      "env_seed": "800001"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 943,
+      "env_seed": 800002
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "943",
+      "env_seed": "800002"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 556,
+      "env_seed": 800003
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "556",
+      "env_seed": "800003"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 764,
+      "env_seed": 800004
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "764",
+      "env_seed": "800004"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 362,
+      "env_seed": 800005
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "362",
+      "env_seed": "800005"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 346,
+      "env_seed": 800006
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "346",
+      "env_seed": "800006"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 149,
+      "env_seed": 800007
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "149",
+      "env_seed": "800007"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 314,
+      "env_seed": 800008
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "314",
+      "env_seed": "800008"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 102,
+      "env_seed": 800009
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "102",
+      "env_seed": "800009"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1156,
+      "env_seed": 800010
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1156",
+      "env_seed": "800010"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 546,
+      "env_seed": 800011
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "546",
+      "env_seed": "800011"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 458,
+      "env_seed": 800012
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "458",
+      "env_seed": "800012"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 128,
+      "env_seed": 800013
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "128",
+      "env_seed": "800013"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 375,
+      "env_seed": 800014
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "375",
+      "env_seed": "800014"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 545,
+      "env_seed": 800015
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "545",
+      "env_seed": "800015"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 582,
+      "env_seed": 800016
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "582",
+      "env_seed": "800016"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 408,
+      "env_seed": 800017
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "408",
+      "env_seed": "800017"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 322,
+      "env_seed": 800018
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "322",
+      "env_seed": "800018"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1299,
+      "env_seed": 800019
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1299",
+      "env_seed": "800019"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 186,
+      "env_seed": 800020
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "186",
+      "env_seed": "800020"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 264,
+      "env_seed": 800021
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "264",
+      "env_seed": "800021"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 464,
+      "env_seed": 800022
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "464",
+      "env_seed": "800022"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 378,
+      "env_seed": 800023
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "378",
+      "env_seed": "800023"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 592,
+      "env_seed": 800024
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "592",
+      "env_seed": "800024"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 182,
+      "env_seed": 800025
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "182",
+      "env_seed": "800025"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 765,
+      "env_seed": 800026
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "765",
+      "env_seed": "800026"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 408,
+      "env_seed": 800027
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "408",
+      "env_seed": "800027"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 576,
+      "env_seed": 800028
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "576",
+      "env_seed": "800028"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 436,
+      "env_seed": 800029
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "436",
+      "env_seed": "800029"
+     }
+    }
+   ],
+   "wall_s": 19.9,
+   "mean_steps": 502.93333333333334
+  },
+  {
+   "arm": "ThreshIntegral SNNv2",
+   "net": 0,
+   "seed": 4200,
+   "shift": "steer_bias",
+   "severity": 0.7,
+   "onset_s": 3.0,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/S5_integral_threshold/runs/ev_steer_bias/episodes_ev_steer_bias.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 726,
+      "env_seed": 420000
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "726",
+      "env_seed": "420000"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 460,
+      "env_seed": 420001
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "460",
+      "env_seed": "420001"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 145,
+      "env_seed": 420002
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "145",
+      "env_seed": "420002"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 364,
+      "env_seed": 420003
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "364",
+      "env_seed": "420003"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 137,
+      "env_seed": 420004
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "137",
+      "env_seed": "420004"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 331,
+      "env_seed": 420005
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "331",
+      "env_seed": "420005"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 313,
+      "env_seed": 420006
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "313",
+      "env_seed": "420006"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 496,
+      "env_seed": 420007
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "496",
+      "env_seed": "420007"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1191,
+      "env_seed": 420008
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1191",
+      "env_seed": "420008"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 32,
+      "env_seed": 420009
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "32",
+      "env_seed": "420009"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 548,
+      "env_seed": 420010
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "548",
+      "env_seed": "420010"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 399,
+      "env_seed": 420011
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "399",
+      "env_seed": "420011"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 517,
+      "env_seed": 420012
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "517",
+      "env_seed": "420012"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 226,
+      "env_seed": 420013
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "226",
+      "env_seed": "420013"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 457,
+      "env_seed": 420014
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "457",
+      "env_seed": "420014"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 680,
+      "env_seed": 420015
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "680",
+      "env_seed": "420015"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 892,
+      "env_seed": 420016
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "892",
+      "env_seed": "420016"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 523,
+      "env_seed": 420017
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "523",
+      "env_seed": "420017"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 975,
+      "env_seed": 420018
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "975",
+      "env_seed": "420018"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 561,
+      "env_seed": 420019
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "561",
+      "env_seed": "420019"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 688,
+      "env_seed": 420020
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "688",
+      "env_seed": "420020"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 536,
+      "env_seed": 420021
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "536",
+      "env_seed": "420021"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 984,
+      "env_seed": 420022
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "984",
+      "env_seed": "420022"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 603,
+      "env_seed": 420023
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "603",
+      "env_seed": "420023"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 392,
+      "env_seed": 420024
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "392",
+      "env_seed": "420024"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 294,
+      "env_seed": 420025
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "294",
+      "env_seed": "420025"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 496,
+      "env_seed": 420026
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "496",
+      "env_seed": "420026"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 118,
+      "env_seed": 420027
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "118",
+      "env_seed": "420027"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 479,
+      "env_seed": 420028
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "479",
+      "env_seed": "420028"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 316,
+      "env_seed": 420029
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "316",
+      "env_seed": "420029"
+     }
+    }
+   ],
+   "wall_s": 22.0,
+   "mean_steps": 495.96666666666664
+  },
+  {
+   "arm": "Frozen SNNv2+escape",
+   "net": 0,
+   "seed": 8000,
+   "shift": "steer_bias",
+   "severity": 0.7,
+   "onset_s": 3.0,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/BL_deadlock_baselines/eval/steer_bias/episodes_steer_bias.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 585,
+      "env_seed": 800000
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "585",
+      "env_seed": "800000"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 258,
+      "env_seed": 800001
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "258",
+      "env_seed": "800001"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 912,
+      "env_seed": 800002
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "912",
+      "env_seed": "800002"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 185,
+      "env_seed": 800003
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "185",
+      "env_seed": "800003"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 840,
+      "env_seed": 800004
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "840",
+      "env_seed": "800004"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 452,
+      "env_seed": 800005
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "452",
+      "env_seed": "800005"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 336,
+      "env_seed": 800006
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "336",
+      "env_seed": "800006"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 210,
+      "env_seed": 800007
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "210",
+      "env_seed": "800007"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 327,
+      "env_seed": 800008
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "327",
+      "env_seed": "800008"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 126,
+      "env_seed": 800009
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "126",
+      "env_seed": "800009"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 749,
+      "env_seed": 800010
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "749",
+      "env_seed": "800010"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 620,
+      "env_seed": 800011
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "620",
+      "env_seed": "800011"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 423,
+      "env_seed": 800012
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "423",
+      "env_seed": "800012"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 111,
+      "env_seed": 800013
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "111",
+      "env_seed": "800013"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 370,
+      "env_seed": 800014
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "370",
+      "env_seed": "800014"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 290,
+      "env_seed": 800015
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "290",
+      "env_seed": "800015"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 578,
+      "env_seed": 800016
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "578",
+      "env_seed": "800016"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 590,
+      "env_seed": 800017
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "590",
+      "env_seed": "800017"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 330,
+      "env_seed": 800018
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "330",
+      "env_seed": "800018"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 660,
+      "env_seed": 800019
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "660",
+      "env_seed": "800019"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 206,
+      "env_seed": 800020
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "206",
+      "env_seed": "800020"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 274,
+      "env_seed": 800021
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "274",
+      "env_seed": "800021"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 448,
+      "env_seed": 800022
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "448",
+      "env_seed": "800022"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 394,
+      "env_seed": 800023
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "394",
+      "env_seed": "800023"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 584,
+      "env_seed": 800024
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "584",
+      "env_seed": "800024"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 143,
+      "env_seed": 800025
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "143",
+      "env_seed": "800025"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 705,
+      "env_seed": 800026
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "705",
+      "env_seed": "800026"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 416,
+      "env_seed": 800027
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "416",
+      "env_seed": "800027"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 708,
+      "env_seed": 800028
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "708",
+      "env_seed": "800028"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 673,
+      "env_seed": 800029
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "673",
+      "env_seed": "800029"
+     }
+    }
+   ],
+   "wall_s": 18.2,
+   "mean_steps": 450.1
+  },
+  {
+   "arm": "Frozen SNN",
+   "net": 0,
+   "seed": 7000,
+   "shift": "sensor",
+   "severity": 0.2,
+   "onset_s": 0.5,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 701,
+      "env_seed": 700000
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "701"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 73,
+      "env_seed": 700001
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "73"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 283,
+      "env_seed": 700002
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "283"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 829,
+      "env_seed": 700003
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "829"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 689,
+      "env_seed": 700004
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "689"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 144,
+      "env_seed": 700005
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "144"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 316,
+      "env_seed": 700006
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "316"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700007
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 205,
+      "env_seed": 700008
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "205"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700009
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 262,
+      "env_seed": 700010
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "262"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 101,
+      "env_seed": 700011
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "101"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 407,
+      "env_seed": 700012
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "407"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 88,
+      "env_seed": 700013
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "88"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 38,
+      "env_seed": 700014
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "38"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 731,
+      "env_seed": 700015
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "731"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 284,
+      "env_seed": 700016
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "284"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700017
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700018
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 114,
+      "env_seed": 700019
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "114"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 1187,
+      "env_seed": 700020
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "1187"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 279,
+      "env_seed": 700021
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "279"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700022
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700023
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 1335,
+      "env_seed": 700024
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "1335"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 422,
+      "env_seed": 700025
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "422"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 231,
+      "env_seed": 700026
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "231"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1108,
+      "env_seed": 700027
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1108"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 656,
+      "env_seed": 700028
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "656"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700029
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    }
+   ],
+   "wall_s": 63.6,
+   "mean_steps": 699.6666666666666
+  },
+  {
+   "arm": "e-prop SNN",
+   "net": 0,
+   "seed": 7000,
+   "shift": "sensor",
+   "severity": 0.2,
+   "onset_s": 0.5,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700000
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 80,
+      "env_seed": 700001
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "80"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 1248,
+      "env_seed": 700002
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "1248"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 503,
+      "env_seed": 700003
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "503"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 266,
+      "env_seed": 700004
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "266"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 846,
+      "env_seed": 700005
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "846"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 822,
+      "env_seed": 700006
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "822"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 726,
+      "env_seed": 700007
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "726"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 174,
+      "env_seed": 700008
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "174"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 1116,
+      "env_seed": 700009
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "1116"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 440,
+      "env_seed": 700010
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "440"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 824,
+      "env_seed": 700011
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "824"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 320,
+      "env_seed": 700012
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "320"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 100,
+      "env_seed": 700013
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "100"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 37,
+      "env_seed": 700014
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "37"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 376,
+      "env_seed": 700015
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "376"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 143,
+      "env_seed": 700016
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "143"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700017
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 687,
+      "env_seed": 700018
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "687"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 116,
+      "env_seed": 700019
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "116"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 182,
+      "env_seed": 700020
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "182"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 282,
+      "env_seed": 700021
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "282"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 1217,
+      "env_seed": 700022
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "1217"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 654,
+      "env_seed": 700023
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "654"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 664,
+      "env_seed": 700024
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "664"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 277,
+      "env_seed": 700025
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "277"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 285,
+      "env_seed": 700026
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "285"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 302,
+      "env_seed": 700027
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "302"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 141,
+      "env_seed": 700028
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "141"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 381,
+      "env_seed": 700029
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "381"
+     }
+    }
+   ],
+   "wall_s": 113.2,
+   "mean_steps": 540.3666666666667
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "written": "2026-12-03T22:27:31+0200",
+ "prereg_sha256": "c5b478af01998830290405a517b1b21d82d1837381d2b0acba3f904d1c20db09",
+ "rule": "Per family, S(c) = Frozen success over all 720 screening episodes of candidate c. Band = [20, 60] % (R4 rule). (1) If >= 1 candidate has S in band: choose the in-band candidate with |S - 40| smallest; ties -> the milder. (2) If all candidates have S > 60: run round 2 for that family with candidates {\"fast_movers\": [4.0, 5.0], \"pursuer\": [0.6, 0.8], \"crowd\": [12, 15]} on unit seeds 52100-52107 (env 5,210,000-5,210,729) and apply (1) to round 2; if still none in band choose the most severe round-2 candidate and flag 'ceiling-side'. (3) If all have S < 20: choose the mildest and flag 'floor-side'. (4) If candidates straddle the band without one inside (some > 60, some < 20): choose the one with the smaller distance to the band, flag 'no in-band candidate'. Applied by scripts/e4_choose.py -> choice.json + choice.sha256 before any evaluation episode.",
+ "chosen": {
+  "fast_movers": {
+   "severity": 5.0,
+   "frozen_screen_success": 46.11,
+   "flag": "in band (round 2)"
+  },
+  "pursuer": {
+   "severity": 0.45,
+   "frozen_screen_success": 55.83,
+   "flag": "in band"
+  },
+  "crowd": {
+   "severity": 9.0,
+   "frozen_screen_success": 57.92,
+   "flag": "in band"
+  }
+ },
+ "screening_table_round1": {
+  "crowd=3": {
+   "n_eps": 720,
+   "success": 72.92,
+   "moving_coll": 25.42,
+   "static_coll": 1.25,
+   "timeout": 0.0,
+   "fall": 0.42,
+   "moving_per_100s_exposed": 2.948
+  },
+  "crowd=6": {
+   "n_eps": 720,
+   "success": 61.67,
+   "moving_coll": 34.86,
+   "static_coll": 3.06,
+   "timeout": 0.0,
+   "fall": 0.42,
+   "moving_per_100s_exposed": 4.332
+  },
+  "crowd=9": {
+   "n_eps": 720,
+   "success": 57.92,
+   "moving_coll": 38.06,
+   "static_coll": 3.19,
+   "timeout": 0.0,
+   "fall": 0.83,
+   "moving_per_100s_exposed": 4.856
+  },
+  "fast_movers=1.5": {
+   "n_eps": 720,
+   "success": 77.5,
+   "moving_coll": 20.69,
+   "static_coll": 1.11,
+   "timeout": 0.0,
+   "fall": 0.69,
+   "moving_per_100s_exposed": 2.431
+  },
+  "fast_movers=2": {
+   "n_eps": 720,
+   "success": 72.92,
+   "moving_coll": 25.56,
+   "static_coll": 0.83,
+   "timeout": 0.0,
+   "fall": 0.69,
+   "moving_per_100s_exposed": 3.115
+  },
+  "fast_movers=3": {
+   "n_eps": 720,
+   "success": 63.61,
+   "moving_coll": 35.14,
+   "static_coll": 1.11,
+   "timeout": 0.0,
+   "fall": 0.14,
+   "moving_per_100s_exposed": 4.684
+  },
+  "none=0": {
+   "n_eps": 720,
+   "success": 80.14,
+   "moving_coll": 18.06,
+   "static_coll": 1.11,
+   "timeout": 0.0,
+   "fall": 0.69,
+   "moving_per_100s_exposed": 2.012
+  },
+  "pursuer=0.2": {
+   "n_eps": 720,
+   "success": 76.11,
+   "moving_coll": 21.39,
+   "static_coll": 1.67,
+   "timeout": 0.0,
+   "fall": 0.83,
+   "moving_per_100s_exposed": 2.483
+  },
+  "pursuer=0.3": {
+   "n_eps": 720,
+   "success": 68.47,
+   "moving_coll": 29.44,
+   "static_coll": 1.53,
+   "timeout": 0.0,
+   "fall": 0.56,
+   "moving_per_100s_exposed": 3.59
+  },
+  "pursuer=0.45": {
+   "n_eps": 720,
+   "success": 55.83,
+   "moving_coll": 43.06,
+   "static_coll": 0.83,
+   "timeout": 0.0,
+   "fall": 0.28,
+   "moving_per_100s_exposed": 5.851
+  }
+ },
+ "screening_table_round2": {
+  "crowd=12": {
+   "n_eps": 720,
+   "success": 52.36,
+   "moving_coll": 44.17,
+   "static_coll": 3.19,
+   "timeout": 0.0,
+   "fall": 0.28,
+   "moving_per_100s_exposed": 5.748
+  },
+  "crowd=15": {
+   "n_eps": 720,
+   "success": 43.89,
+   "moving_coll": 51.53,
+   "static_coll": 4.17,
+   "timeout": 0.0,
+   "fall": 0.42,
+   "moving_per_100s_exposed": 7.133
+  },
+  "fast_movers=4": {
+   "n_eps": 720,
+   "success": 50.0,
+   "moving_coll": 48.89,
+   "static_coll": 0.69,
+   "timeout": 0.0,
+   "fall": 0.42,
+   "moving_per_100s_exposed": 7.257
+  },
+  "fast_movers=5": {
+   "n_eps": 720,
+   "success": 46.11,
+   "moving_coll": 53.47,
+   "static_coll": 0.42,
+   "timeout": 0.0,
+   "fall": 0.0,
+   "moving_per_100s_exposed": 8.405
+  },
+  "pursuer=0.6": {
+   "n_eps": 720,
+   "success": 35.69,
+   "moving_coll": 63.47,
+   "static_coll": 0.56,
+   "timeout": 0.0,
+   "fall": 0.28,
+   "moving_per_100s_exposed": 10.073
+  },
+  "pursuer=0.8": {
+   "n_eps": 720,
+   "success": 17.64,
+   "moving_coll": 81.53,
+   "static_coll": 0.69,
+   "timeout": 0.0,
+   "fall": 0.14,
+   "moving_per_100s_exposed": 16.381
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "fast_movers_B_net0_seed53000_ep1": {
+  "shift": "fast_movers",
+  "severity": 5.0,
+  "rule": "B",
+  "net": 0,
+  "seed": 53000,
+  "ep": 1,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "ThreshAdapt SNNv2": "moving",
+   "ThreshAdapt gated SNNv2": "moving",
+   "ThreshIntegral SNNv2": "moving",
+   "Frozen SNNv2+escape": "moving",
+   "Frozen SNNv2@DR": "moving"
+  }
+ },
+ "fast_movers_A_net0_seed53000_ep13": {
+  "shift": "fast_movers",
+  "severity": 5.0,
+  "rule": "A",
+  "net": 0,
+  "seed": 53000,
+  "ep": 13,
+  "outcomes": {
+   "Frozen SNNv2": "success",
+   "ThreshAdapt SNNv2": "moving",
+   "ThreshAdapt gated SNNv2": "success",
+   "ThreshIntegral SNNv2": "success",
+   "Frozen SNNv2+escape": "success",
+   "Frozen SNNv2@DR": "success"
+  }
+ },
+ "pursuer_A_net0_seed53000_ep2": {
+  "shift": "pursuer",
+  "severity": 0.45,
+  "rule": "A",
+  "net": 0,
+  "seed": 53000,
+  "ep": 2,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "ThreshAdapt SNNv2": "moving",
+   "ThreshAdapt gated SNNv2": "moving",
+   "ThreshIntegral SNNv2": "success",
+   "Frozen SNNv2+escape": "moving",
+   "Frozen SNNv2@DR": "success"
+  }
+ },
+ "pursuer_B_net0_seed53000_ep7": {
+  "shift": "pursuer",
+  "severity": 0.45,
+  "rule": "B",
+  "net": 0,
+  "seed": 53000,
+  "ep": 7,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "ThreshAdapt SNNv2": "moving",
+   "ThreshAdapt gated SNNv2": "moving",
+   "ThreshIntegral SNNv2": "moving",
+   "Frozen SNNv2+escape": "moving",
+   "Frozen SNNv2@DR": "moving"
+  }
+ },
+ "crowd_B_net0_seed53000_ep0": {
+  "shift": "crowd",
+  "severity": 9.0,
+  "rule": "B",
+  "net": 0,
+  "seed": 53000,
+  "ep": 0,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "ThreshAdapt SNNv2": "moving",
+   "ThreshAdapt gated SNNv2": "moving",
+   "ThreshIntegral SNNv2": "moving",
+   "Frozen SNNv2+escape": "moving",
+   "Frozen SNNv2@DR": "moving"
+  }
+ },
+ "crowd_A_net0_seed53000_ep7": {
+  "shift": "crowd",
+  "severity": 9.0,
+  "rule": "A",
+  "net": 0,
+  "seed": 53000,
+  "ep": 7,
+  "outcomes": {
+   "Frozen SNNv2": "success",
+   "ThreshAdapt SNNv2": "static",
+   "ThreshAdapt gated SNNv2": "success",
+   "ThreshIntegral SNNv2": "success",
+   "Frozen SNNv2+escape": "success",
+   "Frozen SNNv2@DR": "moving"
+  }
+ }
+}

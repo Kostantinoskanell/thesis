@@ -228,3 +228,12 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
   These match the agent's report. My unit-level CIs are narrower than the agent's hierarchical ones; the hierarchical ones are kept.
 * **GIF viewed** (turn left in place). Frozen collapses at 3.8 s and R-STDP at 6 s. DR keeps looping upright for 20 s; rm wanders and falls at 18.4 s.
 * **Reading.** For actuator faults on the walker: DR, not online plasticity. D31 amended, ROADMAP row added.
+
+### 2026-12-04 03:55 — E4 verified + committed
+* **Locks and timing.** Prereg `c5b478af…` (21:59:07); screening started 5 s later. choice `43c38c05…` (22:27:31); evaluation started at 22:28:02.
+* **Recomputed from raw CSVs (all 4 conditions × 8 arms).** Success deltas and moving-collision rates match the agent's report.
+* **Bit-identity.** 11 tests pass, including a check that the defaults reproduce the pre-E4 golden digests. The env and p2_shifts diffs are additions only. The weight logs are git-ignored.
+* **GIF viewed** (pursuer B). The red pursuer heads straight for the robot, and all 6 arms are hit at 8.7–9.4 s on near-identical paths.
+* **Reading.** World shifts are a negative-control class: plasticity does nothing. The moving-collision floor is an input-representation problem.
+* **Follow-up in R7/M12:** a velocity/looming input channel.
+* **Note.** go2_nav_env.py and p2_shifts.py hashes changed. The L-C/L-C2 preregistrations record the old hashes (not checked at runtime); originals are in E4 `code_before/`.

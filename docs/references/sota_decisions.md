@@ -1487,6 +1487,14 @@ thing" must have an entry saying why and when to revisit._
   required before calling it adaptation (W2 baseline track). The 5 sliding-door layouts are inert for every arm
   and inflate noise in the E1 ceiling fraction. cmd_latency verdict unaffected by this caveat.
 * **BL amendment 2026-12-03 (W2, `archive/BL_deadlock_baselines/`, pre-registered sha `d295e9cc…`; lead recomputed the E1 contrasts from the raw CSVs and checked 19,800/19,800 bit-identical reference rows).** Frozen net + a 2 s-stall → 1 s random-turn escape reflex: E1 **+11.5 [+6.2, +17.6]**, i.e. 62 % [34, 109] of ThreshAdapt's +18.6. ThreshAdapt − escape **+7.1 [−1.0, +15.4]**: inconclusive (neither superior nor TOST-equivalent; MDE80 ≈ 12). ThreshAdapt + escape − escape **+14.3 [+7.7, +21.3]** (Holm p 3e-4), the only E1 arm with a positive learning slope. **Restate E1 as 'part deadlock escape, part within-unit adaptation'.** Secondary: on cmd_latency, ε = 0.1 random actions give +3.1 and are TOST-equivalent to ThreshAdapt (+0.5 [−1.0, +2.1]), so the cmd_latency 'adapts' verdict needs a noise control before it is called adaptation.
+* **E4 amendment 2026-12-04 (W2, `archive/E4_world_shifts/`, pre-registered sha `c5b478af…`, choice `43c38c05…`, 100,800 episodes; lead recomputed all success / moving-collision rates from the raw CSVs and viewed GIFs).** **On world shifts no plasticity mechanism helps.**
+  * Shifts: fast movers ×5, pursuer 0.45 m/s, crowd +9.
+  * 10 of 12 plastic cells are TOST-equivalent to Frozen (|Δ| ≤ 1.7). Old-net e-prop hurts on crowd (−5.9). DR-frozen is not better (crowd −3.2). The escape reflex is inert (no deadlocks).
+  * H1′'s third clause is supported, with MDE80 1.9–2.9 pts on SNN v2.
+  * **Problem B measured directly:** Frozen moving-collision rate rises from 15.5 % to 55.9 / 43.2 / 37.3 %. 76–87 % are side hits, and in 80–94 % the mover hit a robot that was not moving towards it. No SNN v2 arm changes the rate (TOST ±5). Old-net e-prop trades moving collisions for static ones.
+  * **The lever is the navigator's input** (an obstacle-velocity / looming channel, M12) or mover dynamics, not online plasticity.
+  * Caveats: ×5 was escalated mechanically because ×1.5 and ×2 barely hurt. Avoidability of these collisions was not tested. The old nets have only 60 units.
+  * Exploratory: D34 has a small negative sign on all three world shifts (−0.6 to −1.7, n.s. after Holm).
 ## D33. L-C execution fix and reading of the full-stack result (decided autonomously 2026-12-03 in W2; revisit)
 * **Context.** The pre-registered L-C runner (`scripts/lc_run.py`, hash-locked) leaked ~18 MB per episode
   (closure reference cycle `bot → bot.step → bot` keeps each MuJoCo model alive until the cyclic GC runs);

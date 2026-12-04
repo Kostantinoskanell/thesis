@@ -116,6 +116,22 @@ class Go2NavConfig:
     # movers). The random static/dynamic obstacles are not placed. Per-episode variation
     # (start jitter, mover phase) comes from the reset seed.
     layout_id: int = -1
+    # E4 world shifts (archive/E4_world_shifts/README.md). Every default is a no-op: with the defaults
+    # the env is bit-identical to the pre-E4 version (archive/E4_world_shifts/bitcheck/, tests/
+    # test_world_shifts.py). All start at shift_time_s; random maps only (layout_id < 0).
+    #   "fast_movers": every active moving obstacle's velocity is multiplied by `mover_speed_scale`
+    #   "pursuer"    : one extra moving obstacle is injected >= `pursuer_spawn_min_m` from the robot
+    #                  (and >= 1 m from the goal) and every walker tick heads straight at the robot's
+    #                  current position at `pursuer_speed_m_s` (pure pursuit; passes through static
+    #                  obstacles like every mover; coloured red)
+    #   "crowd"      : `crowd_extra_movers` extra moving obstacles (speed ~ dynamic_speed_range, random
+    #                  heading, bounce at the arena margin) injected >= `world_spawn_min_m` from the
+    #                  robot and >= 1 m from the goal
+    mover_speed_scale: float = 1.0
+    pursuer_speed_m_s: float = 0.0
+    pursuer_spawn_min_m: float = 3.0
+    crowd_extra_movers: int = 0
+    world_spawn_min_m: float = 2.0
 
 
 # Discrete action -> velocity command [vx, vy, omega] for the RL walker.
@@ -198,6 +214,8 @@ class Go2NavEnv:
         # Pre-allocate both the base and the shift obstacle sets.
         self._n_s_max = 2 * self.cfg.n_static_obstacles
         self._n_d_max = 2 * self.cfg.n_dynamic_obstacles
+        if self.cfg.shift_type == "crowd":   # E4: extra parked mover slots beyond the n_dyn spare ones
+            self._n_d_max += max(0, int(self.cfg.crowd_extra_movers) - self.cfg.n_dynamic_obstacles)
         # R4 E1: fixed trap layout (wall discs are extra mocap bodies, only added then)
         self._layout, self._wall_xy, self._wall_r = None, np.zeros((0, 2)), 0.2
         if self.cfg.layout_id >= 0:
@@ -288,6 +306,9 @@ class Go2NavEnv:
             self.model.body_mass[self._trunk] = self._trunk_mass0
             self._body_shifted = False
         self._act_hist, self._lidar_buf, self._lidar_k = [], [], 0
+        if getattr(self, "_pursuer_geom", None) is not None:   # E4: undo the pursuer's red colour
+            self.model.geom_rgba[self._pursuer_geom[0]] = [0.9, 0.5, 0.1, 1.0]
+            self._pursuer_geom = None
         # Park everything.
         for i in range(self._n_s_max):
             self.data.mocap_pos[self._mocap[f"s{i}"]] = [_PARK_X + 2 * i, 0, OBST_HALF_H + 0.01]
@@ -497,6 +518,8 @@ class Go2NavEnv:
             self._inject_body()
         elif t in ("cmd_latency", "steer_bias", "lidar_yaw", "range_noise", "lidar_stale", "scan_rate"):
             pass  # R4: gated by self._shifted in step / _observation / _raycast_lidar
+        elif t in ("fast_movers", "pursuer", "crowd"):
+            self._inject_world()
         else:
             raise ValueError(f"unknown shift_type {t!r}")
 
@@ -511,6 +534,37 @@ class Go2NavEnv:
         self._occupied.append((self.goal.copy(), 1.0))
         self._place_static(self.cfg.n_static_obstacles)
         self._place_dynamic(self.cfg.n_dynamic_obstacles)
+
+    def _world_occupied(self, robot_clear_m: float):
+        """E4 spawn exclusion: active obstacles, the robot (centre distance >= robot_clear_m) and the goal
+        (>= 1 m, as _inject_obstacles). _sample_free_point needs d > radius + orad + 0.35."""
+        occ = [(self.data.mocap_pos[self._mocap[n]][:2].copy(), OBST_RADIUS) for n in self._active_s] \
+            + [(self.data.mocap_pos[self._mocap[d["name"]]][:2].copy(), OBST_RADIUS) for d in self._active_d]
+        pos, _ = self._robot_pose()
+        occ.append((pos.copy(), max(0.0, robot_clear_m - OBST_RADIUS - 0.35)))
+        occ.append((self.goal.copy(), 1.0))
+        return occ
+
+    def _inject_world(self):
+        """E4 world shifts (random maps only): faster movers / a pursuer / a denser crowd."""
+        if self._layout is not None:
+            raise ValueError("E4 world shifts are defined for random maps only (layout_id < 0)")
+        t = self.cfg.shift_type
+        if t == "fast_movers":
+            for d in self._active_d:
+                d["vel"] = d["vel"] * float(self.cfg.mover_speed_scale)
+        elif t == "crowd":
+            self._occupied = self._world_occupied(self.cfg.world_spawn_min_m)
+            self._place_dynamic(int(self.cfg.crowd_extra_movers))
+        elif t == "pursuer":
+            self._occupied = self._world_occupied(self.cfg.pursuer_spawn_min_m)
+            name = f"d{self._next_d}"; self._next_d += 1
+            xy = self._sample_free_point(OBST_RADIUS)
+            self.data.mocap_pos[self._mocap[name]] = [xy[0], xy[1], OBST_HALF_H + 0.01]
+            gid = self.model.geom(f"obst_{name}_g").id
+            self.model.geom_rgba[gid] = [0.85, 0.1, 0.1, 1.0]      # visual only (red)
+            self._pursuer_geom = (gid, name)
+            self._active_d.append({"name": name, "vel": np.zeros(2), "pursue": float(self.cfg.pursuer_speed_m_s)})
 
     def _inject_sensor(self):
         """Fail a contiguous block of LiDAR beams (they read max range = 'nothing
@@ -568,6 +622,15 @@ class Go2NavEnv:
         for d in self._active_d:
             mid = self._mocap[d["name"]]
             p = self.data.mocap_pos[mid]
+            if "pursue" in d:
+                # E4 pursuer: head straight at the robot's current position (pure pursuit)
+                rp, _ = self._robot_pose()
+                v = rp - p[:2]
+                n = float(np.linalg.norm(v))
+                d["vel"] = (d["pursue"] / n) * v if n > 1e-9 else np.zeros(2)
+                self.data.mocap_pos[mid] = [p[0] + d["vel"][0] * dt,
+                                            p[1] + d["vel"][1] * dt, p[2]]
+                continue
             if "seg" in d:
                 # R4 E1 periodic mover: back and forth between the segment end points
                 p0, p1 = d["seg"]

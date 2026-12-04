@@ -54,3 +54,5 @@ archive/E56_dose_onset/runs/*/weightlog/
 # D-A2 raw per-episode weight logs; summary committed as weightlog_summary_lastep.csv
 archive/DA2_accumulate_write/weightlog/
 archive/DA2_accumulate_write/replay_cache/
+# E4 per-episode weight logs (15 MB, regenerable with scripts/e4_runner.py)
+archive/E4_world_shifts/runs/*/weightlog/
