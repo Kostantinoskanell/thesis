@@ -17,6 +17,12 @@ Experiments (see archive/P3_adaptation/README.md):
   steer_bias / cmd_latency / lidar_yaw   3 nets x seeds 8000-8039, onset 3 s, R4_CHOSEN severity
   none         3 nets x seeds 8000-8019 (no-shift arm pair)
   mech_<exp>   mechanism controls of the winning arms on the units of <exp>
+  p4_<exp>     (P4, archive/P4_dr_ceiling; additive) the same units as <exp> in {e1, steer_bias,
+               cmd_latency, lidar_yaw, none} with the new arms: "Frozen SNNv2@DR" (DR-trained nets
+               assets/snn_v2_dr/), "Frozen SNNv2@ceil" (per-shift fine-tuned ceiling nets
+               assets/snn_v2_ceil/ceil_<shift>_seed<n>.pt; E1 -> ceil_trap) and, exploratory,
+               "ThreshAdapt SNNv2@DR" (eta_choice.json ThreshAdapt parameters on the DR nets).
+               Select arms with --arms. Output: --out DIR [--per-exp-dir] (default: P3 folder).
 Main arms take their parameters from archive/P3_adaptation/eta_choice.json (frozen before any
 main run; the runner refuses to start a main experiment without it).
 
@@ -83,6 +89,11 @@ P1_ARM = {"e-prop": "e-prop SNNv2@P1", "R-STDP": "R-STDP SNNv2@0.05",
 LOW_ANCHOR = 0.0005
 
 
+P4_DR_CKPT = "assets/snn_v2_dr/snn_v2_dr_seed{net}.pt"          # P4 DR-frozen nets
+P4_CEIL_CKPT = "assets/snn_v2_ceil/ceil_{shift}_seed{net}.pt"   # P4 ceiling nets
+P4_BASES = ("e1", "steer_bias", "cmd_latency", "lidar_yaw", "none")
+
+
 def spec_of(shift, severity, onset=ONSET_S, params=None):
     return {"shift": shift, "severity": float(severity), "onset_s": float(onset),
             "params": params or {}, "layout": "random", "layout_id": None, "layout_map": None}
@@ -147,6 +158,19 @@ def experiment(name: str) -> dict:
             raise SystemExit("set 'none_arm' (best plastic arm) in followup.json first")
         arms = {k: v for k, v in main_arms(ch).items() if k in ("Frozen SNNv2", best)}
         return {"units": [(n, s, spec_of("none", 0.0)) for s in NONE_SEEDS for n in NETS], "arms": arms}
+    if name.startswith("p4_") and name[3:] in P4_BASES:
+        base = name[3:]
+        if base == "none":
+            units = [(n, s, spec_of("none", 0.0)) for s in NONE_SEEDS for n in NETS]
+        else:
+            units = experiment(base)["units"]
+        ta = dict(ch["chosen_params"]["ThreshAdapt"])
+        arms = {"Frozen SNNv2@DR": {"_ckpt": P4_DR_CKPT},
+                "ThreshAdapt SNNv2@DR": {**ta, "_ckpt": P4_DR_CKPT}}
+        if base != "none":
+            sh = "trap" if base == "e1" else base
+            arms["Frozen SNNv2@ceil"] = {"_ckpt": P4_CEIL_CKPT.replace("{shift}", sh)}
+        return {"units": units, "arms": arms}
     if name.startswith("mech_"):
         base = name[5:]
         ex = experiment(base)
@@ -168,7 +192,13 @@ def experiment(name: str) -> dict:
 
 def _task(exp, name, net, seed, spec, n_eps, params, wlog_dir):
     t0 = time.time()
-    rows = run_task(name, net, seed, spec, n_eps, params, True, wlog_dir)
+    params = dict(params)
+    ck = params.pop("_ckpt", None)          # P4: per-arm checkpoint template (None = SNN v2)
+    if ck is not None:
+        ck = ROOT / ck.format(net=net)
+        if not ck.exists():
+            raise FileNotFoundError(ck)
+    rows = run_task(name, net, seed, spec, n_eps, params, True, wlog_dir, ckpt_path=ck)
     return exp, name, net, seed, rows, time.time() - t0
 
 
@@ -189,20 +219,46 @@ def main():
     ap.add_argument("--workers", type=int, default=14)
     ap.add_argument("--eps", type=int, default=EPS)
     ap.add_argument("--dry", action="store_true")
+    # P4 additions (defaults = P3 behaviour)
+    ap.add_argument("--out", default="", help="output folder (default archive/P3_adaptation)")
+    ap.add_argument("--per-exp-dir", action="store_true",
+                    help="write each experiment into <out>/<exp>/ (own CSV, run json, weightlog)")
+    ap.add_argument("--arms", default="", help="comma-separated subset of the experiment's arms")
     args = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
-    tasks, files = [], {}
+    out_base = Path(args.out) if args.out else OUT
+    if not out_base.is_absolute():
+        out_base = ROOT / out_base
+    if out_base.resolve() == OUT.resolve() and args.out:
+        raise SystemExit("--out must not be the P3 folder (inputs live there)")
+    want_arms = [a for a in args.arms.split(",") if a] if args.arms else None
+    import hashlib
+    import platform
+    import mujoco
+    env_meta = {"mujoco": mujoco.__version__, "python": platform.python_version(),
+                "platform": platform.platform(),
+                "eta_choice_sha256": hashlib.sha256(ETA_CHOICE.read_bytes()).hexdigest()
+                if ETA_CHOICE.exists() else None}
+    tasks, files, outdir = [], {}, {}
     for exp in args.exp.split(","):
         ex = experiment(exp)
-        csv_path = OUT / f"episodes_{exp}.csv"
+        if want_arms is not None:
+            bad = [a for a in want_arms if a not in ex["arms"]]
+            if bad:
+                raise SystemExit(f"{exp}: unknown arms {bad}; has {list(ex['arms'])}")
+            ex = {"units": ex["units"], "arms": {a: ex["arms"][a] for a in want_arms}}
+        od = out_base / exp if args.per_exp_dir else out_base
+        od.mkdir(parents=True, exist_ok=True)
+        outdir[exp] = od
+        csv_path = od / f"episodes_{exp}.csv"
         files[exp] = csv_path
         if not csv_path.exists():
             with open(csv_path, "w", newline="") as f:
                 csv.DictWriter(f, FIELDS).writeheader()
         done = done_tasks(csv_path, args.eps)
-        meta = {"experiment": exp, "eps": args.eps, "arms": ex["arms"],
+        meta = {"experiment": exp, "eps": args.eps, "arms": ex["arms"], "env": env_meta,
+                "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                 "units": [[n, s, sp["shift"], sp["severity"], sp["onset_s"]] for n, s, sp in ex["units"]]}
-        (OUT / f"run_{exp}.json").write_text(json.dumps(meta, indent=1))
+        (od / f"run_{exp}.json").write_text(json.dumps(meta, indent=1))
         todo = [(exp, a, n, s, sp) for n, s, sp in ex["units"] for a in ex["arms"]
                 if (a, n, s) not in done]
         print(f"{exp}: {len(ex['units'])} units x {len(ex['arms'])} arms, {len(done)} tasks done, "
@@ -212,7 +268,7 @@ def main():
         return
     t0 = time.time()
     with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as pool:
-        futs = [pool.submit(_task, exp, a, n, s, sp, args.eps, p, str(OUT / "weightlog" / exp))
+        futs = [pool.submit(_task, exp, a, n, s, sp, args.eps, p, str(outdir[exp] / "weightlog" / exp))
                 for (exp, a, n, s, sp), p in tasks]
         for i, f in enumerate(concurrent.futures.as_completed(futs)):
             exp, a, n, s, rows, dt = f.result()

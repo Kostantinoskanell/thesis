@@ -1,0 +1,20 @@
+unit,op,a,b,copies,dsp48e1,dsp48e2
+forward,I0 MAC W0 x xq (int8 x uint8),8,9,16,16,16
+forward,leak BQ x M (17 x 32),32,17,1,2,2
+forward,adaptation RQ x A (17 x 16),16,17,1,1,1
+forward,KA x A (18 x 16),18,16,1,1,1
+forward,"readout leak BQ x O (17 x 32), 4 outputs",32,17,1,2,2
+engine TA,(r - r*) x INV (22 x 17),22,17,1,1,1
+engine TA,D x TH0 (24 x 18),24,18,1,1,1
+engine e-prop,"W2 x Lout (8 x 32), 4 terms",32,8,4,8,8
+engine e-prop,acc x S2m (34 x 18),34,18,1,2,2
+engine e-prop,psi x L1 (17 x 24),24,17,1,1,1
+engine e-prop,x S1m (24 x 18),24,18,1,1,1
+engine e-prop,L0 MAC W1T x q (8 x q bits),20,8,16,16,16
+engine e-prop,"L0 x CQ, x e (2 products, 24 x 17)",24,17,2,2,2
+engine e-prop,"psi0 x (g - beta_a h), psi0 x g, (rho - psi0 beta_a) x h, psi0 x BAs",24,17,4,4,4
+engine e-prop,BQs x zbar (17 x 24),24,17,1,1,1
+engine e-prop,P x K0m (post0) / Lout x K2m (post2) (32 x 18),32,18,1,2,2
+engine e-prop,ebar x invT (24 x 17),24,17,1,1,1
+engine SR lanes,"post x pre (post0 x xq, post2 x ebar) (32 x 24)",32,24,16,32,32
+engine SR lanes,anchor (A<<G - t) x ANC (34 x 18),34,18,16,32,32

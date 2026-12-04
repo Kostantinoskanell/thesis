@@ -1,0 +1,32 @@
+[23:08:08] nominal s0 round 1 collect (seed 10801100, student data/l9_final/t2c_sp_s0.pt)
+[23:08:08] dr s0 round 1 collect (seed 10800100, student data/l9_final/t2c_sp_s0.pt)
+[23:09:08] dr s0 round 1 train -> assets/lb_dr/dr1_s0.pt
+[23:09:09] nominal s0 round 1 train -> assets/lb_dr/nominal1_s0.pt
+[23:11:57] dr s0 round 2 collect (seed 10800200, student assets/lb_dr/dr1_s0.pt)
+[23:12:57] dr s0 round 2 train -> assets/lb_dr/dr2_s0.pt
+[23:16:45] dr s0 done
+[23:16:46] nominal s0 round 1 collect (seed 10801100, student data/l9_final/t2c_sp_s0.pt)
+[23:16:46] nominal s0 round 1 train -> assets/lb_dr/nominal1_s0.pt
+[23:19:29] nominal s0 round 2 collect (seed 10801200, student assets/lb_dr/nominal1_s0.pt)
+[23:20:30] nominal s0 round 2 train -> assets/lb_dr/nominal2_s0.pt
+[23:24:18] nominal s0 done
+[23:24:18] dr s1 round 1 collect (seed 10800101, student data/l9_final/t2c_sp_s1.pt)
+[23:25:19] dr s1 round 1 train -> assets/lb_dr/dr1_s1.pt
+[23:28:02] dr s1 round 2 collect (seed 10800201, student assets/lb_dr/dr1_s1.pt)
+[23:29:03] dr s1 round 2 train -> assets/lb_dr/dr2_s1.pt
+[23:32:50] dr s1 done
+[23:32:50] nominal s1 round 1 collect (seed 10801101, student data/l9_final/t2c_sp_s1.pt)
+[23:34:00] nominal s1 round 1 train -> assets/lb_dr/nominal1_s1.pt
+[23:36:43] nominal s1 round 2 collect (seed 10801201, student assets/lb_dr/nominal1_s1.pt)
+[23:37:44] nominal s1 round 2 train -> assets/lb_dr/nominal2_s1.pt
+[23:41:32] nominal s1 done
+[23:41:32] dr s2 round 1 collect (seed 10800102, student data/l9_final/t2c_sp_s2.pt)
+[23:42:37] dr s2 round 1 train -> assets/lb_dr/dr1_s2.pt
+[23:45:21] dr s2 round 2 collect (seed 10800202, student assets/lb_dr/dr1_s2.pt)
+[23:46:26] dr s2 round 2 train -> assets/lb_dr/dr2_s2.pt
+[23:50:15] dr s2 done
+[23:50:15] nominal s2 round 1 collect (seed 10801102, student data/l9_final/t2c_sp_s2.pt)
+[23:51:15] nominal s2 round 1 train -> assets/lb_dr/nominal1_s2.pt
+[23:53:59] nominal s2 round 2 collect (seed 10801202, student assets/lb_dr/nominal1_s2.pt)
+[23:55:05] nominal s2 round 2 train -> assets/lb_dr/nominal2_s2.pt
+[23:58:54] nominal s2 done

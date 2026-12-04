@@ -1,0 +1,6 @@
+done ('e-prop SNN', 0, 7000)
+done ('e-prop dev L16 nl2 s2 d5 SNN', 0, 7000)
+done ('e-prop dev L16 nl2 s2 d5 acc12 SNN', 0, 7000)
+{'arm': 'e-prop dev L16 nl2 s2 d5 SNN', 'net': 0, 'seed': 7000, 'tier1_PC2': '30/30', 'P1_PC1': None}
+{'arm': 'e-prop SNN', 'net': 0, 'seed': 7000, 'tier1_PC2': '30/30', 'P1_PC1': '1/30'}
+{'arm': 'e-prop dev L16 nl2 s2 d5 acc12 SNN', 'net': 0, 'seed': 7000, 'tier1_PC2': None, 'P1_PC1': None}

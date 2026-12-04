@@ -1,0 +1,75 @@
+{
+ "arm": {
+  "args": {
+   "bc0": 1.0,
+   "bc1": 0.0,
+   "bc_scale": 50.0,
+   "ckpt_every": 250,
+   "clip": 0.2,
+   "envs": 256,
+   "epochs": 4,
+   "fall_penalty": 5.0,
+   "gamma": 0.99,
+   "horizon": 48,
+   "iters": 1000,
+   "lam_gae": 0.95,
+   "log_std0": -2.3,
+   "lr": 3e-05,
+   "minibatches": 4,
+   "power_w": 0.0
+  },
+  "init": "data/l9_final/t2c_sp_s{k}.pt",
+  "notes": [
+   "actor = distilled t2c_sp (PopSAN T2 carry, lambda 0.3 + enc 0.3 firing penalties kept in the loss); critic = asymmetric MLP on privileged state (L9 l9_ppo.py, unchanged)",
+   "BC to the teacher at visited states, coefficient decaying linearly 1 -> 0 over the run (L7/L9)",
+   "fall penalty: extra terminal reward -5 at a fall (the healthy-state value is ~2.2 at reward ~1.08/s x dt / (1 - 0.99)), on top of the Playground termination term",
+   "budget 1000 x 256 x 48 = 12.3 M samples (6.8x L9's exploratory 1.8 M)",
+   "hyper-parameters fixed a priori (L9's lr 3e-5 etc.); one 4-iteration smoke test only checked that the code runs (no performance-based choice)",
+   "evaluated checkpoint = FINAL iterate (no checkpoint selection); intermediate checkpoints are saved for diagnostics only"
+  ],
+  "out": "data/l9b_ppo/t2c_sp_s{k}_ppofp.pt",
+  "script": "scripts/l9b_ppo.py",
+  "seed_arg": "--seed k",
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "code_sha256": {
+  "scripts/l9_energy.py": "96c7e90ae27d9a5094a018ed3cee844c3f759b010d273d4351190486bbd3e97f",
+  "scripts/l9_ppo.py": "17abc5216c24f7c8ec80e324f2eb32750a56e0b76055bd1665bb5b6ee6f3414d",
+  "scripts/l9_stats.py": "4c5d00c53a34b45e2df3be42a8139455ab107edbd7d437e71246924121473e64",
+  "scripts/l9_variants.py": "5a3393cb04971dccb0df599987de2433dba57f15aa6e6aafde7fe0e21654e2d6",
+  "scripts/l9_walktest.py": "ea19a4476f195c6373497d82a40d8fbb03f0453982c37371a324f79dd6177707",
+  "scripts/l9b_ppo.py": "f3eb7f70d86bfeb4e2771342ff6ea6c9fccd383f1baf5c259f5829eea45972ad",
+  "scripts/l9b_walktest.py": "152e7bd3979e6c0dede36dc03176bb7d7f9b5d98d9249b9f443f7794c5bd79bd",
+  "src/nmc/locomotion/l9_protocol.py": "728b999676593874d2db5bd089823a9e8705b07a81b300151473a5e11e080fcc",
+  "src/nmc/locomotion/l9b_protocol.py": "d7a8a5b60083ed49bf1db0058edf32932e10eed7243548a859d9dec19cfcbdf6",
+  "src/nmc/locomotion/mujoco_walker.py": "d51009204b11c87b5245c3ce841a801dd96aa84ac91ea8c7a738c0a1502cb603",
+  "src/nmc/locomotion/np_popsan.py": "7411061c216de949c0c976433d489350accf6c54c811e2a56c22801137b09be7"
+ },
+ "comparator": "distilled t2c_sp_s{k} (same k), float, same episodes",
+ "criteria": {
+  "C1": "CoT reduction: Delta CoT (PPO - distilled, translational commands, both survived) 95 % CI upper < 0",
+  "C2": "falls non-inferior: Delta fall rate (PPO - distilled) 95 % CI upper <= +2.0 percentage points",
+  "C3": "tracking not worse: Delta planar velocity error 95 % CI upper <= +0.010 m/s",
+  "verdict": "SUCCESS iff C1 and C2 and C3 hold on the PRIMARY set (intersection-union test, no multiplicity correction needed); the secondary set is reported as replication (same three criteria, reported separately, not part of the verdict)"
+ },
+ "descriptive": [
+  "yaw-rate error, jitter, height, per-foot touchdown rate, H1 'walks' criterion (L9)",
+  "int8 energy (E1-v2, scripts/l9_energy.py) from closed-loop spike rates",
+  "CoT vs the teacher (TOST +-10 % of the teacher's CoT, as L9)",
+  "comparison with L9's exploratory PPO (no fall penalty, 300 x 128) -- descriptive only",
+  "video check: GIF of PPO s0 on held-out fwd 1.0 and back 0.5 episodes, frames inspected",
+  "per-seed values for every metric"
+ ],
+ "frozen_utc": "2026-11-28T02:19:37Z",
+ "held_out_status": "no PPO-fp checkpoint exists yet; no held-out episode of any L9b policy has been run",
+ "name": "L9b follow-up 1: pre-registered L7-style PPO fine-tune of t2c_sp with a fall penalty",
+ "sets": {
+  "primary": "L9 held-out set (140 episodes, seeds 9000-9159)",
+  "secondary": "heldout_b (fresh, 140 episodes, seeds 9200-9359; replication)"
+ },
+ "statistics": "unit = training seed x held-out episode; paired by seed and episode (and device instance where applicable, treated like L9 phase 2b: each (seed, instance) is one bootstrap 'seed'); hierarchical bootstrap 10,000 reps, 95 % percentile CI (scripts/l9_stats.py, unchanged); non-metric comparisons of planar error use episodes in which both sides survived (L9 convention)."
+}

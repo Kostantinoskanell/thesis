@@ -1,0 +1,110 @@
+{
+ "arms": {
+  "cPPO16": {
+   "args": {
+    "bc0": 1.0,
+    "bc1": 0.0,
+    "bc_scale": 50.0,
+    "ckpt_every": 250,
+    "clip": 0.2,
+    "dev_levels": 0,
+    "envs": 256,
+    "epochs": 4,
+    "fall_penalty": 5.0,
+    "gamma": 0.99,
+    "horizon": 48,
+    "iters": 1000,
+    "lam_gae": 0.95,
+    "log_std0": -2.3,
+    "lr": 3e-05,
+    "minibatches": 4,
+    "pg_mask_diverged": 0.001,
+    "power_w": 0.0
+   },
+   "init": "data/l9b_qat/t2c_sp_s{k}_dq16.pt",
+   "note": "control: identical PPO without device programming (isolates 'device in the loop' from 'more training')",
+   "out": "data/l9c_ppo/t2c_sp_s{k}_cppo16.pt",
+   "script": "scripts/l9c_ppo.py",
+   "seed_arg": "--seed k"
+  },
+  "dPPO16": {
+   "args": {
+    "bc0": 1.0,
+    "bc1": 0.0,
+    "bc_scale": 50.0,
+    "ckpt_every": 250,
+    "clip": 0.2,
+    "dev_c2c": 0.02,
+    "dev_d2d": 0.05,
+    "dev_levels": 16,
+    "envs": 256,
+    "epochs": 4,
+    "fall_penalty": 5.0,
+    "gamma": 0.99,
+    "horizon": 48,
+    "iters": 1000,
+    "lam_gae": 0.95,
+    "log_std0": -2.3,
+    "lr": 3e-05,
+    "minibatches": 4,
+    "pg_mask_diverged": 0.001,
+    "power_w": 0.0
+   },
+   "init": "data/l9b_qat/t2c_sp_s{k}_dq16.pt",
+   "note": "a fresh simulated chip (L16, 2 % programming error, 5 % d2d) per PPO iteration (rng [31337, seed, it]; never an evaluation chip); rollout through the programmed weights; update with the chip's error pattern held fixed (straight-through)",
+   "out": "data/l9c_ppo/t2c_sp_s{k}_dppo16.pt",
+   "script": "scripts/l9c_ppo.py",
+   "seed_arg": "--seed k"
+  },
+  "fix": "--pg-mask-diverged 1e-3: (step, env) samples from the first step at which the torch replay of the spiking actor differs from the NumPy rollout (rare float-rounding spike flips, ~1 env in 256 every few iterations) are dropped from the policy-gradient term (they produced PPO ratios up to 1e10 in L9b's PPO-fp logs). Debug-log docs/debug-log/2026-12-03_l9-ppo-replay-divergence.md. Smoke-tested 4 iterations (code runs; default off is bit-identical to the old script).",
+  "recipe_origin": "L9b PPO-fp recipe (prereg_ppo.json, sha 572260ee...) unchanged + device option + the pg-mask fix; hyper-parameters fixed a priori, no tuning; evaluated checkpoint = FINAL iterate",
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "code_sha256": {
+  "scripts/l9_analysis.py": "787d9721753a2d1fbcdd7d1150ac982405a3e0f1dc6e8969492275a662afe173",
+  "scripts/l9_energy.py": "96c7e90ae27d9a5094a018ed3cee844c3f759b010d273d4351190486bbd3e97f",
+  "scripts/l9_ppo.py": "17abc5216c24f7c8ec80e324f2eb32750a56e0b76055bd1665bb5b6ee6f3414d",
+  "scripts/l9_stats.py": "4c5d00c53a34b45e2df3be42a8139455ab107edbd7d437e71246924121473e64",
+  "scripts/l9_variants.py": "5a3393cb04971dccb0df599987de2433dba57f15aa6e6aafde7fe0e21654e2d6",
+  "scripts/l9_walktest.py": "ea19a4476f195c6373497d82a40d8fbb03f0453982c37371a324f79dd6177707",
+  "scripts/l9b_ppo.py": "f3eb7f70d86bfeb4e2771342ff6ea6c9fccd383f1baf5c259f5829eea45972ad",
+  "scripts/l9b_qat.py": "e5d085267cfb49336b3b1e8f8c8c43d90c5dceba55b0cb29033cf926db62f1ab",
+  "scripts/l9c_device.py": "509b364062ab7b456adac4730a61e1701937288bb1f14ea833ef29ec78aa0bf5",
+  "scripts/l9c_ppo.py": "86b30e774c6d036620c805b799ef690f18602c928f94fd69aac581ddd3baee44",
+  "scripts/l9c_walktest.py": "bc7dae8343048f6c18bad506030bf4455baa9e9573a1a8f577bdc8d1a6e39db3",
+  "src/nmc/controllers/eprop_device.py": "b41f40f8abf4181c9bfb9679af2bb6d8134e910bff99f1d640636fc8864e4c81",
+  "src/nmc/locomotion/l9_protocol.py": "728b999676593874d2db5bd089823a9e8705b07a81b300151473a5e11e080fcc",
+  "src/nmc/locomotion/l9b_protocol.py": "d7a8a5b60083ed49bf1db0058edf32932e10eed7243548a859d9dec19cfcbdf6",
+  "src/nmc/locomotion/l9c_protocol.py": "fcbf265ef9dcae7f23e652c987d2eba32626eb0a84c908502bd6120fcbc1d8f6",
+  "src/nmc/locomotion/mujoco_walker.py": "d51009204b11c87b5245c3ce841a801dd96aa84ac91ea8c7a738c0a1502cb603",
+  "src/nmc/locomotion/np_popsan.py": "7411061c216de949c0c976433d489350accf6c54c811e2a56c22801137b09be7"
+ },
+ "comparator": "dq16_s{k} (same k), the PPO starting point",
+ "evaluation": {
+  "set": "heldout_c (verdict); devices float, L16@0, 'dev:L16 s2 d5@0-4', 'dev:L32 s2 d5@0-4', and write-verify 'devwv:L16 s2 d5 k3@0-4' (descriptive); policies dq16, dPPO16, cPPO16 (3 seeds each); same chips for all"
+ },
+ "frozen_utc": "2026-12-03T08:15:16Z",
+ "held_out_status": "no dPPO16 / cPPO16 checkpoint exists; no heldout_c episode of any policy has been run. Two 3-iteration pilots (data/l9c_pilot/, seed 99, dq16 s0) and two 4-iteration diagnostics (scratch) only checked code paths and found the replay-divergence issue.",
+ "hypotheses": {
+  "P1": "dPPO16 vs dq16 under L16 s2 d5 (5 chips): Delta falls 95 % CI upper < 0",
+  "P2": "dPPO16 vs cPPO16 under L16 s2 d5: Delta falls 95 % CI upper < 0",
+  "P3": "secondary (reported with its own verdict, not in the Holm family): dPPO16 vs dq16 under L16 s2 d5: Delta task failure 95 % CI upper < 0",
+  "decision": "each holds iff 95 % CI upper < 0 AND Holm-adjusted (over P1-P2) permutation p < 0.05",
+  "reported": [
+   "planar / yaw error, CoT (translational), int8 nJ/step per arm x device; paired deltas",
+   "float and noise-free L16, L32 s2 d5 (transfer), write-verify k3 (combination), 'survives' vs float base",
+   "training curves, falls during training, replay-divergence diagnostics, 250/500/750 checkpoints not evaluated on heldout_c (no checkpoint selection)",
+   "video: dPPO16 s0 on a noisy chip, frames inspected"
+  ]
+ },
+ "name": "L9c experiment 2: PPO with device programming in the loop (dPPO), starting from dq16",
+ "sets": {
+  "smoke": "pilot_c (seeds 190-192, canonical) -- code smoke tests only",
+  "verdict": "heldout_c (src/nmc/locomotion/l9c_protocol.py): FRESH, 140 episodes (10 canonical commands x seeds 17000-17009, 6 novel x 17100-17104, 10 switching 17150-17159); never run before this lock"
+ },
+ "statistics": "unit = training seed x heldout_c episode; device comparisons paired by seed x chip x episode, each (seed, chip) one bootstrap 'seed' (L9 phase 2b / L9b convention); hierarchical bootstrap 10,000 reps, 95 % percentile CI, 90 % CI for TOST (scripts/l9_stats.py, unchanged); p for Holm = sign-flip permutation on per-episode means (20,000 flips); planar error / CoT compared on episodes in which both sides survived (L9 convention) and therefore ALSO task failure (fell or planar err > 0.35 m/s) is reported; energy = E1-v2 int8 nJ/step from closed-loop spike rates (scripts/l9_energy.py)."
+}

@@ -1,0 +1,57 @@
+{
+ "status": "PRE-REGISTERED 2026-11-28 03:48 EET (PC 2) before any S4b episode (held-out or bit-check). sha256 of this file in preregistration.sha256; scripts/s4b_runner.py and scripts/s4b_analysis.py refuse to run if it changes.",
+ "question": "Does the S4' efference-copy homeostatic gate (ThreshAdaptGatedSNNv2, D30), designed after diagnosing steer_bias, generalise to held-out shifts that were never used in S4' diagnosis, screening or evaluation (and never in P3)?",
+ "arms": {
+  "Frozen SNNv2": {},
+  "ThreshAdapt SNNv2": {"eta": 0.0009765625},
+  "ThreshAdapt gated SNNv2": {"eta": 0.0009765625, "gate_gain": 1.0, "gate_beta": 0.015625, "gate_rev": 0.03125, "gate_lo": 0.2, "gate_hi": 0.4}
+ },
+ "arm_sources": "ThreshAdapt eta 2^-10 = P3 eta_choice ThreshAdapt; gate parameters copied verbatim from archive/S4_homeostatic_gate/gate_choice.json (sha256 8974246d9ad4ca1d62c567fba0eb21e92f29ec66ab3952f1136d984892d8af57, verified by the runner at start). NO retuning of any parameter.",
+ "nets": "frozen SNN v2 seeds 0, 1, 2 (assets/snn_v2/snn_v2_seed{n}.pt)",
+ "shifts": {
+  "primary": {
+   "actuator_asym": {"severity": 0.6, "params": {}, "note": "left legs (FL+RL) PD gains + torque limit x0.6: a physical body asymmetry that pulls to one side -- the closest test of whether the gate is merely a steer_bias detector"},
+   "torque_loss": {"severity": 0.57, "params": {}, "note": "all 12 servos x0.57"},
+   "payload": {"severity": 9.0, "params": {}, "note": "+9 kg on the trunk"}
+  },
+  "secondary": {
+   "terrain": {"severity": 0.2, "params": {}, "note": "floor friction 0.2 (ice)"},
+   "lidar_stale": {"severity": 30, "params": {}, "note": "LiDAR part of the observation 30 decisions (1.2 s) old"}
+  },
+  "severities_source": "scripts/p2_shifts.py R4_CHOSEN; onset 3.0 s (R4_ONSET_S); default shift params",
+  "held_out_check": "none of these 5 shifts appears in S4' (diagnosis/screening/evaluation used none, steer_bias, cmd_latency, lidar_yaw, E1/trap; encoder arm sensor_bias, range_noise, trained faults) nor in P3 (E1, steer_bias, cmd_latency, lidar_yaw, none). Hence there is NO prior evidence on whether ThreshAdapt helps or hurts on them."
+ },
+ "units": {
+  "per_shift": "3 nets x unit seeds 9200-9219 = 60 units, the same 60 units for every shift (random maps)",
+  "episodes_per_unit": 30,
+  "env_seeds": "seed*100 + ep = 920000-921929 (p2_runner.env_seed_of, random layout), identical for all arms -> paired; thresholds/gate state persist across the 30 episodes of a unit (as in P3 / S4')",
+  "disjoint_from": "S4' / P3 evaluation 8000-8039 (env 800000-803929), E1 31000-31019 (env 3,100,000+), R4/S4'/P3 screening 50000-50019 (env 50000-50019 direct, 5,000,000-5,001,929 as unit seeds), trap screening 60000-60029 (env 60000-60029; 6,000,000+ as unit seeds), T2 protocol 30000-30149, P1/D-A 7000-7119 (env 700000-711929)",
+  "platform": "all three arms run on PC 2 here (MuJoCo 3.17.0); nothing paired with PC-1 rows"
+ },
+ "bitcheck_before_main": "Re-run S4' gated unit steer_bias net 0 seed 8000 (30 episodes) with scripts/s4b_runner.py and require 30/30 identical (reached, collision, collision_kind, fell, steps, env_seed) vs archive/S4_homeostatic_gate/runs/ev_steer_bias/episodes_ev_steer_bias.csv, and identical gate weightlog columns. If it fails: stop, write a debug log, do not run the main experiment.",
+ "statistics": {
+  "unit_statistic": "per-unit success rate over 30 episodes (complete units only: all 3 arms x 30 episodes)",
+  "paired_delta": "mean over units of the paired difference in percentage points; bootstrap 95% CI (10k resamples, seed 0); paired t; Wilcoxon reported",
+  "tost": "two one-sided paired t tests, margin +-5 pts, p = max",
+  "holm_family": "the 3 primary shifts, separately for each test type listed below",
+  "retention": "R = (gated - F) / (TA - F), with a paired bootstrap 95% CI over units (10k); reported only where TA - F is significant"
+ },
+ "questions_per_shift": {
+  "Q0_TA_effect": "TA - Frozen: two-sided paired t, Holm over the 3 primary shifts. 'TA helps' iff delta > 0 and Holm p < 0.05; 'TA hurts' iff delta < 0 and Holm p < 0.05; else 'TA null'.",
+  "Q1_non_harm": "gated - Frozen. NON-HARM iff (TOST +-5 Holm p < 0.05) OR (delta > 0 with one-sided-greater Holm p < 0.05). HARM iff delta < 0 with one-sided-less Holm p < 0.05 AND TOST Holm p >= 0.05. Otherwise INCONCLUSIVE.",
+  "Q2_vs_TA": "only where Q0 is significant: gated - TA, two-sided paired t, Holm over the shifts entering Q2. If TA helps: 'gain kept' iff retention point estimate R >= 0.5. If TA hurts: 'harm blocked' iff Q1 NON-HARM.",
+  "closure": "gate closure fraction per shift (mean over episodes of the fraction of decisions with c > 0, weightlog gate_closed_frac) and mean third factor m; per shift and per net",
+  "secondary_shifts": "terrain and lidar_stale: same quantities, unadjusted (Holm within the 2 secondary shifts reported), not part of the verdict"
+ },
+ "verdict_rule": {
+  "GENERALISES": "Q1 NON-HARM on all 3 primary shifts AND, on every primary shift where TA helps, R >= 0.5.",
+  "FAILS": "Q1 HARM on at least one primary shift, OR a primary shift where TA helps and the gate keeps R < 0 (removes the whole gain and more).",
+  "PARTIAL": "anything else (e.g. non-harm everywhere but 0 <= R < 0.5 on a shift where TA helps; or a Q1 INCONCLUSIVE shift).",
+  "steer_bias_detector_subquestion": "descriptive, pre-stated: on actuator_asym, if the closure fraction is >= 0.3 (close to steer_bias 0.70 in S4') the gate treats a physical body asymmetry like steer_bias; if it is <= 0.17 (the S4' no-shift / lidar_yaw level) it does not fire. Either way the verdict depends only on the outcome rule above."
+ },
+ "pre_stated_expectation": "R4 found these primary shifts degrade the WALKER and SNN v2 fails mostly by FALLS (actuator_asym falls 22%, torque_loss 37%, payload 23%, terrain 28%); a navigator-level threshold rule has little leverage on falls, so we expect TA ~ Frozen and gated ~ Frozen on the body shifts. A non-harm result there is therefore a weak test of the gate; the informative cases are any shift where TA differs from Frozen. lidar_stale fails by collisions (navigation-level) and is the secondary shift most likely to show a TA effect.",
+ "failure_composition": "per arm: static / dynamic collision, fell, timeout (% of episodes)",
+ "exploratory_labels": "anything chosen after seeing results (e.g. per-net or per-episode breakdowns used for explanation, GIF rendering parameters other than the stated selection rule) is labelled exploratory.",
+ "gif_selection_rule": "actuator_asym, the first unit in (seed, net) order (seed 9200 net 0, then net 1, ...) whose TA and gated 30-episode success rates differ; render its first episode in which the three arms do not all have the same outcome; if no unit has TA != gated, use seed 9200 net 0 episode 1.",
+ "cpu": "at most 8 worker processes"
+}

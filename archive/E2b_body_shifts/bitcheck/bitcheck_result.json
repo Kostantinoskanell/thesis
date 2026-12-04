@@ -1,0 +1,119 @@
+{
+ "all_ok": true,
+ "checks": [
+  {
+   "arm": "ThreshAdapt gated SNNv2",
+   "net": 0,
+   "seed": 9203,
+   "shift": "payload",
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/S4b_gate_heldout/runs/payload/episodes_payload.csv"
+  },
+  {
+   "arm": "ThreshAdapt SNNv2",
+   "net": 1,
+   "seed": 9201,
+   "shift": "torque_loss",
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/S4b_gate_heldout/runs/torque_loss/episodes_torque_loss.csv"
+  },
+  {
+   "arm": "Frozen SNNv2@DR",
+   "net": 0,
+   "seed": 8000,
+   "shift": "steer_bias",
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/P4_dr_ceiling/new/p4_steer_bias/episodes_p4_steer_bias.csv"
+  },
+  {
+   "arm": "ThreshAdapt gated SNNv2",
+   "net": 2,
+   "seed": 9202,
+   "shift": "terrain",
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/S4b_gate_heldout/runs/terrain/episodes_terrain.csv"
+  },
+  {
+   "arm": "Frozen SNNv2",
+   "net": 0,
+   "seed": 9200,
+   "shift": "actuator_asym",
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/S4b_gate_heldout/runs/actuator_asym/episodes_actuator_asym.csv"
+  },
+  {
+   "arm": "Frozen SNNv2+escape",
+   "net": 0,
+   "seed": 8000,
+   "shift": "steer_bias",
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/BL_deadlock_baselines/eval/steer_bias/episodes_steer_bias.csv"
+  },
+  {
+   "arm": "ThreshIntegral SNNv2",
+   "net": 0,
+   "seed": 4200,
+   "shift": "steer_bias",
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/S5_integral_threshold/runs/ev_steer_bias/episodes_ev_steer_bias.csv"
+  },
+  {
+   "arm": "ThreshIntegral SNNv2",
+   "net": 2,
+   "seed": 9790,
+   "shift": "payload",
+   "n": 10,
+   "n_ref": 10,
+   "identical": 10,
+   "ref": "p2_runner.run_task (same process family, same unit)"
+  },
+  {
+   "arm": "Frozen SNNv2@DR",
+   "net": 1,
+   "seed": 9790,
+   "shift": "terrain",
+   "n": 10,
+   "n_ref": 10,
+   "identical": 10,
+   "ref": "p2_runner.run_task (same process family, same unit)"
+  },
+  {
+   "arm": "R-STDP SNNv2",
+   "net": 1,
+   "seed": 9790,
+   "shift": "torque_loss",
+   "n": 10,
+   "n_ref": 10,
+   "identical": 10,
+   "ref": "p2_runner.run_task (same process family, same unit)"
+  },
+  {
+   "arm": "e-prop SNNv2",
+   "net": 0,
+   "seed": 9790,
+   "shift": "actuator_asym",
+   "n": 10,
+   "n_ref": 10,
+   "identical": 10,
+   "ref": "p2_runner.run_task (same process family, same unit)"
+  }
+ ],
+ "mujoco": "3.17.0",
+ "python": "3.11.17",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+ "host": "ricky-stanicky-B860-DS3H-WIFI6E"
+}

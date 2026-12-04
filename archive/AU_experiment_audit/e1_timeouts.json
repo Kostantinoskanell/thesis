@@ -1,0 +1,298 @@
+{
+"summary": {
+"n": 16,
+"replay_timeouts": 16,
+"standstill_last20s(path<0.5m)": 9,
+"brake_frac_last20s_mean": 0.571
+},
+"rows": [
+{
+"net": 2,
+"seed": 31003,
+"layout": 114,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.00040340954969022083,
+"path_last20s_m": 0.000403414031244324,
+"brake_frac_last20s": 1.0,
+"act_hist_last20s": [
+0,
+0,
+0,
+500
+],
+"longest_same_action_s": 54.480000000000004,
+"final_goal_dist": 4.936743259881034
+},
+{
+"net": 1,
+"seed": 31004,
+"layout": 116,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.00020634133066943137,
+"path_last20s_m": 0.00020661547111983498,
+"brake_frac_last20s": 1.0,
+"act_hist_last20s": [
+0,
+0,
+0,
+500
+],
+"longest_same_action_s": 55.92,
+"final_goal_dist": 5.577346458544658
+},
+{
+"net": 0,
+"seed": 31004,
+"layout": 116,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.000434940933007861,
+"path_last20s_m": 0.000434950921451478,
+"brake_frac_last20s": 1.0,
+"act_hist_last20s": [
+0,
+0,
+0,
+500
+],
+"longest_same_action_s": 53.92,
+"final_goal_dist": 5.607616354330649
+},
+{
+"net": 2,
+"seed": 31005,
+"layout": 11,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.0006760493154469839,
+"path_last20s_m": 0.0006760493246764053,
+"brake_frac_last20s": 1.0,
+"act_hist_last20s": [
+0,
+0,
+0,
+500
+],
+"longest_same_action_s": 54.800000000000004,
+"final_goal_dist": 5.531018550126052
+},
+{
+"net": 0,
+"seed": 31006,
+"layout": 121,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.652948851482601,
+"path_last20s_m": 8.078288400886997,
+"brake_frac_last20s": 0.122,
+"act_hist_last20s": [
+312,
+122,
+5,
+61
+],
+"longest_same_action_s": 6.44,
+"final_goal_dist": 5.848275212347245
+},
+{
+"net": 2,
+"seed": 31006,
+"layout": 121,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.001267153940614115,
+"path_last20s_m": 0.0012673360442876627,
+"brake_frac_last20s": 1.0,
+"act_hist_last20s": [
+0,
+0,
+0,
+500
+],
+"longest_same_action_s": 54.08,
+"final_goal_dist": 5.841685113464175
+},
+{
+"net": 0,
+"seed": 31009,
+"layout": 17,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 1.8785112216699476,
+"path_last20s_m": 7.556027126233436,
+"brake_frac_last20s": 0.0,
+"act_hist_last20s": [
+218,
+182,
+100,
+0
+],
+"longest_same_action_s": 7.640000000000001,
+"final_goal_dist": 5.5663000443270425
+},
+{
+"net": 1,
+"seed": 31009,
+"layout": 17,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 5.3958916793082725,
+"path_last20s_m": 6.2313858043416825,
+"brake_frac_last20s": 0.0,
+"act_hist_last20s": [
+124,
+211,
+165,
+0
+],
+"longest_same_action_s": 9.0,
+"final_goal_dist": 6.5574807144620655
+},
+{
+"net": 1,
+"seed": 31010,
+"layout": 79,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.7137581002804501,
+"path_last20s_m": 8.64659013666072,
+"brake_frac_last20s": 0.0,
+"act_hist_last20s": [
+333,
+158,
+9,
+0
+],
+"longest_same_action_s": 7.28,
+"final_goal_dist": 5.37956270324088
+},
+{
+"net": 2,
+"seed": 31010,
+"layout": 79,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 3.6575460310104546,
+"path_last20s_m": 7.920855910896862,
+"brake_frac_last20s": 0.002,
+"act_hist_last20s": [
+243,
+129,
+127,
+1
+],
+"longest_same_action_s": 8.44,
+"final_goal_dist": 4.664808285619623
+},
+{
+"net": 2,
+"seed": 31012,
+"layout": 93,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 1.9210004483691212,
+"path_last20s_m": 7.102621759184144,
+"brake_frac_last20s": 0.006,
+"act_hist_last20s": [
+185,
+121,
+191,
+3
+],
+"longest_same_action_s": 5.5200000000000005,
+"final_goal_dist": 4.851656526079279
+},
+{
+"net": 2,
+"seed": 31016,
+"layout": 130,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.0004339193561275449,
+"path_last20s_m": 0.00043431753307187883,
+"brake_frac_last20s": 1.0,
+"act_hist_last20s": [
+0,
+0,
+0,
+500
+],
+"longest_same_action_s": 40.56,
+"final_goal_dist": 3.2187340096603063
+},
+{
+"net": 0,
+"seed": 31017,
+"layout": 99,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 1.4049981585693885,
+"path_last20s_m": 6.130938957868418,
+"brake_frac_last20s": 0.006,
+"act_hist_last20s": [
+101,
+237,
+159,
+3
+],
+"longest_same_action_s": 6.68,
+"final_goal_dist": 4.06237832721836
+},
+{
+"net": 2,
+"seed": 31017,
+"layout": 99,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.0015957361427174617,
+"path_last20s_m": 0.0015959110131741091,
+"brake_frac_last20s": 1.0,
+"act_hist_last20s": [
+0,
+0,
+0,
+500
+],
+"longest_same_action_s": 39.88,
+"final_goal_dist": 3.1096298494662515
+},
+{
+"net": 0,
+"seed": 31018,
+"layout": 132,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.0004077572003333933,
+"path_last20s_m": 0.00040793630838533893,
+"brake_frac_last20s": 1.0,
+"act_hist_last20s": [
+0,
+0,
+0,
+500
+],
+"longest_same_action_s": 48.56,
+"final_goal_dist": 5.699298982512465
+},
+{
+"net": 2,
+"seed": 31019,
+"layout": 134,
+"steps": 1501,
+"replay_timeout": true,
+"disp_last20s_m": 0.0001413488432947845,
+"path_last20s_m": 0.00014157925882040182,
+"brake_frac_last20s": 1.0,
+"act_hist_last20s": [
+0,
+0,
+0,
+500
+],
+"longest_same_action_s": 56.84,
+"final_goal_dist": 5.720493693906381
+}
+]
+}

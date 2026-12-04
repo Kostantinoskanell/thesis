@@ -1,0 +1,11 @@
+{
+ "n_lifetimes": 24,
+ "K": 10,
+ "fit_gain_mean": 0.22049823287106465,
+ "fit_gain_se": 0.11170711637417796,
+ "succ_gain_mean_pts": 7.5,
+ "succ_gain_se_pts": 3.5737570049507816,
+ "succ_gain_pts_cmd_latency": 6.249999999999998,
+ "succ_gain_pts_lidar_yaw": -1.6666666666666663,
+ "succ_gain_pts_trap": 13.999999999999998
+}

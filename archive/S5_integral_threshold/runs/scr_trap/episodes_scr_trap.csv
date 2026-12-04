@@ -1,0 +1,1441 @@
+controller,net,seed,ep,reached,collision,collision_kind,fell,steps,shift,severity,onset_s,shift_params,layout,env_seed
+Frozen SNNv2,0,4150,0,0,1,static,0,264,trap,12.0,3.0,,random,415000
+Frozen SNNv2,0,4150,1,0,1,static,0,280,trap,12.0,3.0,,random,415001
+Frozen SNNv2,0,4150,2,0,1,static,0,221,trap,12.0,3.0,,random,415002
+Frozen SNNv2,0,4150,3,1,0,,0,454,trap,12.0,3.0,,random,415003
+Frozen SNNv2,0,4150,4,1,0,,0,474,trap,12.0,3.0,,random,415004
+Frozen SNNv2,0,4150,5,0,1,static,0,262,trap,12.0,3.0,,random,415005
+Frozen SNNv2,0,4150,6,0,1,static,0,276,trap,12.0,3.0,,random,415006
+Frozen SNNv2,0,4150,7,1,0,,0,525,trap,12.0,3.0,,random,415007
+Frozen SNNv2,0,4150,8,1,0,,0,440,trap,12.0,3.0,,random,415008
+Frozen SNNv2,0,4150,9,1,0,,0,470,trap,12.0,3.0,,random,415009
+Frozen SNNv2,0,4150,10,1,0,,0,493,trap,12.0,3.0,,random,415010
+Frozen SNNv2,0,4150,11,0,1,static,0,268,trap,12.0,3.0,,random,415011
+Frozen SNNv2,0,4150,12,1,0,,0,488,trap,12.0,3.0,,random,415012
+Frozen SNNv2,0,4150,13,1,0,,0,486,trap,12.0,3.0,,random,415013
+Frozen SNNv2,0,4150,14,0,1,static,0,288,trap,12.0,3.0,,random,415014
+Frozen SNNv2,0,4150,15,1,0,,0,465,trap,12.0,3.0,,random,415015
+Frozen SNNv2,0,4150,16,1,0,,0,485,trap,12.0,3.0,,random,415016
+Frozen SNNv2,0,4150,17,1,0,,0,489,trap,12.0,3.0,,random,415017
+Frozen SNNv2,0,4150,18,0,1,static,0,305,trap,12.0,3.0,,random,415018
+Frozen SNNv2,0,4150,19,1,0,,0,477,trap,12.0,3.0,,random,415019
+ThreshAdapt gated SNNv2,0,4150,0,0,0,,0,1501,trap,12.0,3.0,,random,415000
+ThreshAdapt gated SNNv2,0,4150,1,0,1,static,0,227,trap,12.0,3.0,,random,415001
+ThreshAdapt gated SNNv2,0,4150,2,0,1,static,0,229,trap,12.0,3.0,,random,415002
+ThreshAdapt gated SNNv2,0,4150,3,1,0,,0,470,trap,12.0,3.0,,random,415003
+ThreshAdapt gated SNNv2,0,4150,4,1,0,,0,447,trap,12.0,3.0,,random,415004
+ThreshAdapt gated SNNv2,0,4150,5,1,0,,0,435,trap,12.0,3.0,,random,415005
+ThreshAdapt gated SNNv2,0,4150,6,1,0,,0,474,trap,12.0,3.0,,random,415006
+ThreshAdapt gated SNNv2,0,4150,7,1,0,,0,466,trap,12.0,3.0,,random,415007
+ThreshAdapt gated SNNv2,0,4150,8,1,0,,0,439,trap,12.0,3.0,,random,415008
+ThreshAdapt gated SNNv2,0,4150,9,1,0,,0,436,trap,12.0,3.0,,random,415009
+ThreshAdapt gated SNNv2,0,4150,10,1,0,,0,457,trap,12.0,3.0,,random,415010
+ThreshAdapt gated SNNv2,0,4150,11,1,0,,0,458,trap,12.0,3.0,,random,415011
+ThreshAdapt gated SNNv2,0,4150,12,1,0,,0,460,trap,12.0,3.0,,random,415012
+ThreshAdapt gated SNNv2,0,4150,13,1,0,,0,474,trap,12.0,3.0,,random,415013
+ThreshAdapt gated SNNv2,0,4150,14,1,0,,0,473,trap,12.0,3.0,,random,415014
+ThreshAdapt gated SNNv2,0,4150,15,1,0,,0,452,trap,12.0,3.0,,random,415015
+ThreshAdapt gated SNNv2,0,4150,16,1,0,,0,456,trap,12.0,3.0,,random,415016
+ThreshAdapt gated SNNv2,0,4150,17,1,0,,0,464,trap,12.0,3.0,,random,415017
+ThreshAdapt gated SNNv2,0,4150,18,1,0,,0,467,trap,12.0,3.0,,random,415018
+ThreshAdapt gated SNNv2,0,4150,19,1,0,,0,467,trap,12.0,3.0,,random,415019
+ThreshIntegral SNNv2@imax3,0,4150,0,0,0,,0,1501,trap,12.0,3.0,,random,415000
+ThreshIntegral SNNv2@imax3,0,4150,1,1,0,,0,507,trap,12.0,3.0,,random,415001
+ThreshIntegral SNNv2@imax3,0,4150,2,1,0,,0,462,trap,12.0,3.0,,random,415002
+ThreshIntegral SNNv2@imax3,0,4150,3,1,0,,0,465,trap,12.0,3.0,,random,415003
+ThreshIntegral SNNv2@imax3,0,4150,4,1,0,,0,437,trap,12.0,3.0,,random,415004
+ThreshIntegral SNNv2@imax3,0,4150,5,1,0,,0,444,trap,12.0,3.0,,random,415005
+ThreshIntegral SNNv2@imax3,0,4150,6,1,0,,0,495,trap,12.0,3.0,,random,415006
+ThreshIntegral SNNv2@imax3,0,4150,7,1,0,,0,493,trap,12.0,3.0,,random,415007
+ThreshIntegral SNNv2@imax3,0,4150,8,1,0,,0,443,trap,12.0,3.0,,random,415008
+ThreshIntegral SNNv2@imax3,0,4150,9,1,0,,0,423,trap,12.0,3.0,,random,415009
+ThreshIntegral SNNv2@imax3,0,4150,10,1,0,,0,489,trap,12.0,3.0,,random,415010
+ThreshIntegral SNNv2@imax3,0,4150,11,1,0,,0,458,trap,12.0,3.0,,random,415011
+ThreshIntegral SNNv2@imax3,0,4150,12,1,0,,0,445,trap,12.0,3.0,,random,415012
+ThreshIntegral SNNv2@imax3,0,4150,13,1,0,,0,451,trap,12.0,3.0,,random,415013
+ThreshIntegral SNNv2@imax3,0,4150,14,1,0,,0,462,trap,12.0,3.0,,random,415014
+ThreshIntegral SNNv2@imax3,0,4150,15,1,0,,0,444,trap,12.0,3.0,,random,415015
+ThreshIntegral SNNv2@imax3,0,4150,16,1,0,,0,470,trap,12.0,3.0,,random,415016
+ThreshIntegral SNNv2@imax3,0,4150,17,1,0,,0,446,trap,12.0,3.0,,random,415017
+ThreshIntegral SNNv2@imax3,0,4150,18,1,0,,0,462,trap,12.0,3.0,,random,415018
+ThreshIntegral SNNv2@imax3,0,4150,19,1,0,,0,463,trap,12.0,3.0,,random,415019
+ThreshIntegral SNNv2@imax1,0,4150,0,0,0,,0,1501,trap,12.0,3.0,,random,415000
+ThreshIntegral SNNv2@imax1,0,4150,1,1,0,,0,538,trap,12.0,3.0,,random,415001
+ThreshIntegral SNNv2@imax1,0,4150,2,1,0,,0,472,trap,12.0,3.0,,random,415002
+ThreshIntegral SNNv2@imax1,0,4150,3,1,0,,0,451,trap,12.0,3.0,,random,415003
+ThreshIntegral SNNv2@imax1,0,4150,4,1,0,,0,494,trap,12.0,3.0,,random,415004
+ThreshIntegral SNNv2@imax1,0,4150,5,0,0,,1,245,trap,12.0,3.0,,random,415005
+ThreshIntegral SNNv2@imax1,0,4150,6,0,1,static,0,289,trap,12.0,3.0,,random,415006
+ThreshIntegral SNNv2@imax1,0,4150,7,0,1,static,0,220,trap,12.0,3.0,,random,415007
+ThreshIntegral SNNv2@imax1,0,4150,8,0,1,static,0,301,trap,12.0,3.0,,random,415008
+ThreshIntegral SNNv2@imax1,0,4150,9,0,1,static,0,215,trap,12.0,3.0,,random,415009
+ThreshIntegral SNNv2@imax1,0,4150,10,0,1,static,0,287,trap,12.0,3.0,,random,415010
+ThreshIntegral SNNv2@imax1,0,4150,11,0,1,static,0,227,trap,12.0,3.0,,random,415011
+ThreshIntegral SNNv2@imax1,0,4150,12,1,0,,0,527,trap,12.0,3.0,,random,415012
+ThreshIntegral SNNv2@imax1,0,4150,13,1,0,,0,467,trap,12.0,3.0,,random,415013
+ThreshIntegral SNNv2@imax1,0,4150,14,1,0,,0,481,trap,12.0,3.0,,random,415014
+ThreshIntegral SNNv2@imax1,0,4150,15,1,0,,0,481,trap,12.0,3.0,,random,415015
+ThreshIntegral SNNv2@imax1,0,4150,16,1,0,,0,470,trap,12.0,3.0,,random,415016
+ThreshIntegral SNNv2@imax1,0,4150,17,1,0,,0,446,trap,12.0,3.0,,random,415017
+ThreshIntegral SNNv2@imax1,0,4150,18,1,0,,0,462,trap,12.0,3.0,,random,415018
+ThreshIntegral SNNv2@imax1,0,4150,19,1,0,,0,463,trap,12.0,3.0,,random,415019
+Frozen SNNv2,0,4151,0,0,1,static,0,281,trap,119.0,3.0,,random,415100
+Frozen SNNv2,0,4151,1,0,1,static,0,256,trap,119.0,3.0,,random,415101
+Frozen SNNv2,0,4151,2,0,1,static,0,243,trap,119.0,3.0,,random,415102
+Frozen SNNv2,0,4151,3,0,1,static,0,231,trap,119.0,3.0,,random,415103
+Frozen SNNv2,0,4151,4,1,0,,0,478,trap,119.0,3.0,,random,415104
+Frozen SNNv2,0,4151,5,1,0,,0,583,trap,119.0,3.0,,random,415105
+Frozen SNNv2,0,4151,6,0,1,static,0,243,trap,119.0,3.0,,random,415106
+Frozen SNNv2,0,4151,7,1,0,,0,584,trap,119.0,3.0,,random,415107
+Frozen SNNv2,0,4151,8,0,1,static,0,233,trap,119.0,3.0,,random,415108
+Frozen SNNv2,0,4151,9,1,0,,0,554,trap,119.0,3.0,,random,415109
+Frozen SNNv2,0,4151,10,1,0,,0,476,trap,119.0,3.0,,random,415110
+Frozen SNNv2,0,4151,11,1,0,,0,543,trap,119.0,3.0,,random,415111
+Frozen SNNv2,0,4151,12,1,0,,0,538,trap,119.0,3.0,,random,415112
+Frozen SNNv2,0,4151,13,0,1,static,0,368,trap,119.0,3.0,,random,415113
+Frozen SNNv2,0,4151,14,0,1,static,0,212,trap,119.0,3.0,,random,415114
+Frozen SNNv2,0,4151,15,1,0,,0,524,trap,119.0,3.0,,random,415115
+Frozen SNNv2,0,4151,16,0,1,static,0,249,trap,119.0,3.0,,random,415116
+Frozen SNNv2,0,4151,17,0,1,static,0,265,trap,119.0,3.0,,random,415117
+Frozen SNNv2,0,4151,18,1,0,,0,484,trap,119.0,3.0,,random,415118
+Frozen SNNv2,0,4151,19,0,1,static,0,240,trap,119.0,3.0,,random,415119
+ThreshIntegral SNNv2@imax2,0,4150,0,0,0,,0,1501,trap,12.0,3.0,,random,415000
+ThreshIntegral SNNv2@imax2,0,4150,1,1,0,,0,516,trap,12.0,3.0,,random,415001
+ThreshIntegral SNNv2@imax2,0,4150,2,1,0,,0,441,trap,12.0,3.0,,random,415002
+ThreshIntegral SNNv2@imax2,0,4150,3,1,0,,0,474,trap,12.0,3.0,,random,415003
+ThreshIntegral SNNv2@imax2,0,4150,4,1,0,,0,459,trap,12.0,3.0,,random,415004
+ThreshIntegral SNNv2@imax2,0,4150,5,0,0,,1,245,trap,12.0,3.0,,random,415005
+ThreshIntegral SNNv2@imax2,0,4150,6,0,1,static,0,262,trap,12.0,3.0,,random,415006
+ThreshIntegral SNNv2@imax2,0,4150,7,0,1,static,0,248,trap,12.0,3.0,,random,415007
+ThreshIntegral SNNv2@imax2,0,4150,8,0,1,static,0,274,trap,12.0,3.0,,random,415008
+ThreshIntegral SNNv2@imax2,0,4150,9,0,1,static,0,250,trap,12.0,3.0,,random,415009
+ThreshIntegral SNNv2@imax2,0,4150,10,0,1,static,0,235,trap,12.0,3.0,,random,415010
+ThreshIntegral SNNv2@imax2,0,4150,11,0,1,static,0,237,trap,12.0,3.0,,random,415011
+ThreshIntegral SNNv2@imax2,0,4150,12,1,0,,0,501,trap,12.0,3.0,,random,415012
+ThreshIntegral SNNv2@imax2,0,4150,13,1,0,,0,451,trap,12.0,3.0,,random,415013
+ThreshIntegral SNNv2@imax2,0,4150,14,1,0,,0,449,trap,12.0,3.0,,random,415014
+ThreshIntegral SNNv2@imax2,0,4150,15,1,0,,0,458,trap,12.0,3.0,,random,415015
+ThreshIntegral SNNv2@imax2,0,4150,16,1,0,,0,462,trap,12.0,3.0,,random,415016
+ThreshIntegral SNNv2@imax2,0,4150,17,1,0,,0,483,trap,12.0,3.0,,random,415017
+ThreshIntegral SNNv2@imax2,0,4150,18,1,0,,0,461,trap,12.0,3.0,,random,415018
+ThreshIntegral SNNv2@imax2,0,4150,19,1,0,,0,471,trap,12.0,3.0,,random,415019
+ThreshIntegral SNNv2@imax4,0,4150,0,1,0,,0,911,trap,12.0,3.0,,random,415000
+ThreshIntegral SNNv2@imax4,0,4150,1,1,0,,0,511,trap,12.0,3.0,,random,415001
+ThreshIntegral SNNv2@imax4,0,4150,2,1,0,,0,461,trap,12.0,3.0,,random,415002
+ThreshIntegral SNNv2@imax4,0,4150,3,1,0,,0,461,trap,12.0,3.0,,random,415003
+ThreshIntegral SNNv2@imax4,0,4150,4,1,0,,0,495,trap,12.0,3.0,,random,415004
+ThreshIntegral SNNv2@imax4,0,4150,5,1,0,,0,446,trap,12.0,3.0,,random,415005
+ThreshIntegral SNNv2@imax4,0,4150,6,1,0,,0,477,trap,12.0,3.0,,random,415006
+ThreshIntegral SNNv2@imax4,0,4150,7,1,0,,0,465,trap,12.0,3.0,,random,415007
+ThreshIntegral SNNv2@imax4,0,4150,8,1,0,,0,439,trap,12.0,3.0,,random,415008
+ThreshIntegral SNNv2@imax4,0,4150,9,1,0,,0,442,trap,12.0,3.0,,random,415009
+ThreshIntegral SNNv2@imax4,0,4150,10,1,0,,0,489,trap,12.0,3.0,,random,415010
+ThreshIntegral SNNv2@imax4,0,4150,11,1,0,,0,458,trap,12.0,3.0,,random,415011
+ThreshIntegral SNNv2@imax4,0,4150,12,1,0,,0,445,trap,12.0,3.0,,random,415012
+ThreshIntegral SNNv2@imax4,0,4150,13,1,0,,0,451,trap,12.0,3.0,,random,415013
+ThreshIntegral SNNv2@imax4,0,4150,14,1,0,,0,462,trap,12.0,3.0,,random,415014
+ThreshIntegral SNNv2@imax4,0,4150,15,1,0,,0,444,trap,12.0,3.0,,random,415015
+ThreshIntegral SNNv2@imax4,0,4150,16,1,0,,0,470,trap,12.0,3.0,,random,415016
+ThreshIntegral SNNv2@imax4,0,4150,17,1,0,,0,446,trap,12.0,3.0,,random,415017
+ThreshIntegral SNNv2@imax4,0,4150,18,1,0,,0,462,trap,12.0,3.0,,random,415018
+ThreshIntegral SNNv2@imax4,0,4150,19,1,0,,0,463,trap,12.0,3.0,,random,415019
+ThreshAdapt gated SNNv2,0,4151,0,0,1,static,0,283,trap,119.0,3.0,,random,415100
+ThreshAdapt gated SNNv2,0,4151,1,0,1,static,0,279,trap,119.0,3.0,,random,415101
+ThreshAdapt gated SNNv2,0,4151,2,0,1,static,0,274,trap,119.0,3.0,,random,415102
+ThreshAdapt gated SNNv2,0,4151,3,0,1,static,0,234,trap,119.0,3.0,,random,415103
+ThreshAdapt gated SNNv2,0,4151,4,0,1,static,0,278,trap,119.0,3.0,,random,415104
+ThreshAdapt gated SNNv2,0,4151,5,0,1,static,0,235,trap,119.0,3.0,,random,415105
+ThreshAdapt gated SNNv2,0,4151,6,0,1,static,0,258,trap,119.0,3.0,,random,415106
+ThreshAdapt gated SNNv2,0,4151,7,0,1,static,0,245,trap,119.0,3.0,,random,415107
+ThreshAdapt gated SNNv2,0,4151,8,0,1,static,0,295,trap,119.0,3.0,,random,415108
+ThreshAdapt gated SNNv2,0,4151,9,0,1,static,0,215,trap,119.0,3.0,,random,415109
+ThreshAdapt gated SNNv2,0,4151,10,0,1,static,0,246,trap,119.0,3.0,,random,415110
+ThreshAdapt gated SNNv2,0,4151,11,0,1,static,0,262,trap,119.0,3.0,,random,415111
+ThreshAdapt gated SNNv2,0,4151,12,0,1,static,0,254,trap,119.0,3.0,,random,415112
+ThreshAdapt gated SNNv2,0,4151,13,0,1,static,0,256,trap,119.0,3.0,,random,415113
+ThreshAdapt gated SNNv2,0,4151,14,0,1,static,0,298,trap,119.0,3.0,,random,415114
+ThreshAdapt gated SNNv2,0,4151,15,0,1,static,0,243,trap,119.0,3.0,,random,415115
+ThreshAdapt gated SNNv2,0,4151,16,0,1,static,0,269,trap,119.0,3.0,,random,415116
+ThreshAdapt gated SNNv2,0,4151,17,0,1,static,0,298,trap,119.0,3.0,,random,415117
+ThreshAdapt gated SNNv2,0,4151,18,0,1,static,0,270,trap,119.0,3.0,,random,415118
+ThreshAdapt gated SNNv2,0,4151,19,1,0,,0,539,trap,119.0,3.0,,random,415119
+ThreshIntegral SNNv2@imax4,0,4151,0,0,1,static,0,283,trap,119.0,3.0,,random,415100
+ThreshIntegral SNNv2@imax4,0,4151,1,0,1,static,0,279,trap,119.0,3.0,,random,415101
+ThreshIntegral SNNv2@imax4,0,4151,2,1,0,,0,517,trap,119.0,3.0,,random,415102
+ThreshIntegral SNNv2@imax4,0,4151,3,1,0,,0,479,trap,119.0,3.0,,random,415103
+ThreshIntegral SNNv2@imax4,0,4151,4,1,0,,0,435,trap,119.0,3.0,,random,415104
+ThreshIntegral SNNv2@imax4,0,4151,5,1,0,,0,459,trap,119.0,3.0,,random,415105
+ThreshIntegral SNNv2@imax4,0,4151,6,1,0,,0,508,trap,119.0,3.0,,random,415106
+ThreshIntegral SNNv2@imax4,0,4151,7,1,0,,0,461,trap,119.0,3.0,,random,415107
+ThreshIntegral SNNv2@imax4,0,4151,8,1,0,,0,506,trap,119.0,3.0,,random,415108
+ThreshIntegral SNNv2@imax4,0,4151,9,1,0,,0,459,trap,119.0,3.0,,random,415109
+ThreshIntegral SNNv2@imax4,0,4151,10,1,0,,0,473,trap,119.0,3.0,,random,415110
+ThreshIntegral SNNv2@imax4,0,4151,11,1,0,,0,477,trap,119.0,3.0,,random,415111
+ThreshIntegral SNNv2@imax4,0,4151,12,1,0,,0,481,trap,119.0,3.0,,random,415112
+ThreshIntegral SNNv2@imax4,0,4151,13,1,0,,0,516,trap,119.0,3.0,,random,415113
+ThreshIntegral SNNv2@imax4,0,4151,14,1,0,,0,524,trap,119.0,3.0,,random,415114
+ThreshIntegral SNNv2@imax4,0,4151,15,1,0,,0,519,trap,119.0,3.0,,random,415115
+ThreshIntegral SNNv2@imax4,0,4151,16,1,0,,0,518,trap,119.0,3.0,,random,415116
+ThreshIntegral SNNv2@imax4,0,4151,17,1,0,,0,490,trap,119.0,3.0,,random,415117
+ThreshIntegral SNNv2@imax4,0,4151,18,1,0,,0,495,trap,119.0,3.0,,random,415118
+ThreshIntegral SNNv2@imax4,0,4151,19,1,0,,0,472,trap,119.0,3.0,,random,415119
+ThreshIntegral SNNv2@imax2,0,4151,0,0,1,static,0,283,trap,119.0,3.0,,random,415100
+ThreshIntegral SNNv2@imax2,0,4151,1,0,1,static,0,279,trap,119.0,3.0,,random,415101
+ThreshIntegral SNNv2@imax2,0,4151,2,1,0,,0,517,trap,119.0,3.0,,random,415102
+ThreshIntegral SNNv2@imax2,0,4151,3,1,0,,0,479,trap,119.0,3.0,,random,415103
+ThreshIntegral SNNv2@imax2,0,4151,4,1,0,,0,435,trap,119.0,3.0,,random,415104
+ThreshIntegral SNNv2@imax2,0,4151,5,1,0,,0,459,trap,119.0,3.0,,random,415105
+ThreshIntegral SNNv2@imax2,0,4151,6,1,0,,0,508,trap,119.0,3.0,,random,415106
+ThreshIntegral SNNv2@imax2,0,4151,7,1,0,,0,461,trap,119.0,3.0,,random,415107
+ThreshIntegral SNNv2@imax2,0,4151,8,1,0,,0,506,trap,119.0,3.0,,random,415108
+ThreshIntegral SNNv2@imax2,0,4151,9,1,0,,0,459,trap,119.0,3.0,,random,415109
+ThreshIntegral SNNv2@imax2,0,4151,10,1,0,,0,473,trap,119.0,3.0,,random,415110
+ThreshIntegral SNNv2@imax2,0,4151,11,1,0,,0,477,trap,119.0,3.0,,random,415111
+ThreshIntegral SNNv2@imax2,0,4151,12,1,0,,0,481,trap,119.0,3.0,,random,415112
+ThreshIntegral SNNv2@imax2,0,4151,13,1,0,,0,516,trap,119.0,3.0,,random,415113
+ThreshIntegral SNNv2@imax2,0,4151,14,1,0,,0,524,trap,119.0,3.0,,random,415114
+ThreshIntegral SNNv2@imax2,0,4151,15,1,0,,0,519,trap,119.0,3.0,,random,415115
+ThreshIntegral SNNv2@imax2,0,4151,16,1,0,,0,518,trap,119.0,3.0,,random,415116
+ThreshIntegral SNNv2@imax2,0,4151,17,1,0,,0,490,trap,119.0,3.0,,random,415117
+ThreshIntegral SNNv2@imax2,0,4151,18,1,0,,0,495,trap,119.0,3.0,,random,415118
+ThreshIntegral SNNv2@imax2,0,4151,19,1,0,,0,472,trap,119.0,3.0,,random,415119
+ThreshIntegral SNNv2@imax1,0,4151,0,0,1,static,0,283,trap,119.0,3.0,,random,415100
+ThreshIntegral SNNv2@imax1,0,4151,1,0,1,static,0,279,trap,119.0,3.0,,random,415101
+ThreshIntegral SNNv2@imax1,0,4151,2,1,0,,0,517,trap,119.0,3.0,,random,415102
+ThreshIntegral SNNv2@imax1,0,4151,3,1,0,,0,479,trap,119.0,3.0,,random,415103
+ThreshIntegral SNNv2@imax1,0,4151,4,1,0,,0,435,trap,119.0,3.0,,random,415104
+ThreshIntegral SNNv2@imax1,0,4151,5,1,0,,0,459,trap,119.0,3.0,,random,415105
+ThreshIntegral SNNv2@imax1,0,4151,6,1,0,,0,508,trap,119.0,3.0,,random,415106
+ThreshIntegral SNNv2@imax1,0,4151,7,1,0,,0,461,trap,119.0,3.0,,random,415107
+ThreshIntegral SNNv2@imax1,0,4151,8,1,0,,0,506,trap,119.0,3.0,,random,415108
+ThreshIntegral SNNv2@imax1,0,4151,9,1,0,,0,459,trap,119.0,3.0,,random,415109
+ThreshIntegral SNNv2@imax1,0,4151,10,1,0,,0,473,trap,119.0,3.0,,random,415110
+ThreshIntegral SNNv2@imax1,0,4151,11,1,0,,0,477,trap,119.0,3.0,,random,415111
+ThreshIntegral SNNv2@imax1,0,4151,12,1,0,,0,481,trap,119.0,3.0,,random,415112
+ThreshIntegral SNNv2@imax1,0,4151,13,1,0,,0,516,trap,119.0,3.0,,random,415113
+ThreshIntegral SNNv2@imax1,0,4151,14,1,0,,0,524,trap,119.0,3.0,,random,415114
+ThreshIntegral SNNv2@imax1,0,4151,15,1,0,,0,519,trap,119.0,3.0,,random,415115
+ThreshIntegral SNNv2@imax1,0,4151,16,1,0,,0,518,trap,119.0,3.0,,random,415116
+ThreshIntegral SNNv2@imax1,0,4151,17,1,0,,0,490,trap,119.0,3.0,,random,415117
+ThreshIntegral SNNv2@imax1,0,4151,18,1,0,,0,495,trap,119.0,3.0,,random,415118
+ThreshIntegral SNNv2@imax1,0,4151,19,1,0,,0,472,trap,119.0,3.0,,random,415119
+ThreshIntegral SNNv2@imax3,0,4151,0,0,1,static,0,283,trap,119.0,3.0,,random,415100
+ThreshIntegral SNNv2@imax3,0,4151,1,0,1,static,0,279,trap,119.0,3.0,,random,415101
+ThreshIntegral SNNv2@imax3,0,4151,2,1,0,,0,517,trap,119.0,3.0,,random,415102
+ThreshIntegral SNNv2@imax3,0,4151,3,1,0,,0,479,trap,119.0,3.0,,random,415103
+ThreshIntegral SNNv2@imax3,0,4151,4,1,0,,0,435,trap,119.0,3.0,,random,415104
+ThreshIntegral SNNv2@imax3,0,4151,5,1,0,,0,459,trap,119.0,3.0,,random,415105
+ThreshIntegral SNNv2@imax3,0,4151,6,1,0,,0,508,trap,119.0,3.0,,random,415106
+ThreshIntegral SNNv2@imax3,0,4151,7,1,0,,0,461,trap,119.0,3.0,,random,415107
+ThreshIntegral SNNv2@imax3,0,4151,8,1,0,,0,506,trap,119.0,3.0,,random,415108
+ThreshIntegral SNNv2@imax3,0,4151,9,1,0,,0,459,trap,119.0,3.0,,random,415109
+ThreshIntegral SNNv2@imax3,0,4151,10,1,0,,0,473,trap,119.0,3.0,,random,415110
+ThreshIntegral SNNv2@imax3,0,4151,11,1,0,,0,477,trap,119.0,3.0,,random,415111
+ThreshIntegral SNNv2@imax3,0,4151,12,1,0,,0,481,trap,119.0,3.0,,random,415112
+ThreshIntegral SNNv2@imax3,0,4151,13,1,0,,0,516,trap,119.0,3.0,,random,415113
+ThreshIntegral SNNv2@imax3,0,4151,14,1,0,,0,524,trap,119.0,3.0,,random,415114
+ThreshIntegral SNNv2@imax3,0,4151,15,1,0,,0,519,trap,119.0,3.0,,random,415115
+ThreshIntegral SNNv2@imax3,0,4151,16,1,0,,0,518,trap,119.0,3.0,,random,415116
+ThreshIntegral SNNv2@imax3,0,4151,17,1,0,,0,490,trap,119.0,3.0,,random,415117
+ThreshIntegral SNNv2@imax3,0,4151,18,1,0,,0,495,trap,119.0,3.0,,random,415118
+ThreshIntegral SNNv2@imax3,0,4151,19,1,0,,0,472,trap,119.0,3.0,,random,415119
+ThreshAdapt gated SNNv2,0,4152,0,0,0,,1,641,trap,122.0,3.0,,random,415200
+ThreshAdapt gated SNNv2,0,4152,1,0,0,,1,96,trap,122.0,3.0,,random,415201
+ThreshAdapt gated SNNv2,0,4152,2,0,0,,0,1501,trap,122.0,3.0,,random,415202
+ThreshAdapt gated SNNv2,0,4152,3,1,0,,0,571,trap,122.0,3.0,,random,415203
+ThreshAdapt gated SNNv2,0,4152,4,1,0,,0,601,trap,122.0,3.0,,random,415204
+ThreshAdapt gated SNNv2,0,4152,5,1,0,,0,591,trap,122.0,3.0,,random,415205
+ThreshAdapt gated SNNv2,0,4152,6,1,0,,0,621,trap,122.0,3.0,,random,415206
+ThreshAdapt gated SNNv2,0,4152,7,0,0,,0,1501,trap,122.0,3.0,,random,415207
+ThreshAdapt gated SNNv2,0,4152,8,0,0,,0,1501,trap,122.0,3.0,,random,415208
+ThreshAdapt gated SNNv2,0,4152,9,1,0,,0,1186,trap,122.0,3.0,,random,415209
+ThreshAdapt gated SNNv2,0,4152,10,0,0,,0,1501,trap,122.0,3.0,,random,415210
+ThreshAdapt gated SNNv2,0,4152,11,1,0,,0,628,trap,122.0,3.0,,random,415211
+ThreshAdapt gated SNNv2,0,4152,12,1,0,,0,650,trap,122.0,3.0,,random,415212
+ThreshAdapt gated SNNv2,0,4152,13,1,0,,0,608,trap,122.0,3.0,,random,415213
+ThreshAdapt gated SNNv2,0,4152,14,1,0,,0,615,trap,122.0,3.0,,random,415214
+ThreshAdapt gated SNNv2,0,4152,15,1,0,,0,610,trap,122.0,3.0,,random,415215
+ThreshAdapt gated SNNv2,0,4152,16,1,0,,0,625,trap,122.0,3.0,,random,415216
+ThreshAdapt gated SNNv2,0,4152,17,1,0,,0,603,trap,122.0,3.0,,random,415217
+ThreshAdapt gated SNNv2,0,4152,18,0,0,,1,644,trap,122.0,3.0,,random,415218
+ThreshAdapt gated SNNv2,0,4152,19,0,0,,0,1501,trap,122.0,3.0,,random,415219
+ThreshIntegral SNNv2@imax4,0,4152,0,0,0,,0,1501,trap,122.0,3.0,,random,415200
+ThreshIntegral SNNv2@imax4,0,4152,1,1,0,,0,606,trap,122.0,3.0,,random,415201
+ThreshIntegral SNNv2@imax4,0,4152,2,0,0,,0,1501,trap,122.0,3.0,,random,415202
+ThreshIntegral SNNv2@imax4,0,4152,3,1,0,,0,586,trap,122.0,3.0,,random,415203
+ThreshIntegral SNNv2@imax4,0,4152,4,1,0,,0,607,trap,122.0,3.0,,random,415204
+ThreshIntegral SNNv2@imax4,0,4152,5,0,0,,0,1501,trap,122.0,3.0,,random,415205
+ThreshIntegral SNNv2@imax4,0,4152,6,1,0,,0,581,trap,122.0,3.0,,random,415206
+ThreshIntegral SNNv2@imax4,0,4152,7,1,0,,0,604,trap,122.0,3.0,,random,415207
+ThreshIntegral SNNv2@imax4,0,4152,8,1,0,,0,591,trap,122.0,3.0,,random,415208
+ThreshIntegral SNNv2@imax4,0,4152,9,1,0,,0,669,trap,122.0,3.0,,random,415209
+ThreshIntegral SNNv2@imax4,0,4152,10,1,0,,0,581,trap,122.0,3.0,,random,415210
+ThreshIntegral SNNv2@imax4,0,4152,11,1,0,,0,640,trap,122.0,3.0,,random,415211
+ThreshIntegral SNNv2@imax4,0,4152,12,1,0,,0,633,trap,122.0,3.0,,random,415212
+ThreshIntegral SNNv2@imax4,0,4152,13,0,0,,0,1501,trap,122.0,3.0,,random,415213
+ThreshIntegral SNNv2@imax4,0,4152,14,0,0,,0,1501,trap,122.0,3.0,,random,415214
+ThreshIntegral SNNv2@imax4,0,4152,15,1,0,,0,603,trap,122.0,3.0,,random,415215
+ThreshIntegral SNNv2@imax4,0,4152,16,1,0,,0,611,trap,122.0,3.0,,random,415216
+ThreshIntegral SNNv2@imax4,0,4152,17,1,0,,0,657,trap,122.0,3.0,,random,415217
+ThreshIntegral SNNv2@imax4,0,4152,18,1,0,,0,1331,trap,122.0,3.0,,random,415218
+ThreshIntegral SNNv2@imax4,0,4152,19,1,0,,0,600,trap,122.0,3.0,,random,415219
+Frozen SNNv2,0,4152,0,0,0,,0,1501,trap,122.0,3.0,,random,415200
+Frozen SNNv2,0,4152,1,0,0,,0,1501,trap,122.0,3.0,,random,415201
+Frozen SNNv2,0,4152,2,0,0,,0,1501,trap,122.0,3.0,,random,415202
+Frozen SNNv2,0,4152,3,0,0,,0,1501,trap,122.0,3.0,,random,415203
+Frozen SNNv2,0,4152,4,0,0,,0,1501,trap,122.0,3.0,,random,415204
+Frozen SNNv2,0,4152,5,1,0,,0,1347,trap,122.0,3.0,,random,415205
+Frozen SNNv2,0,4152,6,1,0,,0,722,trap,122.0,3.0,,random,415206
+Frozen SNNv2,0,4152,7,0,0,,1,614,trap,122.0,3.0,,random,415207
+Frozen SNNv2,0,4152,8,1,0,,0,629,trap,122.0,3.0,,random,415208
+Frozen SNNv2,0,4152,9,1,0,,0,660,trap,122.0,3.0,,random,415209
+Frozen SNNv2,0,4152,10,1,0,,0,1350,trap,122.0,3.0,,random,415210
+Frozen SNNv2,0,4152,11,0,0,,0,1501,trap,122.0,3.0,,random,415211
+Frozen SNNv2,0,4152,12,0,0,,0,1501,trap,122.0,3.0,,random,415212
+Frozen SNNv2,0,4152,13,0,0,,0,1501,trap,122.0,3.0,,random,415213
+Frozen SNNv2,0,4152,14,0,0,,0,1501,trap,122.0,3.0,,random,415214
+Frozen SNNv2,0,4152,15,0,0,,0,1501,trap,122.0,3.0,,random,415215
+Frozen SNNv2,0,4152,16,0,0,,0,1501,trap,122.0,3.0,,random,415216
+Frozen SNNv2,0,4152,17,1,0,,0,1271,trap,122.0,3.0,,random,415217
+Frozen SNNv2,0,4152,18,0,0,,0,1501,trap,122.0,3.0,,random,415218
+Frozen SNNv2,0,4152,19,1,0,,0,622,trap,122.0,3.0,,random,415219
+ThreshIntegral SNNv2@imax3,0,4152,0,0,0,,0,1501,trap,122.0,3.0,,random,415200
+ThreshIntegral SNNv2@imax3,0,4152,1,1,0,,0,693,trap,122.0,3.0,,random,415201
+ThreshIntegral SNNv2@imax3,0,4152,2,0,0,,0,1501,trap,122.0,3.0,,random,415202
+ThreshIntegral SNNv2@imax3,0,4152,3,1,0,,0,678,trap,122.0,3.0,,random,415203
+ThreshIntegral SNNv2@imax3,0,4152,4,1,0,,0,595,trap,122.0,3.0,,random,415204
+ThreshIntegral SNNv2@imax3,0,4152,5,1,0,,0,599,trap,122.0,3.0,,random,415205
+ThreshIntegral SNNv2@imax3,0,4152,6,1,0,,0,613,trap,122.0,3.0,,random,415206
+ThreshIntegral SNNv2@imax3,0,4152,7,0,0,,0,1501,trap,122.0,3.0,,random,415207
+ThreshIntegral SNNv2@imax3,0,4152,8,0,0,,0,1501,trap,122.0,3.0,,random,415208
+ThreshIntegral SNNv2@imax3,0,4152,9,1,0,,0,614,trap,122.0,3.0,,random,415209
+ThreshIntegral SNNv2@imax3,0,4152,10,1,0,,0,591,trap,122.0,3.0,,random,415210
+ThreshIntegral SNNv2@imax3,0,4152,11,1,0,,0,636,trap,122.0,3.0,,random,415211
+ThreshIntegral SNNv2@imax3,0,4152,12,1,0,,0,663,trap,122.0,3.0,,random,415212
+ThreshIntegral SNNv2@imax3,0,4152,13,1,0,,0,635,trap,122.0,3.0,,random,415213
+ThreshIntegral SNNv2@imax3,0,4152,14,1,0,,0,641,trap,122.0,3.0,,random,415214
+ThreshIntegral SNNv2@imax3,0,4152,15,1,0,,0,605,trap,122.0,3.0,,random,415215
+ThreshIntegral SNNv2@imax3,0,4152,16,1,0,,0,629,trap,122.0,3.0,,random,415216
+ThreshIntegral SNNv2@imax3,0,4152,17,1,0,,0,608,trap,122.0,3.0,,random,415217
+ThreshIntegral SNNv2@imax3,0,4152,18,1,0,,0,669,trap,122.0,3.0,,random,415218
+ThreshIntegral SNNv2@imax3,0,4152,19,1,0,,0,612,trap,122.0,3.0,,random,415219
+ThreshIntegral SNNv2@imax1,0,4152,0,0,0,,0,1501,trap,122.0,3.0,,random,415200
+ThreshIntegral SNNv2@imax1,0,4152,1,1,0,,0,726,trap,122.0,3.0,,random,415201
+ThreshIntegral SNNv2@imax1,0,4152,2,1,0,,0,602,trap,122.0,3.0,,random,415202
+ThreshIntegral SNNv2@imax1,0,4152,3,0,0,,0,1501,trap,122.0,3.0,,random,415203
+ThreshIntegral SNNv2@imax1,0,4152,4,0,0,,0,1501,trap,122.0,3.0,,random,415204
+ThreshIntegral SNNv2@imax1,0,4152,5,0,0,,0,1501,trap,122.0,3.0,,random,415205
+ThreshIntegral SNNv2@imax1,0,4152,6,0,0,,0,1501,trap,122.0,3.0,,random,415206
+ThreshIntegral SNNv2@imax1,0,4152,7,0,0,,0,1501,trap,122.0,3.0,,random,415207
+ThreshIntegral SNNv2@imax1,0,4152,8,0,0,,0,1501,trap,122.0,3.0,,random,415208
+ThreshIntegral SNNv2@imax1,0,4152,9,1,0,,0,726,trap,122.0,3.0,,random,415209
+ThreshIntegral SNNv2@imax1,0,4152,10,1,0,,0,630,trap,122.0,3.0,,random,415210
+ThreshIntegral SNNv2@imax1,0,4152,11,1,0,,0,596,trap,122.0,3.0,,random,415211
+ThreshIntegral SNNv2@imax1,0,4152,12,1,0,,0,660,trap,122.0,3.0,,random,415212
+ThreshIntegral SNNv2@imax1,0,4152,13,1,0,,0,593,trap,122.0,3.0,,random,415213
+ThreshIntegral SNNv2@imax1,0,4152,14,1,0,,0,619,trap,122.0,3.0,,random,415214
+ThreshIntegral SNNv2@imax1,0,4152,15,1,0,,0,615,trap,122.0,3.0,,random,415215
+ThreshIntegral SNNv2@imax1,0,4152,16,0,0,,0,1501,trap,122.0,3.0,,random,415216
+ThreshIntegral SNNv2@imax1,0,4152,17,1,0,,0,608,trap,122.0,3.0,,random,415217
+ThreshIntegral SNNv2@imax1,0,4152,18,1,0,,0,628,trap,122.0,3.0,,random,415218
+ThreshIntegral SNNv2@imax1,0,4152,19,1,0,,0,624,trap,122.0,3.0,,random,415219
+ThreshIntegral SNNv2@imax2,0,4152,0,0,0,,0,1501,trap,122.0,3.0,,random,415200
+ThreshIntegral SNNv2@imax2,0,4152,1,1,0,,0,694,trap,122.0,3.0,,random,415201
+ThreshIntegral SNNv2@imax2,0,4152,2,1,0,,0,572,trap,122.0,3.0,,random,415202
+ThreshIntegral SNNv2@imax2,0,4152,3,1,0,,0,612,trap,122.0,3.0,,random,415203
+ThreshIntegral SNNv2@imax2,0,4152,4,0,0,,0,1501,trap,122.0,3.0,,random,415204
+ThreshIntegral SNNv2@imax2,0,4152,5,0,0,,0,1501,trap,122.0,3.0,,random,415205
+ThreshIntegral SNNv2@imax2,0,4152,6,1,0,,0,731,trap,122.0,3.0,,random,415206
+ThreshIntegral SNNv2@imax2,0,4152,7,1,0,,0,580,trap,122.0,3.0,,random,415207
+ThreshIntegral SNNv2@imax2,0,4152,8,1,0,,0,620,trap,122.0,3.0,,random,415208
+ThreshIntegral SNNv2@imax2,0,4152,9,1,0,,0,656,trap,122.0,3.0,,random,415209
+ThreshIntegral SNNv2@imax2,0,4152,10,1,0,,0,600,trap,122.0,3.0,,random,415210
+ThreshIntegral SNNv2@imax2,0,4152,11,1,0,,0,1304,trap,122.0,3.0,,random,415211
+ThreshIntegral SNNv2@imax2,0,4152,12,0,0,,0,1501,trap,122.0,3.0,,random,415212
+ThreshIntegral SNNv2@imax2,0,4152,13,1,0,,0,698,trap,122.0,3.0,,random,415213
+ThreshIntegral SNNv2@imax2,0,4152,14,0,0,,1,143,trap,122.0,3.0,,random,415214
+ThreshIntegral SNNv2@imax2,0,4152,15,1,0,,0,605,trap,122.0,3.0,,random,415215
+ThreshIntegral SNNv2@imax2,0,4152,16,0,0,,0,1501,trap,122.0,3.0,,random,415216
+ThreshIntegral SNNv2@imax2,0,4152,17,1,0,,0,724,trap,122.0,3.0,,random,415217
+ThreshIntegral SNNv2@imax2,0,4152,18,1,0,,0,590,trap,122.0,3.0,,random,415218
+ThreshIntegral SNNv2@imax2,0,4152,19,1,0,,0,640,trap,122.0,3.0,,random,415219
+Frozen SNNv2,0,4153,0,0,1,static,0,854,trap,128.0,3.0,,random,415300
+Frozen SNNv2,0,4153,1,0,1,static,0,507,trap,128.0,3.0,,random,415301
+Frozen SNNv2,0,4153,2,1,0,,0,1118,trap,128.0,3.0,,random,415302
+Frozen SNNv2,0,4153,3,0,0,,0,1501,trap,128.0,3.0,,random,415303
+Frozen SNNv2,0,4153,4,0,0,,0,1501,trap,128.0,3.0,,random,415304
+Frozen SNNv2,0,4153,5,0,1,static,0,861,trap,128.0,3.0,,random,415305
+Frozen SNNv2,0,4153,6,0,0,,0,1501,trap,128.0,3.0,,random,415306
+Frozen SNNv2,0,4153,7,0,1,static,0,878,trap,128.0,3.0,,random,415307
+Frozen SNNv2,0,4153,8,1,0,,0,1097,trap,128.0,3.0,,random,415308
+Frozen SNNv2,0,4153,9,0,1,static,0,784,trap,128.0,3.0,,random,415309
+Frozen SNNv2,0,4153,10,1,0,,0,1126,trap,128.0,3.0,,random,415310
+Frozen SNNv2,0,4153,11,0,1,static,0,908,trap,128.0,3.0,,random,415311
+Frozen SNNv2,0,4153,12,1,0,,0,1167,trap,128.0,3.0,,random,415312
+Frozen SNNv2,0,4153,13,1,0,,0,1132,trap,128.0,3.0,,random,415313
+Frozen SNNv2,0,4153,14,1,0,,0,1082,trap,128.0,3.0,,random,415314
+Frozen SNNv2,0,4153,15,0,1,static,0,797,trap,128.0,3.0,,random,415315
+Frozen SNNv2,0,4153,16,0,0,,0,1501,trap,128.0,3.0,,random,415316
+Frozen SNNv2,0,4153,17,0,0,,0,1501,trap,128.0,3.0,,random,415317
+Frozen SNNv2,0,4153,18,0,1,static,0,874,trap,128.0,3.0,,random,415318
+Frozen SNNv2,0,4153,19,1,0,,0,1118,trap,128.0,3.0,,random,415319
+ThreshAdapt gated SNNv2,0,4153,0,0,1,static,0,670,trap,128.0,3.0,,random,415300
+ThreshAdapt gated SNNv2,0,4153,1,0,1,static,0,845,trap,128.0,3.0,,random,415301
+ThreshAdapt gated SNNv2,0,4153,2,0,1,static,0,882,trap,128.0,3.0,,random,415302
+ThreshAdapt gated SNNv2,0,4153,3,0,1,static,0,859,trap,128.0,3.0,,random,415303
+ThreshAdapt gated SNNv2,0,4153,4,0,1,static,0,435,trap,128.0,3.0,,random,415304
+ThreshAdapt gated SNNv2,0,4153,5,0,1,static,0,1011,trap,128.0,3.0,,random,415305
+ThreshAdapt gated SNNv2,0,4153,6,0,1,static,0,924,trap,128.0,3.0,,random,415306
+ThreshAdapt gated SNNv2,0,4153,7,0,1,static,0,756,trap,128.0,3.0,,random,415307
+ThreshAdapt gated SNNv2,0,4153,8,1,0,,0,1127,trap,128.0,3.0,,random,415308
+ThreshAdapt gated SNNv2,0,4153,9,0,1,static,0,536,trap,128.0,3.0,,random,415309
+ThreshAdapt gated SNNv2,0,4153,10,0,1,static,0,934,trap,128.0,3.0,,random,415310
+ThreshAdapt gated SNNv2,0,4153,11,1,0,,0,1111,trap,128.0,3.0,,random,415311
+ThreshAdapt gated SNNv2,0,4153,12,0,1,static,0,844,trap,128.0,3.0,,random,415312
+ThreshAdapt gated SNNv2,0,4153,13,0,1,static,0,513,trap,128.0,3.0,,random,415313
+ThreshAdapt gated SNNv2,0,4153,14,0,1,static,0,440,trap,128.0,3.0,,random,415314
+ThreshAdapt gated SNNv2,0,4153,15,0,1,static,0,549,trap,128.0,3.0,,random,415315
+ThreshAdapt gated SNNv2,0,4153,16,0,1,static,0,551,trap,128.0,3.0,,random,415316
+ThreshAdapt gated SNNv2,0,4153,17,1,0,,0,1062,trap,128.0,3.0,,random,415317
+ThreshAdapt gated SNNv2,0,4153,18,0,1,static,0,499,trap,128.0,3.0,,random,415318
+ThreshAdapt gated SNNv2,0,4153,19,0,1,static,0,516,trap,128.0,3.0,,random,415319
+ThreshIntegral SNNv2@imax3,0,4153,0,0,1,static,0,856,trap,128.0,3.0,,random,415300
+ThreshIntegral SNNv2@imax3,0,4153,1,0,1,static,0,459,trap,128.0,3.0,,random,415301
+ThreshIntegral SNNv2@imax3,0,4153,2,1,0,,0,1074,trap,128.0,3.0,,random,415302
+ThreshIntegral SNNv2@imax3,0,4153,3,1,0,,0,1152,trap,128.0,3.0,,random,415303
+ThreshIntegral SNNv2@imax3,0,4153,4,1,0,,0,1113,trap,128.0,3.0,,random,415304
+ThreshIntegral SNNv2@imax3,0,4153,5,1,0,,0,1163,trap,128.0,3.0,,random,415305
+ThreshIntegral SNNv2@imax3,0,4153,6,0,1,static,0,493,trap,128.0,3.0,,random,415306
+ThreshIntegral SNNv2@imax3,0,4153,7,1,0,,0,1129,trap,128.0,3.0,,random,415307
+ThreshIntegral SNNv2@imax3,0,4153,8,0,1,static,0,492,trap,128.0,3.0,,random,415308
+ThreshIntegral SNNv2@imax3,0,4153,9,1,0,,0,1072,trap,128.0,3.0,,random,415309
+ThreshIntegral SNNv2@imax3,0,4153,10,0,1,static,0,555,trap,128.0,3.0,,random,415310
+ThreshIntegral SNNv2@imax3,0,4153,11,0,0,,0,1501,trap,128.0,3.0,,random,415311
+ThreshIntegral SNNv2@imax3,0,4153,12,0,1,static,0,497,trap,128.0,3.0,,random,415312
+ThreshIntegral SNNv2@imax3,0,4153,13,0,1,static,0,857,trap,128.0,3.0,,random,415313
+ThreshIntegral SNNv2@imax3,0,4153,14,0,1,static,0,1432,trap,128.0,3.0,,random,415314
+ThreshIntegral SNNv2@imax3,0,4153,15,0,0,,0,1501,trap,128.0,3.0,,random,415315
+ThreshIntegral SNNv2@imax3,0,4153,16,0,1,static,0,667,trap,128.0,3.0,,random,415316
+ThreshIntegral SNNv2@imax3,0,4153,17,0,1,static,0,582,trap,128.0,3.0,,random,415317
+ThreshIntegral SNNv2@imax3,0,4153,18,0,1,static,0,484,trap,128.0,3.0,,random,415318
+ThreshIntegral SNNv2@imax3,0,4153,19,0,0,,0,1501,trap,128.0,3.0,,random,415319
+ThreshIntegral SNNv2@imax4,0,4153,0,1,0,,0,1114,trap,128.0,3.0,,random,415300
+ThreshIntegral SNNv2@imax4,0,4153,1,1,0,,0,1132,trap,128.0,3.0,,random,415301
+ThreshIntegral SNNv2@imax4,0,4153,2,1,0,,0,1117,trap,128.0,3.0,,random,415302
+ThreshIntegral SNNv2@imax4,0,4153,3,0,1,static,0,518,trap,128.0,3.0,,random,415303
+ThreshIntegral SNNv2@imax4,0,4153,4,0,1,static,0,779,trap,128.0,3.0,,random,415304
+ThreshIntegral SNNv2@imax4,0,4153,5,1,0,,0,1183,trap,128.0,3.0,,random,415305
+ThreshIntegral SNNv2@imax4,0,4153,6,0,0,,0,1501,trap,128.0,3.0,,random,415306
+ThreshIntegral SNNv2@imax4,0,4153,7,0,1,static,0,635,trap,128.0,3.0,,random,415307
+ThreshIntegral SNNv2@imax4,0,4153,8,1,0,,0,1099,trap,128.0,3.0,,random,415308
+ThreshIntegral SNNv2@imax4,0,4153,9,1,0,,0,1105,trap,128.0,3.0,,random,415309
+ThreshIntegral SNNv2@imax4,0,4153,10,1,0,,0,1089,trap,128.0,3.0,,random,415310
+ThreshIntegral SNNv2@imax4,0,4153,11,0,1,static,0,557,trap,128.0,3.0,,random,415311
+ThreshIntegral SNNv2@imax4,0,4153,12,1,0,,0,1113,trap,128.0,3.0,,random,415312
+ThreshIntegral SNNv2@imax4,0,4153,13,1,0,,0,1130,trap,128.0,3.0,,random,415313
+ThreshIntegral SNNv2@imax4,0,4153,14,0,0,,0,1501,trap,128.0,3.0,,random,415314
+ThreshIntegral SNNv2@imax4,0,4153,15,1,0,,0,1087,trap,128.0,3.0,,random,415315
+ThreshIntegral SNNv2@imax4,0,4153,16,0,0,,0,1501,trap,128.0,3.0,,random,415316
+ThreshIntegral SNNv2@imax4,0,4153,17,0,1,static,0,952,trap,128.0,3.0,,random,415317
+ThreshIntegral SNNv2@imax4,0,4153,18,1,0,,0,1132,trap,128.0,3.0,,random,415318
+ThreshIntegral SNNv2@imax4,0,4153,19,1,0,,0,1177,trap,128.0,3.0,,random,415319
+Frozen SNNv2,1,4154,0,0,1,static,0,199,trap,118.0,3.0,,random,415400
+Frozen SNNv2,1,4154,1,0,1,static,0,224,trap,118.0,3.0,,random,415401
+Frozen SNNv2,1,4154,2,1,0,,0,671,trap,118.0,3.0,,random,415402
+Frozen SNNv2,1,4154,3,0,1,static,0,207,trap,118.0,3.0,,random,415403
+Frozen SNNv2,1,4154,4,0,1,static,0,267,trap,118.0,3.0,,random,415404
+Frozen SNNv2,1,4154,5,1,0,,0,604,trap,118.0,3.0,,random,415405
+Frozen SNNv2,1,4154,6,0,0,,1,93,trap,118.0,3.0,,random,415406
+Frozen SNNv2,1,4154,7,0,1,static,0,209,trap,118.0,3.0,,random,415407
+Frozen SNNv2,1,4154,8,1,0,,0,521,trap,118.0,3.0,,random,415408
+Frozen SNNv2,1,4154,9,0,1,static,0,213,trap,118.0,3.0,,random,415409
+Frozen SNNv2,1,4154,10,0,1,static,0,232,trap,118.0,3.0,,random,415410
+Frozen SNNv2,1,4154,11,0,1,static,0,218,trap,118.0,3.0,,random,415411
+Frozen SNNv2,1,4154,12,1,0,,0,755,trap,118.0,3.0,,random,415412
+Frozen SNNv2,1,4154,13,0,1,static,0,209,trap,118.0,3.0,,random,415413
+Frozen SNNv2,1,4154,14,0,1,static,0,240,trap,118.0,3.0,,random,415414
+Frozen SNNv2,1,4154,15,0,1,static,0,218,trap,118.0,3.0,,random,415415
+Frozen SNNv2,1,4154,16,0,1,static,0,230,trap,118.0,3.0,,random,415416
+Frozen SNNv2,1,4154,17,1,0,,0,556,trap,118.0,3.0,,random,415417
+Frozen SNNv2,1,4154,18,1,0,,0,623,trap,118.0,3.0,,random,415418
+Frozen SNNv2,1,4154,19,0,1,static,0,234,trap,118.0,3.0,,random,415419
+ThreshAdapt gated SNNv2,1,4154,0,0,1,static,0,207,trap,118.0,3.0,,random,415400
+ThreshAdapt gated SNNv2,1,4154,1,0,1,static,0,205,trap,118.0,3.0,,random,415401
+ThreshAdapt gated SNNv2,1,4154,2,0,1,static,0,236,trap,118.0,3.0,,random,415402
+ThreshAdapt gated SNNv2,1,4154,3,0,1,static,0,207,trap,118.0,3.0,,random,415403
+ThreshAdapt gated SNNv2,1,4154,4,0,1,static,0,226,trap,118.0,3.0,,random,415404
+ThreshAdapt gated SNNv2,1,4154,5,1,0,,0,646,trap,118.0,3.0,,random,415405
+ThreshAdapt gated SNNv2,1,4154,6,1,0,,0,534,trap,118.0,3.0,,random,415406
+ThreshAdapt gated SNNv2,1,4154,7,1,0,,0,569,trap,118.0,3.0,,random,415407
+ThreshAdapt gated SNNv2,1,4154,8,1,0,,0,540,trap,118.0,3.0,,random,415408
+ThreshAdapt gated SNNv2,1,4154,9,1,0,,0,547,trap,118.0,3.0,,random,415409
+ThreshAdapt gated SNNv2,1,4154,10,1,0,,0,544,trap,118.0,3.0,,random,415410
+ThreshAdapt gated SNNv2,1,4154,11,1,0,,0,648,trap,118.0,3.0,,random,415411
+ThreshAdapt gated SNNv2,1,4154,12,1,0,,0,523,trap,118.0,3.0,,random,415412
+ThreshAdapt gated SNNv2,1,4154,13,1,0,,0,534,trap,118.0,3.0,,random,415413
+ThreshAdapt gated SNNv2,1,4154,14,1,0,,0,578,trap,118.0,3.0,,random,415414
+ThreshAdapt gated SNNv2,1,4154,15,1,0,,0,588,trap,118.0,3.0,,random,415415
+ThreshAdapt gated SNNv2,1,4154,16,1,0,,0,512,trap,118.0,3.0,,random,415416
+ThreshAdapt gated SNNv2,1,4154,17,1,0,,0,602,trap,118.0,3.0,,random,415417
+ThreshAdapt gated SNNv2,1,4154,18,1,0,,0,528,trap,118.0,3.0,,random,415418
+ThreshAdapt gated SNNv2,1,4154,19,1,0,,0,529,trap,118.0,3.0,,random,415419
+ThreshIntegral SNNv2@imax1,0,4153,0,0,1,static,0,856,trap,128.0,3.0,,random,415300
+ThreshIntegral SNNv2@imax1,0,4153,1,0,1,static,0,459,trap,128.0,3.0,,random,415301
+ThreshIntegral SNNv2@imax1,0,4153,2,1,0,,0,1074,trap,128.0,3.0,,random,415302
+ThreshIntegral SNNv2@imax1,0,4153,3,1,0,,0,1152,trap,128.0,3.0,,random,415303
+ThreshIntegral SNNv2@imax1,0,4153,4,1,0,,0,1113,trap,128.0,3.0,,random,415304
+ThreshIntegral SNNv2@imax1,0,4153,5,1,0,,0,1163,trap,128.0,3.0,,random,415305
+ThreshIntegral SNNv2@imax1,0,4153,6,0,1,static,0,493,trap,128.0,3.0,,random,415306
+ThreshIntegral SNNv2@imax1,0,4153,7,1,0,,0,1129,trap,128.0,3.0,,random,415307
+ThreshIntegral SNNv2@imax1,0,4153,8,0,1,static,0,492,trap,128.0,3.0,,random,415308
+ThreshIntegral SNNv2@imax1,0,4153,9,1,0,,0,1072,trap,128.0,3.0,,random,415309
+ThreshIntegral SNNv2@imax1,0,4153,10,0,1,static,0,555,trap,128.0,3.0,,random,415310
+ThreshIntegral SNNv2@imax1,0,4153,11,0,0,,0,1501,trap,128.0,3.0,,random,415311
+ThreshIntegral SNNv2@imax1,0,4153,12,0,1,static,0,497,trap,128.0,3.0,,random,415312
+ThreshIntegral SNNv2@imax1,0,4153,13,0,1,static,0,857,trap,128.0,3.0,,random,415313
+ThreshIntegral SNNv2@imax1,0,4153,14,0,1,static,0,1432,trap,128.0,3.0,,random,415314
+ThreshIntegral SNNv2@imax1,0,4153,15,0,1,static,0,750,trap,128.0,3.0,,random,415315
+ThreshIntegral SNNv2@imax1,0,4153,16,0,1,static,0,623,trap,128.0,3.0,,random,415316
+ThreshIntegral SNNv2@imax1,0,4153,17,0,0,,0,1501,trap,128.0,3.0,,random,415317
+ThreshIntegral SNNv2@imax1,0,4153,18,0,1,static,0,678,trap,128.0,3.0,,random,415318
+ThreshIntegral SNNv2@imax1,0,4153,19,0,1,static,0,651,trap,128.0,3.0,,random,415319
+ThreshIntegral SNNv2@imax4,1,4154,0,0,1,static,0,207,trap,118.0,3.0,,random,415400
+ThreshIntegral SNNv2@imax4,1,4154,1,0,1,static,0,205,trap,118.0,3.0,,random,415401
+ThreshIntegral SNNv2@imax4,1,4154,2,0,1,static,0,236,trap,118.0,3.0,,random,415402
+ThreshIntegral SNNv2@imax4,1,4154,3,0,1,static,0,207,trap,118.0,3.0,,random,415403
+ThreshIntegral SNNv2@imax4,1,4154,4,0,1,static,0,226,trap,118.0,3.0,,random,415404
+ThreshIntegral SNNv2@imax4,1,4154,5,1,0,,0,610,trap,118.0,3.0,,random,415405
+ThreshIntegral SNNv2@imax4,1,4154,6,1,0,,0,535,trap,118.0,3.0,,random,415406
+ThreshIntegral SNNv2@imax4,1,4154,7,1,0,,0,541,trap,118.0,3.0,,random,415407
+ThreshIntegral SNNv2@imax4,1,4154,8,1,0,,0,472,trap,118.0,3.0,,random,415408
+ThreshIntegral SNNv2@imax4,1,4154,9,1,0,,0,546,trap,118.0,3.0,,random,415409
+ThreshIntegral SNNv2@imax4,1,4154,10,1,0,,0,544,trap,118.0,3.0,,random,415410
+ThreshIntegral SNNv2@imax4,1,4154,11,1,0,,0,565,trap,118.0,3.0,,random,415411
+ThreshIntegral SNNv2@imax4,1,4154,12,1,0,,0,533,trap,118.0,3.0,,random,415412
+ThreshIntegral SNNv2@imax4,1,4154,13,1,0,,0,521,trap,118.0,3.0,,random,415413
+ThreshIntegral SNNv2@imax4,1,4154,14,0,1,static,0,214,trap,118.0,3.0,,random,415414
+ThreshIntegral SNNv2@imax4,1,4154,15,1,0,,0,596,trap,118.0,3.0,,random,415415
+ThreshIntegral SNNv2@imax4,1,4154,16,1,0,,0,512,trap,118.0,3.0,,random,415416
+ThreshIntegral SNNv2@imax4,1,4154,17,1,0,,0,589,trap,118.0,3.0,,random,415417
+ThreshIntegral SNNv2@imax4,1,4154,18,1,0,,0,579,trap,118.0,3.0,,random,415418
+ThreshIntegral SNNv2@imax4,1,4154,19,1,0,,0,564,trap,118.0,3.0,,random,415419
+ThreshIntegral SNNv2@imax3,1,4154,0,0,1,static,0,207,trap,118.0,3.0,,random,415400
+ThreshIntegral SNNv2@imax3,1,4154,1,0,1,static,0,205,trap,118.0,3.0,,random,415401
+ThreshIntegral SNNv2@imax3,1,4154,2,0,1,static,0,236,trap,118.0,3.0,,random,415402
+ThreshIntegral SNNv2@imax3,1,4154,3,0,1,static,0,207,trap,118.0,3.0,,random,415403
+ThreshIntegral SNNv2@imax3,1,4154,4,0,1,static,0,226,trap,118.0,3.0,,random,415404
+ThreshIntegral SNNv2@imax3,1,4154,5,1,0,,0,610,trap,118.0,3.0,,random,415405
+ThreshIntegral SNNv2@imax3,1,4154,6,1,0,,0,535,trap,118.0,3.0,,random,415406
+ThreshIntegral SNNv2@imax3,1,4154,7,1,0,,0,541,trap,118.0,3.0,,random,415407
+ThreshIntegral SNNv2@imax3,1,4154,8,1,0,,0,472,trap,118.0,3.0,,random,415408
+ThreshIntegral SNNv2@imax3,1,4154,9,1,0,,0,546,trap,118.0,3.0,,random,415409
+ThreshIntegral SNNv2@imax3,1,4154,10,1,0,,0,544,trap,118.0,3.0,,random,415410
+ThreshIntegral SNNv2@imax3,1,4154,11,1,0,,0,565,trap,118.0,3.0,,random,415411
+ThreshIntegral SNNv2@imax3,1,4154,12,1,0,,0,533,trap,118.0,3.0,,random,415412
+ThreshIntegral SNNv2@imax3,1,4154,13,1,0,,0,521,trap,118.0,3.0,,random,415413
+ThreshIntegral SNNv2@imax3,1,4154,14,0,1,static,0,214,trap,118.0,3.0,,random,415414
+ThreshIntegral SNNv2@imax3,1,4154,15,1,0,,0,596,trap,118.0,3.0,,random,415415
+ThreshIntegral SNNv2@imax3,1,4154,16,1,0,,0,512,trap,118.0,3.0,,random,415416
+ThreshIntegral SNNv2@imax3,1,4154,17,1,0,,0,589,trap,118.0,3.0,,random,415417
+ThreshIntegral SNNv2@imax3,1,4154,18,1,0,,0,579,trap,118.0,3.0,,random,415418
+ThreshIntegral SNNv2@imax3,1,4154,19,1,0,,0,564,trap,118.0,3.0,,random,415419
+ThreshIntegral SNNv2@imax2,0,4153,0,0,1,static,0,856,trap,128.0,3.0,,random,415300
+ThreshIntegral SNNv2@imax2,0,4153,1,0,1,static,0,459,trap,128.0,3.0,,random,415301
+ThreshIntegral SNNv2@imax2,0,4153,2,1,0,,0,1074,trap,128.0,3.0,,random,415302
+ThreshIntegral SNNv2@imax2,0,4153,3,1,0,,0,1152,trap,128.0,3.0,,random,415303
+ThreshIntegral SNNv2@imax2,0,4153,4,1,0,,0,1113,trap,128.0,3.0,,random,415304
+ThreshIntegral SNNv2@imax2,0,4153,5,1,0,,0,1163,trap,128.0,3.0,,random,415305
+ThreshIntegral SNNv2@imax2,0,4153,6,0,1,static,0,493,trap,128.0,3.0,,random,415306
+ThreshIntegral SNNv2@imax2,0,4153,7,1,0,,0,1129,trap,128.0,3.0,,random,415307
+ThreshIntegral SNNv2@imax2,0,4153,8,0,1,static,0,492,trap,128.0,3.0,,random,415308
+ThreshIntegral SNNv2@imax2,0,4153,9,1,0,,0,1072,trap,128.0,3.0,,random,415309
+ThreshIntegral SNNv2@imax2,0,4153,10,0,1,static,0,555,trap,128.0,3.0,,random,415310
+ThreshIntegral SNNv2@imax2,0,4153,11,0,0,,0,1501,trap,128.0,3.0,,random,415311
+ThreshIntegral SNNv2@imax2,0,4153,12,0,1,static,0,497,trap,128.0,3.0,,random,415312
+ThreshIntegral SNNv2@imax2,0,4153,13,0,1,static,0,857,trap,128.0,3.0,,random,415313
+ThreshIntegral SNNv2@imax2,0,4153,14,0,1,static,0,1432,trap,128.0,3.0,,random,415314
+ThreshIntegral SNNv2@imax2,0,4153,15,0,1,static,0,584,trap,128.0,3.0,,random,415315
+ThreshIntegral SNNv2@imax2,0,4153,16,0,0,,0,1501,trap,128.0,3.0,,random,415316
+ThreshIntegral SNNv2@imax2,0,4153,17,0,1,static,0,625,trap,128.0,3.0,,random,415317
+ThreshIntegral SNNv2@imax2,0,4153,18,0,0,,0,1501,trap,128.0,3.0,,random,415318
+ThreshIntegral SNNv2@imax2,0,4153,19,0,1,static,0,686,trap,128.0,3.0,,random,415319
+ThreshIntegral SNNv2@imax2,1,4154,0,0,1,static,0,207,trap,118.0,3.0,,random,415400
+ThreshIntegral SNNv2@imax2,1,4154,1,0,1,static,0,205,trap,118.0,3.0,,random,415401
+ThreshIntegral SNNv2@imax2,1,4154,2,0,1,static,0,236,trap,118.0,3.0,,random,415402
+ThreshIntegral SNNv2@imax2,1,4154,3,0,1,static,0,207,trap,118.0,3.0,,random,415403
+ThreshIntegral SNNv2@imax2,1,4154,4,0,1,static,0,226,trap,118.0,3.0,,random,415404
+ThreshIntegral SNNv2@imax2,1,4154,5,1,0,,0,610,trap,118.0,3.0,,random,415405
+ThreshIntegral SNNv2@imax2,1,4154,6,1,0,,0,535,trap,118.0,3.0,,random,415406
+ThreshIntegral SNNv2@imax2,1,4154,7,1,0,,0,541,trap,118.0,3.0,,random,415407
+ThreshIntegral SNNv2@imax2,1,4154,8,1,0,,0,472,trap,118.0,3.0,,random,415408
+ThreshIntegral SNNv2@imax2,1,4154,9,1,0,,0,546,trap,118.0,3.0,,random,415409
+ThreshIntegral SNNv2@imax2,1,4154,10,1,0,,0,544,trap,118.0,3.0,,random,415410
+ThreshIntegral SNNv2@imax2,1,4154,11,1,0,,0,565,trap,118.0,3.0,,random,415411
+ThreshIntegral SNNv2@imax2,1,4154,12,1,0,,0,533,trap,118.0,3.0,,random,415412
+ThreshIntegral SNNv2@imax2,1,4154,13,1,0,,0,521,trap,118.0,3.0,,random,415413
+ThreshIntegral SNNv2@imax2,1,4154,14,0,1,static,0,214,trap,118.0,3.0,,random,415414
+ThreshIntegral SNNv2@imax2,1,4154,15,1,0,,0,596,trap,118.0,3.0,,random,415415
+ThreshIntegral SNNv2@imax2,1,4154,16,1,0,,0,512,trap,118.0,3.0,,random,415416
+ThreshIntegral SNNv2@imax2,1,4154,17,1,0,,0,589,trap,118.0,3.0,,random,415417
+ThreshIntegral SNNv2@imax2,1,4154,18,1,0,,0,579,trap,118.0,3.0,,random,415418
+ThreshIntegral SNNv2@imax2,1,4154,19,1,0,,0,564,trap,118.0,3.0,,random,415419
+ThreshIntegral SNNv2@imax1,1,4154,0,0,1,static,0,207,trap,118.0,3.0,,random,415400
+ThreshIntegral SNNv2@imax1,1,4154,1,0,1,static,0,205,trap,118.0,3.0,,random,415401
+ThreshIntegral SNNv2@imax1,1,4154,2,0,1,static,0,236,trap,118.0,3.0,,random,415402
+ThreshIntegral SNNv2@imax1,1,4154,3,0,1,static,0,207,trap,118.0,3.0,,random,415403
+ThreshIntegral SNNv2@imax1,1,4154,4,0,1,static,0,226,trap,118.0,3.0,,random,415404
+ThreshIntegral SNNv2@imax1,1,4154,5,1,0,,0,610,trap,118.0,3.0,,random,415405
+ThreshIntegral SNNv2@imax1,1,4154,6,1,0,,0,535,trap,118.0,3.0,,random,415406
+ThreshIntegral SNNv2@imax1,1,4154,7,1,0,,0,541,trap,118.0,3.0,,random,415407
+ThreshIntegral SNNv2@imax1,1,4154,8,1,0,,0,472,trap,118.0,3.0,,random,415408
+ThreshIntegral SNNv2@imax1,1,4154,9,1,0,,0,546,trap,118.0,3.0,,random,415409
+ThreshIntegral SNNv2@imax1,1,4154,10,1,0,,0,544,trap,118.0,3.0,,random,415410
+ThreshIntegral SNNv2@imax1,1,4154,11,1,0,,0,565,trap,118.0,3.0,,random,415411
+ThreshIntegral SNNv2@imax1,1,4154,12,1,0,,0,533,trap,118.0,3.0,,random,415412
+ThreshIntegral SNNv2@imax1,1,4154,13,1,0,,0,521,trap,118.0,3.0,,random,415413
+ThreshIntegral SNNv2@imax1,1,4154,14,0,1,static,0,214,trap,118.0,3.0,,random,415414
+ThreshIntegral SNNv2@imax1,1,4154,15,1,0,,0,596,trap,118.0,3.0,,random,415415
+ThreshIntegral SNNv2@imax1,1,4154,16,1,0,,0,512,trap,118.0,3.0,,random,415416
+ThreshIntegral SNNv2@imax1,1,4154,17,1,0,,0,589,trap,118.0,3.0,,random,415417
+ThreshIntegral SNNv2@imax1,1,4154,18,1,0,,0,579,trap,118.0,3.0,,random,415418
+ThreshIntegral SNNv2@imax1,1,4154,19,1,0,,0,564,trap,118.0,3.0,,random,415419
+ThreshIntegral SNNv2@imax4,1,4155,0,0,1,static,0,289,trap,80.0,3.0,,random,415500
+ThreshIntegral SNNv2@imax4,1,4155,1,1,0,,0,1246,trap,80.0,3.0,,random,415501
+ThreshIntegral SNNv2@imax4,1,4155,2,1,0,,0,1000,trap,80.0,3.0,,random,415502
+ThreshIntegral SNNv2@imax4,1,4155,3,1,0,,0,1093,trap,80.0,3.0,,random,415503
+ThreshIntegral SNNv2@imax4,1,4155,4,1,0,,0,1133,trap,80.0,3.0,,random,415504
+ThreshIntegral SNNv2@imax4,1,4155,5,1,0,,0,958,trap,80.0,3.0,,random,415505
+ThreshIntegral SNNv2@imax4,1,4155,6,1,0,,0,986,trap,80.0,3.0,,random,415506
+ThreshIntegral SNNv2@imax4,1,4155,7,1,0,,0,969,trap,80.0,3.0,,random,415507
+ThreshIntegral SNNv2@imax4,1,4155,8,1,0,,0,911,trap,80.0,3.0,,random,415508
+ThreshIntegral SNNv2@imax4,1,4155,9,0,1,static,0,776,trap,80.0,3.0,,random,415509
+ThreshIntegral SNNv2@imax4,1,4155,10,0,1,static,0,248,trap,80.0,3.0,,random,415510
+ThreshIntegral SNNv2@imax4,1,4155,11,0,1,static,0,231,trap,80.0,3.0,,random,415511
+ThreshIntegral SNNv2@imax4,1,4155,12,0,1,static,0,237,trap,80.0,3.0,,random,415512
+ThreshIntegral SNNv2@imax4,1,4155,13,0,1,static,0,238,trap,80.0,3.0,,random,415513
+ThreshIntegral SNNv2@imax4,1,4155,14,0,1,static,0,265,trap,80.0,3.0,,random,415514
+ThreshIntegral SNNv2@imax4,1,4155,15,0,1,static,0,275,trap,80.0,3.0,,random,415515
+ThreshIntegral SNNv2@imax4,1,4155,16,0,1,static,0,293,trap,80.0,3.0,,random,415516
+ThreshIntegral SNNv2@imax4,1,4155,17,1,0,,0,1076,trap,80.0,3.0,,random,415517
+ThreshIntegral SNNv2@imax4,1,4155,18,1,0,,0,991,trap,80.0,3.0,,random,415518
+ThreshIntegral SNNv2@imax4,1,4155,19,0,1,static,0,348,trap,80.0,3.0,,random,415519
+ThreshAdapt gated SNNv2,1,4155,0,0,1,static,0,289,trap,80.0,3.0,,random,415500
+ThreshAdapt gated SNNv2,1,4155,1,0,1,static,0,299,trap,80.0,3.0,,random,415501
+ThreshAdapt gated SNNv2,1,4155,2,1,0,,0,1144,trap,80.0,3.0,,random,415502
+ThreshAdapt gated SNNv2,1,4155,3,1,0,,0,1421,trap,80.0,3.0,,random,415503
+ThreshAdapt gated SNNv2,1,4155,4,1,0,,0,1005,trap,80.0,3.0,,random,415504
+ThreshAdapt gated SNNv2,1,4155,5,1,0,,0,1145,trap,80.0,3.0,,random,415505
+ThreshAdapt gated SNNv2,1,4155,6,0,1,static,0,641,trap,80.0,3.0,,random,415506
+ThreshAdapt gated SNNv2,1,4155,7,0,0,,1,436,trap,80.0,3.0,,random,415507
+ThreshAdapt gated SNNv2,1,4155,8,0,1,static,0,406,trap,80.0,3.0,,random,415508
+ThreshAdapt gated SNNv2,1,4155,9,0,1,static,0,327,trap,80.0,3.0,,random,415509
+ThreshAdapt gated SNNv2,1,4155,10,0,1,static,0,203,trap,80.0,3.0,,random,415510
+ThreshAdapt gated SNNv2,1,4155,11,1,0,,0,1153,trap,80.0,3.0,,random,415511
+ThreshAdapt gated SNNv2,1,4155,12,1,0,,0,1182,trap,80.0,3.0,,random,415512
+ThreshAdapt gated SNNv2,1,4155,13,1,0,,0,1258,trap,80.0,3.0,,random,415513
+ThreshAdapt gated SNNv2,1,4155,14,1,0,,0,1125,trap,80.0,3.0,,random,415514
+ThreshAdapt gated SNNv2,1,4155,15,0,1,static,0,459,trap,80.0,3.0,,random,415515
+ThreshAdapt gated SNNv2,1,4155,16,1,0,,0,1168,trap,80.0,3.0,,random,415516
+ThreshAdapt gated SNNv2,1,4155,17,1,0,,0,1108,trap,80.0,3.0,,random,415517
+ThreshAdapt gated SNNv2,1,4155,18,1,0,,0,1103,trap,80.0,3.0,,random,415518
+ThreshAdapt gated SNNv2,1,4155,19,1,0,,0,1279,trap,80.0,3.0,,random,415519
+ThreshIntegral SNNv2@imax3,1,4155,0,0,1,static,0,289,trap,80.0,3.0,,random,415500
+ThreshIntegral SNNv2@imax3,1,4155,1,1,0,,0,1180,trap,80.0,3.0,,random,415501
+ThreshIntegral SNNv2@imax3,1,4155,2,1,0,,0,1150,trap,80.0,3.0,,random,415502
+ThreshIntegral SNNv2@imax3,1,4155,3,1,0,,0,1081,trap,80.0,3.0,,random,415503
+ThreshIntegral SNNv2@imax3,1,4155,4,1,0,,0,1065,trap,80.0,3.0,,random,415504
+ThreshIntegral SNNv2@imax3,1,4155,5,1,0,,0,1322,trap,80.0,3.0,,random,415505
+ThreshIntegral SNNv2@imax3,1,4155,6,1,0,,0,1051,trap,80.0,3.0,,random,415506
+ThreshIntegral SNNv2@imax3,1,4155,7,1,0,,0,980,trap,80.0,3.0,,random,415507
+ThreshIntegral SNNv2@imax3,1,4155,8,1,0,,0,923,trap,80.0,3.0,,random,415508
+ThreshIntegral SNNv2@imax3,1,4155,9,1,0,,0,1212,trap,80.0,3.0,,random,415509
+ThreshIntegral SNNv2@imax3,1,4155,10,1,0,,0,1025,trap,80.0,3.0,,random,415510
+ThreshIntegral SNNv2@imax3,1,4155,11,1,0,,0,1203,trap,80.0,3.0,,random,415511
+ThreshIntegral SNNv2@imax3,1,4155,12,0,1,static,0,813,trap,80.0,3.0,,random,415512
+ThreshIntegral SNNv2@imax3,1,4155,13,1,0,,0,1174,trap,80.0,3.0,,random,415513
+ThreshIntegral SNNv2@imax3,1,4155,14,1,0,,0,1104,trap,80.0,3.0,,random,415514
+ThreshIntegral SNNv2@imax3,1,4155,15,1,0,,0,1055,trap,80.0,3.0,,random,415515
+ThreshIntegral SNNv2@imax3,1,4155,16,1,0,,0,1000,trap,80.0,3.0,,random,415516
+ThreshIntegral SNNv2@imax3,1,4155,17,0,1,static,0,369,trap,80.0,3.0,,random,415517
+ThreshIntegral SNNv2@imax3,1,4155,18,0,1,static,0,234,trap,80.0,3.0,,random,415518
+ThreshIntegral SNNv2@imax3,1,4155,19,0,1,static,0,274,trap,80.0,3.0,,random,415519
+Frozen SNNv2,1,4155,0,1,0,,0,951,trap,80.0,3.0,,random,415500
+Frozen SNNv2,1,4155,1,1,0,,0,1127,trap,80.0,3.0,,random,415501
+Frozen SNNv2,1,4155,2,1,0,,0,1212,trap,80.0,3.0,,random,415502
+Frozen SNNv2,1,4155,3,0,1,static,0,768,trap,80.0,3.0,,random,415503
+Frozen SNNv2,1,4155,4,1,0,,0,1071,trap,80.0,3.0,,random,415504
+Frozen SNNv2,1,4155,5,1,0,,0,1176,trap,80.0,3.0,,random,415505
+Frozen SNNv2,1,4155,6,0,0,,0,1501,trap,80.0,3.0,,random,415506
+Frozen SNNv2,1,4155,7,1,0,,0,957,trap,80.0,3.0,,random,415507
+Frozen SNNv2,1,4155,8,0,0,,0,1501,trap,80.0,3.0,,random,415508
+Frozen SNNv2,1,4155,9,1,0,,0,1129,trap,80.0,3.0,,random,415509
+Frozen SNNv2,1,4155,10,0,1,static,0,258,trap,80.0,3.0,,random,415510
+Frozen SNNv2,1,4155,11,1,0,,0,1064,trap,80.0,3.0,,random,415511
+Frozen SNNv2,1,4155,12,0,0,,0,1501,trap,80.0,3.0,,random,415512
+Frozen SNNv2,1,4155,13,1,0,,0,1102,trap,80.0,3.0,,random,415513
+Frozen SNNv2,1,4155,14,1,0,,0,1232,trap,80.0,3.0,,random,415514
+Frozen SNNv2,1,4155,15,1,0,,0,1141,trap,80.0,3.0,,random,415515
+Frozen SNNv2,1,4155,16,1,0,,0,1053,trap,80.0,3.0,,random,415516
+Frozen SNNv2,1,4155,17,1,0,,0,1166,trap,80.0,3.0,,random,415517
+Frozen SNNv2,1,4155,18,1,0,,0,1071,trap,80.0,3.0,,random,415518
+Frozen SNNv2,1,4155,19,1,0,,0,1234,trap,80.0,3.0,,random,415519
+ThreshIntegral SNNv2@imax2,1,4155,0,0,1,static,0,289,trap,80.0,3.0,,random,415500
+ThreshIntegral SNNv2@imax2,1,4155,1,1,0,,0,1180,trap,80.0,3.0,,random,415501
+ThreshIntegral SNNv2@imax2,1,4155,2,1,0,,0,1150,trap,80.0,3.0,,random,415502
+ThreshIntegral SNNv2@imax2,1,4155,3,1,0,,0,1081,trap,80.0,3.0,,random,415503
+ThreshIntegral SNNv2@imax2,1,4155,4,1,0,,0,1065,trap,80.0,3.0,,random,415504
+ThreshIntegral SNNv2@imax2,1,4155,5,1,0,,0,1322,trap,80.0,3.0,,random,415505
+ThreshIntegral SNNv2@imax2,1,4155,6,1,0,,0,1051,trap,80.0,3.0,,random,415506
+ThreshIntegral SNNv2@imax2,1,4155,7,1,0,,0,980,trap,80.0,3.0,,random,415507
+ThreshIntegral SNNv2@imax2,1,4155,8,1,0,,0,923,trap,80.0,3.0,,random,415508
+ThreshIntegral SNNv2@imax2,1,4155,9,1,0,,0,1212,trap,80.0,3.0,,random,415509
+ThreshIntegral SNNv2@imax2,1,4155,10,1,0,,0,1025,trap,80.0,3.0,,random,415510
+ThreshIntegral SNNv2@imax2,1,4155,11,1,0,,0,1203,trap,80.0,3.0,,random,415511
+ThreshIntegral SNNv2@imax2,1,4155,12,0,1,static,0,813,trap,80.0,3.0,,random,415512
+ThreshIntegral SNNv2@imax2,1,4155,13,1,0,,0,1174,trap,80.0,3.0,,random,415513
+ThreshIntegral SNNv2@imax2,1,4155,14,1,0,,0,1104,trap,80.0,3.0,,random,415514
+ThreshIntegral SNNv2@imax2,1,4155,15,1,0,,0,1055,trap,80.0,3.0,,random,415515
+ThreshIntegral SNNv2@imax2,1,4155,16,1,0,,0,1000,trap,80.0,3.0,,random,415516
+ThreshIntegral SNNv2@imax2,1,4155,17,0,1,static,0,369,trap,80.0,3.0,,random,415517
+ThreshIntegral SNNv2@imax2,1,4155,18,0,1,static,0,234,trap,80.0,3.0,,random,415518
+ThreshIntegral SNNv2@imax2,1,4155,19,0,1,static,0,274,trap,80.0,3.0,,random,415519
+Frozen SNNv2,1,4156,0,0,0,,0,1501,trap,39.0,3.0,,random,415600
+Frozen SNNv2,1,4156,1,1,0,,0,383,trap,39.0,3.0,,random,415601
+Frozen SNNv2,1,4156,2,0,1,dynamic,0,283,trap,39.0,3.0,,random,415602
+Frozen SNNv2,1,4156,3,0,1,static,0,203,trap,39.0,3.0,,random,415603
+Frozen SNNv2,1,4156,4,0,1,dynamic,0,198,trap,39.0,3.0,,random,415604
+Frozen SNNv2,1,4156,5,1,0,,0,427,trap,39.0,3.0,,random,415605
+Frozen SNNv2,1,4156,6,1,0,,0,1003,trap,39.0,3.0,,random,415606
+Frozen SNNv2,1,4156,7,1,0,,0,461,trap,39.0,3.0,,random,415607
+Frozen SNNv2,1,4156,8,1,0,,0,430,trap,39.0,3.0,,random,415608
+Frozen SNNv2,1,4156,9,1,0,,0,355,trap,39.0,3.0,,random,415609
+Frozen SNNv2,1,4156,10,0,1,dynamic,0,231,trap,39.0,3.0,,random,415610
+Frozen SNNv2,1,4156,11,0,1,dynamic,0,209,trap,39.0,3.0,,random,415611
+Frozen SNNv2,1,4156,12,0,1,dynamic,0,278,trap,39.0,3.0,,random,415612
+Frozen SNNv2,1,4156,13,0,1,dynamic,0,825,trap,39.0,3.0,,random,415613
+Frozen SNNv2,1,4156,14,1,0,,0,772,trap,39.0,3.0,,random,415614
+Frozen SNNv2,1,4156,15,0,1,dynamic,0,763,trap,39.0,3.0,,random,415615
+Frozen SNNv2,1,4156,16,1,0,,0,429,trap,39.0,3.0,,random,415616
+Frozen SNNv2,1,4156,17,0,1,dynamic,0,1420,trap,39.0,3.0,,random,415617
+Frozen SNNv2,1,4156,18,1,0,,0,1345,trap,39.0,3.0,,random,415618
+Frozen SNNv2,1,4156,19,1,0,,0,428,trap,39.0,3.0,,random,415619
+ThreshAdapt gated SNNv2,1,4156,0,0,1,static,0,820,trap,39.0,3.0,,random,415600
+ThreshAdapt gated SNNv2,1,4156,1,1,0,,0,401,trap,39.0,3.0,,random,415601
+ThreshAdapt gated SNNv2,1,4156,2,1,0,,0,852,trap,39.0,3.0,,random,415602
+ThreshAdapt gated SNNv2,1,4156,3,0,1,dynamic,0,197,trap,39.0,3.0,,random,415603
+ThreshAdapt gated SNNv2,1,4156,4,0,1,dynamic,0,192,trap,39.0,3.0,,random,415604
+ThreshAdapt gated SNNv2,1,4156,5,1,0,,0,918,trap,39.0,3.0,,random,415605
+ThreshAdapt gated SNNv2,1,4156,6,1,0,,0,524,trap,39.0,3.0,,random,415606
+ThreshAdapt gated SNNv2,1,4156,7,0,0,,0,1501,trap,39.0,3.0,,random,415607
+ThreshAdapt gated SNNv2,1,4156,8,1,0,,0,435,trap,39.0,3.0,,random,415608
+ThreshAdapt gated SNNv2,1,4156,9,0,1,dynamic,0,226,trap,39.0,3.0,,random,415609
+ThreshAdapt gated SNNv2,1,4156,10,0,1,dynamic,0,231,trap,39.0,3.0,,random,415610
+ThreshAdapt gated SNNv2,1,4156,11,0,1,dynamic,0,221,trap,39.0,3.0,,random,415611
+ThreshAdapt gated SNNv2,1,4156,12,1,0,,0,411,trap,39.0,3.0,,random,415612
+ThreshAdapt gated SNNv2,1,4156,13,1,0,,0,441,trap,39.0,3.0,,random,415613
+ThreshAdapt gated SNNv2,1,4156,14,1,0,,0,738,trap,39.0,3.0,,random,415614
+ThreshAdapt gated SNNv2,1,4156,15,1,0,,0,479,trap,39.0,3.0,,random,415615
+ThreshAdapt gated SNNv2,1,4156,16,1,0,,0,837,trap,39.0,3.0,,random,415616
+ThreshAdapt gated SNNv2,1,4156,17,1,0,,0,498,trap,39.0,3.0,,random,415617
+ThreshAdapt gated SNNv2,1,4156,18,0,1,dynamic,0,1345,trap,39.0,3.0,,random,415618
+ThreshAdapt gated SNNv2,1,4156,19,1,0,,0,440,trap,39.0,3.0,,random,415619
+ThreshIntegral SNNv2@imax1,1,4155,0,0,1,static,0,289,trap,80.0,3.0,,random,415500
+ThreshIntegral SNNv2@imax1,1,4155,1,1,0,,0,1180,trap,80.0,3.0,,random,415501
+ThreshIntegral SNNv2@imax1,1,4155,2,1,0,,0,1150,trap,80.0,3.0,,random,415502
+ThreshIntegral SNNv2@imax1,1,4155,3,1,0,,0,1081,trap,80.0,3.0,,random,415503
+ThreshIntegral SNNv2@imax1,1,4155,4,1,0,,0,1065,trap,80.0,3.0,,random,415504
+ThreshIntegral SNNv2@imax1,1,4155,5,1,0,,0,1322,trap,80.0,3.0,,random,415505
+ThreshIntegral SNNv2@imax1,1,4155,6,1,0,,0,1051,trap,80.0,3.0,,random,415506
+ThreshIntegral SNNv2@imax1,1,4155,7,1,0,,0,980,trap,80.0,3.0,,random,415507
+ThreshIntegral SNNv2@imax1,1,4155,8,1,0,,0,923,trap,80.0,3.0,,random,415508
+ThreshIntegral SNNv2@imax1,1,4155,9,1,0,,0,1212,trap,80.0,3.0,,random,415509
+ThreshIntegral SNNv2@imax1,1,4155,10,1,0,,0,1025,trap,80.0,3.0,,random,415510
+ThreshIntegral SNNv2@imax1,1,4155,11,1,0,,0,1203,trap,80.0,3.0,,random,415511
+ThreshIntegral SNNv2@imax1,1,4155,12,0,1,static,0,813,trap,80.0,3.0,,random,415512
+ThreshIntegral SNNv2@imax1,1,4155,13,1,0,,0,1174,trap,80.0,3.0,,random,415513
+ThreshIntegral SNNv2@imax1,1,4155,14,1,0,,0,1104,trap,80.0,3.0,,random,415514
+ThreshIntegral SNNv2@imax1,1,4155,15,1,0,,0,1055,trap,80.0,3.0,,random,415515
+ThreshIntegral SNNv2@imax1,1,4155,16,1,0,,0,1000,trap,80.0,3.0,,random,415516
+ThreshIntegral SNNv2@imax1,1,4155,17,0,1,static,0,369,trap,80.0,3.0,,random,415517
+ThreshIntegral SNNv2@imax1,1,4155,18,0,1,static,0,234,trap,80.0,3.0,,random,415518
+ThreshIntegral SNNv2@imax1,1,4155,19,0,1,static,0,274,trap,80.0,3.0,,random,415519
+Frozen SNNv2,1,4157,0,0,1,dynamic,0,155,trap,82.0,3.0,,random,415700
+Frozen SNNv2,1,4157,1,0,1,dynamic,0,242,trap,82.0,3.0,,random,415701
+Frozen SNNv2,1,4157,2,0,1,dynamic,0,195,trap,82.0,3.0,,random,415702
+Frozen SNNv2,1,4157,3,0,1,dynamic,0,186,trap,82.0,3.0,,random,415703
+Frozen SNNv2,1,4157,4,1,0,,0,405,trap,82.0,3.0,,random,415704
+Frozen SNNv2,1,4157,5,1,0,,0,388,trap,82.0,3.0,,random,415705
+Frozen SNNv2,1,4157,6,0,1,dynamic,0,207,trap,82.0,3.0,,random,415706
+Frozen SNNv2,1,4157,7,0,1,dynamic,0,164,trap,82.0,3.0,,random,415707
+Frozen SNNv2,1,4157,8,1,0,,0,346,trap,82.0,3.0,,random,415708
+Frozen SNNv2,1,4157,9,0,1,dynamic,0,210,trap,82.0,3.0,,random,415709
+Frozen SNNv2,1,4157,10,1,0,,0,418,trap,82.0,3.0,,random,415710
+Frozen SNNv2,1,4157,11,0,1,dynamic,0,178,trap,82.0,3.0,,random,415711
+Frozen SNNv2,1,4157,12,0,1,dynamic,0,178,trap,82.0,3.0,,random,415712
+Frozen SNNv2,1,4157,13,0,0,,1,241,trap,82.0,3.0,,random,415713
+Frozen SNNv2,1,4157,14,0,1,dynamic,0,158,trap,82.0,3.0,,random,415714
+Frozen SNNv2,1,4157,15,0,1,dynamic,0,202,trap,82.0,3.0,,random,415715
+Frozen SNNv2,1,4157,16,0,1,dynamic,0,216,trap,82.0,3.0,,random,415716
+Frozen SNNv2,1,4157,17,0,1,dynamic,0,219,trap,82.0,3.0,,random,415717
+Frozen SNNv2,1,4157,18,0,1,dynamic,0,237,trap,82.0,3.0,,random,415718
+Frozen SNNv2,1,4157,19,0,1,dynamic,0,212,trap,82.0,3.0,,random,415719
+ThreshIntegral SNNv2@imax4,1,4156,0,1,0,,0,985,trap,39.0,3.0,,random,415600
+ThreshIntegral SNNv2@imax4,1,4156,1,0,0,,1,1237,trap,39.0,3.0,,random,415601
+ThreshIntegral SNNv2@imax4,1,4156,2,0,1,static,0,469,trap,39.0,3.0,,random,415602
+ThreshIntegral SNNv2@imax4,1,4156,3,0,1,static,0,1023,trap,39.0,3.0,,random,415603
+ThreshIntegral SNNv2@imax4,1,4156,4,1,0,,0,749,trap,39.0,3.0,,random,415604
+ThreshIntegral SNNv2@imax4,1,4156,5,0,1,static,0,228,trap,39.0,3.0,,random,415605
+ThreshIntegral SNNv2@imax4,1,4156,6,0,1,static,0,499,trap,39.0,3.0,,random,415606
+ThreshIntegral SNNv2@imax4,1,4156,7,1,0,,0,439,trap,39.0,3.0,,random,415607
+ThreshIntegral SNNv2@imax4,1,4156,8,1,0,,0,365,trap,39.0,3.0,,random,415608
+ThreshIntegral SNNv2@imax4,1,4156,9,0,1,dynamic,0,216,trap,39.0,3.0,,random,415609
+ThreshIntegral SNNv2@imax4,1,4156,10,0,1,dynamic,0,227,trap,39.0,3.0,,random,415610
+ThreshIntegral SNNv2@imax4,1,4156,11,0,1,dynamic,0,217,trap,39.0,3.0,,random,415611
+ThreshIntegral SNNv2@imax4,1,4156,12,1,0,,0,490,trap,39.0,3.0,,random,415612
+ThreshIntegral SNNv2@imax4,1,4156,13,0,1,static,0,1025,trap,39.0,3.0,,random,415613
+ThreshIntegral SNNv2@imax4,1,4156,14,0,1,dynamic,0,1057,trap,39.0,3.0,,random,415614
+ThreshIntegral SNNv2@imax4,1,4156,15,1,0,,0,864,trap,39.0,3.0,,random,415615
+ThreshIntegral SNNv2@imax4,1,4156,16,1,0,,0,850,trap,39.0,3.0,,random,415616
+ThreshIntegral SNNv2@imax4,1,4156,17,1,0,,0,824,trap,39.0,3.0,,random,415617
+ThreshIntegral SNNv2@imax4,1,4156,18,1,0,,0,462,trap,39.0,3.0,,random,415618
+ThreshIntegral SNNv2@imax4,1,4156,19,1,0,,0,453,trap,39.0,3.0,,random,415619
+ThreshAdapt gated SNNv2,1,4157,0,1,0,,0,359,trap,82.0,3.0,,random,415700
+ThreshAdapt gated SNNv2,1,4157,1,1,0,,0,419,trap,82.0,3.0,,random,415701
+ThreshAdapt gated SNNv2,1,4157,2,0,1,dynamic,0,184,trap,82.0,3.0,,random,415702
+ThreshAdapt gated SNNv2,1,4157,3,0,1,dynamic,0,174,trap,82.0,3.0,,random,415703
+ThreshAdapt gated SNNv2,1,4157,4,1,0,,0,386,trap,82.0,3.0,,random,415704
+ThreshAdapt gated SNNv2,1,4157,5,1,0,,0,390,trap,82.0,3.0,,random,415705
+ThreshAdapt gated SNNv2,1,4157,6,0,1,dynamic,0,188,trap,82.0,3.0,,random,415706
+ThreshAdapt gated SNNv2,1,4157,7,0,1,dynamic,0,153,trap,82.0,3.0,,random,415707
+ThreshAdapt gated SNNv2,1,4157,8,0,1,dynamic,0,211,trap,82.0,3.0,,random,415708
+ThreshAdapt gated SNNv2,1,4157,9,0,1,dynamic,0,216,trap,82.0,3.0,,random,415709
+ThreshAdapt gated SNNv2,1,4157,10,1,0,,0,504,trap,82.0,3.0,,random,415710
+ThreshAdapt gated SNNv2,1,4157,11,0,1,dynamic,0,175,trap,82.0,3.0,,random,415711
+ThreshAdapt gated SNNv2,1,4157,12,0,1,dynamic,0,181,trap,82.0,3.0,,random,415712
+ThreshAdapt gated SNNv2,1,4157,13,1,0,,0,404,trap,82.0,3.0,,random,415713
+ThreshAdapt gated SNNv2,1,4157,14,0,1,dynamic,0,166,trap,82.0,3.0,,random,415714
+ThreshAdapt gated SNNv2,1,4157,15,0,1,dynamic,0,199,trap,82.0,3.0,,random,415715
+ThreshAdapt gated SNNv2,1,4157,16,0,1,dynamic,0,219,trap,82.0,3.0,,random,415716
+ThreshAdapt gated SNNv2,1,4157,17,0,1,dynamic,0,233,trap,82.0,3.0,,random,415717
+ThreshAdapt gated SNNv2,1,4157,18,0,1,dynamic,0,250,trap,82.0,3.0,,random,415718
+ThreshAdapt gated SNNv2,1,4157,19,0,1,dynamic,0,218,trap,82.0,3.0,,random,415719
+ThreshIntegral SNNv2@imax4,1,4157,0,1,0,,0,359,trap,82.0,3.0,,random,415700
+ThreshIntegral SNNv2@imax4,1,4157,1,1,0,,0,426,trap,82.0,3.0,,random,415701
+ThreshIntegral SNNv2@imax4,1,4157,2,0,1,dynamic,0,193,trap,82.0,3.0,,random,415702
+ThreshIntegral SNNv2@imax4,1,4157,3,0,1,dynamic,0,189,trap,82.0,3.0,,random,415703
+ThreshIntegral SNNv2@imax4,1,4157,4,0,0,,0,1501,trap,82.0,3.0,,random,415704
+ThreshIntegral SNNv2@imax4,1,4157,5,0,1,dynamic,0,1298,trap,82.0,3.0,,random,415705
+ThreshIntegral SNNv2@imax4,1,4157,6,0,1,dynamic,0,987,trap,82.0,3.0,,random,415706
+ThreshIntegral SNNv2@imax4,1,4157,7,0,1,dynamic,0,164,trap,82.0,3.0,,random,415707
+ThreshIntegral SNNv2@imax4,1,4157,8,0,1,dynamic,0,737,trap,82.0,3.0,,random,415708
+ThreshIntegral SNNv2@imax4,1,4157,9,1,0,,0,782,trap,82.0,3.0,,random,415709
+ThreshIntegral SNNv2@imax4,1,4157,10,0,1,dynamic,0,1058,trap,82.0,3.0,,random,415710
+ThreshIntegral SNNv2@imax4,1,4157,11,1,0,,0,466,trap,82.0,3.0,,random,415711
+ThreshIntegral SNNv2@imax4,1,4157,12,0,1,dynamic,0,191,trap,82.0,3.0,,random,415712
+ThreshIntegral SNNv2@imax4,1,4157,13,1,0,,0,353,trap,82.0,3.0,,random,415713
+ThreshIntegral SNNv2@imax4,1,4157,14,0,1,dynamic,0,156,trap,82.0,3.0,,random,415714
+ThreshIntegral SNNv2@imax4,1,4157,15,0,1,dynamic,0,197,trap,82.0,3.0,,random,415715
+ThreshIntegral SNNv2@imax4,1,4157,16,0,1,dynamic,0,212,trap,82.0,3.0,,random,415716
+ThreshIntegral SNNv2@imax4,1,4157,17,0,1,dynamic,0,556,trap,82.0,3.0,,random,415717
+ThreshIntegral SNNv2@imax4,1,4157,18,0,1,dynamic,0,395,trap,82.0,3.0,,random,415718
+ThreshIntegral SNNv2@imax4,1,4157,19,0,1,dynamic,0,373,trap,82.0,3.0,,random,415719
+ThreshIntegral SNNv2@imax3,1,4156,0,0,1,static,0,696,trap,39.0,3.0,,random,415600
+ThreshIntegral SNNv2@imax3,1,4156,1,0,0,,0,1501,trap,39.0,3.0,,random,415601
+ThreshIntegral SNNv2@imax3,1,4156,2,0,0,,0,1501,trap,39.0,3.0,,random,415602
+ThreshIntegral SNNv2@imax3,1,4156,3,0,0,,0,1501,trap,39.0,3.0,,random,415603
+ThreshIntegral SNNv2@imax3,1,4156,4,0,0,,0,1501,trap,39.0,3.0,,random,415604
+ThreshIntegral SNNv2@imax3,1,4156,5,0,0,,0,1501,trap,39.0,3.0,,random,415605
+ThreshIntegral SNNv2@imax3,1,4156,6,0,0,,0,1501,trap,39.0,3.0,,random,415606
+ThreshIntegral SNNv2@imax3,1,4156,7,0,0,,0,1501,trap,39.0,3.0,,random,415607
+ThreshIntegral SNNv2@imax3,1,4156,8,0,0,,0,1501,trap,39.0,3.0,,random,415608
+ThreshIntegral SNNv2@imax3,1,4156,9,0,0,,0,1501,trap,39.0,3.0,,random,415609
+ThreshIntegral SNNv2@imax3,1,4156,10,0,0,,0,1501,trap,39.0,3.0,,random,415610
+ThreshIntegral SNNv2@imax3,1,4156,11,0,0,,0,1501,trap,39.0,3.0,,random,415611
+ThreshIntegral SNNv2@imax3,1,4156,12,0,0,,0,1501,trap,39.0,3.0,,random,415612
+ThreshIntegral SNNv2@imax3,1,4156,13,0,0,,0,1501,trap,39.0,3.0,,random,415613
+ThreshIntegral SNNv2@imax3,1,4156,14,0,0,,0,1501,trap,39.0,3.0,,random,415614
+ThreshIntegral SNNv2@imax3,1,4156,15,0,0,,0,1501,trap,39.0,3.0,,random,415615
+ThreshIntegral SNNv2@imax3,1,4156,16,0,0,,0,1501,trap,39.0,3.0,,random,415616
+ThreshIntegral SNNv2@imax3,1,4156,17,0,0,,0,1501,trap,39.0,3.0,,random,415617
+ThreshIntegral SNNv2@imax3,1,4156,18,0,0,,0,1501,trap,39.0,3.0,,random,415618
+ThreshIntegral SNNv2@imax3,1,4156,19,0,1,dynamic,0,752,trap,39.0,3.0,,random,415619
+ThreshIntegral SNNv2@imax2,1,4156,0,0,0,,0,1501,trap,39.0,3.0,,random,415600
+ThreshIntegral SNNv2@imax2,1,4156,1,0,0,,1,584,trap,39.0,3.0,,random,415601
+ThreshIntegral SNNv2@imax2,1,4156,2,0,0,,0,1501,trap,39.0,3.0,,random,415602
+ThreshIntegral SNNv2@imax2,1,4156,3,0,0,,1,337,trap,39.0,3.0,,random,415603
+ThreshIntegral SNNv2@imax2,1,4156,4,0,0,,0,1501,trap,39.0,3.0,,random,415604
+ThreshIntegral SNNv2@imax2,1,4156,5,0,0,,0,1501,trap,39.0,3.0,,random,415605
+ThreshIntegral SNNv2@imax2,1,4156,6,0,0,,0,1501,trap,39.0,3.0,,random,415606
+ThreshIntegral SNNv2@imax2,1,4156,7,0,0,,0,1501,trap,39.0,3.0,,random,415607
+ThreshIntegral SNNv2@imax2,1,4156,8,0,0,,0,1501,trap,39.0,3.0,,random,415608
+ThreshIntegral SNNv2@imax2,1,4156,9,0,0,,0,1501,trap,39.0,3.0,,random,415609
+ThreshIntegral SNNv2@imax2,1,4156,10,0,0,,0,1501,trap,39.0,3.0,,random,415610
+ThreshIntegral SNNv2@imax2,1,4156,11,0,0,,0,1501,trap,39.0,3.0,,random,415611
+ThreshIntegral SNNv2@imax2,1,4156,12,0,0,,0,1501,trap,39.0,3.0,,random,415612
+ThreshIntegral SNNv2@imax2,1,4156,13,0,0,,0,1501,trap,39.0,3.0,,random,415613
+ThreshIntegral SNNv2@imax2,1,4156,14,0,0,,0,1501,trap,39.0,3.0,,random,415614
+ThreshIntegral SNNv2@imax2,1,4156,15,0,0,,0,1501,trap,39.0,3.0,,random,415615
+ThreshIntegral SNNv2@imax2,1,4156,16,0,0,,0,1501,trap,39.0,3.0,,random,415616
+ThreshIntegral SNNv2@imax2,1,4156,17,0,0,,0,1501,trap,39.0,3.0,,random,415617
+ThreshIntegral SNNv2@imax2,1,4156,18,0,0,,0,1501,trap,39.0,3.0,,random,415618
+ThreshIntegral SNNv2@imax2,1,4156,19,0,0,,0,1501,trap,39.0,3.0,,random,415619
+ThreshIntegral SNNv2@imax1,1,4156,0,0,0,,0,1501,trap,39.0,3.0,,random,415600
+ThreshIntegral SNNv2@imax1,1,4156,1,0,0,,0,1501,trap,39.0,3.0,,random,415601
+ThreshIntegral SNNv2@imax1,1,4156,2,0,0,,0,1501,trap,39.0,3.0,,random,415602
+ThreshIntegral SNNv2@imax1,1,4156,3,0,0,,0,1501,trap,39.0,3.0,,random,415603
+ThreshIntegral SNNv2@imax1,1,4156,4,0,0,,0,1501,trap,39.0,3.0,,random,415604
+ThreshIntegral SNNv2@imax1,1,4156,5,0,0,,0,1501,trap,39.0,3.0,,random,415605
+ThreshIntegral SNNv2@imax1,1,4156,6,0,0,,0,1501,trap,39.0,3.0,,random,415606
+ThreshIntegral SNNv2@imax1,1,4156,7,1,0,,0,1071,trap,39.0,3.0,,random,415607
+ThreshIntegral SNNv2@imax1,1,4156,8,0,0,,0,1501,trap,39.0,3.0,,random,415608
+ThreshIntegral SNNv2@imax1,1,4156,9,0,0,,0,1501,trap,39.0,3.0,,random,415609
+ThreshIntegral SNNv2@imax1,1,4156,10,0,0,,0,1501,trap,39.0,3.0,,random,415610
+ThreshIntegral SNNv2@imax1,1,4156,11,0,0,,0,1501,trap,39.0,3.0,,random,415611
+ThreshIntegral SNNv2@imax1,1,4156,12,0,0,,0,1501,trap,39.0,3.0,,random,415612
+ThreshIntegral SNNv2@imax1,1,4156,13,0,0,,0,1501,trap,39.0,3.0,,random,415613
+ThreshIntegral SNNv2@imax1,1,4156,14,0,0,,0,1501,trap,39.0,3.0,,random,415614
+ThreshIntegral SNNv2@imax1,1,4156,15,0,0,,0,1501,trap,39.0,3.0,,random,415615
+ThreshIntegral SNNv2@imax1,1,4156,16,0,1,dynamic,0,909,trap,39.0,3.0,,random,415616
+ThreshIntegral SNNv2@imax1,1,4156,17,0,0,,0,1501,trap,39.0,3.0,,random,415617
+ThreshIntegral SNNv2@imax1,1,4156,18,0,0,,0,1501,trap,39.0,3.0,,random,415618
+ThreshIntegral SNNv2@imax1,1,4156,19,0,0,,0,1501,trap,39.0,3.0,,random,415619
+ThreshIntegral SNNv2@imax3,1,4157,0,1,0,,0,359,trap,82.0,3.0,,random,415700
+ThreshIntegral SNNv2@imax3,1,4157,1,1,0,,0,426,trap,82.0,3.0,,random,415701
+ThreshIntegral SNNv2@imax3,1,4157,2,0,1,dynamic,0,193,trap,82.0,3.0,,random,415702
+ThreshIntegral SNNv2@imax3,1,4157,3,0,1,dynamic,0,189,trap,82.0,3.0,,random,415703
+ThreshIntegral SNNv2@imax3,1,4157,4,0,1,dynamic,0,1301,trap,82.0,3.0,,random,415704
+ThreshIntegral SNNv2@imax3,1,4157,5,0,1,dynamic,0,508,trap,82.0,3.0,,random,415705
+ThreshIntegral SNNv2@imax3,1,4157,6,0,0,,0,1501,trap,82.0,3.0,,random,415706
+ThreshIntegral SNNv2@imax3,1,4157,7,1,0,,0,813,trap,82.0,3.0,,random,415707
+ThreshIntegral SNNv2@imax3,1,4157,8,0,1,dynamic,0,416,trap,82.0,3.0,,random,415708
+ThreshIntegral SNNv2@imax3,1,4157,9,0,1,dynamic,0,721,trap,82.0,3.0,,random,415709
+ThreshIntegral SNNv2@imax3,1,4157,10,0,1,dynamic,0,801,trap,82.0,3.0,,random,415710
+ThreshIntegral SNNv2@imax3,1,4157,11,0,0,,0,1501,trap,82.0,3.0,,random,415711
+ThreshIntegral SNNv2@imax3,1,4157,12,0,1,dynamic,0,713,trap,82.0,3.0,,random,415712
+ThreshIntegral SNNv2@imax3,1,4157,13,0,0,,0,1501,trap,82.0,3.0,,random,415713
+ThreshIntegral SNNv2@imax3,1,4157,14,0,1,dynamic,0,642,trap,82.0,3.0,,random,415714
+ThreshIntegral SNNv2@imax3,1,4157,15,0,1,dynamic,0,532,trap,82.0,3.0,,random,415715
+ThreshIntegral SNNv2@imax3,1,4157,16,0,1,dynamic,0,880,trap,82.0,3.0,,random,415716
+ThreshIntegral SNNv2@imax3,1,4157,17,0,1,dynamic,0,1199,trap,82.0,3.0,,random,415717
+ThreshIntegral SNNv2@imax3,1,4157,18,0,1,dynamic,0,1119,trap,82.0,3.0,,random,415718
+ThreshIntegral SNNv2@imax3,1,4157,19,0,1,dynamic,0,762,trap,82.0,3.0,,random,415719
+ThreshIntegral SNNv2@imax2,1,4157,0,1,0,,0,359,trap,82.0,3.0,,random,415700
+ThreshIntegral SNNv2@imax2,1,4157,1,1,0,,0,426,trap,82.0,3.0,,random,415701
+ThreshIntegral SNNv2@imax2,1,4157,2,0,1,dynamic,0,193,trap,82.0,3.0,,random,415702
+ThreshIntegral SNNv2@imax2,1,4157,3,0,1,dynamic,0,189,trap,82.0,3.0,,random,415703
+ThreshIntegral SNNv2@imax2,1,4157,4,0,0,,0,1501,trap,82.0,3.0,,random,415704
+ThreshIntegral SNNv2@imax2,1,4157,5,0,0,,0,1501,trap,82.0,3.0,,random,415705
+ThreshIntegral SNNv2@imax2,1,4157,6,0,0,,0,1501,trap,82.0,3.0,,random,415706
+ThreshIntegral SNNv2@imax2,1,4157,7,0,0,,0,1501,trap,82.0,3.0,,random,415707
+ThreshIntegral SNNv2@imax2,1,4157,8,0,0,,0,1501,trap,82.0,3.0,,random,415708
+ThreshIntegral SNNv2@imax2,1,4157,9,0,0,,0,1501,trap,82.0,3.0,,random,415709
+ThreshIntegral SNNv2@imax2,1,4157,10,0,0,,0,1501,trap,82.0,3.0,,random,415710
+ThreshIntegral SNNv2@imax2,1,4157,11,0,0,,0,1501,trap,82.0,3.0,,random,415711
+ThreshIntegral SNNv2@imax2,1,4157,12,0,0,,0,1501,trap,82.0,3.0,,random,415712
+ThreshIntegral SNNv2@imax2,1,4157,13,0,0,,0,1501,trap,82.0,3.0,,random,415713
+ThreshIntegral SNNv2@imax2,1,4157,14,0,0,,0,1501,trap,82.0,3.0,,random,415714
+ThreshIntegral SNNv2@imax2,1,4157,15,0,0,,0,1501,trap,82.0,3.0,,random,415715
+ThreshIntegral SNNv2@imax2,1,4157,16,0,1,dynamic,0,582,trap,82.0,3.0,,random,415716
+ThreshIntegral SNNv2@imax2,1,4157,17,0,0,,0,1501,trap,82.0,3.0,,random,415717
+ThreshIntegral SNNv2@imax2,1,4157,18,0,0,,0,1501,trap,82.0,3.0,,random,415718
+ThreshIntegral SNNv2@imax2,1,4157,19,0,0,,0,1501,trap,82.0,3.0,,random,415719
+Frozen SNNv2,2,4158,0,0,1,static,0,728,trap,123.0,3.0,,random,415800
+Frozen SNNv2,2,4158,1,0,0,,0,1501,trap,123.0,3.0,,random,415801
+Frozen SNNv2,2,4158,2,1,0,,0,970,trap,123.0,3.0,,random,415802
+Frozen SNNv2,2,4158,3,1,0,,0,962,trap,123.0,3.0,,random,415803
+Frozen SNNv2,2,4158,4,1,0,,0,1143,trap,123.0,3.0,,random,415804
+Frozen SNNv2,2,4158,5,1,0,,0,945,trap,123.0,3.0,,random,415805
+Frozen SNNv2,2,4158,6,0,1,static,0,448,trap,123.0,3.0,,random,415806
+Frozen SNNv2,2,4158,7,0,1,static,0,672,trap,123.0,3.0,,random,415807
+Frozen SNNv2,2,4158,8,0,0,,0,1501,trap,123.0,3.0,,random,415808
+Frozen SNNv2,2,4158,9,1,0,,0,717,trap,123.0,3.0,,random,415809
+Frozen SNNv2,2,4158,10,1,0,,0,706,trap,123.0,3.0,,random,415810
+Frozen SNNv2,2,4158,11,0,0,,0,1501,trap,123.0,3.0,,random,415811
+Frozen SNNv2,2,4158,12,1,0,,0,1010,trap,123.0,3.0,,random,415812
+Frozen SNNv2,2,4158,13,0,0,,1,187,trap,123.0,3.0,,random,415813
+Frozen SNNv2,2,4158,14,0,0,,1,292,trap,123.0,3.0,,random,415814
+Frozen SNNv2,2,4158,15,1,0,,0,956,trap,123.0,3.0,,random,415815
+Frozen SNNv2,2,4158,16,1,0,,0,1004,trap,123.0,3.0,,random,415816
+Frozen SNNv2,2,4158,17,1,0,,0,1013,trap,123.0,3.0,,random,415817
+Frozen SNNv2,2,4158,18,1,0,,0,1011,trap,123.0,3.0,,random,415818
+Frozen SNNv2,2,4158,19,1,0,,0,862,trap,123.0,3.0,,random,415819
+ThreshAdapt gated SNNv2,2,4158,0,1,0,,0,951,trap,123.0,3.0,,random,415800
+ThreshAdapt gated SNNv2,2,4158,1,0,0,,0,1501,trap,123.0,3.0,,random,415801
+ThreshAdapt gated SNNv2,2,4158,2,1,0,,0,843,trap,123.0,3.0,,random,415802
+ThreshAdapt gated SNNv2,2,4158,3,1,0,,0,664,trap,123.0,3.0,,random,415803
+ThreshAdapt gated SNNv2,2,4158,4,0,0,,0,1501,trap,123.0,3.0,,random,415804
+ThreshAdapt gated SNNv2,2,4158,5,1,0,,0,926,trap,123.0,3.0,,random,415805
+ThreshAdapt gated SNNv2,2,4158,6,1,0,,0,1076,trap,123.0,3.0,,random,415806
+ThreshAdapt gated SNNv2,2,4158,7,1,0,,0,882,trap,123.0,3.0,,random,415807
+ThreshAdapt gated SNNv2,2,4158,8,0,0,,0,1501,trap,123.0,3.0,,random,415808
+ThreshAdapt gated SNNv2,2,4158,9,1,0,,0,1000,trap,123.0,3.0,,random,415809
+ThreshAdapt gated SNNv2,2,4158,10,0,1,static,0,417,trap,123.0,3.0,,random,415810
+ThreshAdapt gated SNNv2,2,4158,11,1,0,,0,974,trap,123.0,3.0,,random,415811
+ThreshAdapt gated SNNv2,2,4158,12,1,0,,0,921,trap,123.0,3.0,,random,415812
+ThreshAdapt gated SNNv2,2,4158,13,1,0,,0,897,trap,123.0,3.0,,random,415813
+ThreshAdapt gated SNNv2,2,4158,14,1,0,,0,908,trap,123.0,3.0,,random,415814
+ThreshAdapt gated SNNv2,2,4158,15,1,0,,0,1059,trap,123.0,3.0,,random,415815
+ThreshAdapt gated SNNv2,2,4158,16,1,0,,0,1381,trap,123.0,3.0,,random,415816
+ThreshAdapt gated SNNv2,2,4158,17,1,0,,0,1040,trap,123.0,3.0,,random,415817
+ThreshAdapt gated SNNv2,2,4158,18,0,1,static,0,626,trap,123.0,3.0,,random,415818
+ThreshAdapt gated SNNv2,2,4158,19,1,0,,0,1161,trap,123.0,3.0,,random,415819
+ThreshIntegral SNNv2@imax4,2,4158,0,0,0,,0,1501,trap,123.0,3.0,,random,415800
+ThreshIntegral SNNv2@imax4,2,4158,1,0,0,,0,1501,trap,123.0,3.0,,random,415801
+ThreshIntegral SNNv2@imax4,2,4158,2,0,0,,0,1501,trap,123.0,3.0,,random,415802
+ThreshIntegral SNNv2@imax4,2,4158,3,0,0,,0,1501,trap,123.0,3.0,,random,415803
+ThreshIntegral SNNv2@imax4,2,4158,4,0,1,static,0,722,trap,123.0,3.0,,random,415804
+ThreshIntegral SNNv2@imax4,2,4158,5,0,0,,0,1501,trap,123.0,3.0,,random,415805
+ThreshIntegral SNNv2@imax4,2,4158,6,0,0,,0,1501,trap,123.0,3.0,,random,415806
+ThreshIntegral SNNv2@imax4,2,4158,7,1,0,,0,880,trap,123.0,3.0,,random,415807
+ThreshIntegral SNNv2@imax4,2,4158,8,0,0,,0,1501,trap,123.0,3.0,,random,415808
+ThreshIntegral SNNv2@imax4,2,4158,9,0,0,,0,1501,trap,123.0,3.0,,random,415809
+ThreshIntegral SNNv2@imax4,2,4158,10,1,0,,0,1055,trap,123.0,3.0,,random,415810
+ThreshIntegral SNNv2@imax4,2,4158,11,0,0,,0,1501,trap,123.0,3.0,,random,415811
+ThreshIntegral SNNv2@imax4,2,4158,12,0,1,static,0,370,trap,123.0,3.0,,random,415812
+ThreshIntegral SNNv2@imax4,2,4158,13,0,0,,0,1501,trap,123.0,3.0,,random,415813
+ThreshIntegral SNNv2@imax4,2,4158,14,0,0,,0,1501,trap,123.0,3.0,,random,415814
+ThreshIntegral SNNv2@imax4,2,4158,15,0,1,static,0,236,trap,123.0,3.0,,random,415815
+ThreshIntegral SNNv2@imax4,2,4158,16,0,0,,0,1501,trap,123.0,3.0,,random,415816
+ThreshIntegral SNNv2@imax4,2,4158,17,0,0,,0,1501,trap,123.0,3.0,,random,415817
+ThreshIntegral SNNv2@imax4,2,4158,18,0,0,,0,1501,trap,123.0,3.0,,random,415818
+ThreshIntegral SNNv2@imax4,2,4158,19,0,0,,0,1501,trap,123.0,3.0,,random,415819
+Frozen SNNv2,2,4159,0,1,0,,0,370,trap,124.0,3.0,,random,415900
+Frozen SNNv2,2,4159,1,1,0,,0,410,trap,124.0,3.0,,random,415901
+Frozen SNNv2,2,4159,2,0,1,dynamic,0,217,trap,124.0,3.0,,random,415902
+Frozen SNNv2,2,4159,3,0,1,dynamic,0,176,trap,124.0,3.0,,random,415903
+Frozen SNNv2,2,4159,4,1,0,,0,378,trap,124.0,3.0,,random,415904
+Frozen SNNv2,2,4159,5,0,1,dynamic,0,188,trap,124.0,3.0,,random,415905
+Frozen SNNv2,2,4159,6,0,1,dynamic,0,191,trap,124.0,3.0,,random,415906
+Frozen SNNv2,2,4159,7,0,1,dynamic,0,198,trap,124.0,3.0,,random,415907
+Frozen SNNv2,2,4159,8,0,1,dynamic,0,241,trap,124.0,3.0,,random,415908
+Frozen SNNv2,2,4159,9,1,0,,0,392,trap,124.0,3.0,,random,415909
+Frozen SNNv2,2,4159,10,0,1,dynamic,0,185,trap,124.0,3.0,,random,415910
+Frozen SNNv2,2,4159,11,0,1,dynamic,0,229,trap,124.0,3.0,,random,415911
+Frozen SNNv2,2,4159,12,0,1,dynamic,0,168,trap,124.0,3.0,,random,415912
+Frozen SNNv2,2,4159,13,1,0,,0,313,trap,124.0,3.0,,random,415913
+Frozen SNNv2,2,4159,14,0,1,dynamic,0,179,trap,124.0,3.0,,random,415914
+Frozen SNNv2,2,4159,15,0,1,dynamic,0,188,trap,124.0,3.0,,random,415915
+Frozen SNNv2,2,4159,16,1,0,,0,347,trap,124.0,3.0,,random,415916
+Frozen SNNv2,2,4159,17,1,0,,0,395,trap,124.0,3.0,,random,415917
+Frozen SNNv2,2,4159,18,0,1,dynamic,0,194,trap,124.0,3.0,,random,415918
+Frozen SNNv2,2,4159,19,0,1,dynamic,0,271,trap,124.0,3.0,,random,415919
+ThreshIntegral SNNv2@imax1,1,4157,0,1,0,,0,359,trap,82.0,3.0,,random,415700
+ThreshIntegral SNNv2@imax1,1,4157,1,1,0,,0,426,trap,82.0,3.0,,random,415701
+ThreshIntegral SNNv2@imax1,1,4157,2,0,1,dynamic,0,193,trap,82.0,3.0,,random,415702
+ThreshIntegral SNNv2@imax1,1,4157,3,0,1,dynamic,0,189,trap,82.0,3.0,,random,415703
+ThreshIntegral SNNv2@imax1,1,4157,4,0,0,,0,1501,trap,82.0,3.0,,random,415704
+ThreshIntegral SNNv2@imax1,1,4157,5,0,0,,0,1501,trap,82.0,3.0,,random,415705
+ThreshIntegral SNNv2@imax1,1,4157,6,0,0,,0,1501,trap,82.0,3.0,,random,415706
+ThreshIntegral SNNv2@imax1,1,4157,7,0,0,,0,1501,trap,82.0,3.0,,random,415707
+ThreshIntegral SNNv2@imax1,1,4157,8,0,0,,0,1501,trap,82.0,3.0,,random,415708
+ThreshIntegral SNNv2@imax1,1,4157,9,0,0,,0,1501,trap,82.0,3.0,,random,415709
+ThreshIntegral SNNv2@imax1,1,4157,10,0,0,,0,1501,trap,82.0,3.0,,random,415710
+ThreshIntegral SNNv2@imax1,1,4157,11,0,0,,0,1501,trap,82.0,3.0,,random,415711
+ThreshIntegral SNNv2@imax1,1,4157,12,0,0,,0,1501,trap,82.0,3.0,,random,415712
+ThreshIntegral SNNv2@imax1,1,4157,13,0,0,,0,1501,trap,82.0,3.0,,random,415713
+ThreshIntegral SNNv2@imax1,1,4157,14,0,0,,0,1501,trap,82.0,3.0,,random,415714
+ThreshIntegral SNNv2@imax1,1,4157,15,0,0,,0,1501,trap,82.0,3.0,,random,415715
+ThreshIntegral SNNv2@imax1,1,4157,16,0,0,,0,1501,trap,82.0,3.0,,random,415716
+ThreshIntegral SNNv2@imax1,1,4157,17,0,0,,0,1501,trap,82.0,3.0,,random,415717
+ThreshIntegral SNNv2@imax1,1,4157,18,0,0,,0,1501,trap,82.0,3.0,,random,415718
+ThreshIntegral SNNv2@imax1,1,4157,19,0,0,,0,1501,trap,82.0,3.0,,random,415719
+ThreshAdapt gated SNNv2,2,4159,0,1,0,,0,411,trap,124.0,3.0,,random,415900
+ThreshAdapt gated SNNv2,2,4159,1,1,0,,0,348,trap,124.0,3.0,,random,415901
+ThreshAdapt gated SNNv2,2,4159,2,0,1,dynamic,0,234,trap,124.0,3.0,,random,415902
+ThreshAdapt gated SNNv2,2,4159,3,0,1,dynamic,0,174,trap,124.0,3.0,,random,415903
+ThreshAdapt gated SNNv2,2,4159,4,1,0,,0,373,trap,124.0,3.0,,random,415904
+ThreshAdapt gated SNNv2,2,4159,5,0,1,dynamic,0,188,trap,124.0,3.0,,random,415905
+ThreshAdapt gated SNNv2,2,4159,6,0,1,dynamic,0,205,trap,124.0,3.0,,random,415906
+ThreshAdapt gated SNNv2,2,4159,7,0,1,dynamic,0,188,trap,124.0,3.0,,random,415907
+ThreshAdapt gated SNNv2,2,4159,8,1,0,,0,382,trap,124.0,3.0,,random,415908
+ThreshAdapt gated SNNv2,2,4159,9,0,1,dynamic,0,289,trap,124.0,3.0,,random,415909
+ThreshAdapt gated SNNv2,2,4159,10,0,1,dynamic,0,184,trap,124.0,3.0,,random,415910
+ThreshAdapt gated SNNv2,2,4159,11,0,1,dynamic,0,237,trap,124.0,3.0,,random,415911
+ThreshAdapt gated SNNv2,2,4159,12,1,0,,0,395,trap,124.0,3.0,,random,415912
+ThreshAdapt gated SNNv2,2,4159,13,1,0,,0,337,trap,124.0,3.0,,random,415913
+ThreshAdapt gated SNNv2,2,4159,14,0,1,dynamic,0,180,trap,124.0,3.0,,random,415914
+ThreshAdapt gated SNNv2,2,4159,15,0,1,dynamic,0,188,trap,124.0,3.0,,random,415915
+ThreshAdapt gated SNNv2,2,4159,16,0,1,dynamic,0,267,trap,124.0,3.0,,random,415916
+ThreshAdapt gated SNNv2,2,4159,17,1,0,,0,428,trap,124.0,3.0,,random,415917
+ThreshAdapt gated SNNv2,2,4159,18,0,1,dynamic,0,187,trap,124.0,3.0,,random,415918
+ThreshAdapt gated SNNv2,2,4159,19,0,1,dynamic,0,267,trap,124.0,3.0,,random,415919
+ThreshIntegral SNNv2@imax3,2,4158,0,0,0,,0,1501,trap,123.0,3.0,,random,415800
+ThreshIntegral SNNv2@imax3,2,4158,1,0,1,static,0,440,trap,123.0,3.0,,random,415801
+ThreshIntegral SNNv2@imax3,2,4158,2,0,1,static,0,622,trap,123.0,3.0,,random,415802
+ThreshIntegral SNNv2@imax3,2,4158,3,0,0,,0,1501,trap,123.0,3.0,,random,415803
+ThreshIntegral SNNv2@imax3,2,4158,4,0,0,,0,1501,trap,123.0,3.0,,random,415804
+ThreshIntegral SNNv2@imax3,2,4158,5,0,0,,0,1501,trap,123.0,3.0,,random,415805
+ThreshIntegral SNNv2@imax3,2,4158,6,0,0,,0,1501,trap,123.0,3.0,,random,415806
+ThreshIntegral SNNv2@imax3,2,4158,7,0,0,,0,1501,trap,123.0,3.0,,random,415807
+ThreshIntegral SNNv2@imax3,2,4158,8,0,0,,0,1501,trap,123.0,3.0,,random,415808
+ThreshIntegral SNNv2@imax3,2,4158,9,1,0,,0,1129,trap,123.0,3.0,,random,415809
+ThreshIntegral SNNv2@imax3,2,4158,10,0,0,,0,1501,trap,123.0,3.0,,random,415810
+ThreshIntegral SNNv2@imax3,2,4158,11,0,0,,0,1501,trap,123.0,3.0,,random,415811
+ThreshIntegral SNNv2@imax3,2,4158,12,0,0,,0,1501,trap,123.0,3.0,,random,415812
+ThreshIntegral SNNv2@imax3,2,4158,13,0,0,,0,1501,trap,123.0,3.0,,random,415813
+ThreshIntegral SNNv2@imax3,2,4158,14,0,0,,0,1501,trap,123.0,3.0,,random,415814
+ThreshIntegral SNNv2@imax3,2,4158,15,0,0,,0,1501,trap,123.0,3.0,,random,415815
+ThreshIntegral SNNv2@imax3,2,4158,16,0,0,,0,1501,trap,123.0,3.0,,random,415816
+ThreshIntegral SNNv2@imax3,2,4158,17,0,1,static,0,345,trap,123.0,3.0,,random,415817
+ThreshIntegral SNNv2@imax3,2,4158,18,0,0,,0,1501,trap,123.0,3.0,,random,415818
+ThreshIntegral SNNv2@imax3,2,4158,19,0,0,,0,1501,trap,123.0,3.0,,random,415819
+ThreshIntegral SNNv2@imax4,2,4159,0,1,0,,0,411,trap,124.0,3.0,,random,415900
+ThreshIntegral SNNv2@imax4,2,4159,1,1,0,,0,380,trap,124.0,3.0,,random,415901
+ThreshIntegral SNNv2@imax4,2,4159,2,0,1,dynamic,0,223,trap,124.0,3.0,,random,415902
+ThreshIntegral SNNv2@imax4,2,4159,3,0,1,dynamic,0,174,trap,124.0,3.0,,random,415903
+ThreshIntegral SNNv2@imax4,2,4159,4,1,0,,0,371,trap,124.0,3.0,,random,415904
+ThreshIntegral SNNv2@imax4,2,4159,5,1,0,,0,400,trap,124.0,3.0,,random,415905
+ThreshIntegral SNNv2@imax4,2,4159,6,0,1,dynamic,0,194,trap,124.0,3.0,,random,415906
+ThreshIntegral SNNv2@imax4,2,4159,7,0,1,dynamic,0,187,trap,124.0,3.0,,random,415907
+ThreshIntegral SNNv2@imax4,2,4159,8,1,0,,0,377,trap,124.0,3.0,,random,415908
+ThreshIntegral SNNv2@imax4,2,4159,9,1,0,,0,353,trap,124.0,3.0,,random,415909
+ThreshIntegral SNNv2@imax4,2,4159,10,1,0,,0,429,trap,124.0,3.0,,random,415910
+ThreshIntegral SNNv2@imax4,2,4159,11,0,1,dynamic,0,242,trap,124.0,3.0,,random,415911
+ThreshIntegral SNNv2@imax4,2,4159,12,1,0,,0,406,trap,124.0,3.0,,random,415912
+ThreshIntegral SNNv2@imax4,2,4159,13,0,1,dynamic,0,202,trap,124.0,3.0,,random,415913
+ThreshIntegral SNNv2@imax4,2,4159,14,0,1,dynamic,0,168,trap,124.0,3.0,,random,415914
+ThreshIntegral SNNv2@imax4,2,4159,15,0,1,dynamic,0,204,trap,124.0,3.0,,random,415915
+ThreshIntegral SNNv2@imax4,2,4159,16,1,0,,0,372,trap,124.0,3.0,,random,415916
+ThreshIntegral SNNv2@imax4,2,4159,17,1,0,,0,409,trap,124.0,3.0,,random,415917
+ThreshIntegral SNNv2@imax4,2,4159,18,0,1,dynamic,0,178,trap,124.0,3.0,,random,415918
+ThreshIntegral SNNv2@imax4,2,4159,19,1,0,,0,384,trap,124.0,3.0,,random,415919
+ThreshIntegral SNNv2@imax3,2,4159,0,1,0,,0,411,trap,124.0,3.0,,random,415900
+ThreshIntegral SNNv2@imax3,2,4159,1,1,0,,0,380,trap,124.0,3.0,,random,415901
+ThreshIntegral SNNv2@imax3,2,4159,2,0,1,dynamic,0,223,trap,124.0,3.0,,random,415902
+ThreshIntegral SNNv2@imax3,2,4159,3,0,1,dynamic,0,174,trap,124.0,3.0,,random,415903
+ThreshIntegral SNNv2@imax3,2,4159,4,1,0,,0,371,trap,124.0,3.0,,random,415904
+ThreshIntegral SNNv2@imax3,2,4159,5,1,0,,0,400,trap,124.0,3.0,,random,415905
+ThreshIntegral SNNv2@imax3,2,4159,6,0,1,dynamic,0,194,trap,124.0,3.0,,random,415906
+ThreshIntegral SNNv2@imax3,2,4159,7,0,1,dynamic,0,187,trap,124.0,3.0,,random,415907
+ThreshIntegral SNNv2@imax3,2,4159,8,1,0,,0,377,trap,124.0,3.0,,random,415908
+ThreshIntegral SNNv2@imax3,2,4159,9,1,0,,0,353,trap,124.0,3.0,,random,415909
+ThreshIntegral SNNv2@imax3,2,4159,10,1,0,,0,429,trap,124.0,3.0,,random,415910
+ThreshIntegral SNNv2@imax3,2,4159,11,0,1,dynamic,0,242,trap,124.0,3.0,,random,415911
+ThreshIntegral SNNv2@imax3,2,4159,12,1,0,,0,406,trap,124.0,3.0,,random,415912
+ThreshIntegral SNNv2@imax3,2,4159,13,0,1,dynamic,0,202,trap,124.0,3.0,,random,415913
+ThreshIntegral SNNv2@imax3,2,4159,14,0,1,dynamic,0,168,trap,124.0,3.0,,random,415914
+ThreshIntegral SNNv2@imax3,2,4159,15,0,1,dynamic,0,204,trap,124.0,3.0,,random,415915
+ThreshIntegral SNNv2@imax3,2,4159,16,1,0,,0,372,trap,124.0,3.0,,random,415916
+ThreshIntegral SNNv2@imax3,2,4159,17,1,0,,0,409,trap,124.0,3.0,,random,415917
+ThreshIntegral SNNv2@imax3,2,4159,18,0,1,dynamic,0,178,trap,124.0,3.0,,random,415918
+ThreshIntegral SNNv2@imax3,2,4159,19,1,0,,0,384,trap,124.0,3.0,,random,415919
+ThreshIntegral SNNv2@imax2,2,4158,0,0,0,,0,1501,trap,123.0,3.0,,random,415800
+ThreshIntegral SNNv2@imax2,2,4158,1,0,0,,0,1501,trap,123.0,3.0,,random,415801
+ThreshIntegral SNNv2@imax2,2,4158,2,0,0,,0,1501,trap,123.0,3.0,,random,415802
+ThreshIntegral SNNv2@imax2,2,4158,3,0,0,,0,1501,trap,123.0,3.0,,random,415803
+ThreshIntegral SNNv2@imax2,2,4158,4,0,0,,0,1501,trap,123.0,3.0,,random,415804
+ThreshIntegral SNNv2@imax2,2,4158,5,0,0,,0,1501,trap,123.0,3.0,,random,415805
+ThreshIntegral SNNv2@imax2,2,4158,6,0,0,,0,1501,trap,123.0,3.0,,random,415806
+ThreshIntegral SNNv2@imax2,2,4158,7,0,0,,0,1501,trap,123.0,3.0,,random,415807
+ThreshIntegral SNNv2@imax2,2,4158,8,0,0,,0,1501,trap,123.0,3.0,,random,415808
+ThreshIntegral SNNv2@imax2,2,4158,9,0,0,,0,1501,trap,123.0,3.0,,random,415809
+ThreshIntegral SNNv2@imax2,2,4158,10,0,0,,0,1501,trap,123.0,3.0,,random,415810
+ThreshIntegral SNNv2@imax2,2,4158,11,0,0,,0,1501,trap,123.0,3.0,,random,415811
+ThreshIntegral SNNv2@imax2,2,4158,12,0,0,,0,1501,trap,123.0,3.0,,random,415812
+ThreshIntegral SNNv2@imax2,2,4158,13,0,1,static,0,316,trap,123.0,3.0,,random,415813
+ThreshIntegral SNNv2@imax2,2,4158,14,1,0,,0,891,trap,123.0,3.0,,random,415814
+ThreshIntegral SNNv2@imax2,2,4158,15,0,0,,0,1501,trap,123.0,3.0,,random,415815
+ThreshIntegral SNNv2@imax2,2,4158,16,0,1,static,0,576,trap,123.0,3.0,,random,415816
+ThreshIntegral SNNv2@imax2,2,4158,17,0,0,,0,1501,trap,123.0,3.0,,random,415817
+ThreshIntegral SNNv2@imax2,2,4158,18,0,0,,0,1501,trap,123.0,3.0,,random,415818
+ThreshIntegral SNNv2@imax2,2,4158,19,0,0,,0,1501,trap,123.0,3.0,,random,415819
+ThreshIntegral SNNv2@imax2,2,4159,0,1,0,,0,411,trap,124.0,3.0,,random,415900
+ThreshIntegral SNNv2@imax2,2,4159,1,1,0,,0,380,trap,124.0,3.0,,random,415901
+ThreshIntegral SNNv2@imax2,2,4159,2,0,1,dynamic,0,223,trap,124.0,3.0,,random,415902
+ThreshIntegral SNNv2@imax2,2,4159,3,0,1,dynamic,0,174,trap,124.0,3.0,,random,415903
+ThreshIntegral SNNv2@imax2,2,4159,4,1,0,,0,371,trap,124.0,3.0,,random,415904
+ThreshIntegral SNNv2@imax2,2,4159,5,1,0,,0,400,trap,124.0,3.0,,random,415905
+ThreshIntegral SNNv2@imax2,2,4159,6,0,1,dynamic,0,194,trap,124.0,3.0,,random,415906
+ThreshIntegral SNNv2@imax2,2,4159,7,0,1,dynamic,0,187,trap,124.0,3.0,,random,415907
+ThreshIntegral SNNv2@imax2,2,4159,8,1,0,,0,377,trap,124.0,3.0,,random,415908
+ThreshIntegral SNNv2@imax2,2,4159,9,1,0,,0,353,trap,124.0,3.0,,random,415909
+ThreshIntegral SNNv2@imax2,2,4159,10,1,0,,0,429,trap,124.0,3.0,,random,415910
+ThreshIntegral SNNv2@imax2,2,4159,11,0,1,dynamic,0,242,trap,124.0,3.0,,random,415911
+ThreshIntegral SNNv2@imax2,2,4159,12,1,0,,0,406,trap,124.0,3.0,,random,415912
+ThreshIntegral SNNv2@imax2,2,4159,13,0,1,dynamic,0,202,trap,124.0,3.0,,random,415913
+ThreshIntegral SNNv2@imax2,2,4159,14,0,1,dynamic,0,168,trap,124.0,3.0,,random,415914
+ThreshIntegral SNNv2@imax2,2,4159,15,0,1,dynamic,0,204,trap,124.0,3.0,,random,415915
+ThreshIntegral SNNv2@imax2,2,4159,16,1,0,,0,372,trap,124.0,3.0,,random,415916
+ThreshIntegral SNNv2@imax2,2,4159,17,1,0,,0,409,trap,124.0,3.0,,random,415917
+ThreshIntegral SNNv2@imax2,2,4159,18,0,1,dynamic,0,178,trap,124.0,3.0,,random,415918
+ThreshIntegral SNNv2@imax2,2,4159,19,1,0,,0,384,trap,124.0,3.0,,random,415919
+ThreshIntegral SNNv2@imax1,2,4159,0,1,0,,0,411,trap,124.0,3.0,,random,415900
+ThreshIntegral SNNv2@imax1,2,4159,1,1,0,,0,380,trap,124.0,3.0,,random,415901
+ThreshIntegral SNNv2@imax1,2,4159,2,0,1,dynamic,0,223,trap,124.0,3.0,,random,415902
+ThreshIntegral SNNv2@imax1,2,4159,3,0,1,dynamic,0,174,trap,124.0,3.0,,random,415903
+ThreshIntegral SNNv2@imax1,2,4159,4,1,0,,0,371,trap,124.0,3.0,,random,415904
+ThreshIntegral SNNv2@imax1,2,4159,5,1,0,,0,400,trap,124.0,3.0,,random,415905
+ThreshIntegral SNNv2@imax1,2,4159,6,0,1,dynamic,0,194,trap,124.0,3.0,,random,415906
+ThreshIntegral SNNv2@imax1,2,4159,7,0,1,dynamic,0,187,trap,124.0,3.0,,random,415907
+ThreshIntegral SNNv2@imax1,2,4159,8,1,0,,0,377,trap,124.0,3.0,,random,415908
+ThreshIntegral SNNv2@imax1,2,4159,9,1,0,,0,353,trap,124.0,3.0,,random,415909
+ThreshIntegral SNNv2@imax1,2,4159,10,1,0,,0,429,trap,124.0,3.0,,random,415910
+ThreshIntegral SNNv2@imax1,2,4159,11,0,1,dynamic,0,242,trap,124.0,3.0,,random,415911
+ThreshIntegral SNNv2@imax1,2,4159,12,1,0,,0,406,trap,124.0,3.0,,random,415912
+ThreshIntegral SNNv2@imax1,2,4159,13,0,1,dynamic,0,202,trap,124.0,3.0,,random,415913
+ThreshIntegral SNNv2@imax1,2,4159,14,0,1,dynamic,0,168,trap,124.0,3.0,,random,415914
+ThreshIntegral SNNv2@imax1,2,4159,15,0,1,dynamic,0,204,trap,124.0,3.0,,random,415915
+ThreshIntegral SNNv2@imax1,2,4159,16,1,0,,0,372,trap,124.0,3.0,,random,415916
+ThreshIntegral SNNv2@imax1,2,4159,17,1,0,,0,409,trap,124.0,3.0,,random,415917
+ThreshIntegral SNNv2@imax1,2,4159,18,0,1,dynamic,0,178,trap,124.0,3.0,,random,415918
+ThreshIntegral SNNv2@imax1,2,4159,19,1,0,,0,384,trap,124.0,3.0,,random,415919
+ThreshIntegral SNNv2@imax1,2,4158,0,0,0,,0,1501,trap,123.0,3.0,,random,415800
+ThreshIntegral SNNv2@imax1,2,4158,1,0,1,static,0,340,trap,123.0,3.0,,random,415801
+ThreshIntegral SNNv2@imax1,2,4158,2,0,0,,0,1501,trap,123.0,3.0,,random,415802
+ThreshIntegral SNNv2@imax1,2,4158,3,0,0,,0,1501,trap,123.0,3.0,,random,415803
+ThreshIntegral SNNv2@imax1,2,4158,4,0,0,,0,1501,trap,123.0,3.0,,random,415804
+ThreshIntegral SNNv2@imax1,2,4158,5,0,0,,0,1501,trap,123.0,3.0,,random,415805
+ThreshIntegral SNNv2@imax1,2,4158,6,0,0,,0,1501,trap,123.0,3.0,,random,415806
+ThreshIntegral SNNv2@imax1,2,4158,7,0,0,,0,1501,trap,123.0,3.0,,random,415807
+ThreshIntegral SNNv2@imax1,2,4158,8,0,0,,0,1501,trap,123.0,3.0,,random,415808
+ThreshIntegral SNNv2@imax1,2,4158,9,0,0,,0,1501,trap,123.0,3.0,,random,415809
+ThreshIntegral SNNv2@imax1,2,4158,10,0,0,,0,1501,trap,123.0,3.0,,random,415810
+ThreshIntegral SNNv2@imax1,2,4158,11,0,0,,0,1501,trap,123.0,3.0,,random,415811
+ThreshIntegral SNNv2@imax1,2,4158,12,0,0,,0,1501,trap,123.0,3.0,,random,415812
+ThreshIntegral SNNv2@imax1,2,4158,13,0,0,,0,1501,trap,123.0,3.0,,random,415813
+ThreshIntegral SNNv2@imax1,2,4158,14,0,0,,0,1501,trap,123.0,3.0,,random,415814
+ThreshIntegral SNNv2@imax1,2,4158,15,0,0,,0,1501,trap,123.0,3.0,,random,415815
+ThreshIntegral SNNv2@imax1,2,4158,16,0,0,,0,1501,trap,123.0,3.0,,random,415816
+ThreshIntegral SNNv2@imax1,2,4158,17,0,0,,0,1501,trap,123.0,3.0,,random,415817
+ThreshIntegral SNNv2@imax1,2,4158,18,0,0,,0,1501,trap,123.0,3.0,,random,415818
+ThreshIntegral SNNv2@imax1,2,4158,19,0,0,,0,1501,trap,123.0,3.0,,random,415819
+Frozen SNNv2,2,4160,0,1,0,,0,534,trap,55.0,3.0,,random,416000
+Frozen SNNv2,2,4160,1,0,0,,1,213,trap,55.0,3.0,,random,416001
+Frozen SNNv2,2,4160,2,1,0,,0,538,trap,55.0,3.0,,random,416002
+Frozen SNNv2,2,4160,3,1,0,,0,557,trap,55.0,3.0,,random,416003
+Frozen SNNv2,2,4160,4,1,0,,0,574,trap,55.0,3.0,,random,416004
+Frozen SNNv2,2,4160,5,1,0,,0,574,trap,55.0,3.0,,random,416005
+Frozen SNNv2,2,4160,6,1,0,,0,512,trap,55.0,3.0,,random,416006
+Frozen SNNv2,2,4160,7,1,0,,0,585,trap,55.0,3.0,,random,416007
+Frozen SNNv2,2,4160,8,1,0,,0,612,trap,55.0,3.0,,random,416008
+Frozen SNNv2,2,4160,9,1,0,,0,593,trap,55.0,3.0,,random,416009
+Frozen SNNv2,2,4160,10,1,0,,0,545,trap,55.0,3.0,,random,416010
+Frozen SNNv2,2,4160,11,0,1,static,0,352,trap,55.0,3.0,,random,416011
+Frozen SNNv2,2,4160,12,0,0,,1,271,trap,55.0,3.0,,random,416012
+Frozen SNNv2,2,4160,13,1,0,,0,667,trap,55.0,3.0,,random,416013
+Frozen SNNv2,2,4160,14,1,0,,0,686,trap,55.0,3.0,,random,416014
+Frozen SNNv2,2,4160,15,1,0,,0,555,trap,55.0,3.0,,random,416015
+Frozen SNNv2,2,4160,16,0,0,,0,1501,trap,55.0,3.0,,random,416016
+Frozen SNNv2,2,4160,17,1,0,,0,534,trap,55.0,3.0,,random,416017
+Frozen SNNv2,2,4160,18,1,0,,0,521,trap,55.0,3.0,,random,416018
+Frozen SNNv2,2,4160,19,1,0,,0,533,trap,55.0,3.0,,random,416019
+ThreshIntegral SNNv2@imax4,2,4160,0,1,0,,0,546,trap,55.0,3.0,,random,416000
+ThreshIntegral SNNv2@imax4,2,4160,1,1,0,,0,493,trap,55.0,3.0,,random,416001
+ThreshIntegral SNNv2@imax4,2,4160,2,1,0,,0,532,trap,55.0,3.0,,random,416002
+ThreshIntegral SNNv2@imax4,2,4160,3,1,0,,0,549,trap,55.0,3.0,,random,416003
+ThreshIntegral SNNv2@imax4,2,4160,4,1,0,,0,462,trap,55.0,3.0,,random,416004
+ThreshIntegral SNNv2@imax4,2,4160,5,1,0,,0,557,trap,55.0,3.0,,random,416005
+ThreshIntegral SNNv2@imax4,2,4160,6,1,0,,0,468,trap,55.0,3.0,,random,416006
+ThreshIntegral SNNv2@imax4,2,4160,7,1,0,,0,524,trap,55.0,3.0,,random,416007
+ThreshIntegral SNNv2@imax4,2,4160,8,1,0,,0,485,trap,55.0,3.0,,random,416008
+ThreshIntegral SNNv2@imax4,2,4160,9,1,0,,0,479,trap,55.0,3.0,,random,416009
+ThreshIntegral SNNv2@imax4,2,4160,10,1,0,,0,482,trap,55.0,3.0,,random,416010
+ThreshIntegral SNNv2@imax4,2,4160,11,1,0,,0,526,trap,55.0,3.0,,random,416011
+ThreshIntegral SNNv2@imax4,2,4160,12,1,0,,0,549,trap,55.0,3.0,,random,416012
+ThreshIntegral SNNv2@imax4,2,4160,13,1,0,,0,513,trap,55.0,3.0,,random,416013
+ThreshIntegral SNNv2@imax4,2,4160,14,1,0,,0,496,trap,55.0,3.0,,random,416014
+ThreshIntegral SNNv2@imax4,2,4160,15,1,0,,0,480,trap,55.0,3.0,,random,416015
+ThreshIntegral SNNv2@imax4,2,4160,16,1,0,,0,500,trap,55.0,3.0,,random,416016
+ThreshIntegral SNNv2@imax4,2,4160,17,1,0,,0,523,trap,55.0,3.0,,random,416017
+ThreshIntegral SNNv2@imax4,2,4160,18,1,0,,0,506,trap,55.0,3.0,,random,416018
+ThreshIntegral SNNv2@imax4,2,4160,19,1,0,,0,570,trap,55.0,3.0,,random,416019
+ThreshAdapt gated SNNv2,2,4160,0,1,0,,0,531,trap,55.0,3.0,,random,416000
+ThreshAdapt gated SNNv2,2,4160,1,1,0,,0,535,trap,55.0,3.0,,random,416001
+ThreshAdapt gated SNNv2,2,4160,2,1,0,,0,549,trap,55.0,3.0,,random,416002
+ThreshAdapt gated SNNv2,2,4160,3,1,0,,0,491,trap,55.0,3.0,,random,416003
+ThreshAdapt gated SNNv2,2,4160,4,1,0,,0,470,trap,55.0,3.0,,random,416004
+ThreshAdapt gated SNNv2,2,4160,5,1,0,,0,520,trap,55.0,3.0,,random,416005
+ThreshAdapt gated SNNv2,2,4160,6,1,0,,0,457,trap,55.0,3.0,,random,416006
+ThreshAdapt gated SNNv2,2,4160,7,1,0,,0,508,trap,55.0,3.0,,random,416007
+ThreshAdapt gated SNNv2,2,4160,8,1,0,,0,449,trap,55.0,3.0,,random,416008
+ThreshAdapt gated SNNv2,2,4160,9,1,0,,0,482,trap,55.0,3.0,,random,416009
+ThreshAdapt gated SNNv2,2,4160,10,1,0,,0,500,trap,55.0,3.0,,random,416010
+ThreshAdapt gated SNNv2,2,4160,11,1,0,,0,509,trap,55.0,3.0,,random,416011
+ThreshAdapt gated SNNv2,2,4160,12,1,0,,0,716,trap,55.0,3.0,,random,416012
+ThreshAdapt gated SNNv2,2,4160,13,0,0,,1,117,trap,55.0,3.0,,random,416013
+ThreshAdapt gated SNNv2,2,4160,14,1,0,,0,591,trap,55.0,3.0,,random,416014
+ThreshAdapt gated SNNv2,2,4160,15,0,1,static,0,398,trap,55.0,3.0,,random,416015
+ThreshAdapt gated SNNv2,2,4160,16,0,1,static,0,293,trap,55.0,3.0,,random,416016
+ThreshAdapt gated SNNv2,2,4160,17,0,1,static,0,257,trap,55.0,3.0,,random,416017
+ThreshAdapt gated SNNv2,2,4160,18,0,1,static,0,310,trap,55.0,3.0,,random,416018
+ThreshAdapt gated SNNv2,2,4160,19,0,1,static,0,256,trap,55.0,3.0,,random,416019
+ThreshIntegral SNNv2@imax3,2,4160,0,1,0,,0,546,trap,55.0,3.0,,random,416000
+ThreshIntegral SNNv2@imax3,2,4160,1,1,0,,0,493,trap,55.0,3.0,,random,416001
+ThreshIntegral SNNv2@imax3,2,4160,2,1,0,,0,532,trap,55.0,3.0,,random,416002
+ThreshIntegral SNNv2@imax3,2,4160,3,1,0,,0,549,trap,55.0,3.0,,random,416003
+ThreshIntegral SNNv2@imax3,2,4160,4,1,0,,0,462,trap,55.0,3.0,,random,416004
+ThreshIntegral SNNv2@imax3,2,4160,5,1,0,,0,557,trap,55.0,3.0,,random,416005
+ThreshIntegral SNNv2@imax3,2,4160,6,1,0,,0,468,trap,55.0,3.0,,random,416006
+ThreshIntegral SNNv2@imax3,2,4160,7,1,0,,0,524,trap,55.0,3.0,,random,416007
+ThreshIntegral SNNv2@imax3,2,4160,8,1,0,,0,485,trap,55.0,3.0,,random,416008
+ThreshIntegral SNNv2@imax3,2,4160,9,1,0,,0,479,trap,55.0,3.0,,random,416009
+ThreshIntegral SNNv2@imax3,2,4160,10,1,0,,0,482,trap,55.0,3.0,,random,416010
+ThreshIntegral SNNv2@imax3,2,4160,11,1,0,,0,508,trap,55.0,3.0,,random,416011
+ThreshIntegral SNNv2@imax3,2,4160,12,1,0,,0,488,trap,55.0,3.0,,random,416012
+ThreshIntegral SNNv2@imax3,2,4160,13,1,0,,0,494,trap,55.0,3.0,,random,416013
+ThreshIntegral SNNv2@imax3,2,4160,14,1,0,,0,467,trap,55.0,3.0,,random,416014
+ThreshIntegral SNNv2@imax3,2,4160,15,1,0,,0,488,trap,55.0,3.0,,random,416015
+ThreshIntegral SNNv2@imax3,2,4160,16,1,0,,0,505,trap,55.0,3.0,,random,416016
+ThreshIntegral SNNv2@imax3,2,4160,17,1,0,,0,499,trap,55.0,3.0,,random,416017
+ThreshIntegral SNNv2@imax3,2,4160,18,1,0,,0,515,trap,55.0,3.0,,random,416018
+ThreshIntegral SNNv2@imax3,2,4160,19,1,0,,0,513,trap,55.0,3.0,,random,416019
+ThreshIntegral SNNv2@imax2,2,4160,0,1,0,,0,546,trap,55.0,3.0,,random,416000
+ThreshIntegral SNNv2@imax2,2,4160,1,1,0,,0,493,trap,55.0,3.0,,random,416001
+ThreshIntegral SNNv2@imax2,2,4160,2,1,0,,0,532,trap,55.0,3.0,,random,416002
+ThreshIntegral SNNv2@imax2,2,4160,3,1,0,,0,549,trap,55.0,3.0,,random,416003
+ThreshIntegral SNNv2@imax2,2,4160,4,1,0,,0,462,trap,55.0,3.0,,random,416004
+ThreshIntegral SNNv2@imax2,2,4160,5,1,0,,0,557,trap,55.0,3.0,,random,416005
+ThreshIntegral SNNv2@imax2,2,4160,6,1,0,,0,468,trap,55.0,3.0,,random,416006
+ThreshIntegral SNNv2@imax2,2,4160,7,1,0,,0,524,trap,55.0,3.0,,random,416007
+ThreshIntegral SNNv2@imax2,2,4160,8,1,0,,0,485,trap,55.0,3.0,,random,416008
+ThreshIntegral SNNv2@imax2,2,4160,9,1,0,,0,479,trap,55.0,3.0,,random,416009
+ThreshIntegral SNNv2@imax2,2,4160,10,1,0,,0,482,trap,55.0,3.0,,random,416010
+ThreshIntegral SNNv2@imax2,2,4160,11,1,0,,0,508,trap,55.0,3.0,,random,416011
+ThreshIntegral SNNv2@imax2,2,4160,12,1,0,,0,488,trap,55.0,3.0,,random,416012
+ThreshIntegral SNNv2@imax2,2,4160,13,1,0,,0,494,trap,55.0,3.0,,random,416013
+ThreshIntegral SNNv2@imax2,2,4160,14,1,0,,0,467,trap,55.0,3.0,,random,416014
+ThreshIntegral SNNv2@imax2,2,4160,15,1,0,,0,488,trap,55.0,3.0,,random,416015
+ThreshIntegral SNNv2@imax2,2,4160,16,1,0,,0,505,trap,55.0,3.0,,random,416016
+ThreshIntegral SNNv2@imax2,2,4160,17,1,0,,0,499,trap,55.0,3.0,,random,416017
+ThreshIntegral SNNv2@imax2,2,4160,18,1,0,,0,515,trap,55.0,3.0,,random,416018
+ThreshIntegral SNNv2@imax2,2,4160,19,1,0,,0,513,trap,55.0,3.0,,random,416019
+ThreshIntegral SNNv2@imax1,2,4160,0,1,0,,0,546,trap,55.0,3.0,,random,416000
+ThreshIntegral SNNv2@imax1,2,4160,1,1,0,,0,493,trap,55.0,3.0,,random,416001
+ThreshIntegral SNNv2@imax1,2,4160,2,1,0,,0,532,trap,55.0,3.0,,random,416002
+ThreshIntegral SNNv2@imax1,2,4160,3,1,0,,0,549,trap,55.0,3.0,,random,416003
+ThreshIntegral SNNv2@imax1,2,4160,4,1,0,,0,462,trap,55.0,3.0,,random,416004
+ThreshIntegral SNNv2@imax1,2,4160,5,1,0,,0,557,trap,55.0,3.0,,random,416005
+ThreshIntegral SNNv2@imax1,2,4160,6,1,0,,0,468,trap,55.0,3.0,,random,416006
+ThreshIntegral SNNv2@imax1,2,4160,7,1,0,,0,524,trap,55.0,3.0,,random,416007
+ThreshIntegral SNNv2@imax1,2,4160,8,1,0,,0,485,trap,55.0,3.0,,random,416008
+ThreshIntegral SNNv2@imax1,2,4160,9,1,0,,0,479,trap,55.0,3.0,,random,416009
+ThreshIntegral SNNv2@imax1,2,4160,10,1,0,,0,482,trap,55.0,3.0,,random,416010
+ThreshIntegral SNNv2@imax1,2,4160,11,1,0,,0,508,trap,55.0,3.0,,random,416011
+ThreshIntegral SNNv2@imax1,2,4160,12,1,0,,0,488,trap,55.0,3.0,,random,416012
+ThreshIntegral SNNv2@imax1,2,4160,13,1,0,,0,494,trap,55.0,3.0,,random,416013
+ThreshIntegral SNNv2@imax1,2,4160,14,1,0,,0,467,trap,55.0,3.0,,random,416014
+ThreshIntegral SNNv2@imax1,2,4160,15,1,0,,0,488,trap,55.0,3.0,,random,416015
+ThreshIntegral SNNv2@imax1,2,4160,16,1,0,,0,505,trap,55.0,3.0,,random,416016
+ThreshIntegral SNNv2@imax1,2,4160,17,1,0,,0,499,trap,55.0,3.0,,random,416017
+ThreshIntegral SNNv2@imax1,2,4160,18,1,0,,0,515,trap,55.0,3.0,,random,416018
+ThreshIntegral SNNv2@imax1,2,4160,19,1,0,,0,513,trap,55.0,3.0,,random,416019
+ThreshIntegral SNNv2@imax4,2,4161,0,0,1,static,0,231,trap,102.0,3.0,,random,416100
+ThreshIntegral SNNv2@imax4,2,4161,1,0,0,,0,1501,trap,102.0,3.0,,random,416101
+ThreshIntegral SNNv2@imax4,2,4161,2,1,0,,0,514,trap,102.0,3.0,,random,416102
+ThreshIntegral SNNv2@imax4,2,4161,3,1,0,,0,459,trap,102.0,3.0,,random,416103
+ThreshIntegral SNNv2@imax4,2,4161,4,1,0,,0,550,trap,102.0,3.0,,random,416104
+ThreshIntegral SNNv2@imax4,2,4161,5,1,0,,0,505,trap,102.0,3.0,,random,416105
+ThreshIntegral SNNv2@imax4,2,4161,6,1,0,,0,522,trap,102.0,3.0,,random,416106
+ThreshIntegral SNNv2@imax4,2,4161,7,0,0,,0,1501,trap,102.0,3.0,,random,416107
+ThreshIntegral SNNv2@imax4,2,4161,8,1,0,,0,489,trap,102.0,3.0,,random,416108
+ThreshIntegral SNNv2@imax4,2,4161,9,1,0,,0,523,trap,102.0,3.0,,random,416109
+ThreshIntegral SNNv2@imax4,2,4161,10,1,0,,0,518,trap,102.0,3.0,,random,416110
+ThreshIntegral SNNv2@imax4,2,4161,11,0,0,,0,1501,trap,102.0,3.0,,random,416111
+ThreshIntegral SNNv2@imax4,2,4161,12,1,0,,0,513,trap,102.0,3.0,,random,416112
+ThreshIntegral SNNv2@imax4,2,4161,13,0,0,,0,1501,trap,102.0,3.0,,random,416113
+ThreshIntegral SNNv2@imax4,2,4161,14,1,0,,0,487,trap,102.0,3.0,,random,416114
+ThreshIntegral SNNv2@imax4,2,4161,15,1,0,,0,497,trap,102.0,3.0,,random,416115
+ThreshIntegral SNNv2@imax4,2,4161,16,1,0,,0,491,trap,102.0,3.0,,random,416116
+ThreshIntegral SNNv2@imax4,2,4161,17,1,0,,0,565,trap,102.0,3.0,,random,416117
+ThreshIntegral SNNv2@imax4,2,4161,18,0,1,static,0,642,trap,102.0,3.0,,random,416118
+ThreshIntegral SNNv2@imax4,2,4161,19,0,1,static,0,208,trap,102.0,3.0,,random,416119
+Frozen SNNv2,2,4161,0,1,0,,0,748,trap,102.0,3.0,,random,416100
+Frozen SNNv2,2,4161,1,0,0,,0,1501,trap,102.0,3.0,,random,416101
+Frozen SNNv2,2,4161,2,0,0,,0,1501,trap,102.0,3.0,,random,416102
+Frozen SNNv2,2,4161,3,0,0,,0,1501,trap,102.0,3.0,,random,416103
+Frozen SNNv2,2,4161,4,0,1,static,0,315,trap,102.0,3.0,,random,416104
+Frozen SNNv2,2,4161,5,1,0,,0,627,trap,102.0,3.0,,random,416105
+Frozen SNNv2,2,4161,6,1,0,,0,785,trap,102.0,3.0,,random,416106
+Frozen SNNv2,2,4161,7,0,1,static,0,355,trap,102.0,3.0,,random,416107
+Frozen SNNv2,2,4161,8,0,1,static,0,315,trap,102.0,3.0,,random,416108
+Frozen SNNv2,2,4161,9,0,0,,0,1501,trap,102.0,3.0,,random,416109
+Frozen SNNv2,2,4161,10,0,0,,0,1501,trap,102.0,3.0,,random,416110
+Frozen SNNv2,2,4161,11,0,0,,0,1501,trap,102.0,3.0,,random,416111
+Frozen SNNv2,2,4161,12,0,0,,0,1501,trap,102.0,3.0,,random,416112
+Frozen SNNv2,2,4161,13,1,0,,0,1125,trap,102.0,3.0,,random,416113
+Frozen SNNv2,2,4161,14,0,0,,0,1501,trap,102.0,3.0,,random,416114
+Frozen SNNv2,2,4161,15,0,0,,0,1501,trap,102.0,3.0,,random,416115
+Frozen SNNv2,2,4161,16,1,0,,0,650,trap,102.0,3.0,,random,416116
+Frozen SNNv2,2,4161,17,1,0,,0,951,trap,102.0,3.0,,random,416117
+Frozen SNNv2,2,4161,18,0,0,,0,1501,trap,102.0,3.0,,random,416118
+Frozen SNNv2,2,4161,19,1,0,,0,1013,trap,102.0,3.0,,random,416119
+ThreshAdapt gated SNNv2,2,4161,0,0,1,static,0,231,trap,102.0,3.0,,random,416100
+ThreshAdapt gated SNNv2,2,4161,1,0,1,static,0,233,trap,102.0,3.0,,random,416101
+ThreshAdapt gated SNNv2,2,4161,2,0,1,static,0,259,trap,102.0,3.0,,random,416102
+ThreshAdapt gated SNNv2,2,4161,3,0,1,static,0,247,trap,102.0,3.0,,random,416103
+ThreshAdapt gated SNNv2,2,4161,4,1,0,,0,1143,trap,102.0,3.0,,random,416104
+ThreshAdapt gated SNNv2,2,4161,5,1,0,,0,754,trap,102.0,3.0,,random,416105
+ThreshAdapt gated SNNv2,2,4161,6,1,0,,0,687,trap,102.0,3.0,,random,416106
+ThreshAdapt gated SNNv2,2,4161,7,1,0,,0,541,trap,102.0,3.0,,random,416107
+ThreshAdapt gated SNNv2,2,4161,8,0,1,static,0,1213,trap,102.0,3.0,,random,416108
+ThreshAdapt gated SNNv2,2,4161,9,1,0,,0,642,trap,102.0,3.0,,random,416109
+ThreshAdapt gated SNNv2,2,4161,10,0,1,static,0,743,trap,102.0,3.0,,random,416110
+ThreshAdapt gated SNNv2,2,4161,11,0,1,static,0,424,trap,102.0,3.0,,random,416111
+ThreshAdapt gated SNNv2,2,4161,12,1,0,,0,691,trap,102.0,3.0,,random,416112
+ThreshAdapt gated SNNv2,2,4161,13,1,0,,0,798,trap,102.0,3.0,,random,416113
+ThreshAdapt gated SNNv2,2,4161,14,1,0,,0,649,trap,102.0,3.0,,random,416114
+ThreshAdapt gated SNNv2,2,4161,15,1,0,,0,1071,trap,102.0,3.0,,random,416115
+ThreshAdapt gated SNNv2,2,4161,16,0,1,static,0,797,trap,102.0,3.0,,random,416116
+ThreshAdapt gated SNNv2,2,4161,17,0,1,static,0,293,trap,102.0,3.0,,random,416117
+ThreshAdapt gated SNNv2,2,4161,18,0,1,static,0,517,trap,102.0,3.0,,random,416118
+ThreshAdapt gated SNNv2,2,4161,19,1,0,,0,801,trap,102.0,3.0,,random,416119
+ThreshIntegral SNNv2@imax3,2,4161,0,0,1,static,0,231,trap,102.0,3.0,,random,416100
+ThreshIntegral SNNv2@imax3,2,4161,1,0,0,,0,1501,trap,102.0,3.0,,random,416101
+ThreshIntegral SNNv2@imax3,2,4161,2,1,0,,0,519,trap,102.0,3.0,,random,416102
+ThreshIntegral SNNv2@imax3,2,4161,3,1,0,,0,503,trap,102.0,3.0,,random,416103
+ThreshIntegral SNNv2@imax3,2,4161,4,0,0,,0,1501,trap,102.0,3.0,,random,416104
+ThreshIntegral SNNv2@imax3,2,4161,5,1,0,,0,507,trap,102.0,3.0,,random,416105
+ThreshIntegral SNNv2@imax3,2,4161,6,1,0,,0,522,trap,102.0,3.0,,random,416106
+ThreshIntegral SNNv2@imax3,2,4161,7,0,0,,0,1501,trap,102.0,3.0,,random,416107
+ThreshIntegral SNNv2@imax3,2,4161,8,1,0,,0,498,trap,102.0,3.0,,random,416108
+ThreshIntegral SNNv2@imax3,2,4161,9,1,0,,0,543,trap,102.0,3.0,,random,416109
+ThreshIntegral SNNv2@imax3,2,4161,10,1,0,,0,517,trap,102.0,3.0,,random,416110
+ThreshIntegral SNNv2@imax3,2,4161,11,1,0,,0,485,trap,102.0,3.0,,random,416111
+ThreshIntegral SNNv2@imax3,2,4161,12,0,0,,0,1501,trap,102.0,3.0,,random,416112
+ThreshIntegral SNNv2@imax3,2,4161,13,1,0,,0,498,trap,102.0,3.0,,random,416113
+ThreshIntegral SNNv2@imax3,2,4161,14,0,0,,0,1501,trap,102.0,3.0,,random,416114
+ThreshIntegral SNNv2@imax3,2,4161,15,1,0,,0,507,trap,102.0,3.0,,random,416115
+ThreshIntegral SNNv2@imax3,2,4161,16,1,0,,0,508,trap,102.0,3.0,,random,416116
+ThreshIntegral SNNv2@imax3,2,4161,17,1,0,,0,520,trap,102.0,3.0,,random,416117
+ThreshIntegral SNNv2@imax3,2,4161,18,1,0,,0,475,trap,102.0,3.0,,random,416118
+ThreshIntegral SNNv2@imax3,2,4161,19,1,0,,0,479,trap,102.0,3.0,,random,416119
+ThreshIntegral SNNv2@imax2,2,4161,0,0,1,static,0,231,trap,102.0,3.0,,random,416100
+ThreshIntegral SNNv2@imax2,2,4161,1,0,0,,0,1501,trap,102.0,3.0,,random,416101
+ThreshIntegral SNNv2@imax2,2,4161,2,1,0,,0,539,trap,102.0,3.0,,random,416102
+ThreshIntegral SNNv2@imax2,2,4161,3,1,0,,0,496,trap,102.0,3.0,,random,416103
+ThreshIntegral SNNv2@imax2,2,4161,4,1,0,,0,495,trap,102.0,3.0,,random,416104
+ThreshIntegral SNNv2@imax2,2,4161,5,1,0,,0,519,trap,102.0,3.0,,random,416105
+ThreshIntegral SNNv2@imax2,2,4161,6,1,0,,0,516,trap,102.0,3.0,,random,416106
+ThreshIntegral SNNv2@imax2,2,4161,7,1,0,,0,545,trap,102.0,3.0,,random,416107
+ThreshIntegral SNNv2@imax2,2,4161,8,1,0,,0,483,trap,102.0,3.0,,random,416108
+ThreshIntegral SNNv2@imax2,2,4161,9,1,0,,0,546,trap,102.0,3.0,,random,416109
+ThreshIntegral SNNv2@imax2,2,4161,10,1,0,,0,513,trap,102.0,3.0,,random,416110
+ThreshIntegral SNNv2@imax2,2,4161,11,1,0,,0,509,trap,102.0,3.0,,random,416111
+ThreshIntegral SNNv2@imax2,2,4161,12,0,0,,0,1501,trap,102.0,3.0,,random,416112
+ThreshIntegral SNNv2@imax2,2,4161,13,1,0,,0,525,trap,102.0,3.0,,random,416113
+ThreshIntegral SNNv2@imax2,2,4161,14,1,0,,0,523,trap,102.0,3.0,,random,416114
+ThreshIntegral SNNv2@imax2,2,4161,15,1,0,,0,462,trap,102.0,3.0,,random,416115
+ThreshIntegral SNNv2@imax2,2,4161,16,0,1,static,0,544,trap,102.0,3.0,,random,416116
+ThreshIntegral SNNv2@imax2,2,4161,17,0,1,static,0,1373,trap,102.0,3.0,,random,416117
+ThreshIntegral SNNv2@imax2,2,4161,18,1,0,,0,708,trap,102.0,3.0,,random,416118
+ThreshIntegral SNNv2@imax2,2,4161,19,1,0,,0,493,trap,102.0,3.0,,random,416119
+ThreshIntegral SNNv2@imax1,2,4161,0,0,1,static,0,231,trap,102.0,3.0,,random,416100
+ThreshIntegral SNNv2@imax1,2,4161,1,0,0,,0,1501,trap,102.0,3.0,,random,416101
+ThreshIntegral SNNv2@imax1,2,4161,2,1,0,,0,534,trap,102.0,3.0,,random,416102
+ThreshIntegral SNNv2@imax1,2,4161,3,1,0,,0,491,trap,102.0,3.0,,random,416103
+ThreshIntegral SNNv2@imax1,2,4161,4,1,0,,0,501,trap,102.0,3.0,,random,416104
+ThreshIntegral SNNv2@imax1,2,4161,5,1,0,,0,490,trap,102.0,3.0,,random,416105
+ThreshIntegral SNNv2@imax1,2,4161,6,1,0,,0,494,trap,102.0,3.0,,random,416106
+ThreshIntegral SNNv2@imax1,2,4161,7,1,0,,0,508,trap,102.0,3.0,,random,416107
+ThreshIntegral SNNv2@imax1,2,4161,8,1,0,,0,501,trap,102.0,3.0,,random,416108
+ThreshIntegral SNNv2@imax1,2,4161,9,0,0,,0,1501,trap,102.0,3.0,,random,416109
+ThreshIntegral SNNv2@imax1,2,4161,10,0,0,,0,1501,trap,102.0,3.0,,random,416110
+ThreshIntegral SNNv2@imax1,2,4161,11,1,0,,0,531,trap,102.0,3.0,,random,416111
+ThreshIntegral SNNv2@imax1,2,4161,12,1,0,,0,562,trap,102.0,3.0,,random,416112
+ThreshIntegral SNNv2@imax1,2,4161,13,0,0,,0,1501,trap,102.0,3.0,,random,416113
+ThreshIntegral SNNv2@imax1,2,4161,14,0,0,,0,1501,trap,102.0,3.0,,random,416114
+ThreshIntegral SNNv2@imax1,2,4161,15,1,0,,0,1002,trap,102.0,3.0,,random,416115
+ThreshIntegral SNNv2@imax1,2,4161,16,1,0,,0,490,trap,102.0,3.0,,random,416116
+ThreshIntegral SNNv2@imax1,2,4161,17,1,0,,0,503,trap,102.0,3.0,,random,416117
+ThreshIntegral SNNv2@imax1,2,4161,18,1,0,,0,551,trap,102.0,3.0,,random,416118
+ThreshIntegral SNNv2@imax1,2,4161,19,1,0,,0,459,trap,102.0,3.0,,random,416119

@@ -1,0 +1,40 @@
+trace seed 1 D1: train 616486 holdout 20701
+  D1 epoch 1: loss 0.1905 holdout 0.8348 [3s]
+  D1 epoch 2: loss 0.1862 holdout 0.8211 [5s]
+  D1 epoch 3: loss 0.1827 holdout 0.8336 [8s]
+  D1 epoch 4: loss 0.1796 holdout 0.8245 [11s]
+  D1 epoch 5: loss 0.1767 holdout 0.8262 [13s]
+  D1 epoch 6: loss 0.1745 holdout 0.8199 [16s]
+  D1 epoch 7: loss 0.1726 holdout 0.8198 [18s]
+  D1 epoch 8: loss 0.1714 holdout 0.8195 [21s]
+{"out": "assets/m12g/trace_D1_seed1.pt", "selected_epoch": 1, "holdout_agree": 0.8347905898265784}
+trace seed 1 D2-L0: train 1267669 holdout 97070
+  D2-L0 epoch 1: loss 0.2245 holdout 0.6687 [5s]
+  D2-L0 epoch 2: loss 0.2179 holdout 0.6776 [11s]
+  D2-L0 epoch 3: loss 0.2133 holdout 0.6821 [16s]
+  D2-L0 epoch 4: loss 0.2096 holdout 0.6854 [22s]
+  D2-L0 epoch 5: loss 0.2066 holdout 0.6861 [27s]
+  D2-L0 epoch 6: loss 0.2041 holdout 0.6861 [33s]
+  D2-L0 epoch 7: loss 0.2022 holdout 0.6865 [38s]
+  D2-L0 epoch 8: loss 0.2011 holdout 0.6869 [43s]
+{"out": "assets/m12g/trace_D2-L0_seed1.pt", "selected_epoch": 8, "holdout_agree": 0.6869063562377665}
+trace seed 1 D2-La: train 1267669 holdout 97070
+  D2-La epoch 1: loss 0.2129 holdout 0.7088 [6s]
+  D2-La epoch 2: loss 0.2077 holdout 0.7153 [11s]
+  D2-La epoch 3: loss 0.2039 holdout 0.7190 [17s]
+  D2-La epoch 4: loss 0.2008 holdout 0.7160 [22s]
+  D2-La epoch 5: loss 0.1982 holdout 0.7167 [27s]
+  D2-La epoch 6: loss 0.1960 holdout 0.7168 [33s]
+  D2-La epoch 7: loss 0.1944 holdout 0.7164 [38s]
+  D2-La epoch 8: loss 0.1934 holdout 0.7164 [44s]
+{"out": "assets/m12g/trace_D2-La_seed1.pt", "selected_epoch": 3, "holdout_agree": 0.71898629854744}
+trace seed 1 D2-Lb: train 1267669 holdout 97070
+  D2-Lb epoch 1: loss 0.2111 holdout 0.6986 [5s]
+  D2-Lb epoch 2: loss 0.2055 holdout 0.7055 [11s]
+  D2-Lb epoch 3: loss 0.2015 holdout 0.7116 [16s]
+  D2-Lb epoch 4: loss 0.1981 holdout 0.7126 [22s]
+  D2-Lb epoch 5: loss 0.1954 holdout 0.7126 [27s]
+  D2-Lb epoch 6: loss 0.1931 holdout 0.7141 [33s]
+  D2-Lb epoch 7: loss 0.1914 holdout 0.7148 [38s]
+  D2-Lb epoch 8: loss 0.1904 holdout 0.7152 [44s]
+{"out": "assets/m12g/trace_D2-Lb_seed1.pt", "selected_epoch": 8, "holdout_agree": 0.7152261254764603}

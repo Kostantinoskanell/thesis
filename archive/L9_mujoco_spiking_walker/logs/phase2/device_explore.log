@@ -1,0 +1,25 @@
+[t2c_sp_s0/dev:L17@1] heldout shift=none: falls 83/140, xy_err 0.462, 9s
+[t2c_sp_s0/dev:L17@0] heldout shift=none: falls 83/140, xy_err 0.462, 9s
+[t2c_sp_s0/dev:L15@0] heldout shift=none: falls 45/140, xy_err 0.409, 11s
+[t2c_sp_s0/dev:L15@1] heldout shift=none: falls 45/140, xy_err 0.409, 11s
+[t2c_sp_s0/dev:L9@0] heldout shift=none: falls 0/140, xy_err 0.393, 14s
+[t2c_sp_s0/dev:L9@1] heldout shift=none: falls 0/140, xy_err 0.393, 14s
+[t2c_sp_s0/dev:L17 s2 d5@0] heldout shift=none: falls 98/140, xy_err 0.465, 8s
+[t2c_sp_s0/dev:L17 s2 d5@1] heldout shift=none: falls 98/140, xy_err 0.469, 8s
+[t2c_sp_s1/dev:L17@0] heldout shift=none: falls 28/140, xy_err 0.342, 12s
+[t2c_sp_s1/dev:L17@1] heldout shift=none: falls 28/140, xy_err 0.342, 12s
+[t2c_sp_s1/dev:L15@0] heldout shift=none: falls 7/140, xy_err 0.373, 13s
+[t2c_sp_s1/dev:L15@1] heldout shift=none: falls 7/140, xy_err 0.373, 13s
+[t2c_sp_s1/dev:L9@0] heldout shift=none: falls 0/140, xy_err 0.398, 14s
+[t2c_sp_s1/dev:L9@1] heldout shift=none: falls 0/140, xy_err 0.398, 14s
+[t2c_sp_s1/dev:L17 s2 d5@0] heldout shift=none: falls 39/140, xy_err 0.401, 12s
+[t2c_sp_s1/dev:L17 s2 d5@1] heldout shift=none: falls 23/140, xy_err 0.397, 12s
+[t2c_sp_s2/dev:L17@0] heldout shift=none: falls 18/140, xy_err 0.404, 13s
+[t2c_sp_s2/dev:L17@1] heldout shift=none: falls 18/140, xy_err 0.404, 12s
+[t2c_sp_s2/dev:L15@0] heldout shift=none: falls 42/140, xy_err 0.407, 11s
+[t2c_sp_s2/dev:L15@1] heldout shift=none: falls 42/140, xy_err 0.407, 12s
+[t2c_sp_s2/dev:L17 s2 d5@0] heldout shift=none: falls 115/140, xy_err 0.508, 7s
+[t2c_sp_s2/dev:L9@0] heldout shift=none: falls 0/140, xy_err 0.386, 14s
+[t2c_sp_s2/dev:L9@1] heldout shift=none: falls 0/140, xy_err 0.386, 14s
+[t2c_sp_s2/dev:L17 s2 d5@1] heldout shift=none: falls 67/140, xy_err 0.480, 9s
+saved archive/L9_mujoco_spiking_walker/results/phase2/device_explore_zero_level.json (24 jobs, 99s)

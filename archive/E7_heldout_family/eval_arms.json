@@ -1,0 +1,12 @@
+{
+ "Frozen SNNv2": {"base": "Frozen SNNv2"},
+ "Frozen SNNv2@DR3": {"base": "Frozen SNNv2", "ckpt": "assets/snn_v2_dr3/snn_v2_dr3_seed{net}.pt"},
+ "Meta SNNv2@DR3": {"base": "Meta SNNv2", "ckpt": "assets/snn_v2_dr3/snn_v2_dr3_seed{net}.pt",
+                    "params": {"theta_file": "archive/E7_heldout_family/theta_final.json"}},
+ "ThreshAdapt SNNv2": {"base": "ThreshAdapt SNNv2", "params": {"eta": 0.0009765625}},
+ "ThreshAdapt gated SNNv2": {"base": "ThreshAdapt gated SNNv2",
+                             "params": {"eta": 0.0009765625, "gate_gain": 1.0, "gate_beta": 0.015625,
+                                        "gate_rev": 0.03125, "gate_lo": 0.2, "gate_hi": 0.4}},
+ "Frozen SNNv2@ceil": {"base": "Frozen SNNv2", "ckpt": "assets/snn_v2_ceil/ceil_steer_bias_seed{net}.pt"},
+ "Frozen SNNv2@DR4": {"base": "Frozen SNNv2", "ckpt": "assets/snn_v2_dr/snn_v2_dr_seed{net}.pt"}
+}

@@ -1,0 +1,12 @@
+rule -> net 0 seed 9602 episode index 20: F 1 TA 0 G 1
+Frozen SNNv2: replay matches CSV for episodes 0..20: True (goal); mean |dth| L0 at end 0.0000
+ThreshAdapt SNNv2: replay matches CSV for episodes 0..20: True (goal); mean |dth| L0 at end 0.0156
+ThreshAdapt gated SNNv2: replay matches CSV for episodes 0..20: True (goal); mean |dth| L0 at end 0.0163
+gif_e5_A_net0_seed9600_ep21.gif: 36 frames, dpi 80, 223 KB
+/home/ricky-stanicky/Bobot_Kanellos/thesis/archive/E56_dose_onset/gif_e5_A_net0_seed9600_ep21.gif all replays match: True
+(the 9600 render above was a typo in the command line, deleted; the rule selects 9602)
+Frozen SNNv2: replay matches CSV for episodes 0..20: True (goal); mean |dth| L0 at end 0.0000
+ThreshAdapt SNNv2: replay matches CSV for episodes 0..20: True (dynamic collision); mean |dth| L0 at end 0.0237
+ThreshAdapt gated SNNv2: replay matches CSV for episodes 0..20: True (goal); mean |dth| L0 at end 0.0187
+gif_e5_A_net0_seed9602_ep21.gif: 47 frames, dpi 80, 334 KB
+/home/ricky-stanicky/Bobot_Kanellos/thesis/archive/E56_dose_onset/gif_e5_A_net0_seed9602_ep21.gif all replays match: True

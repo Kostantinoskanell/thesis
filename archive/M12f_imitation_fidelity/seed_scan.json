@@ -1,0 +1,16 @@
+{
+ "n_csv": 22478,
+ "n_jsonl": 17,
+ "n_npz_with_seeds": 120,
+ "hits": [],
+ "n_hits": 0,
+ "literal_hits": [
+  "archive/HR_headroom/trainability/trainability_p1.json"
+ ],
+ "ranges": {
+  "valset_and_dagger_env": [
+   7900000,
+   7929999
+  ]
+ }
+}

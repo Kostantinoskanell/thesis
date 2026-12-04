@@ -1,0 +1,7 @@
+frozen_sb: Frozen SNNv2 net 0 seed 8000 vs archive/P4_dr_ceiling/ref_pc2/steer_bias/episodes_steer_bias.csv [Frozen SNNv2]: 30/30 episodes identical; success mine 0.467 ref 0.467
+ta_sb: ThreshAdapt SNNv2 net 1 seed 8001 vs archive/P4_dr_ceiling/ref_pc2/steer_bias/episodes_steer_bias.csv [ThreshAdapt SNNv2]: 30/30 episodes identical; success mine 0.033 ref 0.033
+gated_sb: ThreshAdapt gated SNNv2 net 0 seed 8000 vs archive/S4_homeostatic_gate/runs/ev_steer_bias/episodes_ev_steer_bias.csv [ThreshAdapt gated SNNv2]: 30/30 episodes identical; success mine 0.500 ref 0.500
+int_eta0_sb: ThreshIntegral SNNv2 net 0 seed 8000 vs archive/S4_homeostatic_gate/runs/ev_steer_bias/episodes_ev_steer_bias.csv [ThreshAdapt gated SNNv2]: 30/30 episodes identical; success mine 0.500 ref 0.500
+weightlog integral(eta_i=0) == gated on 12 common columns: True
+P1 unit (Frozen SNN + e-prop SNN, net 0 seed 7000, sensor 0.20, 6 eps) byte-identical to archive/W1_weekend_2026-11-28/default_check/cur_p1.csv: True
+ALL OK: True

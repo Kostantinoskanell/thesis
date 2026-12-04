@@ -1,0 +1,3 @@
+data/l9_final/t2c_sp_s0.pt: falls 0/50; L0 r* mean 0.031, L1 0.027; gate rms 0.3975 p95 2.13 -> data/l9_final/t2c_sp_s0_l9calib.npz
+data/l9_final/t2c_sp_s1.pt: falls 0/50; L0 r* mean 0.033, L1 0.029; gate rms 0.5152 p95 2.54 -> data/l9_final/t2c_sp_s1_l9calib.npz
+data/l9_final/t2c_sp_s2.pt: falls 0/50; L0 r* mean 0.030, L1 0.027; gate rms 0.4508 p95 2.29 -> data/l9_final/t2c_sp_s2_l9calib.npz

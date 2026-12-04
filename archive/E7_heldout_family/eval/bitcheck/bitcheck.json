@@ -1,0 +1,22 @@
+{
+ "Frozen SNNv2": {
+  "n": 30,
+  "n_ref": 30,
+  "identical": true
+ },
+ "Frozen SNNv2@DR": {
+  "n": 30,
+  "n_ref": 30,
+  "identical": true
+ },
+ "Frozen SNNv2@ceil": {
+  "n": 30,
+  "n_ref": 30,
+  "identical": true
+ },
+ "ThreshAdapt SNNv2": {
+  "n": 30,
+  "n_ref": 30,
+  "identical": true
+ }
+}

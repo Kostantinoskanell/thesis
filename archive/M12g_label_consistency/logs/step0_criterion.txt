@@ -1,0 +1,1 @@
+2026-12-04T12:27:38 Step-0 criterion fixed before the 2-round result (one smoke episode seen: 16 %): inconsistency REAL iff P(a_orig != a_cons0) >= 0.05 on the student-driven states of rounds 1211+1241 (same random candidates, so the difference is due only to T1's state not following the executed action). Otherwise stop after step 0.

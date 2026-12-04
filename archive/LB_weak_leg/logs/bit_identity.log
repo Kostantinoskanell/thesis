@@ -1,0 +1,5 @@
+[t2c_sp_s0] heldout shift={'weak_leg': 'RL', 'weak_gain': 0.6}: falls 46/140, xy_err 0.253, 12s
+L9 frozen weakRL0.6 s0: rows, differing rows, same length = (140, 0, True)
+[t2c_sp_s0/tagpe] heldout {'weak_leg': 'RL', 'weak_gain': 0.6}: falls 51/140 closed 0.296 (12s)
+L9b tagpe weakRL0.6 s0: rows, differing rows, same length = (140, 0, True)
+600 600 differing 0

@@ -1,0 +1,5 @@
+decisions 16413
+0 {'mean_abs_current_analog': 0.23488396406173706, 'events': 0.0774175301194191, 'trace': 0.10565496981143951, 'action_agreement_trace_zeroed': 0.8894169330596924}
+1 {'mean_abs_current_analog': 0.24193249642848969, 'events': 0.07997992634773254, 'trace': 0.09873510152101517, 'action_agreement_trace_zeroed': 0.8782063126564026}
+2 {'mean_abs_current_analog': 0.22103595733642578, 'events': 0.08082754909992218, 'trace': 0.09498690068721771, 'action_agreement_trace_zeroed': 0.9081215858459473}
+trace input: mean 0.71851736 p99 3.904563 max 7.250611

@@ -1,0 +1,271 @@
+scr_steer: 12 units x 4 arms, 0 tasks done, 48 to run
+scr_trap: 12 units x 4 arms, 0 tasks done, 48 to run
+scr_lat: 12 units x 4 arms, 0 tasks done, 48 to run
+scr_none: 12 units x 4 arms, 0 tasks done, 48 to run
+scr_asd_yaw: 12 units x 3 arms, 0 tasks done, 36 to run
+scr_asd_none: 12 units x 3 arms, 0 tasks done, 36 to run
+  [1/264] scr_steer | ThreshAdapt SNNv2 net0 seed50004: 0.20 (0.2 min)  elapsed 0.2 min, eta 56 min
+  [2/264] scr_steer | Frozen SNNv2 net0 seed50004: 0.27 (0.3 min)  elapsed 0.3 min, eta 36 min
+  [3/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net0 seed50004: 0.40 (0.3 min)  elapsed 0.5 min, eta 44 min
+  [4/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net0 seed50004: 0.33 (0.3 min)  elapsed 0.6 min, eta 38 min
+  [5/264] scr_steer | Frozen SNNv2 net1 seed50004: 0.33 (0.3 min)  elapsed 0.9 min, eta 44 min
+  [6/264] scr_steer | ThreshAdapt SNNv2 net1 seed50004: 0.13 (0.3 min)  elapsed 0.9 min, eta 37 min
+  [7/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net1 seed50004: 0.27 (0.2 min)  elapsed 1.1 min, eta 39 min
+  [8/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net1 seed50004: 0.33 (0.2 min)  elapsed 1.1 min, eta 35 min
+  [9/264] scr_steer | Frozen SNNv2 net2 seed50004: 0.40 (0.2 min)  elapsed 1.3 min, eta 36 min
+  [10/264] scr_steer | ThreshAdapt SNNv2 net2 seed50004: 0.13 (0.4 min)  elapsed 1.5 min, eta 38 min
+  [11/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net2 seed50004: 0.40 (0.3 min)  elapsed 1.6 min, eta 36 min
+  [12/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net2 seed50004: 0.33 (0.4 min)  elapsed 1.9 min, eta 39 min
+  [13/264] scr_steer | Frozen SNNv2 net0 seed50005: 0.40 (0.4 min)  elapsed 1.9 min, eta 38 min
+  [14/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net0 seed50005: 0.53 (0.3 min)  elapsed 2.2 min, eta 40 min
+  [15/264] scr_steer | ThreshAdapt SNNv2 net0 seed50005: 0.40 (0.4 min)  elapsed 2.3 min, eta 37 min
+  [16/264] scr_steer | Frozen SNNv2 net1 seed50005: 0.40 (0.2 min)  elapsed 2.4 min, eta 38 min
+  [17/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net0 seed50005: 0.47 (0.2 min)  elapsed 2.5 min, eta 36 min
+  [18/264] scr_steer | ThreshAdapt SNNv2 net1 seed50005: 0.07 (0.2 min)  elapsed 2.6 min, eta 36 min
+  [19/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net1 seed50005: 0.40 (0.4 min)  elapsed 2.8 min, eta 37 min
+  [20/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net1 seed50005: 0.47 (0.3 min)  elapsed 2.9 min, eta 36 min
+  [21/264] scr_steer | Frozen SNNv2 net2 seed50005: 0.53 (0.2 min)  elapsed 3.1 min, eta 36 min
+  [22/264] scr_steer | ThreshAdapt SNNv2 net2 seed50005: 0.20 (0.5 min)  elapsed 3.4 min, eta 37 min
+  [23/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net2 seed50005: 0.53 (0.3 min)  elapsed 3.4 min, eta 36 min
+  [24/264] scr_steer | Frozen SNNv2 net0 seed50006: 0.60 (0.3 min)  elapsed 3.7 min, eta 37 min
+  [25/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net2 seed50005: 0.53 (0.4 min)  elapsed 3.8 min, eta 36 min
+  [26/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net0 seed50006: 0.53 (0.4 min)  elapsed 4.2 min, eta 39 min
+  [27/264] scr_steer | ThreshAdapt SNNv2 net0 seed50006: 0.27 (0.6 min)  elapsed 4.3 min, eta 38 min
+  [28/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net0 seed50006: 0.47 (0.4 min)  elapsed 4.6 min, eta 39 min
+  [29/264] scr_steer | Frozen SNNv2 net1 seed50006: 0.40 (0.4 min)  elapsed 4.7 min, eta 38 min
+  [30/264] scr_steer | ThreshAdapt SNNv2 net1 seed50006: 0.13 (0.3 min)  elapsed 4.9 min, eta 38 min
+  [31/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net1 seed50006: 0.33 (0.6 min)  elapsed 5.2 min, eta 39 min
+  [32/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net1 seed50006: 0.40 (0.5 min)  elapsed 5.4 min, eta 39 min
+  [33/264] scr_steer | Frozen SNNv2 net2 seed50006: 0.53 (0.3 min)  elapsed 5.5 min, eta 39 min
+  [34/264] scr_steer | ThreshAdapt SNNv2 net2 seed50006: 0.20 (0.5 min)  elapsed 5.9 min, eta 40 min
+  [35/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net2 seed50006: 0.60 (0.5 min)  elapsed 6.0 min, eta 39 min
+  [36/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net2 seed50006: 0.60 (0.3 min)  elapsed 6.2 min, eta 39 min
+  [37/264] scr_steer | Frozen SNNv2 net0 seed50007: 0.47 (0.3 min)  elapsed 6.2 min, eta 38 min
+  [38/264] scr_steer | ThreshAdapt SNNv2 net0 seed50007: 0.40 (0.2 min)  elapsed 6.4 min, eta 38 min
+  [39/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net0 seed50007: 0.40 (0.3 min)  elapsed 6.5 min, eta 38 min
+  [40/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net0 seed50007: 0.53 (0.4 min)  elapsed 6.7 min, eta 38 min
+  [41/264] scr_steer | Frozen SNNv2 net1 seed50007: 0.40 (0.3 min)  elapsed 6.9 min, eta 37 min
+  [42/264] scr_steer | ThreshAdapt SNNv2 net1 seed50007: 0.20 (0.3 min)  elapsed 7.0 min, eta 37 min
+  [43/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net1 seed50007: 0.40 (0.3 min)  elapsed 7.2 min, eta 37 min
+  [44/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net1 seed50007: 0.47 (0.2 min)  elapsed 7.3 min, eta 36 min
+  [45/264] scr_steer | Frozen SNNv2 net2 seed50007: 0.53 (0.2 min)  elapsed 7.5 min, eta 36 min
+  [46/264] scr_steer | ThreshAdapt gated SNNv2@lo0.3 net2 seed50007: 0.47 (0.3 min)  elapsed 7.8 min, eta 37 min
+  [47/264] scr_steer | ThreshAdapt SNNv2 net2 seed50007: 0.40 (0.5 min)  elapsed 7.8 min, eta 36 min
+  [48/264] scr_trap | Frozen SNNv2 net0 seed60000: 0.40 (0.3 min)  elapsed 8.1 min, eta 36 min
+  [49/264] scr_steer | ThreshAdapt gated SNNv2@lo0.2 net2 seed50007: 0.60 (0.4 min)  elapsed 8.2 min, eta 36 min
+  [50/264] scr_trap | ThreshAdapt SNNv2 net0 seed60000: 0.07 (0.2 min)  elapsed 8.3 min, eta 35 min
+  [51/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net0 seed60000: 0.07 (0.2 min)  elapsed 8.3 min, eta 35 min
+  [52/264] scr_trap | Frozen SNNv2 net0 seed60001: 0.47 (0.2 min)  elapsed 8.5 min, eta 35 min
+  [53/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net0 seed60000: 0.33 (0.2 min)  elapsed 8.5 min, eta 34 min
+  [54/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net0 seed60001: 0.87 (0.2 min)  elapsed 8.7 min, eta 34 min
+  [55/264] scr_trap | ThreshAdapt SNNv2 net0 seed60001: 1.00 (0.4 min)  elapsed 8.9 min, eta 34 min
+  [56/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net0 seed60001: 0.87 (0.2 min)  elapsed 8.9 min, eta 33 min
+  [57/264] scr_trap | ThreshAdapt SNNv2 net0 seed60002: 0.73 (0.5 min)  elapsed 9.5 min, eta 34 min
+  [58/264] scr_trap | Frozen SNNv2 net0 seed60002: 0.33 (0.8 min)  elapsed 9.7 min, eta 35 min
+  [59/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net0 seed60002: 0.93 (0.4 min)  elapsed 9.9 min, eta 34 min
+  [60/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net0 seed60002: 0.73 (0.7 min)  elapsed 10.4 min, eta 35 min
+  [61/264] scr_trap | Frozen SNNv2 net0 seed60003: 0.27 (0.8 min)  elapsed 10.7 min, eta 36 min
+  [62/264] scr_trap | ThreshAdapt SNNv2 net0 seed60003: 0.13 (0.6 min)  elapsed 11.0 min, eta 36 min
+  [63/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net0 seed60003: 0.33 (0.6 min)  elapsed 11.3 min, eta 36 min
+  [64/264] scr_trap | Frozen SNNv2 net1 seed60004: 0.20 (0.2 min)  elapsed 11.5 min, eta 36 min
+  [65/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net0 seed60003: 0.20 (0.7 min)  elapsed 11.7 min, eta 36 min
+  [66/264] scr_trap | ThreshAdapt SNNv2 net1 seed60004: 0.73 (0.2 min)  elapsed 11.7 min, eta 35 min
+  [67/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net1 seed60004: 0.27 (0.2 min)  elapsed 12.0 min, eta 35 min
+  [68/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net1 seed60004: 0.80 (0.3 min)  elapsed 12.0 min, eta 35 min
+  [69/264] scr_trap | ThreshAdapt SNNv2 net1 seed60005: 0.53 (0.4 min)  elapsed 12.4 min, eta 35 min
+  [70/264] scr_trap | Frozen SNNv2 net1 seed60005: 0.73 (0.7 min)  elapsed 12.7 min, eta 35 min
+  [71/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net1 seed60005: 0.53 (0.5 min)  elapsed 13.2 min, eta 36 min
+  [72/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net1 seed60005: 0.60 (0.8 min)  elapsed 13.2 min, eta 35 min
+  [73/264] scr_trap | Frozen SNNv2 net1 seed60006: 0.53 (0.3 min)  elapsed 13.5 min, eta 35 min
+  [74/264] scr_trap | ThreshAdapt SNNv2 net1 seed60006: 0.47 (0.3 min)  elapsed 13.5 min, eta 35 min
+  [75/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net1 seed60006: 0.47 (0.4 min)  elapsed 13.9 min, eta 35 min
+  [76/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net1 seed60006: 0.40 (0.5 min)  elapsed 14.1 min, eta 35 min
+  [77/264] scr_trap | Frozen SNNv2 net1 seed60007: 0.47 (0.2 min)  elapsed 14.1 min, eta 34 min
+  [78/264] scr_trap | ThreshAdapt SNNv2 net1 seed60007: 0.40 (0.3 min)  elapsed 14.4 min, eta 34 min
+  [79/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net1 seed60007: 0.33 (0.3 min)  elapsed 14.4 min, eta 34 min
+  [80/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net1 seed60007: 0.47 (0.2 min)  elapsed 14.5 min, eta 33 min
+  [81/264] scr_trap | ThreshAdapt SNNv2 net2 seed60008: 0.47 (0.6 min)  elapsed 15.1 min, eta 34 min
+  [82/264] scr_trap | Frozen SNNv2 net2 seed60008: 0.93 (0.7 min)  elapsed 15.1 min, eta 34 min
+  [83/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net2 seed60008: 0.67 (0.6 min)  elapsed 15.7 min, eta 34 min
+  [84/264] scr_trap | Frozen SNNv2 net2 seed60009: 0.40 (0.1 min)  elapsed 15.8 min, eta 34 min
+  [85/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net2 seed60008: 0.60 (0.8 min)  elapsed 15.9 min, eta 33 min
+  [86/264] scr_trap | ThreshAdapt SNNv2 net2 seed60009: 0.47 (0.2 min)  elapsed 16.0 min, eta 33 min
+  [87/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net2 seed60009: 0.47 (0.2 min)  elapsed 16.0 min, eta 33 min
+  [88/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net2 seed60009: 0.27 (0.1 min)  elapsed 16.1 min, eta 32 min
+  [89/264] scr_trap | ThreshAdapt SNNv2 net2 seed60010: 0.00 (0.2 min)  elapsed 16.3 min, eta 32 min
+  [90/264] scr_trap | Frozen SNNv2 net2 seed60010: 0.80 (0.3 min)  elapsed 16.3 min, eta 32 min
+  [91/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net2 seed60010: 0.53 (0.2 min)  elapsed 16.5 min, eta 31 min
+  [92/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net2 seed60010: 0.00 (0.3 min)  elapsed 16.6 min, eta 31 min
+  [93/264] scr_trap | ThreshAdapt SNNv2 net2 seed60011: 0.47 (0.4 min)  elapsed 17.0 min, eta 31 min
+  [94/264] scr_trap | Frozen SNNv2 net2 seed60011: 0.53 (0.4 min)  elapsed 17.0 min, eta 31 min
+  [95/264] scr_trap | ThreshAdapt gated SNNv2@lo0.3 net2 seed60011: 0.13 (0.3 min)  elapsed 17.3 min, eta 31 min
+  [96/264] scr_trap | ThreshAdapt gated SNNv2@lo0.2 net2 seed60011: 0.20 (0.3 min)  elapsed 17.3 min, eta 30 min
+  [97/264] scr_lat | Frozen SNNv2 net0 seed50004: 0.60 (0.2 min)  elapsed 17.5 min, eta 30 min
+  [98/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net0 seed50004: 0.53 (0.2 min)  elapsed 17.6 min, eta 30 min
+  [99/264] scr_lat | ThreshAdapt SNNv2 net0 seed50004: 0.53 (0.4 min)  elapsed 17.7 min, eta 29 min
+  [100/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net0 seed50004: 0.60 (0.3 min)  elapsed 17.9 min, eta 29 min
+  [101/264] scr_lat | Frozen SNNv2 net1 seed50004: 0.47 (0.4 min)  elapsed 18.0 min, eta 29 min
+  [102/264] scr_lat | ThreshAdapt SNNv2 net1 seed50004: 0.53 (0.3 min)  elapsed 18.2 min, eta 29 min
+  [103/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net1 seed50004: 0.53 (0.3 min)  elapsed 18.4 min, eta 29 min
+  [104/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net1 seed50004: 0.47 (0.3 min)  elapsed 18.6 min, eta 29 min
+  [105/264] scr_lat | Frozen SNNv2 net2 seed50004: 0.47 (0.3 min)  elapsed 18.7 min, eta 28 min
+  [106/264] scr_lat | ThreshAdapt SNNv2 net2 seed50004: 0.53 (0.3 min)  elapsed 18.8 min, eta 28 min
+  [107/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net2 seed50004: 0.53 (0.3 min)  elapsed 18.9 min, eta 28 min
+  [108/264] scr_lat | Frozen SNNv2 net0 seed50005: 0.47 (0.3 min)  elapsed 19.3 min, eta 28 min
+  [109/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net2 seed50004: 0.67 (0.4 min)  elapsed 19.3 min, eta 27 min
+  [110/264] scr_lat | ThreshAdapt SNNv2 net0 seed50005: 0.47 (0.3 min)  elapsed 19.6 min, eta 27 min
+  [111/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net0 seed50005: 0.47 (0.4 min)  elapsed 19.7 min, eta 27 min
+  [112/264] scr_lat | Frozen SNNv2 net1 seed50005: 0.27 (0.3 min)  elapsed 19.9 min, eta 27 min
+  [113/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net0 seed50005: 0.53 (0.4 min)  elapsed 20.1 min, eta 27 min
+  [114/264] scr_lat | ThreshAdapt SNNv2 net1 seed50005: 0.33 (0.2 min)  elapsed 20.1 min, eta 27 min
+  [115/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net1 seed50005: 0.33 (0.4 min)  elapsed 20.4 min, eta 26 min
+  [116/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net1 seed50005: 0.47 (0.3 min)  elapsed 20.5 min, eta 26 min
+  [117/264] scr_lat | Frozen SNNv2 net2 seed50005: 0.20 (0.2 min)  elapsed 20.6 min, eta 26 min
+  [118/264] scr_lat | ThreshAdapt SNNv2 net2 seed50005: 0.47 (0.4 min)  elapsed 20.8 min, eta 26 min
+  [119/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net2 seed50005: 0.33 (0.3 min)  elapsed 20.9 min, eta 26 min
+  [120/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net2 seed50005: 0.33 (0.3 min)  elapsed 21.1 min, eta 25 min
+  [121/264] scr_lat | Frozen SNNv2 net0 seed50006: 0.60 (0.4 min)  elapsed 21.3 min, eta 25 min
+  [122/264] scr_lat | ThreshAdapt SNNv2 net0 seed50006: 0.60 (0.5 min)  elapsed 21.6 min, eta 25 min
+  [123/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net0 seed50006: 0.60 (0.5 min)  elapsed 21.9 min, eta 25 min
+  [124/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net0 seed50006: 0.53 (0.5 min)  elapsed 22.1 min, eta 25 min
+  [125/264] scr_lat | Frozen SNNv2 net1 seed50006: 0.53 (0.3 min)  elapsed 22.1 min, eta 25 min
+  [126/264] scr_lat | ThreshAdapt SNNv2 net1 seed50006: 0.53 (0.2 min)  elapsed 22.3 min, eta 24 min
+  [127/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net1 seed50006: 0.67 (0.4 min)  elapsed 22.5 min, eta 24 min
+  [128/264] scr_lat | Frozen SNNv2 net2 seed50006: 0.73 (0.2 min)  elapsed 22.7 min, eta 24 min
+  [129/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net1 seed50006: 0.80 (0.5 min)  elapsed 22.8 min, eta 24 min
+  [130/264] scr_lat | ThreshAdapt SNNv2 net2 seed50006: 0.73 (0.3 min)  elapsed 23.1 min, eta 24 min
+  [131/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net2 seed50006: 0.67 (0.4 min)  elapsed 23.2 min, eta 24 min
+  [132/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net2 seed50006: 0.73 (0.3 min)  elapsed 23.4 min, eta 23 min
+  [133/264] scr_lat | Frozen SNNv2 net0 seed50007: 0.47 (0.3 min)  elapsed 23.5 min, eta 23 min
+  [134/264] scr_lat | ThreshAdapt SNNv2 net0 seed50007: 0.47 (0.3 min)  elapsed 23.7 min, eta 23 min
+  [135/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net0 seed50007: 0.47 (0.2 min)  elapsed 23.8 min, eta 23 min
+  [136/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net0 seed50007: 0.47 (0.2 min)  elapsed 23.9 min, eta 22 min
+  [137/264] scr_lat | Frozen SNNv2 net1 seed50007: 0.40 (0.3 min)  elapsed 24.1 min, eta 22 min
+  [138/264] scr_lat | ThreshAdapt SNNv2 net1 seed50007: 0.47 (0.3 min)  elapsed 24.2 min, eta 22 min
+  [139/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net1 seed50007: 0.47 (0.2 min)  elapsed 24.2 min, eta 22 min
+  [140/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net1 seed50007: 0.40 (0.3 min)  elapsed 24.5 min, eta 22 min
+  [141/264] scr_lat | Frozen SNNv2 net2 seed50007: 0.47 (0.3 min)  elapsed 24.5 min, eta 21 min
+  [142/264] scr_lat | ThreshAdapt gated SNNv2@lo0.3 net2 seed50007: 0.53 (0.2 min)  elapsed 24.8 min, eta 21 min
+  [143/264] scr_lat | ThreshAdapt SNNv2 net2 seed50007: 0.53 (0.3 min)  elapsed 24.8 min, eta 21 min
+  [144/264] scr_lat | ThreshAdapt gated SNNv2@lo0.2 net2 seed50007: 0.47 (0.2 min)  elapsed 24.9 min, eta 21 min
+  [145/264] scr_none | Frozen SNNv2 net0 seed50000: 0.87 (0.2 min)  elapsed 25.1 min, eta 21 min
+  [146/264] scr_none | ThreshAdapt SNNv2 net0 seed50000: 0.73 (0.3 min)  elapsed 25.2 min, eta 20 min
+  [147/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net0 seed50000: 0.80 (0.3 min)  elapsed 25.4 min, eta 20 min
+  [148/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net0 seed50000: 0.80 (0.2 min)  elapsed 25.4 min, eta 20 min
+  [149/264] scr_none | ThreshAdapt SNNv2 net1 seed50000: 0.87 (0.2 min)  elapsed 25.6 min, eta 20 min
+  [150/264] scr_none | Frozen SNNv2 net1 seed50000: 0.87 (0.3 min)  elapsed 25.7 min, eta 20 min
+  [151/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net1 seed50000: 0.87 (0.4 min)  elapsed 25.9 min, eta 19 min
+  [152/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net1 seed50000: 0.80 (0.3 min)  elapsed 26.0 min, eta 19 min
+  [153/264] scr_none | Frozen SNNv2 net2 seed50000: 0.87 (0.3 min)  elapsed 26.2 min, eta 19 min
+  [154/264] scr_none | ThreshAdapt SNNv2 net2 seed50000: 0.80 (0.3 min)  elapsed 26.2 min, eta 19 min
+  [155/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net2 seed50000: 0.87 (0.2 min)  elapsed 26.4 min, eta 19 min
+  [156/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net2 seed50000: 0.87 (0.2 min)  elapsed 26.5 min, eta 18 min
+  [157/264] scr_none | Frozen SNNv2 net0 seed50001: 0.87 (0.2 min)  elapsed 26.6 min, eta 18 min
+  [158/264] scr_none | ThreshAdapt SNNv2 net0 seed50001: 0.93 (0.2 min)  elapsed 26.7 min, eta 18 min
+  [159/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net0 seed50001: 0.93 (0.2 min)  elapsed 26.9 min, eta 18 min
+  [160/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net0 seed50001: 0.93 (0.3 min)  elapsed 26.9 min, eta 18 min
+  [161/264] scr_none | Frozen SNNv2 net1 seed50001: 0.87 (0.2 min)  elapsed 27.1 min, eta 17 min
+  [162/264] scr_none | ThreshAdapt SNNv2 net1 seed50001: 0.87 (0.3 min)  elapsed 27.2 min, eta 17 min
+  [163/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net1 seed50001: 0.87 (0.2 min)  elapsed 27.3 min, eta 17 min
+  [164/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net1 seed50001: 0.87 (0.1 min)  elapsed 27.3 min, eta 17 min
+  [165/264] scr_none | Frozen SNNv2 net2 seed50001: 0.87 (0.2 min)  elapsed 27.5 min, eta 16 min
+  [166/264] scr_none | ThreshAdapt SNNv2 net2 seed50001: 0.93 (0.2 min)  elapsed 27.5 min, eta 16 min
+  [167/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net2 seed50001: 0.87 (0.2 min)  elapsed 27.7 min, eta 16 min
+  [168/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net2 seed50001: 0.87 (0.2 min)  elapsed 27.8 min, eta 16 min
+  [169/264] scr_none | Frozen SNNv2 net0 seed50002: 0.93 (0.2 min)  elapsed 27.9 min, eta 16 min
+  [170/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net0 seed50002: 0.93 (0.1 min)  elapsed 28.0 min, eta 15 min
+  [171/264] scr_none | ThreshAdapt SNNv2 net0 seed50002: 0.87 (0.2 min)  elapsed 28.0 min, eta 15 min
+  [172/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net0 seed50002: 0.93 (0.2 min)  elapsed 28.2 min, eta 15 min
+  [173/264] scr_none | Frozen SNNv2 net1 seed50002: 1.00 (0.2 min)  elapsed 28.3 min, eta 15 min
+  [174/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net1 seed50002: 1.00 (0.2 min)  elapsed 28.4 min, eta 15 min
+  [175/264] scr_none | ThreshAdapt SNNv2 net1 seed50002: 1.00 (0.3 min)  elapsed 28.5 min, eta 14 min
+  [176/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net1 seed50002: 0.93 (0.2 min)  elapsed 28.7 min, eta 14 min
+  [177/264] scr_none | Frozen SNNv2 net2 seed50002: 0.87 (0.2 min)  elapsed 28.7 min, eta 14 min
+  [178/264] scr_none | ThreshAdapt SNNv2 net2 seed50002: 0.87 (0.2 min)  elapsed 28.9 min, eta 14 min
+  [179/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net2 seed50002: 0.87 (0.2 min)  elapsed 28.9 min, eta 14 min
+  [180/264] scr_none | Frozen SNNv2 net0 seed50003: 0.93 (0.2 min)  elapsed 29.1 min, eta 14 min
+  [181/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net2 seed50002: 0.93 (0.3 min)  elapsed 29.2 min, eta 13 min
+  [182/264] scr_none | ThreshAdapt SNNv2 net0 seed50003: 0.87 (0.2 min)  elapsed 29.3 min, eta 13 min
+  [183/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net0 seed50003: 0.87 (0.3 min)  elapsed 29.4 min, eta 13 min
+  [184/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net0 seed50003: 0.80 (0.3 min)  elapsed 29.6 min, eta 13 min
+  [185/264] scr_none | Frozen SNNv2 net1 seed50003: 0.87 (0.3 min)  elapsed 29.7 min, eta 13 min
+  [186/264] scr_none | ThreshAdapt SNNv2 net1 seed50003: 0.93 (0.2 min)  elapsed 29.8 min, eta 12 min
+  [187/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net1 seed50003: 0.93 (0.2 min)  elapsed 29.9 min, eta 12 min
+  [188/264] scr_none | Frozen SNNv2 net2 seed50003: 0.80 (0.2 min)  elapsed 30.1 min, eta 12 min
+  [189/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net1 seed50003: 0.87 (0.4 min)  elapsed 30.2 min, eta 12 min
+  [190/264] scr_none | ThreshAdapt gated SNNv2@lo0.3 net2 seed50003: 0.80 (0.3 min)  elapsed 30.4 min, eta 12 min
+  [191/264] scr_none | ThreshAdapt SNNv2 net2 seed50003: 0.73 (0.4 min)  elapsed 30.5 min, eta 12 min
+  [192/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net0 seed50004: 0.53 (0.2 min)  elapsed 30.7 min, eta 12 min
+  [193/264] scr_none | ThreshAdapt gated SNNv2@lo0.2 net2 seed50003: 0.80 (0.3 min)  elapsed 30.8 min, eta 11 min
+  [194/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net0 seed50004: 0.53 (0.3 min)  elapsed 30.9 min, eta 11 min
+  [195/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net0 seed50004: 0.60 (0.3 min)  elapsed 31.0 min, eta 11 min
+  [196/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net1 seed50004: 0.67 (0.2 min)  elapsed 31.2 min, eta 11 min
+  [197/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net1 seed50004: 0.67 (0.3 min)  elapsed 31.3 min, eta 11 min
+  [198/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net1 seed50004: 0.60 (0.2 min)  elapsed 31.3 min, eta 10 min
+  [199/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net2 seed50004: 0.53 (0.1 min)  elapsed 31.5 min, eta 10 min
+  [200/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net2 seed50004: 0.53 (0.3 min)  elapsed 31.6 min, eta 10 min
+  [201/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net2 seed50004: 0.67 (0.1 min)  elapsed 31.6 min, eta 10 min
+  [202/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net0 seed50005: 0.27 (0.2 min)  elapsed 31.8 min, eta 10 min
+  [203/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net0 seed50005: 0.33 (0.2 min)  elapsed 31.8 min, eta 10 min
+  [204/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net0 seed50005: 0.33 (0.1 min)  elapsed 31.9 min, eta 9 min
+  [205/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net1 seed50005: 0.33 (0.2 min)  elapsed 32.0 min, eta 9 min
+  [206/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net1 seed50005: 0.33 (0.2 min)  elapsed 32.1 min, eta 9 min
+  [207/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net1 seed50005: 0.27 (0.2 min)  elapsed 32.2 min, eta 9 min
+  [208/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net2 seed50005: 0.33 (0.1 min)  elapsed 32.3 min, eta 9 min
+  [209/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net2 seed50005: 0.40 (0.1 min)  elapsed 32.4 min, eta 9 min
+  [210/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net2 seed50005: 0.33 (0.2 min)  elapsed 32.5 min, eta 8 min
+  [211/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net0 seed50006: 0.60 (0.2 min)  elapsed 32.6 min, eta 8 min
+  [212/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net0 seed50006: 0.60 (0.2 min)  elapsed 32.6 min, eta 8 min
+  [213/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net1 seed50006: 0.53 (0.1 min)  elapsed 32.8 min, eta 8 min
+  [214/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net0 seed50006: 0.60 (0.3 min)  elapsed 32.9 min, eta 8 min
+  [215/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net1 seed50006: 0.73 (0.2 min)  elapsed 33.0 min, eta 8 min
+  [216/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net1 seed50006: 0.53 (0.2 min)  elapsed 33.1 min, eta 7 min
+  [217/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net2 seed50006: 0.60 (0.2 min)  elapsed 33.2 min, eta 7 min
+  [218/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net2 seed50006: 0.73 (0.2 min)  elapsed 33.3 min, eta 7 min
+  [219/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net2 seed50006: 0.60 (0.3 min)  elapsed 33.4 min, eta 7 min
+  [220/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net0 seed50007: 0.53 (0.2 min)  elapsed 33.6 min, eta 7 min
+  [221/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net0 seed50007: 0.47 (0.2 min)  elapsed 33.6 min, eta 7 min
+  [222/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net0 seed50007: 0.47 (0.2 min)  elapsed 33.7 min, eta 6 min
+  [223/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net1 seed50007: 0.60 (0.2 min)  elapsed 33.8 min, eta 6 min
+  [224/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net1 seed50007: 0.53 (0.2 min)  elapsed 34.0 min, eta 6 min
+  [225/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net1 seed50007: 0.53 (0.2 min)  elapsed 34.0 min, eta 6 min
+  [226/264] scr_asd_yaw | Frozen ASD SNNv2@a1 net2 seed50007: 0.47 (0.1 min)  elapsed 34.1 min, eta 6 min
+  [227/264] scr_asd_yaw | Frozen ASD SNNv2@a8 net2 seed50007: 0.40 (0.1 min)  elapsed 34.1 min, eta 6 min
+  [228/264] scr_asd_yaw | Frozen ASD SNNv2@a4 net2 seed50007: 0.60 (0.2 min)  elapsed 34.3 min, eta 5 min
+  [229/264] scr_asd_none | Frozen ASD SNNv2@a1 net0 seed50000: 0.87 (0.2 min)  elapsed 34.3 min, eta 5 min
+  [230/264] scr_asd_none | Frozen ASD SNNv2@a4 net0 seed50000: 0.80 (0.2 min)  elapsed 34.5 min, eta 5 min
+  [231/264] scr_asd_none | Frozen ASD SNNv2@a8 net0 seed50000: 0.93 (0.3 min)  elapsed 34.6 min, eta 5 min
+  [232/264] scr_asd_none | Frozen ASD SNNv2@a1 net1 seed50000: 0.87 (0.2 min)  elapsed 34.7 min, eta 5 min
+  [233/264] scr_asd_none | Frozen ASD SNNv2@a8 net1 seed50000: 0.87 (0.3 min)  elapsed 34.9 min, eta 5 min
+  [234/264] scr_asd_none | Frozen ASD SNNv2@a4 net1 seed50000: 0.87 (0.2 min)  elapsed 34.9 min, eta 4 min
+  [235/264] scr_asd_none | Frozen ASD SNNv2@a8 net2 seed50000: 0.80 (0.1 min)  elapsed 35.1 min, eta 4 min
+  [236/264] scr_asd_none | Frozen ASD SNNv2@a1 net2 seed50000: 0.87 (0.3 min)  elapsed 35.1 min, eta 4 min
+  [237/264] scr_asd_none | Frozen ASD SNNv2@a4 net2 seed50000: 0.93 (0.1 min)  elapsed 35.2 min, eta 4 min
+  [238/264] scr_asd_none | Frozen ASD SNNv2@a1 net0 seed50001: 0.87 (0.1 min)  elapsed 35.2 min, eta 4 min
+  [239/264] scr_asd_none | Frozen ASD SNNv2@a8 net0 seed50001: 0.87 (0.1 min)  elapsed 35.4 min, eta 4 min
+  [240/264] scr_asd_none | Frozen ASD SNNv2@a4 net0 seed50001: 0.93 (0.1 min)  elapsed 35.4 min, eta 4 min
+  [241/264] scr_asd_none | Frozen ASD SNNv2@a1 net1 seed50001: 0.87 (0.1 min)  elapsed 35.5 min, eta 3 min
+  [242/264] scr_asd_none | Frozen ASD SNNv2@a8 net1 seed50001: 0.80 (0.1 min)  elapsed 35.5 min, eta 3 min
+  [243/264] scr_asd_none | Frozen ASD SNNv2@a4 net1 seed50001: 0.80 (0.2 min)  elapsed 35.7 min, eta 3 min
+  [244/264] scr_asd_none | Frozen ASD SNNv2@a1 net2 seed50001: 0.87 (0.2 min)  elapsed 35.7 min, eta 3 min
+  [245/264] scr_asd_none | Frozen ASD SNNv2@a8 net2 seed50001: 0.93 (0.2 min)  elapsed 35.9 min, eta 3 min
+  [246/264] scr_asd_none | Frozen ASD SNNv2@a4 net2 seed50001: 1.00 (0.3 min)  elapsed 36.0 min, eta 3 min
+  [247/264] scr_asd_none | Frozen ASD SNNv2@a1 net0 seed50002: 0.93 (0.2 min)  elapsed 36.1 min, eta 2 min
+  [248/264] scr_asd_none | Frozen ASD SNNv2@a8 net0 seed50002: 1.00 (0.2 min)  elapsed 36.2 min, eta 2 min
+  [249/264] scr_asd_none | Frozen ASD SNNv2@a4 net0 seed50002: 0.87 (0.2 min)  elapsed 36.2 min, eta 2 min
+  [250/264] scr_asd_none | Frozen ASD SNNv2@a8 net1 seed50002: 1.00 (0.2 min)  elapsed 36.4 min, eta 2 min
+  [251/264] scr_asd_none | Frozen ASD SNNv2@a1 net1 seed50002: 1.00 (0.2 min)  elapsed 36.5 min, eta 2 min
+  [252/264] scr_asd_none | Frozen ASD SNNv2@a1 net2 seed50002: 0.87 (0.1 min)  elapsed 36.6 min, eta 2 min
+  [253/264] scr_asd_none | Frozen ASD SNNv2@a4 net1 seed50002: 1.00 (0.3 min)  elapsed 36.7 min, eta 2 min
+  [254/264] scr_asd_none | Frozen ASD SNNv2@a8 net2 seed50002: 0.93 (0.2 min)  elapsed 36.7 min, eta 1 min
+  [255/264] scr_asd_none | Frozen ASD SNNv2@a4 net2 seed50002: 1.00 (0.2 min)  elapsed 36.8 min, eta 1 min
+  [256/264] scr_asd_none | Frozen ASD SNNv2@a1 net0 seed50003: 0.93 (0.2 min)  elapsed 37.0 min, eta 1 min
+  [257/264] scr_asd_none | Frozen ASD SNNv2@a8 net0 seed50003: 0.87 (0.3 min)  elapsed 37.1 min, eta 1 min
+  [258/264] scr_asd_none | Frozen ASD SNNv2@a4 net0 seed50003: 0.87 (0.2 min)  elapsed 37.2 min, eta 1 min
+  [259/264] scr_asd_none | Frozen ASD SNNv2@a8 net1 seed50003: 0.87 (0.2 min)  elapsed 37.3 min, eta 1 min
+  [260/264] scr_asd_none | Frozen ASD SNNv2@a1 net1 seed50003: 0.87 (0.3 min)  elapsed 37.4 min, eta 1 min
+  [261/264] scr_asd_none | Frozen ASD SNNv2@a4 net1 seed50003: 0.87 (0.2 min)  elapsed 37.6 min, eta 0 min
+  [262/264] scr_asd_none | Frozen ASD SNNv2@a1 net2 seed50003: 0.80 (0.2 min)  elapsed 37.6 min, eta 0 min
+  [263/264] scr_asd_none | Frozen ASD SNNv2@a4 net2 seed50003: 0.73 (0.2 min)  elapsed 37.8 min, eta 0 min
+  [264/264] scr_asd_none | Frozen ASD SNNv2@a8 net2 seed50003: 0.87 (0.3 min)  elapsed 37.9 min, eta 0 min
+done in 37.9 min

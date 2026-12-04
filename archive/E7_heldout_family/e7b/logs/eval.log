@@ -1,0 +1,242 @@
+steer_bias: 120 units x 2 arms, 0 done, 240 to run
+  [1/240] Meta7b SNNv2@DR3 shufmod net0 seed8000: 0.33 (0.4 min) elapsed 0.4 min, eta 103 min
+  [2/240] Meta7b SNNv2@DR3 shufmod net1 seed8000: 0.27 (0.5 min) elapsed 0.5 min, eta 62 min
+  [3/240] Meta7b SNNv2@DR3 net1 seed8000: 0.30 (0.6 min) elapsed 0.6 min, eta 44 min
+  [4/240] Meta7b SNNv2@DR3 net0 seed8000: 0.30 (0.6 min) elapsed 0.6 min, eta 37 min
+  [5/240] Meta7b SNNv2@DR3 net2 seed8000: 0.47 (0.5 min) elapsed 0.9 min, eta 44 min
+  [6/240] Meta7b SNNv2@DR3 shufmod net2 seed8000: 0.47 (0.5 min) elapsed 1.0 min, eta 39 min
+  [7/240] Meta7b SNNv2@DR3 net0 seed8001: 0.33 (0.5 min) elapsed 1.1 min, eta 35 min
+  [8/240] Meta7b SNNv2@DR3 shufmod net0 seed8001: 0.37 (0.6 min) elapsed 1.3 min, eta 37 min
+  [9/240] Meta7b SNNv2@DR3 net2 seed8001: 0.43 (0.5 min) elapsed 1.5 min, eta 40 min
+  [10/240] Meta7b SNNv2@DR3 net1 seed8001: 0.23 (0.6 min) elapsed 1.6 min, eta 36 min
+  [11/240] Meta7b SNNv2@DR3 shufmod net1 seed8001: 0.27 (0.6 min) elapsed 1.6 min, eta 33 min
+  [12/240] Meta7b SNNv2@DR3 shufmod net2 seed8001: 0.33 (0.5 min) elapsed 1.8 min, eta 34 min
+  [13/240] Meta7b SNNv2@DR3 net1 seed8002: 0.17 (0.4 min) elapsed 2.0 min, eta 35 min
+  [14/240] Meta7b SNNv2@DR3 net0 seed8002: 0.33 (0.5 min) elapsed 2.0 min, eta 32 min
+  [15/240] Meta7b SNNv2@DR3 shufmod net0 seed8002: 0.30 (0.5 min) elapsed 2.0 min, eta 30 min
+  [16/240] Meta7b SNNv2@DR3 shufmod net1 seed8002: 0.30 (0.5 min) elapsed 2.3 min, eta 32 min
+  [17/240] Meta7b SNNv2@DR3 net2 seed8002: 0.37 (0.5 min) elapsed 2.5 min, eta 32 min
+  [18/240] Meta7b SNNv2@DR3 shufmod net2 seed8002: 0.37 (0.5 min) elapsed 2.5 min, eta 31 min
+  [19/240] Meta7b SNNv2@DR3 net0 seed8003: 0.47 (0.5 min) elapsed 2.5 min, eta 29 min
+  [20/240] Meta7b SNNv2@DR3 shufmod net0 seed8003: 0.47 (0.4 min) elapsed 2.7 min, eta 30 min
+  [21/240] Meta7b SNNv2@DR3 net1 seed8003: 0.40 (0.5 min) elapsed 2.9 min, eta 31 min
+  [22/240] Meta7b SNNv2@DR3 shufmod net1 seed8003: 0.37 (0.4 min) elapsed 3.0 min, eta 29 min
+  [23/240] Meta7b SNNv2@DR3 net2 seed8003: 0.50 (0.5 min) elapsed 3.0 min, eta 28 min
+  [24/240] Meta7b SNNv2@DR3 shufmod net2 seed8003: 0.53 (0.4 min) elapsed 3.2 min, eta 29 min
+  [25/240] Meta7b SNNv2@DR3 net0 seed8004: 0.40 (0.5 min) elapsed 3.4 min, eta 30 min
+  [26/240] Meta7b SNNv2@DR3 shufmod net0 seed8004: 0.40 (0.5 min) elapsed 3.5 min, eta 29 min
+  [27/240] Meta7b SNNv2@DR3 net1 seed8004: 0.40 (0.6 min) elapsed 3.6 min, eta 28 min
+  [28/240] Meta7b SNNv2@DR3 shufmod net1 seed8004: 0.40 (0.6 min) elapsed 3.7 min, eta 28 min
+  [29/240] Meta7b SNNv2@DR3 shufmod net2 seed8004: 0.53 (0.6 min) elapsed 4.1 min, eta 30 min
+  [30/240] Meta7b SNNv2@DR3 net0 seed8005: 0.37 (0.5 min) elapsed 4.1 min, eta 29 min
+  [31/240] Meta7b SNNv2@DR3 net2 seed8004: 0.53 (0.7 min) elapsed 4.1 min, eta 28 min
+  [32/240] Meta7b SNNv2@DR3 shufmod net0 seed8005: 0.40 (0.5 min) elapsed 4.2 min, eta 27 min
+  [33/240] Meta7b SNNv2@DR3 shufmod net1 seed8005: 0.43 (0.6 min) elapsed 4.6 min, eta 29 min
+  [34/240] Meta7b SNNv2@DR3 net1 seed8005: 0.37 (0.6 min) elapsed 4.7 min, eta 28 min
+  [35/240] Meta7b SNNv2@DR3 net2 seed8005: 0.50 (0.6 min) elapsed 4.7 min, eta 27 min
+  [36/240] Meta7b SNNv2@DR3 shufmod net2 seed8005: 0.53 (0.6 min) elapsed 4.9 min, eta 28 min
+  [37/240] Meta7b SNNv2@DR3 net0 seed8006: 0.37 (0.4 min) elapsed 5.1 min, eta 28 min
+  [38/240] Meta7b SNNv2@DR3 shufmod net0 seed8006: 0.37 (0.5 min) elapsed 5.2 min, eta 27 min
+  [39/240] Meta7b SNNv2@DR3 net1 seed8006: 0.33 (0.5 min) elapsed 5.2 min, eta 27 min
+  [40/240] Meta7b SNNv2@DR3 shufmod net1 seed8006: 0.37 (0.5 min) elapsed 5.4 min, eta 27 min
+  [41/240] Meta7b SNNv2@DR3 net2 seed8006: 0.43 (0.4 min) elapsed 5.5 min, eta 27 min
+  [42/240] Meta7b SNNv2@DR3 shufmod net2 seed8006: 0.43 (0.5 min) elapsed 5.6 min, eta 27 min
+  [43/240] Meta7b SNNv2@DR3 net0 seed8007: 0.33 (0.5 min) elapsed 5.7 min, eta 26 min
+  [44/240] Meta7b SNNv2@DR3 shufmod net0 seed8007: 0.33 (0.4 min) elapsed 5.8 min, eta 26 min
+  [45/240] Meta7b SNNv2@DR3 net1 seed8007: 0.33 (0.5 min) elapsed 6.0 min, eta 26 min
+  [46/240] Meta7b SNNv2@DR3 shufmod net1 seed8007: 0.30 (0.5 min) elapsed 6.1 min, eta 26 min
+  [47/240] Meta7b SNNv2@DR3 net2 seed8007: 0.37 (0.5 min) elapsed 6.2 min, eta 25 min
+  [48/240] Meta7b SNNv2@DR3 shufmod net2 seed8007: 0.37 (0.6 min) elapsed 6.4 min, eta 25 min
+  [49/240] Meta7b SNNv2@DR3 net0 seed8008: 0.27 (0.5 min) elapsed 6.5 min, eta 25 min
+  [50/240] Meta7b SNNv2@DR3 shufmod net0 seed8008: 0.30 (0.4 min) elapsed 6.5 min, eta 25 min
+  [51/240] Meta7b SNNv2@DR3 net1 seed8008: 0.23 (0.5 min) elapsed 6.7 min, eta 25 min
+  [52/240] Meta7b SNNv2@DR3 shufmod net1 seed8008: 0.27 (0.5 min) elapsed 6.9 min, eta 25 min
+  [53/240] Meta7b SNNv2@DR3 shufmod net2 seed8008: 0.37 (0.5 min) elapsed 7.0 min, eta 25 min
+  [54/240] Meta7b SNNv2@DR3 net2 seed8008: 0.30 (0.5 min) elapsed 7.0 min, eta 24 min
+  [55/240] Meta7b SNNv2@DR3 net0 seed8009: 0.33 (0.4 min) elapsed 7.1 min, eta 24 min
+  [56/240] Meta7b SNNv2@DR3 shufmod net0 seed8009: 0.40 (0.5 min) elapsed 7.4 min, eta 24 min
+  [57/240] Meta7b SNNv2@DR3 shufmod net1 seed8009: 0.13 (0.5 min) elapsed 7.5 min, eta 24 min
+  [58/240] Meta7b SNNv2@DR3 net1 seed8009: 0.27 (0.5 min) elapsed 7.5 min, eta 24 min
+  [59/240] Meta7b SNNv2@DR3 net2 seed8009: 0.47 (0.5 min) elapsed 7.7 min, eta 23 min
+  [60/240] Meta7b SNNv2@DR3 shufmod net2 seed8009: 0.47 (0.5 min) elapsed 7.9 min, eta 24 min
+  [61/240] Meta7b SNNv2@DR3 net0 seed8010: 0.47 (0.5 min) elapsed 8.0 min, eta 24 min
+  [62/240] Meta7b SNNv2@DR3 shufmod net0 seed8010: 0.57 (0.6 min) elapsed 8.1 min, eta 23 min
+  [63/240] Meta7b SNNv2@DR3 net1 seed8010: 0.33 (0.5 min) elapsed 8.1 min, eta 23 min
+  [64/240] Meta7b SNNv2@DR3 net2 seed8010: 0.43 (0.5 min) elapsed 8.5 min, eta 23 min
+  [65/240] Meta7b SNNv2@DR3 shufmod net1 seed8010: 0.37 (0.6 min) elapsed 8.5 min, eta 23 min
+  [66/240] Meta7b SNNv2@DR3 shufmod net2 seed8010: 0.43 (0.5 min) elapsed 8.6 min, eta 23 min
+  [67/240] Meta7b SNNv2@DR3 net0 seed8011: 0.40 (0.5 min) elapsed 8.7 min, eta 22 min
+  [68/240] Meta7b SNNv2@DR3 shufmod net0 seed8011: 0.33 (0.5 min) elapsed 9.0 min, eta 23 min
+  [69/240] Meta7b SNNv2@DR3 net1 seed8011: 0.23 (0.5 min) elapsed 9.0 min, eta 22 min
+  [70/240] Meta7b SNNv2@DR3 shufmod net1 seed8011: 0.27 (0.5 min) elapsed 9.0 min, eta 22 min
+  [71/240] Meta7b SNNv2@DR3 net2 seed8011: 0.50 (0.5 min) elapsed 9.2 min, eta 22 min
+  [72/240] Meta7b SNNv2@DR3 shufmod net2 seed8011: 0.40 (0.5 min) elapsed 9.5 min, eta 22 min
+  [73/240] Meta7b SNNv2@DR3 net0 seed8012: 0.43 (0.5 min) elapsed 9.5 min, eta 22 min
+  [74/240] Meta7b SNNv2@DR3 shufmod net0 seed8012: 0.50 (0.5 min) elapsed 9.6 min, eta 21 min
+  [75/240] Meta7b SNNv2@DR3 net1 seed8012: 0.40 (0.6 min) elapsed 9.7 min, eta 21 min
+  [76/240] Meta7b SNNv2@DR3 net2 seed8012: 0.50 (0.5 min) elapsed 10.0 min, eta 22 min
+  [77/240] Meta7b SNNv2@DR3 shufmod net1 seed8012: 0.43 (0.6 min) elapsed 10.0 min, eta 21 min
+  [78/240] Meta7b SNNv2@DR3 shufmod net2 seed8012: 0.53 (0.6 min) elapsed 10.2 min, eta 21 min
+  [79/240] Meta7b SNNv2@DR3 net0 seed8013: 0.50 (0.6 min) elapsed 10.3 min, eta 21 min
+  [80/240] Meta7b SNNv2@DR3 shufmod net0 seed8013: 0.57 (0.5 min) elapsed 10.6 min, eta 21 min
+  [81/240] Meta7b SNNv2@DR3 net1 seed8013: 0.27 (0.5 min) elapsed 10.6 min, eta 21 min
+  [82/240] Meta7b SNNv2@DR3 shufmod net1 seed8013: 0.30 (0.5 min) elapsed 10.7 min, eta 21 min
+  [83/240] Meta7b SNNv2@DR3 net2 seed8013: 0.50 (0.5 min) elapsed 10.8 min, eta 20 min
+  [84/240] Meta7b SNNv2@DR3 shufmod net2 seed8013: 0.50 (0.5 min) elapsed 11.0 min, eta 21 min
+  [85/240] Meta7b SNNv2@DR3 net0 seed8014: 0.50 (0.5 min) elapsed 11.1 min, eta 20 min
+  [86/240] Meta7b SNNv2@DR3 shufmod net0 seed8014: 0.43 (0.5 min) elapsed 11.2 min, eta 20 min
+  [87/240] Meta7b SNNv2@DR3 shufmod net1 seed8014: 0.27 (0.5 min) elapsed 11.5 min, eta 20 min
+  [88/240] Meta7b SNNv2@DR3 net1 seed8014: 0.33 (0.7 min) elapsed 11.6 min, eta 20 min
+  [89/240] Meta7b SNNv2@DR3 net2 seed8014: 0.47 (0.6 min) elapsed 11.7 min, eta 20 min
+  [90/240] Meta7b SNNv2@DR3 shufmod net2 seed8014: 0.53 (0.6 min) elapsed 11.8 min, eta 20 min
+  [91/240] Meta7b SNNv2@DR3 net0 seed8015: 0.40 (0.6 min) elapsed 12.2 min, eta 20 min
+  [92/240] Meta7b SNNv2@DR3 net1 seed8015: 0.27 (0.5 min) elapsed 12.2 min, eta 20 min
+  [93/240] Meta7b SNNv2@DR3 shufmod net1 seed8015: 0.33 (0.4 min) elapsed 12.2 min, eta 19 min
+  [94/240] Meta7b SNNv2@DR3 shufmod net0 seed8015: 0.43 (0.6 min) elapsed 12.2 min, eta 19 min
+  [95/240] Meta7b SNNv2@DR3 net0 seed8016: 0.27 (0.4 min) elapsed 12.6 min, eta 19 min
+  [96/240] Meta7b SNNv2@DR3 net2 seed8015: 0.47 (0.5 min) elapsed 12.6 min, eta 19 min
+  [97/240] Meta7b SNNv2@DR3 shufmod net2 seed8015: 0.40 (0.4 min) elapsed 12.6 min, eta 19 min
+  [98/240] Meta7b SNNv2@DR3 shufmod net0 seed8016: 0.30 (0.5 min) elapsed 12.7 min, eta 18 min
+  [99/240] Meta7b SNNv2@DR3 net2 seed8016: 0.37 (0.5 min) elapsed 13.1 min, eta 19 min
+  [100/240] Meta7b SNNv2@DR3 shufmod net1 seed8016: 0.27 (0.5 min) elapsed 13.1 min, eta 18 min
+  [101/240] Meta7b SNNv2@DR3 net1 seed8016: 0.30 (0.6 min) elapsed 13.3 min, eta 18 min
+  [102/240] Meta7b SNNv2@DR3 shufmod net2 seed8016: 0.33 (0.6 min) elapsed 13.3 min, eta 18 min
+  [103/240] Meta7b SNNv2@DR3 net0 seed8017: 0.57 (0.5 min) elapsed 13.6 min, eta 18 min
+  [104/240] Meta7b SNNv2@DR3 shufmod net0 seed8017: 0.53 (0.5 min) elapsed 13.6 min, eta 18 min
+  [105/240] Meta7b SNNv2@DR3 net1 seed8017: 0.27 (0.5 min) elapsed 13.7 min, eta 18 min
+  [106/240] Meta7b SNNv2@DR3 shufmod net1 seed8017: 0.40 (0.6 min) elapsed 13.8 min, eta 18 min
+  [107/240] Meta7b SNNv2@DR3 net2 seed8017: 0.60 (0.5 min) elapsed 14.1 min, eta 18 min
+  [108/240] Meta7b SNNv2@DR3 net0 seed8018: 0.47 (0.5 min) elapsed 14.3 min, eta 17 min
+  [109/240] Meta7b SNNv2@DR3 shufmod net2 seed8017: 0.60 (0.7 min) elapsed 14.3 min, eta 17 min
+  [110/240] Meta7b SNNv2@DR3 shufmod net0 seed8018: 0.40 (0.6 min) elapsed 14.4 min, eta 17 min
+  [111/240] Meta7b SNNv2@DR3 net1 seed8018: 0.37 (0.8 min) elapsed 14.9 min, eta 17 min
+  [112/240] Meta7b SNNv2@DR3 shufmod net1 seed8018: 0.33 (0.7 min) elapsed 14.9 min, eta 17 min
+  [113/240] Meta7b SNNv2@DR3 net2 seed8018: 0.50 (0.7 min) elapsed 15.0 min, eta 17 min
+  [114/240] Meta7b SNNv2@DR3 shufmod net2 seed8018: 0.43 (0.6 min) elapsed 15.0 min, eta 17 min
+  [115/240] Meta7b SNNv2@DR3 net0 seed8019: 0.40 (0.4 min) elapsed 15.3 min, eta 17 min
+  [116/240] Meta7b SNNv2@DR3 shufmod net1 seed8019: 0.30 (0.5 min) elapsed 15.5 min, eta 17 min
+  [117/240] Meta7b SNNv2@DR3 shufmod net0 seed8019: 0.37 (0.6 min) elapsed 15.5 min, eta 16 min
+  [118/240] Meta7b SNNv2@DR3 net1 seed8019: 0.37 (0.5 min) elapsed 15.5 min, eta 16 min
+  [119/240] Meta7b SNNv2@DR3 net2 seed8019: 0.50 (0.5 min) elapsed 15.9 min, eta 16 min
+  [120/240] Meta7b SNNv2@DR3 shufmod net2 seed8019: 0.40 (0.5 min) elapsed 16.0 min, eta 16 min
+  [121/240] Meta7b SNNv2@DR3 net0 seed8020: 0.33 (0.5 min) elapsed 16.0 min, eta 16 min
+  [122/240] Meta7b SNNv2@DR3 shufmod net0 seed8020: 0.30 (0.5 min) elapsed 16.1 min, eta 16 min
+  [123/240] Meta7b SNNv2@DR3 net1 seed8020: 0.27 (0.6 min) elapsed 16.4 min, eta 16 min
+  [124/240] Meta7b SNNv2@DR3 net2 seed8020: 0.40 (0.5 min) elapsed 16.5 min, eta 15 min
+  [125/240] Meta7b SNNv2@DR3 shufmod net2 seed8020: 0.47 (0.5 min) elapsed 16.6 min, eta 15 min
+  [126/240] Meta7b SNNv2@DR3 shufmod net1 seed8020: 0.33 (0.8 min) elapsed 16.8 min, eta 15 min
+  [127/240] Meta7b SNNv2@DR3 net0 seed8021: 0.40 (0.6 min) elapsed 17.0 min, eta 15 min
+  [128/240] Meta7b SNNv2@DR3 shufmod net0 seed8021: 0.30 (0.5 min) elapsed 17.1 min, eta 15 min
+  [129/240] Meta7b SNNv2@DR3 net1 seed8021: 0.27 (0.7 min) elapsed 17.3 min, eta 15 min
+  [130/240] Meta7b SNNv2@DR3 shufmod net1 seed8021: 0.30 (0.6 min) elapsed 17.4 min, eta 15 min
+  [131/240] Meta7b SNNv2@DR3 net2 seed8021: 0.37 (0.7 min) elapsed 17.7 min, eta 15 min
+  [132/240] Meta7b SNNv2@DR3 net0 seed8022: 0.40 (0.5 min) elapsed 17.8 min, eta 15 min
+  [133/240] Meta7b SNNv2@DR3 shufmod net2 seed8021: 0.47 (0.8 min) elapsed 17.8 min, eta 14 min
+  [134/240] Meta7b SNNv2@DR3 shufmod net0 seed8022: 0.33 (0.5 min) elapsed 17.9 min, eta 14 min
+  [135/240] Meta7b SNNv2@DR3 net1 seed8022: 0.20 (0.5 min) elapsed 18.2 min, eta 14 min
+  [136/240] Meta7b SNNv2@DR3 shufmod net1 seed8022: 0.23 (0.5 min) elapsed 18.3 min, eta 14 min
+  [137/240] Meta7b SNNv2@DR3 net2 seed8022: 0.43 (0.6 min) elapsed 18.4 min, eta 14 min
+  [138/240] Meta7b SNNv2@DR3 shufmod net2 seed8022: 0.40 (0.5 min) elapsed 18.4 min, eta 14 min
+  [139/240] Meta7b SNNv2@DR3 net0 seed8023: 0.37 (0.5 min) elapsed 18.7 min, eta 14 min
+  [140/240] Meta7b SNNv2@DR3 shufmod net0 seed8023: 0.37 (0.5 min) elapsed 18.8 min, eta 13 min
+  [141/240] Meta7b SNNv2@DR3 shufmod net1 seed8023: 0.40 (0.5 min) elapsed 18.9 min, eta 13 min
+  [142/240] Meta7b SNNv2@DR3 net1 seed8023: 0.47 (0.7 min) elapsed 19.1 min, eta 13 min
+  [143/240] Meta7b SNNv2@DR3 net2 seed8023: 0.47 (0.5 min) elapsed 19.2 min, eta 13 min
+  [144/240] Meta7b SNNv2@DR3 shufmod net2 seed8023: 0.37 (0.5 min) elapsed 19.3 min, eta 13 min
+  [145/240] Meta7b SNNv2@DR3 shufmod net0 seed8024: 0.27 (0.6 min) elapsed 19.7 min, eta 13 min
+  [146/240] Meta7b SNNv2@DR3 net0 seed8024: 0.23 (0.7 min) elapsed 19.7 min, eta 13 min
+  [147/240] Meta7b SNNv2@DR3 net1 seed8024: 0.17 (0.6 min) elapsed 19.8 min, eta 13 min
+  [148/240] Meta7b SNNv2@DR3 shufmod net1 seed8024: 0.27 (0.6 min) elapsed 19.8 min, eta 12 min
+  [149/240] Meta7b SNNv2@DR3 shufmod net2 seed8024: 0.33 (0.6 min) elapsed 20.2 min, eta 12 min
+  [150/240] Meta7b SNNv2@DR3 net2 seed8024: 0.43 (0.6 min) elapsed 20.3 min, eta 12 min
+  [151/240] Meta7b SNNv2@DR3 shufmod net0 seed8025: 0.47 (0.5 min) elapsed 20.4 min, eta 12 min
+  [152/240] Meta7b SNNv2@DR3 net0 seed8025: 0.47 (0.7 min) elapsed 20.4 min, eta 12 min
+  [153/240] Meta7b SNNv2@DR3 net1 seed8025: 0.47 (0.7 min) elapsed 20.9 min, eta 12 min
+  [154/240] Meta7b SNNv2@DR3 shufmod net1 seed8025: 0.37 (0.7 min) elapsed 20.9 min, eta 12 min
+  [155/240] Meta7b SNNv2@DR3 net2 seed8025: 0.60 (0.6 min) elapsed 21.0 min, eta 12 min
+  [156/240] Meta7b SNNv2@DR3 shufmod net2 seed8025: 0.67 (0.6 min) elapsed 21.1 min, eta 11 min
+  [157/240] Meta7b SNNv2@DR3 shufmod net0 seed8026: 0.33 (0.5 min) elapsed 21.4 min, eta 11 min
+  [158/240] Meta7b SNNv2@DR3 net1 seed8026: 0.27 (0.5 min) elapsed 21.4 min, eta 11 min
+  [159/240] Meta7b SNNv2@DR3 net0 seed8026: 0.37 (0.6 min) elapsed 21.5 min, eta 11 min
+  [160/240] Meta7b SNNv2@DR3 shufmod net1 seed8026: 0.30 (0.5 min) elapsed 21.6 min, eta 11 min
+  [161/240] Meta7b SNNv2@DR3 net2 seed8026: 0.30 (0.4 min) elapsed 21.8 min, eta 11 min
+  [162/240] Meta7b SNNv2@DR3 shufmod net2 seed8026: 0.33 (0.4 min) elapsed 21.8 min, eta 11 min
+  [163/240] Meta7b SNNv2@DR3 shufmod net0 seed8027: 0.37 (0.5 min) elapsed 22.1 min, eta 10 min
+  [164/240] Meta7b SNNv2@DR3 net0 seed8027: 0.40 (0.6 min) elapsed 22.1 min, eta 10 min
+  [165/240] Meta7b SNNv2@DR3 net1 seed8027: 0.27 (0.6 min) elapsed 22.4 min, eta 10 min
+  [166/240] Meta7b SNNv2@DR3 shufmod net1 seed8027: 0.23 (0.5 min) elapsed 22.4 min, eta 10 min
+  [167/240] Meta7b SNNv2@DR3 net2 seed8027: 0.50 (0.5 min) elapsed 22.6 min, eta 10 min
+  [168/240] Meta7b SNNv2@DR3 shufmod net2 seed8027: 0.53 (0.6 min) elapsed 22.7 min, eta 10 min
+  [169/240] Meta7b SNNv2@DR3 shufmod net0 seed8028: 0.20 (0.5 min) elapsed 22.9 min, eta 10 min
+  [170/240] Meta7b SNNv2@DR3 net0 seed8028: 0.20 (0.5 min) elapsed 22.9 min, eta 9 min
+  [171/240] Meta7b SNNv2@DR3 net1 seed8028: 0.13 (0.5 min) elapsed 23.1 min, eta 9 min
+  [172/240] Meta7b SNNv2@DR3 shufmod net1 seed8028: 0.23 (0.5 min) elapsed 23.2 min, eta 9 min
+  [173/240] Meta7b SNNv2@DR3 shufmod net2 seed8028: 0.30 (0.5 min) elapsed 23.3 min, eta 9 min
+  [174/240] Meta7b SNNv2@DR3 net2 seed8028: 0.30 (0.5 min) elapsed 23.4 min, eta 9 min
+  [175/240] Meta7b SNNv2@DR3 net0 seed8029: 0.40 (0.6 min) elapsed 23.7 min, eta 9 min
+  [176/240] Meta7b SNNv2@DR3 net1 seed8029: 0.40 (0.5 min) elapsed 23.8 min, eta 9 min
+  [177/240] Meta7b SNNv2@DR3 shufmod net1 seed8029: 0.20 (0.5 min) elapsed 23.9 min, eta 8 min
+  [178/240] Meta7b SNNv2@DR3 shufmod net0 seed8029: 0.40 (0.6 min) elapsed 23.9 min, eta 8 min
+  [179/240] Meta7b SNNv2@DR3 net2 seed8029: 0.37 (0.4 min) elapsed 24.1 min, eta 8 min
+  [180/240] Meta7b SNNv2@DR3 shufmod net2 seed8029: 0.30 (0.4 min) elapsed 24.2 min, eta 8 min
+  [181/240] Meta7b SNNv2@DR3 shufmod net0 seed8030: 0.30 (0.5 min) elapsed 24.4 min, eta 8 min
+  [182/240] Meta7b SNNv2@DR3 net0 seed8030: 0.27 (0.5 min) elapsed 24.4 min, eta 8 min
+  [183/240] Meta7b SNNv2@DR3 net1 seed8030: 0.30 (0.5 min) elapsed 24.6 min, eta 8 min
+  [184/240] Meta7b SNNv2@DR3 shufmod net1 seed8030: 0.37 (0.6 min) elapsed 24.8 min, eta 8 min
+  [185/240] Meta7b SNNv2@DR3 net2 seed8030: 0.40 (0.5 min) elapsed 24.9 min, eta 7 min
+  [186/240] Meta7b SNNv2@DR3 shufmod net2 seed8030: 0.37 (0.5 min) elapsed 24.9 min, eta 7 min
+  [187/240] Meta7b SNNv2@DR3 net0 seed8031: 0.47 (0.5 min) elapsed 25.1 min, eta 7 min
+  [188/240] Meta7b SNNv2@DR3 shufmod net0 seed8031: 0.50 (0.5 min) elapsed 25.3 min, eta 7 min
+  [189/240] Meta7b SNNv2@DR3 shufmod net1 seed8031: 0.27 (0.5 min) elapsed 25.4 min, eta 7 min
+  [190/240] Meta7b SNNv2@DR3 net1 seed8031: 0.33 (0.5 min) elapsed 25.4 min, eta 7 min
+  [191/240] Meta7b SNNv2@DR3 net2 seed8031: 0.50 (0.6 min) elapsed 25.7 min, eta 7 min
+  [192/240] Meta7b SNNv2@DR3 shufmod net2 seed8031: 0.43 (0.5 min) elapsed 25.8 min, eta 6 min
+  [193/240] Meta7b SNNv2@DR3 net0 seed8032: 0.37 (0.5 min) elapsed 25.9 min, eta 6 min
+  [194/240] Meta7b SNNv2@DR3 shufmod net0 seed8032: 0.30 (0.5 min) elapsed 25.9 min, eta 6 min
+  [195/240] Meta7b SNNv2@DR3 net1 seed8032: 0.13 (0.5 min) elapsed 26.2 min, eta 6 min
+  [196/240] Meta7b SNNv2@DR3 shufmod net1 seed8032: 0.23 (0.5 min) elapsed 26.3 min, eta 6 min
+  [197/240] Meta7b SNNv2@DR3 net2 seed8032: 0.50 (0.6 min) elapsed 26.5 min, eta 6 min
+  [198/240] Meta7b SNNv2@DR3 net0 seed8033: 0.27 (0.5 min) elapsed 26.7 min, eta 6 min
+  [199/240] Meta7b SNNv2@DR3 shufmod net2 seed8032: 0.57 (0.8 min) elapsed 26.7 min, eta 6 min
+  [200/240] Meta7b SNNv2@DR3 shufmod net0 seed8033: 0.37 (0.5 min) elapsed 26.9 min, eta 5 min
+  [201/240] Meta7b SNNv2@DR3 net1 seed8033: 0.33 (0.6 min) elapsed 27.1 min, eta 5 min
+  [202/240] Meta7b SNNv2@DR3 shufmod net1 seed8033: 0.20 (0.5 min) elapsed 27.1 min, eta 5 min
+  [203/240] Meta7b SNNv2@DR3 net2 seed8033: 0.37 (0.6 min) elapsed 27.3 min, eta 5 min
+  [204/240] Meta7b SNNv2@DR3 shufmod net2 seed8033: 0.43 (0.6 min) elapsed 27.4 min, eta 5 min
+  [205/240] Meta7b SNNv2@DR3 shufmod net0 seed8034: 0.37 (0.5 min) elapsed 27.6 min, eta 5 min
+  [206/240] Meta7b SNNv2@DR3 net0 seed8034: 0.37 (0.5 min) elapsed 27.6 min, eta 5 min
+  [207/240] Meta7b SNNv2@DR3 net1 seed8034: 0.33 (0.5 min) elapsed 27.8 min, eta 4 min
+  [208/240] Meta7b SNNv2@DR3 shufmod net1 seed8034: 0.30 (0.6 min) elapsed 28.0 min, eta 4 min
+  [209/240] Meta7b SNNv2@DR3 net2 seed8034: 0.40 (0.4 min) elapsed 28.1 min, eta 4 min
+  [210/240] Meta7b SNNv2@DR3 shufmod net2 seed8034: 0.37 (0.5 min) elapsed 28.1 min, eta 4 min
+  [211/240] Meta7b SNNv2@DR3 net0 seed8035: 0.43 (0.5 min) elapsed 28.2 min, eta 4 min
+  [212/240] Meta7b SNNv2@DR3 shufmod net0 seed8035: 0.37 (0.5 min) elapsed 28.5 min, eta 4 min
+  [213/240] Meta7b SNNv2@DR3 shufmod net1 seed8035: 0.37 (0.6 min) elapsed 28.7 min, eta 4 min
+  [214/240] Meta7b SNNv2@DR3 net1 seed8035: 0.37 (0.7 min) elapsed 28.7 min, eta 3 min
+  [215/240] Meta7b SNNv2@DR3 net2 seed8035: 0.43 (0.6 min) elapsed 28.8 min, eta 3 min
+  [216/240] Meta7b SNNv2@DR3 shufmod net2 seed8035: 0.47 (0.5 min) elapsed 29.0 min, eta 3 min
+  [217/240] Meta7b SNNv2@DR3 net0 seed8036: 0.43 (0.5 min) elapsed 29.1 min, eta 3 min
+  [218/240] Meta7b SNNv2@DR3 shufmod net0 seed8036: 0.37 (0.5 min) elapsed 29.2 min, eta 3 min
+  [219/240] Meta7b SNNv2@DR3 net1 seed8036: 0.43 (0.6 min) elapsed 29.4 min, eta 3 min
+  [220/240] Meta7b SNNv2@DR3 shufmod net1 seed8036: 0.53 (0.6 min) elapsed 29.6 min, eta 3 min
+  [221/240] Meta7b SNNv2@DR3 net2 seed8036: 0.57 (0.5 min) elapsed 29.7 min, eta 3 min
+  [222/240] Meta7b SNNv2@DR3 shufmod net2 seed8036: 0.50 (0.6 min) elapsed 29.9 min, eta 2 min
+  [223/240] Meta7b SNNv2@DR3 net0 seed8037: 0.37 (0.6 min) elapsed 29.9 min, eta 2 min
+  [224/240] Meta7b SNNv2@DR3 shufmod net0 seed8037: 0.33 (0.6 min) elapsed 30.2 min, eta 2 min
+  [225/240] Meta7b SNNv2@DR3 net1 seed8037: 0.30 (0.5 min) elapsed 30.2 min, eta 2 min
+  [226/240] Meta7b SNNv2@DR3 net2 seed8037: 0.40 (0.6 min) elapsed 30.5 min, eta 2 min
+  [227/240] Meta7b SNNv2@DR3 shufmod net1 seed8037: 0.33 (0.7 min) elapsed 30.5 min, eta 2 min
+  [228/240] Meta7b SNNv2@DR3 net0 seed8038: 0.23 (0.4 min) elapsed 30.6 min, eta 2 min
+  [229/240] Meta7b SNNv2@DR3 shufmod net2 seed8037: 0.37 (0.5 min) elapsed 30.7 min, eta 1 min
+  [230/240] Meta7b SNNv2@DR3 shufmod net0 seed8038: 0.30 (0.5 min) elapsed 31.0 min, eta 1 min
+  [231/240] Meta7b SNNv2@DR3 net1 seed8038: 0.23 (0.5 min) elapsed 31.0 min, eta 1 min
+  [232/240] Meta7b SNNv2@DR3 shufmod net1 seed8038: 0.27 (0.6 min) elapsed 31.2 min, eta 1 min
+  [233/240] Meta7b SNNv2@DR3 net2 seed8038: 0.37 (0.5 min) elapsed 31.2 min, eta 1 min
+  [234/240] Meta7b SNNv2@DR3 net0 seed8039: 0.40 (0.5 min) elapsed 31.5 min, eta 1 min
+  [235/240] Meta7b SNNv2@DR3 shufmod net2 seed8038: 0.40 (0.6 min) elapsed 31.5 min, eta 1 min
+  [236/240] Meta7b SNNv2@DR3 shufmod net0 seed8039: 0.37 (0.6 min) elapsed 31.7 min, eta 1 min
+  [237/240] Meta7b SNNv2@DR3 net1 seed8039: 0.53 (0.7 min) elapsed 31.9 min, eta 0 min
+  [238/240] Meta7b SNNv2@DR3 net2 seed8039: 0.60 (0.6 min) elapsed 32.1 min, eta 0 min
+  [239/240] Meta7b SNNv2@DR3 shufmod net1 seed8039: 0.50 (0.6 min) elapsed 32.1 min, eta 0 min
+  [240/240] Meta7b SNNv2@DR3 shufmod net2 seed8039: 0.60 (0.6 min) elapsed 32.3 min, eta 0 min
+done in 32.3 min

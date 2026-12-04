@@ -1,0 +1,31 @@
+samples 705039 (train 632483, val 72556; 1935/215 episodes) in_dim 169 T 5 carry False K 16 burnin 0 batch 32 lr 0.0002 epochs 4 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init assets/m12p/motion_r0_seed1.pt encoding direct readout membrane tet 0.0 events sdtrace:theta=0.01,nmax=3,leak=1.0,lam=0.9
+  20 steps in 0.6s (1293 steps/epoch)
+  ep 0 step 200/1293: loss(last 200) 0.1940
+  ep 0 step 400/1293: loss(last 200) 0.1985
+  ep 0 step 600/1293: loss(last 200) 0.1958
+  ep 0 step 800/1293: loss(last 200) 0.1978
+  ep 0 step 1000/1293: loss(last 200) 0.2010
+  ep 0 step 1200/1293: loss(last 200) 0.1982
+epoch   0: loss 0.1975  val_reset 0.721  val_carry 0.506  [3s]
+  ep 1 step 200/1294: loss(last 200) 0.1933
+  ep 1 step 400/1294: loss(last 200) 0.1921
+  ep 1 step 600/1294: loss(last 200) 0.1946
+  ep 1 step 800/1294: loss(last 200) 0.1920
+  ep 1 step 1000/1294: loss(last 200) 0.1995
+  ep 1 step 1200/1294: loss(last 200) 0.1921
+epoch   1: loss 0.1937  val_reset 0.750  val_carry 0.575  [6s]
+  ep 2 step 200/1292: loss(last 200) 0.1873
+  ep 2 step 400/1292: loss(last 200) 0.1904
+  ep 2 step 600/1292: loss(last 200) 0.1925
+  ep 2 step 800/1292: loss(last 200) 0.1897
+  ep 2 step 1000/1292: loss(last 200) 0.1906
+  ep 2 step 1200/1292: loss(last 200) 0.1887
+epoch   2: loss 0.1899  val_reset 0.743  val_carry 0.542  [9s]
+  ep 3 step 200/1293: loss(last 200) 0.1873
+  ep 3 step 400/1293: loss(last 200) 0.1883
+  ep 3 step 600/1293: loss(last 200) 0.1864
+  ep 3 step 800/1293: loss(last 200) 0.1846
+  ep 3 step 1000/1293: loss(last 200) 0.1884
+  ep 3 step 1200/1293: loss(last 200) 0.1859
+epoch   3: loss 0.1870  val_reset 0.740  val_carry 0.529  [11s]
+{"out": "assets/m12p/motion_r1_seed1.pt", "selected_epoch": 1, "val_acc": 0.7501791719499421, "val_reset": 0.7501791719499421, "val_carry": 0.5745906610066707}

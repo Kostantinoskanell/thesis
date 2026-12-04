@@ -1,0 +1,33 @@
+{
+ "exp": "e1",
+ "arms": {
+  "Frozen SNNv2": {
+   "base": "Frozen SNNv2"
+  },
+  "ThreshAdapt SNNv2": {
+   "base": "ThreshAdapt SNNv2",
+   "params": {
+    "eta": 0.0009765625
+   }
+  }
+ },
+ "eps": 30,
+ "mujoco": "3.17.0",
+ "python": "3.11.17",
+ "started": "2026-12-03T15:53:07+0200",
+ "n_units": 60,
+ "units_subset": [
+  [
+   0,
+   7000
+  ],
+  [
+   0,
+   8000
+  ],
+  [
+   1,
+   31000
+  ]
+ ]
+}

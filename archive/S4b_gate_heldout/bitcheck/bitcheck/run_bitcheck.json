@@ -1,0 +1,33 @@
+{
+ "experiment": "bitcheck",
+ "eps": 30,
+ "arms": {
+  "ThreshAdapt gated SNNv2": {
+   "eta": 0.0009765625,
+   "gate_gain": 1.0,
+   "gate_beta": 0.015625,
+   "gate_rev": 0.03125,
+   "gate_lo": 0.2,
+   "gate_hi": 0.4
+  }
+ },
+ "launches": [
+  {
+   "time": "2026-11-28T03:48:57+0200",
+   "mujoco": "3.17.0",
+   "python": "3.11.17",
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+   "host": "ricky-stanicky-B860-DS3H-WIFI6E",
+   "prereg_sha256": "edbac1339181e818c0e10f5fd2d1ddc6e97e6c558bbecbea5dda2989b9d24d7a"
+  }
+ ],
+ "units": [
+  [
+   0,
+   8000,
+   "steer_bias",
+   0.7,
+   3.0
+  ]
+ ]
+}

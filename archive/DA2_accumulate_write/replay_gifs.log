@@ -1,0 +1,13 @@
+Frozen dev L16 nl2 s2 d5 SNN ep21: replay {'reached': 0, 'collision': 1, 'steps': 736} vs CSV reached=0 collision=1 steps=736 -> MATCH
+Frozen dev L16 nl2 s2 d5 SNN ep22: replay {'reached': 0, 'collision': 1, 'steps': 132} vs CSV reached=0 collision=1 steps=132 -> MATCH
+e-prop dev L16 nl2 s2 d5 acc12 SNN ep21: replay {'reached': 0, 'collision': 1, 'steps': 1114} vs CSV reached=0 collision=1 steps=1114 -> MATCH
+e-prop dev L16 nl2 s2 d5 acc12 SNN ep22: replay {'reached': 1, 'collision': 0, 'steps': 403} vs CSV reached=1 collision=0 steps=403 -> MATCH
+gif_replay_net0_seed7002_ep21.gif: 194 frames, dpi 80, 2088 KB
+gif_replay_net0_seed7002_ep21.gif: 148 frames, dpi 70, 1349 KB
+gif_replay_net0_seed7002_ep21.gif: 110 frames, dpi 62, 859 KB
+gif_replay_net0_seed7002_ep21.gif: 83 frames, dpi 55, 537 KB
+gif_replay_net0_seed7002_ep21.gif: 64 frames, dpi 55, 404 KB
+gif_replay_net0_seed7002_ep21.gif: 50 frames, dpi 55, 315 KB
+gif_replay_net0_seed7002_ep22.gif: 76 frames, dpi 80, 833 KB
+gif_replay_net0_seed7002_ep22.gif: 59 frames, dpi 70, 547 KB
+gif_replay_net0_seed7002_ep22.gif: 45 frames, dpi 62, 345 KB

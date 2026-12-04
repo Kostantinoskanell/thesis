@@ -1,0 +1,10 @@
+# .venv/bin/python leak_probe.py {nogc,gc} c_snn   (single process, OMP_NUM_THREADS=1, 3 Dec 2026)
+# RSS after N episodes of lc_core.run_episode('c_snn', 0, 14000+i); start RSS 29 MB
+nogc c_snn 10 1314 MB
+nogc c_snn 20 1489 MB
+nogc c_snn 30 1669 MB
+gc   c_snn 10  944 MB
+gc   c_snn 20  913 MB
+gc   c_snn 30  955 MB
+# ppe_test.py spawn  -> hangs (killed by `timeout 60`, rc 124): ProcessPoolExecutor(4, max_tasks_per_child=2), 24 trivial tasks
+# ppe_test.py fork   -> ValueError: max_tasks_per_child is incompatible with the 'fork' start method

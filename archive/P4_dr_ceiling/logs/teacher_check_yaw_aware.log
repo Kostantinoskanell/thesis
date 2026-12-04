@@ -1,0 +1,21 @@
+[1/20] seed 9982000 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 253 reached True coll  fell False  4s
+[2/20] seed 9982001 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 450 reached True coll  fell False  6s
+[3/20] seed 9982002 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 210 reached True coll  fell False  7s
+[4/20] seed 9982003 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 217 reached True coll  fell False  8s
+[5/20] seed 9982004 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 331 reached True coll  fell False  10s
+[6/20] seed 9982005 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 237 reached True coll  fell False  10s
+[7/20] seed 9982006 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 389 reached True coll  fell False  13s
+[8/20] seed 9982007 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 365 reached True coll  fell False  14s
+[9/20] seed 9982009 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 183 reached True coll  fell False  16s
+[10/20] seed 9982008 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 381 reached True coll  fell False  18s
+[11/20] seed 9982010 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 329 reached True coll  fell False  20s
+[12/20] seed 9982011 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 353 reached True coll  fell False  22s
+[13/20] seed 9982012 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 314 reached True coll  fell False  23s
+[14/20] seed 9982013 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 303 reached True coll  fell False  25s
+[15/20] seed 9982014 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 275 reached True coll  fell False  27s
+[16/20] seed 9982015 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 259 reached True coll  fell False  28s
+[17/20] seed 9982016 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 487 reached True coll  fell False  33s
+[18/20] seed 9982017 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 438 reached True coll  fell False  33s
+[19/20] seed 9982018 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 229 reached True coll  fell False  36s
+[20/20] seed 9982019 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 265 reached True coll  fell False  36s
+{"rid": 982, "mode": "fixed:lidar_yaw", "beta": 1.0, "student": "", "episodes": 20, "steps": 6268, "reached": 1.0, "by_kind": {"lidar_yaw": [20, 1.0]}, "seeds": [9982000, 9982019], "minutes": 0.6090043306350708, "out": "data/p4/teacher_check/round982_yaw_aware.npz", "bytes": 916841}

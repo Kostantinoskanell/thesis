@@ -1,0 +1,144 @@
+{
+ "rule": "preregistration.json parameter_selection.rule",
+ "screening_table": {
+  "none": {
+   "screen_trap": 48.89,
+   "screen_drop": 15.0,
+   "score": 31.94,
+   "breaker": {
+    "mode": "none"
+   }
+  },
+  "esc_k1_t1_f0": {
+   "screen_trap": 52.78,
+   "screen_drop": 16.67,
+   "score": 34.72,
+   "breaker": {
+    "mode": "escape",
+    "k_s": 1,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  },
+  "esc_k1_t1_f0.5": {
+   "screen_trap": 50.83,
+   "screen_drop": 11.11,
+   "score": 30.97,
+   "breaker": {
+    "mode": "escape",
+    "k_s": 1,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0.5,
+    "turn": "random"
+   }
+  },
+  "esc_k2_t1_f0": {
+   "screen_trap": 53.06,
+   "screen_drop": 20.56,
+   "score": 36.81,
+   "breaker": {
+    "mode": "escape",
+    "k_s": 2,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  },
+  "esc_k2_t1_f0.5": {
+   "screen_trap": 51.67,
+   "screen_drop": 18.89,
+   "score": 35.28,
+   "breaker": {
+    "mode": "escape",
+    "k_s": 2,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0.5,
+    "turn": "random"
+   }
+  },
+  "esc_k4_t1_f0": {
+   "screen_trap": 52.5,
+   "screen_drop": 19.44,
+   "score": 35.97,
+   "breaker": {
+    "mode": "escape",
+    "k_s": 4,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  },
+  "esc_k4_t1_f0.5": {
+   "screen_trap": 52.5,
+   "screen_drop": 18.33,
+   "score": 35.42,
+   "breaker": {
+    "mode": "escape",
+    "k_s": 4,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0.5,
+    "turn": "random"
+   }
+  },
+  "noise_0.03": {
+   "screen_trap": 51.67,
+   "screen_drop": 17.22,
+   "score": 34.44,
+   "breaker": {
+    "mode": "noise",
+    "eps": 0.03
+   }
+  },
+  "noise_0.1": {
+   "screen_trap": 52.22,
+   "screen_drop": 18.89,
+   "score": 35.56,
+   "breaker": {
+    "mode": "noise",
+    "eps": 0.1
+   }
+  },
+  "noise_0.3": {
+   "screen_trap": 41.67,
+   "screen_drop": 9.44,
+   "score": 25.56,
+   "breaker": {
+    "mode": "noise",
+    "eps": 0.3
+   }
+  }
+ },
+ "choice": {
+  "esc": {
+   "config": "esc_k2_t1_f0",
+   "breaker": {
+    "mode": "escape",
+    "k_s": 2,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   },
+   "tied_within_0.5": [
+    "esc_k2_t1_f0"
+   ]
+  },
+  "noise": {
+   "config": "noise_0.1",
+   "breaker": {
+    "mode": "noise",
+    "eps": 0.1
+   },
+   "tied_within_0.5": [
+    "noise_0.1"
+   ]
+  }
+ }
+}

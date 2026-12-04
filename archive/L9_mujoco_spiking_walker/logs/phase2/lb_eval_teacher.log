@@ -1,0 +1,4 @@
+[teacher] heldout shift={'weak_leg': 'RL', 'weak_gain': 0.6}: falls 0/140, xy_err 0.145, 13s
+[teacher] heldout shift={'friction': 0.15}: falls 0/140, xy_err 0.083, 13s
+[teacher] heldout shift={'payload_kg': 7, 'payload_x': 0.1}: falls 14/140, xy_err 0.173, 16s
+saved archive/L9_mujoco_spiking_walker/results/phase2/lb_eval_teacher.json (3 jobs, 16s)

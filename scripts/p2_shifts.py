@@ -219,6 +219,31 @@ def _trap(severity, onset_s):
                         episode_len_s=EPISODE_LEN_S)
 
 
+# ----------------------------------------------------------------------------- E4 world shifts
+# Implemented in src/nmc/envs/go2_nav_env.py (additive, defaults bit-identical; archive/E4_world_shifts/).
+# Random maps only; pass onset_s = R4_ONSET_S (3.0) explicitly like the R4 shifts. Severities are chosen
+# in archive/E4_world_shifts/choice.json (frozen SNN v2 screen on fresh seeds 52000+).
+@register("fast_movers", doc="E4a: every moving obstacle's velocity x `severity` from the onset "
+                             "(base speeds U(0.15, 0.4) m/s; the robot walks ~0.5 m/s)")
+def _fast_movers(severity, onset_s):
+    return Go2NavConfig(shift_type="fast_movers", mover_speed_scale=float(severity), **common(onset_s))
+
+
+@register("pursuer", doc="E4b: one extra obstacle injected at the onset >= `spawn_min_m` (default 3) m "
+                         "from the robot that heads straight at the robot at `severity` m/s (pure "
+                         "pursuit, passes through static obstacles, red)")
+def _pursuer(severity, onset_s, spawn_min_m: float = 3.0):
+    return Go2NavConfig(shift_type="pursuer", pursuer_speed_m_s=float(severity),
+                        pursuer_spawn_min_m=float(spawn_min_m), **common(onset_s))
+
+
+@register("crowd", doc="E4c: round(severity) extra moving obstacles (speed U(0.15, 0.4) m/s, random "
+                       "heading) injected at the onset >= `spawn_min_m` (default 2) m from the robot")
+def _crowd(severity, onset_s, spawn_min_m: float = 2.0):
+    return Go2NavConfig(shift_type="crowd", crowd_extra_movers=int(round(severity)),
+                        world_spawn_min_m=float(spawn_min_m), **common(onset_s))
+
+
 def describe() -> str:
     return "\n".join(f"  {k:14s} {getattr(v, '__shift_doc__', '')}" for k, v in sorted(SHIFTS.items()))
 

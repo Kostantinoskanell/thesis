@@ -1,5 +1,7 @@
 # P3 — R4 phase 1: first adaptation experiments on the frozen SNN v2 navigator
 
+> **Audit caveat 2026-12-03 (W2, `../AU_experiment_audit/`).** ThreshAdapt's E1 trap-map gain (+18.6 pts success on the PC-2 re-run) is almost entirely timeouts turned into outcomes (timeouts −22.8 pts, collisions +4.5). Replays show the frozen net's trap timeouts are mostly a **standstill deadlock** (brakes at the trap mouth for 40–57 s, identical input every step); anything that drifts can break it. No "escape when stuck" / small-noise baseline was run, so the trap result shows ThreshAdapt breaks deadlocks, not that it learns the map. The 5 sliding-door layouts respond to no arm (incl. the ceiling). Numbers unchanged; interpretation pending the baseline track (W2).
+
 **Date:** 2026-11-26 → 27 · **Part of:** R4 phase 1 (`../R4_experiment_design/README.md`) ·
 **Builds on:** `../P2_snn_v2/` (SNN v2, ported controllers, runner), `../R4_shifts/` (E1 layouts,
 E2 / E3 shifts), `../P1_powered_retest/` (protocol, statistics) · **Status:** η calibration,
@@ -137,7 +139,9 @@ heterogeneous).
   * static collisions 29.9 → 31.9%;
   * dynamic collisions 13.3 → 14.2%.
   * ThreshAdapt breaks the oscillation at walls and end gaps that otherwise runs to the 60 s
-    timeout. e-prop and R-STDP leave the failure mix unchanged.
+    timeout. e-prop leaves the failure mix unchanged (timeouts 24.8%). *Erratum 2026-11-27 (W1):
+    this line previously said R-STDP does too; from `episodes_e1.csv`, R-STDP timeouts are 20.3% vs
+    Frozen 26.5% (static collisions 33.2 vs 29.9%), a partial shift that its n.s. +3.8 pts reflects.*
 * By layout, ThreshAdapt − Frozen success:
   * Large on the U cul-de-sacs (115 +41, 64 +45, 114 +72, 11 +38, 116 +19, 67 +19), the end gaps
     121 / 120 / 17 (+48 / +46 / +35) and V 134 (+38).

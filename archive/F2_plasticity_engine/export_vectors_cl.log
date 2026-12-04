@@ -1,0 +1,68 @@
+[cl] 2052 decisions -> /home/ricky-stanicky/Bobot_Kanellos/thesis/fpga/hls/tv_f2/cl  (86.3 s)
+{
+ "set": "cl",
+ "net": 0,
+ "preset": "int8",
+ "kind": "closed",
+ "ta_eta_shift": 10,
+ "anchor": 0.005,
+ "ta": true,
+ "ep": true,
+ "episodes": [
+  {
+   "env_seed": 995200,
+   "steps": 138,
+   "reached": 0,
+   "collision": 1
+  },
+  {
+   "env_seed": 995201,
+   "steps": 181,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995202,
+   "steps": 594,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995203,
+   "steps": 384,
+   "reached": 0,
+   "collision": 1
+  },
+  {
+   "env_seed": 995204,
+   "steps": 444,
+   "reached": 1,
+   "collision": 0
+  },
+  {
+   "env_seed": 995205,
+   "steps": 311,
+   "reached": 1,
+   "collision": 0
+  }
+ ],
+ "delta_absmean": 0.012656944805720367,
+ "delta_absmax": 1.260548478327976,
+ "decisions": 2052,
+ "stats": {
+  "max|P|": 534,
+  "max|ebar|": 74184,
+  "max|L1|": 15196,
+  "W0_frac_changed_end": 0.0007626488095238095,
+  "W0_absdiff_end": 0.0007626488095238095
+ },
+ "W0_changes_per_decision_mean": 0.6398635477582846,
+ "W0_changes_total": 1313,
+ "W2_changes_per_decision_mean": 0.9127680311890838,
+ "W2_changes_total": 1873,
+ "spikes_L0_mean": 149.58918128654972,
+ "spikes_L1_mean": 77.76461988304094,
+ "spikes_L0_p95": 193.0,
+ "dth_absmean_end": 0.02221583924256265,
+ "seconds": 86.3
+}

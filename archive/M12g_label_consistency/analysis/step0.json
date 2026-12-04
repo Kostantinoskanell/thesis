@@ -1,0 +1,49 @@
+{
+ "rounds": [
+  1211,
+  1241
+ ],
+ "replay_1211": {
+  "episodes": 200,
+  "obs_identical": 200,
+  "label_identical": 200
+ },
+ "replay_1241": {
+  "episodes": 200,
+  "obs_identical": 200,
+  "label_identical": 200
+ },
+ "all": {
+  "n": 118539,
+  "orig_vs_cons0": 0.12989817697129216,
+  "cons0_vs_cons1": 0.13308700090265652,
+  "cons1_vs_cons2": 0.13297733235475245,
+  "orig_vs_avg": 0.12308185491694716,
+  "cons0_vs_avg": 0.10546739891512498
+ },
+ "critical": {
+  "n": 4544,
+  "orig_vs_cons0": 0.06954225352112677,
+  "cons0_vs_cons1": 0.0957306338028169,
+  "cons1_vs_cons2": 0.09595070422535211,
+  "orig_vs_avg": 0.09132922535211267,
+  "cons0_vs_avg": 0.05963908450704225
+ },
+ "near_tie": {
+  "n": 20090,
+  "orig_vs_cons0": 0.30701841712294675,
+  "cons0_vs_cons1": 0.15863613738178198,
+  "cons1_vs_cons2": 0.13877551020408163,
+  "orig_vs_avg": 0.2816326530612245,
+  "cons0_vs_avg": 0.27844698855151817
+ },
+ "critical_not_tie": {
+  "n": 4321,
+  "orig_vs_cons0": 0.05507984262902106,
+  "cons0_vs_cons1": 0.08701689423744503,
+  "cons1_vs_cons2": 0.0921083082619764,
+  "orig_vs_avg": 0.07081694052302707,
+  "cons0_vs_avg": 0.04952557278407776
+ },
+ "criterion_met": true
+}

@@ -1,0 +1,23 @@
+samples 529047 (train 474890, val 54157; 1485/165 episodes) in_dim 105 T 5 carry False K 16 burnin 0 batch 32 lr 0.0002 epochs 4 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init assets/snn_v2/snn_v2_seed0.pt encoding direct readout membrane tet 0.0 events sd:theta=0.01,nmax=3,leak=1.0
+  20 steps in 1.5s (972 steps/epoch)
+  ep 0 step 200/972: loss(last 200) 0.2005
+  ep 0 step 400/972: loss(last 200) 0.2053
+  ep 0 step 600/972: loss(last 200) 0.2002
+  ep 0 step 800/972: loss(last 200) 0.2003
+epoch   0: loss 0.2021  val_reset 0.702  val_carry 0.488  [7s]
+  ep 1 step 200/971: loss(last 200) 0.1986
+  ep 1 step 400/971: loss(last 200) 0.2025
+  ep 1 step 600/971: loss(last 200) 0.1970
+  ep 1 step 800/971: loss(last 200) 0.2003
+epoch   1: loss 0.1992  val_reset 0.701  val_carry 0.467  [10s]
+  ep 2 step 200/971: loss(last 200) 0.1982
+  ep 2 step 400/971: loss(last 200) 0.1991
+  ep 2 step 600/971: loss(last 200) 0.1929
+  ep 2 step 800/971: loss(last 200) 0.1962
+epoch   2: loss 0.1964  val_reset 0.703  val_carry 0.478  [13s]
+  ep 3 step 200/971: loss(last 200) 0.1927
+  ep 3 step 400/971: loss(last 200) 0.1961
+  ep 3 step 600/971: loss(last 200) 0.1940
+  ep 3 step 800/971: loss(last 200) 0.1961
+epoch   3: loss 0.1944  val_reset 0.703  val_carry 0.489  [18s]
+{"out": "assets/snn_v2_ceil/ceil_lidar_yaw_seed0_r1.pt", "selected_epoch": 3, "val_acc": 0.7027161770408258, "val_reset": 0.7027161770408258, "val_carry": 0.4888010783462895}

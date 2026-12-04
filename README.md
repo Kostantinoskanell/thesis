@@ -39,7 +39,7 @@ insertion points (M-track and L-track) against the same frozen baseline.
 | M (navigation) | R-STDP recovery vs frozen SNN | sensor dropout, 10 seeds x 30 eps | no significant effect (6 checks) |
 | M (navigation) | R-STDP recovery vs frozen SNN | terrain (sand/ice), 10 seeds | no significant effect either (D18) |
 | M (navigation) | Noise robustness (H4) | success at sigma=0.8 | MLP 38% vs SNN 18% &mdash; refuted |
-| L (locomotion) | Energy vs MLP | best config (T=5, sparsity-regularized) | 1.04x cheaper |
+| L (locomotion) | Energy vs MLP | best config (T=5, sparsity-regularized) | 1.03x cheaper (final v3 walker, 181.0 nJ; 1.04x was the earlier 178.1 nJ walker) |
 | L (locomotion) | R-STDP on the gait | icy terrain | destabilizes it (honest negative) |
 | L (locomotion) | Walking policy | spiking-network-controlled Go2 | walks, by imitating an MLP teacher (direct PPO training failed) |
 | D (foundation) | Locomotion policy | trained from scratch, PPO | bit-exact sim-to-Windows parity |
@@ -183,9 +183,9 @@ puts the spiking network in charge of the gait itself.
 | Distillation + DAgger | walking, robust to sustained commands (final GIF above) |
 | Energy (dense, T=8) | 328.9 nJ, **0.57x (costlier)** than the MLP (186.1 nJ) |
 | + firing-rate penalty | 266.9 nJ, 0.70x (still costlier) |
-| + penalty, T=5 (best) | 178.1-181.0 nJ, **1.04x cheaper**, still walks |
+| + penalty, T=5 (best) | 178.1-181.0 nJ, **1.04x / 1.03x cheaper** (final v3 walker: 181.0 nJ, 1.03x), still walks |
 | T=4 | 136.8 nJ, 1.36x cheaper, but **breaks walking** |
-| R-STDP on the gait (icy shift) | fall rate rises 25% &rarr; 53% &mdash; **destabilizes**, does not recover |
+| R-STDP on the gait (icy shift) | on the walking (distilled) policy: frozen 0/6 falls, R-STDP episodes progressively collapse &mdash; **destabilizes**, does not recover ([L4 result](archive/L4_gait_check/rstdp_terrain_result.md)). *Erratum 2026-11-27: the earlier "25% &rarr; 53% fall rate" came from the non-walking PPO policy, which D13 marks ill-posed.* |
 
 Full write-ups: [`L4_gait_check`](archive/L4_gait_check), [`L5_energy`](archive/L5_energy)
 

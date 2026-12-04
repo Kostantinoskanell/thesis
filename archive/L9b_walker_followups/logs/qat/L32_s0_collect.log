@@ -1,0 +1,7 @@
+student data/l9b_qat/t2c_sp_s0_dq32_Q1.pt deployed with variant 'dev:L32 s2 d5@100'
+step 0/1000  falls so far 0  (0s)
+step 200/1000  falls so far 14  (6s)
+step 400/1000  falls so far 62  (11s)
+step 600/1000  falls so far 112  (16s)
+step 800/1000  falls so far 166  (21s)
+saved data/l9b_qat/devround_t2c_sp_s0_dq32.npz: 1000 steps x 256 envs, falls 220, 28s

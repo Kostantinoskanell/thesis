@@ -1,0 +1,842 @@
+steer_bias: 120 units x 7 arms, 0 done, 840 to run
+  [1/840] Frozen SNNv2@DR3 net0 seed8000: 0.33 (0.3 min) elapsed 0.3 min, eta 284 min
+  [2/840] Frozen SNNv2 net0 seed8000: 0.47 (0.4 min) elapsed 0.4 min, eta 185 min
+  [3/840] ThreshAdapt SNNv2 net0 seed8000: 0.37 (0.5 min) elapsed 0.5 min, eta 138 min
+  [4/840] Meta SNNv2@DR3 net0 seed8000: 0.43 (0.5 min) elapsed 0.5 min, eta 110 min
+  [5/840] ThreshAdapt gated SNNv2 net0 seed8000: 0.50 (0.4 min) elapsed 0.7 min, eta 124 min
+  [6/840] Frozen SNNv2@ceil net0 seed8000: 0.60 (0.4 min) elapsed 0.8 min, eta 117 min
+  [7/840] Frozen SNNv2@DR4 net0 seed8000: 0.60 (0.4 min) elapsed 0.9 min, eta 102 min
+  [8/840] Frozen SNNv2 net1 seed8000: 0.40 (0.4 min) elapsed 1.0 min, eta 99 min
+  [9/840] Frozen SNNv2@DR3 net1 seed8000: 0.30 (0.5 min) elapsed 1.2 min, eta 110 min
+  [10/840] ThreshAdapt SNNv2 net1 seed8000: 0.07 (0.4 min) elapsed 1.2 min, eta 104 min
+  [11/840] Meta SNNv2@DR3 net1 seed8000: 0.40 (0.7 min) elapsed 1.5 min, eta 117 min
+  [12/840] ThreshAdapt gated SNNv2 net1 seed8000: 0.47 (0.7 min) elapsed 1.6 min, eta 113 min
+  [13/840] Frozen SNNv2@ceil net1 seed8000: 0.70 (0.6 min) elapsed 1.8 min, eta 113 min
+  [14/840] Frozen SNNv2@DR4 net1 seed8000: 0.60 (0.6 min) elapsed 1.9 min, eta 109 min
+  [15/840] Frozen SNNv2@DR3 net2 seed8000: 0.43 (0.4 min) elapsed 2.0 min, eta 112 min
+  [16/840] Frozen SNNv2 net2 seed8000: 0.50 (0.6 min) elapsed 2.2 min, eta 112 min
+  [17/840] Meta SNNv2@DR3 net2 seed8000: 0.47 (0.7 min) elapsed 2.5 min, eta 119 min
+  [18/840] ThreshAdapt gated SNNv2 net2 seed8000: 0.47 (0.6 min) elapsed 2.7 min, eta 122 min
+  [19/840] ThreshAdapt SNNv2 net2 seed8000: 0.37 (0.8 min) elapsed 2.7 min, eta 116 min
+  [20/840] Frozen SNNv2@ceil net2 seed8000: 0.73 (0.5 min) elapsed 2.7 min, eta 111 min
+  [21/840] Frozen SNNv2@DR4 net2 seed8000: 0.50 (0.4 min) elapsed 2.8 min, eta 110 min
+  [22/840] Frozen SNNv2@DR3 net0 seed8001: 0.27 (0.4 min) elapsed 3.0 min, eta 113 min
+  [23/840] Frozen SNNv2 net0 seed8001: 0.43 (0.6 min) elapsed 3.2 min, eta 114 min
+  [24/840] ThreshAdapt gated SNNv2 net0 seed8001: 0.53 (0.5 min) elapsed 3.5 min, eta 120 min
+  [25/840] ThreshAdapt SNNv2 net0 seed8001: 0.23 (0.7 min) elapsed 3.6 min, eta 116 min
+  [26/840] Frozen SNNv2@ceil net0 seed8001: 0.73 (0.4 min) elapsed 3.6 min, eta 113 min
+  [27/840] Meta SNNv2@DR3 net0 seed8001: 0.37 (1.1 min) elapsed 3.8 min, eta 115 min
+  [28/840] Frozen SNNv2@DR3 net1 seed8001: 0.27 (0.4 min) elapsed 4.0 min, eta 116 min
+  [29/840] Frozen SNNv2 net1 seed8001: 0.40 (0.5 min) elapsed 4.0 min, eta 113 min
+  [30/840] Frozen SNNv2@DR4 net0 seed8001: 0.40 (0.6 min) elapsed 4.1 min, eta 111 min
+  [31/840] ThreshAdapt SNNv2 net1 seed8001: 0.03 (0.6 min) elapsed 4.6 min, eta 119 min
+  [32/840] ThreshAdapt gated SNNv2 net1 seed8001: 0.33 (0.7 min) elapsed 4.8 min, eta 120 min
+  [33/840] Frozen SNNv2@ceil net1 seed8001: 0.83 (0.7 min) elapsed 4.8 min, eta 119 min
+  [34/840] Meta SNNv2@DR3 net1 seed8001: 0.27 (1.2 min) elapsed 5.0 min, eta 119 min
+  [35/840] Frozen SNNv2@DR4 net1 seed8001: 0.37 (0.4 min) elapsed 5.0 min, eta 115 min
+  [36/840] Frozen SNNv2 net2 seed8001: 0.43 (0.7 min) elapsed 5.4 min, eta 122 min
+  [37/840] Frozen SNNv2@DR3 net2 seed8001: 0.43 (0.7 min) elapsed 5.6 min, eta 121 min
+  [38/840] ThreshAdapt SNNv2 net2 seed8001: 0.23 (0.7 min) elapsed 5.7 min, eta 120 min
+  [39/840] ThreshAdapt gated SNNv2 net2 seed8001: 0.57 (0.5 min) elapsed 5.9 min, eta 121 min
+  [40/840] Frozen SNNv2@ceil net2 seed8001: 0.77 (0.5 min) elapsed 6.1 min, eta 122 min
+  [41/840] Meta SNNv2@DR3 net2 seed8001: 0.53 (1.1 min) elapsed 6.1 min, eta 119 min
+  [42/840] Frozen SNNv2@DR4 net2 seed8001: 0.43 (0.6 min) elapsed 6.3 min, eta 120 min
+  [43/840] Frozen SNNv2 net0 seed8002: 0.37 (0.6 min) elapsed 6.5 min, eta 121 min
+  [44/840] Frozen SNNv2@DR3 net0 seed8002: 0.33 (0.5 min) elapsed 6.6 min, eta 119 min
+  [45/840] ThreshAdapt SNNv2 net0 seed8002: 0.20 (0.6 min) elapsed 6.9 min, eta 123 min
+  [46/840] Meta SNNv2@DR3 net0 seed8002: 0.37 (0.9 min) elapsed 7.0 min, eta 120 min
+  [47/840] Frozen SNNv2@ceil net0 seed8002: 0.60 (0.5 min) elapsed 7.1 min, eta 119 min
+  [48/840] ThreshAdapt gated SNNv2 net0 seed8002: 0.50 (0.6 min) elapsed 7.1 min, eta 117 min
+  [49/840] Frozen SNNv2@DR3 net1 seed8002: 0.27 (0.3 min) elapsed 7.4 min, eta 119 min
+  [50/840] Frozen SNNv2@DR4 net0 seed8002: 0.37 (0.6 min) elapsed 7.6 min, eta 120 min
+  [51/840] Frozen SNNv2 net1 seed8002: 0.33 (0.6 min) elapsed 7.6 min, eta 117 min
+  [52/840] Meta SNNv2@DR3 net1 seed8002: 0.37 (0.6 min) elapsed 7.7 min, eta 116 min
+  [53/840] Frozen SNNv2@DR4 net1 seed8002: 0.47 (0.3 min) elapsed 7.9 min, eta 118 min
+  [54/840] Frozen SNNv2@ceil net1 seed8002: 0.53 (0.4 min) elapsed 8.0 min, eta 116 min
+  [55/840] ThreshAdapt SNNv2 net1 seed8002: 0.03 (0.6 min) elapsed 8.0 min, eta 115 min
+  [56/840] ThreshAdapt gated SNNv2 net1 seed8002: 0.37 (0.6 min) elapsed 8.2 min, eta 115 min
+  [57/840] Frozen SNNv2 net2 seed8002: 0.37 (0.3 min) elapsed 8.3 min, eta 113 min
+  [58/840] Frozen SNNv2@DR3 net2 seed8002: 0.40 (0.6 min) elapsed 8.6 min, eta 116 min
+  [59/840] ThreshAdapt SNNv2 net2 seed8002: 0.17 (0.4 min) elapsed 8.6 min, eta 114 min
+  [60/840] Meta SNNv2@DR3 net2 seed8002: 0.43 (0.6 min) elapsed 8.6 min, eta 112 min
+  [61/840] ThreshAdapt gated SNNv2 net2 seed8002: 0.33 (0.4 min) elapsed 8.7 min, eta 111 min
+  [62/840] Frozen SNNv2@ceil net2 seed8002: 0.73 (0.4 min) elapsed 8.9 min, eta 112 min
+  [63/840] Frozen SNNv2@DR4 net2 seed8002: 0.33 (0.3 min) elapsed 8.9 min, eta 110 min
+  [64/840] Frozen SNNv2@DR3 net0 seed8003: 0.43 (0.5 min) elapsed 9.1 min, eta 111 min
+  [65/840] Frozen SNNv2 net0 seed8003: 0.60 (0.6 min) elapsed 9.2 min, eta 110 min
+  [66/840] ThreshAdapt SNNv2 net0 seed8003: 0.23 (0.5 min) elapsed 9.5 min, eta 111 min
+  [67/840] Meta SNNv2@DR3 net0 seed8003: 0.53 (0.6 min) elapsed 9.5 min, eta 110 min
+  [68/840] Frozen SNNv2@ceil net0 seed8003: 0.60 (0.4 min) elapsed 9.6 min, eta 109 min
+  [69/840] ThreshAdapt gated SNNv2 net0 seed8003: 0.60 (0.6 min) elapsed 9.7 min, eta 109 min
+  [70/840] Frozen SNNv2@DR4 net0 seed8003: 0.57 (0.3 min) elapsed 9.8 min, eta 107 min
+  [71/840] Frozen SNNv2@DR3 net1 seed8003: 0.43 (0.4 min) elapsed 10.0 min, eta 108 min
+  [72/840] Frozen SNNv2 net1 seed8003: 0.57 (0.6 min) elapsed 10.1 min, eta 108 min
+  [73/840] ThreshAdapt SNNv2 net1 seed8003: 0.10 (0.5 min) elapsed 10.3 min, eta 108 min
+  [74/840] Meta SNNv2@DR3 net1 seed8003: 0.43 (0.7 min) elapsed 10.4 min, eta 108 min
+  [75/840] ThreshAdapt gated SNNv2 net1 seed8003: 0.63 (0.4 min) elapsed 10.4 min, eta 106 min
+  [76/840] Frozen SNNv2@ceil net1 seed8003: 0.77 (0.5 min) elapsed 10.6 min, eta 106 min
+  [77/840] Frozen SNNv2@DR4 net1 seed8003: 0.50 (0.3 min) elapsed 10.6 min, eta 105 min
+  [78/840] Frozen SNNv2@DR3 net2 seed8003: 0.63 (0.3 min) elapsed 10.7 min, eta 104 min
+  [79/840] Frozen SNNv2 net2 seed8003: 0.63 (0.5 min) elapsed 10.9 min, eta 105 min
+  [80/840] ThreshAdapt SNNv2 net2 seed8003: 0.33 (0.4 min) elapsed 11.0 min, eta 105 min
+  [81/840] ThreshAdapt gated SNNv2 net2 seed8003: 0.53 (0.5 min) elapsed 11.2 min, eta 105 min
+  [82/840] Meta SNNv2@DR3 net2 seed8003: 0.57 (0.7 min) elapsed 11.3 min, eta 104 min
+  [83/840] Frozen SNNv2@ceil net2 seed8003: 0.70 (0.6 min) elapsed 11.5 min, eta 105 min
+  [84/840] Frozen SNNv2 net0 seed8004: 0.60 (0.4 min) elapsed 11.6 min, eta 104 min
+  [85/840] Frozen SNNv2@DR4 net2 seed8003: 0.57 (0.6 min) elapsed 11.6 min, eta 103 min
+  [86/840] Frozen SNNv2@DR3 net0 seed8004: 0.43 (0.5 min) elapsed 11.8 min, eta 103 min
+  [87/840] Frozen SNNv2@ceil net0 seed8004: 0.67 (0.3 min) elapsed 12.1 min, eta 105 min
+  [88/840] Meta SNNv2@DR3 net0 seed8004: 0.53 (0.7 min) elapsed 12.1 min, eta 104 min
+  [89/840] ThreshAdapt gated SNNv2 net0 seed8004: 0.63 (0.6 min) elapsed 12.3 min, eta 103 min
+  [90/840] ThreshAdapt SNNv2 net0 seed8004: 0.30 (0.7 min) elapsed 12.3 min, eta 102 min
+  [91/840] Frozen SNNv2 net1 seed8004: 0.40 (0.4 min) elapsed 12.6 min, eta 103 min
+  [92/840] Frozen SNNv2@DR4 net0 seed8004: 0.53 (0.7 min) elapsed 12.8 min, eta 104 min
+  [93/840] Frozen SNNv2@DR3 net1 seed8004: 0.47 (0.8 min) elapsed 13.0 min, eta 105 min
+  [94/840] ThreshAdapt SNNv2 net1 seed8004: 0.20 (0.8 min) elapsed 13.3 min, eta 106 min
+  [95/840] Meta SNNv2@DR3 net1 seed8004: 0.50 (1.1 min) elapsed 13.4 min, eta 105 min
+  [96/840] ThreshAdapt gated SNNv2 net1 seed8004: 0.57 (0.7 min) elapsed 13.5 min, eta 105 min
+  [97/840] Frozen SNNv2@ceil net1 seed8004: 0.83 (0.7 min) elapsed 13.7 min, eta 105 min
+  [98/840] Frozen SNNv2@DR4 net1 seed8004: 0.57 (0.6 min) elapsed 13.9 min, eta 105 min
+  [99/840] Frozen SNNv2 net2 seed8004: 0.57 (0.6 min) elapsed 14.0 min, eta 105 min
+  [100/840] Frozen SNNv2@DR3 net2 seed8004: 0.60 (0.7 min) elapsed 14.2 min, eta 105 min
+  [101/840] Frozen SNNv2@ceil net2 seed8004: 0.77 (0.4 min) elapsed 14.6 min, eta 107 min
+  [102/840] ThreshAdapt SNNv2 net2 seed8004: 0.33 (0.8 min) elapsed 14.7 min, eta 106 min
+  [103/840] ThreshAdapt gated SNNv2 net2 seed8004: 0.60 (0.7 min) elapsed 14.7 min, eta 105 min
+  [104/840] Meta SNNv2@DR3 net2 seed8004: 0.50 (1.0 min) elapsed 14.7 min, eta 104 min
+  [105/840] Frozen SNNv2@DR4 net2 seed8004: 0.57 (0.5 min) elapsed 15.1 min, eta 106 min
+  [106/840] Frozen SNNv2 net0 seed8005: 0.50 (0.6 min) elapsed 15.3 min, eta 106 min
+  [107/840] Frozen SNNv2@DR3 net0 seed8005: 0.40 (0.7 min) elapsed 15.4 min, eta 106 min
+  [108/840] Meta SNNv2@DR3 net0 seed8005: 0.50 (0.9 min) elapsed 15.6 min, eta 106 min
+  [109/840] ThreshAdapt SNNv2 net0 seed8005: 0.37 (0.8 min) elapsed 15.9 min, eta 107 min
+  [110/840] Frozen SNNv2@ceil net0 seed8005: 0.80 (0.5 min) elapsed 15.9 min, eta 105 min
+  [111/840] ThreshAdapt gated SNNv2 net0 seed8005: 0.57 (0.6 min) elapsed 16.0 min, eta 105 min
+  [112/840] Frozen SNNv2@DR4 net0 seed8005: 0.53 (0.7 min) elapsed 16.3 min, eta 106 min
+  [113/840] Frozen SNNv2 net1 seed8005: 0.43 (0.4 min) elapsed 16.3 min, eta 105 min
+  [114/840] Frozen SNNv2@DR3 net1 seed8005: 0.33 (0.5 min) elapsed 16.4 min, eta 104 min
+  [115/840] Meta SNNv2@DR3 net1 seed8005: 0.43 (0.9 min) elapsed 16.8 min, eta 106 min
+  [116/840] Frozen SNNv2@ceil net1 seed8005: 0.63 (0.5 min) elapsed 16.9 min, eta 106 min
+  [117/840] ThreshAdapt SNNv2 net1 seed8005: 0.13 (0.7 min) elapsed 17.0 min, eta 105 min
+  [118/840] ThreshAdapt gated SNNv2 net1 seed8005: 0.47 (0.7 min) elapsed 17.0 min, eta 104 min
+  [119/840] Frozen SNNv2@DR4 net1 seed8005: 0.57 (0.4 min) elapsed 17.3 min, eta 105 min
+  [120/840] Frozen SNNv2@DR3 net2 seed8005: 0.63 (0.4 min) elapsed 17.4 min, eta 105 min
+  [121/840] Frozen SNNv2 net2 seed8005: 0.63 (0.6 min) elapsed 17.6 min, eta 104 min
+  [122/840] ThreshAdapt gated SNNv2 net2 seed8005: 0.60 (0.5 min) elapsed 17.9 min, eta 105 min
+  [123/840] ThreshAdapt SNNv2 net2 seed8005: 0.40 (0.7 min) elapsed 18.0 min, eta 105 min
+  [124/840] Frozen SNNv2@ceil net2 seed8005: 0.70 (0.4 min) elapsed 18.0 min, eta 104 min
+  [125/840] Meta SNNv2@DR3 net2 seed8005: 0.57 (1.1 min) elapsed 18.1 min, eta 104 min
+  [126/840] Frozen SNNv2@DR4 net2 seed8005: 0.50 (0.5 min) elapsed 18.4 min, eta 104 min
+  [127/840] Frozen SNNv2@DR3 net0 seed8006: 0.43 (0.4 min) elapsed 18.4 min, eta 103 min
+  [128/840] Frozen SNNv2 net0 seed8006: 0.43 (0.5 min) elapsed 18.5 min, eta 103 min
+  [129/840] Meta SNNv2@DR3 net0 seed8006: 0.43 (0.6 min) elapsed 18.7 min, eta 103 min
+  [130/840] ThreshAdapt SNNv2 net0 seed8006: 0.30 (0.5 min) elapsed 18.8 min, eta 103 min
+  [131/840] Frozen SNNv2@ceil net0 seed8006: 0.70 (0.4 min) elapsed 18.9 min, eta 102 min
+  [132/840] ThreshAdapt gated SNNv2 net0 seed8006: 0.50 (0.6 min) elapsed 19.0 min, eta 102 min
+  [133/840] Frozen SNNv2@DR4 net0 seed8006: 0.43 (0.3 min) elapsed 19.1 min, eta 101 min
+  [134/840] Frozen SNNv2 net1 seed8006: 0.47 (0.5 min) elapsed 19.4 min, eta 102 min
+  [135/840] Frozen SNNv2@DR3 net1 seed8006: 0.33 (0.6 min) elapsed 19.5 min, eta 102 min
+  [136/840] ThreshAdapt SNNv2 net1 seed8006: 0.17 (0.5 min) elapsed 19.6 min, eta 101 min
+  [137/840] Meta SNNv2@DR3 net1 seed8006: 0.33 (0.9 min) elapsed 20.0 min, eta 103 min
+  [138/840] ThreshAdapt gated SNNv2 net1 seed8006: 0.47 (0.7 min) elapsed 20.1 min, eta 102 min
+  [139/840] Frozen SNNv2@ceil net1 seed8006: 0.80 (0.6 min) elapsed 20.1 min, eta 101 min
+  [140/840] Frozen SNNv2@DR4 net1 seed8006: 0.43 (0.5 min) elapsed 20.1 min, eta 101 min
+  [141/840] Frozen SNNv2 net2 seed8006: 0.43 (0.4 min) elapsed 20.4 min, eta 101 min
+  [142/840] ThreshAdapt SNNv2 net2 seed8006: 0.33 (0.5 min) elapsed 20.7 min, eta 102 min
+  [143/840] Frozen SNNv2@DR3 net2 seed8006: 0.53 (0.7 min) elapsed 20.7 min, eta 101 min
+  [144/840] ThreshAdapt gated SNNv2 net2 seed8006: 0.53 (0.6 min) elapsed 20.9 min, eta 101 min
+  [145/840] Meta SNNv2@DR3 net2 seed8006: 0.53 (0.9 min) elapsed 21.0 min, eta 101 min
+  [146/840] Frozen SNNv2@DR4 net2 seed8006: 0.37 (0.5 min) elapsed 21.2 min, eta 101 min
+  [147/840] Frozen SNNv2@ceil net2 seed8006: 0.77 (0.6 min) elapsed 21.2 min, eta 100 min
+  [148/840] Frozen SNNv2 net0 seed8007: 0.37 (0.4 min) elapsed 21.4 min, eta 100 min
+  [149/840] Frozen SNNv2@DR3 net0 seed8007: 0.30 (0.5 min) elapsed 21.5 min, eta 100 min
+  [150/840] ThreshAdapt SNNv2 net0 seed8007: 0.17 (0.4 min) elapsed 21.7 min, eta 100 min
+  [151/840] Meta SNNv2@DR3 net0 seed8007: 0.30 (0.7 min) elapsed 21.9 min, eta 100 min
+  [152/840] Frozen SNNv2@DR4 net0 seed8007: 0.40 (0.3 min) elapsed 22.0 min, eta 100 min
+  [153/840] ThreshAdapt gated SNNv2 net0 seed8007: 0.43 (0.6 min) elapsed 22.0 min, eta 99 min
+  [154/840] Frozen SNNv2@ceil net0 seed8007: 0.73 (0.6 min) elapsed 22.1 min, eta 98 min
+  [155/840] Frozen SNNv2 net1 seed8007: 0.33 (0.5 min) elapsed 22.3 min, eta 99 min
+  [156/840] Frozen SNNv2@DR3 net1 seed8007: 0.27 (0.5 min) elapsed 22.5 min, eta 99 min
+  [157/840] Meta SNNv2@DR3 net1 seed8007: 0.43 (0.8 min) elapsed 22.8 min, eta 99 min
+  [158/840] ThreshAdapt gated SNNv2 net1 seed8007: 0.37 (0.5 min) elapsed 22.8 min, eta 98 min
+  [159/840] ThreshAdapt SNNv2 net1 seed8007: 0.07 (0.7 min) elapsed 22.9 min, eta 98 min
+  [160/840] Frozen SNNv2@ceil net1 seed8007: 0.67 (0.6 min) elapsed 23.1 min, eta 98 min
+  [161/840] Frozen SNNv2@DR4 net1 seed8007: 0.40 (0.5 min) elapsed 23.2 min, eta 98 min
+  [162/840] Frozen SNNv2 net2 seed8007: 0.37 (0.5 min) elapsed 23.3 min, eta 97 min
+  [163/840] Frozen SNNv2@DR3 net2 seed8007: 0.43 (0.4 min) elapsed 23.3 min, eta 97 min
+  [164/840] ThreshAdapt SNNv2 net2 seed8007: 0.20 (0.4 min) elapsed 23.7 min, eta 98 min
+  [165/840] Frozen SNNv2@ceil net2 seed8007: 0.93 (0.5 min) elapsed 23.8 min, eta 97 min
+  [166/840] ThreshAdapt gated SNNv2 net2 seed8007: 0.40 (0.5 min) elapsed 23.8 min, eta 97 min
+  [167/840] Meta SNNv2@DR3 net2 seed8007: 0.47 (1.0 min) elapsed 24.1 min, eta 97 min
+  [168/840] Frozen SNNv2@DR4 net2 seed8007: 0.37 (0.6 min) elapsed 24.2 min, eta 97 min
+  [169/840] Frozen SNNv2@DR3 net0 seed8008: 0.30 (0.6 min) elapsed 24.4 min, eta 97 min
+  [170/840] Frozen SNNv2 net0 seed8008: 0.33 (0.6 min) elapsed 24.5 min, eta 96 min
+  [171/840] Meta SNNv2@DR3 net0 seed8008: 0.33 (0.7 min) elapsed 24.8 min, eta 97 min
+  [172/840] ThreshAdapt SNNv2 net0 seed8008: 0.13 (0.7 min) elapsed 24.9 min, eta 97 min
+  [173/840] ThreshAdapt gated SNNv2 net0 seed8008: 0.37 (0.6 min) elapsed 25.0 min, eta 97 min
+  [174/840] Frozen SNNv2@ceil net0 seed8008: 0.67 (0.7 min) elapsed 25.1 min, eta 96 min
+  [175/840] Frozen SNNv2@DR4 net0 seed8008: 0.43 (0.6 min) elapsed 25.4 min, eta 96 min
+  [176/840] Frozen SNNv2 net1 seed8008: 0.27 (0.5 min) elapsed 25.5 min, eta 96 min
+  [177/840] Frozen SNNv2@DR3 net1 seed8008: 0.23 (0.7 min) elapsed 25.8 min, eta 96 min
+  [178/840] ThreshAdapt SNNv2 net1 seed8008: 0.10 (0.5 min) elapsed 25.9 min, eta 96 min
+  [179/840] ThreshAdapt gated SNNv2 net1 seed8008: 0.30 (0.6 min) elapsed 26.1 min, eta 96 min
+  [180/840] Meta SNNv2@DR3 net1 seed8008: 0.33 (1.1 min) elapsed 26.2 min, eta 96 min
+  [181/840] Frozen SNNv2@DR4 net1 seed8008: 0.47 (0.3 min) elapsed 26.3 min, eta 96 min
+  [182/840] Frozen SNNv2@ceil net1 seed8008: 0.50 (0.5 min) elapsed 26.3 min, eta 95 min
+  [183/840] Frozen SNNv2 net2 seed8008: 0.30 (0.4 min) elapsed 26.5 min, eta 95 min
+  [184/840] ThreshAdapt SNNv2 net2 seed8008: 0.13 (0.4 min) elapsed 26.7 min, eta 95 min
+  [185/840] Frozen SNNv2@DR3 net2 seed8008: 0.43 (0.5 min) elapsed 26.7 min, eta 95 min
+  [186/840] ThreshAdapt gated SNNv2 net2 seed8008: 0.30 (0.4 min) elapsed 26.9 min, eta 95 min
+  [187/840] Frozen SNNv2@DR4 net2 seed8008: 0.33 (0.4 min) elapsed 27.1 min, eta 95 min
+  [188/840] Meta SNNv2@DR3 net2 seed8008: 0.47 (0.8 min) elapsed 27.1 min, eta 94 min
+  [189/840] Frozen SNNv2@ceil net2 seed8008: 0.67 (0.5 min) elapsed 27.2 min, eta 94 min
+  [190/840] Frozen SNNv2 net0 seed8009: 0.60 (0.4 min) elapsed 27.3 min, eta 93 min
+  [191/840] Frozen SNNv2@DR3 net0 seed8009: 0.50 (0.5 min) elapsed 27.5 min, eta 94 min
+  [192/840] Meta SNNv2@DR3 net0 seed8009: 0.43 (0.7 min) elapsed 27.8 min, eta 94 min
+  [193/840] ThreshAdapt SNNv2 net0 seed8009: 0.23 (0.5 min) elapsed 27.8 min, eta 93 min
+  [194/840] ThreshAdapt gated SNNv2 net0 seed8009: 0.47 (0.6 min) elapsed 28.0 min, eta 93 min
+  [195/840] Frozen SNNv2@ceil net0 seed8009: 0.73 (0.4 min) elapsed 28.0 min, eta 92 min
+  [196/840] Frozen SNNv2@DR4 net0 seed8009: 0.50 (0.4 min) elapsed 28.2 min, eta 93 min
+  [197/840] Frozen SNNv2 net1 seed8009: 0.37 (0.5 min) elapsed 28.3 min, eta 92 min
+  [198/840] Frozen SNNv2@DR3 net1 seed8009: 0.17 (0.6 min) elapsed 28.6 min, eta 93 min
+  [199/840] Meta SNNv2@DR3 net1 seed8009: 0.27 (0.8 min) elapsed 28.7 min, eta 93 min
+  [200/840] ThreshAdapt SNNv2 net1 seed8009: 0.00 (0.6 min) elapsed 28.8 min, eta 92 min
+  [201/840] ThreshAdapt gated SNNv2 net1 seed8009: 0.30 (0.6 min) elapsed 28.9 min, eta 92 min
+  [202/840] Frozen SNNv2@ceil net1 seed8009: 0.80 (0.6 min) elapsed 29.2 min, eta 92 min
+  [203/840] Frozen SNNv2@DR4 net1 seed8009: 0.37 (0.5 min) elapsed 29.3 min, eta 92 min
+  [204/840] Frozen SNNv2@DR3 net2 seed8009: 0.40 (0.5 min) elapsed 29.4 min, eta 92 min
+  [205/840] Frozen SNNv2 net2 seed8009: 0.60 (0.6 min) elapsed 29.5 min, eta 91 min
+  [206/840] Frozen SNNv2@ceil net2 seed8009: 0.77 (0.5 min) elapsed 30.0 min, eta 92 min
+  [207/840] ThreshAdapt gated SNNv2 net2 seed8009: 0.57 (0.7 min) elapsed 30.0 min, eta 92 min
+  [208/840] ThreshAdapt SNNv2 net2 seed8009: 0.33 (0.8 min) elapsed 30.0 min, eta 91 min
+  [209/840] Meta SNNv2@DR3 net2 seed8009: 0.43 (0.9 min) elapsed 30.1 min, eta 91 min
+  [210/840] Frozen SNNv2@DR4 net2 seed8009: 0.40 (0.6 min) elapsed 30.5 min, eta 92 min
+  [211/840] Frozen SNNv2@DR3 net0 seed8010: 0.43 (0.5 min) elapsed 30.6 min, eta 91 min
+  [212/840] Frozen SNNv2 net0 seed8010: 0.57 (0.6 min) elapsed 30.6 min, eta 91 min
+  [213/840] Meta SNNv2@DR3 net0 seed8010: 0.53 (0.7 min) elapsed 30.8 min, eta 91 min
+  [214/840] Frozen SNNv2@ceil net0 seed8010: 0.73 (0.4 min) elapsed 31.0 min, eta 91 min
+  [215/840] ThreshAdapt gated SNNv2 net0 seed8010: 0.50 (0.5 min) elapsed 31.1 min, eta 90 min
+  [216/840] Frozen SNNv2@DR4 net0 seed8010: 0.47 (0.4 min) elapsed 31.2 min, eta 90 min
+  [217/840] ThreshAdapt SNNv2 net0 seed8010: 0.37 (0.8 min) elapsed 31.3 min, eta 90 min
+  [218/840] Frozen SNNv2 net1 seed8010: 0.43 (0.6 min) elapsed 31.6 min, eta 90 min
+  [219/840] Frozen SNNv2@DR3 net1 seed8010: 0.37 (0.5 min) elapsed 31.6 min, eta 90 min
+  [220/840] Meta SNNv2@DR3 net1 seed8010: 0.43 (0.7 min) elapsed 31.9 min, eta 90 min
+  [221/840] Frozen SNNv2@ceil net1 seed8010: 0.67 (0.4 min) elapsed 32.0 min, eta 90 min
+  [222/840] ThreshAdapt SNNv2 net1 seed8010: 0.07 (0.7 min) elapsed 32.0 min, eta 89 min
+  [223/840] ThreshAdapt gated SNNv2 net1 seed8010: 0.47 (0.7 min) elapsed 32.3 min, eta 89 min
+  [224/840] Frozen SNNv2@DR3 net2 seed8010: 0.43 (0.4 min) elapsed 32.4 min, eta 89 min
+  [225/840] Frozen SNNv2 net2 seed8010: 0.50 (0.4 min) elapsed 32.4 min, eta 89 min
+  [226/840] Frozen SNNv2@DR4 net1 seed8010: 0.50 (0.6 min) elapsed 32.5 min, eta 88 min
+  [227/840] Meta SNNv2@DR3 net2 seed8010: 0.47 (0.6 min) elapsed 33.0 min, eta 89 min
+  [228/840] Frozen SNNv2@ceil net2 seed8010: 0.63 (0.5 min) elapsed 33.0 min, eta 89 min
+  [229/840] ThreshAdapt gated SNNv2 net2 seed8010: 0.50 (0.7 min) elapsed 33.1 min, eta 88 min
+  [230/840] ThreshAdapt SNNv2 net2 seed8010: 0.37 (0.7 min) elapsed 33.1 min, eta 88 min
+  [231/840] Frozen SNNv2@DR4 net2 seed8010: 0.43 (0.4 min) elapsed 33.3 min, eta 88 min
+  [232/840] Frozen SNNv2@DR3 net0 seed8011: 0.37 (0.4 min) elapsed 33.5 min, eta 88 min
+  [233/840] Frozen SNNv2 net0 seed8011: 0.53 (0.6 min) elapsed 33.7 min, eta 88 min
+  [234/840] ThreshAdapt SNNv2 net0 seed8011: 0.20 (0.6 min) elapsed 33.9 min, eta 88 min
+  [235/840] ThreshAdapt gated SNNv2 net0 seed8011: 0.47 (0.6 min) elapsed 34.0 min, eta 88 min
+  [236/840] Meta SNNv2@DR3 net0 seed8011: 0.33 (1.0 min) elapsed 34.2 min, eta 87 min
+  [237/840] Frozen SNNv2@ceil net0 seed8011: 0.63 (0.6 min) elapsed 34.3 min, eta 87 min
+  [238/840] Frozen SNNv2 net1 seed8011: 0.37 (0.4 min) elapsed 34.4 min, eta 87 min
+  [239/840] Frozen SNNv2@DR4 net0 seed8011: 0.50 (0.7 min) elapsed 34.6 min, eta 87 min
+  [240/840] Frozen SNNv2@DR3 net1 seed8011: 0.27 (0.5 min) elapsed 34.6 min, eta 87 min
+  [241/840] ThreshAdapt gated SNNv2 net1 seed8011: 0.37 (0.4 min) elapsed 35.0 min, eta 87 min
+  [242/840] ThreshAdapt SNNv2 net1 seed8011: 0.07 (0.6 min) elapsed 35.0 min, eta 87 min
+  [243/840] Frozen SNNv2@ceil net1 seed8011: 0.60 (0.6 min) elapsed 35.2 min, eta 87 min
+  [244/840] Meta SNNv2@DR3 net1 seed8011: 0.47 (1.1 min) elapsed 35.3 min, eta 86 min
+  [245/840] Frozen SNNv2 net2 seed8011: 0.37 (0.4 min) elapsed 35.4 min, eta 86 min
+  [246/840] Frozen SNNv2@DR4 net1 seed8011: 0.37 (0.5 min) elapsed 35.5 min, eta 86 min
+  [247/840] Frozen SNNv2@DR3 net2 seed8011: 0.50 (0.6 min) elapsed 35.9 min, eta 86 min
+  [248/840] Meta SNNv2@DR3 net2 seed8011: 0.53 (0.7 min) elapsed 36.0 min, eta 86 min
+  [249/840] ThreshAdapt gated SNNv2 net2 seed8011: 0.47 (0.6 min) elapsed 36.1 min, eta 86 min
+  [250/840] ThreshAdapt SNNv2 net2 seed8011: 0.27 (0.7 min) elapsed 36.1 min, eta 85 min
+  [251/840] Frozen SNNv2@ceil net2 seed8011: 0.50 (0.5 min) elapsed 36.4 min, eta 85 min
+  [252/840] Frozen SNNv2@DR4 net2 seed8011: 0.40 (0.5 min) elapsed 36.5 min, eta 85 min
+  [253/840] Frozen SNNv2 net0 seed8012: 0.70 (0.6 min) elapsed 36.6 min, eta 85 min
+  [254/840] Frozen SNNv2@DR3 net0 seed8012: 0.43 (0.6 min) elapsed 36.7 min, eta 85 min
+  [255/840] ThreshAdapt SNNv2 net0 seed8012: 0.30 (0.5 min) elapsed 36.9 min, eta 85 min
+  [256/840] ThreshAdapt gated SNNv2 net0 seed8012: 0.63 (0.5 min) elapsed 37.1 min, eta 85 min
+  [257/840] Meta SNNv2@DR3 net0 seed8012: 0.50 (0.7 min) elapsed 37.1 min, eta 84 min
+  [258/840] Frozen SNNv2@ceil net0 seed8012: 0.83 (0.7 min) elapsed 37.3 min, eta 84 min
+  [259/840] Frozen SNNv2@DR4 net0 seed8012: 0.53 (0.4 min) elapsed 37.4 min, eta 84 min
+  [260/840] Frozen SNNv2 net1 seed8012: 0.43 (0.4 min) elapsed 37.5 min, eta 84 min
+  [261/840] Frozen SNNv2@DR3 net1 seed8012: 0.53 (0.8 min) elapsed 37.9 min, eta 84 min
+  [262/840] Meta SNNv2@DR3 net1 seed8012: 0.50 (0.7 min) elapsed 38.0 min, eta 84 min
+  [263/840] ThreshAdapt SNNv2 net1 seed8012: 0.10 (0.7 min) elapsed 38.1 min, eta 84 min
+  [264/840] ThreshAdapt gated SNNv2 net1 seed8012: 0.50 (0.7 min) elapsed 38.1 min, eta 83 min
+  [265/840] Frozen SNNv2@DR4 net1 seed8012: 0.50 (0.4 min) elapsed 38.5 min, eta 83 min
+  [266/840] Frozen SNNv2@ceil net1 seed8012: 0.77 (0.7 min) elapsed 38.5 min, eta 83 min
+  [267/840] Frozen SNNv2@DR3 net2 seed8012: 0.53 (0.6 min) elapsed 38.8 min, eta 83 min
+  [268/840] Frozen SNNv2 net2 seed8012: 0.67 (0.7 min) elapsed 38.8 min, eta 83 min
+  [269/840] ThreshAdapt SNNv2 net2 seed8012: 0.33 (0.5 min) elapsed 39.0 min, eta 83 min
+  [270/840] Meta SNNv2@DR3 net2 seed8012: 0.60 (0.7 min) elapsed 39.2 min, eta 83 min
+  [271/840] ThreshAdapt gated SNNv2 net2 seed8012: 0.67 (0.5 min) elapsed 39.3 min, eta 82 min
+  [272/840] Frozen SNNv2@ceil net2 seed8012: 0.87 (0.6 min) elapsed 39.4 min, eta 82 min
+  [273/840] Frozen SNNv2@DR4 net2 seed8012: 0.57 (0.7 min) elapsed 39.7 min, eta 82 min
+  [274/840] Frozen SNNv2 net0 seed8013: 0.47 (0.5 min) elapsed 39.7 min, eta 82 min
+  [275/840] Frozen SNNv2@DR3 net0 seed8013: 0.43 (0.6 min) elapsed 39.8 min, eta 82 min
+  [276/840] ThreshAdapt gated SNNv2 net0 seed8013: 0.50 (0.6 min) elapsed 40.4 min, eta 83 min
+  [277/840] Frozen SNNv2@ceil net0 seed8013: 0.60 (0.5 min) elapsed 40.4 min, eta 82 min
+  [278/840] Meta SNNv2@DR3 net0 seed8013: 0.47 (1.0 min) elapsed 40.4 min, eta 82 min
+  [279/840] ThreshAdapt SNNv2 net0 seed8013: 0.23 (0.8 min) elapsed 40.5 min, eta 81 min
+  [280/840] Frozen SNNv2@DR4 net0 seed8013: 0.53 (0.5 min) elapsed 40.9 min, eta 82 min
+  [281/840] Frozen SNNv2 net1 seed8013: 0.53 (0.8 min) elapsed 41.2 min, eta 82 min
+  [282/840] Frozen SNNv2@DR3 net1 seed8013: 0.37 (0.8 min) elapsed 41.3 min, eta 82 min
+  [283/840] Meta SNNv2@DR3 net1 seed8013: 0.33 (0.8 min) elapsed 41.3 min, eta 81 min
+  [284/840] ThreshAdapt SNNv2 net1 seed8013: 0.10 (0.6 min) elapsed 41.5 min, eta 81 min
+  [285/840] Frozen SNNv2@DR4 net1 seed8013: 0.50 (0.4 min) elapsed 41.7 min, eta 81 min
+  [286/840] Frozen SNNv2@ceil net1 seed8013: 0.63 (0.6 min) elapsed 41.9 min, eta 81 min
+  [287/840] Frozen SNNv2 net2 seed8013: 0.63 (0.5 min) elapsed 42.0 min, eta 81 min
+  [288/840] ThreshAdapt gated SNNv2 net1 seed8013: 0.43 (0.9 min) elapsed 42.1 min, eta 81 min
+  [289/840] Frozen SNNv2@DR3 net2 seed8013: 0.57 (0.5 min) elapsed 42.2 min, eta 80 min
+  [290/840] Frozen SNNv2@ceil net2 seed8013: 0.63 (0.4 min) elapsed 42.6 min, eta 81 min
+  [291/840] ThreshAdapt gated SNNv2 net2 seed8013: 0.57 (0.5 min) elapsed 42.6 min, eta 80 min
+  [292/840] ThreshAdapt SNNv2 net2 seed8013: 0.33 (0.7 min) elapsed 42.8 min, eta 80 min
+  [293/840] Meta SNNv2@DR3 net2 seed8013: 0.57 (0.9 min) elapsed 42.8 min, eta 80 min
+  [294/840] Frozen SNNv2@DR4 net2 seed8013: 0.50 (0.4 min) elapsed 43.0 min, eta 80 min
+  [295/840] Frozen SNNv2 net0 seed8014: 0.60 (0.6 min) elapsed 43.2 min, eta 80 min
+  [296/840] ThreshAdapt SNNv2 net0 seed8014: 0.30 (0.4 min) elapsed 43.4 min, eta 80 min
+  [297/840] Frozen SNNv2@DR3 net0 seed8014: 0.50 (0.7 min) elapsed 43.5 min, eta 80 min
+  [298/840] ThreshAdapt gated SNNv2 net0 seed8014: 0.53 (0.5 min) elapsed 43.7 min, eta 80 min
+  [299/840] Frozen SNNv2@ceil net0 seed8014: 0.67 (0.3 min) elapsed 43.8 min, eta 79 min
+  [300/840] Meta SNNv2@DR3 net0 seed8014: 0.53 (1.1 min) elapsed 43.9 min, eta 79 min
+  [301/840] Frozen SNNv2@DR4 net0 seed8014: 0.50 (0.6 min) elapsed 44.1 min, eta 79 min
+  [302/840] Frozen SNNv2@DR3 net1 seed8014: 0.40 (0.5 min) elapsed 44.3 min, eta 79 min
+  [303/840] Frozen SNNv2 net1 seed8014: 0.50 (0.8 min) elapsed 44.5 min, eta 79 min
+  [304/840] Meta SNNv2@DR3 net1 seed8014: 0.37 (0.8 min) elapsed 44.7 min, eta 79 min
+  [305/840] ThreshAdapt SNNv2 net1 seed8014: 0.13 (0.7 min) elapsed 44.8 min, eta 79 min
+  [306/840] Frozen SNNv2@ceil net1 seed8014: 0.70 (0.5 min) elapsed 45.0 min, eta 79 min
+  [307/840] ThreshAdapt gated SNNv2 net1 seed8014: 0.40 (0.8 min) elapsed 45.0 min, eta 78 min
+  [308/840] Frozen SNNv2@DR4 net1 seed8014: 0.63 (0.4 min) elapsed 45.1 min, eta 78 min
+  [309/840] Frozen SNNv2 net2 seed8014: 0.50 (0.6 min) elapsed 45.4 min, eta 78 min
+  [310/840] Frozen SNNv2@DR3 net2 seed8014: 0.47 (0.6 min) elapsed 45.7 min, eta 78 min
+  [311/840] ThreshAdapt gated SNNv2 net2 seed8014: 0.57 (0.4 min) elapsed 45.8 min, eta 78 min
+  [312/840] ThreshAdapt SNNv2 net2 seed8014: 0.33 (0.8 min) elapsed 45.9 min, eta 78 min
+  [313/840] Meta SNNv2@DR3 net2 seed8014: 0.60 (1.0 min) elapsed 46.0 min, eta 77 min
+  [314/840] Frozen SNNv2@ceil net2 seed8014: 0.73 (0.4 min) elapsed 46.1 min, eta 77 min
+  [315/840] Frozen SNNv2 net0 seed8015: 0.43 (0.4 min) elapsed 46.3 min, eta 77 min
+  [316/840] Frozen SNNv2@DR3 net0 seed8015: 0.50 (0.4 min) elapsed 46.4 min, eta 77 min
+  [317/840] Frozen SNNv2@DR4 net2 seed8014: 0.60 (0.7 min) elapsed 46.5 min, eta 77 min
+  [318/840] ThreshAdapt SNNv2 net0 seed8015: 0.30 (0.4 min) elapsed 46.7 min, eta 77 min
+  [319/840] ThreshAdapt gated SNNv2 net0 seed8015: 0.50 (0.4 min) elapsed 46.8 min, eta 76 min
+  [320/840] Frozen SNNv2@ceil net0 seed8015: 0.80 (0.5 min) elapsed 47.0 min, eta 76 min
+  [321/840] Meta SNNv2@DR3 net0 seed8015: 0.43 (1.1 min) elapsed 47.1 min, eta 76 min
+  [322/840] Frozen SNNv2 net1 seed8015: 0.40 (0.4 min) elapsed 47.3 min, eta 76 min
+  [323/840] Frozen SNNv2@DR4 net0 seed8015: 0.47 (0.6 min) elapsed 47.3 min, eta 76 min
+  [324/840] Frozen SNNv2@DR3 net1 seed8015: 0.43 (0.4 min) elapsed 47.5 min, eta 76 min
+  [325/840] ThreshAdapt gated SNNv2 net1 seed8015: 0.37 (0.4 min) elapsed 47.8 min, eta 76 min
+  [326/840] Meta SNNv2@DR3 net1 seed8015: 0.33 (0.6 min) elapsed 47.8 min, eta 75 min
+  [327/840] ThreshAdapt SNNv2 net1 seed8015: 0.13 (0.6 min) elapsed 47.9 min, eta 75 min
+  [328/840] Frozen SNNv2@ceil net1 seed8015: 0.80 (0.6 min) elapsed 48.1 min, eta 75 min
+  [329/840] Frozen SNNv2@DR4 net1 seed8015: 0.43 (0.5 min) elapsed 48.3 min, eta 75 min
+  [330/840] Frozen SNNv2@DR3 net2 seed8015: 0.53 (0.4 min) elapsed 48.3 min, eta 75 min
+  [331/840] Frozen SNNv2 net2 seed8015: 0.50 (0.6 min) elapsed 48.4 min, eta 74 min
+  [332/840] Meta SNNv2@DR3 net2 seed8015: 0.47 (0.7 min) elapsed 48.8 min, eta 75 min
+  [333/840] ThreshAdapt gated SNNv2 net2 seed8015: 0.47 (0.6 min) elapsed 48.9 min, eta 74 min
+  [334/840] ThreshAdapt SNNv2 net2 seed8015: 0.23 (0.7 min) elapsed 49.0 min, eta 74 min
+  [335/840] Frozen SNNv2@ceil net2 seed8015: 0.83 (0.6 min) elapsed 49.0 min, eta 74 min
+  [336/840] Frozen SNNv2@DR4 net2 seed8015: 0.47 (0.3 min) elapsed 49.1 min, eta 74 min
+  [337/840] Frozen SNNv2 net0 seed8016: 0.33 (0.5 min) elapsed 49.4 min, eta 74 min
+  [338/840] Frozen SNNv2@DR3 net0 seed8016: 0.33 (0.6 min) elapsed 49.5 min, eta 74 min
+  [339/840] ThreshAdapt SNNv2 net0 seed8016: 0.30 (0.5 min) elapsed 49.6 min, eta 73 min
+  [340/840] Meta SNNv2@DR3 net0 seed8016: 0.27 (0.8 min) elapsed 49.8 min, eta 73 min
+  [341/840] ThreshAdapt gated SNNv2 net0 seed8016: 0.30 (0.5 min) elapsed 49.9 min, eta 73 min
+  [342/840] Frozen SNNv2@ceil net0 seed8016: 0.80 (0.6 min) elapsed 50.1 min, eta 73 min
+  [343/840] Frozen SNNv2@DR4 net0 seed8016: 0.43 (0.5 min) elapsed 50.1 min, eta 73 min
+  [344/840] Frozen SNNv2 net1 seed8016: 0.37 (0.5 min) elapsed 50.3 min, eta 73 min
+  [345/840] ThreshAdapt SNNv2 net1 seed8016: 0.07 (0.4 min) elapsed 50.5 min, eta 73 min
+  [346/840] Frozen SNNv2@DR3 net1 seed8016: 0.37 (0.7 min) elapsed 50.6 min, eta 72 min
+  [347/840] ThreshAdapt gated SNNv2 net1 seed8016: 0.37 (0.6 min) elapsed 50.9 min, eta 72 min
+  [348/840] Frozen SNNv2@DR4 net1 seed8016: 0.33 (0.5 min) elapsed 51.1 min, eta 72 min
+  [349/840] Frozen SNNv2@ceil net1 seed8016: 0.70 (0.6 min) elapsed 51.1 min, eta 72 min
+  [350/840] Meta SNNv2@DR3 net1 seed8016: 0.30 (1.0 min) elapsed 51.1 min, eta 72 min
+  [351/840] Frozen SNNv2 net2 seed8016: 0.47 (0.4 min) elapsed 51.3 min, eta 72 min
+  [352/840] Frozen SNNv2@DR3 net2 seed8016: 0.47 (0.6 min) elapsed 51.7 min, eta 72 min
+  [353/840] ThreshAdapt SNNv2 net2 seed8016: 0.20 (0.7 min) elapsed 51.8 min, eta 72 min
+  [354/840] ThreshAdapt gated SNNv2 net2 seed8016: 0.47 (0.7 min) elapsed 52.0 min, eta 71 min
+  [355/840] Meta SNNv2@DR3 net2 seed8016: 0.37 (0.9 min) elapsed 52.0 min, eta 71 min
+  [356/840] Frozen SNNv2@DR4 net2 seed8016: 0.33 (0.4 min) elapsed 52.2 min, eta 71 min
+  [357/840] Frozen SNNv2@ceil net2 seed8016: 0.80 (0.6 min) elapsed 52.3 min, eta 71 min
+  [358/840] Frozen SNNv2 net0 seed8017: 0.57 (0.5 min) elapsed 52.5 min, eta 71 min
+  [359/840] Frozen SNNv2@DR3 net0 seed8017: 0.63 (0.7 min) elapsed 52.7 min, eta 71 min
+  [360/840] ThreshAdapt gated SNNv2 net0 seed8017: 0.70 (0.4 min) elapsed 52.9 min, eta 71 min
+  [361/840] ThreshAdapt SNNv2 net0 seed8017: 0.43 (0.7 min) elapsed 53.0 min, eta 70 min
+  [362/840] Meta SNNv2@DR3 net0 seed8017: 0.57 (0.8 min) elapsed 53.0 min, eta 70 min
+  [363/840] Frozen SNNv2@DR4 net0 seed8017: 0.47 (0.4 min) elapsed 53.3 min, eta 70 min
+  [364/840] Frozen SNNv2@ceil net0 seed8017: 0.77 (0.6 min) elapsed 53.3 min, eta 70 min
+  [365/840] Frozen SNNv2@DR3 net1 seed8017: 0.47 (0.4 min) elapsed 53.4 min, eta 70 min
+  [366/840] Frozen SNNv2 net1 seed8017: 0.60 (0.7 min) elapsed 53.7 min, eta 70 min
+  [367/840] ThreshAdapt SNNv2 net1 seed8017: 0.10 (0.5 min) elapsed 53.8 min, eta 69 min
+  [368/840] ThreshAdapt gated SNNv2 net1 seed8017: 0.50 (0.5 min) elapsed 54.0 min, eta 69 min
+  [369/840] Meta SNNv2@DR3 net1 seed8017: 0.50 (0.7 min) elapsed 54.0 min, eta 69 min
+  [370/840] Frozen SNNv2@DR4 net1 seed8017: 0.63 (0.5 min) elapsed 54.3 min, eta 69 min
+  [371/840] Frozen SNNv2@ceil net1 seed8017: 0.70 (0.6 min) elapsed 54.3 min, eta 69 min
+  [372/840] Frozen SNNv2@DR3 net2 seed8017: 0.67 (0.6 min) elapsed 54.6 min, eta 69 min
+  [373/840] Frozen SNNv2 net2 seed8017: 0.63 (0.6 min) elapsed 54.6 min, eta 68 min
+  [374/840] Meta SNNv2@DR3 net2 seed8017: 0.60 (0.6 min) elapsed 54.9 min, eta 68 min
+  [375/840] Frozen SNNv2@ceil net2 seed8017: 0.73 (0.4 min) elapsed 55.0 min, eta 68 min
+  [376/840] ThreshAdapt SNNv2 net2 seed8017: 0.27 (0.8 min) elapsed 55.1 min, eta 68 min
+  [377/840] ThreshAdapt gated SNNv2 net2 seed8017: 0.60 (0.7 min) elapsed 55.2 min, eta 68 min
+  [378/840] Frozen SNNv2@DR4 net2 seed8017: 0.57 (0.6 min) elapsed 55.5 min, eta 68 min
+  [379/840] Frozen SNNv2@DR3 net0 seed8018: 0.50 (0.5 min) elapsed 55.6 min, eta 68 min
+  [380/840] Frozen SNNv2 net0 seed8018: 0.57 (0.6 min) elapsed 55.6 min, eta 67 min
+  [381/840] Meta SNNv2@DR3 net0 seed8018: 0.43 (0.7 min) elapsed 56.0 min, eta 67 min
+  [382/840] ThreshAdapt gated SNNv2 net0 seed8018: 0.70 (0.5 min) elapsed 56.0 min, eta 67 min
+  [383/840] Frozen SNNv2@ceil net0 seed8018: 0.80 (0.6 min) elapsed 56.2 min, eta 67 min
+  [384/840] ThreshAdapt SNNv2 net0 seed8018: 0.37 (0.8 min) elapsed 56.3 min, eta 67 min
+  [385/840] Frozen SNNv2@DR4 net0 seed8018: 0.53 (0.4 min) elapsed 56.4 min, eta 67 min
+  [386/840] Frozen SNNv2 net1 seed8018: 0.53 (0.6 min) elapsed 56.6 min, eta 67 min
+  [387/840] Frozen SNNv2@DR3 net1 seed8018: 0.30 (0.6 min) elapsed 56.8 min, eta 66 min
+  [388/840] ThreshAdapt SNNv2 net1 seed8018: 0.10 (0.6 min) elapsed 57.0 min, eta 66 min
+  [389/840] Meta SNNv2@DR3 net1 seed8018: 0.30 (0.8 min) elapsed 57.1 min, eta 66 min
+  [390/840] Frozen SNNv2@ceil net1 seed8018: 0.83 (0.4 min) elapsed 57.2 min, eta 66 min
+  [391/840] ThreshAdapt gated SNNv2 net1 seed8018: 0.50 (0.7 min) elapsed 57.3 min, eta 66 min
+  [392/840] Frozen SNNv2@DR4 net1 seed8018: 0.57 (0.4 min) elapsed 57.4 min, eta 66 min
+  [393/840] Frozen SNNv2@DR3 net2 seed8018: 0.47 (0.5 min) elapsed 57.8 min, eta 66 min
+  [394/840] Frozen SNNv2 net2 seed8018: 0.70 (0.7 min) elapsed 57.8 min, eta 65 min
+  [395/840] ThreshAdapt SNNv2 net2 seed8018: 0.33 (0.6 min) elapsed 58.0 min, eta 65 min
+  [396/840] Meta SNNv2@DR3 net2 seed8018: 0.67 (0.8 min) elapsed 58.1 min, eta 65 min
+  [397/840] Frozen SNNv2@ceil net2 seed8018: 0.73 (0.5 min) elapsed 58.3 min, eta 65 min
+  [398/840] ThreshAdapt gated SNNv2 net2 seed8018: 0.73 (0.6 min) elapsed 58.4 min, eta 65 min
+  [399/840] Frozen SNNv2 net0 seed8019: 0.47 (0.4 min) elapsed 58.5 min, eta 65 min
+  [400/840] Frozen SNNv2@DR3 net0 seed8019: 0.33 (0.5 min) elapsed 58.8 min, eta 65 min
+  [401/840] Frozen SNNv2@DR4 net2 seed8018: 0.57 (0.7 min) elapsed 58.8 min, eta 64 min
+  [402/840] ThreshAdapt SNNv2 net0 seed8019: 0.30 (0.5 min) elapsed 59.0 min, eta 64 min
+  [403/840] Meta SNNv2@DR3 net0 seed8019: 0.37 (0.7 min) elapsed 59.1 min, eta 64 min
+  [404/840] Frozen SNNv2@ceil net0 seed8019: 0.60 (0.6 min) elapsed 59.3 min, eta 64 min
+  [405/840] Frozen SNNv2@DR4 net0 seed8019: 0.40 (0.4 min) elapsed 59.4 min, eta 64 min
+  [406/840] ThreshAdapt gated SNNv2 net0 seed8019: 0.47 (0.6 min) elapsed 59.4 min, eta 63 min
+  [407/840] Frozen SNNv2 net1 seed8019: 0.40 (0.4 min) elapsed 59.4 min, eta 63 min
+  [408/840] Frozen SNNv2@DR3 net1 seed8019: 0.27 (0.7 min) elapsed 60.0 min, eta 64 min
+  [409/840] ThreshAdapt SNNv2 net1 seed8019: 0.03 (0.7 min) elapsed 60.1 min, eta 63 min
+  [410/840] ThreshAdapt gated SNNv2 net1 seed8019: 0.30 (0.9 min) elapsed 60.3 min, eta 63 min
+  [411/840] Meta SNNv2@DR3 net1 seed8019: 0.27 (1.1 min) elapsed 60.5 min, eta 63 min
+  [412/840] Frozen SNNv2@DR4 net1 seed8019: 0.53 (0.4 min) elapsed 60.6 min, eta 63 min
+  [413/840] Frozen SNNv2@ceil net1 seed8019: 0.67 (0.6 min) elapsed 60.6 min, eta 63 min
+  [414/840] Frozen SNNv2@DR3 net2 seed8019: 0.47 (0.3 min) elapsed 60.8 min, eta 63 min
+  [415/840] Frozen SNNv2 net2 seed8019: 0.53 (0.6 min) elapsed 60.9 min, eta 62 min
+  [416/840] Meta SNNv2@DR3 net2 seed8019: 0.43 (0.6 min) elapsed 61.2 min, eta 62 min
+  [417/840] ThreshAdapt gated SNNv2 net2 seed8019: 0.53 (0.4 min) elapsed 61.2 min, eta 62 min
+  [418/840] Frozen SNNv2@ceil net2 seed8019: 0.73 (0.4 min) elapsed 61.2 min, eta 62 min
+  [419/840] ThreshAdapt SNNv2 net2 seed8019: 0.23 (0.8 min) elapsed 61.4 min, eta 62 min
+  [420/840] Frozen SNNv2@DR4 net2 seed8019: 0.47 (0.3 min) elapsed 61.5 min, eta 61 min
+  [421/840] Frozen SNNv2 net0 seed8020: 0.40 (0.5 min) elapsed 61.7 min, eta 61 min
+  [422/840] Frozen SNNv2@DR3 net0 seed8020: 0.33 (0.7 min) elapsed 62.0 min, eta 61 min
+  [423/840] Meta SNNv2@DR3 net0 seed8020: 0.37 (0.7 min) elapsed 62.1 min, eta 61 min
+  [424/840] ThreshAdapt SNNv2 net0 seed8020: 0.20 (0.8 min) elapsed 62.2 min, eta 61 min
+  [425/840] ThreshAdapt gated SNNv2 net0 seed8020: 0.37 (0.6 min) elapsed 62.3 min, eta 61 min
+  [426/840] Frozen SNNv2@ceil net0 seed8020: 0.70 (0.4 min) elapsed 62.4 min, eta 61 min
+  [427/840] Frozen SNNv2@DR4 net0 seed8020: 0.30 (0.4 min) elapsed 62.5 min, eta 60 min
+  [428/840] Frozen SNNv2 net1 seed8020: 0.40 (0.8 min) elapsed 63.0 min, eta 61 min
+  [429/840] Frozen SNNv2@DR3 net1 seed8020: 0.33 (0.7 min) elapsed 63.0 min, eta 60 min
+  [430/840] ThreshAdapt SNNv2 net1 seed8020: 0.07 (0.7 min) elapsed 63.2 min, eta 60 min
+  [431/840] Meta SNNv2@DR3 net1 seed8020: 0.43 (1.2 min) elapsed 63.5 min, eta 60 min
+  [432/840] Frozen SNNv2@ceil net1 seed8020: 0.67 (0.6 min) elapsed 63.6 min, eta 60 min
+  [433/840] ThreshAdapt gated SNNv2 net1 seed8020: 0.43 (0.7 min) elapsed 63.7 min, eta 60 min
+  [434/840] Frozen SNNv2@DR4 net1 seed8020: 0.47 (0.7 min) elapsed 63.8 min, eta 60 min
+  [435/840] Frozen SNNv2 net2 seed8020: 0.43 (0.6 min) elapsed 64.1 min, eta 60 min
+  [436/840] Frozen SNNv2@DR3 net2 seed8020: 0.27 (0.5 min) elapsed 64.1 min, eta 59 min
+  [437/840] Meta SNNv2@DR3 net2 seed8020: 0.43 (0.8 min) elapsed 64.5 min, eta 59 min
+  [438/840] ThreshAdapt gated SNNv2 net2 seed8020: 0.37 (0.4 min) elapsed 64.5 min, eta 59 min
+  [439/840] ThreshAdapt SNNv2 net2 seed8020: 0.27 (0.7 min) elapsed 64.6 min, eta 59 min
+  [440/840] Frozen SNNv2@ceil net2 seed8020: 0.73 (0.6 min) elapsed 64.7 min, eta 59 min
+  [441/840] Frozen SNNv2@DR4 net2 seed8020: 0.27 (0.4 min) elapsed 64.9 min, eta 59 min
+  [442/840] Frozen SNNv2 net0 seed8021: 0.40 (0.7 min) elapsed 65.2 min, eta 59 min
+  [443/840] Frozen SNNv2@DR3 net0 seed8021: 0.33 (0.9 min) elapsed 65.4 min, eta 59 min
+  [444/840] Meta SNNv2@DR3 net0 seed8021: 0.40 (0.8 min) elapsed 65.6 min, eta 58 min
+  [445/840] ThreshAdapt SNNv2 net0 seed8021: 0.23 (0.8 min) elapsed 65.7 min, eta 58 min
+  [446/840] Frozen SNNv2@ceil net0 seed8021: 0.73 (0.4 min) elapsed 65.8 min, eta 58 min
+  [447/840] ThreshAdapt gated SNNv2 net0 seed8021: 0.40 (0.7 min) elapsed 65.9 min, eta 58 min
+  [448/840] Frozen SNNv2@DR4 net0 seed8021: 0.30 (0.4 min) elapsed 65.9 min, eta 58 min
+  [449/840] Frozen SNNv2@DR3 net1 seed8021: 0.27 (0.5 min) elapsed 66.3 min, eta 58 min
+  [450/840] Frozen SNNv2 net1 seed8021: 0.37 (0.9 min) elapsed 66.6 min, eta 58 min
+  [451/840] ThreshAdapt SNNv2 net1 seed8021: 0.00 (0.8 min) elapsed 66.7 min, eta 58 min
+  [452/840] Meta SNNv2@DR3 net1 seed8021: 0.40 (1.0 min) elapsed 66.8 min, eta 57 min
+  [453/840] ThreshAdapt gated SNNv2 net1 seed8021: 0.37 (0.5 min) elapsed 66.8 min, eta 57 min
+  [454/840] Frozen SNNv2@ceil net1 seed8021: 0.67 (0.6 min) elapsed 67.3 min, eta 57 min
+  [455/840] Frozen SNNv2@DR4 net1 seed8021: 0.27 (0.6 min) elapsed 67.4 min, eta 57 min
+  [456/840] Frozen SNNv2@DR3 net2 seed8021: 0.43 (0.7 min) elapsed 67.5 min, eta 57 min
+  [457/840] Frozen SNNv2 net2 seed8021: 0.40 (0.7 min) elapsed 67.5 min, eta 57 min
+  [458/840] ThreshAdapt SNNv2 net2 seed8021: 0.13 (0.6 min) elapsed 68.0 min, eta 57 min
+  [459/840] Frozen SNNv2@ceil net2 seed8021: 0.70 (0.5 min) elapsed 68.1 min, eta 57 min
+  [460/840] Meta SNNv2@DR3 net2 seed8021: 0.50 (0.9 min) elapsed 68.2 min, eta 56 min
+  [461/840] ThreshAdapt gated SNNv2 net2 seed8021: 0.43 (0.8 min) elapsed 68.3 min, eta 56 min
+  [462/840] Frozen SNNv2@DR3 net0 seed8022: 0.43 (0.5 min) elapsed 68.7 min, eta 56 min
+  [463/840] Frozen SNNv2@DR4 net2 seed8021: 0.27 (0.7 min) elapsed 68.7 min, eta 56 min
+  [464/840] Frozen SNNv2 net0 seed8022: 0.47 (0.6 min) elapsed 68.7 min, eta 56 min
+  [465/840] ThreshAdapt SNNv2 net0 seed8022: 0.23 (0.4 min) elapsed 69.1 min, eta 56 min
+  [466/840] Meta SNNv2@DR3 net0 seed8022: 0.50 (0.9 min) elapsed 69.2 min, eta 56 min
+  [467/840] Frozen SNNv2@ceil net0 seed8022: 0.63 (0.6 min) elapsed 69.3 min, eta 55 min
+  [468/840] ThreshAdapt gated SNNv2 net0 seed8022: 0.53 (0.6 min) elapsed 69.3 min, eta 55 min
+  [469/840] Frozen SNNv2@DR4 net0 seed8022: 0.47 (0.4 min) elapsed 69.5 min, eta 55 min
+  [470/840] Frozen SNNv2 net1 seed8022: 0.43 (0.4 min) elapsed 69.6 min, eta 55 min
+  [471/840] Frozen SNNv2@DR3 net1 seed8022: 0.23 (0.5 min) elapsed 69.8 min, eta 55 min
+  [472/840] Meta SNNv2@DR3 net1 seed8022: 0.30 (0.7 min) elapsed 70.0 min, eta 55 min
+  [473/840] ThreshAdapt SNNv2 net1 seed8022: 0.07 (0.6 min) elapsed 70.1 min, eta 54 min
+  [474/840] Frozen SNNv2@ceil net1 seed8022: 0.67 (0.5 min) elapsed 70.2 min, eta 54 min
+  [475/840] ThreshAdapt gated SNNv2 net1 seed8022: 0.43 (0.9 min) elapsed 70.5 min, eta 54 min
+  [476/840] Frozen SNNv2@DR4 net1 seed8022: 0.60 (0.4 min) elapsed 70.5 min, eta 54 min
+  [477/840] Frozen SNNv2 net2 seed8022: 0.53 (0.4 min) elapsed 70.5 min, eta 54 min
+  [478/840] Frozen SNNv2@DR3 net2 seed8022: 0.50 (0.5 min) elapsed 70.7 min, eta 54 min
+  [479/840] ThreshAdapt SNNv2 net2 seed8022: 0.27 (0.4 min) elapsed 70.9 min, eta 53 min
+  [480/840] ThreshAdapt gated SNNv2 net2 seed8022: 0.50 (0.5 min) elapsed 71.0 min, eta 53 min
+  [481/840] Frozen SNNv2@ceil net2 seed8022: 0.60 (0.4 min) elapsed 71.1 min, eta 53 min
+  [482/840] Frozen SNNv2@DR4 net2 seed8022: 0.47 (0.4 min) elapsed 71.3 min, eta 53 min
+  [483/840] Frozen SNNv2 net0 seed8023: 0.47 (0.4 min) elapsed 71.4 min, eta 53 min
+  [484/840] Frozen SNNv2@DR3 net0 seed8023: 0.30 (0.3 min) elapsed 71.4 min, eta 53 min
+  [485/840] Meta SNNv2@DR3 net2 seed8022: 0.57 (1.1 min) elapsed 71.6 min, eta 52 min
+  [486/840] ThreshAdapt SNNv2 net0 seed8023: 0.27 (0.4 min) elapsed 71.8 min, eta 52 min
+  [487/840] ThreshAdapt gated SNNv2 net0 seed8023: 0.50 (0.5 min) elapsed 72.0 min, eta 52 min
+  [488/840] Frozen SNNv2@ceil net0 seed8023: 0.70 (0.5 min) elapsed 72.1 min, eta 52 min
+  [489/840] Meta SNNv2@DR3 net0 seed8023: 0.47 (0.8 min) elapsed 72.1 min, eta 52 min
+  [490/840] Frozen SNNv2@DR4 net0 seed8023: 0.43 (0.4 min) elapsed 72.2 min, eta 52 min
+  [491/840] Frozen SNNv2@DR3 net1 seed8023: 0.37 (0.6 min) elapsed 72.6 min, eta 52 min
+  [492/840] Frozen SNNv2 net1 seed8023: 0.37 (0.7 min) elapsed 72.7 min, eta 51 min
+  [493/840] ThreshAdapt SNNv2 net1 seed8023: 0.13 (0.5 min) elapsed 72.7 min, eta 51 min
+  [494/840] Frozen SNNv2@ceil net1 seed8023: 0.67 (0.5 min) elapsed 73.1 min, eta 51 min
+  [495/840] Frozen SNNv2@DR4 net1 seed8023: 0.37 (0.4 min) elapsed 73.1 min, eta 51 min
+  [496/840] Meta SNNv2@DR3 net1 seed8023: 0.50 (1.1 min) elapsed 73.2 min, eta 51 min
+  [497/840] ThreshAdapt gated SNNv2 net1 seed8023: 0.40 (0.6 min) elapsed 73.2 min, eta 51 min
+  [498/840] Frozen SNNv2 net2 seed8023: 0.33 (0.3 min) elapsed 73.5 min, eta 50 min
+  [499/840] Frozen SNNv2@DR3 net2 seed8023: 0.37 (0.5 min) elapsed 73.6 min, eta 50 min
+  [500/840] ThreshAdapt SNNv2 net2 seed8023: 0.37 (0.6 min) elapsed 73.8 min, eta 50 min
+  [501/840] Frozen SNNv2@ceil net2 seed8023: 0.70 (0.5 min) elapsed 74.1 min, eta 50 min
+  [502/840] Meta SNNv2@DR3 net2 seed8023: 0.33 (0.9 min) elapsed 74.1 min, eta 50 min
+  [503/840] ThreshAdapt gated SNNv2 net2 seed8023: 0.40 (0.7 min) elapsed 74.1 min, eta 50 min
+  [504/840] Frozen SNNv2@DR4 net2 seed8023: 0.33 (0.5 min) elapsed 74.2 min, eta 49 min
+  [505/840] Frozen SNNv2 net0 seed8024: 0.43 (0.4 min) elapsed 74.4 min, eta 49 min
+  [506/840] Frozen SNNv2@DR3 net0 seed8024: 0.27 (0.7 min) elapsed 74.8 min, eta 49 min
+  [507/840] ThreshAdapt gated SNNv2 net0 seed8024: 0.47 (0.5 min) elapsed 74.9 min, eta 49 min
+  [508/840] ThreshAdapt SNNv2 net0 seed8024: 0.13 (0.8 min) elapsed 75.0 min, eta 49 min
+  [509/840] Frozen SNNv2@ceil net0 seed8024: 0.70 (0.4 min) elapsed 75.2 min, eta 49 min
+  [510/840] Frozen SNNv2 net1 seed8024: 0.33 (0.4 min) elapsed 75.5 min, eta 49 min
+  [511/840] Frozen SNNv2@DR4 net0 seed8024: 0.50 (0.6 min) elapsed 75.5 min, eta 49 min
+  [512/840] Meta SNNv2@DR3 net0 seed8024: 0.47 (1.4 min) elapsed 75.6 min, eta 48 min
+  [513/840] Frozen SNNv2@DR3 net1 seed8024: 0.33 (0.9 min) elapsed 76.1 min, eta 49 min
+  [514/840] ThreshAdapt gated SNNv2 net1 seed8024: 0.43 (0.5 min) elapsed 76.1 min, eta 48 min
+  [515/840] Meta SNNv2@DR3 net1 seed8024: 0.30 (0.8 min) elapsed 76.2 min, eta 48 min
+  [516/840] ThreshAdapt SNNv2 net1 seed8024: 0.13 (0.8 min) elapsed 76.3 min, eta 48 min
+  [517/840] Frozen SNNv2@ceil net1 seed8024: 0.77 (0.4 min) elapsed 76.5 min, eta 48 min
+  [518/840] Frozen SNNv2@DR4 net1 seed8024: 0.40 (0.5 min) elapsed 76.6 min, eta 48 min
+  [519/840] Frozen SNNv2@DR3 net2 seed8024: 0.40 (0.7 min) elapsed 77.0 min, eta 48 min
+  [520/840] Frozen SNNv2 net2 seed8024: 0.57 (0.8 min) elapsed 77.0 min, eta 47 min
+  [521/840] ThreshAdapt SNNv2 net2 seed8024: 0.20 (0.5 min) elapsed 77.1 min, eta 47 min
+  [522/840] Meta SNNv2@DR3 net2 seed8024: 0.47 (0.8 min) elapsed 77.3 min, eta 47 min
+  [523/840] Frozen SNNv2@ceil net2 seed8024: 0.73 (0.4 min) elapsed 77.4 min, eta 47 min
+  [524/840] Frozen SNNv2@DR4 net2 seed8024: 0.47 (0.3 min) elapsed 77.5 min, eta 47 min
+  [525/840] ThreshAdapt gated SNNv2 net2 seed8024: 0.43 (0.7 min) elapsed 77.7 min, eta 47 min
+  [526/840] Frozen SNNv2 net0 seed8025: 0.50 (0.5 min) elapsed 77.8 min, eta 46 min
+  [527/840] Frozen SNNv2@DR3 net0 seed8025: 0.50 (0.5 min) elapsed 78.0 min, eta 46 min
+  [528/840] Meta SNNv2@DR3 net0 seed8025: 0.60 (0.7 min) elapsed 78.2 min, eta 46 min
+  [529/840] ThreshAdapt gated SNNv2 net0 seed8025: 0.53 (0.5 min) elapsed 78.3 min, eta 46 min
+  [530/840] ThreshAdapt SNNv2 net0 seed8025: 0.30 (0.8 min) elapsed 78.5 min, eta 46 min
+  [531/840] Frozen SNNv2@DR4 net0 seed8025: 0.53 (0.4 min) elapsed 78.6 min, eta 46 min
+  [532/840] Frozen SNNv2@ceil net0 seed8025: 0.83 (0.6 min) elapsed 78.6 min, eta 46 min
+  [533/840] Frozen SNNv2@DR3 net1 seed8025: 0.43 (0.4 min) elapsed 78.9 min, eta 45 min
+  [534/840] Frozen SNNv2 net1 seed8025: 0.43 (0.7 min) elapsed 78.9 min, eta 45 min
+  [535/840] ThreshAdapt SNNv2 net1 seed8025: 0.03 (0.5 min) elapsed 79.1 min, eta 45 min
+  [536/840] ThreshAdapt gated SNNv2 net1 seed8025: 0.57 (0.5 min) elapsed 79.4 min, eta 45 min
+  [537/840] Frozen SNNv2@DR4 net1 seed8025: 0.63 (0.4 min) elapsed 79.5 min, eta 45 min
+  [538/840] Frozen SNNv2@ceil net1 seed8025: 0.80 (0.6 min) elapsed 79.6 min, eta 45 min
+  [539/840] Meta SNNv2@DR3 net1 seed8025: 0.50 (1.0 min) elapsed 79.6 min, eta 44 min
+  [540/840] Frozen SNNv2 net2 seed8025: 0.60 (0.4 min) elapsed 79.9 min, eta 44 min
+  [541/840] ThreshAdapt SNNv2 net2 seed8025: 0.23 (0.4 min) elapsed 80.1 min, eta 44 min
+  [542/840] Frozen SNNv2@DR3 net2 seed8025: 0.53 (0.7 min) elapsed 80.2 min, eta 44 min
+  [543/840] Meta SNNv2@DR3 net2 seed8025: 0.53 (0.7 min) elapsed 80.2 min, eta 44 min
+  [544/840] Frozen SNNv2@ceil net2 seed8025: 0.80 (0.4 min) elapsed 80.4 min, eta 44 min
+  [545/840] ThreshAdapt gated SNNv2 net2 seed8025: 0.57 (0.7 min) elapsed 80.5 min, eta 44 min
+  [546/840] Frozen SNNv2@DR4 net2 seed8025: 0.53 (0.4 min) elapsed 80.5 min, eta 43 min
+  [547/840] Frozen SNNv2 net0 seed8026: 0.33 (0.5 min) elapsed 80.8 min, eta 43 min
+  [548/840] Frozen SNNv2@DR3 net0 seed8026: 0.40 (0.4 min) elapsed 80.8 min, eta 43 min
+  [549/840] Meta SNNv2@DR3 net0 seed8026: 0.30 (0.5 min) elapsed 81.0 min, eta 43 min
+  [550/840] ThreshAdapt SNNv2 net0 seed8026: 0.27 (0.7 min) elapsed 81.2 min, eta 43 min
+  [551/840] Frozen SNNv2@ceil net0 seed8026: 0.60 (0.4 min) elapsed 81.2 min, eta 43 min
+  [552/840] ThreshAdapt gated SNNv2 net0 seed8026: 0.43 (0.5 min) elapsed 81.2 min, eta 42 min
+  [553/840] Frozen SNNv2@DR4 net0 seed8026: 0.40 (0.4 min) elapsed 81.4 min, eta 42 min
+  [554/840] Frozen SNNv2@DR3 net1 seed8026: 0.23 (0.3 min) elapsed 81.6 min, eta 42 min
+  [555/840] Frozen SNNv2 net1 seed8026: 0.37 (0.4 min) elapsed 81.6 min, eta 42 min
+  [556/840] ThreshAdapt SNNv2 net1 seed8026: 0.03 (0.4 min) elapsed 81.8 min, eta 42 min
+  [557/840] Frozen SNNv2@ceil net1 seed8026: 0.60 (0.3 min) elapsed 81.9 min, eta 42 min
+  [558/840] ThreshAdapt gated SNNv2 net1 seed8026: 0.40 (0.4 min) elapsed 82.0 min, eta 41 min
+  [559/840] Meta SNNv2@DR3 net1 seed8026: 0.30 (0.9 min) elapsed 82.1 min, eta 41 min
+  [560/840] Frozen SNNv2 net2 seed8026: 0.40 (0.3 min) elapsed 82.2 min, eta 41 min
+  [561/840] Frozen SNNv2@DR3 net2 seed8026: 0.43 (0.3 min) elapsed 82.4 min, eta 41 min
+  [562/840] Frozen SNNv2@DR4 net1 seed8026: 0.53 (0.6 min) elapsed 82.4 min, eta 41 min
+  [563/840] ThreshAdapt gated SNNv2 net2 seed8026: 0.40 (0.4 min) elapsed 82.7 min, eta 41 min
+  [564/840] Frozen SNNv2@ceil net2 seed8026: 0.53 (0.4 min) elapsed 82.7 min, eta 40 min
+  [565/840] ThreshAdapt SNNv2 net2 seed8026: 0.23 (0.5 min) elapsed 82.8 min, eta 40 min
+  [566/840] Meta SNNv2@DR3 net2 seed8026: 0.40 (0.8 min) elapsed 82.9 min, eta 40 min
+  [567/840] Frozen SNNv2@DR4 net2 seed8026: 0.40 (0.3 min) elapsed 83.0 min, eta 40 min
+  [568/840] Frozen SNNv2@DR3 net0 seed8027: 0.43 (0.4 min) elapsed 83.1 min, eta 40 min
+  [569/840] Frozen SNNv2 net0 seed8027: 0.50 (0.6 min) elapsed 83.3 min, eta 40 min
+  [570/840] ThreshAdapt SNNv2 net0 seed8027: 0.30 (0.6 min) elapsed 83.6 min, eta 40 min
+  [571/840] Frozen SNNv2@ceil net0 seed8027: 0.57 (0.4 min) elapsed 83.7 min, eta 39 min
+  [572/840] Meta SNNv2@DR3 net0 seed8027: 0.37 (0.8 min) elapsed 83.8 min, eta 39 min
+  [573/840] ThreshAdapt gated SNNv2 net0 seed8027: 0.53 (0.7 min) elapsed 83.9 min, eta 39 min
+  [574/840] Frozen SNNv2 net1 seed8027: 0.40 (0.4 min) elapsed 84.1 min, eta 39 min
+  [575/840] Frozen SNNv2@DR4 net0 seed8027: 0.40 (0.7 min) elapsed 84.2 min, eta 39 min
+  [576/840] Frozen SNNv2@DR3 net1 seed8027: 0.27 (0.5 min) elapsed 84.3 min, eta 39 min
+  [577/840] ThreshAdapt SNNv2 net1 seed8027: 0.07 (0.5 min) elapsed 84.6 min, eta 39 min
+  [578/840] Frozen SNNv2@ceil net1 seed8027: 0.57 (0.4 min) elapsed 84.7 min, eta 38 min
+  [579/840] Meta SNNv2@DR3 net1 seed8027: 0.27 (0.9 min) elapsed 84.8 min, eta 38 min
+  [580/840] ThreshAdapt gated SNNv2 net1 seed8027: 0.37 (0.7 min) elapsed 84.9 min, eta 38 min
+  [581/840] Frozen SNNv2@DR4 net1 seed8027: 0.50 (0.6 min) elapsed 85.2 min, eta 38 min
+  [582/840] Frozen SNNv2 net2 seed8027: 0.40 (0.6 min) elapsed 85.2 min, eta 38 min
+  [583/840] Frozen SNNv2@DR3 net2 seed8027: 0.43 (0.6 min) elapsed 85.4 min, eta 38 min
+  [584/840] Meta SNNv2@DR3 net2 seed8027: 0.57 (0.7 min) elapsed 85.7 min, eta 38 min
+  [585/840] ThreshAdapt SNNv2 net2 seed8027: 0.27 (0.5 min) elapsed 85.7 min, eta 37 min
+  [586/840] Frozen SNNv2@ceil net2 seed8027: 0.47 (0.5 min) elapsed 85.9 min, eta 37 min
+  [587/840] ThreshAdapt gated SNNv2 net2 seed8027: 0.50 (0.7 min) elapsed 85.9 min, eta 37 min
+  [588/840] Frozen SNNv2@DR4 net2 seed8027: 0.53 (0.4 min) elapsed 86.0 min, eta 37 min
+  [589/840] Frozen SNNv2 net0 seed8028: 0.40 (0.3 min) elapsed 86.1 min, eta 37 min
+  [590/840] Frozen SNNv2@DR3 net0 seed8028: 0.30 (0.5 min) elapsed 86.4 min, eta 37 min
+  [591/840] ThreshAdapt SNNv2 net0 seed8028: 0.20 (0.4 min) elapsed 86.4 min, eta 36 min
+  [592/840] ThreshAdapt gated SNNv2 net0 seed8028: 0.37 (0.4 min) elapsed 86.5 min, eta 36 min
+  [593/840] Meta SNNv2@DR3 net0 seed8028: 0.27 (0.6 min) elapsed 86.5 min, eta 36 min
+  [594/840] Frozen SNNv2@ceil net0 seed8028: 0.53 (0.3 min) elapsed 86.7 min, eta 36 min
+  [595/840] Frozen SNNv2@DR4 net0 seed8028: 0.20 (0.3 min) elapsed 86.7 min, eta 36 min
+  [596/840] Frozen SNNv2 net1 seed8028: 0.20 (0.6 min) elapsed 87.1 min, eta 36 min
+  [597/840] Frozen SNNv2@DR3 net1 seed8028: 0.27 (0.6 min) elapsed 87.1 min, eta 35 min
+  [598/840] ThreshAdapt SNNv2 net1 seed8028: 0.07 (0.5 min) elapsed 87.3 min, eta 35 min
+  [599/840] Meta SNNv2@DR3 net1 seed8028: 0.27 (0.7 min) elapsed 87.4 min, eta 35 min
+  [600/840] ThreshAdapt gated SNNv2 net1 seed8028: 0.23 (0.4 min) elapsed 87.5 min, eta 35 min
+  [601/840] Frozen SNNv2@ceil net1 seed8028: 0.57 (0.4 min) elapsed 87.5 min, eta 35 min
+  [602/840] Frozen SNNv2@DR4 net1 seed8028: 0.47 (0.4 min) elapsed 87.6 min, eta 35 min
+  [603/840] Frozen SNNv2 net2 seed8028: 0.33 (0.4 min) elapsed 87.8 min, eta 35 min
+  [604/840] Frozen SNNv2@DR3 net2 seed8028: 0.33 (0.3 min) elapsed 87.8 min, eta 34 min
+  [605/840] Frozen SNNv2@ceil net2 seed8028: 0.67 (0.3 min) elapsed 88.1 min, eta 34 min
+  [606/840] ThreshAdapt SNNv2 net2 seed8028: 0.17 (0.5 min) elapsed 88.2 min, eta 34 min
+  [607/840] ThreshAdapt gated SNNv2 net2 seed8028: 0.37 (0.4 min) elapsed 88.2 min, eta 34 min
+  [608/840] Meta SNNv2@DR3 net2 seed8028: 0.33 (0.7 min) elapsed 88.2 min, eta 34 min
+  [609/840] Frozen SNNv2@DR4 net2 seed8028: 0.33 (0.3 min) elapsed 88.5 min, eta 34 min
+  [610/840] Frozen SNNv2 net0 seed8029: 0.53 (0.4 min) elapsed 88.5 min, eta 33 min
+  [611/840] Frozen SNNv2@DR3 net0 seed8029: 0.43 (0.6 min) elapsed 88.7 min, eta 33 min
+  [612/840] Meta SNNv2@DR3 net0 seed8029: 0.40 (0.6 min) elapsed 88.8 min, eta 33 min
+  [613/840] ThreshAdapt SNNv2 net0 seed8029: 0.27 (0.4 min) elapsed 88.9 min, eta 33 min
+  [614/840] ThreshAdapt gated SNNv2 net0 seed8029: 0.57 (0.4 min) elapsed 89.0 min, eta 33 min
+  [615/840] Frozen SNNv2@ceil net0 seed8029: 0.83 (0.4 min) elapsed 89.2 min, eta 33 min
+  [616/840] Frozen SNNv2@DR4 net0 seed8029: 0.50 (0.4 min) elapsed 89.2 min, eta 32 min
+  [617/840] Frozen SNNv2 net1 seed8029: 0.33 (0.5 min) elapsed 89.4 min, eta 32 min
+  [618/840] Frozen SNNv2@DR3 net1 seed8029: 0.27 (0.5 min) elapsed 89.5 min, eta 32 min
+  [619/840] ThreshAdapt SNNv2 net1 seed8029: 0.10 (0.5 min) elapsed 89.7 min, eta 32 min
+  [620/840] Frozen SNNv2@ceil net1 seed8029: 0.70 (0.3 min) elapsed 89.8 min, eta 32 min
+  [621/840] Frozen SNNv2@DR4 net1 seed8029: 0.43 (0.3 min) elapsed 90.0 min, eta 32 min
+  [622/840] ThreshAdapt gated SNNv2 net1 seed8029: 0.33 (0.6 min) elapsed 90.0 min, eta 32 min
+  [623/840] Frozen SNNv2 net2 seed8029: 0.53 (0.4 min) elapsed 90.2 min, eta 31 min
+  [624/840] Meta SNNv2@DR3 net1 seed8029: 0.40 (1.0 min) elapsed 90.2 min, eta 31 min
+  [625/840] Frozen SNNv2@DR3 net2 seed8029: 0.33 (0.3 min) elapsed 90.3 min, eta 31 min
+  [626/840] ThreshAdapt gated SNNv2 net2 seed8029: 0.57 (0.4 min) elapsed 90.5 min, eta 31 min
+  [627/840] Meta SNNv2@DR3 net2 seed8029: 0.50 (0.6 min) elapsed 90.6 min, eta 31 min
+  [628/840] Frozen SNNv2@ceil net2 seed8029: 0.73 (0.4 min) elapsed 90.7 min, eta 31 min
+  [629/840] ThreshAdapt SNNv2 net2 seed8029: 0.27 (0.7 min) elapsed 90.8 min, eta 30 min
+  [630/840] Frozen SNNv2 net0 seed8030: 0.43 (0.3 min) elapsed 90.9 min, eta 30 min
+  [631/840] Frozen SNNv2@DR4 net2 seed8029: 0.50 (0.4 min) elapsed 90.9 min, eta 30 min
+  [632/840] Frozen SNNv2@DR3 net0 seed8030: 0.47 (0.6 min) elapsed 91.3 min, eta 30 min
+  [633/840] ThreshAdapt gated SNNv2 net0 seed8030: 0.57 (0.6 min) elapsed 91.5 min, eta 30 min
+  [634/840] Meta SNNv2@DR3 net0 seed8030: 0.40 (0.7 min) elapsed 91.5 min, eta 30 min
+  [635/840] ThreshAdapt SNNv2 net0 seed8030: 0.23 (0.7 min) elapsed 91.6 min, eta 30 min
+  [636/840] Frozen SNNv2@ceil net0 seed8030: 0.67 (0.5 min) elapsed 91.8 min, eta 29 min
+  [637/840] Frozen SNNv2 net1 seed8030: 0.50 (0.4 min) elapsed 91.9 min, eta 29 min
+  [638/840] Frozen SNNv2@DR3 net1 seed8030: 0.37 (0.5 min) elapsed 92.1 min, eta 29 min
+  [639/840] Frozen SNNv2@DR4 net0 seed8030: 0.57 (0.6 min) elapsed 92.1 min, eta 29 min
+  [640/840] ThreshAdapt SNNv2 net1 seed8030: 0.10 (0.6 min) elapsed 92.6 min, eta 29 min
+  [641/840] Frozen SNNv2@ceil net1 seed8030: 0.80 (0.5 min) elapsed 92.6 min, eta 29 min
+  [642/840] ThreshAdapt gated SNNv2 net1 seed8030: 0.43 (0.6 min) elapsed 92.7 min, eta 29 min
+  [643/840] Meta SNNv2@DR3 net1 seed8030: 0.43 (1.0 min) elapsed 92.9 min, eta 28 min
+  [644/840] Frozen SNNv2 net2 seed8030: 0.63 (0.4 min) elapsed 93.0 min, eta 28 min
+  [645/840] Frozen SNNv2@DR3 net2 seed8030: 0.47 (0.4 min) elapsed 93.1 min, eta 28 min
+  [646/840] Frozen SNNv2@DR4 net1 seed8030: 0.60 (0.7 min) elapsed 93.3 min, eta 28 min
+  [647/840] ThreshAdapt SNNv2 net2 seed8030: 0.23 (0.5 min) elapsed 93.5 min, eta 28 min
+  [648/840] Meta SNNv2@DR3 net2 seed8030: 0.60 (0.7 min) elapsed 93.5 min, eta 28 min
+  [649/840] Frozen SNNv2@ceil net2 seed8030: 0.80 (0.3 min) elapsed 93.6 min, eta 28 min
+  [650/840] ThreshAdapt gated SNNv2 net2 seed8030: 0.67 (0.6 min) elapsed 93.7 min, eta 27 min
+  [651/840] Frozen SNNv2@DR4 net2 seed8030: 0.57 (0.4 min) elapsed 93.8 min, eta 27 min
+  [652/840] Frozen SNNv2 net0 seed8031: 0.63 (0.3 min) elapsed 93.9 min, eta 27 min
+  [653/840] Frozen SNNv2@DR3 net0 seed8031: 0.50 (0.6 min) elapsed 94.3 min, eta 27 min
+  [654/840] ThreshAdapt gated SNNv2 net0 seed8031: 0.60 (0.5 min) elapsed 94.3 min, eta 27 min
+  [655/840] ThreshAdapt SNNv2 net0 seed8031: 0.30 (0.5 min) elapsed 94.4 min, eta 27 min
+  [656/840] Meta SNNv2@DR3 net0 seed8031: 0.47 (0.7 min) elapsed 94.4 min, eta 26 min
+  [657/840] Frozen SNNv2@DR4 net0 seed8031: 0.67 (0.4 min) elapsed 94.7 min, eta 26 min
+  [658/840] Frozen SNNv2 net1 seed8031: 0.43 (0.4 min) elapsed 94.7 min, eta 26 min
+  [659/840] Frozen SNNv2@ceil net0 seed8031: 0.70 (0.6 min) elapsed 94.8 min, eta 26 min
+  [660/840] Frozen SNNv2@DR3 net1 seed8031: 0.47 (0.6 min) elapsed 95.0 min, eta 26 min
+  [661/840] ThreshAdapt SNNv2 net1 seed8031: 0.10 (0.4 min) elapsed 95.2 min, eta 26 min
+  [662/840] Meta SNNv2@DR3 net1 seed8031: 0.50 (0.7 min) elapsed 95.4 min, eta 26 min
+  [663/840] ThreshAdapt gated SNNv2 net1 seed8031: 0.40 (0.6 min) elapsed 95.4 min, eta 25 min
+  [664/840] Frozen SNNv2@ceil net1 seed8031: 0.70 (0.4 min) elapsed 95.5 min, eta 25 min
+  [665/840] Frozen SNNv2@DR4 net1 seed8031: 0.67 (0.4 min) elapsed 95.6 min, eta 25 min
+  [666/840] Frozen SNNv2 net2 seed8031: 0.57 (0.4 min) elapsed 95.8 min, eta 25 min
+  [667/840] Frozen SNNv2@DR3 net2 seed8031: 0.53 (0.6 min) elapsed 96.0 min, eta 25 min
+  [668/840] ThreshAdapt SNNv2 net2 seed8031: 0.33 (0.4 min) elapsed 96.1 min, eta 25 min
+  [669/840] Meta SNNv2@DR3 net2 seed8031: 0.53 (0.6 min) elapsed 96.1 min, eta 25 min
+  [670/840] ThreshAdapt gated SNNv2 net2 seed8031: 0.60 (0.6 min) elapsed 96.4 min, eta 24 min
+  [671/840] Frozen SNNv2@DR4 net2 seed8031: 0.53 (0.4 min) elapsed 96.5 min, eta 24 min
+  [672/840] Frozen SNNv2@ceil net2 seed8031: 0.63 (0.5 min) elapsed 96.5 min, eta 24 min
+  [673/840] Frozen SNNv2 net0 seed8032: 0.53 (0.6 min) elapsed 96.7 min, eta 24 min
+  [674/840] Frozen SNNv2@DR3 net0 seed8032: 0.47 (0.4 min) elapsed 96.7 min, eta 24 min
+  [675/840] Frozen SNNv2@ceil net0 seed8032: 0.67 (0.3 min) elapsed 97.1 min, eta 24 min
+  [676/840] Meta SNNv2@DR3 net0 seed8032: 0.43 (0.7 min) elapsed 97.1 min, eta 24 min
+  [677/840] ThreshAdapt SNNv2 net0 seed8032: 0.17 (0.7 min) elapsed 97.2 min, eta 23 min
+  [678/840] ThreshAdapt gated SNNv2 net0 seed8032: 0.40 (0.5 min) elapsed 97.2 min, eta 23 min
+  [679/840] Frozen SNNv2@DR4 net0 seed8032: 0.50 (0.4 min) elapsed 97.5 min, eta 23 min
+  [680/840] Frozen SNNv2@DR3 net1 seed8032: 0.17 (0.4 min) elapsed 97.6 min, eta 23 min
+  [681/840] Frozen SNNv2 net1 seed8032: 0.33 (0.5 min) elapsed 97.6 min, eta 23 min
+  [682/840] ThreshAdapt SNNv2 net1 seed8032: 0.13 (0.4 min) elapsed 97.9 min, eta 23 min
+  [683/840] ThreshAdapt gated SNNv2 net1 seed8032: 0.37 (0.6 min) elapsed 98.1 min, eta 23 min
+  [684/840] Frozen SNNv2@ceil net1 seed8032: 0.67 (0.6 min) elapsed 98.2 min, eta 22 min
+  [685/840] Frozen SNNv2@DR4 net1 seed8032: 0.50 (0.3 min) elapsed 98.3 min, eta 22 min
+  [686/840] Meta SNNv2@DR3 net1 seed8032: 0.43 (1.1 min) elapsed 98.3 min, eta 22 min
+  [687/840] Frozen SNNv2@DR3 net2 seed8032: 0.53 (0.5 min) elapsed 98.6 min, eta 22 min
+  [688/840] Frozen SNNv2 net2 seed8032: 0.50 (0.7 min) elapsed 98.8 min, eta 22 min
+  [689/840] ThreshAdapt SNNv2 net2 seed8032: 0.17 (0.7 min) elapsed 99.0 min, eta 22 min
+  [690/840] Meta SNNv2@DR3 net2 seed8032: 0.70 (0.8 min) elapsed 99.0 min, eta 22 min
+  [691/840] Frozen SNNv2@ceil net2 seed8032: 0.53 (0.4 min) elapsed 99.2 min, eta 21 min
+  [692/840] ThreshAdapt gated SNNv2 net2 seed8032: 0.57 (0.6 min) elapsed 99.2 min, eta 21 min
+  [693/840] Frozen SNNv2@DR4 net2 seed8032: 0.60 (0.4 min) elapsed 99.4 min, eta 21 min
+  [694/840] Frozen SNNv2 net0 seed8033: 0.47 (0.4 min) elapsed 99.4 min, eta 21 min
+  [695/840] Frozen SNNv2@DR3 net0 seed8033: 0.43 (0.6 min) elapsed 99.8 min, eta 21 min
+  [696/840] ThreshAdapt SNNv2 net0 seed8033: 0.13 (0.5 min) elapsed 99.9 min, eta 21 min
+  [697/840] Meta SNNv2@DR3 net0 seed8033: 0.37 (0.7 min) elapsed 100.0 min, eta 21 min
+  [698/840] ThreshAdapt gated SNNv2 net0 seed8033: 0.43 (0.7 min) elapsed 100.1 min, eta 20 min
+  [699/840] Frozen SNNv2@ceil net0 seed8033: 0.57 (0.3 min) elapsed 100.2 min, eta 20 min
+  [700/840] Frozen SNNv2 net1 seed8033: 0.43 (0.4 min) elapsed 100.4 min, eta 20 min
+  [701/840] Frozen SNNv2@DR4 net0 seed8033: 0.50 (0.6 min) elapsed 100.5 min, eta 20 min
+  [702/840] Frozen SNNv2@DR3 net1 seed8033: 0.30 (0.5 min) elapsed 100.6 min, eta 20 min
+  [703/840] Meta SNNv2@DR3 net1 seed8033: 0.43 (0.7 min) elapsed 100.9 min, eta 20 min
+  [704/840] ThreshAdapt gated SNNv2 net1 seed8033: 0.27 (0.4 min) elapsed 100.9 min, eta 19 min
+  [705/840] Frozen SNNv2@ceil net1 seed8033: 0.57 (0.3 min) elapsed 100.9 min, eta 19 min
+  [706/840] ThreshAdapt SNNv2 net1 seed8033: 0.03 (0.6 min) elapsed 101.0 min, eta 19 min
+  [707/840] Frozen SNNv2 net2 seed8033: 0.53 (0.4 min) elapsed 101.3 min, eta 19 min
+  [708/840] Frozen SNNv2@DR4 net1 seed8033: 0.40 (0.4 min) elapsed 101.3 min, eta 19 min
+  [709/840] Frozen SNNv2@DR3 net2 seed8033: 0.37 (0.6 min) elapsed 101.5 min, eta 19 min
+  [710/840] Meta SNNv2@DR3 net2 seed8033: 0.37 (0.6 min) elapsed 101.6 min, eta 19 min
+  [711/840] ThreshAdapt gated SNNv2 net2 seed8033: 0.43 (0.4 min) elapsed 101.7 min, eta 18 min
+  [712/840] ThreshAdapt SNNv2 net2 seed8033: 0.13 (0.6 min) elapsed 101.8 min, eta 18 min
+  [713/840] Frozen SNNv2 net0 seed8034: 0.43 (0.3 min) elapsed 102.0 min, eta 18 min
+  [714/840] Frozen SNNv2@ceil net2 seed8033: 0.60 (0.5 min) elapsed 102.0 min, eta 18 min
+  [715/840] Frozen SNNv2@DR4 net2 seed8033: 0.43 (0.5 min) elapsed 102.1 min, eta 18 min
+  [716/840] Frozen SNNv2@DR3 net0 seed8034: 0.40 (0.4 min) elapsed 102.2 min, eta 18 min
+  [717/840] ThreshAdapt SNNv2 net0 seed8034: 0.30 (0.4 min) elapsed 102.4 min, eta 18 min
+  [718/840] ThreshAdapt gated SNNv2 net0 seed8034: 0.43 (0.5 min) elapsed 102.5 min, eta 17 min
+  [719/840] Meta SNNv2@DR3 net0 seed8034: 0.43 (0.6 min) elapsed 102.6 min, eta 17 min
+  [720/840] Frozen SNNv2@ceil net0 seed8034: 0.63 (0.5 min) elapsed 102.7 min, eta 17 min
+  [721/840] Frozen SNNv2@DR4 net0 seed8034: 0.37 (0.5 min) elapsed 102.9 min, eta 17 min
+  [722/840] Frozen SNNv2@DR3 net1 seed8034: 0.33 (0.4 min) elapsed 102.9 min, eta 17 min
+  [723/840] Frozen SNNv2 net1 seed8034: 0.37 (0.5 min) elapsed 103.0 min, eta 17 min
+  [724/840] ThreshAdapt gated SNNv2 net1 seed8034: 0.33 (0.4 min) elapsed 103.3 min, eta 17 min
+  [725/840] Meta SNNv2@DR3 net1 seed8034: 0.43 (0.6 min) elapsed 103.3 min, eta 16 min
+  [726/840] Frozen SNNv2@ceil net1 seed8034: 0.63 (0.4 min) elapsed 103.5 min, eta 16 min
+  [727/840] ThreshAdapt SNNv2 net1 seed8034: 0.10 (0.7 min) elapsed 103.6 min, eta 16 min
+  [728/840] Frozen SNNv2 net2 seed8034: 0.50 (0.3 min) elapsed 103.7 min, eta 16 min
+  [729/840] Frozen SNNv2@DR4 net1 seed8034: 0.40 (0.5 min) elapsed 103.8 min, eta 16 min
+  [730/840] Frozen SNNv2@DR3 net2 seed8034: 0.43 (0.4 min) elapsed 103.9 min, eta 16 min
+  [731/840] ThreshAdapt SNNv2 net2 seed8034: 0.27 (0.4 min) elapsed 104.0 min, eta 16 min
+  [732/840] Frozen SNNv2@ceil net2 seed8034: 0.73 (0.4 min) elapsed 104.3 min, eta 15 min
+  [733/840] ThreshAdapt gated SNNv2 net2 seed8034: 0.40 (0.5 min) elapsed 104.3 min, eta 15 min
+  [734/840] Frozen SNNv2@DR4 net2 seed8034: 0.37 (0.3 min) elapsed 104.3 min, eta 15 min
+  [735/840] Meta SNNv2@DR3 net2 seed8034: 0.43 (0.8 min) elapsed 104.4 min, eta 15 min
+  [736/840] Frozen SNNv2 net0 seed8035: 0.43 (0.5 min) elapsed 104.7 min, eta 15 min
+  [737/840] ThreshAdapt SNNv2 net0 seed8035: 0.27 (0.4 min) elapsed 104.8 min, eta 15 min
+  [738/840] Frozen SNNv2@DR3 net0 seed8035: 0.43 (0.5 min) elapsed 104.8 min, eta 14 min
+  [739/840] Meta SNNv2@DR3 net0 seed8035: 0.50 (0.7 min) elapsed 105.1 min, eta 14 min
+  [740/840] Frozen SNNv2@DR4 net0 seed8035: 0.53 (0.4 min) elapsed 105.2 min, eta 14 min
+  [741/840] ThreshAdapt gated SNNv2 net0 seed8035: 0.43 (0.5 min) elapsed 105.2 min, eta 14 min
+  [742/840] Frozen SNNv2@ceil net0 seed8035: 0.67 (0.5 min) elapsed 105.3 min, eta 14 min
+  [743/840] Frozen SNNv2 net1 seed8035: 0.43 (0.4 min) elapsed 105.4 min, eta 14 min
+  [744/840] ThreshAdapt SNNv2 net1 seed8035: 0.23 (0.5 min) elapsed 105.8 min, eta 14 min
+  [745/840] Frozen SNNv2@DR3 net1 seed8035: 0.37 (0.6 min) elapsed 105.8 min, eta 13 min
+  [746/840] ThreshAdapt gated SNNv2 net1 seed8035: 0.37 (0.5 min) elapsed 106.0 min, eta 13 min
+  [747/840] Meta SNNv2@DR3 net1 seed8035: 0.40 (0.8 min) elapsed 106.0 min, eta 13 min
+  [748/840] Frozen SNNv2@DR4 net1 seed8035: 0.57 (0.4 min) elapsed 106.2 min, eta 13 min
+  [749/840] Frozen SNNv2@ceil net1 seed8035: 0.70 (0.4 min) elapsed 106.2 min, eta 13 min
+  [750/840] Frozen SNNv2 net2 seed8035: 0.60 (0.4 min) elapsed 106.4 min, eta 13 min
+  [751/840] Frozen SNNv2@DR3 net2 seed8035: 0.60 (0.5 min) elapsed 106.5 min, eta 13 min
+  [752/840] ThreshAdapt SNNv2 net2 seed8035: 0.33 (0.5 min) elapsed 106.7 min, eta 12 min
+  [753/840] Meta SNNv2@DR3 net2 seed8035: 0.57 (0.7 min) elapsed 106.9 min, eta 12 min
+  [754/840] ThreshAdapt gated SNNv2 net2 seed8035: 0.67 (0.5 min) elapsed 106.9 min, eta 12 min
+  [755/840] Frozen SNNv2@ceil net2 seed8035: 0.80 (0.5 min) elapsed 107.0 min, eta 12 min
+  [756/840] Frozen SNNv2@DR4 net2 seed8035: 0.43 (0.3 min) elapsed 107.1 min, eta 12 min
+  [757/840] Frozen SNNv2 net0 seed8036: 0.53 (0.4 min) elapsed 107.3 min, eta 12 min
+  [758/840] Frozen SNNv2@DR3 net0 seed8036: 0.43 (0.4 min) elapsed 107.3 min, eta 12 min
+  [759/840] ThreshAdapt SNNv2 net0 seed8036: 0.37 (0.4 min) elapsed 107.4 min, eta 11 min
+  [760/840] Frozen SNNv2@ceil net0 seed8036: 0.63 (0.3 min) elapsed 107.7 min, eta 11 min
+  [761/840] Meta SNNv2@DR3 net0 seed8036: 0.57 (0.7 min) elapsed 107.7 min, eta 11 min
+  [762/840] Frozen SNNv2@DR4 net0 seed8036: 0.53 (0.4 min) elapsed 107.8 min, eta 11 min
+  [763/840] ThreshAdapt gated SNNv2 net0 seed8036: 0.53 (0.6 min) elapsed 107.9 min, eta 11 min
+  [764/840] Frozen SNNv2@DR3 net1 seed8036: 0.50 (0.4 min) elapsed 108.1 min, eta 11 min
+  [765/840] Frozen SNNv2 net1 seed8036: 0.50 (0.7 min) elapsed 108.4 min, eta 11 min
+  [766/840] Meta SNNv2@DR3 net1 seed8036: 0.47 (0.6 min) elapsed 108.4 min, eta 10 min
+  [767/840] ThreshAdapt gated SNNv2 net1 seed8036: 0.50 (0.4 min) elapsed 108.5 min, eta 10 min
+  [768/840] ThreshAdapt SNNv2 net1 seed8036: 0.20 (0.6 min) elapsed 108.5 min, eta 10 min
+  [769/840] Frozen SNNv2@ceil net1 seed8036: 0.67 (0.3 min) elapsed 108.6 min, eta 10 min
+  [770/840] Frozen SNNv2@DR4 net1 seed8036: 0.47 (0.3 min) elapsed 108.7 min, eta 10 min
+  [771/840] Frozen SNNv2 net2 seed8036: 0.50 (0.3 min) elapsed 108.8 min, eta 10 min
+  [772/840] Frozen SNNv2@DR3 net2 seed8036: 0.53 (0.5 min) elapsed 108.9 min, eta 10 min
+  [773/840] ThreshAdapt gated SNNv2 net2 seed8036: 0.57 (0.3 min) elapsed 109.1 min, eta 9 min
+  [774/840] Meta SNNv2@DR3 net2 seed8036: 0.57 (0.6 min) elapsed 109.2 min, eta 9 min
+  [775/840] Frozen SNNv2@ceil net2 seed8036: 0.67 (0.4 min) elapsed 109.3 min, eta 9 min
+  [776/840] ThreshAdapt SNNv2 net2 seed8036: 0.33 (0.7 min) elapsed 109.4 min, eta 9 min
+  [777/840] Frozen SNNv2@DR4 net2 seed8036: 0.50 (0.3 min) elapsed 109.4 min, eta 9 min
+  [778/840] Frozen SNNv2 net0 seed8037: 0.47 (0.4 min) elapsed 109.7 min, eta 9 min
+  [779/840] Frozen SNNv2@DR3 net0 seed8037: 0.33 (0.4 min) elapsed 109.7 min, eta 9 min
+  [780/840] ThreshAdapt SNNv2 net0 seed8037: 0.30 (0.4 min) elapsed 109.8 min, eta 8 min
+  [781/840] Frozen SNNv2@ceil net0 seed8037: 0.73 (0.4 min) elapsed 110.0 min, eta 8 min
+  [782/840] ThreshAdapt gated SNNv2 net0 seed8037: 0.43 (0.4 min) elapsed 110.1 min, eta 8 min
+  [783/840] Frozen SNNv2@DR4 net0 seed8037: 0.43 (0.3 min) elapsed 110.2 min, eta 8 min
+  [784/840] Meta SNNv2@DR3 net0 seed8037: 0.33 (0.8 min) elapsed 110.2 min, eta 8 min
+  [785/840] Frozen SNNv2 net1 seed8037: 0.37 (0.3 min) elapsed 110.3 min, eta 8 min
+  [786/840] Frozen SNNv2@DR3 net1 seed8037: 0.40 (0.3 min) elapsed 110.4 min, eta 8 min
+  [787/840] ThreshAdapt SNNv2 net1 seed8037: 0.13 (0.4 min) elapsed 110.6 min, eta 7 min
+  [788/840] Frozen SNNv2@ceil net1 seed8037: 0.80 (0.4 min) elapsed 110.8 min, eta 7 min
+  [789/840] ThreshAdapt gated SNNv2 net1 seed8037: 0.43 (0.5 min) elapsed 110.8 min, eta 7 min
+  [790/840] Meta SNNv2@DR3 net1 seed8037: 0.37 (0.7 min) elapsed 110.8 min, eta 7 min
+  [791/840] Frozen SNNv2@DR4 net1 seed8037: 0.43 (0.4 min) elapsed 111.0 min, eta 7 min
+  [792/840] Frozen SNNv2 net2 seed8037: 0.47 (0.3 min) elapsed 111.1 min, eta 7 min
+  [793/840] Frozen SNNv2@DR3 net2 seed8037: 0.43 (0.4 min) elapsed 111.3 min, eta 7 min
+  [794/840] ThreshAdapt SNNv2 net2 seed8037: 0.23 (0.4 min) elapsed 111.4 min, eta 6 min
+  [795/840] ThreshAdapt gated SNNv2 net2 seed8037: 0.50 (0.3 min) elapsed 111.5 min, eta 6 min
+  [796/840] Meta SNNv2@DR3 net2 seed8037: 0.40 (0.7 min) elapsed 111.5 min, eta 6 min
+  [797/840] Frozen SNNv2@ceil net2 seed8037: 0.73 (0.4 min) elapsed 111.6 min, eta 6 min
+  [798/840] Frozen SNNv2@DR4 net2 seed8037: 0.40 (0.3 min) elapsed 111.7 min, eta 6 min
+  [799/840] Frozen SNNv2 net0 seed8038: 0.37 (0.3 min) elapsed 111.8 min, eta 6 min
+  [800/840] Frozen SNNv2@DR3 net0 seed8038: 0.27 (0.3 min) elapsed 111.8 min, eta 6 min
+  [801/840] Frozen SNNv2@ceil net0 seed8038: 0.70 (0.4 min) elapsed 112.2 min, eta 5 min
+  [802/840] Meta SNNv2@DR3 net0 seed8038: 0.33 (0.5 min) elapsed 112.2 min, eta 5 min
+  [803/840] ThreshAdapt gated SNNv2 net0 seed8038: 0.40 (0.4 min) elapsed 112.2 min, eta 5 min
+  [804/840] ThreshAdapt SNNv2 net0 seed8038: 0.27 (0.5 min) elapsed 112.2 min, eta 5 min
+  [805/840] Frozen SNNv2@DR4 net0 seed8038: 0.30 (0.3 min) elapsed 112.5 min, eta 5 min
+  [806/840] Frozen SNNv2@DR3 net1 seed8038: 0.20 (0.3 min) elapsed 112.5 min, eta 5 min
+  [807/840] Frozen SNNv2 net1 seed8038: 0.27 (0.3 min) elapsed 112.5 min, eta 5 min
+  [808/840] ThreshAdapt SNNv2 net1 seed8038: 0.10 (0.3 min) elapsed 112.8 min, eta 4 min
+  [809/840] ThreshAdapt gated SNNv2 net1 seed8038: 0.33 (0.3 min) elapsed 112.8 min, eta 4 min
+  [810/840] Frozen SNNv2@ceil net1 seed8038: 0.70 (0.4 min) elapsed 112.9 min, eta 4 min
+  [811/840] Meta SNNv2@DR3 net1 seed8038: 0.17 (0.7 min) elapsed 112.9 min, eta 4 min
+  [812/840] Frozen SNNv2@DR4 net1 seed8038: 0.33 (0.4 min) elapsed 113.2 min, eta 4 min
+  [813/840] Frozen SNNv2 net2 seed8038: 0.30 (0.4 min) elapsed 113.2 min, eta 4 min
+  [814/840] Frozen SNNv2@DR3 net2 seed8038: 0.50 (0.4 min) elapsed 113.3 min, eta 4 min
+  [815/840] Meta SNNv2@DR3 net2 seed8038: 0.50 (0.6 min) elapsed 113.5 min, eta 3 min
+  [816/840] ThreshAdapt gated SNNv2 net2 seed8038: 0.30 (0.3 min) elapsed 113.6 min, eta 3 min
+  [817/840] Frozen SNNv2@ceil net2 seed8038: 0.60 (0.4 min) elapsed 113.6 min, eta 3 min
+  [818/840] ThreshAdapt SNNv2 net2 seed8038: 0.10 (0.5 min) elapsed 113.7 min, eta 3 min
+  [819/840] Frozen SNNv2@DR4 net2 seed8038: 0.47 (0.3 min) elapsed 113.9 min, eta 3 min
+  [820/840] Frozen SNNv2 net0 seed8039: 0.53 (0.3 min) elapsed 113.9 min, eta 3 min
+  [821/840] Frozen SNNv2@DR3 net0 seed8039: 0.47 (0.3 min) elapsed 113.9 min, eta 3 min
+  [822/840] ThreshAdapt SNNv2 net0 seed8039: 0.47 (0.4 min) elapsed 114.2 min, eta 3 min
+  [823/840] Frozen SNNv2@ceil net0 seed8039: 0.80 (0.3 min) elapsed 114.2 min, eta 2 min
+  [824/840] Meta SNNv2@DR3 net0 seed8039: 0.47 (0.6 min) elapsed 114.3 min, eta 2 min
+  [825/840] ThreshAdapt gated SNNv2 net0 seed8039: 0.63 (0.5 min) elapsed 114.4 min, eta 2 min
+  [826/840] Frozen SNNv2 net1 seed8039: 0.57 (0.3 min) elapsed 114.6 min, eta 2 min
+  [827/840] Frozen SNNv2@DR3 net1 seed8039: 0.43 (0.4 min) elapsed 114.6 min, eta 2 min
+  [828/840] Frozen SNNv2@DR4 net0 seed8039: 0.60 (0.5 min) elapsed 114.7 min, eta 2 min
+  [829/840] Meta SNNv2@DR3 net1 seed8039: 0.50 (0.6 min) elapsed 115.0 min, eta 2 min
+  [830/840] ThreshAdapt SNNv2 net1 seed8039: 0.30 (0.4 min) elapsed 115.0 min, eta 1 min
+  [831/840] ThreshAdapt gated SNNv2 net1 seed8039: 0.57 (0.4 min) elapsed 115.0 min, eta 1 min
+  [832/840] Frozen SNNv2@ceil net1 seed8039: 0.80 (0.4 min) elapsed 115.1 min, eta 1 min
+  [833/840] Frozen SNNv2@DR4 net1 seed8039: 0.53 (0.3 min) elapsed 115.2 min, eta 1 min
+  [834/840] Frozen SNNv2 net2 seed8039: 0.63 (0.4 min) elapsed 115.4 min, eta 1 min
+  [835/840] Frozen SNNv2@DR3 net2 seed8039: 0.60 (0.5 min) elapsed 115.5 min, eta 1 min
+  [836/840] Meta SNNv2@DR3 net2 seed8039: 0.63 (0.6 min) elapsed 115.7 min, eta 1 min
+  [837/840] Frozen SNNv2@ceil net2 seed8039: 0.83 (0.3 min) elapsed 115.7 min, eta 0 min
+  [838/840] ThreshAdapt gated SNNv2 net2 seed8039: 0.60 (0.3 min) elapsed 115.8 min, eta 0 min
+  [839/840] ThreshAdapt SNNv2 net2 seed8039: 0.50 (0.7 min) elapsed 115.9 min, eta 0 min
+  [840/840] Frozen SNNv2@DR4 net2 seed8039: 0.50 (0.3 min) elapsed 116.0 min, eta 0 min
+done in 116.0 min

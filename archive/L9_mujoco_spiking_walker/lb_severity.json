@@ -1,0 +1,86 @@
+{
+ "rule": "mildest ladder step with frozen fall rate >= 20 % on the screening set (3 seeds x 30 eps); else harshest",
+ "families": {
+  "weak_leg_RL": {
+   "value": 0.6,
+   "shift": {
+    "weak_leg": "RL",
+    "weak_gain": 0.6
+   },
+   "frozen_rate": 0.28888888888888886
+  },
+  "payload": {
+   "value": 7,
+   "shift": {
+    "payload_kg": 7,
+    "payload_x": 0.1
+   },
+   "frozen_rate": 0.26666666666666666
+  },
+  "friction": {
+   "value": 0.15,
+   "shift": {
+    "friction": 0.15
+   },
+   "frozen_rate": 0.011111111111111112
+  }
+ },
+ "table": {
+  "weak_leg_RL": {
+   "0.6": {
+    "frozen": 0.28888888888888886,
+    "teacher": 0.0,
+    "n": 90
+   },
+   "0.45": {
+    "frozen": 0.4777777777777778,
+    "teacher": 0.03333333333333333,
+    "n": 90
+   },
+   "0.3": {
+    "frozen": 0.7888888888888889,
+    "teacher": 0.2,
+    "n": 90
+   },
+   "0.2": {
+    "frozen": 0.9111111111111111,
+    "teacher": 0.13333333333333333,
+    "n": 90
+   }
+  },
+  "payload": {
+   "4": {
+    "frozen": 0.07777777777777778,
+    "teacher": 0.0,
+    "n": 90
+   },
+   "7": {
+    "frozen": 0.26666666666666666,
+    "teacher": 0.1,
+    "n": 90
+   },
+   "10": {
+    "frozen": 0.7777777777777778,
+    "teacher": 0.26666666666666666,
+    "n": 90
+   }
+  },
+  "friction": {
+   "0.35": {
+    "frozen": 0.011111111111111112,
+    "teacher": 0.0,
+    "n": 90
+   },
+   "0.25": {
+    "frozen": 0.011111111111111112,
+    "teacher": 0.0,
+    "n": 90
+   },
+   "0.15": {
+    "frozen": 0.011111111111111112,
+    "teacher": 0.0,
+    "n": 90
+   }
+  }
+ }
+}

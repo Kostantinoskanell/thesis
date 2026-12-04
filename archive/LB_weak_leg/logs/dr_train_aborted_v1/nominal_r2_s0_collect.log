@@ -1,0 +1,38 @@
+step 0/1000  falls so far 0  (0s)
+step 200/1000  falls so far 9  (15s)
+step 400/1000  falls so far 51  (30s)
+step 600/1000  falls so far 98  (45s)
+step 800/1000  falls so far 128  (60s)
+saved data/lb_data/nominal_r2_s0.npz: 1000 steps x 512 envs, falls 178, 79s
+  group  0 nominal: falls 11
+  group  1 nominal: falls 7
+  group  2 nominal: falls 2
+  group  3 nominal: falls 2
+  group  4 nominal: falls 8
+  group  5 nominal: falls 1
+  group  6 nominal: falls 7
+  group  7 nominal: falls 7
+  group  8 nominal: falls 6
+  group  9 nominal: falls 6
+  group 10 nominal: falls 10
+  group 11 nominal: falls 5
+  group 12 nominal: falls 5
+  group 13 nominal: falls 9
+  group 14 nominal: falls 3
+  group 15 nominal: falls 4
+  group 16 nominal: falls 4
+  group 17 nominal: falls 7
+  group 18 nominal: falls 4
+  group 19 nominal: falls 5
+  group 20 nominal: falls 7
+  group 21 nominal: falls 4
+  group 22 nominal: falls 2
+  group 23 nominal: falls 5
+  group 24 nominal: falls 6
+  group 25 nominal: falls 7
+  group 26 nominal: falls 9
+  group 27 nominal: falls 4
+  group 28 nominal: falls 5
+  group 29 nominal: falls 5
+  group 30 nominal: falls 9
+  group 31 nominal: falls 2

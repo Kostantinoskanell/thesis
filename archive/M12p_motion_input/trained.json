@@ -1,0 +1,11 @@
+{
+ "written": "2026-12-04T08:26:45+0200",
+ "ckpt_sha256": {
+  "assets/m12p/motion_seed0.pt": "5dbdfa64b4fc5c2f8951498104ca134699bf7b3718af623f036b83d595c0d466",
+  "assets/m12p/motion_seed1.pt": "bdd774024766eb920a832b40ad1e4d46abf79a20d250f7ea22e871b33071a754",
+  "assets/m12p/motion_seed2.pt": "d551dec6719addc3354cd51ef8d69b9984ec4dd454666234f56445118e812735",
+  "assets/m12p/ctrl_seed0.pt": "446195c8681b801a59efe8b99381752fb923ee52b1eb467b4974c5f443e289df",
+  "assets/m12p/ctrl_seed1.pt": "37991f1b97d18339d1149819cb1df2b738159e7299185eb4e52a20873cbe1d03",
+  "assets/m12p/ctrl_seed2.pt": "3e667601f3252fe9abffbf9b811532f4f846c40039645b4e1d6bdf1bc61e6b82"
+ }
+}

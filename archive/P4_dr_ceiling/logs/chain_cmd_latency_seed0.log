@@ -1,0 +1,7 @@
+{"rid": 601, "mode": "fixed:cmd_latency", "beta": 0.0, "student": "snn:assets/snn_v2/snn_v2_seed0.pt", "episodes": 100, "steps": 40100, "reached": 0.39, "by_kind": {"cmd_latency": [100, 0.39]}, "seeds": [9601000, 9601099], "minutes": 11.16556219657262, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round601.npz", "bytes": 5778104}
+{"out": "assets/snn_v2_ceil/ceil_cmd_latency_seed0_r1.pt", "selected_epoch": 1, "val_acc": 0.6925035612535613, "val_reset": 0.6925035612535613, "val_carry": 0.469017094017094}
+{"rid": 602, "mode": "fixed:cmd_latency", "beta": 0.0, "student": "snn:assets/snn_v2_ceil/ceil_cmd_latency_seed0_r1.pt", "episodes": 100, "steps": 31277, "reached": 0.53, "by_kind": {"cmd_latency": [100, 0.53]}, "seeds": [9602000, 9602099], "minutes": 8.695804965496063, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round602.npz", "bytes": 4521075}
+{"out": "assets/snn_v2_ceil/ceil_cmd_latency_seed0_r2.pt", "selected_epoch": 3, "val_acc": 0.685220131230415, "val_reset": 0.685220131230415, "val_carry": 0.4812070428143557}
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+f3f4a68798c9194a8d5432e2009b389f569dcc3ed16e0a3f5c82c07dd5a4e7a9  assets/snn_v2_ceil/ceil_cmd_latency_seed0.pt
+chain cmd_latency seed 0 done

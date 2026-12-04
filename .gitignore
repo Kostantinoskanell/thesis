@@ -19,6 +19,8 @@ fpga/**/vivado*/
 *.hwh
 # vendored robot assets (fetched via scripts/fetch_go2_model.sh; have their own .git)
 /assets/
+/data/
+MUJOCO_LOG.TXT
 # OS / editor
 .DS_Store
 *.swp
@@ -41,3 +43,18 @@ competition/**/*.bbl
 competition/**/*.blg
 competition/**/*.run.xml
 competition/**/*.bcf
+
+# S4 diagnosis traces (12 MB, regenerate with scripts/s4_diagnose.py)
+archive/S4_homeostatic_gate/diagnosis/*.npz
+
+# D-A grid raw per-episode weight logs (12 MB); summary committed as weightlog_summary_lastep.csv
+archive/DA_device_plasticity/grid_t1/weightlog/
+# E5/E6 per-episode weight logs (21 MB, regenerable with scripts/e56_runner.py); derived drift numbers are in results.json
+archive/E56_dose_onset/runs/*/weightlog/
+# D-A2 raw per-episode weight logs; summary committed as weightlog_summary_lastep.csv
+archive/DA2_accumulate_write/weightlog/
+archive/DA2_accumulate_write/replay_cache/
+# E4 per-episode weight logs (15 MB, regenerable with scripts/e4_runner.py)
+archive/E4_world_shifts/runs/*/weightlog/
+archive/DA2_accumulate_write/amend2/weightlog/
+archive/DA2_accumulate_write/amend2/a1_rerun/weightlog/

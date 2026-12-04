@@ -1,0 +1,6 @@
+{
+ "Meta7b SNNv2@DR3": {"base": "Meta SNNv2", "ckpt": "assets/snn_v2_dr3/snn_v2_dr3_seed{net}.pt",
+                      "params": {"theta_file": "archive/E7_heldout_family/e7b/theta_final_dr3.json"}},
+ "Meta7b SNNv2@DR3 shufmod": {"base": "Meta SNNv2", "ckpt": "assets/snn_v2_dr3/snn_v2_dr3_seed{net}.pt",
+                      "params": {"theta_file": "archive/E7_heldout_family/e7b/theta_final_dr3.json", "mod_shuffle": "perm"}}
+}

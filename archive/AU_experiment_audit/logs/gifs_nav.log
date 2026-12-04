@@ -1,0 +1,23 @@
+steer_bias_net2_seed8001_ep0 Frozen SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 319} MISMATCH logged={'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 299}
+steer_bias_net2_seed8001_ep0 ThreshAdapt SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 411} MISMATCH logged={'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 305}
+steer_bias_net2_seed8001_ep0 ThreshAdapt gated SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 309} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/P3_adaptation/steer_bias_net2_seed8001_ep0.gif 199 KB, 104 frames
+e1_U116_net0_seed31004_ep0 Frozen SNNv2 {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 1501} MATCH
+e1_U116_net0_seed31004_ep0 ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 967} MISMATCH logged={'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 677}
+e1_U116_net0_seed31004_ep0 Frozen SNNv2@ceil {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 313} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/P3_adaptation/e1_U116_net0_seed31004_ep0.gif 79 KB, 90 frames
+e1_slidedoor37_net1_seed31014_ep0 Frozen SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 678} MISMATCH logged={'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 643}
+e1_slidedoor37_net1_seed31014_ep0 Frozen SNNv2@ceil {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 241} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/P4_dr_ceiling/e1_slidedoor37_net1_seed31014_ep0.gif 359 KB, 86 frames
+cmd_latency35_net0_seed9520_ep0 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 823} MATCH
+cmd_latency35_net0_seed9520_ep0 ThreshAdapt SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 789} MATCH
+cmd_latency35_net0_seed9520_ep0 ThreshAdapt gated SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 783} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/E56_dose_onset/cmd_latency35_net0_seed9520_ep0.gif 196 KB, 84 frames
+actuator_asym_net0_seed9201_ep1 Frozen SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 486} MATCH
+actuator_asym_net0_seed9201_ep1 ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 342} MATCH
+actuator_asym_net0_seed9201_ep1 ThreshAdapt gated SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 306} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/S4b_gate_heldout/actuator_asym_net0_seed9201_ep1.gif 158 KB, 82 frames
+actuator_asym_fall_net1_seed9202_ep0 Frozen SNNv2 {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 1, 'steps': 1490} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/S4b_gate_heldout/actuator_asym_fall_net1_seed9202_ep0.gif 372 KB, 89 frames
+none_dyncoll_net0_seed8003_ep0 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 98} MATCH
+  -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/AU_experiment_audit/gifs/P3_adaptation/none_dyncoll_net0_seed8003_ep0.gif 286 KB, 50 frames

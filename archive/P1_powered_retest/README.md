@@ -1,5 +1,9 @@
 # P1 — Powered paired re-test of online plasticity (sensor dropout 0.20)
 
+> **Audit caveat 2026-12-03 (W2, `../AU_experiment_audit/`).** 7.0 of e-prop's +10.2-pt dropout gain (PC-2 re-run, D-A grid_t1) comes from fewer timeouts; frozen-net timeouts are largely standstill deadlocks that any slow drift can break (device programming error alone lifts a frozen 8-level net from 17.5 to 31 %). The TD-shuffle control (+0.2) still argues the gain needs the TD credit signal, but an escape/noise baseline has not been run. Numbers unchanged.
+
+> **Deadlock control 2026-12-03 (W2, `../BL_deadlock_baselines/`, pre-registered): the e-prop dropout gain survives.** Frozen + escape reflex +1.4, Frozen + ε-noise +0.9, vs e-prop +10.2; e-prop − escape **+8.8 [+7.1, +10.4]**. Of e-prop's −7.0 timeouts, −5.6 are deadlocks and −1.4 wandering. The escape reflex trades timeouts for static collisions (+11.3); e-prop does not. The gain is already present in episodes 0–4 (29.5 vs 18.3 %) and the learning-curve slope is flat, so it is a fast within-episode effect, not learning across episodes.
+
 **Date:** 2026-11-18 → 2026-11-25 · **Part of:** R1 review, Phase A · **Status:** core result done;
 mechanism controls done (TD-shuffle, per-episode reset, no-fault); sensor bias 3.0 done (**no e-prop gain**)
 

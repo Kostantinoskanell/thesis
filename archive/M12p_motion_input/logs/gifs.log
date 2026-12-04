@@ -1,0 +1,41 @@
+none_G1_seed53000_ep13 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 429} match
+none_G1_seed53000_ep13 Motion SNNv2@M12p {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 398} match
+none_G1_seed53000_ep13 Frozen SNNv2@M12p-ctrl {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 448} match
+none_G1_seed53000_ep13 T1 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 451} match
+none_G1_seed53000_ep13.gif 233 KB, 92 frames
+none_G2_seed53000_ep14 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 638} match
+none_G2_seed53000_ep14 Motion SNNv2@M12p {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 470} match
+none_G2_seed53000_ep14 Frozen SNNv2@M12p-ctrl {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 815} match
+none_G2_seed53000_ep14 T1 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 517} match
+none_G2_seed53000_ep14.gif 340 KB, 164 frames
+fast_movers_G2_seed53000_ep1 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 200} match
+fast_movers_G2_seed53000_ep1 Motion SNNv2@M12p {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 199} match
+fast_movers_G2_seed53000_ep1 Frozen SNNv2@M12p-ctrl {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 199} match
+fast_movers_G2_seed53000_ep1 T1 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 234} match
+fast_movers_G2_seed53000_ep1.gif 158 KB, 48 frames
+fast_movers_G1_seed53001_ep4 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 174} match
+fast_movers_G1_seed53001_ep4 Motion SNNv2@M12p {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 277} match
+fast_movers_G1_seed53001_ep4 Frozen SNNv2@M12p-ctrl {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 173} match
+fast_movers_G1_seed53001_ep4 T1 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 255} match
+fast_movers_G1_seed53001_ep4.gif 186 KB, 57 frames
+crowd_G1_seed53000_ep0 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 317} match
+crowd_G1_seed53000_ep0 Motion SNNv2@M12p {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 326} match
+crowd_G1_seed53000_ep0 Frozen SNNv2@M12p-ctrl {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 303} match
+crowd_G1_seed53000_ep0 T1 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 308} match
+crowd_G1_seed53000_ep0.gif 349 KB, 67 frames
+crowd_G2_seed53000_ep13 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 424} match
+crowd_G2_seed53000_ep13 Motion SNNv2@M12p {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 427} match
+crowd_G2_seed53000_ep13 Frozen SNNv2@M12p-ctrl {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 288} match
+crowd_G2_seed53000_ep13 T1 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 431} match
+crowd_G2_seed53000_ep13.gif 437 KB, 88 frames
+pursuer_G2_seed53000_ep7 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 234} match
+pursuer_G2_seed53000_ep7 Motion SNNv2@M12p {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 239} match
+pursuer_G2_seed53000_ep7 Frozen SNNv2@M12p-ctrl {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 231} match
+pursuer_G2_seed53000_ep7 T1 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 258} match
+pursuer_G2_seed53000_ep7.gif 162 KB, 53 frames
+pursuer_G1_seed53001_ep4 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 248} match
+pursuer_G1_seed53001_ep4 Motion SNNv2@M12p {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 250} match
+pursuer_G1_seed53001_ep4 Frozen SNNv2@M12p-ctrl {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 254} match
+pursuer_G1_seed53001_ep4 T1 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 260} match
+pursuer_G1_seed53001_ep4.gif 171 KB, 53 frames
+replay checks: 32 / 32

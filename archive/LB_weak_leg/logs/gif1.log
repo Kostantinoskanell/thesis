@@ -1,0 +1,5 @@
+  frozen: fell True (step 192) xy_err 0.335 wz_mean +0.632 vx -0.110 td [3.8 1.6 3.8 4.3] | replay==log: True
+  rm: fell True (step 927) xy_err 0.179 wz_mean +0.585 vx -0.094 td [3.9 2.6 2.8 2.9] | replay==log: True
+  dr: fell False (step -1) xy_err 0.141 wz_mean +0.691 vx -0.063 td [2.7 2.8 2.4 2.2] | replay==log: True
+  rstdp: fell True (step 309) xy_err 0.249 wz_mean +0.327 vx -0.102 td [3.6 3.6 1.9 3.3] | replay==log: True
+archive/LB_weak_leg/gifs/rl06_yawL_dr_helps_s0_b0_e14.gif: 100 frames, 2321 KB; strip frames [0, 19, 39, 59, 79, 99]

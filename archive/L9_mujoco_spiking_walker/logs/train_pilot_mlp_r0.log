@@ -1,0 +1,10 @@
+  data/l9_data/teacher_0.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/teacher_1.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/teacher_2.npz: 1000 steps x 256 envs (label mask 100.0%)
+pair mode: 690000 train pairs
+epoch   0: train_mse 0.00828 act 0.000 val_mse 0.00386 val_act 0.000 (0s, 1347 steps)
+epoch   5: train_mse 0.00181 act 0.000 val_mse 0.00176 val_act 0.000 (1s, 1347 steps)
+epoch  10: train_mse 0.00135 act 0.000 val_mse 0.00136 val_act 0.000 (3s, 1347 steps)
+epoch  15: train_mse 0.00115 act 0.000 val_mse 0.00118 val_act 0.000 (4s, 1347 steps)
+epoch  19: train_mse 0.00104 act 0.000 val_mse 0.00108 val_act 0.000 (5s, 1347 steps)
+saved -> data/l9_ckpt/pilot_mlp_r0.pt (val_mse 0.00108, 5s)

@@ -1,0 +1,23 @@
+[
+ {
+  "arm": "e-prop dev L16 nl2 s2 d5 SNN",
+  "net": 0,
+  "seed": 7000,
+  "tier1_PC2": "30/30",
+  "P1_PC1": null
+ },
+ {
+  "arm": "e-prop SNN",
+  "net": 0,
+  "seed": 7000,
+  "tier1_PC2": "30/30",
+  "P1_PC1": "1/30"
+ },
+ {
+  "arm": "e-prop dev L16 nl2 s2 d5 acc12 SNN",
+  "net": 0,
+  "seed": 7000,
+  "tier1_PC2": null,
+  "P1_PC1": null
+ }
+]

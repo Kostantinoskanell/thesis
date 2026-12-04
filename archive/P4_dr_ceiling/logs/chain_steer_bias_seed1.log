@@ -1,0 +1,7 @@
+{"rid": 511, "mode": "fixed:steer_bias", "beta": 0.0, "student": "snn:assets/snn_v2/snn_v2_seed1.pt", "episodes": 100, "steps": 52285, "reached": 0.41, "by_kind": {"steer_bias": [100, 0.41]}, "seeds": [9511000, 9511099], "minutes": 11.762962571779887, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round511.npz", "bytes": 7553520}
+{"out": "assets/snn_v2_ceil/ceil_steer_bias_seed1_r1.pt", "selected_epoch": 3, "val_acc": 0.6947246318337704, "val_reset": 0.6947246318337704, "val_carry": 0.48502118216663304}
+{"rid": 512, "mode": "fixed:steer_bias", "beta": 0.0, "student": "snn:assets/snn_v2_ceil/ceil_steer_bias_seed1_r1.pt", "episodes": 100, "steps": 43246, "reached": 0.59, "by_kind": {"steer_bias": [100, 0.59]}, "seeds": [9512000, 9512099], "minutes": 9.77862861553828, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round512.npz", "bytes": 6277299}
+{"out": "assets/snn_v2_ceil/ceil_steer_bias_seed1_r2.pt", "selected_epoch": 1, "val_acc": 0.6796650091599058, "val_reset": 0.6796650091599058, "val_carry": 0.48495158335514266}
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+e4e36d987a94768a33f598f7365ad1a865bbff21e37fc730e425dc12e7a6d606  assets/snn_v2_ceil/ceil_steer_bias_seed1.pt
+chain steer_bias seed 1 done

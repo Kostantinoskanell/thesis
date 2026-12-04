@@ -61,6 +61,24 @@ Naming (registered in scripts/powered_retest.py, parsed by parse_device_name):
        W0" (the anchor keeps pulling each programmed device towards its unquantised value,
        which SR turns into occasional pulses), i.e. a device-only effect without TD credit.
   Missing tokens are 0 (ideal); w defaults to 1 (range = +-max|W0|).
+
+D-A2 accumulate-then-write (archive/DA2_accumulate_write/README.md, sota_decisions D26), opt-in
+by the extra tokens "acc<bits>" [th<theta>]:
+  * a per-synapse digital accumulator (the "buffer") integrates the ideal (anchored) e-prop
+    update in units of one nominal device step, q = dW / dW_step;
+  * a device write is issued only when |acc| >= theta steps (default theta = 0.5, D26:
+    "write when |acc| >= dG/2"); n = sign(acc) * floor(|acc| - theta + 1) pulses (theta = 0.5:
+    round-to-nearest; theta = 1: truncation), and the NOMINAL written amount n is subtracted
+    from acc (carry of the residual; open loop, the device state is not read back), as in the
+    mixed-precision schemes of Nandakumar et al. (Front. Neurosci. 2020) and Demirag et al.
+    (ISCAS 2021, e-prop on PCM);
+  * acc<bits> with bits >= 4: two's-complement fixed point, 1 sign + 2 integer bits + (bits - 3)
+    fractional bits (range [-4, 4) steps, saturating), the incoming update stochastically
+    rounded to the buffer LSB (rounding token "rn" = round-to-nearest instead); acc0 = float64
+    buffer (the ideal-buffer reference).
+  e.g. "e-prop dev L16 nl2 s2 d5 acc16 SNN". The devices are the same as without the tokens
+  (same seeds), so the tier-1 "Frozen dev L16 nl2 s2 d5 SNN" stays the matched baseline.
+  Without the tokens the code path is unchanged (stochastic rounding of every update).
 """
 from __future__ import annotations
 
@@ -83,13 +101,19 @@ class DeviceConfig:
     prog: float | None = None        # programming-error sigma (None -> = c2c)
     range_scale: float = 1.0         # Wr = range_scale * max|W0| per layer
     rounding: str = "stochastic"     # "stochastic" | "nearest"
+    # D-A2 accumulate-then-write (None = off: every update is stochastically rounded to pulses)
+    acc_bits: int | None = None      # 0 = float64 buffer; >= 4 = fixed point, LSB = 2^-(bits-3) step
+    acc_theta: float = 0.5           # write threshold in nominal device steps
+    acc_round: str = "stochastic"    # rounding of the update into a fixed-point buffer
+    acc_strict: bool = False         # fire only if |acc| > theta (token "gt"); default >= theta
+    acc_verify: bool = False         # token "wv": read-back carry (write-verify), see _verify_carry
 
     @property
     def prog_sigma(self) -> float:
         return self.c2c if self.prog is None else self.prog
 
 
-_NAME_RE = re.compile(r"^(Frozen|e-prop|Anchor) dev L(\d+|inf)((?: [a-z]+[0-9.\-]+)*) SNN$")
+_NAME_RE = re.compile(r"^(Frozen|e-prop|Anchor) dev L(\d+|inf)((?: [a-z]+[0-9.\-]*)*) SNN$")
 
 
 def parse_device_name(name: str):
@@ -101,8 +125,26 @@ def parse_device_name(name: str):
     mode = m.group(1)
     cfg = DeviceConfig(levels=None if m.group(2) == "inf" else int(m.group(2)))
     for tok in m.group(3).split():
-        key, val = re.match(r"([a-z]+)([0-9.\-]+)", tok).groups()
-        if key == "nl":
+        if tok == "rn":                      # D-A2: round-to-nearest into the buffer
+            cfg.acc_round = "nearest"
+            continue
+        if tok == "gt":                      # D-A2 amendment: strict threshold |acc| > theta
+            cfg.acc_strict = True
+            continue
+        if tok == "wv":                      # D-A2 amendment 2: write-verify (read-back carry)
+            cfg.acc_verify = True
+            continue
+        mt = re.match(r"([a-z]+)([0-9.\-]+)$", tok)
+        if mt is None:
+            raise ValueError(f"unknown device token {tok!r} in {name!r}")
+        key, val = mt.groups()
+        if key == "acc":
+            cfg.acc_bits = int(val)
+            if cfg.acc_bits != 0 and cfg.acc_bits < 4:
+                raise ValueError("acc<bits>: bits must be 0 (float) or >= 4")
+        elif key == "th":
+            cfg.acc_theta = float(val)
+        elif key == "nl":
             p, _, d = val.partition("-")
             cfg.nl_p = float(p)
             cfg.nl_d = float(d) if d else float(p)
@@ -120,6 +162,11 @@ def parse_device_name(name: str):
             raise ValueError(f"unknown device token {tok!r} in {name!r}")
     if cfg.levels is not None and cfg.levels < 2:
         raise ValueError("levels must be >= 2")
+    if cfg.acc_bits is None and (cfg.acc_theta != 0.5 or cfg.acc_round != "stochastic" or cfg.acc_strict
+                                or cfg.acc_verify):
+        raise ValueError(f"th/rn tokens need acc<bits> in {name!r}")
+    if cfg.acc_bits is not None and cfg.levels is None:
+        raise ValueError("accumulate-then-write needs a finite level count")
     return mode, cfg
 
 
@@ -156,7 +203,7 @@ class DeviceArray:
 
     def __init__(self, W0: np.ndarray, cfg: DeviceConfig, rng_d2d: np.random.Generator,
                  rng_prog: np.random.Generator, rng_write: np.random.Generator,
-                 rng_read: np.random.Generator):
+                 rng_read: np.random.Generator, rng_acc: np.random.Generator | None = None):
         self.cfg = cfg
         self.shape = W0.shape
         self.Wr = cfg.range_scale * float(np.abs(W0).max())
@@ -184,6 +231,19 @@ class DeviceArray:
         self.g_prog = self.g.copy()
         self.n_pulses = 0            # total |pulses| issued
         self.n_events = 0            # device-write events (n != 0)
+        # D-A2 accumulate-then-write buffer (only allocated when enabled)
+        self.acc = None
+        if cfg.acc_bits is not None:
+            if cfg.levels is None:
+                raise ValueError("accumulate-then-write needs a finite level count")
+            self.acc = np.zeros(self.shape)              # in nominal device steps
+            self.rng_acc = rng_acc if rng_acc is not None else np.random.default_rng(0)
+            if cfg.acc_bits > 0:
+                self.acc_lsb = 2.0 ** -(cfg.acc_bits - 3)
+                self.acc_max = 4.0 - self.acc_lsb
+            self.n_acc_sat = 0       # saturation events of the fixed-point buffer
+            self.last_sign = np.zeros(self.shape)   # sign of each synapse's last write
+            self.n_reversals = 0     # writes opposite in sign to that synapse's previous write
 
     # weights ------------------------------------------------------------------------
     def read(self, noisy: bool = False) -> np.ndarray:
@@ -201,6 +261,12 @@ class DeviceArray:
                 return
             P = 1.0
             n = dW / (2.0 * self.Wr)                           # "pulses" = fraction of range
+        elif self.acc is not None:                             # D-A2 accumulate-then-write
+            P = cfg.levels - 1
+            n = self._accumulate(dW / (2.0 * self.Wr) * P)
+            if n is None:
+                return
+            g_old = self.g
         else:
             P = cfg.levels - 1
             q = dW / (2.0 * self.Wr) * P
@@ -224,6 +290,57 @@ class DeviceArray:
             sig = cfg.c2c * (np.sqrt(np.abs(n)) if cfg.levels is not None else 1.0)
             g = g + np.where(n != 0, self.rng_write.normal(0.0, 1.0, self.shape) * sig, 0.0)
         self.g = np.clip(g, self.a, self.b)
+        if self.acc is not None and cfg.acc_verify:
+            self._verify_carry(n, g_old, P)
+
+    def _verify_carry(self, n: np.ndarray, g_old: np.ndarray, P: int) -> None:
+        """D-A2 amendment 2, write-verify as a read-back carry: after the pulses, read the
+        device and replace the nominal carry (acc -= n) by the REALISED change, acc -= dg * P
+        (dg in nominal-range units, so dg * P is in nominal steps). Nonlinear step sizes, c2c
+        noise and clipping at the device bounds are thus corrected over the following writes
+        instead of being forgotten. The correction is rounded to the buffer LSB (nearest)."""
+        corr = np.where(n != 0, n - (self.g - g_old) * P, 0.0)
+        if self.cfg.acc_bits > 0:
+            corr = np.round(corr / self.acc_lsb) * self.acc_lsb
+            self.acc = np.clip(self.acc + corr, -self.acc_max - self.acc_lsb, self.acc_max)
+        else:
+            self.acc = self.acc + corr
+
+    def _accumulate(self, q: np.ndarray):
+        """Add the update q (nominal device steps) to the buffer; return the integer pulse
+        counts to write now (None if no device fires) and carry the nominal residual."""
+        cfg = self.cfg
+        if cfg.acc_bits == 0:
+            acc = self.acc + q
+        else:
+            x = q / self.acc_lsb
+            if cfg.acc_round == "stochastic":
+                fl = np.floor(x)
+                x = fl + (self.rng_acc.random(self.shape) < (x - fl))
+            else:
+                x = np.round(x)
+            acc = self.acc + x * self.acc_lsb       # exact: integer multiples of a power of 2
+            sat = np.abs(acc) > self.acc_max
+            if sat.any():
+                self.n_acc_sat += int(sat.sum())
+                acc = np.clip(acc, -self.acc_max - self.acc_lsb, self.acc_max)
+        # NB (D-A2 finding): with ">=" and theta = 0.5 a buffer sitting exactly at +-0.5 steps
+        # fires, lands at -+0.5 and fires again next decision (tie toggling); "gt" avoids it
+        fire = (np.abs(acc) > cfg.acc_theta) if cfg.acc_strict else (np.abs(acc) >= cfg.acc_theta)
+        if not fire.any():
+            self.acc = acc
+            return None
+        n = np.where(fire, np.sign(acc) * np.floor(np.abs(acc) - cfg.acc_theta + 1.0), 0.0)
+        self.acc = acc - n                          # nominal carry (open loop)
+        k = int((n != 0).sum())
+        if k == 0:
+            return None
+        self.n_pulses += int(np.abs(n).sum())
+        self.n_events += k
+        sg = np.sign(n)
+        self.n_reversals += int(((sg != 0) & (sg == -self.last_sign)).sum())
+        self.last_sign = np.where(sg != 0, sg, self.last_sign)
+        return n
 
 
 class EPropDeviceController(EPropNavController):
@@ -244,9 +361,11 @@ class EPropDeviceController(EPropNavController):
         ds = [int(x) for x in np.atleast_1d(device_seed)]
         mk = lambda k: np.random.default_rng([0xDA, *ds, k])
         rng_d2d, rng_prog, rng_write, rng_read = mk(1), mk(2), mk(3), mk(4)
+        rng_acc = mk(5) if device.acc_bits is not None else None   # D-A2 buffer rounding only
         self.arrays: dict[int, DeviceArray] = {}
         for i in self.plastic_layers:
-            arr = DeviceArray(self.W0[i], device, rng_d2d, rng_prog, rng_write, rng_read)
+            arr = DeviceArray(self.W0[i], device, rng_d2d, rng_prog, rng_write, rng_read,
+                              rng_acc=rng_acc)
             self.arrays[i] = arr
             self.layers[i].W[...] = arr.read()
             if learn:
@@ -292,4 +411,9 @@ class EPropDeviceController(EPropNavController):
             d[f"dWprog_L{i}"] = float(np.linalg.norm(W - self.W_prog[i]))
             d[f"pulses_L{i}"] = arr.n_pulses
             d[f"events_L{i}"] = arr.n_events
+            if arr.acc is not None:                  # D-A2 buffer statistics
+                d[f"accabs_L{i}"] = float(np.abs(arr.acc).mean())
+                d[f"accmax_L{i}"] = float(np.abs(arr.acc).max())
+                d[f"accsat_L{i}"] = arr.n_acc_sat
+                d[f"rev_L{i}"] = arr.n_reversals          # cumulative, like pulses/events
         return d

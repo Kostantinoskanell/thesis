@@ -1,0 +1,79 @@
+{
+ "rule": "preregistration.json selection_rule_phase2",
+ "choice": "t2c_sp",
+ "reason": "qualifying arms ['t2c', 't2c_sp']; lowest int8 energy",
+ "teacher_xy": 0.08338124361016329,
+ "per_arm": {
+  "t2c": {
+   "falls_per_seed": [
+    0,
+    0,
+    0
+   ],
+   "xy_err_per_seed": [
+    0.10820174779090364,
+    0.11429510550479628,
+    0.12394604481038755
+   ],
+   "e_int8_regs_nj": 175.85388100863042
+  },
+  "t1c_sp": {
+   "falls_per_seed": [
+    2,
+    1,
+    0
+   ],
+   "xy_err_per_seed": [
+    0.15449934098678927,
+    0.14935714865707944,
+    0.1555478359587081
+   ],
+   "e_int8_regs_nj": 23.30736583391896
+  },
+  "t2c_sp": {
+   "falls_per_seed": [
+    0,
+    0,
+    0
+   ],
+   "xy_err_per_seed": [
+    0.12640897702367532,
+    0.13089655204255357,
+    0.13067278043772307
+   ],
+   "e_int8_regs_nj": 25.76113570903823
+  },
+  "cpg_t2c_sp": {
+   "falls_per_seed": [
+    3,
+    5,
+    5
+   ],
+   "xy_err_per_seed": [
+    0.12684024631522073,
+    0.12943675781859282,
+    0.1282926725763907
+   ],
+   "e_int8_regs_nj": 60.088014704729865
+  },
+  "cpg_t3c_sp": {
+   "falls_per_seed": [
+    1,
+    0,
+    4
+   ],
+   "xy_err_per_seed": [
+    0.13102977665099014,
+    0.12352269379503317,
+    0.12074202532095919
+   ],
+   "e_int8_regs_nj": 96.46635324784522
+  }
+ },
+ "seeds": [
+  "t2c_sp_s0",
+  "t2c_sp_s1",
+  "t2c_sp_s2"
+ ],
+ "selection_file": "archive/L9_mujoco_spiking_walker/results/selection/walk_sel_final.json"
+}

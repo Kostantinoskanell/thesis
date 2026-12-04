@@ -1,0 +1,4 @@
+/home/ricky-stanicky/Bobot_Kanellos/thesis/scripts/l9c_ppo.py:295: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  stats.append((float(pg), float(vl), float(bc), float(ratio.detach().mean())))
+{"it": 0, "reward_per_step": 0.8799, "falls": 0, "power": 102.9988, "track": 0.2956, "beta": 1.0, "pg": 0.1504, "vloss": 0.0277, "bc": 0.0313, "ratio": 0.9273, "ratio_first": 1.0, "ratio_last": 0.9192, "std": 0.1003, "mu_parity": 0.0, "mu_parity_mean": 0.0, "mu_div_frac": 0.0, "mu_div_t0": -1.0, "pg_masked_frac": 0.0, "seconds": 10.7258}

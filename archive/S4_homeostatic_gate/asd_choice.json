@@ -1,0 +1,27 @@
+{
+ "variant": "Frozen ASD SNNv2@a4",
+ "arm": "Frozen ASD SNNv2",
+ "params": {
+  "lam_theta": 0.0625,
+  "theta_max_mult": 4.0,
+  "a": 1.189207115002721
+ },
+ "flag": null,
+ "prereg_sha256": "2e0b89728bd3bb0608446656cc5a2a5bf8eea242b1e8cc8a3a68ade35f3618dc",
+ "screening": {
+  "scr_asd_yaw|Frozen ASD SNNv2@a1": 50.55555555555554,
+  "scr_asd_yaw|Frozen ASD SNNv2@a8": 51.11111111111111,
+  "scr_asd_yaw|Frozen ASD SNNv2@a8|delta": 0.5555555555555554,
+  "scr_asd_yaw|Frozen ASD SNNv2@a4": 51.66666666666667,
+  "scr_asd_yaw|Frozen ASD SNNv2@a4|delta": 1.1111111111111114,
+  "scr_asd_none|Frozen ASD SNNv2@a1": 88.33333333333334,
+  "scr_asd_none|Frozen ASD SNNv2@a8": 89.44444444444444,
+  "scr_asd_none|Frozen ASD SNNv2@a8|delta": 1.1111111111111107,
+  "scr_asd_none|Frozen ASD SNNv2@a4": 88.88888888888889,
+  "scr_asd_none|Frozen ASD SNNv2@a4|delta": 0.5555555555555546
+ },
+ "log": [
+  "not excluded by scr_asd_none: ['Frozen ASD SNNv2@a8', 'Frozen ASD SNNv2@a4']",
+  "CHOICE: Frozen ASD SNNv2@a4"
+ ]
+}

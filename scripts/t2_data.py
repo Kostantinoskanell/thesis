@@ -63,6 +63,8 @@ def build(rounds, faults=True, motion=False, n_resample=2, temp=0.5, seed=0,
         ddir = Path(os.environ.get("NMC_T2_DATA", ROOT / "data" / "t2"))
         d = np.load(ddir / f"round{r}.npz", allow_pickle=True)
         teacher_driven = float(d["beta"]) >= 1.0
+        if "no_resample" in d.files and bool(d["no_resample"]):
+            teacher_driven = False      # P4 rounds: never stack extra sampled faults (additive)
         for k in range(len(d["seeds"])):
             m = d["ep"] == k
             obs, q, a = d["obs"][m], d["q"][m], d["a_teacher"][m].astype(np.int64)

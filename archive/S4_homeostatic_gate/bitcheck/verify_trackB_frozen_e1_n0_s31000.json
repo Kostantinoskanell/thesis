@@ -1,0 +1,272 @@
+[
+{
+"ep": 0,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 529,
+"env_seed": 3100000
+},
+{
+"ep": 1,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 317,
+"env_seed": 3100001
+},
+{
+"ep": 2,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 587,
+"env_seed": 3100002
+},
+{
+"ep": 3,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 468,
+"env_seed": 3100003
+},
+{
+"ep": 4,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 491,
+"env_seed": 3100004
+},
+{
+"ep": 5,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 459,
+"env_seed": 3100005
+},
+{
+"ep": 6,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 613,
+"env_seed": 3100006
+},
+{
+"ep": 7,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 329,
+"env_seed": 3100007
+},
+{
+"ep": 8,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 242,
+"env_seed": 3100008
+},
+{
+"ep": 9,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 304,
+"env_seed": 3100009
+},
+{
+"ep": 10,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 427,
+"env_seed": 3100010
+},
+{
+"ep": 11,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 602,
+"env_seed": 3100011
+},
+{
+"ep": 12,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 532,
+"env_seed": 3100012
+},
+{
+"ep": 13,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 521,
+"env_seed": 3100013
+},
+{
+"ep": 14,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 319,
+"env_seed": 3100014
+},
+{
+"ep": 15,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 485,
+"env_seed": 3100015
+},
+{
+"ep": 16,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 495,
+"env_seed": 3100016
+},
+{
+"ep": 17,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 539,
+"env_seed": 3100017
+},
+{
+"ep": 18,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 708,
+"env_seed": 3100018
+},
+{
+"ep": 19,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 558,
+"env_seed": 3100019
+},
+{
+"ep": 20,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 545,
+"env_seed": 3100020
+},
+{
+"ep": 21,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 293,
+"env_seed": 3100021
+},
+{
+"ep": 22,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 247,
+"env_seed": 3100022
+},
+{
+"ep": 23,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 267,
+"env_seed": 3100023
+},
+{
+"ep": 24,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 537,
+"env_seed": 3100024
+},
+{
+"ep": 25,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 194,
+"env_seed": 3100025
+},
+{
+"ep": 26,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 476,
+"env_seed": 3100026
+},
+{
+"ep": 27,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 441,
+"env_seed": 3100027
+},
+{
+"ep": 28,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 199,
+"env_seed": 3100028
+},
+{
+"ep": 29,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 502,
+"env_seed": 3100029
+}
+]

@@ -1,0 +1,6 @@
+step 0/1000  falls so far 0  (0s)
+step 200/1000  falls so far 0  (7s)
+step 400/1000  falls so far 10  (14s)
+step 600/1000  falls so far 18  (21s)
+step 800/1000  falls so far 29  (28s)
+saved data/l9_final/own_mlp_s2.npz: 1000 steps x 256 envs, falls 39, 37s

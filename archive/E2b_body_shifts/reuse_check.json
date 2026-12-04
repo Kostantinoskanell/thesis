@@ -1,0 +1,22 @@
+{
+ "actuator_asym": {
+  "compared": 5400,
+  "identical": 5400,
+  "s4b_rows": 5400
+ },
+ "torque_loss": {
+  "compared": 5400,
+  "identical": 5400,
+  "s4b_rows": 5400
+ },
+ "payload": {
+  "compared": 5400,
+  "identical": 5400,
+  "s4b_rows": 5400
+ },
+ "terrain": {
+  "compared": 5400,
+  "identical": 5400,
+  "s4b_rows": 5400
+ }
+}

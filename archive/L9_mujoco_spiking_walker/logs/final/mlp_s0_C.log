@@ -1,0 +1,17 @@
+  data/l9_data/teacher_0.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/teacher_1.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/teacher_2.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/dagger_pilot_t2c_r1.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/dagger_pilot_t2c_r2.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/dagger_pilot_t2c_r3.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/dagger_pilot_t2c_r4.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/dagger_pilot_cpg_r1.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/dagger_pilot_cpg_r2.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/dagger_pilot_cpg_r3.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_final/own_mlp_s0.npz: 1000 steps x 256 envs (label mask 100.0%)
+warm-started from data/l9_final/mlp_s0_B.pt
+pair mode: 2530000 train pairs
+epoch   0: train_mse 0.00168 act 0.000 val_mse 0.00182 val_act 0.000 (3s, 4941 steps)
+epoch   5: train_mse 0.00156 act 0.000 val_mse 0.00171 val_act 0.000 (16s, 4941 steps)
+epoch   9: train_mse 0.00148 act 0.000 val_mse 0.00163 val_act 0.000 (26s, 4941 steps)
+saved -> data/l9_final/mlp_s0.pt (val_mse 0.00163, 26s)

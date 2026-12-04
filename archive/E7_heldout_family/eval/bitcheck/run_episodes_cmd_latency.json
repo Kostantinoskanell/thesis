@@ -1,0 +1,33 @@
+{
+ "exp": "cmd_latency",
+ "arms": {
+  "Frozen SNNv2": {
+   "base": "Frozen SNNv2"
+  },
+  "ThreshAdapt SNNv2": {
+   "base": "ThreshAdapt SNNv2",
+   "params": {
+    "eta": 0.0009765625
+   }
+  },
+  "Frozen SNNv2@DR": {
+   "base": "Frozen SNNv2",
+   "ckpt": "assets/snn_v2_dr/snn_v2_dr_seed{net}.pt"
+  },
+  "Frozen SNNv2@ceil": {
+   "base": "Frozen SNNv2",
+   "ckpt": "assets/snn_v2_ceil/ceil_cmd_latency_seed{net}.pt"
+  }
+ },
+ "eps": 30,
+ "mujoco": "3.17.0",
+ "python": "3.11.17",
+ "started": "2026-12-03T16:25:36+0200",
+ "n_units": 120,
+ "units_subset": [
+  [
+   1,
+   8001
+  ]
+ ]
+}

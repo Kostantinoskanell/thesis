@@ -1,0 +1,146 @@
+{
+ "id": "E2b_body_shifts",
+ "written": "2026-12-03T19:54:13+0200",
+ "status": "PRE-REGISTERED before any E2b evaluation episode. Only bit-checks had been run (archived rows re-run: S4b F/TA/gated units, P4 DR, S5 integral, BL escape; plus runner-equivalence on bit-check-only unit seed 9790), all identical (bitcheck/bitcheck_result.json). scripts/e2b_runner.py refuses to run if this file changes.",
+ "question": "On the E2 body shifts (actuator_asym, torque_loss, payload, terrain ice), how do all adaptation arms compare with Frozen SNN v2, and is the D30 gate / D34 integral arm protective (non-harmful) on shifts it was never designed or screened on?",
+ "arms": {
+  "Frozen SNNv2": {},
+  "ThreshAdapt SNNv2": {
+   "eta": 0.0009765625
+  },
+  "ThreshAdapt gated SNNv2": {
+   "eta": 0.0009765625,
+   "gate_gain": 1.0,
+   "gate_beta": 0.015625,
+   "gate_rev": 0.03125,
+   "gate_lo": 0.2,
+   "gate_hi": 0.4
+  },
+  "Frozen SNNv2@DR": {
+   "_ckpt": "assets/snn_v2_dr/snn_v2_dr_seed{net}.pt"
+  },
+  "ThreshIntegral SNNv2": {
+   "eta": 0.0009765625,
+   "gate_gain": 1.0,
+   "gate_beta": 0.015625,
+   "gate_rev": 0.03125,
+   "gate_lo": 0.2,
+   "gate_hi": 0.4,
+   "eta_i": 0.001953125,
+   "lam_i": 0.00390625,
+   "k_sign": "true",
+   "i_max": 0.0625
+  },
+  "e-prop SNNv2": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ],
+   "eta_layers": {
+    "0": 0.07719,
+    "-1": 0.002694
+   }
+  },
+  "R-STDP SNNv2": {
+   "eta": 0.005,
+   "anchor": 0.005,
+   "plastic_layers": [
+    0,
+    -1
+   ]
+  },
+  "Frozen SNNv2+escape": {
+   "_base": "Frozen SNNv2",
+   "_breaker": {
+    "mode": "escape",
+    "k_s": 2,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  }
+ },
+ "arm_sources": {
+  "Frozen SNNv2": "assets/snn_v2/snn_v2_seed{net}.pt",
+  "ThreshAdapt SNNv2": "P3 eta_choice.json chosen_params.ThreshAdapt (sha256 LF 41c216c7..., recorded CRLF 242f37b4..., debug-log 2026-11-27)",
+  "ThreshAdapt gated SNNv2": "D30, archive/S4_homeostatic_gate/gate_choice.json params (sha256 8974246d...)",
+  "Frozen SNNv2@DR": "P4 DR-frozen nets assets/snn_v2_dr/snn_v2_dr_seed{net}.pt; their DR distribution (steer_bias, cmd_latency, lidar_yaw, traps, fault mix) contains NO body shift -> held-out for DR too",
+  "ThreshIntegral SNNv2": "D34(e), archive/S5_integral_threshold/integral_choice.json params (sha256 6b3f11d3...), loadings archive/S5_integral_threshold/loadings/ (no-shift data); never run on any body shift -> this is its held-out test",
+  "e-prop SNNv2": "P3 eta_choice.json chosen_params.e-prop (layer-wise eta 0.07719 / 0.002694, anchor 0.005)",
+  "R-STDP SNNv2": "P3 eta_choice.json chosen_params.R-STDP (eta 0.005, anchor 0.005)",
+  "Frozen SNNv2+escape": "BL escape reflex, archive/BL_deadlock_baselines/choice.json choice.esc (sha256 e17ea4fe...); scripts/bl_runner.DeadlockBreaker imported unchanged (bl_runner.py sha256 0ae1a548... at prereg)",
+  "not_run": "offline-retrain ceilings: no body-shift ceiling nets exist (P4 trained steer_bias / cmd_latency / lidar_yaw / trap only) -> % of ceiling is not reported; ThreshAdapt@DR, BL noise arm not included"
+ },
+ "code": {
+  "scripts/e2b_runner.py": "99432b99436c97a74c88d79f880f0838313829e2526786b4f2690902bdb281d4",
+  "scripts/bl_runner.py": "0ae1a54827735e6fb09b76d1adaeea34c576d7cdf4456d4953dc29542ebcfdc4",
+  "src/nmc/controllers/thresh_integral.py": "db7e3b70e805f61435c94cec04a57607c572436577d8c177532b06a1f12a23a9",
+  "scripts/p2_runner.py": "0b5ec595c011ec7cba82be6454a1ad27008ad89948fad0a9859d0b9416634ed7"
+ },
+ "shifts": {
+  "actuator_asym": {
+   "severity": 0.6,
+   "note": "left legs FL+RL PD gains + torque limit x0.6 (R4_CHOSEN; S4b primary)"
+  },
+  "torque_loss": {
+   "severity": 0.57,
+   "note": "all 12 servos x0.57"
+  },
+  "payload": {
+   "severity": 9.0,
+   "note": "+9 kg on the trunk"
+  },
+  "terrain": {
+   "severity": 0.2,
+   "note": "floor friction 0.2 (ice; R4_CHOSEN). Sand (mu 1.6) was screened by R4 at 65% success (outside the 20-60% band) and never chosen -> not run."
+  },
+  "onset_s": 3.0,
+  "params": "defaults (scripts/p2_shifts.py); AU shift_sanity.json confirms onset at t = 3 s and documented size"
+ },
+ "units": {
+  "seed_blocks": [
+   [
+    9200,
+    9220
+   ],
+   [
+    9700,
+    9720
+   ]
+  ],
+  "per_shift": "3 nets x unit seeds 9200-9219 (S4b units) + 9700-9719 (fresh) = 120 units, the same units for every shift and arm; 30 episodes per unit; plastic state carried across the 30 episodes (as P3/S4b/S5)",
+  "env_seeds": "seed*100 + ep: 920000-921929 (S4b) and 970000-971929 (fresh), identical for all arms -> paired",
+  "fresh_disjoint_from": "P1/D-A 7000-7119 (env 700000+), P3/S4/P4 eval 8000-8039 (800000+), S4b/L9b 9200-9359, E56 9500-9639 (950000-963929), P2 calib 9900-9901, S5 4100-4319, BL screening 47000-47101, E1 31000+ (3.1M+), screening 50000+/60000+ (5M+/6M+), T2 30000-30149, t2_collect 20000+, L-C 14000-16999, L-C2 86000-88999, P4 collection 9.4M-9.98M, E7 9.9M+/20M+/21M+. 9790 (env 979000-979029) is bit-check only and never evaluated.",
+  "reuse": "S4b rows (archive/S4b_gate_heldout/runs/<shift>/) exist for Frozen / ThreshAdapt / gated on the 60 S4b units. They are re-run here with the logging runner (needed for trunk height) and must be identical in reached/collision/collision_kind/fell/steps/env_seed. Primary analysis uses the S4b rows for those 180 unit-arm cells per shift; if any re-run row differs, the mismatch is reported (debug-log) and the S4b rows stay authoritative."
+ },
+ "sample_size": {
+  "choice": "120 units per cell (not 60)",
+  "mde_basis": "S4b unit-level SD of paired differences vs Frozen 9.8-12.7 pts (60 units). With 60 units: MDE (80% power, two-sided, Holm worst case alpha 0.05/28) 5.0-6.5 pts, and TOST +-5 under Holm over 8 has 80% power only if |true delta| <= 0.2-0.8 pts. With 120 units: MDE 3.5-4.6 pts; TOST 80% power for |true delta| <= 1.1-2.0 pts."
+ },
+ "statistics": {
+  "unit_statistic": "per-unit success rate over 30 episodes, complete units only (all 8 arms x 30 episodes)",
+  "paired_delta": "mean over units of arm - Frozen in percentage points; bootstrap 95% CI (10k resamples, seed 0, over units); paired t; Wilcoxon reported",
+  "primary_family": "each of the 7 non-Frozen arms vs Frozen per shift: two-sided paired t, Holm over 7 arms x 4 shifts = 28 tests. 'helps' iff delta > 0 and Holm p < 0.05; 'hurts' iff delta < 0 and Holm p < 0.05; else 'null'.",
+  "tost": "two one-sided paired t tests, margin +-5 pts, p = max; for D30-gated and D34-integral only; Holm over 2 arms x 4 shifts = 8",
+  "non_harm_rule": "per (arm in {gated, integral}, shift): NON-HARM iff TOST Holm p < 0.05 OR 'helps' in the primary family; HARM iff 'hurts' in the primary family AND TOST Holm p >= 0.05; else INCONCLUSIVE",
+  "verdict_per_arm": "PROTECTIVE (held-out) iff NON-HARM on all 4 shifts; NOT PROTECTIVE iff HARM on >= 1 shift; else PARTIAL. For D34 this is a genuine held-out test. For D30 it is a replication+extension (60 of the 120 units were S4b's); its fresh-only (9700-9719) result is reported as a secondary replication.",
+  "adaptive_D34": "secondary: D34 'adaptive' on a shift iff Integral 'helps' in the primary family (R7 predicted a gain on actuator_asym)",
+  "R4_adapts": "secondary, R4 sec. 5: an arm adapts on a shift iff it 'helps' vs Frozen (primary family) AND its point estimate vs DR-frozen >= 0",
+  "secondary_contrasts": "Integral - gated, Integral - ThreshAdapt, gated - ThreshAdapt per shift (Holm over these 12), and every arm vs DR-frozen (unadjusted), all exploratory-free secondary",
+  "outcome_split": "5-way per episode with one priority (AU problem H): success (reached) > static collision > moving (dynamic) collision > fall > timeout; per arm % of episodes; unit-mean delta vs Frozen with bootstrap CI",
+  "collapse_relabel": "secondary only: an episode that did NOT reach the goal and in which the trunk height (env.bot.data.qpos[2], logged every decision) stayed < 0.20 m for > 1 s (>= 26 consecutive decisions) is relabelled 'fall (collapse)' regardless of its original failure label (the collapse started before the terminal event by construction). Reached episodes are not changed (success unaffected). Report the relabelled split, the counts moved from timeout / collision / fall, and the relabelled fall delta vs Frozen.",
+  "other_secondary": "per-net signs; learning curves (success per episode, DiD first 5 vs last 5 episodes) descriptive; weight-log summaries (threshold drift, gate closure, integral |I|, weight change); BL n_escape and max standstill; S4b-unit-only and fresh-unit-only estimates for every arm",
+  "exploratory_label": "anything chosen after seeing results is labelled exploratory"
+ },
+ "pre_stated_expectations": "S4b/R4: body shifts fail mostly by falls (19-35%), a navigator-level rule has little leverage -> expect most arms ~ Frozen on torque_loss, payload, terrain; on actuator_asym ThreshAdapt hurt (-4.4, extra static collisions) and gated reduced it. R7/S5 predicted a D34 gain on actuator_asym (a one-sided pull). P3: e-prop / R-STDP never differed from Frozen. P4: DR ~ Frozen. BL escape should matter only where timeouts/standstills are common (few here: <=1.3% timeouts in S4b), unless collapsed robots count as standstills.",
+ "gifs": {
+  "rule_A": "per shift: arms Frozen / ThreshAdapt / gated / integral; scan units in order seed 9200..9219, 9700..9719, net 0..2, episode 0..29; take the first episode in which at least one of the 4 arms reaches the goal and at least one fails (5-way outcome)",
+  "rule_B": "per shift: same 4 arms; the first episode (same scan order) in which Frozen's episode is relabelled 'fall (collapse)' by the collapse rule; if none exists for that shift, the first episode in which Frozen falls",
+  "render": "top-down arena with trails per arm (4 panels) + chase camera per arm; every replay must reproduce its logged row (reached/collision/kind/fell/steps) or it is reported as a mismatch",
+  "size": "< 400 KB each"
+ },
+ "resources": "<= 5 worker processes, total RSS <= 6 GB, stop if available memory < 6 GB"
+}

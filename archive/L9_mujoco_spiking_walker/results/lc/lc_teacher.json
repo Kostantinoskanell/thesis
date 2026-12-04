@@ -1,0 +1,169 @@
+{
+ "walker": "teacher",
+ "eps": 20,
+ "reached": 0.85,
+ "collision": 0.15,
+ "fell": 0.0,
+ "rows": [
+  {
+   "ep": 0,
+   "env_seed": 77000,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 384
+  },
+  {
+   "ep": 1,
+   "env_seed": 77001,
+   "reached": 0,
+   "collision": 1,
+   "fell": 0,
+   "steps": 283
+  },
+  {
+   "ep": 2,
+   "env_seed": 77002,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 324
+  },
+  {
+   "ep": 3,
+   "env_seed": 77003,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 316
+  },
+  {
+   "ep": 4,
+   "env_seed": 77004,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 268
+  },
+  {
+   "ep": 5,
+   "env_seed": 77005,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 261
+  },
+  {
+   "ep": 6,
+   "env_seed": 77006,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 235
+  },
+  {
+   "ep": 7,
+   "env_seed": 77007,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 292
+  },
+  {
+   "ep": 8,
+   "env_seed": 77008,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 251
+  },
+  {
+   "ep": 9,
+   "env_seed": 77009,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 286
+  },
+  {
+   "ep": 10,
+   "env_seed": 77010,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 233
+  },
+  {
+   "ep": 11,
+   "env_seed": 77011,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 219
+  },
+  {
+   "ep": 12,
+   "env_seed": 77012,
+   "reached": 0,
+   "collision": 1,
+   "fell": 0,
+   "steps": 109
+  },
+  {
+   "ep": 13,
+   "env_seed": 77013,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 287
+  },
+  {
+   "ep": 14,
+   "env_seed": 77014,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 261
+  },
+  {
+   "ep": 15,
+   "env_seed": 77015,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 291
+  },
+  {
+   "ep": 16,
+   "env_seed": 77016,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 282
+  },
+  {
+   "ep": 17,
+   "env_seed": 77017,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 337
+  },
+  {
+   "ep": 18,
+   "env_seed": 77018,
+   "reached": 0,
+   "collision": 1,
+   "fell": 0,
+   "steps": 253
+  },
+  {
+   "ep": 19,
+   "env_seed": 77019,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "steps": 250
+  }
+ ]
+}

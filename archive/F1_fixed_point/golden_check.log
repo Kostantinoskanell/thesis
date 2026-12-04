@@ -1,0 +1,121 @@
+int16 (sanity)           agree 0.9984  logit err med 0.0000 (5 s)
+int8                     agree 0.9563  logit err med 0.0730 (4 s)
+int6                     agree 0.9324  logit err med 0.1240 (4 s)
+int4                     agree 0.7670  logit err med 0.2979 (4 s)
+int3                     agree 0.6527  logit err med 0.5204 (5 s)
+int2                     agree 0.6873  logit err med 0.5703 (6 s)
+int8 per-channel         agree 0.9705  logit err med 0.0450 (8 s)
+int6 per-channel         agree 0.9541  logit err med 0.0845 (4 s)
+int4 per-channel         agree 0.9087  logit err med 0.1809 (4 s)
+int8, x 6 bit            agree 0.9552  logit err med 0.0748 (4 s)
+int8, x 4 bit            agree 0.9444  logit err med 0.0916 (4 s)
+int8, leak 8 bit         agree 0.9565  logit err med 0.0724 (4 s)
+int8, leak 12 bit        agree 0.9560  logit err med 0.0729 (4 s)
+int8, F = 0/0/0          agree 0.9567  logit err med 0.0730 (4 s)
+int8, F = 0/4/4          agree 0.9565  logit err med 0.0730 (4 s)
+int8, Fa 6               agree 0.9572  logit err med 0.0729 (4 s)
+int8, mem 24 bit         agree 0.9563  logit err med 0.0730 (4 s)
+int8, mem 20 bit         agree 0.9563  logit err med 0.0730 (4 s)
+int8, mem 16 bit         INVALID: KA * A or the threshold overflows: reduce frac_bits / adapt_frac_bits
+int8, F=0/0/0, mem 16    INVALID: KA * A or the threshold overflows: reduce frac_bits / adapt_frac_bits
+int8, sd k=4             agree 0.9381  logit err med 0.1077 (4 s)
+int8, sd k=0             agree 0.9211  logit err med 0.1411 (4 s)
+  config  net  decisions  action_agree  dth_maxerr  dth_err_median  dth_absmean_float
+0  int16    0       2961      0.994596    0.016945        0.004463           0.061571
+1  int16    1       3247      0.992917    0.012289        0.005180           0.060470
+2  int16    2       2693      0.994801    0.026007        0.005175           0.062209
+3   int8    0       2961      0.962175    0.047600        0.025938           0.061571
+4   int8    1       3247      0.944256    0.075706        0.032547           0.060470
+5   int8    2       2693      0.963981    0.056626        0.031238           0.062209
+      eta  net                             state  decisions  dth_maxerr  dth_err_median  final_absmean_float  final_absmean_int  final_corr  final_frac_zero_int  final_frac_zero_float
+0    2^-8    0            16-bit state (default)       2961    0.003891        0.003873             0.064614           0.064336    0.999961             0.219727               0.254883
+1    2^-8    0     8-bit state, round-to-nearest       2961    0.500000        0.480469             0.064614           0.123970    0.047799             0.349609               0.254883
+2    2^-8    0  8-bit state, stochastic rounding       2961    0.112664        0.083214             0.064614           0.062351    0.980019             0.302734               0.254883
+3    2^-8    0       8-bit dth + SR, 11-bit rate       2961    0.101787        0.074808             0.064614           0.064388    0.983583             0.297852               0.254883
+4    2^-8    1            16-bit state (default)       3247    0.003891        0.003881             0.069020           0.068743    0.999962             0.219727               0.249023
+5    2^-8    1     8-bit state, round-to-nearest       3247    0.500000        0.492188             0.069020           0.121265    0.119145             0.382812               0.249023
+6    2^-8    1  8-bit state, stochastic rounding       3247    0.107989        0.083609             0.069020           0.066475    0.982293             0.324219               0.249023
+7    2^-8    1       8-bit dth + SR, 11-bit rate       3247    0.096482        0.070079             0.069020           0.068096    0.985384             0.317383               0.249023
+8    2^-8    2            16-bit state (default)       2693    0.003891        0.003860             0.071020           0.070719    0.999961             0.233398               0.253906
+9    2^-8    2     8-bit state, round-to-nearest       2693    0.500000        0.500000             0.071020           0.112888    0.078710             0.394531               0.253906
+10   2^-8    2  8-bit state, stochastic rounding       2693    0.129551        0.085446             0.071020           0.067364    0.981596             0.320312               0.253906
+11   2^-8    2       8-bit dth + SR, 11-bit rate       2693    0.095574        0.070006             0.071020           0.068913    0.984865             0.320312               0.253906
+12  2^-10    0            16-bit state (default)       2961    0.003888        0.003845             0.023124           0.022929    0.999734             0.219727               0.298828
+13  2^-10    0     8-bit state, round-to-nearest       2961    0.189168        0.164101             0.023124           0.000000    0.000000             1.000000               0.298828
+14  2^-10    0  8-bit state, stochastic rounding       2961    0.083271        0.052775             0.023124           0.023304    0.962017             0.355469               0.298828
+15  2^-10    0       8-bit dth + SR, 11-bit rate       2961    0.083271        0.052785             0.023124           0.024097    0.961284             0.333008               0.298828
+16  2^-10    1            16-bit state (default)       3247    0.003891        0.003867             0.025200           0.025010    0.999729             0.223633               0.296875
+17  2^-10    1     8-bit state, round-to-nearest       3247    0.201907        0.152934             0.025200           0.000000    0.000000             1.000000               0.296875
+18  2^-10    1  8-bit state, stochastic rounding       3247    0.076483        0.050235             0.025200           0.025414    0.965357             0.369141               0.296875
+19  2^-10    1       8-bit dth + SR, 11-bit rate       3247    0.076483        0.049206             0.025200           0.026001    0.966102             0.361328               0.296875
+20  2^-10    2            16-bit state (default)       2693    0.003890        0.003683             0.025766           0.025555    0.999762             0.244141               0.307617
+21  2^-10    2     8-bit state, round-to-nearest       2693    0.198820        0.153492             0.025766           0.000000    0.000000             1.000000               0.307617
+22  2^-10    2  8-bit state, stochastic rounding       2693    0.085043        0.052230             0.025766           0.024906    0.964041             0.363281               0.307617
+23  2^-10    2       8-bit dth + SR, 11-bit rate       2693    0.085043        0.051418             0.025766           0.025551    0.967138             0.352539               0.307617
+eta                           P1 eta   matched eta
+net                     1.000000e+00  1.000000e+00
+idx                     4.725500e+03  4.725500e+03
+rank1_relerr_L0         2.010779e-16  2.001116e-16
+rank1_relerr_L2         0.000000e+00  0.000000e+00
+int16_cos_L0            9.985565e-01  9.985563e-01
+int16_cos_L2            1.000000e+00  1.000000e+00
+int16_relnorm_L0        9.624274e-01  9.624276e-01
+int16_relnorm_L2        9.999870e-01  9.999899e-01
+int16_nearest_nz_L0     8.742560e-04  1.791574e-01
+int16_nearest_nz_L2     1.367188e-01  1.367188e-01
+int16_maxabs_lsb_L0     1.152206e+00  4.240136e+03
+int16_maxabs_lsb_L2     2.165642e+02  3.387077e+01
+int16_shadow_nz_L0      1.813058e-01  1.813058e-01
+int16_shadow_nz_L2      1.367188e-01  1.367188e-01
+int8_cos_L0             7.748305e-01  7.749352e-01
+int8_cos_L2             9.764814e-01  9.764801e-01
+int8_relnorm_L0         9.662488e-01  9.661460e-01
+int8_relnorm_L2         1.000545e+00  1.000546e+00
+int8_nearest_nz_L0      0.000000e+00  3.408668e-02
+int8_nearest_nz_L2      1.855469e-02  0.000000e+00
+int8_maxabs_lsb_L0      4.280090e-03  1.577146e+01
+int8_maxabs_lsb_L2      8.402481e-01  1.314163e-01
+int8_shadow_nz_L0       1.398717e-01  1.908668e-01
+int8_shadow_nz_L2       1.386719e-01  1.386719e-01
+int8_G24_cos_L0         7.749351e-01  7.749352e-01
+int8_G24_cos_L2         9.764812e-01  9.764812e-01
+int8_G24_relnorm_L0     9.661453e-01  9.661460e-01
+int8_G24_relnorm_L2     1.000548e+00  1.000545e+00
+int8_G24_nearest_nz_L0  0.000000e+00  3.408668e-02
+int8_G24_nearest_nz_L2  1.855469e-02  0.000000e+00
+int8_G24_maxabs_lsb_L0  4.285723e-03  1.577146e+01
+int8_G24_maxabs_lsb_L2  8.402516e-01  1.314150e-01
+int8_G24_shadow_nz_L0   1.908668e-01  1.908668e-01
+int8_G24_shadow_nz_L2   1.386719e-01  1.386719e-01
+int8_SR_cos_L0          7.749351e-01  7.749352e-01
+int8_SR_cos_L2          9.764812e-01  9.764812e-01
+int8_SR_relnorm_L0      9.661453e-01  9.661460e-01
+int8_SR_relnorm_L2      1.000548e+00  1.000545e+00
+int8_SR_nearest_nz_L0   0.000000e+00  3.408668e-02
+int8_SR_nearest_nz_L2   1.855469e-02  0.000000e+00
+int8_SR_maxabs_lsb_L0   4.285723e-03  1.577146e+01
+int8_SR_maxabs_lsb_L2   8.402516e-01  1.314150e-01
+int8_SR_shadow_nz_L0    1.908668e-01  1.908668e-01
+int8_SR_shadow_nz_L2    1.386719e-01  1.386719e-01
+int8_SR_changed_L0      1.860119e-05  4.441034e-02
+int8_SR_sum_ratio_L0    0.000000e+00  9.961365e-01
+int6_cos_L0             5.040548e-01  5.059076e-01
+int6_cos_L2             9.426086e-01  9.426086e-01
+int6_relnorm_L0         9.917967e-01  9.913440e-01
+int6_relnorm_L2         1.003041e+00  1.002906e+00
+int6_nearest_nz_L0      0.000000e+00  8.677455e-03
+int6_nearest_nz_L2      0.000000e+00  0.000000e+00
+int6_maxabs_lsb_L0      1.083374e-03  3.990936e+00
+int6_maxabs_lsb_L2      2.049179e-01  3.205109e-02
+int6_shadow_nz_L0       7.712984e-02  1.917039e-01
+int6_shadow_nz_L2       1.386719e-01  1.386719e-01
+int4_cos_L0             2.367238e-01  2.491424e-01
+int4_cos_L2             8.384041e-01  8.384526e-01
+int4_relnorm_L0         9.573901e-01  9.502154e-01
+int4_relnorm_L2         1.085639e+00  1.085185e+00
+int4_nearest_nz_L0      0.000000e+00  4.836310e-04
+int4_nearest_nz_L2      0.000000e+00  0.000000e+00
+int4_maxabs_lsb_L0      2.288818e-04  8.312683e-01
+int4_maxabs_lsb_L2      4.881287e-02  7.637024e-03
+int4_shadow_nz_L0       3.474702e-02  1.822173e-01
+int4_shadow_nz_L2       1.357422e-01  1.357422e-01

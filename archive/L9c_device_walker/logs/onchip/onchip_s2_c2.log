@@ -1,0 +1,10 @@
+  data/l9c_onchip/chipround_s2_c2.npz: 1000 steps x 128 envs (label mask 100.0%)
+chip L16 s2 d5@2: val_mse before adaptation 0.04726 act 0.054
+/home/ricky-stanicky/Bobot_Kanellos/thesis/scripts/l9c_onchip.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  tot += float(mse); nb += 1
+{"epoch": 0, "train_mse": 0.04566705975437833, "val_mse": 0.04331914708018303, "val_act": 0.05456472560763359, "pulses_per_device": 0.019275700934579438, "write_events_per_device": 0.019275700934579438} (12s)
+{"epoch": 1, "train_mse": 0.043385749699564664, "val_mse": 0.042273711413145065, "val_act": 0.054719503968954086, "pulses_per_device": 0.03501934871495327, "write_events_per_device": 0.03501934871495327} (24s)
+{"epoch": 2, "train_mse": 0.043335447383818226, "val_mse": 0.041762575507164, "val_act": 0.055268049240112305, "pulses_per_device": 0.05038879964953271, "write_events_per_device": 0.05038879964953271} (36s)
+{"epoch": 3, "train_mse": 0.042997248853757004, "val_mse": 0.041440755128860474, "val_act": 0.05654802545905113, "pulses_per_device": 0.06517413843457943, "write_events_per_device": 0.06517413843457943} (48s)
+saved data/l9c_onchip/t2c_sp_s2_onchip_c2.pt

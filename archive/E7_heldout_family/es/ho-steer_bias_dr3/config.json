@@ -1,0 +1,21 @@
+{
+  "tag": "ho-steer_bias_dr3",
+  "nets": [
+    0,
+    1,
+    2
+  ],
+  "gens": 80,
+  "pop": 24,
+  "lifetimes": 3,
+  "K": 5,
+  "sigma": 0.15,
+  "lr": 0.05,
+  "workers": 4,
+  "seed": 0,
+  "validate": false,
+  "val_lifetimes": 24,
+  "K_val": 10,
+  "ckpt_template": "",
+  "net_ckpt": "assets/snn_v2_dr3/snn_v2_dr3_seed{net}.pt"
+}

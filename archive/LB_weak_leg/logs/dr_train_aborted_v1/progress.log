@@ -1,0 +1,8 @@
+[22:59:26] nominal s0 round 1 collect (seed 10801100, student data/l9_final/t2c_sp_s0.pt)
+[22:59:26] dr s0 round 1 collect (seed 10800100, student data/l9_final/t2c_sp_s0.pt)
+[23:00:28] nominal s0 round 1 train -> assets/lb_dr/nominal1_s0.pt
+[23:00:43] dr s0 round 1 train -> assets/lb_dr/dr1_s0.pt
+[23:05:41] nominal s0 round 2 collect (seed 10801200, student assets/lb_dr/nominal1_s0.pt)
+[23:05:56] dr s0 round 2 collect (seed 10800200, student assets/lb_dr/dr1_s0.pt)
+[23:07:01] dr s0 round 2 train -> assets/lb_dr/dr2_s0.pt
+[23:07:06] nominal s0 round 2 train -> assets/lb_dr/nominal2_s0.pt

@@ -631,6 +631,116 @@ CONTROLLERS = {
 }
 
 
+
+# ====================================================================== S4' (additive, archive/S4_homeostatic_gate)
+class ThreshAdaptGatedSNNv2(ThreshAdaptSNNv2):
+    """S4': ThreshAdapt with an efference-copy (motor-asymmetry) gate -- a third factor that
+    freezes, then reverses, the threshold drift while the controller is persistently steering
+    to one side (archive/S4_homeostatic_gate/README.md: design, diagnosis, pre-registration).
+
+    Diagnosis (screening units): under steer_bias the frozen net compensates the drift with a
+    sustained one-sided turn command; homeostasis treats the persistent corrective drive (heading
+    error / one-sided obstacle channels) as an anomaly and normalises it away, so the adapted net
+    goes forward where the unadapted one would turn. The gate's local signal is the controller's
+    OWN action history (an efference copy, no privileged information):
+        u(n) = +1 (left), -1 (right), 0 (forward / brake)
+        s   <- s + gate_beta * (u(n) - s)                        reset to 0 at every episode start
+        c(n) = gate_gain * clip((|s| - gate_lo) / (gate_hi - gate_lo), 0, 1)
+        m(n) = 1 - c(n)                                          (three-factor modulator)
+        dth  <- clip((1 - lam) dth + eta * m(n) * z, +-dmax)     (M14 update, gated)
+        dth  <- dth * (1 - gate_rev * c(n))                      (reverse: fast leak toward 0)
+    gate_gain = 0 -> exactly ThreshAdaptSNNv2 (the parent's update is called; checked bit-identical).
+    The rate EMA rbar keeps tracking in all cases (only the threshold drift is gated).
+    """
+
+    def __init__(self, ckpt_path, seed: int = 0, gate_gain: float = 1.0,
+                 gate_beta: float = 2.0 ** -6, gate_lo: float = 0.3, gate_hi: float = 0.5,
+                 gate_rev: float = 2.0 ** -5, **kw):
+        for nm, v in (("gate_gain", gate_gain), ("gate_beta", gate_beta), ("gate_lo", gate_lo),
+                      ("gate_hi", gate_hi), ("gate_rev", gate_rev)):
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
+                raise TypeError(f"{nm} must be a number, got {v!r} ({type(v).__name__})")
+        if not (0.0 <= gate_gain <= 1.0 and 0.0 < gate_beta <= 1.0 and 0.0 <= gate_rev <= 1.0
+                and 0.0 <= gate_lo < gate_hi):
+            raise ValueError("bad gate parameters")
+        self.gate_gain, self.gate_beta = float(gate_gain), float(gate_beta)
+        self.gate_lo, self.gate_hi, self.gate_rev = float(gate_lo), float(gate_hi), float(gate_rev)
+        self.s_motor = 0.0
+        self._g_n = 0
+        self._g_msum = 0.0
+        self._g_closed = 0
+        super().__init__(ckpt_path, seed=seed, **kw)
+
+    def _on_episode_start(self) -> None:
+        self.s_motor = 0.0
+        self._g_n, self._g_msum, self._g_closed = 0, 0.0, 0
+
+    def _learn(self, reward, next_obs, done):
+        if self.gate_gain == 0.0:
+            return super()._learn(reward, next_obs, done)       # bit-identical to ThreshAdapt
+        a = int(self._last["action"])
+        u = 1.0 if a == 1 else (-1.0 if a == 2 else 0.0)
+        self.s_motor += self.gate_beta * (u - self.s_motor)
+        c = self.gate_gain * min(1.0, max(0.0, (abs(self.s_motor) - self.gate_lo)
+                                          / (self.gate_hi - self.gate_lo)))
+        m = 1.0 - c
+        spikes = self._last["spikes"]
+        for l in self.layers:
+            r = torch.stack([s[l][0] for s in spikes]).sum(0).double().numpy() / self.T
+            self.rbar[l] += self.alpha * (r - self.rbar[l])
+            z = np.clip((self.rbar[l] - self.r_star[l]) / self.sigma[l], -self.z_clip, self.z_clip)
+            self.dth[l] = np.clip((1.0 - self.lam) * self.dth[l] + self.eta * m * z, -self.dmax, self.dmax)
+            if c > 0.0:
+                self.dth[l] = self.dth[l] * (1.0 - self.gate_rev * c)
+        self._set_thresholds()
+        self.n_updates += 1
+        self._g_n += 1
+        self._g_msum += m
+        self._g_closed += int(m < 0.5)
+
+    def weight_norms(self) -> dict:
+        d = super().weight_norms()
+        n = max(self._g_n, 1)
+        d.update({"gate_m_mean": self._g_msum / n, "gate_closed_frac": self._g_closed / n,
+                  "s_motor_end": self.s_motor})
+        return d
+
+
+class FrozenSNNv2ASD(SNNv2Controller):
+    """S4' encoder arm: frozen SNN v2 with the ADAPTIVE-threshold sigma-delta LiDAR encoder
+    (nmc.encoding.adaptive_sd.AdaptiveSDEncoder: per-ray threshold rises x a per emitted event,
+    relaxes back to theta0 with rate lam_theta, capped at theta_max_mult * theta0; spike-count
+    output unchanged). a = 1 -> thresholds fixed at theta0 -> bit-identical to Frozen SNNv2
+    (checked). weight_norms() reports per-episode input events per decision and mean theta/theta0."""
+
+    def __init__(self, ckpt_path, seed: int = 0, a: float = 2.0 ** 0.125,
+                 lam_theta: float = 2.0 ** -4, theta_max_mult: float = 4.0, device: str = "cpu"):
+        from nmc.encoding.adaptive_sd import AdaptiveSDEncoder
+        for nm, v in (("a", a), ("lam_theta", lam_theta), ("theta_max_mult", theta_max_mult)):
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
+                raise TypeError(f"{nm} must be a number, got {v!r}")
+        super().__init__(ckpt_path, seed=seed, device=device)
+        if self.enc is None:
+            raise ValueError("checkpoint has no event encoder")
+        self.enc = AdaptiveSDEncoder(self.events_spec, a=float(a), lam_theta=float(lam_theta),
+                                     theta_max_mult=float(theta_max_mult))
+        self._ev0, self._nd0 = 0, 0
+
+    def _on_episode_start(self) -> None:
+        self._ev0, self._nd0 = self.input_events, self.n_decisions
+
+    def weight_norms(self) -> dict:
+        nd = max(self.n_decisions - self._nd0, 1)
+        return {"input_events_per_decision": (self.input_events - self._ev0) / nd,
+                "theta_rel_mean": self.enc.theta_sum / max(self.enc.n_steps, 1)}
+
+
+CONTROLLERS.update({
+    "ThreshAdapt gated SNNv2": ThreshAdaptGatedSNNv2,
+    "Frozen ASD SNNv2": FrozenSNNv2ASD,
+})
+
+
 def build_controller(name: str, ckpt_path, seed: int = 0, **params):
     if name not in CONTROLLERS:
         raise ValueError(f"unknown controller {name!r}; one of {sorted(CONTROLLERS)}")

@@ -1,0 +1,6 @@
+step 0/1000  falls so far 0  (0s)
+step 200/1000  falls so far 5  (9s)
+step 400/1000  falls so far 31  (16s)
+step 600/1000  falls so far 60  (22s)
+step 800/1000  falls so far 91  (28s)
+saved data/l9_data/dagger_pilot_t2c_r3.npz: 1000 steps x 256 envs, falls 117, 35s

@@ -1,0 +1,10 @@
+  bitcheck Frozen SNNv2 net0 seed8000 none: 30/30 identical (ref n=30; archive/P4_dr_ceiling/ref_pc2/none/episodes_none.csv; 17.3 s, mean steps 315)
+  bitcheck ThreshAdapt gated SNNv2 net2 seed9202 terrain: 30/30 identical (ref n=30; archive/S4b_gate_heldout/runs/terrain/episodes_terrain.csv; 22.2 s, mean steps 280)
+  bitcheck ThreshAdapt SNNv2 net2 seed8002 cmd_latency: 30/30 identical (ref n=30; archive/P4_dr_ceiling/ref_pc2/cmd_latency/episodes_cmd_latency.csv; 23.2 s, mean steps 402)
+  bitcheck Frozen SNNv2 net1 seed8001 cmd_latency: 30/30 identical (ref n=30; archive/P4_dr_ceiling/ref_pc2/cmd_latency/episodes_cmd_latency.csv; 27.2 s, mean steps 376)
+  bitcheck Frozen SNNv2+escape net0 seed8000 steer_bias: 30/30 identical (ref n=30; archive/BL_deadlock_baselines/eval/steer_bias/episodes_steer_bias.csv; 22.5 s, mean steps 450)
+  bitcheck Frozen SNNv2@DR net0 seed8000 steer_bias: 30/30 identical (ref n=30; archive/P4_dr_ceiling/new/p4_steer_bias/episodes_p4_steer_bias.csv; 30.6 s, mean steps 503)
+  bitcheck ThreshIntegral SNNv2 net0 seed4200 steer_bias: 30/30 identical (ref n=30; archive/S5_integral_threshold/runs/ev_steer_bias/episodes_ev_steer_bias.csv; 43.2 s, mean steps 496)
+  bitcheck Frozen SNN net0 seed7000 sensor: 30/30 identical (ref n=30; archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv; 112.4 s, mean steps 700)
+  bitcheck e-prop SNN net0 seed7000 sensor: 30/30 identical (ref n=30; archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv; 138.9 s, mean steps 540)
+BITCHECK ALL OK

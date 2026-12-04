@@ -1167,3 +1167,459 @@ Goal: SNN ≥ 81% at T ≤ 10, with energy below the sparse QNN twin (E1c).
 
 _Update this log whenever a new SOTA option is identified. Every "we chose the simpler
 thing" must have an entry saying why and when to revisit._
+
+## D24. S4′ homeostatic gate: consequence-gated threshold adaptation (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+> **Superseded by D30 (2026-11-27, Track C):** the looming premise was measured and rejected on screening data (steer_bias collisions are slow, looming is rarer under steer_bias). Kept for the record.
+
+* **Context.** ThreshAdapt is the only P3 mechanism with effects: traps +19.9, cmd_latency +3.5,
+  but steer_bias −25.8 from episode 1. Its current gate (TD-surprise magnitude) has no sign.
+  Published homeostasis gates (DWAM CV gate, TM decaying momentum, EATA/SAR entropy filters,
+  PeTTA divergence scaling, RDumb reset) all look at the network's *own* statistics. None uses
+  task consequences.
+* **Options.**
+  * (a) statistics gate: CV (DWAM) or readout entropy (EATA);
+  * (b) consequence gate on looming / time-to-collision from the sigma-delta events, with fast leak
+    toward 0 when it fires (G-TTC);
+  * (c) sign-learning gate: drift trace × local cost covariance (G-corr, node perturbation on Δθ);
+  * (d) collision-triggered reset of the cross-episode carry (G-reset);
+  * (e) sign-split gate (Torrado Pacheco 2021) / metaplastic attenuation (Laborieux 2021);
+  * (f) layer-0-only ThreshAdapt.
+* **Choice.** Primary = **(b) + (d)**: G-TTC within the episode, G-reset across episodes. (c) is
+  the SOTA-leaning secondary arm. Controls: (a), RDumb periodic reset, ungated ThreshAdapt, and the
+  per-episode-reset ThreshAdapt already run.
+* **Why.**
+  * Statistics gates cannot separate traps from steer_bias: in both the rates are stably shifted
+    near walls.
+  * Looming separates stalls (trap failures, timeouts) from approach collisions (steer_bias
+    failures).
+  * (b) and (d) need only signals the chip already has (event counts, a contact flag). They add a
+    few registers and no per-synapse state.
+  * The "freeze, then reverse" form follows SAR / PeTTA recovery.
+* **Fallback.** If no gate meets the pre-registered criteria: report ThreshAdapt as shift-specific
+  (helps traps/latency, harms steer_bias), recommend per-episode-reset ThreshAdapt (keeps the
+  latency gain, ⅓ of the trap gain), and state the open problem. All gates were designed after P3,
+  so label them exploratory relative to P3. Tune on screening units only.
+
+## D25. Frame the plasticity nulls as a headroom effect; pre-state predictions for DR-frozen (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+* **Context.** e-prop gave +10.1 on the P1 nets but ≡ on SNN v2. TTA literature (TTAB 2023;
+  Majumdar & Saha 2026; RDumb) shows TTA gains shrink, or turn negative, as the source model gets
+  stronger and more OOD-robust. DR theory (Chen et al. ICLR 2022) says a DR policy *with memory*
+  already adapts implicitly. Plasticity-loss work (Lyle 2024; Klein 2024; Dohare 2024) adds
+  reduced trainability of long-trained nets.
+* **Options.** (a) report the nulls as-is; (b) add a headroom analysis and pre-stated predictions
+  before Track B results arrive.
+* **Choice.** (b), as follows.
+  * Regress the per-unit Δ(plastic − frozen) on per-unit frozen success (P1 + P2 + P3 pooled,
+    net as a random effect).
+  * Measure trainability of SNN v2 vs P1 nets: fraction of units silent on clean data, and mean
+    surrogate derivative.
+  * Pre-state: DR-frozen absorbs most of the cmd_latency ThreshAdapt gain, and less of the trap
+    gain.
+* **Why.** This turns a list of nulls into a mechanism-backed result consistent with the 2023–2026
+  literature. The predictions are falsifiable by Track B.
+* **Fallback.** If the headroom regression is flat, say so: the null is then not explained by
+  headroom, and plasticity loss / credit assignment stay the candidate explanations.
+* **Outcome 2026-12-03 (W2, from P4 / D32).** The pre-stated prediction is **falsified** for
+  cmd_latency: DR-frozen absorbs only +1.4 of ThreshAdapt's +3.6 (ThreshAdapt − DR-frozen +2.2
+  [+0.7, +3.7]); for traps DR-frozen +8.3 vs ThreshAdapt +19.8 (consistent with "less of the trap
+  gain", but the trap deficit is mostly OOD, ceiling +50.4). The headroom regression and the
+  trainability measurement have **not been run** yet — until they are, P1 → P2 may only be called
+  "consistent with" headroom.
+* **Outcome 2 — 2026-12-03 (W2, Track HR, `archive/HR_headroom/`; lead re-ran `scripts/hr_headroom.py`,
+  identical output).** Headroom regression run as specified, with a split-half frozen regressor to remove
+  regression to the mean (the naive Δ~F slope is biased to −0.77 under a simulated true null). Pooled slopes
+  (net random effect): e-prop +0.00 [−0.05, +0.05], R-STDP −0.03 [−0.10, +0.04], ThreshAdapt −0.06
+  [−0.16, +0.04] (PC 1) / −0.10 [−0.18, −0.02] (PC 2). Between conditions, e-prop −0.07 [−0.23, +0.10],
+  which cannot be told apart from 0 or from the −0.19 implied by P1 → P2. On E1 (the only setting with real
+  between-unit variance) all slopes are flat. Share of P4's offline ceiling gap (+7.2 to +50.4 pts) captured:
+  e-prop 0–9 %, R-STDP ≤ 11 % (−18 % steer_bias), ThreshAdapt 37 % (E1) / 50 % (latency) / ≈ 0 (yaw) /
+  −107 % (steer_bias); e-prop/R-STDP fractions divide a PC-1 Δ by a PC-2 gap (not row-paired; caveat).
+  Trainability (descriptive): surrogate derivative not lower on SNN v2, but **41 % of its 2nd hidden layer is
+  dormant on clean data** (P1 nets 7–9 %) → ~40 % of readout synapses cannot move under e-prop.
+  **Fallback invoked: the nulls are not explained by headroom.** Restated (with R7): large offline headroom,
+  little of it reachable by local TD-driven rules; candidates: credit assignment and dormant-unit plasticity
+  loss. Post hoc relative to P1–P3 (estimators chosen 2026-12-03); exploratory beyond "the pooled slope is flat".
+* **E7 amendment 2026-12-03 (W2, D39).** Another headroom case: on held-out steer_bias the offline ceiling is +23.5 pts above Frozen, yet the meta-learned M10 rule recovers −11 % of it. Its +3.4 over the (negatively transferred) DR3 net is reward-independent. So a meta-learned local rule does not reach available headroom either.
+
+## D26. D-A tier 2: accumulate-then-write arm + reference-offset sensitivity (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+* **Context.** The D-A pilot shows that harsh 8-level devices break e-prop (−10). Demirag et al.
+  2021 found the same for e-prop on PCM and fixed it by digitally accumulating updates and writing
+  only above one device step. Rasch et al. 2024 identify reference ("zero point") conductance
+  precision as a first-order issue; our model assumes an exact mid reference.
+* **Options.** (a) keep per-step writes only; (b) add an accumulate-then-write arm (per-synapse
+  accumulator, write ±1 pulse when |acc| ≥ ΔG/2); (c) add a multi-device weighted-sum weight (Song
+  et al. 2024); (d) add a g_ref offset/noise sensitivity.
+* **Choice.** (b) + (d) for tier 2 (after the tier-1 grid). (c) is mentioned in the discussion
+  only.
+* **Why.** (b) is the standard, hardware-cheap fix: the eligibility register already exists, so
+  only a 16-bit accumulator is added. It directly tests whether the harsh-device failure is a
+  write-granularity problem. (d) prevents over-claiming from an idealised reference.
+* **Fallback.** Report the tier-1 retention curve, with the harsh-device failure as a limit and
+  the mixed-precision fix as future work.
+* **Outcome 2026-12-03 (D-A2, `archive/DA2_accumulate_write/`, pre-registered sha `e5825d60…`, amendment 1 `a4105fe3…`; lead recomputed the primary contrasts from the raw CSVs and viewed the replay GIFs).** Option (b) was tested on 120 paired units. Setup: 12-bit per-synapse accumulator (width chosen on screening seeds), stochastic rounding into the buffer, write at |acc| ≥ ½ step, nominal carry. **Realistic 16-level devices: +9.7 [+7.5, +11.8] vs the matched frozen device, i.e. 95 % [70, 125] of the ideal gain**, vs 24 % with per-update SR (buffer − SR +7.2). The gain comes from fewer static collisions and falls, not fewer timeouts. Anchor-only control null (+0.7, TOST-equivalent to 0). **Harsh 8-level devices: 26 % [−4, 56]**: +15.4 over SR, but not significant vs the frozen device. Linear 16-level: 81 %, but with n_eff = 3 nets it is not significant per net (+8.3 [−2.3, +18.8]), and it shows no learning curve. Cost: 12 bit/synapse (0.84 Mbit, about 23 BRAM36). **Revision: the ½-step threshold causes write ping-pong.** 88–99 % of writes reverse, giving 3× SR's write traffic on realistic devices and 235× on linear ones. A strict '>' threshold (amendment arms A5/A6, ≡ A1/A3) does not fix it. θ ≥ 1 step hysteresis removes it on a screening unit (exploratory, gain untested). **Next:** a pre-registered θ = 1 arm. (d), the reference-offset sensitivity, is still open. **Hardware guidance:** ≥ 32 levels without a buffer, or 16 levels plus a 12-bit buffer (with hysteresis, pending test).
+* **Update 2026-12-04 (D-A2 amendment 2, `archive/DA2_accumulate_write/amend2/`, lock `1177095b…` written before the chain; bit-identity 30/30 after the second `eprop_device.py` edit; lead recomputed the contrasts and viewed the replay GIFs).** The θ = 1-step hysteresis arm was tested on 120 units. It cuts write traffic to 0.27× of the ½-step buffer, but keeps only **38 % [16, 61]** of the gain at 16 levels (A7 − A1 −5.8 [−7.7, −4.0], p 2e-8) and **fails at 8 levels** (−10.8 vs frozen device, −106 %). Read-back write-verify reaches 54 %. Pre-registered verdict: **'ping-pong was helping'**. 86–89 % of writes reverse in both designs (the earlier one-unit 'hysteresis removes it' observation is withdrawn), so hysteresis only makes writes rarer. Exploratory: gain retained tracks write count (dither hypothesis, untested). **Revised hardware choice:** 16 levels get the full gain with a 12-bit buffer at the ½-step threshold, at about 3× SR write traffic. Where endurance or energy binds, use ≥ 32 levels with plain SR (91 %). The hysteresis recommendation is withdrawn. Next (future work): a direct dither test (suppress only writes that cancel within k decisions). (d) remains open.
+
+## D27. Adaptive-threshold sigma-delta encoder (S4 arm): TAE-style bounded multiplicative rule; pre-state the yaw/bias null (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+* **Context.** R5 proposed an adaptive-threshold sigma-delta arm (Prodromakis volatile-memristor
+  ADM). The literature offers two concrete rules: TAE (θ ×a on event, ÷a otherwise) and
+  volatile-device ADM (event-rate-triggered rise, passive bi-exponential decay).
+* **Options.** (a) TAE multiplicative; (b) volatile-style additive rise + exponential decay;
+  (c) keep fixed θ = 0.01.
+* **Choice.** (a) with bounds [θ₀/4, 4θ₀] and a slow decay to θ₀ (a hybrid that maps onto the
+  device), with a = 2^{1/8} (shift-only).
+  * Evaluate on lidar_yaw and sensor bias (as planned), **plus range_noise**.
+  * Report events per decision as a secondary metric.
+  * Pre-state: ≈ frozen on yaw and on constant bias.
+* **Why.** A delta encoder already removes static bias after onset, and a rotation is not
+  per-ray-threshold fixable. An adaptive θ can only plausibly help where noise drives spurious
+  events. Testing only yaw/bias would set up a predictable null.
+* **Fallback.** Fixed θ = 0.01 (R3 S3), with the adaptive encoder argued as the hardware
+  realisation (event-rate control) rather than an accuracy gain.
+
+## D28. FPGA numerics and board: ≥16-bit plasticity state; prefer Zynq UltraScale+ if procurable (PROPOSED — decided autonomously 2026-11-27 in W1 from the R6 sweep, revisit)
+* **Context.**
+  * The ThreshAdapt step is η = 2⁻¹⁰, and e-prop steps are smaller still. Both underflow in int8.
+  * FeNN (NICE 2025) uses stochastic rounding + saturation for low-precision SNN state.
+  * The FireFly family (DSP48E2), FireFly-S (KV260) and hls4ml SNN target UltraScale+.
+  * `unitree_sdk2` is aarch64/x86_64 only (R1).
+* **Options.** (a) int8 everything on Zynq-7020; (b) int8 weights + ≥16-bit plasticity state
+  (Q4.12) on Zynq-7020; (c) the same numerics on a Zynq UltraScale+ (KV260 / Pynq-ZU); (d) int8 state
+  with stochastic rounding.
+* **Choice.** Numerics (b), with (d) as a tested variant in the golden model. Board (c) if not
+  yet bought, else the Zynq-7020 with (b).
+* **Why.**
+  * (b) avoids silent learning-rate underflow, a bug class like `learn="Frozen"` that would make a
+    "plastic" FPGA arm frozen.
+  * UltraScale+ gives DSP48E2 / URAM headroom, is comparable with FireFly-S and hls4ml, and runs
+    aarch64 Linux, so the robot SDK can run on the same board.
+* **Fallback.** Zynq-7020 with int8 weights in BRAM and 16-bit state in distributed RAM/registers
+  (1024 neurons × 3 × 16 bit ≈ 6 KB, fits). PS–Jetson UDP bridge as in R1.
+
+---
+
+
+*Source for D24–D28: `archive/R6_literature_2026-11-28/README.md` (2024–2026 sweep). Merged by the lead before any Track B/C evaluation result existed, so the predictions in D25 and D27 are pre-stated.*
+
+## D29. FPGA numerics for SNN v2: int8 per-tensor weights with threshold folding, ≥ 24-bit (or SR) plasticity state, rank-1 e-prop without eligibility memory (PROPOSED — decided autonomously 2026-11-27 in W1 from F1, revisit)
+
+* **Context.**
+  * The FPGA core must reproduce the float SNN v2 closely enough to keep closed-loop success (H3c),
+    must fit on-chip memory, and must not silently kill plasticity through underflow (D28).
+* **Options.**
+  * (a) int8 everything, round-to-nearest.
+  * (b) int8 per-tensor weights + int32 membranes (threshold folding) + 24-bit ThreshAdapt offsets
+    + e-prop by shadow weights.
+  * (c) as (b) but e-prop by stochastic rounding.
+  * (d) per-channel int8 / int4 weights.
+  * (e) int16 weights.
+* **Choice.** (b) for the inference + ThreshAdapt core. (c) for e-prop on a Zynq-7020; (b)'s shadow
+  register on an UltraScale+ board. Per-channel scales only if a later setting shows an int8 loss.
+* **Why.**
+  * int8 keeps closed-loop success (−0.4 pts [−1.5, +0.7], TOST-equivalent over 120 units); int4
+    loses 10 pts. The state precision is not the bottleneck (§2).
+  * (a) freezes ThreshAdapt at P3's η = 2⁻¹⁰ (0 % of offsets move) and e-prop (0 % of weights change).
+  * (e) does not fit a 7020.
+  * The rank-1 e-prop removes all eligibility memory. (c) fits a 7020 at 72 % BRAM; the shadow
+    variant needs 102 %.
+* **Fallback.** int6 is also equivalent, which saves 25 % of weight memory: 62 vs 81 BRAM36. For
+  int4 (the only variant that fits a Zynq-7010) use per-channel scales (90.9 % open loop, untested
+  in closed loop) or quantisation-aware fine-tuning.
+
+
+*Source: `archive/F1_fixed_point/README.md`. Refines D28 (≥ 16-bit was not enough for ThreshAdapt: λ-decay deadband at 16 bit → 24-bit offsets or 16-bit + SR).*
+
+## D30. S4′ homeostatic gate: efference-copy (own steering asymmetry) third factor, replacing D24's looming gate (PROPOSED — decided autonomously 2026-11-27 in W1 by Track C, tested pre-registered; revisit)
+> **Read the amendments at the end of this entry first (2026-12-03 note):** S4b and E5/E6 supersede
+> parts of the main text — the latency pass did not replicate, the gate is protective (keeps 15–18 %
+> of the latency gain under E6), not adaptive.
+* **Context.** D24 proposed a looming/TTC gate plus a collision reset. The S4′ diagnosis measured the
+  premise and rejected it: steer_bias collisions are slow (0.13 m/s closing speed in the last second
+  vs 0.27–0.38 before trap collisions), and looming is *rarer* under steer_bias. The harm is not a
+  global threshold rise (layer-0 rate 0.0600 vs 0.0597 with no shift) but a neuron-specific
+  desensitisation of the persistent right-turn correction drive (Δθ_j vs heading-error-OFF input
+  weight r = +0.55). [`archive/S4_homeostatic_gate/diagnosis/diagnosis.md`]
+* **Options.** (a) looming gate (D24); (b) statistics gates (CV / entropy); (c) TD-sign gate;
+  (d) efference-copy gate on the controller's own steering asymmetry; (e) per-episode reset.
+* **Choice.** (d): s = EMA₂⁻⁶(+1 left / −1 right / 0), reset per episode; closure
+  c = clip((|s| − 0.2)/(0.4 − 0.2), 0, 1); M14 update × (1 − c); while closed Δθ ← Δθ(1 − 2⁻⁵c).
+  lo/hi chosen on screening units by a pre-registered rule (`gate_choice.json`, sha 8974246d…).
+  Cost: one register and one compare per decision.
+* **Result (PC 2, pre-registered, `preregistration.json` sha 2e0b8972…, verified by the lead from the
+  raw CSVs).** Δ gated − Frozen: E1 traps +19.8 [+13.1, +27.0] (60 units, Holm p 1e-6; keeps 107 % of
+  ThreshAdapt's +18.6); cmd_latency +1.4 [+0.1, +2.7] (Holm p 0.02; keeps only 40 % of +3.6);
+  steer_bias +0.9 [−0.3, +2.0], TOST-equivalent (ThreshAdapt −25.1); no shift +0.1, TOST-equivalent.
+  C1–C4 all met.
+* **Caveats.** (1) Under steer_bias the gate is closed 70 % of the time: it prevents harm by switching
+  adaptation *off*, not by adapting correctly. (2) The gate signal was chosen after seeing the
+  steer_bias mechanism; it may be tailored to that one shift. A held-out harmful shift (e.g.
+  actuator asymmetry) is the needed next test before calling it general. (3) Post-hoc-motivated
+  design, pre-registered test.
+* **Fallback.** Per-episode-reset ThreshAdapt or no threshold adaptation; state that safe homeostasis
+  under unmodelled biases is open.
+* **D27 encoder, adopted with one change:** TAE multiplicative rise, but passive decay toward θ₀ instead
+  of division, so θ never drops below the trained θ₀. Result: equivalent on lidar_yaw and sensor_bias
+  (TOST), inconclusive on trained faults (−2.2 [−5.8, +1.3], TOST p 0.068), +4.5 on range_noise
+  (secondary); 28–40 % fewer input events per decision.
+* **Amendment 2026-11-28 (held-out test, `archive/S4b_gate_heldout/`, pre-registered sha edbac133…,
+  verified by the lead from the raw CSVs).** Gate parameters frozen; 5 shifts never used in S4′/P3,
+  60 units each. Gated − Frozen is TOST-equivalent (non-harm) on all of them: actuator_asym −1.8
+  [−4.7, +1.0], torque_loss +0.4, payload +0.2, terrain +0.2, lidar_stale −0.7. Only actuator_asym
+  moved ungated ThreshAdapt (−4.4, Holm p 0.003, static-collision signature like steer_bias); the gate
+  halves that harm (gated − TA +2.6 [−0.1, +5.2], n.s.), closing 21 % of the time vs 70 % under
+  steer_bias. Pre-registered verdict GENERALISES, but weak: no held-out shift produced a ThreshAdapt
+  *gain*, so "keeps gains on unseen shifts" is untested. Caveat (2) revised: the gate is not a
+  steer_bias-only detector, but closes only partly on milder one-sided pulls. Status stays PROPOSED.
+* **Amendment 2026-11-28 (E5/E6 dose-response + onset/offset, `archive/E56_dose_onset/`,
+  pre-registered sha 290f2278…, 115,200 episodes on fresh seeds 9500–9639; lead recomputed every
+  cell mean and paired Δ from the raw CSVs).**
+  * *The gate is a severity-tracking safety switch.* Closure rises from 0.43 to 0.73 across
+    steer_bias 0.3–0.9 rad/s, and from 0.16 to 0.36 across cmd_latency 10–35 steps.
+  * *steer_bias.* Ungated ThreshAdapt harm is −8 / −16 / −30 / −10 pts (slope −1.0 per
+    0.1 rad/s; Frozen is at the floor at 0.9).
+    * Gated − Frozen is TOST-equivalent at all 4 severities.
+    * At 0.3 there is a small leak, −1.6 [−2.8, −0.5].
+  * *cmd_latency.* The ThreshAdapt gain grows with delay: +4.2 at 25 steps and +6.9 at 35 (slope +3.2
+    per 10 steps).
+    * The gate keeps only 15–18 % of that gain.
+    * Gated − Frozen is n.s. at every latency.
+  * *Net reading.* The gate is protective, not adaptive.
+  * *Non-replication.* S4′'s C2 latency pass (+1.4 [+0.1, +2.7]) gives +0.8 [−0.8, +2.3] on the new
+    units. The two estimates are compatible, but the original pass was marginal.
+  * *E5 (onset → offset → second shift).* There is no drift cost after offset and no transfer, for
+    either arm (all TOST-equivalent).
+    * Threshold drift relaxes within 1–2 episodes, so homeostatic thresholds keep no lasting
+      trace.
+    * That makes "no transfer" structural, not a learning result.
+  * *Open (not run).* A selective gate (slower β / higher lo) would need fresh screening units and a
+    new held-out test. Status stays PROPOSED.
+* **BL amendment 2026-12-03 (W2, `archive/BL_deadlock_baselines/`).** Read the gate's 'protective' cmd_latency effect against BL. 10 % random actions recover 86 % of ThreshAdapt's +3.6 latency gain (noise − Frozen +3.1; ThreshAdapt − noise +0.5 [−1.0, +2.1], TOST-equivalent). So the latency gain may come from breaking oscillation or limit cycles rather than from adaptation. The gate result is unchanged; its interpretation as adaptation is weakened.
+* **E2b amendment 2026-12-04 (W2, `archive/E2b_body_shifts/`, prereg sha `99eadb02…`; 4 body shifts × 120 units, 60 fresh; lead recomputed actuator_asym/torque_loss contrasts and viewed GIFs).** The gate is **PROTECTIVE** on all 4 body shifts (TOST ±5, Holm over 8, p ≤ 8e-5; actuator_asym −1.2 [−3.2, +0.7], fresh units −0.6), where ungated ThreshAdapt hurts (−3.7 [−5.6, −1.8]). Still, no held-out ThreshAdapt *gain* exists for the gate to keep. Accept it as a safety layer, not as an adaptation mechanism.
+
+## D31. Locomotion layer: the MuJoCo-distilled spiking walker `t2c_sp` (PopSAN T = 2, carried state, λ = 0.3), int8 weights (PROPOSED — decided autonomously 2026-11-28 in W1 by Track E′/L9, pre-registered selection; revisit)
+> **Read the L9b amendment at the end of this entry first (2026-12-03 note):** device-aware
+> fine-tuning changes the 16-level verdict (falls 69 → 7 %), and PPO-fp fails falls non-inferiority
+> on replication.
+* **Context.**
+  * All earlier spiking walkers lived in Isaac Lab (not installable on PC 2).
+  * The navigator runs in MuJoCo on the Playground MLP walker.
+* **Options.**
+  * (a) Keep the MLP walker.
+  * (b) L8 T2 dense.
+  * (c) Sparse T2 λ0.3.
+  * (d) Sparse T1.
+  * (e) CPG + SNN residual.
+* **Choice: (c).**
+  * Picked by the pre-registered selection rule.
+  * Held-out: 0/420 falls; 26 nJ/step at int8 (4.8× below the int8 MLP, 43× below the teacher).
+  * int8 TOST-equivalent to float.
+* **Trade-offs.**
+  * The 4.8× energy margin is at unequal quality: the int8 MLP student tracks like the teacher, the
+    spiking walker does not (+0.046 m/s). Energy is analytical (45 nm E1-v2), not measured. (Lead's note.)
+  * Tracking +0.046 m/s vs the teacher (not equivalent at ±0.05).
+  * The CPG variant gives a ~15 % cheaper gait (CoT) but more falls at speed.
+* **Hardware constraint.** Weights need ≥ 64 levels (int6/int8 or ≥ 6-bit devices); 16-level
+  memristors are not usable.
+* **Do not use threshold homeostasis on the walker.**
+  * ThreshAdapt raises falls under a weak leg by +24.5 pts.
+  * The efference gate does not trigger under that shift.
+* **Fallback.** The MLP walker (or the MLP student, which is ≡ the teacher at 127 nJ).
+* **Amendment 2026-11-28 (L9b, `archive/L9b_walker_followups/`; 5 confirmatory tests each
+  sha256-locked before their held-out run; verdicts on L9's held-out set and replicated on a fresh
+  set, seeds 9200–9359; the lead recomputed the fall counts, PPO metrics and gate contrasts from the
+  per-episode files).**
+  * *Hardware constraint, revised.* ≥ 64 levels are needed for the walker as distilled.
+    * With device-aware fine-tuning for the target level count (programming in the forward pass with
+      straight-through gradients, plus one on-chip DAgger round), 16-level devices give
+      **7.4 % held-out falls** (2.4 % after a second round, recipe chosen post hoc) vs 69.0 % untuned.
+    * With 2 % programming error and 5 % d2d: 16.4 % (9.8 %) vs 70.4 %.
+    * At L32 noise-free the pre-registered gain fails (6.2 → 2.9 %, CI includes 0, because there was
+      little to fix); at noisy L32: 51.3 → 14.4 %.
+    * Not float-equivalent; must be deployed on the level grid it was tuned for.
+    * Programming error matters as much as level count: untuned L32 falls are 6 % noise-free vs 51 %
+      noisy.
+  * *Optional upgrade.* Pre-registered PPO fine-tune (decaying BC + fall penalty):
+    * CoT −0.199 (−9 %) and planar tracking error −0.024 m/s, at +0.7 pts falls (3/420, fwd ≥ 0.8).
+    * Falls non-inferiority fails on the replication set (5 vs 1 / 420).
+    * Costs +6.6 nJ/step (26.3 → 32.9).
+  * *No homeostasis, strengthened.*
+    * Efference (command-based) gate signals closed on ≤ 0.3 % of weak-leg steps; the walker does not
+      change its commands for a weak leg.
+    * A post-hoc reafference signal (servo tracking error, pre-registered test) cuts ThreshAdapt's
+      weak-leg harm by 19.8 pts, but is still +4.8 pts falls vs Frozen (fails), so ThreshAdapt stays
+      off on the walker.
+    * ThreshAdapt also costs +0.074 m/s tracking with no shift.
+
+* **Amendment 2026-12-03 (L9c, `archive/L9c_device_walker/`, 2 sha256 locks; lead re-checked locks/timing and
+  recomputed the falls from the per-episode file).** Weight precision: 16-level memristors (2 % programming error,
+  5 % d2d) are usable if the walker is device-tuned (L9b) **and** then PPO-fine-tuned with fresh simulated chips in
+  the loop (dPPO16: 3.0 % held-out falls on noisy chips vs 15.9 % for dq16, +10 nJ/step); float-only further
+  training of a device-tuned walker breaks it (45 %). At 32 levels use write-verify with ~3 retries (one-time cost,
+  1.7 attempts/device; dq32 ≡ noise-free L32, 3.5 % falls). On-chip gradient adaptation not recommended below 32
+  levels. Neither option is float-equivalent on tracking yet (+0.02–0.05 m/s).
+* **L-B amendment 2026-12-04 (W2, `archive/LB_weak_leg/`, prereg sha `c1900b34…`, choice `fd9e16b4…`, DR lock `c5091176…`; 72,000 episodes; lead recomputed the late-window task-failure contrasts from the raw JSONL and viewed the GIFs).** Under the rear-left × 0.6 weak leg, **no online rule adapts the walker**. Late-window task-failure deltas:
+  * per-leg reward-modulated amplitude/phase/offset **+29.4** [+22.5, +36.2] vs frozen (and +28.5 vs its own noise control, so the learning itself hurts);
+  * CPG amplitude/phase modulation **+11.2**;
+  * R-STDP +2.2, TOST-equivalent;
+  * ThreshAdapt (exploratory) +41.8.
+
+  All learning curves go the wrong way, and the rules destabilise the no-fault gait (rm 35.5 % falls vs 0.3 %). **The DR-trained walker helps: −15.8 [−18.7, −13.3]**, and −13.8 vs a nominal fine-tune control, so it is the DR data and not the extra training. It removes turn-in-place falls (94 → 4 %) but not the forward heading drift. Front-right × 0.5: same picture, DR −4.2. **Decision:** no online adaptation on the walker. For actuator faults, train with DR (`assets/lb_dr/dr2_s*` as an optional variant; int8 energy not re-measured). 'No homeostasis' stands. Caveat: the speed/yaw tracking reward is only loosely tied to falls. A fall-risk-driven rule (e.g. L9b servo error) would be a new design, not a re-tune.
+## D32. Closing R4 phase 1 with DR-frozen and offline-retrain ceilings (PROPOSED — decided autonomously 2026-11-27 in W1 by Track B; verified by the lead; revisit)
+* *Context.* The R4 "adapts" criterion needs Δ vs a DR-frozen net and the % of an offline-retrain ceiling;
+  P3 had neither. Archived PC-1 rows are not bit-reproducible on PC 2.
+* *Options.* (a) DR-frozen = SNN v2 recipe with a randomised shift distribution, labels from the nominal
+  MPC; (b) the same with a shift-aware privileged teacher (bias-identified yaw model, latency-queue
+  prefix); (c) domain randomisation with history input / recurrent memory (stronger, but a different
+  architecture). Ceilings: (i) fresh training on the shift; (ii) warm start from SNN v2 + SNN-driven DAgger
+  on the fixed shift. References: re-use PC-1 rows vs re-run on PC 2.
+* *Choice.* (b) + (ii), references re-run on PC 2, DR distribution hash-locked before any data.
+* *Why.* (b) keeps the SNN v2 architecture and recipe identical (the arm must differ from Frozen only in
+  training data) while making the labels correct (nominal teacher 65% vs 95–100%); (ii) matches "what
+  plasticity could ideally reach from the same net"; re-running references is the only valid pairing
+  across platforms.
+* *Fallback / revisit.* If a stronger DR control is wanted, (c) or more DR data, labelled exploratory. Revisit
+  if a history-input navigator is adopted.
+* *Outcome.* ThreshAdapt adapts under cmd_latency (+3.6 vs Frozen, +2.2 vs DR, 50% of the ceiling); not under
+  steer_bias (harmful) or lidar_yaw (null). DR-frozen is a weak control (≤ +1.4 under E2/E3). E1 deficit is
+  mostly OOD (trap ceiling +50), and ThreshAdapt's E1 gain is not reproduced by DR exposure (+8.3).
+
+* **Audit amendment 2026-12-03 (W2, `archive/AU_experiment_audit/`; lead recomputed the decomposition).** E1:
+  ThreshAdapt − Frozen = +18.6 success, −22.8 timeouts, +4.5 collisions (PC-2 rows). Frozen trap timeouts are
+  mostly standstill deadlocks (replays). So "adapts on E1" means "breaks deadlocks"; an escape/noise baseline is
+  required before calling it adaptation (W2 baseline track). The 5 sliding-door layouts are inert for every arm
+  and inflate noise in the E1 ceiling fraction. cmd_latency verdict unaffected by this caveat.
+* **BL amendment 2026-12-03 (W2, `archive/BL_deadlock_baselines/`, pre-registered sha `d295e9cc…`; lead recomputed the E1 contrasts from the raw CSVs and checked 19,800/19,800 bit-identical reference rows).** Frozen net + a 2 s-stall → 1 s random-turn escape reflex: E1 **+11.5 [+6.2, +17.6]**, i.e. 62 % [34, 109] of ThreshAdapt's +18.6. ThreshAdapt − escape **+7.1 [−1.0, +15.4]**: inconclusive (neither superior nor TOST-equivalent; MDE80 ≈ 12). ThreshAdapt + escape − escape **+14.3 [+7.7, +21.3]** (Holm p 3e-4), the only E1 arm with a positive learning slope. **Restate E1 as 'part deadlock escape, part within-unit adaptation'.** Secondary: on cmd_latency, ε = 0.1 random actions give +3.1 and are TOST-equivalent to ThreshAdapt (+0.5 [−1.0, +2.1]), so the cmd_latency 'adapts' verdict needs a noise control before it is called adaptation.
+* **E4 amendment 2026-12-04 (W2, `archive/E4_world_shifts/`, pre-registered sha `c5b478af…`, choice `43c38c05…`, 100,800 episodes; lead recomputed all success / moving-collision rates from the raw CSVs and viewed GIFs).** **On world shifts no plasticity mechanism helps.**
+  * Shifts: fast movers ×5, pursuer 0.45 m/s, crowd +9.
+  * 10 of 12 plastic cells are TOST-equivalent to Frozen (|Δ| ≤ 1.7). Old-net e-prop hurts on crowd (−5.9). DR-frozen is not better (crowd −3.2). The escape reflex is inert (no deadlocks).
+  * H1′'s third clause is supported, with MDE80 1.9–2.9 pts on SNN v2.
+  * **Problem B measured directly:** Frozen moving-collision rate rises from 15.5 % to 55.9 / 43.2 / 37.3 %. 76–87 % are side hits, and in 80–94 % the mover hit a robot that was not moving towards it. No SNN v2 arm changes the rate (TOST ±5). Old-net e-prop trades moving collisions for static ones.
+  * **The lever is the navigator's input** (an obstacle-velocity / looming channel, M12) or mover dynamics, not online plasticity.
+  * Caveats: ×5 was escalated mechanically because ×1.5 and ×2 barely hurt. Avoidability of these collisions was not tested. The old nets have only 60 units.
+  * Exploratory: D34 has a small negative sign on all three world shifts (−0.6 to −1.7, n.s. after Holm).
+* **AV amendment 2026-12-04 (W2, `archive/AV_avoidability/`, prereg `90b8b00a…`, choice `cf2de2a8…`; Frozen rows 1440/1440 identical to E4; lead recomputed the avoidable fractions and viewed GIFs).** The moving-collision floor is mostly **avoidable**:
+  * A clairvoyant velocity-aware MPC cuts it by **95.7 / 78.1 / 71.8 / 90.2 %** (no shift / fast ×5 / pursuer / crowd; H1 supported in all four conditions). This MPC is SNN v2's own T1 teacher, 180/180 identical, except under the pursuer, where T1 achieves 26.6 %.
+  * **Velocity is necessary.** The same planner on positions only gets 4–12 % (H2 supported in all four conditions). The old A* teacher is no better than Frozen.
+  * **Geometry.** On 465 Frozen collisions, 75 % are unavoidable from 1 s before impact, but only 13 % from 2 s (3.5 % with an idealised robot).
+  * **Looming reflex** (LiDAR only, exploratory): −1.9 to −2.4 pts. The warning is in the scan; the escape policy is missing.
+
+  **Reading.** Problem B is a student–teacher motion-perception / imitation gap of SNN v2, not a property of the world, and not something plasticity addresses (consistent with H1′). **M12 is re-scoped:** (i) a motion-information input (scan history / velocity estimate / recurrent memory), DAgger-trained in mover-shift worlds and measured against T1; (ii) for the pursuer only, a pursuit-aware teacher with a wall-avoidance cost (fleeing turns 20 % of episodes into static collisions). Caveats: clairvoyant ceiling; one reflex family; net 0 only for the geometry test.
+## D33. L-C execution fix and reading of the full-stack result (decided autonomously 2026-12-03 in W2; revisit)
+* **Context.** The pre-registered L-C runner (`scripts/lc_run.py`, hash-locked) leaked ~18 MB per episode
+  (closure reference cycle `bot → bot.step → bot` keeps each MuJoCo model alive until the cyclic GC runs);
+  with 8 workers this OOM-killed the W1 session and nearly a second run.
+* **Options.** (a) edit the locked runner; (b) `ProcessPoolExecutor(max_tasks_per_child)` recycling;
+  (c) execution-only wrapper calling `gc.collect()` after every episode; (d) `multiprocessing.Pool(maxtasksperchild)`.
+* **Choice.** (c), `scripts/lc_run_gc.py`: same pool, same fork start, hash-locked scripts untouched. (b) was
+  tried and hangs on CPython 3.11 (retired workers are not respawned; reproduced with a trivial task).
+* **Why.** Keeps the pre-registration intact; verified by re-running 96 logged episodes (all arms, nets 0–2,
+  incl. trajectory rows): identical on every field except wall time. Cost: a few ms per episode.
+* **Fallback.** (d).
+* **Outcome.** 12 000/12 000 pre-registered episodes. The spiking walker is **not** equivalent to the MLP teacher
+  inside the full stack (−5.9 pts [−7.4, −4.3]; H1 fails), but stays within 10 pts of a kinematic robot
+  (H2/H3 pass) at 35 % of the teacher stack's compute energy per metre. For the thesis: the walker's 0/420
+  held-out falls in isolation (L9) do not transfer to navigation, where its worse yaw tracking (exploratory)
+  costs moving-obstacle collisions. Next lever (proposed): device-free PPO / DAgger on navigator-issued
+  command sequences (closed-loop distribution shift), not more walker capacity.
+* **Amendment 2026-12-03 (L-C2, `archive/LC2_closed_loop_dagger/`, pre-registered sha `9d343dbc…`; lead
+  re-checked hash, the 12 000-episode set and per-arm success).** The proposed lever was tested: DAgger on
+  navigator-issued command streams (2 rounds × 1000 rollouts per seed, 3 seeds). It **does not close the gap**:
+  +1.5 [+0.1, +3.0] pts vs the original walker (Holm p 0.087, below the 2.3-pt MDE), −5.0 [−6.4, −3.6] vs the
+  teacher (TOST fails). In-stack yaw tracking −17 %, planar −13 %, falls 3.6 → 1.9 %, but moving-obstacle
+  collisions unchanged. Exploratory: the per-second collision hazard equals the teacher's; the spiking walkers are
+  slower (0.40–0.42 vs 0.46 m/s) and so exposed longer → the "late turns" reading is **not supported**. Revised
+  lever (proposed): forward-speed tracking at navigator commands (e.g. PPO-fp, speed-weighted distillation), with
+  a speed-matched teacher control. Cost seen: high-speed walking erodes slightly (falls at fwd ≥ 0.8 m/s;
+  replication non-inferiority fails). D31 unchanged; `lc2_s*` is an optional variant.
+* **Amendment 2026-12-04 (L-C3, `archive/LC3_speed_tracking/`; prereg `4f605950…`, choice `47fdbfb8…`, amendment 1 `790030f5…` written before the first evaluation episode; 15,000 confirmatory + 6,000 exploratory episodes on fresh seeds; lead recomputed the arm rates and P2/P3 contrasts and viewed GIFs).** This tested the L-C2 lever.
+  * **Speed-matched teacher (P3).** The teacher with forward command × 0.874 runs at 0.400 m/s, the same speed as t2c_sp. It loses **−2.1 [−3.3, −0.9]** pts (Holm p 0.003). Reproduction ratio 0.36 [0.17, 0.54]: exposure time explains about a third of the gap. At equal speed the teacher is still +3.7 pts better, mostly from fewer falls and static collisions.
+  * **Speed fix (P1, P2).** The pre-registered pick (S3, speed-weighted DAgger) was the only candidate that passed the fall guard, and it barely sped up (+0.02 m/s). It does not help: −1.1 vs original, −3.1 vs LC2.
+  * **Exploratory walkers at teacher speed** (PPO with a speed reward; forward-command gain) recover nothing over LC2 (−1.7 / −0.5 pts). They trade fewer moving collisions for more falls and static collisions.
+  * **Revised lever (proposed):** yaw-rate tracking and turn-time deceleration plus fall robustness at navigator commands, not forward speed alone. Isolated runs suggest the spiking walkers yaw at about half the teacher's rate (a hypothesis). D31 unchanged; LC2 stays the best spiking variant.
+
+## D34. Task-signed integral threshold term (IWTA-style) on top of D30 (PROPOSED in R7, tested pre-registered 2026-12-03 in W2, `archive/S5_integral_threshold/`, prereg sha `d1ca8d9a…`; lead re-checked locks/timing and recomputed the steer_bias and latency contrasts; revisit)
+* **Context.** ThreshAdapt pulls firing rates toward clean statistics — wrong under a one-sided pull (steer_bias
+  −26); the D30 gate makes it safe (≡ Frozen) but only protective. R7 found IWTA (Stroobants 2023): threshold drift
+  as the integral term of a controller.
+* **Choice.** I_j ← clip((1−2⁻⁸)I_j + 2⁻⁹·sign(s)·c·k_j, ±2⁻⁴) added to the D30-gated Δθ_j; s, c = D30
+  steering-asymmetry signal and gate closure; k_j = frozen net's surrogate-gradient loading on the left − right
+  vote, fixed per net from no-shift screening data (one MAC + one int8 loading per neuron). Clamp chosen on fresh
+  screening seeds (choice sha `6b3f11d3…`).
+* **Result (fresh units, 63 000 episodes, Δ vs Frozen).** steer_bias **+12.9 [+10.9, +14.9]** (55 % of the P4
+  ceiling gap; gated −0.0; sign-shuffled control −1.4 → the task sign carries it, via −11.9 static collisions);
+  cmd_latency **−3.1 [−4.7, −1.6]** (loses ThreshAdapt's +3.1; non-inferior only at the 5-pt margin); E1 +15.4
+  (gated +18.6; ≈ gated without sliding-door layouts); yaw +2.1; no shift ≡ (+0.6). Pre-registered verdict
+  "protective and adaptive" (C1–C6 pass).
+* **Reading.** A trade, not a free gain: one-sided pulls gain, the latency gain is lost (weaving under delay trips
+  the gate, the trim alternates — GIF). Present from episode 1 → within-episode adaptive control, not
+  cross-episode learning. E1 gains of all threshold arms are mostly timeouts → outcomes (AU audit; BL pending).
+* **Caveats.** Design motivated after E5/E6 (fresh units used). Held-out shifts (actuator_asym, S4b set) untested.
+* **Fallback.** D30 alone. Candidate fix: latency-aware drive (integrate only while sign(s) is stable longer than
+  the β window) — needs new screening.
+* **E2b held-out test 2026-12-04 (W2, `archive/E2b_body_shifts/`).** **PROTECTIVE but not adaptive.** TOST-equivalent to Frozen on actuator_asym, torque_loss, payload and ice. actuator_asym is +0.6 [−1.2, +2.3], so the gain R7 predicted does not appear. The integral trim is about ¼ of its steer_bias size. It beats ungated ThreshAdapt (+4.3 [+2.3, +6.2]) but not D30 (+1.8, n.s.). The gain stays specific to steer_bias, the shift that motivated the design.
+
+## D38. FPGA plasticity engine: separate PL IP sharing the forward core's BRAM; ThreshAdapt int24 + rank-1 e-prop with per-lane xorshift32 SR; ThreshAdapt first (PROPOSED — decided autonomously 2026-12-03 in W2 by Track F2, verified by the lead in C-sim; revisit)
+*(D34–D37 are reserved for the R7 proposals, `archive/R7_literature_2026-12-03/`.)*
+* **Context.** D29 chose SR e-prop for a Zynq-7020; that needs a hardware random source, an anchor that survives
+  rounding, and an update that sees every tick's state (R1 §5).
+* **Options.** (a) plasticity inside `snn_core`; (b) a separate engine IP sharing true-dual-port BRAM and reading the
+  forward recordings; (c) plasticity on the ARM. Random source: (i) counter hash (~4 DSP/lane), (ii) per-lane
+  xorshift32, (iii) 1-bit LFSR.
+* **Choice.** (b) with (ii); anchor and update rounded together below one LSB (fixes F1's dead SR anchor);
+  ThreshAdapt enabled first (2.1k cycles, 2 DSP); e-prop only for rules with more signal than P3 e-prop. F1 shadow
+  path stays the UltraScale+ variant.
+* **Why.** Bit-exact in closed loop (0 / 12 781 decisions; lead re-ran `make csim_f2` + 28 tests); fits a 7020 at
+  117 BRAM36 / 126 DSP (estimate) where the shadow variant needs 115 % BRAM; worst case 1.18 ms vs 40 ms period;
+  xorshift32 needs no DSP and matches ideal-SR variance; at P3's η the e-prop signal is < 1 LSB either way.
+* **Fallback.** ZU3EG/KV260: shadow variant (75 % BRAM). Tight 7020: shift-add anchor (−32 DSP), 24-bit post₀
+  (−16 DSP). Latency: 64-lane backprop (+48 DSP, 0.39 ms).
+* **Caveat.** No synthesis, co-simulation or board: II, Fmax and LUT/FF beyond the SR lane are unverified.
+
+## D39. E7 held-out family test of H1: steer_bias held out of P4's 4 DR families; DR3 control; M10 rule ported to SNN v2 and meta-trained by ES (PROPOSED — decided autonomously 2026-12-03 in W2 by track E7; lead re-checked the lock/timing, recomputed the contrasts from the raw CSV and viewed the GIFs; revisit)
+* **Context.** R1's headline hypothesis H1 (a meta-learned local rule adapts to an unseen shift family better than a domain-randomised frozen net) had never been tested. M11 nets were trained but not evaluated, and the old dropout/bias/range/drift faults are inside SNN v2's own training data, so none can be held out without retraining SNN v2.
+* **Choice.** Families = P4's DR shift families (steer_bias, cmd_latency, lidar_yaw, trap layouts). Held out: **steer_bias 0.7 rad/s** (largest ceiling gap +23.5; spinning, not standstill, so no deadlock confound; ThreshAdapt harmful → sharp test). DR3 = P4 recipe minus steer_bias (3 seeds, 2 own DAgger rounds). M10 rule (21 params) ported to SNN v2 (`src/nmc/controllers/meta_plastic_v2.py`), meta-trained by OpenAI-ES on the DR3 nets on training families only (pop 24, 80 generations). Pre-registered sha `9e73b3b4…` (16:40), θ frozen at 19:53, held-out evaluation started after that. 25,200 pre-registered held-out episodes plus controls; archived arms bit-identical.
+* **Outcome.** The pre-registered criterion is **met formally**: rule − DR3 **+3.4 [+2.1, +4.8]** (Holm p 6e-6, 3/3 nets). **H1 is not supported**, because:
+  * the reward-shuffled rule is equivalent (−0.2 [−1.3, +0.9]);
+  * the gain is present in episode 1, with no cross-episode learning;
+  * the rule is below Frozen (−2.5 [−4.1, −0.9]) and recovers −11 % of the ceiling;
+  * the comparison is against a degraded control, since held-out DR is **negative transfer** (DR3 − Frozen −5.9 [−7.5, −4.4], all of it static collisions; DR3 ≡ Frozen with no shift and on cmd_latency).
+
+  The ES turned the rule down (learning rates fell, the anchor rose, weights drift ~1 %), which makes it a reward-free perturbation. Exploratory: the rule on plain SNN v2 gives +3.6 vs Frozen (needs replication; probably the same reward-free effect). The moving-obstacle collision floor (~25 %) is the same in every arm, including the ceiling.
+* **Fallback / next.** Before any H1 claim: (a) a larger ES with a reward-shuffle penalty inside the fitness, or (b) θ meta-trained directly on SNN v2. Report H1 as "not supported under this protocol" in the thesis. Debug note: `docs/debug-log/2026-12-03_e7-criterion-pass-degraded-control.md`.
+* **E7b amendment 2026-12-04 (W2, `archive/E7_heldout_family/e7b/`, pilot rule `9f0017aa…` fixed before the ES, prereg `1104245d…` written 22 s before the held-out evaluation; lead recomputed the held-out contrasts and viewed the GIFs).**
+  * **Design.** Meta-ES re-run with a reward-dependence-constrained fitness F = R − max(R_shuf, R_frozen).
+  * **Training families.** No reward-dependent rule was found. The SNN v2 run stopped at the pre-registered 15-generation pilot (no signal). The DR3 run passed only on the slope criterion, and its fitness rose by shrinking the rule (drift 0.52 → 0.016). Screening validation: rule − shuffled ≈ 0.
+  * **Held-out steer_bias (120 units).**
+    * rule − shuffled +0.1 [−1.0, +1.2], TOST-equivalent;
+    * rule − Frozen −8.6 [−10.2, −7.1];
+    * rule − DR3 −2.7 [−4.0, −1.4];
+    * −37 % of the ceiling.
+  * **Conclusion.** E7's +3.4 was a reward-free perturbation. Within the 21-parameter ABCD rule family at this ES budget, there is **no reward-dependent online adaptation to an unseen shift family**.
+  * **Fallback (exploratory only).** A different rule family (node perturbation, or a learned critic as the third factor) or a much larger ES.
+
+## D40. M12 pilot: a slow synaptic trace on the sigma-delta LiDAR events does not close the moving-obstacle gap; keep SNN v2's input (PROPOSED — decided autonomously 2026-12-04 in W2 by track M12p, pre-registered `1b454c42…`, trained-checkpoint lock `05221476…`, choice `06b56958…`; lead recomputed the moving-collision and success rates against E4 Frozen on the same seeds and viewed GIFs; revisit)
+* **Context.** AV (D32 AV amendment): the moving-collision floor is a student–teacher gap (T1 avoids 72–96 %), and velocity information is the key.
+* **Tested.** SNN v2 + 64 trace inputs `tr ← 0.9 tr + ev` (≈ 0.38 s; one slow accumulator per layer-1 neuron on hardware), zero-init warm start (bit-identical to Frozen at init). 3 training seeds × (fine-tune on T2 base + 600 T1-labelled mover-world episodes, then 2 DAgger rounds); pursuer held out. Compared against a same-recipe control (same data and rounds, SNN v2 input) on E4 units. The pre-registered stop rule fired at screening (motion 40.7 vs control 40.1 vs Frozen 40.6 % moving), so the evaluation ran at reduced size (20 seeds × 3 nets × 30 episodes).
+* **Result.**
+  * Motion − control on moving %: +0.2 / −1.0 / −0.7 pts (none / fast ×5 / crowd), all n.s.
+  * Gap to T1 closed: −9 / +4 / −0 %.
+  * No-shift success −2.4 [−3.8, −1.0] (Holm 0.045; non-inferiority at −3 not shown). Static collisions +1–2 pts.
+  * Pursuer (held out): −2.3 moving, n.s.
+  * MDE about 3–5 pts after Holm, so 1–2-pt effects cannot be excluded.
+  * Exploratory: the trace is used (zeroing it changes 9–12 % of decisions), but offline T1 agreement stays at 59–60 % for Frozen, control and motion nets alike. The DAgger recipe did not raise imitation fidelity.
+* **Choice.** Keep SNN v2's 105-input encoder; do not add the trace (+10 % parameters, no benefit).
+* **Next M12 lever.** Imitation fidelity on near-collision states: longer / mover-weighted fine-tuning or more on-policy rounds; hard labels or a lower soft-label temperature when time to collision is under 2 s; a fixed unseen validation set. Re-test motion inputs only once a student fits T1 better than Frozen offline. Pursuer: the pursuit-aware teacher with wall cost (AV) remains open.
+* **Caveat (resolved by M12f).** The three literature citations in the M12p design note (Perez-Nieves 2021, Fang 2021, Clady 2014) were verified by web search, and one description of Clady's method was corrected.
+* **M12f amendment 2026-12-04 (W2, `archive/M12f_imitation_fidelity/`, prereg `de35e0b8…` written before any training, validation-set sha `24089027…`; lead recomputed the Frozen and re-plan agreement from the raw validation set and viewed the figures).** Imitation fidelity, not the input, is the bottleneck, and fine-tuning recipes do not fix it.
+  * On a fixed unseen mover-world validation set (94,037 T1-labelled states), T1's own re-plan agrees with its label in **89 %** of states (TTC < 2 s: 89 %). Frozen SNN v2 agrees in 75 % (TTC < 2 s: **45 %**; last 2 s before impact: 36 %). That is about 45 pts of headroom exactly where collisions are decided. T1's top-2 near-tie rate is 24 % at TTC < 2 s.
+  * A pre-registered grid of 48 fine-tunes (2 inputs × 8 recipes × 3 seeds) beat Frozen in **no** cell: −0.0 to −2.6 pts at TTC < 2 s, confirmation half. The closed-loop step therefore did not run. The motion trace adds −0.2 [−0.8, +0.3].
+  * Exploratory diagnosis: training on student-driven DAgger rounds overfits episode-specific labels. The only nets above Frozen offline are early-stopped (+4–5 pts at TTC < 2 s), and +4 pts offline did not move closed loop in M12p.
+  * D40's choice stands.
+  * **Next M12 lever (untested):** consistent DAgger labels (T1 re-planned from the executed trajectory, or averaged re-plans); early stopping on a fixed unseen set; teacher-only near-collision augmentation; a larger student. Target: ≥ +10 pts at TTC < 2 s offline before any closed-loop test.
+  * Deviation: the locked `m12f_choose.py` crashed on the no-candidate branch and got a guard. The rule is unchanged; the original is archived.
+* **M12g amendment 2026-12-04 (W2, `archive/M12g_label_consistency/`, prereg `724b9d60…` written before any training; Step 0 criterion time-stamped before the two-round result; lead checked the summary against the per-cell offline files and viewed the figures).**
+  * **The DAgger labelling bug is real.** T1 carried hysteresis and warm-start state from actions the student never executed. This changed 12–13 % of DAgger labels (31 % of near-ties), as much as T1's own sampling noise.
+  * **Fixing it gives +3.8 pts** of offline agreement at TTC < 2 s. Student-driven DAgger data still hurts vs teacher-only data (−2.2 pts), and averaging re-plans adds nothing.
+  * **Best student** (teacher-driven data, early-stopped, SNN v2 input): **+4.0 pts** vs Frozen at TTC < 2 s. That is short of the +10 target, so there was no closed loop. The trace stays within ±0.6.
+  * D40's choice stands.
+  * **Remaining levers (student's decision; not pursued autonomously):** student capacity (2–4× layer-2 synapses), DART-style teacher-driven noisy near-collision data, and q-regression distillation.
+  * **Suggested thesis framing:** the moving-obstacle floor is an imitation-capacity / data limit of the 512-512 SNN student, not a missing input.

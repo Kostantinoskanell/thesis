@@ -28,3 +28,24 @@ numerical parity (WSL-trained → Windows-run) is guarded by
 `conda run -n nmc python -c "<multiline>"` fails ("scripts where arguments contain
 newlines not implemented"). Use a script file, or chain single-line `conda run` calls
 with `&&`. (Debug-log: `conda-run-inline-newlines`.)
+
+## PC 2 (from 2026-11-27, weekend session W1)
+
+| item | value |
+|---|---|
+| OS | Ubuntu 26.04.1 LTS (native Linux, no WSL), kernel 7.0 |
+| CPU | 20 logical cores (`nproc`) |
+| RAM | 30 GiB |
+| GPU | NVIDIA GeForce RTX 5060 Ti, 16 GB (Blackwell, sm_120), driver 595.99 |
+| Disk | 457 GB, ~121 GB free at setup |
+| Toolchains present | g++ (system), `uv`; **no** conda, Isaac Lab, Vivado/Vitis HLS, Verilator, Icarus |
+
+**MuJoCo pinned to 3.17.0** (see debug-log `cross-platform-nonreproducibility`: PC-1 Windows CSVs are not bit-reproducible here; re-run reference arms on PC 2).
+
+**Env:** a single `uv` venv `thesis/.venv` (Python 3.11, torch CUDA cu128 wheel — Blackwell
+needs CUDA ≥ 12.8 —, snntorch, mujoco, pybullet, SB3, gymnasium, matplotlib, pytest, scipy,
+pandas, statsmodels). It plays the role of both the Windows `nmc` env (closed-loop eval, run
+with `OMP_NUM_THREADS=1`) and the WSL `nmc-snn` env (GPU SNN training). No Windows/WSL
+gotchas apply (no CRLF, no `MSYS_NO_PATHCONV`). Isaac Lab (L-track) is **not** installed:
+Isaac Sim needs an NVIDIA EULA acceptance, which the weekend rules forbid the agent to do.
+`data/` and `assets/` were copied by hand from the old PC (Google-Drive export) on 2026-11-27.

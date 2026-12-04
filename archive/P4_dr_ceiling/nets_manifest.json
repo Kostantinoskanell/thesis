@@ -1,0 +1,831 @@
+{
+ "nets": [
+  {
+   "path": "assets/snn_v2_ceil/ceil_cmd_latency_seed0.pt",
+   "sha256": "f3f4a68798c9194a8d5432e2009b389f569dcc3ed16e0a3f5c82c07dd5a4e7a9",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,600,601,602",
+   "init": "assets/snn_v2_ceil/ceil_cmd_latency_seed0_r1.pt",
+   "val_acc": 0.685220131230415,
+   "selected_epoch": 3,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_cmd_latency_seed1.pt",
+   "sha256": "aa0d0273326be547062a243ed512affca41f9393d297900f67c4b49c524c31b4",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,600,611,612",
+   "init": "assets/snn_v2_ceil/ceil_cmd_latency_seed1_r1.pt",
+   "val_acc": 0.6896952615818214,
+   "selected_epoch": 3,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_cmd_latency_seed2.pt",
+   "sha256": "788e2024b0a59e224d1ae5534b65d19765c5acf8b6a7c14aa9a59c3fec09f8d5",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,600,621,622",
+   "init": "assets/snn_v2_ceil/ceil_cmd_latency_seed2_r1.pt",
+   "val_acc": 0.6941180560383786,
+   "selected_epoch": 2,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_lidar_yaw_seed0.pt",
+   "sha256": "5f64c8be520980c7a4f7dd595a1047509c8d45e164db66ff356f3195f77bb29a",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,700,701,702",
+   "init": "assets/snn_v2_ceil/ceil_lidar_yaw_seed0_r1.pt",
+   "val_acc": 0.7032315978456014,
+   "selected_epoch": 2,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_lidar_yaw_seed1.pt",
+   "sha256": "0153e37987bcf8f17070185df9cc2009a17ca2e79ae47df7caa44a9d7316820d",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,700,711,712",
+   "init": "assets/snn_v2_ceil/ceil_lidar_yaw_seed1_r1.pt",
+   "val_acc": 0.7065028901734104,
+   "selected_epoch": 0,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_lidar_yaw_seed2.pt",
+   "sha256": "baa7d59a8ec79375c612e1933f0a5ef5ba65656244c7b7bedc3e8bcc6b93a59b",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,700,721,722",
+   "init": "assets/snn_v2_ceil/ceil_lidar_yaw_seed2_r1.pt",
+   "val_acc": 0.7100723218321531,
+   "selected_epoch": 0,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_steer_bias_seed0.pt",
+   "sha256": "29e2e63c81045db932d0b1ee0047cbeca1a91e38eaaf0c342da866ff2adb1c34",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,500,501,502",
+   "init": "assets/snn_v2_ceil/ceil_steer_bias_seed0_r1.pt",
+   "val_acc": 0.6917347154988346,
+   "selected_epoch": 3,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_steer_bias_seed1.pt",
+   "sha256": "e4e36d987a94768a33f598f7365ad1a865bbff21e37fc730e425dc12e7a6d606",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,500,511,512",
+   "init": "assets/snn_v2_ceil/ceil_steer_bias_seed1_r1.pt",
+   "val_acc": 0.6796650091599058,
+   "selected_epoch": 1,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_steer_bias_seed2.pt",
+   "sha256": "7fa33328af2d382bc9b684f3be518904f87a2210807ecefc1bc1375bd861bf72",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,500,521,522",
+   "init": "assets/snn_v2_ceil/ceil_steer_bias_seed2_r1.pt",
+   "val_acc": 0.6902042572913563,
+   "selected_epoch": 0,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_trap_seed0.pt",
+   "sha256": "e730621aca17d0c1c80925497990a106c5cca71aa2d5018af944dad487033954",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,800,801,802",
+   "init": "assets/snn_v2_ceil/ceil_trap_seed0_r1.pt",
+   "val_acc": 0.6811730805482994,
+   "selected_epoch": 3,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_trap_seed1.pt",
+   "sha256": "2a31556b9051882bc4fc6e2ebba7f1e05b5886fd73ad98cf9037eb74de7b61e1",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,800,811,812",
+   "init": "assets/snn_v2_ceil/ceil_trap_seed1_r1.pt",
+   "val_acc": 0.685190011190655,
+   "selected_epoch": 3,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_ceil/ceil_trap_seed2.pt",
+   "sha256": "e8f32eea0785889205fc5010a797816999e4d0b718d4d8b32081e089e48fc82f",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,800,821,822",
+   "init": "assets/snn_v2_ceil/ceil_trap_seed2_r1.pt",
+   "val_acc": 0.6966702983448503,
+   "selected_epoch": 1,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_dr/snn_v2_dr_seed0.pt",
+   "sha256": "e926b61347b5d71021cdf5fc30f9e1b6002484d54b715f785a82be899e8ba6fe",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,400,401,402",
+   "init": "assets/snn_v2_dr/dagger1_seed0.pt",
+   "val_acc": 0.7096893789190322,
+   "selected_epoch": 3,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_dr/snn_v2_dr_seed1.pt",
+   "sha256": "7c5046f6d59c78f9eb830546904a9ed42cc698c9f913d2876dafa22a69acbba8",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,400,411,412",
+   "init": "assets/snn_v2_dr/dagger1_seed1.pt",
+   "val_acc": 0.7373192921236291,
+   "selected_epoch": 1,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  },
+  {
+   "path": "assets/snn_v2_dr/snn_v2_dr_seed2.pt",
+   "sha256": "720ff9096ff4f5932920b5881b440cdf2d396baa0403847ea4bba79c784650ed",
+   "rounds": "0,1,2,3,4,5,6,7,8,9,400,421,422",
+   "init": "assets/snn_v2_dr/dagger1_seed2.pt",
+   "val_acc": 0.7152292272474169,
+   "selected_epoch": 0,
+   "events": "sd:theta=0.01,nmax=3,leak=1.0",
+   "in_dim": 105,
+   "tsteps": 5,
+   "readout": "membrane",
+   "carry": false
+  }
+ ],
+ "rounds": [
+  {
+   "file": "data/p4/round400.npz",
+   "sha256": "74277e5a1f736e43bfca39ac9579f91ceb33f2d036d7fc1d1880c330ce4c575e",
+   "mode": "dr",
+   "beta": 1.0,
+   "student": "",
+   "episodes": 400,
+   "steps": 154211,
+   "seeds": [
+    9400000,
+    9400399
+   ],
+   "reached": 0.9875,
+   "by_kind": {
+    "clean": 55,
+    "fault": 62,
+    "steer_bias": 78,
+    "cmd_latency": 84,
+    "lidar_yaw": 81,
+    "trap": 40
+   }
+  },
+  {
+   "file": "data/p4/round401.npz",
+   "sha256": "0e2d2b670398f8cff97231ae8597c1dc49b577ffd9e58bcc58ab575775b9765a",
+   "mode": "dr",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_dr/base_seed0.pt",
+   "episodes": 100,
+   "steps": 42339,
+   "seeds": [
+    9401000,
+    9401099
+   ],
+   "reached": 0.63,
+   "by_kind": {
+    "clean": 11,
+    "fault": 15,
+    "steer_bias": 24,
+    "cmd_latency": 18,
+    "lidar_yaw": 24,
+    "trap": 8
+   }
+  },
+  {
+   "file": "data/p4/round402.npz",
+   "sha256": "55970d25ddde066a767ee3750f1b49cbde250ff2ef59c3e802a1b6945a6b0ea1",
+   "mode": "dr",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_dr/dagger1_seed0.pt",
+   "episodes": 100,
+   "steps": 38260,
+   "seeds": [
+    9402000,
+    9402099
+   ],
+   "reached": 0.72,
+   "by_kind": {
+    "clean": 17,
+    "fault": 14,
+    "steer_bias": 17,
+    "cmd_latency": 23,
+    "lidar_yaw": 20,
+    "trap": 9
+   }
+  },
+  {
+   "file": "data/p4/round411.npz",
+   "sha256": "c8cb22abe4666e84afa1bea11d0ec0cddd159168842000072deab79db4c56490",
+   "mode": "dr",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_dr/base_seed1.pt",
+   "episodes": 100,
+   "steps": 32781,
+   "seeds": [
+    9411000,
+    9411099
+   ],
+   "reached": 0.68,
+   "by_kind": {
+    "clean": 19,
+    "fault": 15,
+    "steer_bias": 20,
+    "cmd_latency": 22,
+    "lidar_yaw": 19,
+    "trap": 5
+   }
+  },
+  {
+   "file": "data/p4/round412.npz",
+   "sha256": "4f0b76c7bc530b7c6c85ee0f9ea29ffbf3ac4962eb0be2fff60788e657396ced",
+   "mode": "dr",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_dr/dagger1_seed1.pt",
+   "episodes": 100,
+   "steps": 37032,
+   "seeds": [
+    9412000,
+    9412099
+   ],
+   "reached": 0.78,
+   "by_kind": {
+    "clean": 12,
+    "fault": 18,
+    "steer_bias": 17,
+    "cmd_latency": 20,
+    "lidar_yaw": 23,
+    "trap": 10
+   }
+  },
+  {
+   "file": "data/p4/round421.npz",
+   "sha256": "60a59608617a87edf82f81826324b2c1073bb95600f219a9cf47c438dd1fe40f",
+   "mode": "dr",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_dr/base_seed2.pt",
+   "episodes": 100,
+   "steps": 33357,
+   "seeds": [
+    9421000,
+    9421099
+   ],
+   "reached": 0.59,
+   "by_kind": {
+    "clean": 12,
+    "fault": 17,
+    "steer_bias": 15,
+    "cmd_latency": 29,
+    "lidar_yaw": 22,
+    "trap": 5
+   }
+  },
+  {
+   "file": "data/p4/round422.npz",
+   "sha256": "3d3c3e8de27b286cbd30652730a5ed52127e574a77b1829fcca5d2b5a8f2fdeb",
+   "mode": "dr",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_dr/dagger1_seed2.pt",
+   "episodes": 100,
+   "steps": 33570,
+   "seeds": [
+    9422000,
+    9422099
+   ],
+   "reached": 0.69,
+   "by_kind": {
+    "clean": 17,
+    "fault": 17,
+    "steer_bias": 21,
+    "cmd_latency": 22,
+    "lidar_yaw": 18,
+    "trap": 5
+   }
+  },
+  {
+   "file": "data/p4/round500.npz",
+   "sha256": "a4aaf59cf37b11281027331c312a287d63a014ab08d7ca261ea0290367de0a49",
+   "mode": "fixed:steer_bias",
+   "beta": 1.0,
+   "student": "",
+   "episodes": 200,
+   "steps": 101945,
+   "seeds": [
+    9500000,
+    9500199
+   ],
+   "reached": 0.96,
+   "by_kind": {
+    "steer_bias": 200
+   }
+  },
+  {
+   "file": "data/p4/round501.npz",
+   "sha256": "87a0c54172087e1ac824b1a2caaf0ed6d8a88d84916d74f35a8248104f88c8a8",
+   "mode": "fixed:steer_bias",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed0.pt",
+   "episodes": 100,
+   "steps": 49439,
+   "seeds": [
+    9501000,
+    9501099
+   ],
+   "reached": 0.5,
+   "by_kind": {
+    "steer_bias": 100
+   }
+  },
+  {
+   "file": "data/p4/round502.npz",
+   "sha256": "af126ced819c7813685578653b712c4d8629b10a4a11938c5dd292f7f3e2dd77",
+   "mode": "fixed:steer_bias",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_steer_bias_seed0_r1.pt",
+   "episodes": 100,
+   "steps": 42908,
+   "seeds": [
+    9502000,
+    9502099
+   ],
+   "reached": 0.66,
+   "by_kind": {
+    "steer_bias": 100
+   }
+  },
+  {
+   "file": "data/p4/round511.npz",
+   "sha256": "0e455f5bbf8f07190a9b8088d1faa9396f7151caef7eae4c1e96de365dcb92d2",
+   "mode": "fixed:steer_bias",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed1.pt",
+   "episodes": 100,
+   "steps": 52285,
+   "seeds": [
+    9511000,
+    9511099
+   ],
+   "reached": 0.41,
+   "by_kind": {
+    "steer_bias": 100
+   }
+  },
+  {
+   "file": "data/p4/round512.npz",
+   "sha256": "fcf7386f2a154fea2d3b865620e73039fbaaf72a619e74371eb9db8b17d836b4",
+   "mode": "fixed:steer_bias",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_steer_bias_seed1_r1.pt",
+   "episodes": 100,
+   "steps": 43246,
+   "seeds": [
+    9512000,
+    9512099
+   ],
+   "reached": 0.59,
+   "by_kind": {
+    "steer_bias": 100
+   }
+  },
+  {
+   "file": "data/p4/round521.npz",
+   "sha256": "aa962ab1f74d12b5f68558307bcbefddd1d5c1aa06d6bbb47044bb8d549bfb6f",
+   "mode": "fixed:steer_bias",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed2.pt",
+   "episodes": 100,
+   "steps": 44627,
+   "seeds": [
+    9521000,
+    9521099
+   ],
+   "reached": 0.56,
+   "by_kind": {
+    "steer_bias": 100
+   }
+  },
+  {
+   "file": "data/p4/round522.npz",
+   "sha256": "9b0220a2d820ad79304171e343ef6ed78d3a07865a85a6f5ff4b08b5340a1125",
+   "mode": "fixed:steer_bias",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_steer_bias_seed2_r1.pt",
+   "episodes": 100,
+   "steps": 44407,
+   "seeds": [
+    9522000,
+    9522099
+   ],
+   "reached": 0.65,
+   "by_kind": {
+    "steer_bias": 100
+   }
+  },
+  {
+   "file": "data/p4/round600.npz",
+   "sha256": "7ad622266f166404eabd75692a615aa213af50cd1bb8d61709bf94b8310f37e9",
+   "mode": "fixed:cmd_latency",
+   "beta": 1.0,
+   "student": "",
+   "episodes": 200,
+   "steps": 66334,
+   "seeds": [
+    9600000,
+    9600199
+   ],
+   "reached": 0.96,
+   "by_kind": {
+    "cmd_latency": 200
+   }
+  },
+  {
+   "file": "data/p4/round601.npz",
+   "sha256": "0dd449cffae99ffb655ce674800ae201584f6f89211b13701bfd306b615632a1",
+   "mode": "fixed:cmd_latency",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed0.pt",
+   "episodes": 100,
+   "steps": 40100,
+   "seeds": [
+    9601000,
+    9601099
+   ],
+   "reached": 0.39,
+   "by_kind": {
+    "cmd_latency": 100
+   }
+  },
+  {
+   "file": "data/p4/round602.npz",
+   "sha256": "3e3e6f8268a1ab2b82ac08a67f222f8d33c3ea94d78200cbed8dc8360093c498",
+   "mode": "fixed:cmd_latency",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_cmd_latency_seed0_r1.pt",
+   "episodes": 100,
+   "steps": 31277,
+   "seeds": [
+    9602000,
+    9602099
+   ],
+   "reached": 0.53,
+   "by_kind": {
+    "cmd_latency": 100
+   }
+  },
+  {
+   "file": "data/p4/round611.npz",
+   "sha256": "771ff1e9780b2a9ab2609669d43b3c3b09187df433d768cf4169360303151a01",
+   "mode": "fixed:cmd_latency",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed1.pt",
+   "episodes": 100,
+   "steps": 40808,
+   "seeds": [
+    9611000,
+    9611099
+   ],
+   "reached": 0.53,
+   "by_kind": {
+    "cmd_latency": 100
+   }
+  },
+  {
+   "file": "data/p4/round612.npz",
+   "sha256": "e5b480e87ba7d9b1ec0bda3857f92de1da2e1f820721acc0fec910742925b70d",
+   "mode": "fixed:cmd_latency",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_cmd_latency_seed1_r1.pt",
+   "episodes": 100,
+   "steps": 30493,
+   "seeds": [
+    9612000,
+    9612099
+   ],
+   "reached": 0.49,
+   "by_kind": {
+    "cmd_latency": 100
+   }
+  },
+  {
+   "file": "data/p4/round621.npz",
+   "sha256": "93f320d26ce265e4a06414a37c670ba9399955d95d269cf871be47ea8e3b702b",
+   "mode": "fixed:cmd_latency",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed2.pt",
+   "episodes": 100,
+   "steps": 39555,
+   "seeds": [
+    9621000,
+    9621099
+   ],
+   "reached": 0.56,
+   "by_kind": {
+    "cmd_latency": 100
+   }
+  },
+  {
+   "file": "data/p4/round622.npz",
+   "sha256": "db7b0e89d0f6716edc3479ddc788ba55d6ad0a9b1524f051f4ab9c2cc1fd68e3",
+   "mode": "fixed:cmd_latency",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_cmd_latency_seed2_r1.pt",
+   "episodes": 100,
+   "steps": 34046,
+   "seeds": [
+    9622000,
+    9622099
+   ],
+   "reached": 0.54,
+   "by_kind": {
+    "cmd_latency": 100
+   }
+  },
+  {
+   "file": "data/p4/round700.npz",
+   "sha256": "e220da0049b3f201c5617fef290443a09f823330428503e30068c0c461d64da7",
+   "mode": "fixed:lidar_yaw",
+   "beta": 1.0,
+   "student": "",
+   "episodes": 200,
+   "steps": 65428,
+   "seeds": [
+    9700000,
+    9700199
+   ],
+   "reached": 0.995,
+   "by_kind": {
+    "lidar_yaw": 200
+   }
+  },
+  {
+   "file": "data/p4/round701.npz",
+   "sha256": "28b8bc252ed73e35556341ef4d5859ff1dabe363735c56972fb6b62e48cf6a7b",
+   "mode": "fixed:lidar_yaw",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed0.pt",
+   "episodes": 100,
+   "steps": 27567,
+   "seeds": [
+    9701000,
+    9701099
+   ],
+   "reached": 0.5,
+   "by_kind": {
+    "lidar_yaw": 100
+   }
+  },
+  {
+   "file": "data/p4/round702.npz",
+   "sha256": "ecfdbe4bfb66d05bbdbfaf0bbb91d0aeafceb0336ab65a1ad133fb2ec6da765a",
+   "mode": "fixed:lidar_yaw",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_lidar_yaw_seed0_r1.pt",
+   "episodes": 100,
+   "steps": 29275,
+   "seeds": [
+    9702000,
+    9702099
+   ],
+   "reached": 0.61,
+   "by_kind": {
+    "lidar_yaw": 100
+   }
+  },
+  {
+   "file": "data/p4/round711.npz",
+   "sha256": "7ff0a9087894b28c78961b3ff237783d7938b6158267a774aea5f1cd35970fa2",
+   "mode": "fixed:lidar_yaw",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed1.pt",
+   "episodes": 100,
+   "steps": 25430,
+   "seeds": [
+    9711000,
+    9711099
+   ],
+   "reached": 0.41,
+   "by_kind": {
+    "lidar_yaw": 100
+   }
+  },
+  {
+   "file": "data/p4/round712.npz",
+   "sha256": "89fecc82f68ce869bff55cc4c67b1ecc121279d7fd93a0b270b72d9f41326eaa",
+   "mode": "fixed:lidar_yaw",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_lidar_yaw_seed1_r1.pt",
+   "episodes": 100,
+   "steps": 27751,
+   "seeds": [
+    9712000,
+    9712099
+   ],
+   "reached": 0.6,
+   "by_kind": {
+    "lidar_yaw": 100
+   }
+  },
+  {
+   "file": "data/p4/round721.npz",
+   "sha256": "8697c329677f85c00c066715bfffc38ea538e6b6220caacef218bcb04cf3a51a",
+   "mode": "fixed:lidar_yaw",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed2.pt",
+   "episodes": 100,
+   "steps": 27762,
+   "seeds": [
+    9721000,
+    9721099
+   ],
+   "reached": 0.61,
+   "by_kind": {
+    "lidar_yaw": 100
+   }
+  },
+  {
+   "file": "data/p4/round722.npz",
+   "sha256": "9c576eec3aa4a52d084b851b06a9cc75035f5a4b053b8a8751fbcc1535603df9",
+   "mode": "fixed:lidar_yaw",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_lidar_yaw_seed2_r1.pt",
+   "episodes": 100,
+   "steps": 25955,
+   "seeds": [
+    9722000,
+    9722099
+   ],
+   "reached": 0.6,
+   "by_kind": {
+    "lidar_yaw": 100
+   }
+  },
+  {
+   "file": "data/p4/round800.npz",
+   "sha256": "57c21813865c81ee09f16eae639ed5e921c889fbaf4b65287fbf4b2c912322f6",
+   "mode": "trap",
+   "beta": 1.0,
+   "student": "",
+   "episodes": 200,
+   "steps": 122876,
+   "seeds": [
+    9800000,
+    9800199
+   ],
+   "reached": 0.95,
+   "by_kind": {
+    "trap": 200
+   }
+  },
+  {
+   "file": "data/p4/round801.npz",
+   "sha256": "55434fc758a540f5c9c1cd4738b7940c065e2d077e0809d7f38057021ae50a48",
+   "mode": "trap",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed0.pt",
+   "episodes": 100,
+   "steps": 79641,
+   "seeds": [
+    9801000,
+    9801099
+   ],
+   "reached": 0.27,
+   "by_kind": {
+    "trap": 100
+   }
+  },
+  {
+   "file": "data/p4/round802.npz",
+   "sha256": "e2410d24b2551d28599bd61478a1b09cebc89cc76d82414d566454dba24b44b5",
+   "mode": "trap",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_trap_seed0_r1.pt",
+   "episodes": 100,
+   "steps": 62172,
+   "seeds": [
+    9802000,
+    9802099
+   ],
+   "reached": 0.64,
+   "by_kind": {
+    "trap": 100
+   }
+  },
+  {
+   "file": "data/p4/round811.npz",
+   "sha256": "154f1802a8caa423eea1ab66d19c492814778ce32a761bed242c4a56626fb154",
+   "mode": "trap",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed1.pt",
+   "episodes": 100,
+   "steps": 62236,
+   "seeds": [
+    9811000,
+    9811099
+   ],
+   "reached": 0.43,
+   "by_kind": {
+    "trap": 100
+   }
+  },
+  {
+   "file": "data/p4/round812.npz",
+   "sha256": "e91ccd8032d0f229a7633e99b5f791ad17862a590878e80965f69cf8ef3e3afd",
+   "mode": "trap",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_trap_seed1_r1.pt",
+   "episodes": 100,
+   "steps": 57906,
+   "seeds": [
+    9812000,
+    9812099
+   ],
+   "reached": 0.36,
+   "by_kind": {
+    "trap": 100
+   }
+  },
+  {
+   "file": "data/p4/round821.npz",
+   "sha256": "39931216ac3038d56297ddda26b8e0918af3cdacfec6f1cbe855095cc69d7ca1",
+   "mode": "trap",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2/snn_v2_seed2.pt",
+   "episodes": 100,
+   "steps": 68434,
+   "seeds": [
+    9821000,
+    9821099
+   ],
+   "reached": 0.38,
+   "by_kind": {
+    "trap": 100
+   }
+  },
+  {
+   "file": "data/p4/round822.npz",
+   "sha256": "3b3ef5eb847d8c121a7be3ea458a2d84c8cb2e8ce1ee85773880533ef5853c18",
+   "mode": "trap",
+   "beta": 0.0,
+   "student": "snn:assets/snn_v2_ceil/ceil_trap_seed2_r1.pt",
+   "episodes": 100,
+   "steps": 56769,
+   "seeds": [
+    9822000,
+    9822099
+   ],
+   "reached": 0.6,
+   "by_kind": {
+    "trap": 100
+   }
+  }
+ ]
+}

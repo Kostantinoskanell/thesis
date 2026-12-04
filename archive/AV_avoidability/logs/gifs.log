@@ -1,0 +1,47 @@
+none_G2_seed53000_ep5 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 191} match
+none_G2_seed53000_ep5 MPC-exact {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 238} match
+none_G2_seed53000_ep5 MPC-pos {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 214} match
+none_G2_seed53000_ep5 Frozen SNNv2+loom {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 193} match
+none_G2_seed53000_ep5.gif 123 KB, 49 frames
+none_G1_seed53000_ep13 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 429} match
+none_G1_seed53000_ep13 MPC-exact {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 451} match
+none_G1_seed53000_ep13 MPC-pos {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 370} match
+none_G1_seed53000_ep13 Frozen SNNv2+loom {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 432} match
+none_G1_seed53000_ep13.gif 229 KB, 92 frames
+fast_movers_G1_seed53000_ep1 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 200} match
+fast_movers_G1_seed53000_ep1 MPC-exact {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 234} match
+fast_movers_G1_seed53000_ep1 MPC-pos {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 206} match
+fast_movers_G1_seed53000_ep1 Frozen SNNv2+loom {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 274} match
+fast_movers_G1_seed53000_ep1.gif 175 KB, 56 frames
+fast_movers_G2_seed53000_ep26 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 210} match
+fast_movers_G2_seed53000_ep26 MPC-exact {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 306} match
+fast_movers_G2_seed53000_ep26 MPC-pos {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 202} match
+fast_movers_G2_seed53000_ep26 Frozen SNNv2+loom {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 210} match
+fast_movers_G2_seed53000_ep26.gif 182 KB, 63 frames
+pursuer_G2_seed53000_ep7 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 234} match
+pursuer_G2_seed53000_ep7 MPC-exact {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 440} match
+pursuer_G2_seed53000_ep7 MPC-pos {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 241} match
+pursuer_G2_seed53000_ep7 Frozen SNNv2+loom {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 243} match
+pursuer_G2_seed53000_ep7.gif 203 KB, 89 frames
+pursuer_G1_seed53000_ep11 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 230} match
+pursuer_G1_seed53000_ep11 MPC-exact {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 241} match
+pursuer_G1_seed53000_ep11 MPC-pos {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 232} match
+pursuer_G1_seed53000_ep11 Frozen SNNv2+loom {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 219} match
+pursuer_G1_seed53000_ep11.gif 154 KB, 50 frames
+crowd_G1_seed53000_ep0 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 317} match
+crowd_G1_seed53000_ep0 MPC-exact {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 308} match
+crowd_G1_seed53000_ep0 MPC-pos {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 325} match
+crowd_G1_seed53000_ep0 Frozen SNNv2+loom {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 318} match
+crowd_G1_seed53000_ep0.gif 352 KB, 66 frames
+crowd_G2_seed53000_ep22 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 493} match
+crowd_G2_seed53000_ep22 MPC-exact {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 482} match
+crowd_G2_seed53000_ep22 MPC-pos {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 553} match
+crowd_G2_seed53000_ep22 Frozen SNNv2+loom {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 474} match
+crowd_G2_seed53000_ep22.gif 517 KB, 112 frames
+replay checks: 32 / 32
+pursuer_X_seed53000_ep2 Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 279} match
+pursuer_X_seed53000_ep2 MPC-exact {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 718} match
+pursuer_X_seed53000_ep2 MPC-pos {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 245} match
+pursuer_X_seed53000_ep2 Frozen SNNv2+loom {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 293} match
+pursuer_X_seed53000_ep2.gif 266 KB, 145 frames
+replay checks: 36 / 36

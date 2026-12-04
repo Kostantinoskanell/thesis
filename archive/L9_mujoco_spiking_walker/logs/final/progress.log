@@ -1,0 +1,90 @@
+[21:59] cpg_t2c_sp s0 stage A
+[21:59] cpg_t3c_sp s0 stage A
+[21:59] t2c s0 stage A
+[22:24] cpg_t2c_sp s0 stage B
+[22:24] t2c s0 stage B
+[22:34] cpg_t3c_sp s0 stage B
+[22:48] t2c s0 own round
+[22:48] cpg_t2c_sp s0 own round
+[22:49] t2c s0 stage C
+[22:49] cpg_t2c_sp s0 stage C
+[23:07] cpg_t3c_sp s0 own round
+[23:07] t2c s0 done
+[23:07] t2c_sp s0 stage A
+[23:07] cpg_t2c_sp s0 done
+[23:07] t1c_sp s0 stage A
+[23:07] cpg_t3c_sp s0 stage C
+[23:22] t1c_sp s0 stage B
+[23:31] t2c_sp s0 stage B
+[23:33] cpg_t3c_sp s0 done
+[23:33] mlp s0 stage A
+[23:34] mlp s0 stage B
+[23:34] mlp s0 own round
+[23:35] mlp s0 stage C
+[23:36] mlp s0 done
+[23:36] cpg_t3c_sp s1 stage A
+[23:36] t1c_sp s0 own round
+[23:36] t1c_sp s0 stage C
+[23:47] t1c_sp s0 done
+[23:47] cpg_t2c_sp s1 stage A
+[23:55] t2c_sp s0 own round
+[23:55] t2c_sp s0 stage C
+[00:09] cpg_t3c_sp s1 stage B
+[00:11] cpg_t2c_sp s1 stage B
+[00:14] t2c_sp s0 done
+[00:14] t2c s1 stage A
+[00:36] cpg_t2c_sp s1 own round
+[00:37] cpg_t2c_sp s1 stage C
+[00:38] t2c s1 stage B
+[00:44] cpg_t3c_sp s1 own round
+[00:45] cpg_t3c_sp s1 stage C
+[00:54] cpg_t2c_sp s1 done
+[00:54] t2c_sp s1 stage A
+[01:02] t2c s1 own round
+[01:02] t2c s1 stage C
+[01:10] cpg_t3c_sp s1 done
+[01:10] t1c_sp s1 stage A
+[01:18] t2c_sp s1 stage B
+[01:20] t2c s1 done
+[01:20] mlp s1 stage A
+[01:21] mlp s1 stage B
+[01:22] mlp s1 own round
+[01:22] mlp s1 stage C
+[01:23] mlp s1 done
+[01:23] cpg_t3c_sp s2 stage A
+[01:24] t1c_sp s1 stage B
+[01:38] t1c_sp s1 own round
+[01:39] t1c_sp s1 stage C
+[01:42] t2c_sp s1 own round
+[01:43] t2c_sp s1 stage C
+[01:49] t1c_sp s1 done
+[01:49] cpg_t2c_sp s2 stage A
+[01:57] cpg_t3c_sp s2 stage B
+[02:01] t2c_sp s1 done
+[02:01] t2c s2 stage A
+[02:14] cpg_t2c_sp s2 stage B
+[02:26] t2c s2 stage B
+[02:31] cpg_t3c_sp s2 own round
+[02:32] cpg_t3c_sp s2 stage C
+[02:38] cpg_t2c_sp s2 own round
+[02:39] cpg_t2c_sp s2 stage C
+[02:49] t2c s2 own round
+[02:50] t2c s2 stage C
+[02:57] cpg_t3c_sp s2 done
+[02:57] t2c_sp s2 stage A
+[02:57] cpg_t2c_sp s2 done
+[02:57] t1c_sp s2 stage A
+[03:08] t2c s2 done
+[03:08] mlp s2 stage A
+[03:09] mlp s2 stage B
+[03:09] mlp s2 own round
+[03:10] mlp s2 stage C
+[03:10] mlp s2 done
+[03:11] t1c_sp s2 stage B
+[03:17] t2c_sp s2 stage B
+[03:20] t1c_sp s2 own round
+[03:21] t1c_sp s2 stage C
+[03:28] t1c_sp s2 done
+[03:30] t2c_sp s2 own round
+[03:31] t2c_sp s2 stage C
+[03:37] t2c_sp s2 done

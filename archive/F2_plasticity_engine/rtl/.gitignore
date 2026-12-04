@@ -1,0 +1,3 @@
+# per-synapse vectors contain (slices of) the trained weights; regenerate with scripts/f2_rtl_check.py
+*_vectors.txt
+obj_dir/

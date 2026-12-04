@@ -1,0 +1,11 @@
+conf-half agreement (seed mean): primary ttc2 / all | secondary vs consistent labels: cons0 ttc2 / avg ttc2
+Frozen         0.437 / 0.757 | 0.486 / 0.448
+sd D1          0.477 / 0.784 | 0.526 / 0.478
+sd D2-L0       0.417 / 0.731 | 0.456 / 0.421
+sd D2-La       0.455 / 0.765 | 0.498 / 0.458
+sd D2-Lb       0.449 / 0.759 | 0.491 / 0.454
+trace D1       0.482 / 0.785 | 0.531 / 0.488
+trace D2-L0    0.421 / 0.727 | 0.456 / 0.425
+trace D2-La    0.459 / 0.763 | 0.502 / 0.463
+trace D2-Lb    0.443 / 0.752 | 0.480 / 0.450
+selected epochs {'sd D1': [3, 3, 1], 'sd D2-L0': [8, 8, 8], 'sd D2-La': [7, 5, 6], 'sd D2-Lb': [8, 6, 8], 'trace D1': [3, 1, 4], 'trace D2-L0': [8, 8, 8], 'trace D2-La': [6, 3, 3], 'trace D2-Lb': [7, 8, 6]}

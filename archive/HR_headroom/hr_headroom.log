@@ -1,0 +1,468 @@
+/home/ricky-stanicky/Bobot_Kanellos/thesis/.venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/ricky-stanicky/Bobot_Kanellos/thesis/.venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/ricky-stanicky/Bobot_Kanellos/thesis/.venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/ricky-stanicky/Bobot_Kanellos/thesis/.venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/ricky-stanicky/Bobot_Kanellos/thesis/.venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/ricky-stanicky/Bobot_Kanellos/thesis/.venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/ricky-stanicky/Bobot_Kanellos/thesis/.venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/ricky-stanicky/Bobot_Kanellos/thesis/.venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+   platform      archive                         cond                          rule  units  nets         F         D
+0      PC-1           P1                     P1 bias3                        R-STDP     60     3  0.162778 -0.001667
+1      PC-1           P1                     P1 bias3                        e-prop     60     3  0.162778 -0.028333
+2      PC-1           P1                P1 dropout0.2                        R-STDP    120     3  0.175278  0.005000
+3      PC-1           P1                P1 dropout0.2           ctrl: e-prop shufTD    120     3  0.175278  0.001667
+4      PC-1           P1                P1 dropout0.2                        e-prop    120     3  0.175278  0.101111
+5      PC-1           P1                      P1 none                        e-prop     60     3  0.496111  0.020000
+6      PC-1           P2                P2 dropout0.2                        e-prop     30     3  0.736667 -0.004444
+7      PC-1           P3               P3 cmd_latency                        R-STDP    120     3  0.493611  0.001944
+8      PC-1           P3               P3 cmd_latency                   ThreshAdapt    120     3  0.493611  0.035278
+9      PC-1           P3               P3 cmd_latency  ctrl: ThreshAdapt shufneuron    120     3  0.493611  0.008889
+10     PC-1           P3               P3 cmd_latency                        e-prop    120     3  0.493611  0.006111
+11     PC-1           P3                        P3 e1                        R-STDP     60     3  0.283333  0.038333
+12     PC-1           P3                        P3 e1                   ThreshAdapt     60     3  0.283333  0.198889
+13     PC-1           P3                        P3 e1  ctrl: ThreshAdapt shufneuron     60     3  0.283333  0.028889
+14     PC-1           P3                        P3 e1                        e-prop     60     3  0.283333  0.021111
+15     PC-1           P3                 P3 lidar_yaw                        R-STDP    120     3  0.536111  0.014722
+16     PC-1           P3                 P3 lidar_yaw                   ThreshAdapt    120     3  0.536111  0.004167
+17     PC-1           P3                 P3 lidar_yaw                        e-prop    120     3  0.536111  0.010000
+18     PC-1           P3                      P3 none                   ThreshAdapt     60     3  0.804444  0.015000
+19     PC-1           P3                P3 steer_bias                        R-STDP    120     3  0.470278 -0.043333
+20     PC-1           P3                P3 steer_bias                   ThreshAdapt    120     3  0.470278 -0.258333
+21     PC-1           P3                P3 steer_bias                        e-prop    120     3  0.470278 -0.000833
+22     PC-2  D-A grid_t1  P1 dropout0.2 (PC-2 re-run)                        e-prop    120     3  0.175000  0.101944
+23     PC-2           P4               P4 cmd_latency                   ThreshAdapt    120     3  0.497500  0.035833
+24     PC-2           P4     P4 cmd_latency (DR nets)                   ThreshAdapt    120     3  0.511667  0.018333
+25     PC-2           P4                        P4 e1                   ThreshAdapt     60     3  0.274444  0.185556
+26     PC-2           P4              P4 e1 (DR nets)                   ThreshAdapt     60     3  0.357778  0.052778
+27     PC-2           P4                 P4 lidar_yaw                   ThreshAdapt    120     3  0.539167 -0.004444
+28     PC-2           P4                      P4 none                   ThreshAdapt     60     3  0.817222 -0.003333
+29     PC-2           P4                P4 steer_bias                   ThreshAdapt    120     3  0.463889 -0.251111
+   platform                          rule                         cond  n_units      F      D  naive  split  split_lo  split_hi  blomqvist  xplat  xplat_lo  xplat_hi  lambda_half  lambda_x  mixed_split  split_p_holm_in_rule
+0      PC-1                        e-prop                P1 dropout0.2      120  0.175  0.101 -0.726 -0.069    -0.276     0.124        NaN -0.136    -0.348     0.106        0.081     0.530       -0.105                 1.000
+1      PC-1                        R-STDP                P1 dropout0.2      120  0.175  0.005 -0.652 -0.136    -0.296     0.030        NaN -0.186    -0.384    -0.008        0.081     0.530       -0.144                 0.312
+2      PC-1                        e-prop                     P1 bias3       60  0.163 -0.028 -0.997 -0.197    -0.518     0.128        NaN    NaN       NaN       NaN        0.059       NaN       -0.222                 0.974
+3      PC-1                        R-STDP                     P1 bias3       60  0.163 -0.002 -0.897 -0.372    -0.641    -0.114        NaN    NaN       NaN       NaN        0.059       NaN       -0.366                 0.034
+4      PC-1                        e-prop                      P1 none       60  0.496  0.020 -0.265  0.296     0.078     0.510        NaN    NaN       NaN       NaN       -0.168       NaN        0.317                 0.050
+5      PC-1                        e-prop                P2 dropout0.2       30  0.737 -0.004 -0.069  0.070    -0.049     0.163        NaN    NaN       NaN       NaN       -0.089       NaN        0.073                 0.974
+6      PC-1                        e-prop                        P3 e1       60  0.283  0.021 -0.002  0.111    -0.013     0.219      0.188  0.036    -0.080     0.143        0.732     0.922        0.119                 0.366
+7      PC-1                        R-STDP                        P3 e1       60  0.283  0.038 -0.202 -0.070    -0.311     0.171     -0.050 -0.178    -0.386     0.011        0.732     0.922       -0.060                 0.777
+8      PC-1                   ThreshAdapt                        P3 e1       60  0.283  0.199 -0.215 -0.077    -0.394     0.189     -0.066 -0.187    -0.588     0.207        0.732     0.922       -0.045                 1.000
+9      PC-1                        e-prop                P3 steer_bias      120  0.470 -0.001 -0.106  0.160     0.065     0.257        NaN  0.100    -0.034     0.236       -0.196     0.608        0.154                 0.009
+10     PC-1                        R-STDP                P3 steer_bias      120  0.470 -0.043 -0.299  0.187     0.025     0.338        NaN  0.054    -0.157     0.268       -0.196     0.608        0.203                 0.097
+11     PC-1                   ThreshAdapt                P3 steer_bias      120  0.470 -0.258 -0.634  0.161    -0.031     0.337        NaN -0.304    -0.503    -0.118       -0.196     0.608        0.181                 0.343
+12     PC-1                        e-prop               P3 cmd_latency      120  0.494  0.006 -0.183 -0.026    -0.125     0.062        NaN -0.032    -0.146     0.066        0.297     0.830       -0.020                 1.000
+13     PC-1                        R-STDP               P3 cmd_latency      120  0.494  0.002 -0.525 -0.137    -0.290     0.007        NaN -0.361    -0.554    -0.208        0.297     0.830       -0.129                 0.280
+14     PC-1                   ThreshAdapt               P3 cmd_latency      120  0.494  0.035 -0.496 -0.185    -0.303    -0.060        NaN -0.338    -0.510    -0.188        0.297     0.830       -0.177                 0.015
+15     PC-1                        e-prop                 P3 lidar_yaw      120  0.536  0.010 -0.139  0.033    -0.063     0.113        NaN  0.059    -0.059     0.158        0.149     0.692        0.029                 1.000
+16     PC-1                        R-STDP                 P3 lidar_yaw      120  0.536  0.015 -0.409 -0.070    -0.229     0.087        NaN -0.056    -0.218     0.096        0.149     0.692       -0.072                 0.777
+17     PC-1                   ThreshAdapt                 P3 lidar_yaw      120  0.536  0.004 -0.305  0.007    -0.143     0.141        NaN  0.060    -0.097     0.198        0.149     0.692        0.000                 1.000
+18     PC-1                   ThreshAdapt                      P3 none       60  0.804  0.015 -0.387  0.046    -0.190     0.254        NaN -0.120    -0.446     0.160       -0.184     0.844        0.037                 1.000
+19     PC-2                   ThreshAdapt                        P4 e1       60  0.274  0.186 -0.222 -0.114    -0.460     0.268     -0.083 -0.098    -0.435     0.237        0.797     0.942       -0.083                 1.000
+20     PC-2                   ThreshAdapt                P4 steer_bias      120  0.464 -0.251 -0.644  0.058    -0.136     0.228        NaN -0.395    -0.622    -0.121       -0.012     0.819        0.071                 1.000
+21     PC-2                   ThreshAdapt               P4 cmd_latency      120  0.497  0.036 -0.398 -0.060    -0.209     0.084        NaN -0.133    -0.281    -0.021        0.258     0.785       -0.053                 1.000
+22     PC-2                   ThreshAdapt                 P4 lidar_yaw      120  0.539 -0.004 -0.321 -0.030    -0.150     0.091      1.876 -0.096    -0.261     0.056        0.238     0.844       -0.034                 1.000
+23     PC-2                   ThreshAdapt                      P4 none       60  0.817 -0.003 -0.403 -0.061    -0.184     0.104        NaN -0.138    -0.360     0.066       -0.171     0.745       -0.058                 1.000
+24     PC-2                   ThreshAdapt              P4 e1 (DR nets)       60  0.358  0.053 -0.353 -0.226    -0.506     0.011     -0.287    NaN       NaN       NaN        0.782       NaN       -0.231                 0.603
+25     PC-2                   ThreshAdapt     P4 cmd_latency (DR nets)      120  0.512  0.018 -0.318  0.061    -0.083     0.220        NaN    NaN       NaN       NaN        0.109       NaN        0.060                 1.000
+26     PC-1           ctrl: e-prop shufTD                P1 dropout0.2      120  0.175  0.002 -0.543  0.061    -0.074     0.191        NaN -0.097    -0.268     0.047        0.081     0.530        0.031                 0.368
+27     PC-1  ctrl: ThreshAdapt shufneuron                        P3 e1       60  0.283  0.029 -0.071  0.019    -0.122     0.166      0.106  0.011    -0.129     0.154        0.732     0.922        0.032                 0.801
+28     PC-1  ctrl: ThreshAdapt shufneuron               P3 cmd_latency      120  0.494  0.009 -0.386 -0.110    -0.228     0.008        NaN -0.198    -0.329    -0.085        0.297     0.830       -0.103                 0.139
+29     PC-2                        e-prop  P1 dropout0.2 (PC-2 re-run)      120  0.175  0.102 -0.572 -0.032    -0.212     0.194      0.874 -0.152    -0.352     0.098        0.156     0.559       -0.047                 0.756
+{
+ "PC-1|e-prop": {
+  "levels:Fw": [
+   0.06906426815872613,
+   0.0027262351295400528,
+   0.1354023011879122
+  ],
+  "levels:Fn": [
+   0.2934005210565894,
+   -0.02671060619510124,
+   0.6135116483082801
+  ],
+  "levels:Fc": [
+   -0.06606099699955205,
+   -0.23112962079905708,
+   0.09900762679995297
+  ],
+  "d25_literal:Fx": [
+   0.0008100142266072234,
+   -0.04987046646638721,
+   0.051490494919601656
+  ],
+  "condition_OLS:F": [
+   -0.06693545276182698,
+   -0.25244582621652195,
+   0.11857492069286797
+  ],
+  "naive:F": [
+   -0.119820888520394,
+   -0.15890167393997204,
+   -0.08074010310081597
+  ],
+  "n_units": 690,
+  "n_cond": 8,
+  "n_nets": 6,
+  "conditions": [
+   "P1 bias3",
+   "P1 dropout0.2",
+   "P1 none",
+   "P2 dropout0.2",
+   "P3 cmd_latency",
+   "P3 e1",
+   "P3 lidar_yaw",
+   "P3 steer_bias"
+  ]
+ },
+ "PC-1|R-STDP": {
+  "levels:Fw": [
+   -0.050974710320647244,
+   -0.1298460969011965,
+   0.027896676259902005
+  ],
+  "levels:Fn": [
+   0.15051014230468712,
+   -0.19640422106793337,
+   0.4974245056773076
+  ],
+  "levels:Fc": [
+   -0.0387614971539861,
+   -0.1998459337682525,
+   0.12232293946028028
+  ],
+  "d25_literal:Fx": [
+   -0.03194238328350862,
+   -0.10058519482118783,
+   0.03670042825417059
+  ],
+  "condition_OLS:F": [
+   -0.03882140453070222,
+   -0.2680228250377179,
+   0.1903800159763135
+  ],
+  "naive:F": [
+   -0.2683030306812978,
+   -0.3286500685868885,
+   -0.2079559927757071
+  ],
+  "n_units": 600,
+  "n_cond": 6,
+  "n_nets": 6,
+  "conditions": [
+   "P1 bias3",
+   "P1 dropout0.2",
+   "P3 cmd_latency",
+   "P3 e1",
+   "P3 lidar_yaw",
+   "P3 steer_bias"
+  ]
+ },
+ "PC-1|ThreshAdapt": {
+  "levels:Fw": [
+   -0.021489275703349933,
+   -0.12639977290331456,
+   0.08342122149661468
+  ],
+  "levels:Fn": [
+   0.8159459575311807,
+   0.30858352741002615,
+   1.3233083876523353
+  ],
+  "levels:Fc": [
+   -0.21860331263734284,
+   -1.347110706079348,
+   0.9099040808046623
+  ],
+  "d25_literal:Fx": [
+   -0.06361318849241701,
+   -0.16399716969908185,
+   0.036770792714247824
+  ],
+  "condition_OLS:F": [
+   -0.21898244676167264,
+   -1.7774496024569564,
+   1.3394847089336113
+  ],
+  "naive:F": [
+   -0.2071163022159777,
+   -0.30846945860143593,
+   -0.10576314583051949
+  ],
+  "n_units": 480,
+  "n_cond": 5,
+  "n_nets": 3,
+  "conditions": [
+   "P3 cmd_latency",
+   "P3 e1",
+   "P3 lidar_yaw",
+   "P3 none",
+   "P3 steer_bias"
+  ]
+ },
+ "PC-2|ThreshAdapt": {
+  "levels:Fw": [
+   -0.0787335145151348,
+   -0.16151543167785393,
+   0.00404840264758434
+  ],
+  "levels:Fn": [
+   0.7220750556565931,
+   0.14817284313586576,
+   1.2959772681773205
+  ],
+  "levels:Fc": [
+   -0.2350037094288327,
+   -0.8760170205228233,
+   0.4060096016651579
+  ],
+  "d25_literal:Fx": [
+   -0.10219756720294522,
+   -0.18051610602256418,
+   -0.02387902838332627
+  ],
+  "condition_OLS:F": [
+   -0.23595230794995364,
+   -1.0701803570003166,
+   0.5982757411004094
+  ],
+  "naive:F": [
+   -0.24422078118698431,
+   -0.3209374586968081,
+   -0.16750410367716048
+  ],
+  "n_units": 660,
+  "n_cond": 7,
+  "n_nets": 6,
+  "conditions": [
+   "P4 cmd_latency",
+   "P4 cmd_latency (DR nets)",
+   "P4 e1",
+   "P4 e1 (DR nets)",
+   "P4 lidar_yaw",
+   "P4 none",
+   "P4 steer_bias"
+  ]
+ },
+ "PC-1|e-prop|P1 nets only": {
+  "levels:Fw": [
+   0.057922962381631166,
+   -0.1124494080128042,
+   0.22829533277606653
+  ],
+  "levels:Fn": [
+   0.11457473374224061,
+   -0.687567224925756,
+   0.9167166924102371
+  ],
+  "levels:Fc": [
+   -0.040861851321212235,
+   -0.7157897219461776,
+   0.6340660193037532
+  ],
+  "d25_literal:Fx": [
+   -0.04465256989419901,
+   -0.15223461905737828,
+   0.06292947926898027
+  ],
+  "condition_OLS:F": [
+   -0.03900893298888086,
+   -4.398690253630151,
+   4.320672387652389
+  ],
+  "naive:F": [
+   -0.20824089362295423,
+   -0.29380206477335263,
+   -0.1226797224725558
+  ],
+  "n_units": 240,
+  "n_cond": 3,
+  "n_nets": 3,
+  "conditions": [
+   "P1 bias3",
+   "P1 dropout0.2",
+   "P1 none"
+  ]
+ },
+ "PC-1|e-prop|V2 nets only": {
+  "levels:Fw": [
+   0.07254679304450627,
+   0.008958446710805756,
+   0.1361351393782068
+  ],
+  "levels:Fn": [
+   0.3035677398784687,
+   -0.008649741202978067,
+   0.6157852209599155
+  ],
+  "levels:Fc": [
+   -0.04617024195964278,
+   -0.26793159228442354,
+   0.17559110836513797
+  ],
+  "d25_literal:Fx": [
+   0.04048997082574458,
+   -0.010248568880715604,
+   0.09122851053220477
+  ],
+  "condition_OLS:F": [
+   -0.04895315488445651,
+   -0.16383605150497965,
+   0.06592974173606662
+  ],
+  "naive:F": [
+   -0.058911949381308816,
+   -0.0979282171297709,
+   -0.01989568163284674
+  ],
+  "n_units": 450,
+  "n_cond": 5,
+  "n_nets": 3,
+  "conditions": [
+   "P2 dropout0.2",
+   "P3 cmd_latency",
+   "P3 e1",
+   "P3 lidar_yaw",
+   "P3 steer_bias"
+  ]
+ },
+ "PC-1|R-STDP|P1 nets only": {
+  "levels:Fw": [
+   -0.19052646600118456,
+   -0.35744524788728416,
+   -0.02360768411508493
+  ],
+  "levels:Fn": [
+   -0.278276376414757,
+   -0.7202477816195794,
+   0.16369502879006537
+  ],
+  "levels:Fc": [
+   0.13888888888753914,
+   -24.753628270066823,
+   25.0314060478419
+  ],
+  "d25_literal:Fx": [
+   -0.1922488098590557,
+   -0.35972668777159766,
+   -0.024770931946513725
+  ],
+  "naive:F": [
+   -0.6593781921204078,
+   -0.8016292011919339,
+   -0.5171271830488817
+  ],
+  "n_units": 180,
+  "n_cond": 2,
+  "n_nets": 3,
+  "conditions": [
+   "P1 bias3",
+   "P1 dropout0.2"
+  ]
+ },
+ "PC-1|R-STDP|V2 nets only": {
+  "levels:Fw": [
+   -0.02276220140584112,
+   -0.1134008164260899,
+   0.06787641361440766
+  ],
+  "levels:Fn": [
+   0.31613129614368085,
+   -0.11153254504606602,
+   0.7437951373334277
+  ],
+  "levels:Fc": [
+   -0.1477216813167373,
+   -0.5226410324476576,
+   0.22719766981418293
+  ],
+  "d25_literal:Fx": [
+   -0.034346464335089054,
+   -0.11288104425185028,
+   0.044188115581672176
+  ],
+  "condition_OLS:F": [
+   -0.15237445458705368,
+   -0.9690467323880612,
+   0.6642978232139538
+  ],
+  "naive:F": [
+   -0.23990561401223334,
+   -0.30569596096167817,
+   -0.1741152670627885
+  ],
+  "n_units": 420,
+  "n_cond": 4,
+  "n_nets": 3,
+  "conditions": [
+   "P3 cmd_latency",
+   "P3 e1",
+   "P3 lidar_yaw",
+   "P3 steer_bias"
+  ]
+ }
+}
+{
+ "naive": {
+  "mean": -0.7655833287301458,
+  "sd": 0.0873900929206702
+ },
+ "split": {
+  "mean": -0.002593847036536661,
+  "sd": 0.1016133436647951
+ },
+ "blomqvist": {
+  "mean": 0.40166912344636635,
+  "sd": 1.5405338796948562
+ }
+}
+          shift                                   arm   delta  delta_lo  delta_hi     gap   frac  frac_lo  frac_hi  n_units
+0            e1            ThreshAdapt (PC-2, paired)  18.556     9.221    27.889  50.389  0.368    0.190    0.549       60
+1            e1              DR-frozen (PC-2, paired)   8.333    -1.167    19.835  50.389  0.165   -0.028    0.372       60
+2            e1       e-prop (PC-1 P3 / PC-2 ceiling)   2.111     0.111     4.167  50.389  0.042    0.004    0.088       60
+3            e1       R-STDP (PC-1 P3 / PC-2 ceiling)   3.833    -0.611     7.722  50.389  0.076   -0.015    0.166       60
+4            e1  ThreshAdapt (PC-1 P3 / PC-2 ceiling)  19.889    10.221    30.111  50.389  0.395    0.196    0.664       60
+5            e1                ceiling (PC-2, paired)  50.389    36.664    62.946  50.389  1.000      NaN      NaN       60
+6    steer_bias            ThreshAdapt (PC-2, paired) -25.111   -27.139   -23.083  23.472 -1.070   -1.269   -0.904      120
+7    steer_bias              DR-frozen (PC-2, paired)   0.361    -1.222     2.000  23.472  0.015   -0.054    0.083      120
+8    steer_bias       e-prop (PC-1 P3 / PC-2 ceiling)  -0.083    -1.278     0.972  23.472 -0.004   -0.052    0.041      120
+9    steer_bias       R-STDP (PC-1 P3 / PC-2 ceiling)  -4.333    -6.195    -2.583  23.472 -0.185   -0.267   -0.110      120
+10   steer_bias  ThreshAdapt (PC-1 P3 / PC-2 ceiling) -25.833   -27.695   -24.000  23.472 -1.101   -1.270   -0.957      120
+11   steer_bias                ceiling (PC-2, paired)  23.472    20.833    26.111  23.472  1.000      NaN      NaN      120
+12  cmd_latency            ThreshAdapt (PC-2, paired)   3.583     1.694     5.194   7.167  0.500    0.283    0.674      120
+13  cmd_latency              DR-frozen (PC-2, paired)   1.417    -0.028     2.889   7.167  0.198   -0.009    0.375      120
+14  cmd_latency       e-prop (PC-1 P3 / PC-2 ceiling)   0.611    -0.750     1.917   7.167  0.085   -0.095    0.291      120
+15  cmd_latency       R-STDP (PC-1 P3 / PC-2 ceiling)   0.194    -1.528     2.056   7.167  0.027   -0.229    0.289      120
+16  cmd_latency  ThreshAdapt (PC-1 P3 / PC-2 ceiling)   3.528     1.806     5.306   7.167  0.492    0.247    0.781      120
+17  cmd_latency                ceiling (PC-2, paired)   7.167     5.694     8.778   7.167  1.000      NaN      NaN      120
+18    lidar_yaw            ThreshAdapt (PC-2, paired)  -0.444    -1.917     0.944  13.639 -0.033   -0.149    0.065      120
+19    lidar_yaw              DR-frozen (PC-2, paired)  -0.556    -1.889     0.722  13.639 -0.041   -0.154    0.046      120
+20    lidar_yaw       e-prop (PC-1 P3 / PC-2 ceiling)   1.000    -0.417     2.417  13.639  0.073   -0.029    0.183      120
+21    lidar_yaw       R-STDP (PC-1 P3 / PC-2 ceiling)   1.472    -0.444     3.472  13.639  0.108   -0.028    0.257      120
+22    lidar_yaw  ThreshAdapt (PC-1 P3 / PC-2 ceiling)   0.417    -1.278     2.000  13.639  0.031   -0.089    0.145      120
+23    lidar_yaw                ceiling (PC-2, paired)  13.639    11.361    15.917  13.639  1.000      NaN      NaN      120
+          shift                                arm  slope     lo     hi  n_units
+0            e1          ThreshAdapt (PC-2, split)  0.235  0.038  0.430       60
+1            e1       e-prop (PC-1 Delta ~ PC-2 H) -0.012 -0.071  0.043       60
+2            e1       R-STDP (PC-1 Delta ~ PC-2 H)  0.049 -0.018  0.146       60
+3            e1  ThreshAdapt (PC-1 Delta ~ PC-2 H)  0.295  0.065  0.527       60
+4    steer_bias          ThreshAdapt (PC-2, split)  0.017 -0.117  0.154      120
+5    steer_bias       e-prop (PC-1 Delta ~ PC-2 H) -0.130 -0.231 -0.010      120
+6    steer_bias       R-STDP (PC-1 Delta ~ PC-2 H)  0.004 -0.164  0.182      120
+7    steer_bias  ThreshAdapt (PC-1 Delta ~ PC-2 H)  0.183  0.044  0.347      120
+8   cmd_latency          ThreshAdapt (PC-2, split)  0.141 -0.017  0.303      120
+9   cmd_latency       e-prop (PC-1 Delta ~ PC-2 H)  0.121 -0.020  0.252      120
+10  cmd_latency       R-STDP (PC-1 Delta ~ PC-2 H)  0.314  0.144  0.490      120
+11  cmd_latency  ThreshAdapt (PC-1 Delta ~ PC-2 H)  0.290  0.127  0.438      120
+12    lidar_yaw          ThreshAdapt (PC-2, split)  0.069 -0.041  0.184      120
+13    lidar_yaw       e-prop (PC-1 Delta ~ PC-2 H) -0.048 -0.172  0.069      120
+14    lidar_yaw       R-STDP (PC-1 Delta ~ PC-2 H)  0.093 -0.042  0.225      120
+15    lidar_yaw  ThreshAdapt (PC-1 Delta ~ PC-2 H) -0.037 -0.212  0.155      120
+rc=0

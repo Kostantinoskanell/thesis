@@ -1,0 +1,15 @@
+{
+ "exp": "none",
+ "arms": {
+  "Frozen SNNv2@DR3": {
+   "base": "Frozen SNNv2",
+   "ckpt": "assets/snn_v2_dr3/snn_v2_dr3_seed{net}.pt"
+  }
+ },
+ "eps": 30,
+ "mujoco": "3.17.0",
+ "python": "3.11.17",
+ "started": "2026-12-03T22:34:32+0200",
+ "n_units": 60,
+ "units_subset": []
+}

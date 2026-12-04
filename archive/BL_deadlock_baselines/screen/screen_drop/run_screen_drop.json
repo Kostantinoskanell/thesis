@@ -1,0 +1,101 @@
+{
+ "exp": "screen_drop",
+ "arms": {
+  "Frozen SNN": {
+   "base": "Frozen SNN"
+  },
+  "Frozen SNN+esc_k1_t1_f0": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "escape",
+    "k_s": 1,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  },
+  "Frozen SNN+esc_k1_t1_f0.5": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "escape",
+    "k_s": 1,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0.5,
+    "turn": "random"
+   }
+  },
+  "Frozen SNN+esc_k2_t1_f0": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "escape",
+    "k_s": 2,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  },
+  "Frozen SNN+esc_k2_t1_f0.5": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "escape",
+    "k_s": 2,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0.5,
+    "turn": "random"
+   }
+  },
+  "Frozen SNN+esc_k4_t1_f0": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "escape",
+    "k_s": 4,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0,
+    "turn": "random"
+   }
+  },
+  "Frozen SNN+esc_k4_t1_f0.5": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "escape",
+    "k_s": 4,
+    "eps_m": 0.1,
+    "turn_s": 1.0,
+    "fwd_s": 0.5,
+    "turn": "random"
+   }
+  },
+  "Frozen SNN+noise_0.03": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "noise",
+    "eps": 0.03
+   }
+  },
+  "Frozen SNN+noise_0.1": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "noise",
+    "eps": 0.1
+   }
+  },
+  "Frozen SNN+noise_0.3": {
+   "base": "Frozen SNN",
+   "breaker": {
+    "mode": "noise",
+    "eps": 0.3
+   }
+  }
+ },
+ "eps": 30,
+ "mujoco": "3.17.0",
+ "python": "3.11.17",
+ "started": "2026-12-03T15:55:42+0200",
+ "n_units": 6,
+ "units_subset": []
+}

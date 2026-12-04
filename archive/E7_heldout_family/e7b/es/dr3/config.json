@@ -1,0 +1,23 @@
+{
+  "run": "dr3",
+  "nets": [
+    0,
+    1,
+    2
+  ],
+  "gens": 15,
+  "pop": 16,
+  "lifetimes": 3,
+  "K": 5,
+  "sigma": 0.15,
+  "lr": 0.05,
+  "workers": 2,
+  "seed": 0,
+  "validate": false,
+  "val_lifetimes": 24,
+  "K_val": 10,
+  "ckpt": "assets/snn_v2_dr3/snn_v2_dr3_seed{net}.pt",
+  "seed_es": 22000000,
+  "seed_val": 24000000,
+  "fitness": "R - max(R_shuf, R_frozen)"
+}

@@ -1,0 +1,7 @@
+{"rid": 821, "mode": "trap", "beta": 0.0, "student": "snn:assets/snn_v2/snn_v2_seed2.pt", "episodes": 100, "steps": 68434, "reached": 0.38, "by_kind": {"trap": [100, 0.38]}, "seeds": [9821000, 9821099], "minutes": 22.59874204794566, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round821.npz", "bytes": 9205911}
+{"out": "assets/snn_v2_ceil/ceil_trap_seed2_r1.pt", "selected_epoch": 1, "val_acc": 0.7295486365757717, "val_reset": 0.7295486365757717, "val_carry": 0.4749316621108074}
+{"rid": 822, "mode": "trap", "beta": 0.0, "student": "snn:assets/snn_v2_ceil/ceil_trap_seed2_r1.pt", "episodes": 100, "steps": 56769, "reached": 0.6, "by_kind": {"trap": [100, 0.6]}, "seeds": [9822000, 9822099], "minutes": 18.017593729496003, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round822.npz", "bytes": 8045977}
+{"out": "assets/snn_v2_ceil/ceil_trap_seed2_r2.pt", "selected_epoch": 1, "val_acc": 0.6966702983448503, "val_reset": 0.6966702983448503, "val_carry": 0.46942674208617524}
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+e8f32eea0785889205fc5010a797816999e4d0b718d4d8b32081e089e48fc82f  assets/snn_v2_ceil/ceil_trap_seed2.pt
+chain trap seed 2 done

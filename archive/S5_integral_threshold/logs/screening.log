@@ -1,0 +1,437 @@
+scr_steer: 24 units x 6 arms, 0 tasks done, 144 to run
+scr_lat: 24 units x 6 arms, 0 tasks done, 144 to run
+scr_trap: 12 units x 6 arms, 0 tasks done, 72 to run
+scr_none: 12 units x 6 arms, 0 tasks done, 72 to run
+  [1/432] scr_steer | ThreshAdapt gated SNNv2 net0 seed4100: 0.50 (0.2 min)  elapsed 0.2 min, eta 94 min
+  [2/432] scr_steer | Frozen SNNv2 net0 seed4100: 0.65 (0.2 min)  elapsed 0.2 min, eta 48 min
+  [3/432] scr_steer | ThreshIntegral SNNv2@imax3 net0 seed4100: 0.50 (0.2 min)  elapsed 0.2 min, eta 35 min
+  [4/432] scr_steer | ThreshIntegral SNNv2@imax4 net0 seed4100: 0.55 (0.2 min)  elapsed 0.3 min, eta 28 min
+  [5/432] scr_steer | ThreshIntegral SNNv2@imax1 net0 seed4100: 0.40 (0.4 min)  elapsed 0.4 min, eta 32 min
+  [6/432] scr_steer | ThreshIntegral SNNv2@imax4 net1 seed4100: 0.45 (0.2 min)  elapsed 0.4 min, eta 30 min
+  [7/432] scr_steer | ThreshAdapt gated SNNv2 net1 seed4100: 0.55 (0.2 min)  elapsed 0.4 min, eta 27 min
+  [8/432] scr_steer | ThreshIntegral SNNv2@imax2 net0 seed4100: 0.50 (0.4 min)  elapsed 0.4 min, eta 24 min
+  [9/432] scr_steer | ThreshIntegral SNNv2@imax3 net1 seed4100: 0.40 (0.2 min)  elapsed 0.5 min, eta 24 min
+  [10/432] scr_steer | Frozen SNNv2 net1 seed4100: 0.55 (0.3 min)  elapsed 0.5 min, eta 22 min
+  [11/432] scr_steer | ThreshIntegral SNNv2@imax2 net1 seed4100: 0.40 (0.2 min)  elapsed 0.6 min, eta 23 min
+  [12/432] scr_steer | ThreshIntegral SNNv2@imax1 net1 seed4100: 0.55 (0.2 min)  elapsed 0.7 min, eta 23 min
+  [13/432] scr_steer | Frozen SNNv2 net2 seed4100: 0.60 (0.2 min)  elapsed 0.7 min, eta 22 min
+  [14/432] scr_steer | ThreshAdapt gated SNNv2 net2 seed4100: 0.60 (0.2 min)  elapsed 0.7 min, eta 20 min
+  [15/432] scr_steer | ThreshIntegral SNNv2@imax4 net2 seed4100: 0.60 (0.2 min)  elapsed 0.7 min, eta 20 min
+  [16/432] scr_steer | ThreshIntegral SNNv2@imax3 net2 seed4100: 0.65 (0.3 min)  elapsed 0.8 min, eta 21 min
+  [17/432] scr_steer | ThreshIntegral SNNv2@imax2 net2 seed4100: 0.55 (0.3 min)  elapsed 0.9 min, eta 21 min
+  [18/432] scr_steer | ThreshAdapt gated SNNv2 net0 seed4101: 0.55 (0.2 min)  elapsed 0.9 min, eta 20 min
+  [19/432] scr_steer | ThreshIntegral SNNv2@imax1 net2 seed4100: 0.65 (0.3 min)  elapsed 0.9 min, eta 20 min
+  [20/432] scr_steer | ThreshIntegral SNNv2@imax4 net0 seed4101: 0.65 (0.2 min)  elapsed 0.9 min, eta 19 min
+  [21/432] scr_steer | Frozen SNNv2 net0 seed4101: 0.55 (0.3 min)  elapsed 0.9 min, eta 18 min
+  [22/432] scr_steer | ThreshIntegral SNNv2@imax3 net0 seed4101: 0.55 (0.2 min)  elapsed 1.0 min, eta 19 min
+  [23/432] scr_steer | Frozen SNNv2 net1 seed4101: 0.65 (0.2 min)  elapsed 1.1 min, eta 20 min
+  [24/432] scr_steer | ThreshAdapt gated SNNv2 net1 seed4101: 0.65 (0.2 min)  elapsed 1.1 min, eta 19 min
+  [25/432] scr_steer | ThreshIntegral SNNv2@imax1 net0 seed4101: 0.35 (0.3 min)  elapsed 1.1 min, eta 18 min
+  [26/432] scr_steer | ThreshIntegral SNNv2@imax2 net0 seed4101: 0.30 (0.3 min)  elapsed 1.2 min, eta 18 min
+  [27/432] scr_steer | ThreshIntegral SNNv2@imax4 net1 seed4101: 0.55 (0.2 min)  elapsed 1.2 min, eta 17 min
+  [28/432] scr_steer | ThreshIntegral SNNv2@imax3 net1 seed4101: 0.65 (0.2 min)  elapsed 1.2 min, eta 18 min
+  [29/432] scr_steer | Frozen SNNv2 net2 seed4101: 0.60 (0.2 min)  elapsed 1.3 min, eta 18 min
+  [30/432] scr_steer | ThreshAdapt gated SNNv2 net2 seed4101: 0.55 (0.2 min)  elapsed 1.4 min, eta 18 min
+  [31/432] scr_steer | ThreshIntegral SNNv2@imax4 net2 seed4101: 0.70 (0.2 min)  elapsed 1.4 min, eta 18 min
+  [32/432] scr_steer | ThreshIntegral SNNv2@imax2 net1 seed4101: 0.60 (0.3 min)  elapsed 1.4 min, eta 18 min
+  [33/432] scr_steer | ThreshIntegral SNNv2@imax1 net1 seed4101: 0.60 (0.3 min)  elapsed 1.4 min, eta 17 min
+  [34/432] scr_steer | ThreshIntegral SNNv2@imax3 net2 seed4101: 0.75 (0.3 min)  elapsed 1.5 min, eta 17 min
+  [35/432] scr_steer | Frozen SNNv2 net0 seed4102: 0.40 (0.2 min)  elapsed 1.6 min, eta 18 min
+  [36/432] scr_steer | ThreshIntegral SNNv2@imax2 net2 seed4101: 0.65 (0.3 min)  elapsed 1.6 min, eta 17 min
+  [37/432] scr_steer | ThreshIntegral SNNv2@imax1 net2 seed4101: 0.50 (0.2 min)  elapsed 1.6 min, eta 17 min
+  [38/432] scr_steer | ThreshIntegral SNNv2@imax4 net0 seed4102: 0.40 (0.2 min)  elapsed 1.6 min, eta 17 min
+  [39/432] scr_steer | ThreshAdapt gated SNNv2 net0 seed4102: 0.45 (0.3 min)  elapsed 1.7 min, eta 17 min
+  [40/432] scr_steer | ThreshIntegral SNNv2@imax3 net0 seed4102: 0.30 (0.3 min)  elapsed 1.8 min, eta 17 min
+  [41/432] scr_steer | ThreshIntegral SNNv2@imax2 net0 seed4102: 0.15 (0.2 min)  elapsed 1.8 min, eta 17 min
+  [42/432] scr_steer | ThreshAdapt gated SNNv2 net1 seed4102: 0.35 (0.2 min)  elapsed 1.9 min, eta 17 min
+  [43/432] scr_steer | Frozen SNNv2 net1 seed4102: 0.30 (0.3 min)  elapsed 1.9 min, eta 17 min
+  [44/432] scr_steer | ThreshIntegral SNNv2@imax1 net0 seed4102: 0.15 (0.3 min)  elapsed 1.9 min, eta 17 min
+  [45/432] scr_steer | ThreshIntegral SNNv2@imax3 net1 seed4102: 0.50 (0.2 min)  elapsed 1.9 min, eta 17 min
+  [46/432] scr_steer | ThreshIntegral SNNv2@imax4 net1 seed4102: 0.35 (0.2 min)  elapsed 1.9 min, eta 16 min
+  [47/432] scr_steer | ThreshIntegral SNNv2@imax2 net1 seed4102: 0.35 (0.2 min)  elapsed 2.0 min, eta 17 min
+  [48/432] scr_steer | Frozen SNNv2 net2 seed4102: 0.40 (0.2 min)  elapsed 2.1 min, eta 16 min
+  [49/432] scr_steer | ThreshIntegral SNNv2@imax1 net1 seed4102: 0.40 (0.2 min)  elapsed 2.1 min, eta 16 min
+  [50/432] scr_steer | ThreshAdapt gated SNNv2 net2 seed4102: 0.45 (0.2 min)  elapsed 2.2 min, eta 16 min
+  [51/432] scr_steer | ThreshIntegral SNNv2@imax3 net2 seed4102: 0.50 (0.2 min)  elapsed 2.2 min, eta 16 min
+  [52/432] scr_steer | ThreshIntegral SNNv2@imax4 net2 seed4102: 0.45 (0.3 min)  elapsed 2.2 min, eta 16 min
+  [53/432] scr_steer | Frozen SNNv2 net0 seed4103: 0.40 (0.2 min)  elapsed 2.2 min, eta 16 min
+  [54/432] scr_steer | ThreshIntegral SNNv2@imax2 net2 seed4102: 0.20 (0.3 min)  elapsed 2.3 min, eta 16 min
+  [55/432] scr_steer | ThreshIntegral SNNv2@imax1 net2 seed4102: 0.15 (0.2 min)  elapsed 2.3 min, eta 16 min
+  [56/432] scr_steer | ThreshAdapt gated SNNv2 net0 seed4103: 0.40 (0.2 min)  elapsed 2.3 min, eta 16 min
+  [57/432] scr_steer | ThreshIntegral SNNv2@imax4 net0 seed4103: 0.70 (0.2 min)  elapsed 2.4 min, eta 16 min
+  [58/432] scr_steer | ThreshIntegral SNNv2@imax3 net0 seed4103: 0.50 (0.3 min)  elapsed 2.5 min, eta 16 min
+  [59/432] scr_steer | ThreshAdapt gated SNNv2 net1 seed4103: 0.25 (0.2 min)  elapsed 2.6 min, eta 16 min
+  [60/432] scr_steer | Frozen SNNv2 net1 seed4103: 0.25 (0.3 min)  elapsed 2.6 min, eta 16 min
+  [61/432] scr_steer | ThreshIntegral SNNv2@imax2 net0 seed4103: 0.20 (0.4 min)  elapsed 2.6 min, eta 16 min
+  [62/432] scr_steer | ThreshIntegral SNNv2@imax1 net0 seed4103: 0.10 (0.4 min)  elapsed 2.7 min, eta 16 min
+  [63/432] scr_steer | ThreshIntegral SNNv2@imax3 net1 seed4103: 0.60 (0.2 min)  elapsed 2.7 min, eta 16 min
+  [64/432] scr_steer | ThreshIntegral SNNv2@imax4 net1 seed4103: 0.60 (0.3 min)  elapsed 2.7 min, eta 16 min
+  [65/432] scr_steer | ThreshIntegral SNNv2@imax2 net1 seed4103: 0.70 (0.2 min)  elapsed 2.8 min, eta 16 min
+  [66/432] scr_steer | Frozen SNNv2 net2 seed4103: 0.60 (0.2 min)  elapsed 2.8 min, eta 16 min
+  [67/432] scr_steer | ThreshAdapt gated SNNv2 net2 seed4103: 0.45 (0.2 min)  elapsed 2.9 min, eta 16 min
+  [68/432] scr_steer | ThreshIntegral SNNv2@imax4 net2 seed4103: 0.70 (0.2 min)  elapsed 2.9 min, eta 16 min
+  [69/432] scr_steer | ThreshIntegral SNNv2@imax1 net1 seed4103: 0.65 (0.3 min)  elapsed 3.0 min, eta 16 min
+  [70/432] scr_steer | ThreshIntegral SNNv2@imax3 net2 seed4103: 0.60 (0.3 min)  elapsed 3.0 min, eta 16 min
+  [71/432] scr_steer | ThreshIntegral SNNv2@imax2 net2 seed4103: 0.50 (0.3 min)  elapsed 3.1 min, eta 16 min
+  [72/432] scr_steer | Frozen SNNv2 net0 seed4104: 0.55 (0.2 min)  elapsed 3.1 min, eta 16 min
+  [73/432] scr_steer | ThreshIntegral SNNv2@imax1 net2 seed4103: 0.50 (0.3 min)  elapsed 3.2 min, eta 16 min
+  [74/432] scr_steer | ThreshIntegral SNNv2@imax4 net0 seed4104: 0.60 (0.2 min)  elapsed 3.2 min, eta 15 min
+  [75/432] scr_steer | ThreshAdapt gated SNNv2 net0 seed4104: 0.45 (0.3 min)  elapsed 3.2 min, eta 15 min
+  [76/432] scr_steer | ThreshIntegral SNNv2@imax2 net0 seed4104: 0.30 (0.3 min)  elapsed 3.4 min, eta 16 min
+  [77/432] scr_steer | Frozen SNNv2 net1 seed4104: 0.50 (0.2 min)  elapsed 3.4 min, eta 16 min
+  [78/432] scr_steer | ThreshIntegral SNNv2@imax1 net0 seed4104: 0.35 (0.4 min)  elapsed 3.5 min, eta 16 min
+  [79/432] scr_steer | ThreshAdapt gated SNNv2 net1 seed4104: 0.50 (0.3 min)  elapsed 3.5 min, eta 16 min
+  [80/432] scr_steer | ThreshIntegral SNNv2@imax3 net0 seed4104: 0.60 (0.5 min)  elapsed 3.5 min, eta 16 min
+  [81/432] scr_steer | ThreshIntegral SNNv2@imax4 net1 seed4104: 0.70 (0.3 min)  elapsed 3.5 min, eta 15 min
+  [82/432] scr_steer | ThreshIntegral SNNv2@imax3 net1 seed4104: 0.50 (0.2 min)  elapsed 3.6 min, eta 15 min
+  [83/432] scr_steer | ThreshIntegral SNNv2@imax2 net1 seed4104: 0.50 (0.3 min)  elapsed 3.7 min, eta 16 min
+  [84/432] scr_steer | ThreshIntegral SNNv2@imax1 net1 seed4104: 0.50 (0.3 min)  elapsed 3.7 min, eta 16 min
+  [85/432] scr_steer | ThreshAdapt gated SNNv2 net2 seed4104: 0.50 (0.2 min)  elapsed 3.7 min, eta 15 min
+  [86/432] scr_steer | Frozen SNNv2 net2 seed4104: 0.50 (0.3 min)  elapsed 3.8 min, eta 15 min
+  [87/432] scr_steer | ThreshIntegral SNNv2@imax4 net2 seed4104: 0.65 (0.3 min)  elapsed 3.8 min, eta 15 min
+  [88/432] scr_steer | ThreshIntegral SNNv2@imax3 net2 seed4104: 0.70 (0.3 min)  elapsed 3.9 min, eta 15 min
+  [89/432] scr_steer | ThreshAdapt gated SNNv2 net0 seed4105: 0.40 (0.2 min)  elapsed 4.0 min, eta 15 min
+  [90/432] scr_steer | ThreshIntegral SNNv2@imax2 net2 seed4104: 0.45 (0.3 min)  elapsed 4.0 min, eta 15 min
+  [91/432] scr_steer | Frozen SNNv2 net0 seed4105: 0.45 (0.3 min)  elapsed 4.0 min, eta 15 min
+  [92/432] scr_steer | ThreshIntegral SNNv2@imax4 net0 seed4105: 0.45 (0.2 min)  elapsed 4.0 min, eta 15 min
+  [93/432] scr_steer | ThreshIntegral SNNv2@imax1 net2 seed4104: 0.50 (0.4 min)  elapsed 4.1 min, eta 15 min
+  [94/432] scr_steer | ThreshIntegral SNNv2@imax3 net0 seed4105: 0.35 (0.3 min)  elapsed 4.2 min, eta 15 min
+  [95/432] scr_steer | Frozen SNNv2 net1 seed4105: 0.35 (0.2 min)  elapsed 4.2 min, eta 15 min
+  [96/432] scr_steer | ThreshIntegral SNNv2@imax4 net1 seed4105: 0.55 (0.2 min)  elapsed 4.3 min, eta 15 min
+  [97/432] scr_steer | ThreshIntegral SNNv2@imax2 net0 seed4105: 0.40 (0.4 min)  elapsed 4.4 min, eta 15 min
+  [98/432] scr_steer | ThreshIntegral SNNv2@imax1 net0 seed4105: 0.30 (0.4 min)  elapsed 4.4 min, eta 15 min
+  [99/432] scr_steer | ThreshAdapt gated SNNv2 net1 seed4105: 0.25 (0.4 min)  elapsed 4.4 min, eta 15 min
+  [100/432] scr_steer | ThreshIntegral SNNv2@imax3 net1 seed4105: 0.55 (0.3 min)  elapsed 4.5 min, eta 15 min
+  [101/432] scr_steer | ThreshIntegral SNNv2@imax2 net1 seed4105: 0.50 (0.3 min)  elapsed 4.5 min, eta 15 min
+  [102/432] scr_steer | ThreshAdapt gated SNNv2 net2 seed4105: 0.40 (0.2 min)  elapsed 4.6 min, eta 15 min
+  [103/432] scr_steer | ThreshIntegral SNNv2@imax1 net1 seed4105: 0.45 (0.3 min)  elapsed 4.6 min, eta 15 min
+  [104/432] scr_steer | Frozen SNNv2 net2 seed4105: 0.45 (0.3 min)  elapsed 4.6 min, eta 15 min
+  [105/432] scr_steer | ThreshIntegral SNNv2@imax4 net2 seed4105: 0.55 (0.2 min)  elapsed 4.6 min, eta 14 min
+  [106/432] scr_steer | ThreshIntegral SNNv2@imax3 net2 seed4105: 0.65 (0.3 min)  elapsed 4.7 min, eta 15 min
+  [107/432] scr_steer | Frozen SNNv2 net0 seed4106: 0.75 (0.2 min)  elapsed 4.8 min, eta 15 min
+  [108/432] scr_steer | ThreshAdapt gated SNNv2 net0 seed4106: 0.70 (0.2 min)  elapsed 4.8 min, eta 14 min
+  [109/432] scr_steer | ThreshIntegral SNNv2@imax2 net2 seed4105: 0.35 (0.4 min)  elapsed 4.9 min, eta 14 min
+  [110/432] scr_steer | ThreshIntegral SNNv2@imax4 net0 seed4106: 0.65 (0.3 min)  elapsed 4.9 min, eta 14 min
+  [111/432] scr_steer | ThreshIntegral SNNv2@imax1 net2 seed4105: 0.35 (0.3 min)  elapsed 4.9 min, eta 14 min
+  [112/432] scr_steer | ThreshIntegral SNNv2@imax3 net0 seed4106: 0.55 (0.3 min)  elapsed 5.1 min, eta 14 min
+  [113/432] scr_steer | Frozen SNNv2 net1 seed4106: 0.70 (0.2 min)  elapsed 5.1 min, eta 14 min
+  [114/432] scr_steer | ThreshIntegral SNNv2@imax4 net1 seed4106: 0.80 (0.3 min)  elapsed 5.2 min, eta 14 min
+  [115/432] scr_steer | ThreshAdapt gated SNNv2 net1 seed4106: 0.60 (0.3 min)  elapsed 5.2 min, eta 14 min
+  [116/432] scr_steer | ThreshIntegral SNNv2@imax1 net0 seed4106: 0.20 (0.4 min)  elapsed 5.2 min, eta 14 min
+  [117/432] scr_steer | ThreshIntegral SNNv2@imax3 net1 seed4106: 0.70 (0.2 min)  elapsed 5.3 min, eta 14 min
+  [118/432] scr_steer | Frozen SNNv2 net2 seed4106: 0.70 (0.2 min)  elapsed 5.4 min, eta 14 min
+  [119/432] scr_steer | ThreshIntegral SNNv2@imax2 net1 seed4106: 0.85 (0.3 min)  elapsed 5.4 min, eta 14 min
+  [120/432] scr_steer | ThreshIntegral SNNv2@imax2 net0 seed4106: 0.20 (0.6 min)  elapsed 5.4 min, eta 14 min
+  [121/432] scr_steer | ThreshIntegral SNNv2@imax1 net1 seed4106: 0.70 (0.3 min)  elapsed 5.5 min, eta 14 min
+  [122/432] scr_steer | ThreshAdapt gated SNNv2 net2 seed4106: 0.70 (0.3 min)  elapsed 5.5 min, eta 14 min
+  [123/432] scr_steer | ThreshIntegral SNNv2@imax4 net2 seed4106: 0.85 (0.2 min)  elapsed 5.5 min, eta 14 min
+  [124/432] scr_steer | ThreshIntegral SNNv2@imax3 net2 seed4106: 0.70 (0.3 min)  elapsed 5.7 min, eta 14 min
+  [125/432] scr_steer | Frozen SNNv2 net0 seed4107: 0.60 (0.2 min)  elapsed 5.7 min, eta 14 min
+  [126/432] scr_steer | ThreshIntegral SNNv2@imax4 net0 seed4107: 0.65 (0.2 min)  elapsed 5.7 min, eta 14 min
+  [127/432] scr_steer | ThreshIntegral SNNv2@imax2 net2 seed4106: 0.50 (0.3 min)  elapsed 5.8 min, eta 14 min
+  [128/432] scr_steer | ThreshAdapt gated SNNv2 net0 seed4107: 0.55 (0.3 min)  elapsed 5.8 min, eta 14 min
+  [129/432] scr_steer | ThreshIntegral SNNv2@imax1 net2 seed4106: 0.35 (0.4 min)  elapsed 5.9 min, eta 14 min
+  [130/432] scr_steer | ThreshIntegral SNNv2@imax3 net0 seed4107: 0.55 (0.2 min)  elapsed 5.9 min, eta 14 min
+  [131/432] scr_steer | ThreshIntegral SNNv2@imax2 net0 seed4107: 0.40 (0.3 min)  elapsed 6.0 min, eta 14 min
+  [132/432] scr_steer | Frozen SNNv2 net1 seed4107: 0.55 (0.3 min)  elapsed 6.0 min, eta 14 min
+  [133/432] scr_steer | ThreshAdapt gated SNNv2 net1 seed4107: 0.45 (0.2 min)  elapsed 6.0 min, eta 14 min
+  [134/432] scr_steer | ThreshIntegral SNNv2@imax4 net1 seed4107: 0.70 (0.2 min)  elapsed 6.1 min, eta 14 min
+  [135/432] scr_steer | ThreshIntegral SNNv2@imax1 net0 seed4107: 0.40 (0.4 min)  elapsed 6.1 min, eta 13 min
+  [136/432] scr_steer | ThreshIntegral SNNv2@imax3 net1 seed4107: 0.80 (0.3 min)  elapsed 6.2 min, eta 13 min
+  [137/432] scr_steer | ThreshIntegral SNNv2@imax2 net1 seed4107: 0.75 (0.3 min)  elapsed 6.3 min, eta 13 min
+  [138/432] scr_steer | Frozen SNNv2 net2 seed4107: 0.70 (0.2 min)  elapsed 6.3 min, eta 13 min
+  [139/432] scr_steer | ThreshIntegral SNNv2@imax4 net2 seed4107: 0.70 (0.2 min)  elapsed 6.3 min, eta 13 min
+  [140/432] scr_steer | ThreshAdapt gated SNNv2 net2 seed4107: 0.55 (0.2 min)  elapsed 6.3 min, eta 13 min
+  [141/432] scr_steer | ThreshIntegral SNNv2@imax1 net1 seed4107: 0.65 (0.3 min)  elapsed 6.3 min, eta 13 min
+  [142/432] scr_steer | ThreshIntegral SNNv2@imax3 net2 seed4107: 0.85 (0.3 min)  elapsed 6.4 min, eta 13 min
+  [143/432] scr_lat | Frozen SNNv2 net0 seed4100: 0.55 (0.1 min)  elapsed 6.4 min, eta 13 min
+  [144/432] scr_lat | ThreshAdapt gated SNNv2 net0 seed4100: 0.50 (0.2 min)  elapsed 6.5 min, eta 13 min
+  [145/432] scr_steer | ThreshIntegral SNNv2@imax2 net2 seed4107: 0.65 (0.3 min)  elapsed 6.5 min, eta 13 min
+  [146/432] scr_steer | ThreshIntegral SNNv2@imax1 net2 seed4107: 0.50 (0.3 min)  elapsed 6.6 min, eta 13 min
+  [147/432] scr_lat | ThreshIntegral SNNv2@imax4 net0 seed4100: 0.50 (0.3 min)  elapsed 6.6 min, eta 13 min
+  [148/432] scr_lat | ThreshIntegral SNNv2@imax3 net0 seed4100: 0.45 (0.2 min)  elapsed 6.6 min, eta 13 min
+  [149/432] scr_lat | ThreshIntegral SNNv2@imax2 net0 seed4100: 0.50 (0.2 min)  elapsed 6.7 min, eta 13 min
+  [150/432] scr_lat | Frozen SNNv2 net1 seed4100: 0.50 (0.1 min)  elapsed 6.7 min, eta 13 min
+  [151/432] scr_lat | ThreshAdapt gated SNNv2 net1 seed4100: 0.55 (0.2 min)  elapsed 6.8 min, eta 13 min
+  [152/432] scr_lat | ThreshIntegral SNNv2@imax3 net1 seed4100: 0.45 (0.1 min)  elapsed 6.8 min, eta 12 min
+  [153/432] scr_lat | ThreshIntegral SNNv2@imax4 net1 seed4100: 0.50 (0.2 min)  elapsed 6.8 min, eta 12 min
+  [154/432] scr_lat | ThreshIntegral SNNv2@imax2 net1 seed4100: 0.40 (0.2 min)  elapsed 6.9 min, eta 12 min
+  [155/432] scr_lat | ThreshIntegral SNNv2@imax1 net0 seed4100: 0.30 (0.4 min)  elapsed 6.9 min, eta 12 min
+  [156/432] scr_lat | ThreshIntegral SNNv2@imax1 net1 seed4100: 0.35 (0.2 min)  elapsed 6.9 min, eta 12 min
+  [157/432] scr_lat | Frozen SNNv2 net2 seed4100: 0.45 (0.1 min)  elapsed 6.9 min, eta 12 min
+  [158/432] scr_lat | ThreshAdapt gated SNNv2 net2 seed4100: 0.40 (0.2 min)  elapsed 6.9 min, eta 12 min
+  [159/432] scr_lat | ThreshIntegral SNNv2@imax3 net2 seed4100: 0.35 (0.2 min)  elapsed 7.1 min, eta 12 min
+  [160/432] scr_lat | ThreshIntegral SNNv2@imax4 net2 seed4100: 0.55 (0.3 min)  elapsed 7.1 min, eta 12 min
+  [161/432] scr_lat | ThreshIntegral SNNv2@imax1 net2 seed4100: 0.45 (0.2 min)  elapsed 7.1 min, eta 12 min
+  [162/432] scr_lat | ThreshIntegral SNNv2@imax2 net2 seed4100: 0.45 (0.2 min)  elapsed 7.1 min, eta 12 min
+  [163/432] scr_lat | Frozen SNNv2 net0 seed4101: 0.65 (0.2 min)  elapsed 7.1 min, eta 12 min
+  [164/432] scr_lat | ThreshAdapt gated SNNv2 net0 seed4101: 0.55 (0.2 min)  elapsed 7.1 min, eta 12 min
+  [165/432] scr_lat | ThreshIntegral SNNv2@imax4 net0 seed4101: 0.50 (0.2 min)  elapsed 7.2 min, eta 12 min
+  [166/432] scr_lat | ThreshIntegral SNNv2@imax2 net0 seed4101: 0.50 (0.2 min)  elapsed 7.2 min, eta 12 min
+  [167/432] scr_lat | Frozen SNNv2 net1 seed4101: 0.65 (0.1 min)  elapsed 7.3 min, eta 12 min
+  [168/432] scr_lat | ThreshIntegral SNNv2@imax1 net0 seed4101: 0.50 (0.2 min)  elapsed 7.3 min, eta 11 min
+  [169/432] scr_lat | ThreshAdapt gated SNNv2 net1 seed4101: 0.70 (0.2 min)  elapsed 7.3 min, eta 11 min
+  [170/432] scr_lat | ThreshIntegral SNNv2@imax4 net1 seed4101: 0.55 (0.2 min)  elapsed 7.4 min, eta 11 min
+  [171/432] scr_lat | ThreshIntegral SNNv2@imax3 net0 seed4101: 0.40 (0.3 min)  elapsed 7.4 min, eta 11 min
+  [172/432] scr_lat | ThreshIntegral SNNv2@imax2 net1 seed4101: 0.65 (0.2 min)  elapsed 7.4 min, eta 11 min
+  [173/432] scr_lat | ThreshIntegral SNNv2@imax1 net1 seed4101: 0.65 (0.2 min)  elapsed 7.4 min, eta 11 min
+  [174/432] scr_lat | Frozen SNNv2 net2 seed4101: 0.65 (0.2 min)  elapsed 7.5 min, eta 11 min
+  [175/432] scr_lat | ThreshIntegral SNNv2@imax3 net1 seed4101: 0.45 (0.3 min)  elapsed 7.5 min, eta 11 min
+  [176/432] scr_lat | ThreshIntegral SNNv2@imax3 net2 seed4101: 0.60 (0.1 min)  elapsed 7.6 min, eta 11 min
+  [177/432] scr_lat | ThreshAdapt gated SNNv2 net2 seed4101: 0.70 (0.2 min)  elapsed 7.6 min, eta 11 min
+  [178/432] scr_lat | ThreshIntegral SNNv2@imax4 net2 seed4101: 0.65 (0.2 min)  elapsed 7.6 min, eta 11 min
+  [179/432] scr_lat | ThreshIntegral SNNv2@imax2 net2 seed4101: 0.65 (0.2 min)  elapsed 7.6 min, eta 11 min
+  [180/432] scr_lat | ThreshIntegral SNNv2@imax1 net2 seed4101: 0.60 (0.2 min)  elapsed 7.7 min, eta 11 min
+  [181/432] scr_lat | Frozen SNNv2 net0 seed4102: 0.35 (0.2 min)  elapsed 7.7 min, eta 11 min
+  [182/432] scr_lat | ThreshAdapt gated SNNv2 net0 seed4102: 0.30 (0.2 min)  elapsed 7.7 min, eta 11 min
+  [183/432] scr_lat | ThreshIntegral SNNv2@imax4 net0 seed4102: 0.30 (0.2 min)  elapsed 7.8 min, eta 11 min
+  [184/432] scr_lat | ThreshIntegral SNNv2@imax3 net0 seed4102: 0.30 (0.2 min)  elapsed 7.8 min, eta 10 min
+  [185/432] scr_lat | Frozen SNNv2 net1 seed4102: 0.35 (0.1 min)  elapsed 7.8 min, eta 10 min
+  [186/432] scr_lat | ThreshIntegral SNNv2@imax2 net0 seed4102: 0.35 (0.2 min)  elapsed 7.9 min, eta 10 min
+  [187/432] scr_lat | ThreshAdapt gated SNNv2 net1 seed4102: 0.40 (0.1 min)  elapsed 7.9 min, eta 10 min
+  [188/432] scr_lat | ThreshIntegral SNNv2@imax4 net1 seed4102: 0.35 (0.1 min)  elapsed 7.9 min, eta 10 min
+  [189/432] scr_lat | ThreshIntegral SNNv2@imax1 net0 seed4102: 0.35 (0.2 min)  elapsed 7.9 min, eta 10 min
+  [190/432] scr_lat | ThreshIntegral SNNv2@imax3 net1 seed4102: 0.30 (0.2 min)  elapsed 8.0 min, eta 10 min
+  [191/432] scr_lat | Frozen SNNv2 net2 seed4102: 0.30 (0.1 min)  elapsed 8.0 min, eta 10 min
+  [192/432] scr_lat | ThreshIntegral SNNv2@imax1 net1 seed4102: 0.30 (0.2 min)  elapsed 8.0 min, eta 10 min
+  [193/432] scr_lat | ThreshAdapt gated SNNv2 net2 seed4102: 0.30 (0.1 min)  elapsed 8.1 min, eta 10 min
+  [194/432] scr_lat | ThreshIntegral SNNv2@imax2 net1 seed4102: 0.45 (0.3 min)  elapsed 8.1 min, eta 10 min
+  [195/432] scr_lat | ThreshIntegral SNNv2@imax4 net2 seed4102: 0.30 (0.2 min)  elapsed 8.1 min, eta 10 min
+  [196/432] scr_lat | ThreshIntegral SNNv2@imax2 net2 seed4102: 0.35 (0.2 min)  elapsed 8.2 min, eta 10 min
+  [197/432] scr_lat | ThreshIntegral SNNv2@imax1 net2 seed4102: 0.20 (0.2 min)  elapsed 8.2 min, eta 10 min
+  [198/432] scr_lat | Frozen SNNv2 net0 seed4103: 0.35 (0.2 min)  elapsed 8.2 min, eta 10 min
+  [199/432] scr_lat | ThreshIntegral SNNv2@imax3 net2 seed4102: 0.30 (0.3 min)  elapsed 8.2 min, eta 10 min
+  [200/432] scr_lat | ThreshAdapt gated SNNv2 net0 seed4103: 0.40 (0.2 min)  elapsed 8.3 min, eta 10 min
+  [201/432] scr_lat | ThreshIntegral SNNv2@imax4 net0 seed4103: 0.40 (0.2 min)  elapsed 8.3 min, eta 10 min
+  [202/432] scr_lat | ThreshIntegral SNNv2@imax3 net0 seed4103: 0.35 (0.2 min)  elapsed 8.4 min, eta 10 min
+  [203/432] scr_lat | ThreshIntegral SNNv2@imax2 net0 seed4103: 0.35 (0.2 min)  elapsed 8.4 min, eta 9 min
+  [204/432] scr_lat | ThreshIntegral SNNv2@imax1 net0 seed4103: 0.20 (0.2 min)  elapsed 8.5 min, eta 9 min
+  [205/432] scr_lat | Frozen SNNv2 net1 seed4103: 0.50 (0.2 min)  elapsed 8.5 min, eta 9 min
+  [206/432] scr_lat | ThreshAdapt gated SNNv2 net1 seed4103: 0.40 (0.2 min)  elapsed 8.5 min, eta 9 min
+  [207/432] scr_lat | ThreshIntegral SNNv2@imax4 net1 seed4103: 0.30 (0.2 min)  elapsed 8.5 min, eta 9 min
+  [208/432] scr_lat | ThreshIntegral SNNv2@imax3 net1 seed4103: 0.30 (0.2 min)  elapsed 8.6 min, eta 9 min
+  [209/432] scr_lat | ThreshIntegral SNNv2@imax2 net1 seed4103: 0.30 (0.2 min)  elapsed 8.6 min, eta 9 min
+  [210/432] scr_lat | Frozen SNNv2 net2 seed4103: 0.45 (0.2 min)  elapsed 8.7 min, eta 9 min
+  [211/432] scr_lat | ThreshAdapt gated SNNv2 net2 seed4103: 0.60 (0.2 min)  elapsed 8.7 min, eta 9 min
+  [212/432] scr_lat | ThreshIntegral SNNv2@imax4 net2 seed4103: 0.55 (0.2 min)  elapsed 8.7 min, eta 9 min
+  [213/432] scr_lat | ThreshIntegral SNNv2@imax1 net1 seed4103: 0.35 (0.3 min)  elapsed 8.8 min, eta 9 min
+  [214/432] scr_lat | ThreshIntegral SNNv2@imax2 net2 seed4103: 0.45 (0.2 min)  elapsed 8.8 min, eta 9 min
+  [215/432] scr_lat | ThreshIntegral SNNv2@imax3 net2 seed4103: 0.45 (0.2 min)  elapsed 8.8 min, eta 9 min
+  [216/432] scr_lat | ThreshIntegral SNNv2@imax1 net2 seed4103: 0.45 (0.2 min)  elapsed 8.9 min, eta 9 min
+  [217/432] scr_lat | Frozen SNNv2 net0 seed4104: 0.50 (0.2 min)  elapsed 8.9 min, eta 9 min
+  [218/432] scr_lat | ThreshAdapt gated SNNv2 net0 seed4104: 0.45 (0.2 min)  elapsed 8.9 min, eta 9 min
+  [219/432] scr_lat | ThreshIntegral SNNv2@imax4 net0 seed4104: 0.40 (0.3 min)  elapsed 9.0 min, eta 9 min
+  [220/432] scr_lat | ThreshIntegral SNNv2@imax2 net0 seed4104: 0.40 (0.3 min)  elapsed 9.1 min, eta 9 min
+  [221/432] scr_lat | ThreshIntegral SNNv2@imax3 net0 seed4104: 0.55 (0.3 min)  elapsed 9.1 min, eta 9 min
+  [222/432] scr_lat | ThreshIntegral SNNv2@imax1 net0 seed4104: 0.45 (0.2 min)  elapsed 9.1 min, eta 9 min
+  [223/432] scr_lat | Frozen SNNv2 net1 seed4104: 0.50 (0.2 min)  elapsed 9.1 min, eta 9 min
+  [224/432] scr_lat | ThreshIntegral SNNv2@imax4 net1 seed4104: 0.65 (0.2 min)  elapsed 9.2 min, eta 9 min
+  [225/432] scr_lat | ThreshAdapt gated SNNv2 net1 seed4104: 0.55 (0.3 min)  elapsed 9.3 min, eta 9 min
+  [226/432] scr_lat | ThreshIntegral SNNv2@imax2 net1 seed4104: 0.55 (0.2 min)  elapsed 9.3 min, eta 8 min
+  [227/432] scr_lat | Frozen SNNv2 net2 seed4104: 0.50 (0.2 min)  elapsed 9.3 min, eta 8 min
+  [228/432] scr_lat | ThreshIntegral SNNv2@imax3 net1 seed4104: 0.55 (0.3 min)  elapsed 9.4 min, eta 8 min
+  [229/432] scr_lat | ThreshIntegral SNNv2@imax1 net1 seed4104: 0.60 (0.3 min)  elapsed 9.4 min, eta 8 min
+  [230/432] scr_lat | ThreshAdapt gated SNNv2 net2 seed4104: 0.50 (0.2 min)  elapsed 9.4 min, eta 8 min
+  [231/432] scr_lat | ThreshIntegral SNNv2@imax3 net2 seed4104: 0.45 (0.2 min)  elapsed 9.5 min, eta 8 min
+  [232/432] scr_lat | Frozen SNNv2 net0 seed4105: 0.50 (0.2 min)  elapsed 9.6 min, eta 8 min
+  [233/432] scr_lat | ThreshIntegral SNNv2@imax4 net2 seed4104: 0.45 (0.3 min)  elapsed 9.6 min, eta 8 min
+  [234/432] scr_lat | ThreshIntegral SNNv2@imax1 net2 seed4104: 0.40 (0.2 min)  elapsed 9.6 min, eta 8 min
+  [235/432] scr_lat | ThreshIntegral SNNv2@imax2 net2 seed4104: 0.45 (0.3 min)  elapsed 9.6 min, eta 8 min
+  [236/432] scr_lat | ThreshAdapt gated SNNv2 net0 seed4105: 0.65 (0.3 min)  elapsed 9.7 min, eta 8 min
+  [237/432] scr_lat | ThreshIntegral SNNv2@imax4 net0 seed4105: 0.35 (0.2 min)  elapsed 9.7 min, eta 8 min
+  [238/432] scr_lat | ThreshIntegral SNNv2@imax2 net0 seed4105: 0.55 (0.2 min)  elapsed 9.7 min, eta 8 min
+  [239/432] scr_lat | ThreshIntegral SNNv2@imax1 net0 seed4105: 0.55 (0.2 min)  elapsed 9.8 min, eta 8 min
+  [240/432] scr_lat | ThreshIntegral SNNv2@imax3 net0 seed4105: 0.40 (0.3 min)  elapsed 9.8 min, eta 8 min
+  [241/432] scr_lat | Frozen SNNv2 net1 seed4105: 0.60 (0.2 min)  elapsed 9.8 min, eta 8 min
+  [242/432] scr_lat | ThreshAdapt gated SNNv2 net1 seed4105: 0.55 (0.2 min)  elapsed 9.9 min, eta 8 min
+  [243/432] scr_lat | ThreshIntegral SNNv2@imax4 net1 seed4105: 0.45 (0.2 min)  elapsed 9.9 min, eta 8 min
+  [244/432] scr_lat | ThreshIntegral SNNv2@imax1 net1 seed4105: 0.35 (0.2 min)  elapsed 10.1 min, eta 8 min
+  [245/432] scr_lat | ThreshAdapt gated SNNv2 net2 seed4105: 0.55 (0.2 min)  elapsed 10.1 min, eta 8 min
+  [246/432] scr_lat | ThreshIntegral SNNv2@imax3 net1 seed4105: 0.35 (0.4 min)  elapsed 10.1 min, eta 8 min
+  [247/432] scr_lat | ThreshIntegral SNNv2@imax2 net1 seed4105: 0.45 (0.3 min)  elapsed 10.1 min, eta 8 min
+  [248/432] scr_lat | Frozen SNNv2 net2 seed4105: 0.60 (0.3 min)  elapsed 10.1 min, eta 8 min
+  [249/432] scr_lat | ThreshIntegral SNNv2@imax4 net2 seed4105: 0.50 (0.2 min)  elapsed 10.2 min, eta 7 min
+  [250/432] scr_lat | Frozen SNNv2 net0 seed4106: 0.55 (0.2 min)  elapsed 10.3 min, eta 7 min
+  [251/432] scr_lat | ThreshIntegral SNNv2@imax3 net2 seed4105: 0.50 (0.2 min)  elapsed 10.3 min, eta 7 min
+  [252/432] scr_lat | ThreshAdapt gated SNNv2 net0 seed4106: 0.60 (0.2 min)  elapsed 10.4 min, eta 7 min
+  [253/432] scr_lat | ThreshIntegral SNNv2@imax2 net2 seed4105: 0.60 (0.3 min)  elapsed 10.4 min, eta 7 min
+  [254/432] scr_lat | ThreshIntegral SNNv2@imax4 net0 seed4106: 0.50 (0.2 min)  elapsed 10.4 min, eta 7 min
+  [255/432] scr_lat | ThreshIntegral SNNv2@imax1 net2 seed4105: 0.60 (0.3 min)  elapsed 10.4 min, eta 7 min
+  [256/432] scr_lat | ThreshIntegral SNNv2@imax3 net0 seed4106: 0.50 (0.2 min)  elapsed 10.5 min, eta 7 min
+  [257/432] scr_lat | ThreshIntegral SNNv2@imax2 net0 seed4106: 0.55 (0.3 min)  elapsed 10.6 min, eta 7 min
+  [258/432] scr_lat | Frozen SNNv2 net1 seed4106: 0.60 (0.2 min)  elapsed 10.6 min, eta 7 min
+  [259/432] scr_lat | ThreshAdapt gated SNNv2 net1 seed4106: 0.65 (0.2 min)  elapsed 10.6 min, eta 7 min
+  [260/432] scr_lat | ThreshIntegral SNNv2@imax4 net1 seed4106: 0.60 (0.2 min)  elapsed 10.6 min, eta 7 min
+  [261/432] scr_lat | ThreshIntegral SNNv2@imax1 net0 seed4106: 0.55 (0.3 min)  elapsed 10.7 min, eta 7 min
+  [262/432] scr_lat | Frozen SNNv2 net2 seed4106: 0.50 (0.2 min)  elapsed 10.8 min, eta 7 min
+  [263/432] scr_lat | ThreshIntegral SNNv2@imax3 net1 seed4106: 0.65 (0.3 min)  elapsed 10.8 min, eta 7 min
+  [264/432] scr_lat | ThreshIntegral SNNv2@imax1 net1 seed4106: 0.55 (0.3 min)  elapsed 10.8 min, eta 7 min
+  [265/432] scr_lat | ThreshIntegral SNNv2@imax4 net2 seed4106: 0.50 (0.2 min)  elapsed 10.9 min, eta 7 min
+  [266/432] scr_lat | ThreshIntegral SNNv2@imax2 net1 seed4106: 0.55 (0.3 min)  elapsed 10.9 min, eta 7 min
+  [267/432] scr_lat | ThreshAdapt gated SNNv2 net2 seed4106: 0.60 (0.3 min)  elapsed 10.9 min, eta 7 min
+  [268/432] scr_lat | ThreshIntegral SNNv2@imax3 net2 seed4106: 0.50 (0.2 min)  elapsed 11.0 min, eta 7 min
+  [269/432] scr_lat | ThreshIntegral SNNv2@imax2 net2 seed4106: 0.55 (0.2 min)  elapsed 11.0 min, eta 7 min
+  [270/432] scr_lat | ThreshIntegral SNNv2@imax1 net2 seed4106: 0.55 (0.2 min)  elapsed 11.0 min, eta 7 min
+  [271/432] scr_lat | Frozen SNNv2 net0 seed4107: 0.45 (0.2 min)  elapsed 11.0 min, eta 7 min
+  [272/432] scr_lat | ThreshAdapt gated SNNv2 net0 seed4107: 0.50 (0.2 min)  elapsed 11.1 min, eta 7 min
+  [273/432] scr_lat | ThreshIntegral SNNv2@imax3 net0 seed4107: 0.40 (0.2 min)  elapsed 11.2 min, eta 6 min
+  [274/432] scr_lat | ThreshIntegral SNNv2@imax4 net0 seed4107: 0.50 (0.3 min)  elapsed 11.2 min, eta 6 min
+  [275/432] scr_lat | ThreshIntegral SNNv2@imax2 net0 seed4107: 0.50 (0.2 min)  elapsed 11.2 min, eta 6 min
+  [276/432] scr_lat | ThreshAdapt gated SNNv2 net1 seed4107: 0.55 (0.2 min)  elapsed 11.3 min, eta 6 min
+  [277/432] scr_lat | Frozen SNNv2 net1 seed4107: 0.60 (0.3 min)  elapsed 11.3 min, eta 6 min
+  [278/432] scr_lat | ThreshIntegral SNNv2@imax1 net0 seed4107: 0.45 (0.3 min)  elapsed 11.3 min, eta 6 min
+  [279/432] scr_lat | ThreshIntegral SNNv2@imax4 net1 seed4107: 0.65 (0.3 min)  elapsed 11.4 min, eta 6 min
+  [280/432] scr_lat | ThreshIntegral SNNv2@imax2 net1 seed4107: 0.35 (0.2 min)  elapsed 11.4 min, eta 6 min
+  [281/432] scr_lat | ThreshIntegral SNNv2@imax3 net1 seed4107: 0.45 (0.2 min)  elapsed 11.4 min, eta 6 min
+  [282/432] scr_lat | Frozen SNNv2 net2 seed4107: 0.65 (0.2 min)  elapsed 11.5 min, eta 6 min
+  [283/432] scr_lat | ThreshAdapt gated SNNv2 net2 seed4107: 0.55 (0.2 min)  elapsed 11.5 min, eta 6 min
+  [284/432] scr_lat | ThreshIntegral SNNv2@imax4 net2 seed4107: 0.65 (0.2 min)  elapsed 11.6 min, eta 6 min
+  [285/432] scr_lat | ThreshIntegral SNNv2@imax1 net1 seed4107: 0.30 (0.3 min)  elapsed 11.6 min, eta 6 min
+  [286/432] scr_lat | ThreshIntegral SNNv2@imax2 net2 seed4107: 0.70 (0.2 min)  elapsed 11.6 min, eta 6 min
+  [287/432] scr_lat | ThreshIntegral SNNv2@imax3 net2 seed4107: 0.50 (0.2 min)  elapsed 11.7 min, eta 6 min
+  [288/432] scr_trap | Frozen SNNv2 net0 seed4150: 0.60 (0.2 min)  elapsed 11.7 min, eta 6 min
+  [289/432] scr_lat | ThreshIntegral SNNv2@imax1 net2 seed4107: 0.70 (0.2 min)  elapsed 11.7 min, eta 6 min
+  [290/432] scr_trap | ThreshAdapt gated SNNv2 net0 seed4150: 0.85 (0.2 min)  elapsed 11.9 min, eta 6 min
+  [291/432] scr_trap | ThreshIntegral SNNv2@imax3 net0 seed4150: 0.95 (0.2 min)  elapsed 11.9 min, eta 6 min
+  [292/432] scr_trap | ThreshIntegral SNNv2@imax1 net0 seed4150: 0.60 (0.2 min)  elapsed 11.9 min, eta 6 min
+  [293/432] scr_trap | Frozen SNNv2 net0 seed4151: 0.45 (0.2 min)  elapsed 11.9 min, eta 6 min
+  [294/432] scr_trap | ThreshIntegral SNNv2@imax2 net0 seed4150: 0.60 (0.3 min)  elapsed 11.9 min, eta 6 min
+  [295/432] scr_trap | ThreshIntegral SNNv2@imax4 net0 seed4150: 1.00 (0.3 min)  elapsed 12.0 min, eta 6 min
+  [296/432] scr_trap | ThreshAdapt gated SNNv2 net0 seed4151: 0.05 (0.1 min)  elapsed 12.0 min, eta 6 min
+  [297/432] scr_trap | ThreshIntegral SNNv2@imax4 net0 seed4151: 0.90 (0.2 min)  elapsed 12.1 min, eta 5 min
+  [298/432] scr_trap | ThreshIntegral SNNv2@imax2 net0 seed4151: 0.90 (0.2 min)  elapsed 12.1 min, eta 5 min
+  [299/432] scr_trap | ThreshIntegral SNNv2@imax1 net0 seed4151: 0.90 (0.2 min)  elapsed 12.2 min, eta 5 min
+  [300/432] scr_trap | ThreshIntegral SNNv2@imax3 net0 seed4151: 0.90 (0.3 min)  elapsed 12.2 min, eta 5 min
+  [301/432] scr_trap | ThreshAdapt gated SNNv2 net0 seed4152: 0.60 (0.4 min)  elapsed 12.4 min, eta 5 min
+  [302/432] scr_trap | ThreshIntegral SNNv2@imax4 net0 seed4152: 0.75 (0.4 min)  elapsed 12.5 min, eta 5 min
+  [303/432] scr_trap | Frozen SNNv2 net0 seed4152: 0.35 (0.5 min)  elapsed 12.5 min, eta 5 min
+  [304/432] scr_trap | ThreshIntegral SNNv2@imax3 net0 seed4152: 0.80 (0.5 min)  elapsed 12.6 min, eta 5 min
+  [305/432] scr_trap | ThreshIntegral SNNv2@imax1 net0 seed4152: 0.60 (0.5 min)  elapsed 12.7 min, eta 5 min
+  [306/432] scr_trap | ThreshIntegral SNNv2@imax2 net0 seed4152: 0.70 (0.6 min)  elapsed 12.7 min, eta 5 min
+  [307/432] scr_trap | Frozen SNNv2 net0 seed4153: 0.35 (0.5 min)  elapsed 12.9 min, eta 5 min
+  [308/432] scr_trap | ThreshAdapt gated SNNv2 net0 seed4153: 0.15 (0.5 min)  elapsed 13.0 min, eta 5 min
+  [309/432] scr_trap | ThreshIntegral SNNv2@imax3 net0 seed4153: 0.30 (0.4 min)  elapsed 13.1 min, eta 5 min
+  [310/432] scr_trap | ThreshIntegral SNNv2@imax4 net0 seed4153: 0.60 (0.6 min)  elapsed 13.1 min, eta 5 min
+  [311/432] scr_trap | Frozen SNNv2 net1 seed4154: 0.30 (0.2 min)  elapsed 13.1 min, eta 5 min
+  [312/432] scr_trap | ThreshAdapt gated SNNv2 net1 seed4154: 0.75 (0.2 min)  elapsed 13.2 min, eta 5 min
+  [313/432] scr_trap | ThreshIntegral SNNv2@imax1 net0 seed4153: 0.30 (0.5 min)  elapsed 13.2 min, eta 5 min
+  [314/432] scr_trap | ThreshIntegral SNNv2@imax4 net1 seed4154: 0.70 (0.2 min)  elapsed 13.3 min, eta 5 min
+  [315/432] scr_trap | ThreshIntegral SNNv2@imax3 net1 seed4154: 0.70 (0.2 min)  elapsed 13.3 min, eta 5 min
+  [316/432] scr_trap | ThreshIntegral SNNv2@imax2 net0 seed4153: 0.30 (0.6 min)  elapsed 13.3 min, eta 5 min
+  [317/432] scr_trap | ThreshIntegral SNNv2@imax2 net1 seed4154: 0.70 (0.2 min)  elapsed 13.3 min, eta 5 min
+  [318/432] scr_trap | ThreshIntegral SNNv2@imax1 net1 seed4154: 0.70 (0.2 min)  elapsed 13.4 min, eta 5 min
+  [319/432] scr_trap | ThreshIntegral SNNv2@imax4 net1 seed4155: 0.50 (0.3 min)  elapsed 13.6 min, eta 5 min
+  [320/432] scr_trap | ThreshAdapt gated SNNv2 net1 seed4155: 0.60 (0.4 min)  elapsed 13.7 min, eta 5 min
+  [321/432] scr_trap | ThreshIntegral SNNv2@imax3 net1 seed4155: 0.75 (0.4 min)  elapsed 13.7 min, eta 5 min
+  [322/432] scr_trap | Frozen SNNv2 net1 seed4155: 0.75 (0.6 min)  elapsed 13.8 min, eta 5 min
+  [323/432] scr_trap | ThreshIntegral SNNv2@imax2 net1 seed4155: 0.75 (0.5 min)  elapsed 13.8 min, eta 5 min
+  [324/432] scr_trap | Frozen SNNv2 net1 seed4156: 0.50 (0.3 min)  elapsed 13.9 min, eta 5 min
+  [325/432] scr_trap | ThreshAdapt gated SNNv2 net1 seed4156: 0.60 (0.3 min)  elapsed 14.0 min, eta 5 min
+  [326/432] scr_trap | ThreshIntegral SNNv2@imax1 net1 seed4155: 0.75 (0.6 min)  elapsed 14.0 min, eta 5 min
+  [327/432] scr_trap | Frozen SNNv2 net1 seed4157: 0.20 (0.1 min)  elapsed 14.1 min, eta 5 min
+  [328/432] scr_trap | ThreshIntegral SNNv2@imax4 net1 seed4156: 0.50 (0.4 min)  elapsed 14.2 min, eta 4 min
+  [329/432] scr_trap | ThreshAdapt gated SNNv2 net1 seed4157: 0.30 (0.2 min)  elapsed 14.2 min, eta 4 min
+  [330/432] scr_trap | ThreshIntegral SNNv2@imax4 net1 seed4157: 0.25 (0.3 min)  elapsed 14.4 min, eta 4 min
+  [331/432] scr_trap | ThreshIntegral SNNv2@imax3 net1 seed4156: 0.00 (0.7 min)  elapsed 14.5 min, eta 4 min
+  [332/432] scr_trap | ThreshIntegral SNNv2@imax2 net1 seed4156: 0.00 (0.6 min)  elapsed 14.5 min, eta 4 min
+  [333/432] scr_trap | ThreshIntegral SNNv2@imax1 net1 seed4156: 0.05 (0.7 min)  elapsed 14.6 min, eta 4 min
+  [334/432] scr_trap | ThreshIntegral SNNv2@imax3 net1 seed4157: 0.15 (0.5 min)  elapsed 14.6 min, eta 4 min
+  [335/432] scr_trap | ThreshIntegral SNNv2@imax2 net1 seed4157: 0.10 (0.7 min)  elapsed 14.8 min, eta 4 min
+  [336/432] scr_trap | Frozen SNNv2 net2 seed4158: 0.60 (0.4 min)  elapsed 14.9 min, eta 4 min
+  [337/432] scr_trap | ThreshAdapt gated SNNv2 net2 seed4158: 0.75 (0.6 min)  elapsed 15.0 min, eta 4 min
+  [338/432] scr_trap | ThreshIntegral SNNv2@imax4 net2 seed4158: 0.10 (0.6 min)  elapsed 15.2 min, eta 4 min
+  [339/432] scr_trap | Frozen SNNv2 net2 seed4159: 0.35 (0.2 min)  elapsed 15.2 min, eta 4 min
+  [340/432] scr_trap | ThreshIntegral SNNv2@imax1 net1 seed4157: 0.10 (0.9 min)  elapsed 15.3 min, eta 4 min
+  [341/432] scr_trap | ThreshAdapt gated SNNv2 net2 seed4159: 0.35 (0.2 min)  elapsed 15.3 min, eta 4 min
+  [342/432] scr_trap | ThreshIntegral SNNv2@imax3 net2 seed4158: 0.05 (0.7 min)  elapsed 15.4 min, eta 4 min
+  [343/432] scr_trap | ThreshIntegral SNNv2@imax4 net2 seed4159: 0.55 (0.2 min)  elapsed 15.4 min, eta 4 min
+  [344/432] scr_trap | ThreshIntegral SNNv2@imax3 net2 seed4159: 0.55 (0.2 min)  elapsed 15.5 min, eta 4 min
+  [345/432] scr_trap | ThreshIntegral SNNv2@imax2 net2 seed4158: 0.05 (0.6 min)  elapsed 15.5 min, eta 4 min
+  [346/432] scr_trap | ThreshIntegral SNNv2@imax2 net2 seed4159: 0.55 (0.2 min)  elapsed 15.5 min, eta 4 min
+  [347/432] scr_trap | ThreshIntegral SNNv2@imax1 net2 seed4159: 0.55 (0.2 min)  elapsed 15.6 min, eta 4 min
+  [348/432] scr_trap | ThreshIntegral SNNv2@imax1 net2 seed4158: 0.00 (0.7 min)  elapsed 15.6 min, eta 4 min
+  [349/432] scr_trap | Frozen SNNv2 net2 seed4160: 0.80 (0.2 min)  elapsed 15.6 min, eta 4 min
+  [350/432] scr_trap | ThreshIntegral SNNv2@imax4 net2 seed4160: 1.00 (0.2 min)  elapsed 15.7 min, eta 4 min
+  [351/432] scr_trap | ThreshAdapt gated SNNv2 net2 seed4160: 0.70 (0.3 min)  elapsed 15.7 min, eta 4 min
+  [352/432] scr_trap | ThreshIntegral SNNv2@imax3 net2 seed4160: 1.00 (0.3 min)  elapsed 15.8 min, eta 4 min
+  [353/432] scr_trap | ThreshIntegral SNNv2@imax2 net2 seed4160: 1.00 (0.2 min)  elapsed 15.8 min, eta 4 min
+  [354/432] scr_trap | ThreshIntegral SNNv2@imax1 net2 seed4160: 1.00 (0.3 min)  elapsed 15.9 min, eta 4 min
+  [355/432] scr_trap | ThreshIntegral SNNv2@imax4 net2 seed4161: 0.65 (0.3 min)  elapsed 16.0 min, eta 3 min
+  [356/432] scr_trap | Frozen SNNv2 net2 seed4161: 0.35 (0.4 min)  elapsed 16.1 min, eta 3 min
+  [357/432] scr_trap | ThreshAdapt gated SNNv2 net2 seed4161: 0.50 (0.4 min)  elapsed 16.1 min, eta 3 min
+  [358/432] scr_trap | ThreshIntegral SNNv2@imax3 net2 seed4161: 0.70 (0.4 min)  elapsed 16.1 min, eta 3 min
+  [359/432] scr_trap | ThreshIntegral SNNv2@imax2 net2 seed4161: 0.75 (0.4 min)  elapsed 16.2 min, eta 3 min
+  [360/432] scr_none | Frozen SNNv2 net0 seed4100: 0.70 (0.2 min)  elapsed 16.2 min, eta 3 min
+  [361/432] scr_none | ThreshAdapt gated SNNv2 net0 seed4100: 0.80 (0.1 min)  elapsed 16.2 min, eta 3 min
+  [362/432] scr_trap | ThreshIntegral SNNv2@imax1 net2 seed4161: 0.70 (0.4 min)  elapsed 16.3 min, eta 3 min
+  [363/432] scr_none | ThreshIntegral SNNv2@imax3 net0 seed4100: 0.65 (0.2 min)  elapsed 16.3 min, eta 3 min
+  [364/432] scr_none | ThreshIntegral SNNv2@imax4 net0 seed4100: 0.80 (0.2 min)  elapsed 16.3 min, eta 3 min
+  [365/432] scr_none | ThreshIntegral SNNv2@imax1 net0 seed4100: 0.70 (0.1 min)  elapsed 16.3 min, eta 3 min
+  [366/432] scr_none | ThreshIntegral SNNv2@imax2 net0 seed4100: 0.70 (0.2 min)  elapsed 16.4 min, eta 3 min
+  [367/432] scr_none | Frozen SNNv2 net1 seed4100: 0.75 (0.1 min)  elapsed 16.4 min, eta 3 min
+  [368/432] scr_none | ThreshAdapt gated SNNv2 net1 seed4100: 0.85 (0.1 min)  elapsed 16.4 min, eta 3 min
+  [369/432] scr_none | ThreshIntegral SNNv2@imax4 net1 seed4100: 0.80 (0.2 min)  elapsed 16.5 min, eta 3 min
+  [370/432] scr_none | ThreshIntegral SNNv2@imax2 net1 seed4100: 0.80 (0.1 min)  elapsed 16.5 min, eta 3 min
+  [371/432] scr_none | ThreshIntegral SNNv2@imax3 net1 seed4100: 0.75 (0.2 min)  elapsed 16.5 min, eta 3 min
+  [372/432] scr_none | ThreshIntegral SNNv2@imax1 net1 seed4100: 0.80 (0.2 min)  elapsed 16.5 min, eta 3 min
+  [373/432] scr_none | Frozen SNNv2 net2 seed4100: 0.80 (0.1 min)  elapsed 16.5 min, eta 3 min
+  [374/432] scr_none | ThreshIntegral SNNv2@imax4 net2 seed4100: 0.65 (0.1 min)  elapsed 16.6 min, eta 3 min
+  [375/432] scr_none | ThreshAdapt gated SNNv2 net2 seed4100: 0.80 (0.2 min)  elapsed 16.6 min, eta 3 min
+  [376/432] scr_none | ThreshIntegral SNNv2@imax2 net2 seed4100: 0.65 (0.1 min)  elapsed 16.6 min, eta 2 min
+  [377/432] scr_none | ThreshIntegral SNNv2@imax1 net2 seed4100: 0.65 (0.1 min)  elapsed 16.6 min, eta 2 min
+  [378/432] scr_none | Frozen SNNv2 net0 seed4101: 0.85 (0.1 min)  elapsed 16.6 min, eta 2 min
+  [379/432] scr_none | ThreshIntegral SNNv2@imax3 net2 seed4100: 0.65 (0.2 min)  elapsed 16.7 min, eta 2 min
+  [380/432] scr_none | ThreshAdapt gated SNNv2 net0 seed4101: 0.90 (0.1 min)  elapsed 16.7 min, eta 2 min
+  [381/432] scr_none | ThreshIntegral SNNv2@imax3 net0 seed4101: 0.75 (0.1 min)  elapsed 16.7 min, eta 2 min
+  [382/432] scr_none | Frozen SNNv2 net1 seed4101: 0.90 (0.1 min)  elapsed 16.8 min, eta 2 min
+  [383/432] scr_none | ThreshIntegral SNNv2@imax1 net0 seed4101: 0.70 (0.1 min)  elapsed 16.8 min, eta 2 min
+  [384/432] scr_none | ThreshIntegral SNNv2@imax2 net0 seed4101: 0.70 (0.2 min)  elapsed 16.8 min, eta 2 min
+  [385/432] scr_none | ThreshIntegral SNNv2@imax4 net0 seed4101: 0.85 (0.2 min)  elapsed 16.8 min, eta 2 min
+  [386/432] scr_none | ThreshAdapt gated SNNv2 net1 seed4101: 0.85 (0.1 min)  elapsed 16.8 min, eta 2 min
+  [387/432] scr_none | ThreshIntegral SNNv2@imax4 net1 seed4101: 0.80 (0.1 min)  elapsed 16.9 min, eta 2 min
+  [388/432] scr_none | ThreshIntegral SNNv2@imax3 net1 seed4101: 0.80 (0.1 min)  elapsed 16.9 min, eta 2 min
+  [389/432] scr_none | ThreshIntegral SNNv2@imax2 net1 seed4101: 0.90 (0.1 min)  elapsed 16.9 min, eta 2 min
+  [390/432] scr_none | Frozen SNNv2 net2 seed4101: 0.80 (0.1 min)  elapsed 16.9 min, eta 2 min
+  [391/432] scr_none | ThreshIntegral SNNv2@imax1 net1 seed4101: 0.90 (0.1 min)  elapsed 16.9 min, eta 2 min
+  [392/432] scr_none | ThreshAdapt gated SNNv2 net2 seed4101: 0.85 (0.1 min)  elapsed 17.0 min, eta 2 min
+  [393/432] scr_none | ThreshIntegral SNNv2@imax4 net2 seed4101: 0.80 (0.2 min)  elapsed 17.0 min, eta 2 min
+  [394/432] scr_none | ThreshIntegral SNNv2@imax3 net2 seed4101: 0.90 (0.1 min)  elapsed 17.0 min, eta 2 min
+  [395/432] scr_none | ThreshIntegral SNNv2@imax1 net2 seed4101: 0.90 (0.1 min)  elapsed 17.0 min, eta 2 min
+  [396/432] scr_none | ThreshIntegral SNNv2@imax2 net2 seed4101: 0.90 (0.2 min)  elapsed 17.1 min, eta 2 min
+  [397/432] scr_none | Frozen SNNv2 net0 seed4102: 0.90 (0.2 min)  elapsed 17.1 min, eta 2 min
+  [398/432] scr_none | ThreshAdapt gated SNNv2 net0 seed4102: 0.90 (0.2 min)  elapsed 17.2 min, eta 1 min
+  [399/432] scr_none | ThreshIntegral SNNv2@imax3 net0 seed4102: 0.75 (0.1 min)  elapsed 17.2 min, eta 1 min
+  [400/432] scr_none | ThreshIntegral SNNv2@imax4 net0 seed4102: 0.75 (0.2 min)  elapsed 17.2 min, eta 1 min
+  [401/432] scr_none | ThreshIntegral SNNv2@imax1 net0 seed4102: 0.65 (0.1 min)  elapsed 17.2 min, eta 1 min
+  [402/432] scr_none | ThreshIntegral SNNv2@imax2 net0 seed4102: 0.65 (0.2 min)  elapsed 17.2 min, eta 1 min
+  [403/432] scr_none | Frozen SNNv2 net1 seed4102: 0.70 (0.2 min)  elapsed 17.2 min, eta 1 min
+  [404/432] scr_none | ThreshAdapt gated SNNv2 net1 seed4102: 0.75 (0.2 min)  elapsed 17.3 min, eta 1 min
+  [405/432] scr_none | ThreshIntegral SNNv2@imax4 net1 seed4102: 0.70 (0.1 min)  elapsed 17.3 min, eta 1 min
+  [406/432] scr_none | ThreshIntegral SNNv2@imax2 net1 seed4102: 0.70 (0.2 min)  elapsed 17.4 min, eta 1 min
+  [407/432] scr_none | Frozen SNNv2 net2 seed4102: 0.60 (0.2 min)  elapsed 17.4 min, eta 1 min
+  [408/432] scr_none | ThreshIntegral SNNv2@imax1 net1 seed4102: 0.70 (0.2 min)  elapsed 17.4 min, eta 1 min
+  [409/432] scr_none | ThreshIntegral SNNv2@imax3 net1 seed4102: 0.60 (0.2 min)  elapsed 17.4 min, eta 1 min
+  [410/432] scr_none | ThreshAdapt gated SNNv2 net2 seed4102: 0.80 (0.1 min)  elapsed 17.5 min, eta 1 min
+  [411/432] scr_none | ThreshIntegral SNNv2@imax4 net2 seed4102: 0.75 (0.1 min)  elapsed 17.5 min, eta 1 min
+  [412/432] scr_none | ThreshIntegral SNNv2@imax2 net2 seed4102: 0.80 (0.1 min)  elapsed 17.5 min, eta 1 min
+  [413/432] scr_none | ThreshIntegral SNNv2@imax1 net2 seed4102: 0.80 (0.2 min)  elapsed 17.6 min, eta 1 min
+  [414/432] scr_none | ThreshIntegral SNNv2@imax3 net2 seed4102: 0.80 (0.2 min)  elapsed 17.6 min, eta 1 min
+  [415/432] scr_none | ThreshAdapt gated SNNv2 net0 seed4103: 0.90 (0.2 min)  elapsed 17.6 min, eta 1 min
+  [416/432] scr_none | Frozen SNNv2 net0 seed4103: 0.90 (0.2 min)  elapsed 17.6 min, eta 1 min
+  [417/432] scr_none | ThreshIntegral SNNv2@imax4 net0 seed4103: 0.85 (0.2 min)  elapsed 17.6 min, eta 1 min
+  [418/432] scr_none | ThreshIntegral SNNv2@imax2 net0 seed4103: 0.85 (0.2 min)  elapsed 17.7 min, eta 1 min
+  [419/432] scr_none | Frozen SNNv2 net1 seed4103: 0.85 (0.1 min)  elapsed 17.7 min, eta 1 min
+  [420/432] scr_none | ThreshIntegral SNNv2@imax3 net0 seed4103: 0.85 (0.2 min)  elapsed 17.8 min, eta 1 min
+  [421/432] scr_none | ThreshIntegral SNNv2@imax1 net0 seed4103: 0.85 (0.2 min)  elapsed 17.8 min, eta 0 min
+  [422/432] scr_none | ThreshAdapt gated SNNv2 net1 seed4103: 0.85 (0.2 min)  elapsed 17.8 min, eta 0 min
+  [423/432] scr_none | ThreshIntegral SNNv2@imax4 net1 seed4103: 0.80 (0.2 min)  elapsed 17.8 min, eta 0 min
+  [424/432] scr_none | ThreshIntegral SNNv2@imax3 net1 seed4103: 0.80 (0.1 min)  elapsed 17.9 min, eta 0 min
+  [425/432] scr_none | ThreshIntegral SNNv2@imax2 net1 seed4103: 0.80 (0.2 min)  elapsed 17.9 min, eta 0 min
+  [426/432] scr_none | ThreshAdapt gated SNNv2 net2 seed4103: 0.90 (0.1 min)  elapsed 17.9 min, eta 0 min
+  [427/432] scr_none | Frozen SNNv2 net2 seed4103: 0.90 (0.1 min)  elapsed 17.9 min, eta 0 min
+  [428/432] scr_none | ThreshIntegral SNNv2@imax4 net2 seed4103: 0.95 (0.2 min)  elapsed 18.0 min, eta 0 min
+  [429/432] scr_none | ThreshIntegral SNNv2@imax1 net1 seed4103: 0.80 (0.2 min)  elapsed 18.0 min, eta 0 min
+  [430/432] scr_none | ThreshIntegral SNNv2@imax3 net2 seed4103: 0.95 (0.2 min)  elapsed 18.0 min, eta 0 min
+  [431/432] scr_none | ThreshIntegral SNNv2@imax2 net2 seed4103: 0.90 (0.2 min)  elapsed 18.1 min, eta 0 min
+  [432/432] scr_none | ThreshIntegral SNNv2@imax1 net2 seed4103: 0.95 (0.2 min)  elapsed 18.1 min, eta 0 min
+done in 18.1 min

@@ -1,0 +1,13 @@
+  data/l9_data/teacher_0.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/teacher_1.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_data/teacher_2.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/l9_final/own_t2c_sp_s2.npz: 1000 steps x 256 envs (label mask 100.0%)
+  data/lc3_data/sw_r1_s2.npz: 1000 steps x 697 envs (label mask 247.9%)
+  data/lc3_data/sw_r2_s2.npz: 1000 steps x 686 envs (label mask 236.8%)
+warm-started from data/lc2_final/lc2_s2.pt
+/home/ricky-stanicky/Bobot_Kanellos/thesis/.venv/lib/python3.11/site-packages/torch/autograd/graph.py:869: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+epoch   0: train_mse 0.02925 act 0.064 val_mse 0.02935 val_act 0.045 (30s, 2048 steps)
+epoch   5: train_mse 0.02839 act 0.062 val_mse 0.02888 val_act 0.044 (179s, 2055 steps)
+epoch   9: train_mse 0.02802 act 0.062 val_mse 0.02846 val_act 0.045 (298s, 2048 steps)
+saved -> assets/lc3/s3_dagger_sw/lc3_dsw_s2.pt (val_mse 0.02846, 298s)

@@ -1,0 +1,12 @@
+[2026-12-04 06:39:18] s0 S2a PPO w2 start
+[2026-12-04 06:43:34] s0 S2b PPO w1 start
+[2026-12-04 06:47:42] s0 S3 speed-weighted distillation start
+[2026-12-04 06:52:44] s0 done
+[2026-12-04 06:52:44] s1 S2a PPO w2 start
+[2026-12-04 06:56:54] s1 S2b PPO w1 start
+[2026-12-04 07:01:06] s1 S3 speed-weighted distillation start
+[2026-12-04 07:06:09] s1 done
+[2026-12-04 07:06:09] s2 S2a PPO w2 start
+[2026-12-04 07:10:14] s2 S2b PPO w1 start
+[2026-12-04 07:14:13] s2 S3 speed-weighted distillation start
+[2026-12-04 07:19:14] s2 done

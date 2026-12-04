@@ -1,0 +1,92 @@
+[
+{
+"ep": 0,
+"reached": 0,
+"collision": 1,
+"collision_kind": "dynamic",
+"fell": 0,
+"steps": 37,
+"env_seed": 5001000
+},
+{
+"ep": 1,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 98,
+"env_seed": 5001001
+},
+{
+"ep": 2,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 426,
+"env_seed": 5001002
+},
+{
+"ep": 3,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 598,
+"env_seed": 5001003
+},
+{
+"ep": 4,
+"reached": 0,
+"collision": 1,
+"collision_kind": "dynamic",
+"fell": 0,
+"steps": 206,
+"env_seed": 5001004
+},
+{
+"ep": 5,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 786,
+"env_seed": 5001005
+},
+{
+"ep": 6,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 194,
+"env_seed": 5001006
+},
+{
+"ep": 7,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 550,
+"env_seed": 5001007
+},
+{
+"ep": 8,
+"reached": 1,
+"collision": 0,
+"collision_kind": "",
+"fell": 0,
+"steps": 493,
+"env_seed": 5001008
+},
+{
+"ep": 9,
+"reached": 0,
+"collision": 1,
+"collision_kind": "static",
+"fell": 0,
+"steps": 379,
+"env_seed": 5001009
+}
+]

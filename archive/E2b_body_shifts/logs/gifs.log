@@ -1,0 +1,42 @@
+actuator_asym_A Frozen SNNv2 match {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 123, 't_collapse': -1.0, 'h_min': 0.2526}
+actuator_asym_A ThreshAdapt SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 305, 't_collapse': -1.0, 'h_min': 0.2441}
+actuator_asym_A ThreshAdapt gated SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 305, 't_collapse': -1.0, 'h_min': 0.2441}
+actuator_asym_A ThreshIntegral SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 305, 't_collapse': -1.0, 'h_min': 0.2441}
+actuator_asym_A_net0_seed9200_ep0 516243 bytes
+actuator_asym_B Frozen SNNv2 match {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 1338, 't_collapse': 6.04, 'h_min': 0.1588}
+actuator_asym_B ThreshAdapt SNNv2 match {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 1, 'steps': 692, 't_collapse': 6.04, 'h_min': 0.1564}
+actuator_asym_B ThreshAdapt gated SNNv2 match {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 200, 't_collapse': -1.0, 'h_min': 0.2467}
+actuator_asym_B ThreshIntegral SNNv2 match {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 212, 't_collapse': -1.0, 'h_min': 0.2294}
+actuator_asym_B_net0_seed9200_ep4 579802 bytes
+torque_loss_A Frozen SNNv2 match {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 1, 'steps': 373, 't_collapse': 10.68, 'h_min': 0.1842}
+torque_loss_A ThreshAdapt SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 461, 't_collapse': -1.0, 'h_min': 0.2102}
+torque_loss_A ThreshAdapt gated SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 461, 't_collapse': -1.0, 'h_min': 0.2102}
+torque_loss_A ThreshIntegral SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 461, 't_collapse': -1.0, 'h_min': 0.2102}
+torque_loss_A_net0_seed9200_ep0 811558 bytes
+torque_loss_B Frozen SNNv2 match {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 389, 't_collapse': 12.16, 'h_min': 0.1851}
+torque_loss_B ThreshAdapt SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 331, 't_collapse': -1.0, 'h_min': 0.2365}
+torque_loss_B ThreshAdapt gated SNNv2 match {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 401, 't_collapse': -1.0, 'h_min': 0.2125}
+torque_loss_B ThreshIntegral SNNv2 match {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 409, 't_collapse': -1.0, 'h_min': 0.191}
+torque_loss_B_net0_seed9200_ep6 823946 bytes
+payload_A Frozen SNNv2 match {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 1, 'steps': 358, 't_collapse': -1.0, 'h_min': 0.1693}
+payload_A ThreshAdapt SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 414, 't_collapse': -1.0, 'h_min': 0.1765}
+payload_A ThreshAdapt gated SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 652, 't_collapse': -1.0, 'h_min': 0.1749}
+payload_A ThreshIntegral SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 421, 't_collapse': -1.0, 'h_min': 0.1765}
+payload_A_net0_seed9200_ep0 941561 bytes
+payload_B Frozen SNNv2 match {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 622, 't_collapse': 13.44, 'h_min': 0.1511}
+payload_B ThreshAdapt SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 456, 't_collapse': -1.0, 'h_min': 0.2081}
+payload_B ThreshAdapt gated SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 415, 't_collapse': -1.0, 'h_min': 0.2135}
+payload_B ThreshIntegral SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 420, 't_collapse': -1.0, 'h_min': 0.2151}
+payload_B_net0_seed9207_ep5 523284 bytes
+terrain_A Frozen SNNv2 match {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 1, 'steps': 274, 't_collapse': -1.0, 'h_min': 0.1642}
+terrain_A ThreshAdapt SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 302, 't_collapse': -1.0, 'h_min': 0.2485}
+terrain_A ThreshAdapt gated SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 302, 't_collapse': -1.0, 'h_min': 0.2485}
+terrain_A ThreshIntegral SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 302, 't_collapse': -1.0, 'h_min': 0.2485}
+terrain_A_net0_seed9200_ep0 326925 bytes
+/home/ricky-stanicky/Bobot_Kanellos/thesis/src/nmc/rl/numpy_policy.py:19: RuntimeWarning: overflow encountered in exp
+  return x / (1.0 + np.exp(-x))
+terrain_B Frozen SNNv2 match {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 402, 't_collapse': 9.32, 'h_min': 0.1714}
+terrain_B ThreshAdapt SNNv2 match {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 1, 'steps': 216, 't_collapse': -1.0, 'h_min': 0.1869}
+terrain_B ThreshAdapt gated SNNv2 match {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 1, 'steps': 258, 't_collapse': -1.0, 'h_min': 0.1931}
+terrain_B ThreshIntegral SNNv2 match {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 278, 't_collapse': -1.0, 'h_min': 0.2689}
+terrain_B_net2_seed9203_ep15 220084 bytes

@@ -1,0 +1,72 @@
+[cl] 319 decisions -> /home/ricky-stanicky/Bobot_Kanellos/thesis/fpga/hls/tv_f2/cl  (17.2 s)
+{
+ "set": "cl",
+ "net": 0,
+ "preset": "int8",
+ "kind": "closed",
+ "ta_eta_shift": 10,
+ "anchor": 0.005,
+ "ta": true,
+ "ep": true,
+ "episodes": [
+  {
+   "env_seed": 995200,
+   "steps": 138,
+   "reached": 0,
+   "collision": 1
+  },
+  {
+   "env_seed": 995201,
+   "steps": 181,
+   "reached": 1,
+   "collision": 0
+  }
+ ],
+ "delta_absmean": 0.013023936893532883,
+ "delta_absmax": 1.260548478327976,
+ "decisions": 319,
+ "stats": {
+  "max|P|": 397,
+  "max|ebar|": 61732,
+  "max|L1|": 11984,
+  "W0_frac_changed_end": 0.0010044642857142856,
+  "W0_absdiff_end": 0.0010044642857142856
+ },
+ "W0_changes_per_decision_mean": 0.4827586206896552,
+ "W0_changes_total": 154,
+ "W2_changes_per_decision_mean": 0.7304075235109718,
+ "W2_changes_total": 233,
+ "spikes_L0_mean": 151.90282131661442,
+ "spikes_L1_mean": 81.17241379310344,
+ "spikes_L0_p95": 200.0,
+ "dth_absmean_end": 0.018954457715153694,
+ "seconds": 17.2
+}
+[ol] 749 decisions -> /home/ricky-stanicky/Bobot_Kanellos/thesis/fpga/hls/tv_f2/ol  (40.6 s)
+{
+ "set": "ol",
+ "net": 0,
+ "preset": "int8",
+ "kind": "open",
+ "ta_eta_shift": 8,
+ "anchor": 0.005,
+ "ta": true,
+ "ep": true,
+ "decisions": 749,
+ "stats": {
+  "max|P|": 555,
+  "max|ebar|": 74184,
+  "max|L1|": 7331,
+  "W0_frac_changed_end": 0.43333333333333335,
+  "W0_absdiff_end": 0.9083333333333333
+ },
+ "W0_changes_per_decision_mean": 965.7102803738318,
+ "W0_changes_total": 723317,
+ "W2_changes_per_decision_mean": 4.271028037383178,
+ "W2_changes_total": 3199,
+ "spikes_L0_mean": 162.33911882510014,
+ "spikes_L1_mean": 75.08811748998664,
+ "spikes_L0_p95": 203.60000000000002,
+ "dth_absmean_end": 0.07736960268812254,
+ "seconds": 40.6
+}

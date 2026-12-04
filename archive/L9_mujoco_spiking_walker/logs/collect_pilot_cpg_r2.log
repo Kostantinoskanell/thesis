@@ -1,0 +1,7 @@
+step 0/1000  falls so far 0  (0s)
+step 200/1000  falls so far 79  (6s)
+step 400/1000  falls so far 199  (12s)
+step 600/1000  falls so far 329  (18s)
+step 800/1000  falls so far 452  (24s)
+saved data/l9_data/dagger_pilot_cpg_r2.npz: 1000 steps x 256 envs, falls 570, 32s
+data/l9_data/dagger_pilot_cpg_r2.npz -> data/l9_data/cpglab_dagger_pilot_cpg_r2.npz: replay (student CPG phase); |r| rms 0.261

@@ -1,0 +1,35 @@
+samples 768905 (train 692663, val 76242; 2115/235 episodes) in_dim 169 T 5 carry False K 16 burnin 0 batch 32 lr 0.0002 epochs 4 labels soft faults True motion False fused True carry_adapt True grad_cut False detach_reset True out_floor 0.0 init assets/m12p/motion_r1_seed2.pt encoding direct readout membrane tet 0.0 events sdtrace:theta=0.01,nmax=3,leak=1.0,lam=0.9
+  20 steps in 0.6s (1415 steps/epoch)
+  ep 0 step 200/1415: loss(last 200) 0.2002
+  ep 0 step 400/1415: loss(last 200) 0.1990
+  ep 0 step 600/1415: loss(last 200) 0.2029
+  ep 0 step 800/1415: loss(last 200) 0.2007
+  ep 0 step 1000/1415: loss(last 200) 0.1986
+  ep 0 step 1200/1415: loss(last 200) 0.1976
+  ep 0 step 1400/1415: loss(last 200) 0.2003
+epoch   0: loss 0.1999  val_reset 0.747  val_carry 0.589  [3s]
+  ep 1 step 200/1415: loss(last 200) 0.1952
+  ep 1 step 400/1415: loss(last 200) 0.2009
+  ep 1 step 600/1415: loss(last 200) 0.1950
+  ep 1 step 800/1415: loss(last 200) 0.1969
+  ep 1 step 1000/1415: loss(last 200) 0.1936
+  ep 1 step 1200/1415: loss(last 200) 0.1932
+  ep 1 step 1400/1415: loss(last 200) 0.1995
+epoch   1: loss 0.1964  val_reset 0.747  val_carry 0.614  [6s]
+  ep 2 step 200/1415: loss(last 200) 0.1933
+  ep 2 step 400/1415: loss(last 200) 0.1910
+  ep 2 step 600/1415: loss(last 200) 0.1975
+  ep 2 step 800/1415: loss(last 200) 0.1926
+  ep 2 step 1000/1415: loss(last 200) 0.1908
+  ep 2 step 1200/1415: loss(last 200) 0.1904
+  ep 2 step 1400/1415: loss(last 200) 0.1905
+epoch   2: loss 0.1924  val_reset 0.747  val_carry 0.568  [9s]
+  ep 3 step 200/1415: loss(last 200) 0.1875
+  ep 3 step 400/1415: loss(last 200) 0.1905
+  ep 3 step 600/1415: loss(last 200) 0.1907
+  ep 3 step 800/1415: loss(last 200) 0.1876
+  ep 3 step 1000/1415: loss(last 200) 0.1935
+  ep 3 step 1200/1415: loss(last 200) 0.1902
+  ep 3 step 1400/1415: loss(last 200) 0.1868
+epoch   3: loss 0.1896  val_reset 0.746  val_carry 0.566  [12s]
+{"out": "assets/m12p/motion_r2_seed2.pt", "selected_epoch": 1, "val_acc": 0.7474751449332389, "val_reset": 0.7474751449332389, "val_carry": 0.6142283780593374}

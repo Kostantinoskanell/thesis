@@ -1,0 +1,24 @@
+{
+ "n_csv": 21855,
+ "n_jsonl": 17,
+ "n_npz_with_seeds": 97,
+ "hits": [],
+ "n_hits": 0,
+ "literal_hits": [
+  "archive/HR_headroom/trainability/trainability_p1.json"
+ ],
+ "ranges": {
+  "collection_env": [
+   7700000,
+   7799999
+  ],
+  "screen_unit": [
+   56000,
+   56019
+  ],
+  "screen_env": [
+   5600000,
+   5601999
+  ]
+ }
+}

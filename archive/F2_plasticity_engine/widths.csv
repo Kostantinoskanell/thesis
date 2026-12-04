@@ -1,0 +1,27 @@
+signal,signed,peak_abs,bits_needed,width_assumed,ok
+Lout,True,40531,17,32,True
+L1,True,11984,15,32,True
+L1 acc (W2.Lout),True,4768216,24,40,True
+v = M - THR (REC_V),True,1116684,22,33,True
+q,True,402113,20,32,True
+L0 acc (W1T.q),True,92230486,28,48,True
+L0,True,1407,12,32,True
+e,True,267795,20,32,True
+P,True,484,10,32,True
+h,True,269053,20,32,True
+zbar,True,124682,18,32,True
+ebar acc,True,370925,20,32,True
+post0,True,349382176,30,32,True
+dW0_sh,True,1359443,22,32,True
+dW2_sh,True,40924,17,32,True
+ebar,True,74184,18,32,True
+ThreshAdapt D (Fd 24),True,4194304,24,24,True
+ThreshAdapt rbar (Fr 16),False,191959,18,20,True
+DTH (membrane LSB),True,30332,16,32,True
+TH0,False,121329,17,32,True
+KA,False,181994,18,32,True
+INV,False,65536,17,17,True
+K0m,False,193811,18,18,True
+S1m,False,141597,18,18,True
+psi LUT,False,59576,16,17,True
+VQ,False,110337,17,32,True

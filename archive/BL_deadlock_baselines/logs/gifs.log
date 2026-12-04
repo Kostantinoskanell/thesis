@@ -1,0 +1,31 @@
+Frozen SNNv2 {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 1501} match
+Frozen SNNv2+escape {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 660} match
+Frozen SNNv2+noise {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 421} match
+ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 967} match
+e1_U116_net0_seed31004_ep0.gif 239 KB, 302 frames
+Frozen SNNv2 {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 1501} match
+Frozen SNNv2+escape {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 1501} match
+Frozen SNNv2+noise {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 911} match
+ThreshAdapt SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 1166} match
+e1_U11_net0_seed31006_ep0.gif 356 KB, 302 frames
+Frozen SNN {'reached': 0, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 1501} match
+Frozen SNN+escape {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 275} match
+Frozen SNN+noise {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 1337} match
+e-prop SNN {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 567} match
+drop_net2_seed7013_ep0.gif 380 KB, 302 frames
+Frozen SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 868} match
+Frozen SNNv2+escape {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 868} match
+Frozen SNNv2+noise {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 612} match
+ThreshAdapt SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 323} match
+cmd_latency_net0_seed8005_ep0.gif 310 KB, 175 frames
+Frozen SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 581} match
+Frozen SNNv2+escape {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 581} match
+Frozen SNNv2+noise {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 240} match
+ThreshAdapt SNNv2 {'reached': 0, 'collision': 1, 'collision_kind': 'static', 'fell': 0, 'steps': 297} match
+steer_bias_net1_seed8000_ep3.gif 212 KB, 118 frames
+Frozen SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 346} match
+Frozen SNNv2+escape {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 346} match
+Frozen SNNv2+noise {'reached': 0, 'collision': 1, 'collision_kind': 'dynamic', 'fell': 0, 'steps': 250} match
+ThreshAdapt SNNv2 {'reached': 1, 'collision': 0, 'collision_kind': '', 'fell': 0, 'steps': 355} match
+none_net0_seed8000_ep1.gif 156 KB, 72 frames
+ALLDONE

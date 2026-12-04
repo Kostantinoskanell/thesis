@@ -1,0 +1,101 @@
+[1/100] seed 9711000 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 70 reached False coll dynamic fell False  2s
+[2/100] seed 9711001 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 255 reached False coll static fell False  5s
+[3/100] seed 9711002 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 230 reached True coll  fell False  7s
+[4/100] seed 9711003 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 137 reached False coll static fell False  9s
+[5/100] seed 9711004 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 285 reached False coll static fell False  12s
+[6/100] seed 9711005 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 245 reached True coll  fell False  14s
+[7/100] seed 9711006 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 447 reached False coll static fell False  19s
+[8/100] seed 9711007 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 193 reached False coll dynamic fell False  21s
+[9/100] seed 9711008 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 644 reached True coll  fell False  30s
+[10/100] seed 9711009 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 323 reached True coll  fell False  35s
+[11/100] seed 9711010 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 164 reached False coll dynamic fell False  38s
+[12/100] seed 9711011 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 233 reached True coll  fell False  40s
+[13/100] seed 9711012 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 265 reached True coll  fell False  43s
+[14/100] seed 9711013 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 516 reached False coll dynamic fell False  48s
+[15/100] seed 9711014 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 447 reached False coll static fell False  55s
+[16/100] seed 9711015 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 214 reached False coll static fell False  58s
+[17/100] seed 9711016 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 99 reached False coll dynamic fell False  59s
+[18/100] seed 9711017 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 235 reached True coll  fell False  62s
+[19/100] seed 9711018 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 187 reached False coll dynamic fell False  64s
+[20/100] seed 9711019 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 241 reached False coll static fell False  66s
+[21/100] seed 9711020 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 238 reached False coll static fell False  70s
+[22/100] seed 9711021 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 227 reached False coll dynamic fell False  74s
+[23/100] seed 9711022 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 313 reached True coll  fell False  79s
+[24/100] seed 9711023 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 273 reached False coll dynamic fell False  82s
+[25/100] seed 9711024 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 209 reached True coll  fell False  84s
+[26/100] seed 9711025 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 244 reached False coll static fell False  87s
+[27/100] seed 9711026 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 187 reached False coll static fell False  89s
+[28/100] seed 9711027 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 253 reached False coll static fell False  91s
+[29/100] seed 9711028 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 248 reached True coll  fell False  94s
+[30/100] seed 9711029 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 323 reached False coll static fell False  99s
+[31/100] seed 9711030 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 114 reached False coll static fell False  101s
+[32/100] seed 9711031 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 248 reached False coll static fell False  105s
+[33/100] seed 9711032 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 300 reached False coll static fell False  110s
+[34/100] seed 9711033 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 217 reached True coll  fell False  113s
+[35/100] seed 9711034 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 318 reached True coll  fell False  117s
+[36/100] seed 9711035 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 338 reached True coll  fell False  122s
+[37/100] seed 9711036 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 402 reached True coll  fell False  126s
+[38/100] seed 9711037 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 113 reached False coll static fell False  128s
+[39/100] seed 9711038 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 247 reached False coll static fell False  133s
+[40/100] seed 9711039 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 233 reached True coll  fell False  135s
+[41/100] seed 9711040 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 156 reached False coll dynamic fell False  138s
+[42/100] seed 9711041 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 190 reached False coll dynamic fell False  141s
+[43/100] seed 9711042 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 217 reached True coll  fell False  144s
+[44/100] seed 9711043 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 255 reached False coll static fell False  146s
+[45/100] seed 9711044 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 346 reached True coll  fell False  150s
+[46/100] seed 9711045 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 217 reached True coll  fell False  153s
+[47/100] seed 9711046 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 132 reached False coll dynamic fell False  155s
+[48/100] seed 9711047 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 161 reached False coll static fell False  158s
+[49/100] seed 9711048 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 296 reached True coll  fell False  163s
+[50/100] seed 9711049 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 285 reached True coll  fell False  167s
+[51/100] seed 9711050 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 415 reached True coll  fell False  171s
+[52/100] seed 9711051 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 182 reached True coll  fell False  173s
+[53/100] seed 9711052 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 340 reached True coll  fell False  177s
+[54/100] seed 9711053 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 263 reached False coll static fell False  180s
+[55/100] seed 9711054 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 308 reached True coll  fell False  184s
+[56/100] seed 9711055 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 268 reached True coll  fell False  188s
+[57/100] seed 9711056 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 289 reached False coll static fell False  193s
+[58/100] seed 9711057 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 258 reached True coll  fell False  198s
+[59/100] seed 9711058 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 90 reached False coll static fell False  199s
+[60/100] seed 9711059 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 76 reached False coll dynamic fell False  200s
+[61/100] seed 9711060 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 120 reached False coll dynamic fell False  202s
+[62/100] seed 9711061 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 270 reached True coll  fell False  205s
+[63/100] seed 9711062 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 267 reached True coll  fell False  210s
+[64/100] seed 9711063 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 244 reached True coll  fell False  214s
+[65/100] seed 9711064 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 307 reached True coll  fell False  219s
+[66/100] seed 9711065 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 304 reached False coll static fell False  225s
+[67/100] seed 9711066 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 402 reached False coll dynamic fell False  232s
+[68/100] seed 9711067 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 155 reached False coll dynamic fell False  235s
+[69/100] seed 9711068 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 419 reached True coll  fell False  240s
+[70/100] seed 9711069 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 89 reached False coll static fell False  241s
+[71/100] seed 9711070 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 361 reached False coll static fell False  246s
+[72/100] seed 9711071 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 367 reached False coll static fell False  251s
+[73/100] seed 9711072 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 408 reached True coll  fell False  256s
+[74/100] seed 9711073 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 432 reached False coll static fell False  262s
+[75/100] seed 9711074 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 317 reached True coll  fell False  267s
+[76/100] seed 9711075 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 290 reached False coll static fell False  271s
+[77/100] seed 9711076 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 287 reached True coll  fell False  275s
+[78/100] seed 9711077 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 300 reached True coll  fell False  279s
+[79/100] seed 9711078 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 330 reached True coll  fell False  282s
+[80/100] seed 9711079 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 232 reached False coll static fell False  284s
+[81/100] seed 9711080 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 195 reached False coll static fell False  286s
+[82/100] seed 9711081 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 230 reached True coll  fell False  290s
+[83/100] seed 9711082 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 292 reached False coll dynamic fell False  293s
+[84/100] seed 9711083 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 223 reached False coll static fell False  295s
+[85/100] seed 9711084 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 37 reached False coll dynamic fell False  296s
+[86/100] seed 9711085 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 174 reached False coll dynamic fell False  298s
+[87/100] seed 9711086 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 48 reached False coll dynamic fell False  298s
+[88/100] seed 9711087 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 231 reached True coll  fell False  301s
+[89/100] seed 9711088 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 276 reached True coll  fell False  306s
+[90/100] seed 9711089 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 173 reached False coll dynamic fell False  309s
+[91/100] seed 9711090 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 139 reached False coll dynamic fell False  311s
+[92/100] seed 9711091 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 254 reached True coll  fell False  314s
+[93/100] seed 9711092 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 193 reached False coll dynamic fell False  318s
+[94/100] seed 9711093 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 216 reached False coll dynamic fell False  323s
+[95/100] seed 9711094 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 164 reached False coll static fell False  326s
+[96/100] seed 9711095 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 303 reached True coll  fell False  331s
+[97/100] seed 9711096 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 179 reached False coll static fell False  333s
+[98/100] seed 9711097 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 214 reached False coll static fell False  335s
+[99/100] seed 9711098 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 487 reached False coll static fell False  343s
+[100/100] seed 9711099 lidar_yaw +30.00 onset 3.0 layout -1 fault -1 steps 282 reached False coll dynamic fell False  349s
+{"rid": 711, "mode": "fixed:lidar_yaw", "beta": 0.0, "student": "snn:assets/snn_v2/snn_v2_seed1.pt", "episodes": 100, "steps": 25430, "reached": 0.41, "by_kind": {"lidar_yaw": [100, 0.41]}, "seeds": [9711000, 9711099], "minutes": 5.8214550614356995, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round711.npz", "bytes": 3695883}

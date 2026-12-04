@@ -1,0 +1,8 @@
+{"out": "assets/snn_v2_dr/base_seed2.pt", "selected_epoch": 4, "val_acc": 0.7487969201154957, "val_reset": 0.7487969201154957, "val_carry": 0.6344212092046548}
+{"rid": 421, "mode": "dr", "beta": 0.0, "student": "snn:assets/snn_v2_dr/base_seed2.pt", "episodes": 100, "steps": 33357, "reached": 0.59, "by_kind": {"cmd_latency": [29, 0.5172413793103449], "lidar_yaw": [22, 0.5], "steer_bias": [15, 0.5333333333333333], "fault": [17, 0.8235294117647058], "trap": [5, 0.4], "clean": [12, 0.75]}, "seeds": [9421000, 9421099], "minutes": 8.183337088425954, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round421.npz", "bytes": 4838125}
+{"out": "assets/snn_v2_dr/dagger1_seed2.pt", "selected_epoch": 3, "val_acc": 0.736259554614341, "val_reset": 0.736259554614341, "val_carry": 0.6135634161675656}
+{"rid": 422, "mode": "dr", "beta": 0.0, "student": "snn:assets/snn_v2_dr/dagger1_seed2.pt", "episodes": 100, "steps": 33570, "reached": 0.69, "by_kind": {"cmd_latency": [22, 0.8181818181818182], "fault": [17, 0.7647058823529411], "lidar_yaw": [18, 0.6666666666666666], "steer_bias": [21, 0.5714285714285714], "trap": [5, 0.2], "clean": [17, 0.7647058823529411]}, "seeds": [9422000, 9422099], "minutes": 8.747644468148549, "out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/p4/round422.npz", "bytes": 4878558}
+{"out": "assets/snn_v2_dr/dagger2_seed2.pt", "selected_epoch": 0, "val_acc": 0.7152292272474169, "val_reset": 0.7152292272474169, "val_carry": 0.6270803687434263}
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+720ff9096ff4f5932920b5881b440cdf2d396baa0403847ea4bba79c784650ed  assets/snn_v2_dr/snn_v2_dr_seed2.pt
+chain dr seed 2 done

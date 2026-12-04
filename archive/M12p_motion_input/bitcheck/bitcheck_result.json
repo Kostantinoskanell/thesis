@@ -1,0 +1,2218 @@
+{
+ "all_ok": true,
+ "n_rows": 360,
+ "n_identical": 360,
+ "time": "2026-12-04T07:34:07+0200",
+ "checks": [
+  {
+   "check": "Frozen SNNv2 vs E4 archived Frozen",
+   "arm": "Frozen SNNv2",
+   "net": 0,
+   "seed": 53000,
+   "cond": "fast_movers",
+   "n": 30,
+   "identical": 30,
+   "keys": [
+    "net",
+    "seed",
+    "ep",
+    "reached",
+    "collision",
+    "collision_kind",
+    "fell",
+    "steps",
+    "shift",
+    "severity",
+    "onset_s",
+    "shift_params",
+    "layout",
+    "env_seed",
+    "n_override",
+    "n_escape",
+    "max_still_s",
+    "t_still5",
+    "final_dist",
+    "t_end",
+    "t_exposed",
+    "n_movers_end",
+    "min_mover_dist",
+    "pursuer_min_dist",
+    "coll_obj",
+    "coll_src",
+    "coll_t",
+    "coll_bearing_deg",
+    "coll_robot_v",
+    "coll_mover_closing",
+    "coll_robot_toward"
+   ],
+   "rows": [],
+   "wall_s": 9.4
+  },
+  {
+   "arm": "Frozen SNNv2",
+   "net": 0,
+   "seed": 8000,
+   "shift": "none",
+   "severity": 0.0,
+   "onset_s": 3.0,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/P4_dr_ceiling/ref_pc2/none/episodes_none.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 442,
+      "env_seed": 800000
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "442",
+      "env_seed": "800000"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 346,
+      "env_seed": 800001
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "346",
+      "env_seed": "800001"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 556,
+      "env_seed": 800002
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "556",
+      "env_seed": "800002"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 134,
+      "env_seed": 800003
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "134",
+      "env_seed": "800003"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 239,
+      "env_seed": 800004
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "239",
+      "env_seed": "800004"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 452,
+      "env_seed": 800005
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "452",
+      "env_seed": "800005"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 279,
+      "env_seed": 800006
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "279",
+      "env_seed": "800006"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 260,
+      "env_seed": 800007
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "260",
+      "env_seed": "800007"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 405,
+      "env_seed": 800008
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "405",
+      "env_seed": "800008"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 379,
+      "env_seed": 800009
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "379",
+      "env_seed": "800009"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 275,
+      "env_seed": 800010
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "275",
+      "env_seed": "800010"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 341,
+      "env_seed": 800011
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "341",
+      "env_seed": "800011"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 216,
+      "env_seed": 800012
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "216",
+      "env_seed": "800012"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 301,
+      "env_seed": 800013
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "301",
+      "env_seed": "800013"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 221,
+      "env_seed": 800014
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "221",
+      "env_seed": "800014"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 260,
+      "env_seed": 800015
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "260",
+      "env_seed": "800015"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 322,
+      "env_seed": 800016
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "322",
+      "env_seed": "800016"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 244,
+      "env_seed": 800017
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "244",
+      "env_seed": "800017"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 293,
+      "env_seed": 800018
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "293",
+      "env_seed": "800018"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 401,
+      "env_seed": 800019
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "401",
+      "env_seed": "800019"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 493,
+      "env_seed": 800020
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "493",
+      "env_seed": "800020"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 290,
+      "env_seed": 800021
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "290",
+      "env_seed": "800021"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 256,
+      "env_seed": 800022
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "256",
+      "env_seed": "800022"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 235,
+      "env_seed": 800023
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "235",
+      "env_seed": "800023"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 332,
+      "env_seed": 800024
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "332",
+      "env_seed": "800024"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 117,
+      "env_seed": 800025
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "117",
+      "env_seed": "800025"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 362,
+      "env_seed": 800026
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "362",
+      "env_seed": "800026"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 250,
+      "env_seed": 800027
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "250",
+      "env_seed": "800027"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 431,
+      "env_seed": 800028
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "431",
+      "env_seed": "800028"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 309,
+      "env_seed": 800029
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "309",
+      "env_seed": "800029"
+     }
+    }
+   ],
+   "wall_s": 11.2,
+   "mean_steps": 314.7,
+   "check": "e4_runner bitcheck unit vs archived rows",
+   "cond": "none"
+  },
+  {
+   "check": "Frozen SNNv2 vs E4 archived Frozen",
+   "arm": "Frozen SNNv2",
+   "net": 1,
+   "seed": 53001,
+   "cond": "crowd",
+   "n": 30,
+   "identical": 30,
+   "keys": [
+    "net",
+    "seed",
+    "ep",
+    "reached",
+    "collision",
+    "collision_kind",
+    "fell",
+    "steps",
+    "shift",
+    "severity",
+    "onset_s",
+    "shift_params",
+    "layout",
+    "env_seed",
+    "n_override",
+    "n_escape",
+    "max_still_s",
+    "t_still5",
+    "final_dist",
+    "t_end",
+    "t_exposed",
+    "n_movers_end",
+    "min_mover_dist",
+    "pursuer_min_dist",
+    "coll_obj",
+    "coll_src",
+    "coll_t",
+    "coll_bearing_deg",
+    "coll_robot_v",
+    "coll_mover_closing",
+    "coll_robot_toward"
+   ],
+   "rows": [],
+   "wall_s": 9.9
+  },
+  {
+   "check": "Frozen SNNv2 vs E4 archived Frozen",
+   "arm": "Frozen SNNv2",
+   "net": 2,
+   "seed": 53002,
+   "cond": "pursuer",
+   "n": 30,
+   "identical": 30,
+   "keys": [
+    "net",
+    "seed",
+    "ep",
+    "reached",
+    "collision",
+    "collision_kind",
+    "fell",
+    "steps",
+    "shift",
+    "severity",
+    "onset_s",
+    "shift_params",
+    "layout",
+    "env_seed",
+    "n_override",
+    "n_escape",
+    "max_still_s",
+    "t_still5",
+    "final_dist",
+    "t_end",
+    "t_exposed",
+    "n_movers_end",
+    "min_mover_dist",
+    "pursuer_min_dist",
+    "coll_obj",
+    "coll_src",
+    "coll_t",
+    "coll_bearing_deg",
+    "coll_robot_v",
+    "coll_mover_closing",
+    "coll_robot_toward"
+   ],
+   "rows": [],
+   "wall_s": 8.9
+  },
+  {
+   "check": "Motion SNNv2@init vs E4 archived Frozen",
+   "arm": "Motion SNNv2@init",
+   "net": 0,
+   "seed": 53000,
+   "cond": "fast_movers",
+   "n": 30,
+   "identical": 30,
+   "keys": [
+    "net",
+    "seed",
+    "ep",
+    "reached",
+    "collision",
+    "collision_kind",
+    "fell",
+    "steps",
+    "shift",
+    "severity",
+    "onset_s",
+    "shift_params",
+    "layout",
+    "env_seed",
+    "n_override",
+    "n_escape",
+    "max_still_s",
+    "t_still5",
+    "final_dist",
+    "t_end",
+    "t_exposed",
+    "n_movers_end",
+    "min_mover_dist",
+    "pursuer_min_dist",
+    "coll_obj",
+    "coll_src",
+    "coll_t",
+    "coll_bearing_deg",
+    "coll_robot_v",
+    "coll_mover_closing",
+    "coll_robot_toward"
+   ],
+   "rows": [],
+   "wall_s": 9.3
+  },
+  {
+   "check": "Motion SNNv2@init vs E4 archived Frozen",
+   "arm": "Motion SNNv2@init",
+   "net": 1,
+   "seed": 53001,
+   "cond": "none",
+   "n": 30,
+   "identical": 30,
+   "keys": [
+    "net",
+    "seed",
+    "ep",
+    "reached",
+    "collision",
+    "collision_kind",
+    "fell",
+    "steps",
+    "shift",
+    "severity",
+    "onset_s",
+    "shift_params",
+    "layout",
+    "env_seed",
+    "n_override",
+    "n_escape",
+    "max_still_s",
+    "t_still5",
+    "final_dist",
+    "t_end",
+    "t_exposed",
+    "n_movers_end",
+    "min_mover_dist",
+    "pursuer_min_dist",
+    "coll_obj",
+    "coll_src",
+    "coll_t",
+    "coll_bearing_deg",
+    "coll_robot_v",
+    "coll_mover_closing",
+    "coll_robot_toward"
+   ],
+   "rows": [],
+   "wall_s": 10.8
+  },
+  {
+   "arm": "Frozen SNN",
+   "net": 0,
+   "seed": 7000,
+   "shift": "sensor",
+   "severity": 0.2,
+   "onset_s": 0.5,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 701,
+      "env_seed": 700000
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "701"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 73,
+      "env_seed": 700001
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "73"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 283,
+      "env_seed": 700002
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "283"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 829,
+      "env_seed": 700003
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "829"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 689,
+      "env_seed": 700004
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "689"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 144,
+      "env_seed": 700005
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "144"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 316,
+      "env_seed": 700006
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "316"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700007
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 205,
+      "env_seed": 700008
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "205"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700009
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 262,
+      "env_seed": 700010
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "262"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 101,
+      "env_seed": 700011
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "101"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 407,
+      "env_seed": 700012
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "407"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 88,
+      "env_seed": 700013
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "88"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 38,
+      "env_seed": 700014
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "38"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 731,
+      "env_seed": 700015
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "731"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 284,
+      "env_seed": 700016
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "284"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700017
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700018
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 114,
+      "env_seed": 700019
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "114"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 1187,
+      "env_seed": 700020
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "1187"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 279,
+      "env_seed": 700021
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "279"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700022
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700023
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 1335,
+      "env_seed": 700024
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "1335"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 422,
+      "env_seed": 700025
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "422"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 231,
+      "env_seed": 700026
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "231"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1108,
+      "env_seed": 700027
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1108"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 656,
+      "env_seed": 700028
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "656"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700029
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    }
+   ],
+   "wall_s": 49.1,
+   "mean_steps": 699.6666666666666,
+   "check": "e4_runner bitcheck unit vs archived rows",
+   "cond": "sensor"
+  },
+  {
+   "check": "MPC-exact vs AV archived",
+   "arm": "MPC-exact",
+   "net": -1,
+   "seed": 53001,
+   "cond": "fast_movers",
+   "n": 30,
+   "identical": 30,
+   "keys": [
+    "net",
+    "seed",
+    "ep",
+    "reached",
+    "collision",
+    "collision_kind",
+    "fell",
+    "steps",
+    "shift",
+    "severity",
+    "onset_s",
+    "shift_params",
+    "layout",
+    "env_seed",
+    "n_override",
+    "n_escape",
+    "max_still_s",
+    "t_still5",
+    "final_dist",
+    "t_end",
+    "t_exposed",
+    "n_movers_end",
+    "min_mover_dist",
+    "pursuer_min_dist",
+    "coll_obj",
+    "coll_src",
+    "coll_t",
+    "coll_bearing_deg",
+    "coll_robot_v",
+    "coll_mover_closing",
+    "coll_robot_toward",
+    "n_reflex_trig",
+    "n_brake",
+    "n_left",
+    "n_right",
+    "n_fwd"
+   ],
+   "rows": [],
+   "wall_s": 60.4
+  },
+  {
+   "check": "MPC-exact vs AV archived",
+   "arm": "MPC-exact",
+   "net": -1,
+   "seed": 53000,
+   "cond": "none",
+   "n": 30,
+   "identical": 30,
+   "keys": [
+    "net",
+    "seed",
+    "ep",
+    "reached",
+    "collision",
+    "collision_kind",
+    "fell",
+    "steps",
+    "shift",
+    "severity",
+    "onset_s",
+    "shift_params",
+    "layout",
+    "env_seed",
+    "n_override",
+    "n_escape",
+    "max_still_s",
+    "t_still5",
+    "final_dist",
+    "t_end",
+    "t_exposed",
+    "n_movers_end",
+    "min_mover_dist",
+    "pursuer_min_dist",
+    "coll_obj",
+    "coll_src",
+    "coll_t",
+    "coll_bearing_deg",
+    "coll_robot_v",
+    "coll_mover_closing",
+    "coll_robot_toward",
+    "n_reflex_trig",
+    "n_brake",
+    "n_left",
+    "n_right",
+    "n_fwd"
+   ],
+   "rows": [],
+   "wall_s": 64.3
+  },
+  {
+   "arm": "e-prop SNN",
+   "net": 0,
+   "seed": 7000,
+   "shift": "sensor",
+   "severity": 0.2,
+   "onset_s": 0.5,
+   "n": 30,
+   "n_ref": 30,
+   "identical": 30,
+   "ref": "archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv",
+   "rows": [
+    {
+     "ep": 0,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700000
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 1,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 80,
+      "env_seed": 700001
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "80"
+     }
+    },
+    {
+     "ep": 2,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 1248,
+      "env_seed": 700002
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "1248"
+     }
+    },
+    {
+     "ep": 3,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 503,
+      "env_seed": 700003
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "503"
+     }
+    },
+    {
+     "ep": 4,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 266,
+      "env_seed": 700004
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "266"
+     }
+    },
+    {
+     "ep": 5,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 846,
+      "env_seed": 700005
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "846"
+     }
+    },
+    {
+     "ep": 6,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 822,
+      "env_seed": 700006
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "822"
+     }
+    },
+    {
+     "ep": 7,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 726,
+      "env_seed": 700007
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "726"
+     }
+    },
+    {
+     "ep": 8,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 174,
+      "env_seed": 700008
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "174"
+     }
+    },
+    {
+     "ep": 9,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 1116,
+      "env_seed": 700009
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "1116"
+     }
+    },
+    {
+     "ep": 10,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 1,
+      "steps": 440,
+      "env_seed": 700010
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "1",
+      "steps": "440"
+     }
+    },
+    {
+     "ep": 11,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 824,
+      "env_seed": 700011
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "824"
+     }
+    },
+    {
+     "ep": 12,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 320,
+      "env_seed": 700012
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "320"
+     }
+    },
+    {
+     "ep": 13,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 100,
+      "env_seed": 700013
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "100"
+     }
+    },
+    {
+     "ep": 14,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 37,
+      "env_seed": 700014
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "37"
+     }
+    },
+    {
+     "ep": 15,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 376,
+      "env_seed": 700015
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "376"
+     }
+    },
+    {
+     "ep": 16,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 143,
+      "env_seed": 700016
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "143"
+     }
+    },
+    {
+     "ep": 17,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501,
+      "env_seed": 700017
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+     }
+    },
+    {
+     "ep": 18,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 687,
+      "env_seed": 700018
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "687"
+     }
+    },
+    {
+     "ep": 19,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 116,
+      "env_seed": 700019
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "116"
+     }
+    },
+    {
+     "ep": 20,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 182,
+      "env_seed": 700020
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "182"
+     }
+    },
+    {
+     "ep": 21,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 282,
+      "env_seed": 700021
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "282"
+     }
+    },
+    {
+     "ep": 22,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 1217,
+      "env_seed": 700022
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "1217"
+     }
+    },
+    {
+     "ep": 23,
+     "identical": true,
+     "mine": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 654,
+      "env_seed": 700023
+     },
+     "ref": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "654"
+     }
+    },
+    {
+     "ep": 24,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 664,
+      "env_seed": 700024
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "664"
+     }
+    },
+    {
+     "ep": 25,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 277,
+      "env_seed": 700025
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "277"
+     }
+    },
+    {
+     "ep": 26,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 285,
+      "env_seed": 700026
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "285"
+     }
+    },
+    {
+     "ep": 27,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 302,
+      "env_seed": 700027
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "302"
+     }
+    },
+    {
+     "ep": 28,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 141,
+      "env_seed": 700028
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "141"
+     }
+    },
+    {
+     "ep": 29,
+     "identical": true,
+     "mine": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 381,
+      "env_seed": 700029
+     },
+     "ref": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "381"
+     }
+    }
+   ],
+   "wall_s": 100.7,
+   "mean_steps": 540.3666666666667,
+   "check": "e4_runner bitcheck unit vs archived rows",
+   "cond": "sensor"
+  },
+  {
+   "check": "MPC-exact vs AV archived",
+   "arm": "MPC-exact",
+   "net": -1,
+   "seed": 53002,
+   "cond": "crowd",
+   "n": 30,
+   "identical": 30,
+   "keys": [
+    "net",
+    "seed",
+    "ep",
+    "reached",
+    "collision",
+    "collision_kind",
+    "fell",
+    "steps",
+    "shift",
+    "severity",
+    "onset_s",
+    "shift_params",
+    "layout",
+    "env_seed",
+    "n_override",
+    "n_escape",
+    "max_still_s",
+    "t_still5",
+    "final_dist",
+    "t_end",
+    "t_exposed",
+    "n_movers_end",
+    "min_mover_dist",
+    "pursuer_min_dist",
+    "coll_obj",
+    "coll_src",
+    "coll_t",
+    "coll_bearing_deg",
+    "coll_robot_v",
+    "coll_mover_closing",
+    "coll_robot_toward",
+    "n_reflex_trig",
+    "n_brake",
+    "n_left",
+    "n_right",
+    "n_fwd"
+   ],
+   "rows": [],
+   "wall_s": 83.0
+  },
+  {
+   "check": "MPC-T1 vs AV archived",
+   "arm": "MPC-T1",
+   "net": -1,
+   "seed": 53003,
+   "cond": "pursuer",
+   "n": 30,
+   "identical": 30,
+   "keys": [
+    "net",
+    "seed",
+    "ep",
+    "reached",
+    "collision",
+    "collision_kind",
+    "fell",
+    "steps",
+    "shift",
+    "severity",
+    "onset_s",
+    "shift_params",
+    "layout",
+    "env_seed",
+    "n_override",
+    "n_escape",
+    "max_still_s",
+    "t_still5",
+    "final_dist",
+    "t_end",
+    "t_exposed",
+    "n_movers_end",
+    "min_mover_dist",
+    "pursuer_min_dist",
+    "coll_obj",
+    "coll_src",
+    "coll_t",
+    "coll_bearing_deg",
+    "coll_robot_v",
+    "coll_mover_closing",
+    "coll_robot_toward",
+    "n_reflex_trig",
+    "n_brake",
+    "n_left",
+    "n_right",
+    "n_fwd"
+   ],
+   "rows": [],
+   "wall_s": 61.0
+  }
+ ]
+}

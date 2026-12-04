@@ -1,0 +1,122 @@
+episodes_sensor_0.2_quant.csv: 0 done, 120 to run, MuJoCo 3.17.0
+  [1/120] Frozen SNNv2 net0 seed7000: 0.70  elapsed 0.3 min, eta 38.9 min
+  [2/120] FxP int8 SNNv2 net0 seed7000: 0.63  elapsed 0.5 min, eta 28.3 min
+  [3/120] FxP int6 SNNv2 net0 seed7000: 0.63  elapsed 0.7 min, eta 26.1 min
+  [4/120] FxP int4 SNNv2 net0 seed7000: 0.43  elapsed 1.0 min, eta 30.3 min
+  [5/120] Frozen SNNv2 net1 seed7000: 0.57  elapsed 1.2 min, eta 28.7 min
+  [6/120] FxP int8 SNNv2 net1 seed7000: 0.60  elapsed 1.5 min, eta 28.1 min
+  [7/120] FxP int6 SNNv2 net1 seed7000: 0.70  elapsed 1.7 min, eta 26.9 min
+  [8/120] FxP int4 SNNv2 net1 seed7000: 0.67  elapsed 1.8 min, eta 25.4 min
+  [9/120] Frozen SNNv2 net2 seed7000: 0.80  elapsed 2.0 min, eta 25.0 min
+  [10/120] FxP int8 SNNv2 net2 seed7000: 0.70  elapsed 2.2 min, eta 24.2 min
+  [11/120] FxP int6 SNNv2 net2 seed7000: 0.73  elapsed 2.4 min, eta 24.1 min
+  [12/120] FxP int4 SNNv2 net2 seed7000: 0.60  elapsed 2.6 min, eta 23.5 min
+  [13/120] Frozen SNNv2 net0 seed7001: 0.87  elapsed 2.9 min, eta 23.5 min
+  [14/120] FxP int8 SNNv2 net0 seed7001: 0.83  elapsed 3.0 min, eta 22.8 min
+  [15/120] FxP int6 SNNv2 net0 seed7001: 0.90  elapsed 3.2 min, eta 22.2 min
+  [16/120] FxP int4 SNNv2 net0 seed7001: 0.63  elapsed 3.6 min, eta 23.4 min
+  [17/120] Frozen SNNv2 net1 seed7001: 0.83  elapsed 4.1 min, eta 24.9 min
+  [18/120] FxP int8 SNNv2 net1 seed7001: 0.80  elapsed 4.4 min, eta 25.2 min
+  [19/120] FxP int6 SNNv2 net1 seed7001: 0.87  elapsed 4.8 min, eta 25.4 min
+  [20/120] FxP int4 SNNv2 net1 seed7001: 0.77  elapsed 5.1 min, eta 25.6 min
+  [21/120] Frozen SNNv2 net2 seed7001: 0.77  elapsed 5.5 min, eta 26.1 min
+  [22/120] FxP int8 SNNv2 net2 seed7001: 0.77  elapsed 5.8 min, eta 25.9 min
+  [23/120] FxP int6 SNNv2 net2 seed7001: 0.77  elapsed 6.1 min, eta 25.6 min
+  [24/120] FxP int4 SNNv2 net2 seed7001: 0.77  elapsed 6.2 min, eta 24.9 min
+  [25/120] Frozen SNNv2 net0 seed7002: 0.83  elapsed 6.7 min, eta 25.4 min
+  [26/120] FxP int8 SNNv2 net0 seed7002: 0.80  elapsed 7.1 min, eta 25.5 min
+  [27/120] FxP int6 SNNv2 net0 seed7002: 0.83  elapsed 7.3 min, eta 25.1 min
+  [28/120] FxP int4 SNNv2 net0 seed7002: 0.53  elapsed 7.7 min, eta 25.2 min
+  [29/120] Frozen SNNv2 net1 seed7002: 0.87  elapsed 8.0 min, eta 25.0 min
+  [30/120] FxP int8 SNNv2 net1 seed7002: 0.77  elapsed 8.2 min, eta 24.6 min
+  [31/120] FxP int6 SNNv2 net1 seed7002: 0.83  elapsed 8.5 min, eta 24.4 min
+  [32/120] FxP int4 SNNv2 net1 seed7002: 0.57  elapsed 8.7 min, eta 23.9 min
+  [33/120] Frozen SNNv2 net2 seed7002: 0.67  elapsed 9.1 min, eta 23.9 min
+  [34/120] FxP int8 SNNv2 net2 seed7002: 0.70  elapsed 9.3 min, eta 23.5 min
+  [35/120] FxP int6 SNNv2 net2 seed7002: 0.73  elapsed 9.6 min, eta 23.3 min
+  [36/120] FxP int4 SNNv2 net2 seed7002: 0.57  elapsed 9.7 min, eta 22.7 min
+  [37/120] Frozen SNNv2 net0 seed7003: 0.83  elapsed 10.1 min, eta 22.6 min
+  [38/120] FxP int8 SNNv2 net0 seed7003: 0.83  elapsed 10.4 min, eta 22.4 min
+  [39/120] FxP int6 SNNv2 net0 seed7003: 0.83  elapsed 10.8 min, eta 22.3 min
+  [40/120] FxP int4 SNNv2 net0 seed7003: 0.57  elapsed 11.1 min, eta 22.2 min
+  [41/120] Frozen SNNv2 net1 seed7003: 0.83  elapsed 11.5 min, eta 22.2 min
+  [42/120] FxP int8 SNNv2 net1 seed7003: 0.83  elapsed 11.9 min, eta 22.0 min
+  [43/120] FxP int6 SNNv2 net1 seed7003: 0.80  elapsed 12.0 min, eta 21.5 min
+  [44/120] FxP int4 SNNv2 net1 seed7003: 0.80  elapsed 12.4 min, eta 21.3 min
+  [45/120] Frozen SNNv2 net2 seed7003: 0.87  elapsed 12.8 min, eta 21.4 min
+  [46/120] FxP int8 SNNv2 net2 seed7003: 0.90  elapsed 13.0 min, eta 20.9 min
+  [47/120] FxP int6 SNNv2 net2 seed7003: 0.83  elapsed 13.2 min, eta 20.5 min
+  [48/120] FxP int4 SNNv2 net2 seed7003: 0.87  elapsed 13.6 min, eta 20.4 min
+  [49/120] Frozen SNNv2 net0 seed7004: 0.77  elapsed 14.0 min, eta 20.3 min
+  [50/120] FxP int8 SNNv2 net0 seed7004: 0.77  elapsed 14.3 min, eta 20.0 min
+  [51/120] FxP int6 SNNv2 net0 seed7004: 0.73  elapsed 14.6 min, eta 19.8 min
+  [52/120] FxP int4 SNNv2 net0 seed7004: 0.53  elapsed 15.0 min, eta 19.6 min
+  [53/120] Frozen SNNv2 net1 seed7004: 0.77  elapsed 15.6 min, eta 19.7 min
+  [54/120] FxP int8 SNNv2 net1 seed7004: 0.83  elapsed 16.0 min, eta 19.5 min
+  [55/120] FxP int6 SNNv2 net1 seed7004: 0.73  elapsed 16.3 min, eta 19.3 min
+  [56/120] FxP int4 SNNv2 net1 seed7004: 0.70  elapsed 16.7 min, eta 19.1 min
+  [57/120] Frozen SNNv2 net2 seed7004: 0.77  elapsed 17.3 min, eta 19.1 min
+  [58/120] FxP int8 SNNv2 net2 seed7004: 0.70  elapsed 17.6 min, eta 18.8 min
+  [59/120] FxP int6 SNNv2 net2 seed7004: 0.73  elapsed 17.8 min, eta 18.4 min
+  [60/120] FxP int4 SNNv2 net2 seed7004: 0.67  elapsed 18.1 min, eta 18.1 min
+  [61/120] Frozen SNNv2 net0 seed7005: 0.70  elapsed 18.5 min, eta 17.9 min
+  [62/120] FxP int8 SNNv2 net0 seed7005: 0.63  elapsed 18.7 min, eta 17.5 min
+  [63/120] FxP int6 SNNv2 net0 seed7005: 0.70  elapsed 19.0 min, eta 17.1 min
+  [64/120] FxP int4 SNNv2 net0 seed7005: 0.57  elapsed 19.4 min, eta 17.0 min
+  [65/120] Frozen SNNv2 net1 seed7005: 0.80  elapsed 19.9 min, eta 16.9 min
+  [66/120] FxP int8 SNNv2 net1 seed7005: 0.77  elapsed 20.1 min, eta 16.5 min
+  [67/120] FxP int6 SNNv2 net1 seed7005: 0.83  elapsed 20.4 min, eta 16.1 min
+  [68/120] FxP int4 SNNv2 net1 seed7005: 0.77  elapsed 20.6 min, eta 15.7 min
+  [69/120] Frozen SNNv2 net2 seed7005: 0.70  elapsed 21.0 min, eta 15.5 min
+  [70/120] FxP int8 SNNv2 net2 seed7005: 0.77  elapsed 21.3 min, eta 15.2 min
+  [71/120] FxP int6 SNNv2 net2 seed7005: 0.67  elapsed 21.6 min, eta 14.9 min
+  [72/120] FxP int4 SNNv2 net2 seed7005: 0.63  elapsed 21.9 min, eta 14.6 min
+  [73/120] Frozen SNNv2 net0 seed7006: 0.87  elapsed 22.4 min, eta 14.4 min
+  [74/120] FxP int8 SNNv2 net0 seed7006: 0.73  elapsed 22.7 min, eta 14.1 min
+  [75/120] FxP int6 SNNv2 net0 seed7006: 0.73  elapsed 22.9 min, eta 13.7 min
+  [76/120] FxP int4 SNNv2 net0 seed7006: 0.57  elapsed 23.3 min, eta 13.5 min
+  [77/120] Frozen SNNv2 net1 seed7006: 0.90  elapsed 23.9 min, eta 13.3 min
+  [78/120] FxP int8 SNNv2 net1 seed7006: 0.87  elapsed 24.2 min, eta 13.0 min
+  [79/120] FxP int6 SNNv2 net1 seed7006: 0.77  elapsed 24.5 min, eta 12.7 min
+  [80/120] FxP int4 SNNv2 net1 seed7006: 0.73  elapsed 24.9 min, eta 12.4 min
+  [81/120] Frozen SNNv2 net2 seed7006: 0.77  elapsed 25.3 min, eta 12.2 min
+  [82/120] FxP int8 SNNv2 net2 seed7006: 0.80  elapsed 25.6 min, eta 11.9 min
+  [83/120] FxP int6 SNNv2 net2 seed7006: 0.80  elapsed 25.8 min, eta 11.5 min
+  [84/120] FxP int4 SNNv2 net2 seed7006: 0.73  elapsed 26.0 min, eta 11.1 min
+  [85/120] Frozen SNNv2 net0 seed7007: 0.70  elapsed 26.3 min, eta 10.8 min
+  [86/120] FxP int8 SNNv2 net0 seed7007: 0.73  elapsed 26.6 min, eta 10.5 min
+  [87/120] FxP int6 SNNv2 net0 seed7007: 0.77  elapsed 26.8 min, eta 10.2 min
+  [88/120] FxP int4 SNNv2 net0 seed7007: 0.57  elapsed 27.1 min, eta 9.9 min
+  [89/120] Frozen SNNv2 net1 seed7007: 0.70  elapsed 27.5 min, eta 9.6 min
+  [90/120] FxP int8 SNNv2 net1 seed7007: 0.63  elapsed 27.7 min, eta 9.2 min
+  [91/120] FxP int6 SNNv2 net1 seed7007: 0.67  elapsed 28.1 min, eta 9.0 min
+  [92/120] FxP int4 SNNv2 net1 seed7007: 0.63  elapsed 28.2 min, eta 8.6 min
+  [93/120] Frozen SNNv2 net2 seed7007: 0.60  elapsed 28.6 min, eta 8.3 min
+  [94/120] FxP int8 SNNv2 net2 seed7007: 0.63  elapsed 28.9 min, eta 8.0 min
+  [95/120] FxP int6 SNNv2 net2 seed7007: 0.57  elapsed 29.0 min, eta 7.6 min
+  [96/120] FxP int4 SNNv2 net2 seed7007: 0.60  elapsed 29.2 min, eta 7.3 min
+  [97/120] Frozen SNNv2 net0 seed7008: 0.73  elapsed 29.7 min, eta 7.0 min
+  [98/120] FxP int8 SNNv2 net0 seed7008: 0.67  elapsed 30.0 min, eta 6.7 min
+  [99/120] FxP int6 SNNv2 net0 seed7008: 0.73  elapsed 30.2 min, eta 6.4 min
+  [100/120] FxP int4 SNNv2 net0 seed7008: 0.60  elapsed 30.6 min, eta 6.1 min
+  [101/120] Frozen SNNv2 net1 seed7008: 0.73  elapsed 31.0 min, eta 5.8 min
+  [102/120] FxP int8 SNNv2 net1 seed7008: 0.67  elapsed 31.1 min, eta 5.5 min
+  [103/120] FxP int6 SNNv2 net1 seed7008: 0.70  elapsed 31.4 min, eta 5.2 min
+  [104/120] FxP int4 SNNv2 net1 seed7008: 0.67  elapsed 31.7 min, eta 4.9 min
+  [105/120] Frozen SNNv2 net2 seed7008: 0.63  elapsed 32.0 min, eta 4.6 min
+  [106/120] FxP int8 SNNv2 net2 seed7008: 0.70  elapsed 32.1 min, eta 4.2 min
+  [107/120] FxP int6 SNNv2 net2 seed7008: 0.70  elapsed 32.3 min, eta 3.9 min
+  [108/120] FxP int4 SNNv2 net2 seed7008: 0.63  elapsed 32.6 min, eta 3.6 min
+  [109/120] Frozen SNNv2 net0 seed7009: 0.63  elapsed 33.0 min, eta 3.3 min
+  [110/120] FxP int8 SNNv2 net0 seed7009: 0.77  elapsed 33.2 min, eta 3.0 min
+  [111/120] FxP int6 SNNv2 net0 seed7009: 0.73  elapsed 33.4 min, eta 2.7 min
+  [112/120] FxP int4 SNNv2 net0 seed7009: 0.53  elapsed 34.0 min, eta 2.4 min
+  [113/120] Frozen SNNv2 net1 seed7009: 0.63  elapsed 34.5 min, eta 2.1 min
+  [114/120] FxP int8 SNNv2 net1 seed7009: 0.60  elapsed 34.8 min, eta 1.8 min
+  [115/120] FxP int6 SNNv2 net1 seed7009: 0.63  elapsed 35.2 min, eta 1.5 min
+  [116/120] FxP int4 SNNv2 net1 seed7009: 0.67  elapsed 35.6 min, eta 1.2 min
+  [117/120] Frozen SNNv2 net2 seed7009: 0.73  elapsed 35.9 min, eta 0.9 min
+  [118/120] FxP int8 SNNv2 net2 seed7009: 0.67  elapsed 36.1 min, eta 0.6 min
+  [119/120] FxP int6 SNNv2 net2 seed7009: 0.87  elapsed 36.3 min, eta 0.3 min
+  [120/120] FxP int4 SNNv2 net2 seed7009: 0.67  elapsed 36.6 min, eta 0.0 min
+done in 36.6 min -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/F1_fixed_point/episodes_sensor_0.2_quant.csv

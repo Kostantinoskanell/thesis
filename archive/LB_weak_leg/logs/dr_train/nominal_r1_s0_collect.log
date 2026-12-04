@@ -1,0 +1,7 @@
+step 0/1000  falls so far 0  (0s)
+step 200/1000  falls so far 11  (14s)
+step 400/1000  falls so far 52  (24s)
+step 600/1000  falls so far 98  (35s)
+step 800/1000  falls so far 151  (46s)
+saved data/lb_data/nominal_r1_s0.npz: 1000 steps x 512 envs, falls 186, 59s
+  nominal envs 512: falls 186; weak envs 0: falls 0; gain<0.6 envs 0: falls 0

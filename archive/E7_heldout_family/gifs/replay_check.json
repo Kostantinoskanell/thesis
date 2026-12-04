@@ -1,0 +1,230 @@
+[
+ {
+  "gif": "gif_steer_net0_seed8013_ep0_rule_wins",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 207
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "207"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8013_ep0_rule_wins",
+  "arm": "Frozen SNNv2@DR3",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 186
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "186"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8013_ep0_rule_wins",
+  "arm": "Meta SNNv2@DR3",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 902
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "902"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8013_ep0_rule_wins",
+  "arm": "ThreshAdapt SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 195
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "195"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8013_ep0_rule_wins",
+  "arm": "ThreshAdapt gated SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 233
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "233"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8013_ep0_rule_wins",
+  "arm": "Frozen SNNv2@ceil",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 502
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "502"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8000_ep0_all_fail",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 585
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "585"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8000_ep0_all_fail",
+  "arm": "Frozen SNNv2@DR3",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 675
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "675"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8000_ep0_all_fail",
+  "arm": "Meta SNNv2@DR3",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 608
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "608"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8000_ep0_all_fail",
+  "arm": "ThreshAdapt SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 672
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "672"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8000_ep0_all_fail",
+  "arm": "ThreshAdapt gated SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 687
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "687"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_steer_net0_seed8000_ep0_all_fail",
+  "arm": "Frozen SNNv2@ceil",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 749
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "749"
+  },
+  "match": true
+ }
+]

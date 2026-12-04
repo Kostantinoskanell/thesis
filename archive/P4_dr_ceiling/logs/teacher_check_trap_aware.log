@@ -1,0 +1,21 @@
+[1/20] seed 9983001 trap +0.00 onset 0.0 layout 1035 fault -1 steps 566 reached True coll  fell False  10s
+[2/20] seed 9983002 trap +0.00 onset 0.0 layout 1101 fault -1 steps 422 reached True coll  fell False  17s
+[3/20] seed 9983000 trap +0.00 onset 0.0 layout 1140 fault -1 steps 1217 reached True coll  fell False  19s
+[4/20] seed 9983003 trap +0.00 onset 0.0 layout 1132 fault -1 steps 366 reached True coll  fell False  24s
+[5/20] seed 9983004 trap +0.00 onset 0.0 layout 1063 fault -1 steps 497 reached True coll  fell False  27s
+[6/20] seed 9983005 trap +0.00 onset 0.0 layout 1116 fault -1 steps 594 reached True coll  fell False  30s
+[7/20] seed 9983006 trap +0.00 onset 0.0 layout 1088 fault -1 steps 547 reached True coll  fell False  36s
+[8/20] seed 9983008 trap +0.00 onset 0.0 layout 1103 fault -1 steps 386 reached True coll  fell False  43s
+[9/20] seed 9983009 trap +0.00 onset 0.0 layout 1101 fault -1 steps 425 reached True coll  fell False  47s
+[10/20] seed 9983007 trap +0.00 onset 0.0 layout 1046 fault -1 steps 1501 reached False coll  fell False  54s
+[11/20] seed 9983010 trap +0.00 onset 0.0 layout 1134 fault -1 steps 460 reached True coll  fell False  55s
+[12/20] seed 9983011 trap +0.00 onset 0.0 layout 1017 fault -1 steps 499 reached True coll  fell False  59s
+[13/20] seed 9983012 trap +0.00 onset 0.0 layout 1135 fault -1 steps 344 reached True coll  fell False  61s
+[14/20] seed 9983014 trap +0.00 onset 0.0 layout 1105 fault -1 steps 399 reached True coll  fell False  66s
+[15/20] seed 9983015 trap +0.00 onset 0.0 layout 1054 fault -1 steps 366 reached True coll  fell False  77s
+[16/20] seed 9983013 trap +0.00 onset 0.0 layout 1075 fault -1 steps 1261 reached True coll  fell False  78s
+[17/20] seed 9983016 trap +0.00 onset 0.0 layout 1083 fault -1 steps 529 reached True coll  fell False  86s
+[18/20] seed 9983017 trap +0.00 onset 0.0 layout 1078 fault -1 steps 1278 reached True coll  fell False  97s
+[19/20] seed 9983018 trap +0.00 onset 0.0 layout 1026 fault -1 steps 795 reached True coll  fell False  99s
+[20/20] seed 9983019 trap +0.00 onset 0.0 layout 1077 fault -1 steps 1270 reached True coll  fell False  116s
+{"rid": 983, "mode": "trap", "beta": 1.0, "student": "", "episodes": 20, "steps": 13722, "reached": 0.95, "by_kind": {"trap": [20, 0.95]}, "seeds": [9983000, 9983019], "minutes": 1.9343355298042297, "out": "data/p4/teacher_check/round983_trap_aware.npz", "bytes": 1966283}
