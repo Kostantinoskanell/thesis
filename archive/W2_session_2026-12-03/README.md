@@ -237,3 +237,15 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
 * **Reading.** World shifts are a negative-control class: plasticity does nothing. The moving-collision floor is an input-representation problem.
 * **Follow-up in R7/M12:** a velocity/looming input channel.
 * **Note.** go2_nav_env.py and p2_shifts.py hashes changed. The L-C/L-C2 preregistrations record the old hashes (not checked at runtime); originals are in E4 `code_before/`.
+
+### 2026-12-04 06:30 — E7b verified + committed
+* **Locks and timing.** The pilot stop rule (`9f0017aa…`, 02:37:04) was fixed before the ES started (02:37:05). Prereg `1104245d…` (05:28:00) was written before the held-out evaluation (05:28:22).
+* **Pilot.** The pilot check JSON confirms snnv2 has no signal. dr3 passed on S2 only, with S1 at −1.04.
+* **Recomputed (120 units):**
+  * rule − shuffled +0.1 [−0.9, 1.2];
+  * rule − Frozen −8.6;
+  * rule − DR3 −2.7.
+
+  These match the agent's report.
+* **GIF viewed** (diverging case). The shuffled twin and DR3 hit the obstacle beside the start at 5.7–5.9 s, Frozen at 7.2 s. The rule swings slightly wider and reaches the goal at 11.4 s. This is the same borderline-turn flip as in E7, not reward-driven.
+* **Reading.** H1 is not supported, now under a fitness that forbids reward-free gains. D39 amended, E7b ROADMAP row added.

@@ -1,0 +1,32 @@
+{
+ "id": "E7b",
+ "written": "2026-12-04T05:28:00+0200",
+ "status": "written BEFORE any E7b held-out (steer_bias) episode. Done before writing: the 15-gen pilot of both ES runs, the hash-locked stop rule (pilot_rule.json, sha 9f0017aa...) applied by scripts/e7b_pilot_check.py (dr3: signal via S2 only; snnv2: no signal -> stopped, not evaluated), the dr3 ES continued to 50 gens, and its screening validation (descriptive; result recorded in validation_summary.json, hashed below: rule - shuffled = -0.02 +- 0.10 return, +0.8 +- 2.3 pts success).",
+ "question": "Can a meta-learned rule produce a reward-dependent gain on the held-out family when the ES fitness only rewards the reward-dependent part (F = R - max(R_shuf, R_frozen))?",
+ "theta": "theta_final_dr3.json = ES mean after gen 49 of run dr3 (base nets assets/snn_v2_dr3), copied mechanically.",
+ "units": "identical to E7: 3 nets x seeds 8000-8039, steer_bias 0.7 rad/s onset 3 s, 30 episodes, state carried (120 units). Runner scripts/e7_runner.py.",
+ "arms": {
+  "R Meta7b SNNv2@DR3": "new rule on DR3 nets",
+  "RS Meta7b SNNv2@DR3 shufmod": "same theta, temporally shuffled reward in the modulator (own RNG)",
+  "A Frozen SNNv2, B Frozen SNNv2@DR3, ceiling, E7 rule (Meta SNNv2@DR3)": "reused from archive/E7_heldout_family/eval/episodes_steer_bias.csv (same runner; re-run of one unit each of A and B checked bit-identical before the main run, else they are re-run in full)"
+ },
+ "primary": {
+  "family": "3 paired two-sided t-tests on unit success, Holm: R - RS, R - A, R - B; TOST +-5 (Holm over the 3)",
+  "reward_dependent_gain": "iff R - RS > 0 with Holm p < 0.05",
+  "R4_adapts": "iff R - A > 0 (Holm p < 0.05) and R - B >= 0",
+  "pct_ceiling": "(R - A)/(ceiling - A), unit bootstrap"
+ },
+ "secondary": "5-way outcome split per arm and contrast; episode-1 success; per net; MDE80. Exploratory: RS - B, R - E7 rule, GIFs (picked after seeing rows).",
+ "files_sha256": {
+  "archive/E7_heldout_family/e7b/theta_final_dr3.json": "8f920e187f8d857b0d75fbe8207dc705908b037cc2e161e6d34dae43eed12b5f",
+  "archive/E7_heldout_family/e7b/eval_arms.json": "b737b3b5a8b0e1566f4a81eb5e6558e57f2e3a7e0dcb5130a7d439457b9b3522",
+  "archive/E7_heldout_family/e7b/pilot_rule.json": "9f0017aa684b4b15e76fb8cfce666b912b86ee2245d35d8113de72be88fba1a9",
+  "archive/E7_heldout_family/e7b/analysis/pilot_check.json": "ee047656f834e45ed399a5642cbd9c072bd27977f5ab39aeae959746be7218dc",
+  "archive/E7_heldout_family/e7b/es/dr3/validation_summary.json": "30a3087ac94313c52688f890fb204d2195bb3113582eae8f86de29566459e261",
+  "scripts/e7b_meta_es.py": "ffa1b9217c937f1dcfa98358276bb245ccbe0b7e2fd4ed2a597bca6736e3f1ee",
+  "scripts/e7b_analysis.py": "c9cab586eb81c9473468bf6fe9e76d3e3a01f56cdf21ee3e323fffab9dc62672",
+  "scripts/e7_runner.py": "a0bc6157ea51f25f9386b12126bc9d0ddc2d2a80c8b79c3adee9843ca4f43fe7",
+  "src/nmc/controllers/meta_plastic_v2.py": "52ad6a648797876d6c33ca56a90f7671a0b032d357a93a7f92775fd850ae2310",
+  "archive/E7_heldout_family/eval/episodes_steer_bias.csv": "bfca1615ba604b3eb75ae52a57ee8288d340b0123d65ee1215aea4525a787867"
+ }
+}

@@ -1,0 +1,722 @@
+[
+ {
+  "mode": "rule",
+  "lifetime": 1,
+  "fam": "cmd_latency",
+  "sev": 29.0,
+  "net": 1,
+  "ret": 2.8301542794933843,
+  "succ": 0.4,
+  "drift": 0.010749714437633647
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 0,
+  "fam": "trap",
+  "sev": 1094.0,
+  "net": 1,
+  "ret": 4.274685196788746,
+  "succ": 0.4,
+  "drift": 0.0
+ },
+ {
+  "mode": "rule",
+  "lifetime": 0,
+  "fam": "trap",
+  "sev": 1094.0,
+  "net": 1,
+  "ret": 4.8121686577302,
+  "succ": 0.5,
+  "drift": 0.013765184277084277
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 0,
+  "fam": "trap",
+  "sev": 1094.0,
+  "net": 1,
+  "ret": 4.076729158378468,
+  "succ": 0.3,
+  "drift": 0.01591546762866688
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 1,
+  "fam": "cmd_latency",
+  "sev": 29.0,
+  "net": 1,
+  "ret": 2.477415576624604,
+  "succ": 0.4,
+  "drift": 0.011919342426386733
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 1,
+  "fam": "cmd_latency",
+  "sev": 29.0,
+  "net": 1,
+  "ret": 1.918260346299933,
+  "succ": 0.2,
+  "drift": 0.0
+ },
+ {
+  "mode": "rule",
+  "lifetime": 2,
+  "fam": "cmd_latency",
+  "sev": 17.0,
+  "net": 1,
+  "ret": 4.704753460405788,
+  "succ": 0.7,
+  "drift": 0.012205324600453581
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 2,
+  "fam": "cmd_latency",
+  "sev": 17.0,
+  "net": 1,
+  "ret": 5.165195786494221,
+  "succ": 0.8,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 2,
+  "fam": "cmd_latency",
+  "sev": 17.0,
+  "net": 1,
+  "ret": 4.283008175923048,
+  "succ": 0.7,
+  "drift": 0.012078754864609662
+ },
+ {
+  "mode": "rule",
+  "lifetime": 3,
+  "fam": "lidar_yaw",
+  "sev": 29.13725907934795,
+  "net": 0,
+  "ret": 3.33306977832177,
+  "succ": 0.6,
+  "drift": 0.011080989891123518
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 3,
+  "fam": "lidar_yaw",
+  "sev": 29.13725907934795,
+  "net": 0,
+  "ret": 3.11884789181874,
+  "succ": 0.4,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 3,
+  "fam": "lidar_yaw",
+  "sev": 29.13725907934795,
+  "net": 0,
+  "ret": 2.9799848746162882,
+  "succ": 0.3,
+  "drift": 0.01196787377712774
+ },
+ {
+  "mode": "rule",
+  "lifetime": 4,
+  "fam": "trap",
+  "sev": 1008.0,
+  "net": 1,
+  "ret": 3.800351843472679,
+  "succ": 0.0,
+  "drift": 0.015121484536311115
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 4,
+  "fam": "trap",
+  "sev": 1008.0,
+  "net": 1,
+  "ret": 3.774627559365062,
+  "succ": 0.0,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 4,
+  "fam": "trap",
+  "sev": 1008.0,
+  "net": 1,
+  "ret": 3.784332381523759,
+  "succ": 0.0,
+  "drift": 0.015649295035683106
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 5,
+  "fam": "lidar_yaw",
+  "sev": 27.67840367400824,
+  "net": 1,
+  "ret": 4.27672710645854,
+  "succ": 0.7,
+  "drift": 0.0
+ },
+ {
+  "mode": "rule",
+  "lifetime": 5,
+  "fam": "lidar_yaw",
+  "sev": 27.67840367400824,
+  "net": 1,
+  "ret": 5.250667430212823,
+  "succ": 0.8,
+  "drift": 0.013934648438548565
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 5,
+  "fam": "lidar_yaw",
+  "sev": 27.67840367400824,
+  "net": 1,
+  "ret": 5.544999821421988,
+  "succ": 0.9,
+  "drift": 0.013281771878234733
+ },
+ {
+  "mode": "rule",
+  "lifetime": 6,
+  "fam": "lidar_yaw",
+  "sev": -11.206698415093662,
+  "net": 1,
+  "ret": 3.8199717216082054,
+  "succ": 0.8,
+  "drift": 0.012780706183377432
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 6,
+  "fam": "lidar_yaw",
+  "sev": -11.206698415093662,
+  "net": 1,
+  "ret": 3.0624240167774057,
+  "succ": 0.6,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 6,
+  "fam": "lidar_yaw",
+  "sev": -11.206698415093662,
+  "net": 1,
+  "ret": 3.426476944076276,
+  "succ": 0.7,
+  "drift": 0.012511623178007044
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 7,
+  "fam": "lidar_yaw",
+  "sev": -10.879982829420928,
+  "net": 0,
+  "ret": 4.1251185186696375,
+  "succ": 0.5,
+  "drift": 0.0
+ },
+ {
+  "mode": "rule",
+  "lifetime": 7,
+  "fam": "lidar_yaw",
+  "sev": -10.879982829420928,
+  "net": 0,
+  "ret": 4.914441499748514,
+  "succ": 0.8,
+  "drift": 0.014088515395838422
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 7,
+  "fam": "lidar_yaw",
+  "sev": -10.879982829420928,
+  "net": 0,
+  "ret": 4.695423859897438,
+  "succ": 0.7,
+  "drift": 0.014004503274901508
+ },
+ {
+  "mode": "rule",
+  "lifetime": 8,
+  "fam": "cmd_latency",
+  "sev": 16.0,
+  "net": 1,
+  "ret": 3.7421271861481693,
+  "succ": 0.8,
+  "drift": 0.01220781367855291
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 8,
+  "fam": "cmd_latency",
+  "sev": 16.0,
+  "net": 1,
+  "ret": 3.149131217134526,
+  "succ": 0.5,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 8,
+  "fam": "cmd_latency",
+  "sev": 16.0,
+  "net": 1,
+  "ret": 4.076010748710501,
+  "succ": 0.8,
+  "drift": 0.012429542755452475
+ },
+ {
+  "mode": "rule",
+  "lifetime": 9,
+  "fam": "cmd_latency",
+  "sev": 27.0,
+  "net": 1,
+  "ret": 4.788352227548723,
+  "succ": 0.9,
+  "drift": 0.010654834268707664
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 9,
+  "fam": "cmd_latency",
+  "sev": 27.0,
+  "net": 1,
+  "ret": 4.723382738189034,
+  "succ": 0.9,
+  "drift": 0.010618014460705668
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 9,
+  "fam": "cmd_latency",
+  "sev": 27.0,
+  "net": 1,
+  "ret": 4.5739520235246065,
+  "succ": 0.8,
+  "drift": 0.0
+ },
+ {
+  "mode": "rule",
+  "lifetime": 10,
+  "fam": "cmd_latency",
+  "sev": 13.0,
+  "net": 0,
+  "ret": 2.6349156738223893,
+  "succ": 0.5,
+  "drift": 0.011931972224618136
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 10,
+  "fam": "cmd_latency",
+  "sev": 13.0,
+  "net": 0,
+  "ret": 2.673626897588098,
+  "succ": 0.5,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 10,
+  "fam": "cmd_latency",
+  "sev": 13.0,
+  "net": 0,
+  "ret": 2.898586337559215,
+  "succ": 0.6,
+  "drift": 0.01219371013656628
+ },
+ {
+  "mode": "rule",
+  "lifetime": 11,
+  "fam": "trap",
+  "sev": 1030.0,
+  "net": 2,
+  "ret": 0.5910693798257985,
+  "succ": 0.0,
+  "drift": 0.012421854291239813
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 11,
+  "fam": "trap",
+  "sev": 1030.0,
+  "net": 2,
+  "ret": 0.33535324726712185,
+  "succ": 0.0,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 11,
+  "fam": "trap",
+  "sev": 1030.0,
+  "net": 2,
+  "ret": 0.12458435916692281,
+  "succ": 0.0,
+  "drift": 0.013807447962220769
+ },
+ {
+  "mode": "rule",
+  "lifetime": 13,
+  "fam": "cmd_latency",
+  "sev": 13.0,
+  "net": 1,
+  "ret": 4.290080323567893,
+  "succ": 0.8,
+  "drift": 0.011722530082230042
+ },
+ {
+  "mode": "rule",
+  "lifetime": 12,
+  "fam": "trap",
+  "sev": 1027.0,
+  "net": 0,
+  "ret": 2.2015580179901777,
+  "succ": 0.0,
+  "drift": 0.015936810208861674
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 13,
+  "fam": "cmd_latency",
+  "sev": 13.0,
+  "net": 1,
+  "ret": 4.041227499998525,
+  "succ": 0.8,
+  "drift": 0.0
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 12,
+  "fam": "trap",
+  "sev": 1027.0,
+  "net": 0,
+  "ret": 2.4886081423617408,
+  "succ": 0.1,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 13,
+  "fam": "cmd_latency",
+  "sev": 13.0,
+  "net": 1,
+  "ret": 4.726178206349417,
+  "succ": 0.9,
+  "drift": 0.012130269087524029
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 12,
+  "fam": "trap",
+  "sev": 1027.0,
+  "net": 0,
+  "ret": 2.571708797266672,
+  "succ": 0.2,
+  "drift": 0.01758270097945434
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 14,
+  "fam": "trap",
+  "sev": 1020.0,
+  "net": 1,
+  "ret": 4.328895188749654,
+  "succ": 0.5,
+  "drift": 0.0
+ },
+ {
+  "mode": "rule",
+  "lifetime": 15,
+  "fam": "trap",
+  "sev": 1006.0,
+  "net": 0,
+  "ret": 2.9327494592467276,
+  "succ": 0.0,
+  "drift": 0.013782271945839265
+ },
+ {
+  "mode": "rule",
+  "lifetime": 14,
+  "fam": "trap",
+  "sev": 1020.0,
+  "net": 1,
+  "ret": 1.9813144585647675,
+  "succ": 0.1,
+  "drift": 0.01407952598879036
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 14,
+  "fam": "trap",
+  "sev": 1020.0,
+  "net": 1,
+  "ret": 2.3519719677206865,
+  "succ": 0.1,
+  "drift": 0.01350350667978494
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 15,
+  "fam": "trap",
+  "sev": 1006.0,
+  "net": 0,
+  "ret": 3.1843700275362483,
+  "succ": 0.0,
+  "drift": 0.014531204071623872
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 15,
+  "fam": "trap",
+  "sev": 1006.0,
+  "net": 0,
+  "ret": 3.840711616684675,
+  "succ": 0.2,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 16,
+  "fam": "trap",
+  "sev": 1017.0,
+  "net": 2,
+  "ret": 3.4855912647202683,
+  "succ": 0.0,
+  "drift": 0.013339466047809284
+ },
+ {
+  "mode": "rule",
+  "lifetime": 16,
+  "fam": "trap",
+  "sev": 1017.0,
+  "net": 2,
+  "ret": 3.666381137168378,
+  "succ": 0.0,
+  "drift": 0.014133177563642131
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 16,
+  "fam": "trap",
+  "sev": 1017.0,
+  "net": 2,
+  "ret": 3.3439247211182774,
+  "succ": 0.0,
+  "drift": 0.0
+ },
+ {
+  "mode": "rule",
+  "lifetime": 17,
+  "fam": "cmd_latency",
+  "sev": 15.0,
+  "net": 2,
+  "ret": 4.8258332595255276,
+  "succ": 0.7,
+  "drift": 0.011616406647887415
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 17,
+  "fam": "cmd_latency",
+  "sev": 15.0,
+  "net": 2,
+  "ret": 4.5690637622920915,
+  "succ": 0.7,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 17,
+  "fam": "cmd_latency",
+  "sev": 15.0,
+  "net": 2,
+  "ret": 4.359824306193425,
+  "succ": 0.6,
+  "drift": 0.011973500325879875
+ },
+ {
+  "mode": "rule",
+  "lifetime": 18,
+  "fam": "lidar_yaw",
+  "sev": -27.97639910805244,
+  "net": 2,
+  "ret": 3.2311073192059276,
+  "succ": 0.7,
+  "drift": 0.012535214587430617
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 18,
+  "fam": "lidar_yaw",
+  "sev": -27.97639910805244,
+  "net": 2,
+  "ret": 3.5580959710140254,
+  "succ": 0.6,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 18,
+  "fam": "lidar_yaw",
+  "sev": -27.97639910805244,
+  "net": 2,
+  "ret": 3.1735476645906098,
+  "succ": 0.7,
+  "drift": 0.012589487051300889
+ },
+ {
+  "mode": "rule",
+  "lifetime": 19,
+  "fam": "trap",
+  "sev": 1050.0,
+  "net": 2,
+  "ret": 4.496781669567569,
+  "succ": 0.5,
+  "drift": 0.012992560575683057
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 19,
+  "fam": "trap",
+  "sev": 1050.0,
+  "net": 2,
+  "ret": 5.272630931550625,
+  "succ": 0.6,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 19,
+  "fam": "trap",
+  "sev": 1050.0,
+  "net": 2,
+  "ret": 5.279404329261029,
+  "succ": 0.6,
+  "drift": 0.013029199569034413
+ },
+ {
+  "mode": "rule",
+  "lifetime": 20,
+  "fam": "lidar_yaw",
+  "sev": 18.33596076945865,
+  "net": 2,
+  "ret": 4.031284688034229,
+  "succ": 0.8,
+  "drift": 0.012842488766699793
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 20,
+  "fam": "lidar_yaw",
+  "sev": 18.33596076945865,
+  "net": 2,
+  "ret": 4.220741930040233,
+  "succ": 0.8,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 20,
+  "fam": "lidar_yaw",
+  "sev": 18.33596076945865,
+  "net": 2,
+  "ret": 4.031641052515723,
+  "succ": 0.8,
+  "drift": 0.013145919415590412
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 21,
+  "fam": "cmd_latency",
+  "sev": 26.0,
+  "net": 0,
+  "ret": 2.402418592499651,
+  "succ": 0.1,
+  "drift": 0.010845154099602804
+ },
+ {
+  "mode": "rule",
+  "lifetime": 21,
+  "fam": "cmd_latency",
+  "sev": 26.0,
+  "net": 0,
+  "ret": 2.5165742518856806,
+  "succ": 0.2,
+  "drift": 0.010410991229352184
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 21,
+  "fam": "cmd_latency",
+  "sev": 26.0,
+  "net": 0,
+  "ret": 2.458590080941956,
+  "succ": 0.4,
+  "drift": 0.0
+ },
+ {
+  "mode": "rule",
+  "lifetime": 22,
+  "fam": "trap",
+  "sev": 1137.0,
+  "net": 0,
+  "ret": 5.370746145291814,
+  "succ": 0.7,
+  "drift": 0.012096577470291902
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 22,
+  "fam": "trap",
+  "sev": 1137.0,
+  "net": 0,
+  "ret": 4.679418916250052,
+  "succ": 0.5,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 22,
+  "fam": "trap",
+  "sev": 1137.0,
+  "net": 0,
+  "ret": 5.174266991209069,
+  "succ": 0.6,
+  "drift": 0.01245030604866575
+ },
+ {
+  "mode": "rule",
+  "lifetime": 23,
+  "fam": "trap",
+  "sev": 1117.0,
+  "net": 2,
+  "ret": 5.036936983396805,
+  "succ": 0.8,
+  "drift": 0.013517092917585401
+ },
+ {
+  "mode": "frozen",
+  "lifetime": 23,
+  "fam": "trap",
+  "sev": 1117.0,
+  "net": 2,
+  "ret": 5.743177790298436,
+  "succ": 0.9,
+  "drift": 0.0
+ },
+ {
+  "mode": "shuf",
+  "lifetime": 23,
+  "fam": "trap",
+  "sev": 1117.0,
+  "net": 2,
+  "ret": 6.537343775086086,
+  "succ": 1.0,
+  "drift": 0.014745081289407143
+ }
+]

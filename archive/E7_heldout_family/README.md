@@ -222,3 +222,4 @@ MUJOCO_GL=egl .venv/bin/python scripts/e7_gifs.py 0 8013 0 gif_steer_net0_seed80
 * `gifs/*.gif`, `*_strip.png`, `replay_check.json`
 * `logs/`: training chains, collection, ES, evaluation.
 * Data: `data/e7/round{900,901,902,911,912,921,922}.npz`. Nets: `assets/snn_v2_dr3/` (not committed).
+- E7b follow-up: `e7b/README.md` (2026-12-04): ES with fitness R − max(R_shuf, R_frozen) finds no reward-dependent rule; held-out rule − shuffled +0.1 [−1.0, +1.2] (≡), rule − Frozen −8.6.

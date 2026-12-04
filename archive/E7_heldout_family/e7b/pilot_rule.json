@@ -1,0 +1,9 @@
+{
+ "id": "E7b pilot stop rule",
+ "written": "2026-12-04, before any E7b ES generation (only a 2-episode smoke test of the lifetime function on seeds 26,999,990-1 was run)",
+ "es": "scripts/e7b_meta_es.py, runs 'dr3' (base nets assets/snn_v2_dr3) and 'snnv2' (assets/snn_v2), pop 16, 3 common lifetimes/gen, K = 5, sigma 0.15, Adam lr 0.05, seed 0, initial theta = M10 default_theta; training families only (cmd_latency, lidar_yaw, training traps); env seeds 22M+ (dr3) / 23M+ (snnv2). Fitness F = R(theta) - max(R_shuf(theta), R_frozen) on the same lifetime seeds.",
+ "why_max": "R - R_shuf alone could be maximised by a rule that is destructive when its modulator is shuffled (a 'reward-dependent' gain that is only avoidance of self-harm); with max(R_shuf, R_frozen) that gives nothing unless the true-reward rule also beats the frozen net. A reward-free perturbation gain cancels in R - R_shuf.",
+ "pilot": "15 generations per run (gens 0-14), both runs in parallel with 2 workers each.",
+ "signal_definition": "A run has signal iff (S1) the mean over gens 5-14 of F_mean_theta (mean-theta fitness on the generation's 3 lifetimes, R - max(R_shuf, R_frozen)) is > 0 with one-sided one-sample t p < 0.10 (n = 10 generations), OR (S2) the OLS slope of F_pop_mean over gens 0-14 is > 0 with one-sided p < 0.10.",
+ "action": "Run with signal: continue the same ES to 50 generations total, then screening validation (24 fresh lifetimes x 10 episodes: rule / shuffled / frozen), then write e7b/preregistration.json and evaluate on held-out steer_bias. Run without signal: stopped; no held-out evaluation of it. If no run has signal: E7b is reported as a null at the meta-training stage (no reward-dependent rule found on training families) and nothing is evaluated on steer_bias."
+}

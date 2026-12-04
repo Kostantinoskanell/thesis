@@ -1572,3 +1572,13 @@ thing" must have an entry saying why and when to revisit._
 
   The ES turned the rule down (learning rates fell, the anchor rose, weights drift ~1 %), which makes it a reward-free perturbation. Exploratory: the rule on plain SNN v2 gives +3.6 vs Frozen (needs replication; probably the same reward-free effect). The moving-obstacle collision floor (~25 %) is the same in every arm, including the ceiling.
 * **Fallback / next.** Before any H1 claim: (a) a larger ES with a reward-shuffle penalty inside the fitness, or (b) θ meta-trained directly on SNN v2. Report H1 as "not supported under this protocol" in the thesis. Debug note: `docs/debug-log/2026-12-03_e7-criterion-pass-degraded-control.md`.
+* **E7b amendment 2026-12-04 (W2, `archive/E7_heldout_family/e7b/`, pilot rule `9f0017aa…` fixed before the ES, prereg `1104245d…` written 22 s before the held-out evaluation; lead recomputed the held-out contrasts and viewed the GIFs).**
+  * **Design.** Meta-ES re-run with a reward-dependence-constrained fitness F = R − max(R_shuf, R_frozen).
+  * **Training families.** No reward-dependent rule was found. The SNN v2 run stopped at the pre-registered 15-generation pilot (no signal). The DR3 run passed only on the slope criterion, and its fitness rose by shrinking the rule (drift 0.52 → 0.016). Screening validation: rule − shuffled ≈ 0.
+  * **Held-out steer_bias (120 units).**
+    * rule − shuffled +0.1 [−1.0, +1.2], TOST-equivalent;
+    * rule − Frozen −8.6 [−10.2, −7.1];
+    * rule − DR3 −2.7 [−4.0, −1.4];
+    * −37 % of the ceiling.
+  * **Conclusion.** E7's +3.4 was a reward-free perturbation. Within the 21-parameter ABCD rule family at this ES budget, there is **no reward-dependent online adaptation to an unseen shift family**.
+  * **Fallback (exploratory only).** A different rule family (node perturbation, or a learned critic as the third factor) or a much larger ES.

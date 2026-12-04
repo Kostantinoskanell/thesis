@@ -1,0 +1,26 @@
+{
+ "exp": "steer_bias",
+ "arms": {
+  "Meta7b SNNv2@DR3": {
+   "base": "Meta SNNv2",
+   "ckpt": "assets/snn_v2_dr3/snn_v2_dr3_seed{net}.pt",
+   "params": {
+    "theta_file": "archive/E7_heldout_family/e7b/theta_final_dr3.json"
+   }
+  },
+  "Meta7b SNNv2@DR3 shufmod": {
+   "base": "Meta SNNv2",
+   "ckpt": "assets/snn_v2_dr3/snn_v2_dr3_seed{net}.pt",
+   "params": {
+    "theta_file": "archive/E7_heldout_family/e7b/theta_final_dr3.json",
+    "mod_shuffle": "perm"
+   }
+  }
+ },
+ "eps": 30,
+ "mujoco": "3.17.0",
+ "python": "3.11.17",
+ "started": "2026-12-04T05:28:22+0200",
+ "n_units": 120,
+ "units_subset": []
+}

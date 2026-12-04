@@ -1,0 +1,154 @@
+[
+ {
+  "gif": "gif_e7b_net2_seed8016_ep0_rule_diverges",
+  "arm": "Meta7b SNNv2@DR3",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 286
+  },
+  "logged": {
+   "reached": "1",
+   "collision": "0",
+   "collision_kind": "",
+   "fell": "0",
+   "steps": "286"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_e7b_net2_seed8016_ep0_rule_diverges",
+  "arm": "Meta7b SNNv2@DR3 shufmod",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 143
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "143"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_e7b_net2_seed8016_ep0_rule_diverges",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 180
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "180"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_e7b_net2_seed8016_ep0_rule_diverges",
+  "arm": "Frozen SNNv2@DR3",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 147
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "147"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_e7b_net0_seed8001_ep1_all_fail",
+  "arm": "Meta7b SNNv2@DR3",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 466
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "466"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_e7b_net0_seed8001_ep1_all_fail",
+  "arm": "Meta7b SNNv2@DR3 shufmod",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 449
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "449"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_e7b_net0_seed8001_ep1_all_fail",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 516
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "516"
+  },
+  "match": true
+ },
+ {
+  "gif": "gif_e7b_net0_seed8001_ep1_all_fail",
+  "arm": "Frozen SNNv2@DR3",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "static",
+   "fell": 0,
+   "steps": 459
+  },
+  "logged": {
+   "reached": "0",
+   "collision": "1",
+   "collision_kind": "static",
+   "fell": "0",
+   "steps": "459"
+  },
+  "match": true
+ }
+]
