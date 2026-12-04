@@ -1,0 +1,113 @@
+{
+ "none_G2_seed53000_ep5": {
+  "cond": "none",
+  "rule": "G2",
+  "seed": 53000,
+  "ep": 5,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "moving",
+   "MPC-pos": "moving",
+   "Frozen SNNv2+loom": "moving",
+   "A*-teacher": "success"
+  }
+ },
+ "none_G1_seed53000_ep13": {
+  "cond": "none",
+  "rule": "G1",
+  "seed": 53000,
+  "ep": 13,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "success",
+   "MPC-pos": "moving",
+   "Frozen SNNv2+loom": "moving",
+   "A*-teacher": "success"
+  }
+ },
+ "fast_movers_G1_seed53000_ep1": {
+  "cond": "fast_movers",
+  "rule": "G1",
+  "seed": 53000,
+  "ep": 1,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "success",
+   "MPC-pos": "moving",
+   "Frozen SNNv2+loom": "success",
+   "A*-teacher": "moving"
+  }
+ },
+ "fast_movers_G2_seed53000_ep26": {
+  "cond": "fast_movers",
+  "rule": "G2",
+  "seed": 53000,
+  "ep": 26,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "moving",
+   "MPC-pos": "moving",
+   "Frozen SNNv2+loom": "moving",
+   "A*-teacher": "moving"
+  }
+ },
+ "pursuer_G2_seed53000_ep7": {
+  "cond": "pursuer",
+  "rule": "G2",
+  "seed": 53000,
+  "ep": 7,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "moving",
+   "MPC-pos": "moving",
+   "Frozen SNNv2+loom": "moving",
+   "A*-teacher": "static"
+  }
+ },
+ "pursuer_G1_seed53000_ep11": {
+  "cond": "pursuer",
+  "rule": "G1",
+  "seed": 53000,
+  "ep": 11,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "success",
+   "MPC-pos": "success",
+   "Frozen SNNv2+loom": "moving",
+   "A*-teacher": "moving"
+  }
+ },
+ "crowd_G1_seed53000_ep0": {
+  "cond": "crowd",
+  "rule": "G1",
+  "seed": 53000,
+  "ep": 0,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "success",
+   "MPC-pos": "moving",
+   "Frozen SNNv2+loom": "moving",
+   "A*-teacher": "success"
+  }
+ },
+ "crowd_G2_seed53000_ep22": {
+  "cond": "crowd",
+  "rule": "G2",
+  "seed": 53000,
+  "ep": 22,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "moving",
+   "MPC-pos": "moving",
+   "Frozen SNNv2+loom": "moving",
+   "A*-teacher": "moving"
+  }
+ },
+ "pursuer_X_seed53000_ep2": {
+  "cond": "pursuer",
+  "rule": "X (exploratory, not pre-registered): first MPC-exact static collision",
+  "seed": 53000,
+  "ep": 2,
+  "outcomes": {}
+ }
+}

@@ -10,7 +10,7 @@
 >      * D30/D34 as safety layers (protective on all body shifts);
 >      * D34's steer_bias gain, which carries a latency trade-off.
 > 2. **Headroom exists but is not reachable by these rules.** The offline ceilings are +7.2 to +50.4 pts above Frozen, depending on the shift (HR); steer_bias is +23.5 (E7). e-prop captures 0–9 % (HR, D25 outcome 2).
-> 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. AV (running) tests whether these collisions are avoidable at all; it is the key input for M12.
+> 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. **AV:** 72–96 % of them are avoidable by a velocity-aware MPC, which is SNN v2's own T1 teacher. So the floor is a student–teacher motion-perception gap, and M12 is re-scoped to give the student motion information.
 > 4. **Hardware results are positive.**
 >    * D-A2: a 12-bit accumulate-then-write buffer gives 16-level memristors 95 % of the ideal e-prop gain. It costs about 3× SR write traffic. θ = 1 hysteresis loses most of the gain (38 %), so the write ping-pong is useful dither.
 >    * L9c: device-in-the-loop PPO walker.
@@ -19,7 +19,7 @@
 >
 > **Decisions for you:**
 > * Accept the reframing "plasticity = safety layer, not adaptation" (D39, D32/D30/D34 amendments) for the thesis chapters. docs/thesis is **not yet** updated with the W2 results.
-> * M12 (a dynamic-obstacle-aware navigator / velocity input) as the next big lever, after AV reports.
+> * M12, re-scoped by AV: a motion-information input for the student, measured against T1, as the next big lever.
 > * Push: nothing has been pushed; all commits are local (`git log c0f72f7..HEAD`).
 > * Security: sshd still accepts password logins (see the first entry).
 > * FPGA synthesis needs a licensed toolchain: your call.
@@ -296,3 +296,15 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
   These match the agent's report.
 * **GIF viewed** (ep 27). A7 reaches the goal at 10.8 s along the right wall. A1 wanders the central cluster to the timeout. The frozen device hits a static obstacle at 8.4 s. This single episode goes against the average.
 * **Reading.** Hysteresis loses most of the gain, so the ping-pong is useful dither. The agent retracted its earlier "θ = 1 removes ping-pong" claim (one screening unit). Applied: the D26 update, a ROADMAP row, and the thesis `TODO(W2-amend2)` slots (Ch6 §6.5.5, Ch10, Ch11, README).
+
+### 2026-12-04 08:15 — AV verified + committed
+* **Locks and timing.**
+  * Prereg `90b8b00a…` (04:03:07); the privileged arms started at 04:03:13.
+  * choice `cf2de2a8…` (05:15:29); the reflex arm started at 05:15:33.
+  * Deviation: the locked `av_choose.py` crashed on a numpy bool and was patched with `bool()`. The rule and data are unchanged; the locked original is kept.
+* **Recomputed from raw CSVs (pooled).**
+  * MPC-exact moving collisions 0.7 / 12.2 / 12.2 / 3.7 % vs Frozen 15.5 / 55.9 / 43.2 / 37.4 %, i.e. R = 95.7 / 78.1 / 71.9 / 90.2 %. These match the agent's report.
+  * Position-only R = 4–13 %; A* is worse than Frozen under shifts. The reflex lowers moving collisions by about 2 pts.
+* **GIF viewed** (crowd G1). The velocity-aware MPC holds its line, times past the movers and reaches the goal at 12.3 s. Frozen, positions-only and the reflex are all hit by a mover near the goal at 12.7–13.0 s.
+* **Reading.** Problem B is mostly an SNN v2 student–teacher motion-perception gap (T1 already avoids it), not a world property. M12 re-scoped.
+* **Applied:** D32 amendment, ROADMAP AV row + M12 row, thesis Ch10/Ch11/README. The 25 MB of trajectories are git-ignored.

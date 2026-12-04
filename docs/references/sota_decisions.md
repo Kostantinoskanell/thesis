@@ -1496,6 +1496,13 @@ thing" must have an entry saying why and when to revisit._
   * **The lever is the navigator's input** (an obstacle-velocity / looming channel, M12) or mover dynamics, not online plasticity.
   * Caveats: ×5 was escalated mechanically because ×1.5 and ×2 barely hurt. Avoidability of these collisions was not tested. The old nets have only 60 units.
   * Exploratory: D34 has a small negative sign on all three world shifts (−0.6 to −1.7, n.s. after Holm).
+* **AV amendment 2026-12-04 (W2, `archive/AV_avoidability/`, prereg `90b8b00a…`, choice `cf2de2a8…`; Frozen rows 1440/1440 identical to E4; lead recomputed the avoidable fractions and viewed GIFs).** The moving-collision floor is mostly **avoidable**:
+  * A clairvoyant velocity-aware MPC cuts it by **95.7 / 78.1 / 71.8 / 90.2 %** (no shift / fast ×5 / pursuer / crowd; H1 supported in all four conditions). This MPC is SNN v2's own T1 teacher, 180/180 identical, except under the pursuer, where T1 achieves 26.6 %.
+  * **Velocity is necessary.** The same planner on positions only gets 4–12 % (H2 supported in all four conditions). The old A* teacher is no better than Frozen.
+  * **Geometry.** On 465 Frozen collisions, 75 % are unavoidable from 1 s before impact, but only 13 % from 2 s (3.5 % with an idealised robot).
+  * **Looming reflex** (LiDAR only, exploratory): −1.9 to −2.4 pts. The warning is in the scan; the escape policy is missing.
+
+  **Reading.** Problem B is a student–teacher motion-perception / imitation gap of SNN v2, not a property of the world, and not something plasticity addresses (consistent with H1′). **M12 is re-scoped:** (i) a motion-information input (scan history / velocity estimate / recurrent memory), DAgger-trained in mover-shift worlds and measured against T1; (ii) for the pursuer only, a pursuit-aware teacher with a wall-avoidance cost (fleeing turns 20 % of episodes into static collisions). Caveats: clairvoyant ceiling; one reflex family; net 0 only for the geometry test.
 ## D33. L-C execution fix and reading of the full-stack result (decided autonomously 2026-12-03 in W2; revisit)
 * **Context.** The pre-registered L-C runner (`scripts/lc_run.py`, hash-locked) leaked ~18 MB per episode
   (closure reference cycle `bot → bot.step → bot` keeps each MuJoCo model alive until the cyclic GC runs);

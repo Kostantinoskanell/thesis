@@ -1,0 +1,51 @@
+{
+ "rule": "maximise the mean over the 4 conditions of success %; ties within 0.1 pts -> lower mean moving %, then fewer overrides, then grid order; chosen even if it does not beat Frozen (also run on the screen)",
+ "time": "2026-12-04T05:15:29+0200",
+ "prereg_sha256": "90b8b00aeb1054eecf8f526749d527f563d8d206ffa6e08e1cbadff270d684ec",
+ "screen_rows": 18720,
+ "chosen_index": 9,
+ "chosen_cfg": {
+  "response": "auto",
+  "ttc_s": 1.0,
+  "e_thr": 0.5,
+  "k": 3,
+  "r_max_m": 4.0,
+  "hold_s": 0.2,
+  "jump_m": 0.5,
+  "robot_r_m": 0.35
+ },
+ "chosen_beats_frozen_on_screen": true,
+ "frozen": {
+  "arm": "Frozen SNNv2",
+  "grid_index": null,
+  "cfg": null,
+  "success_by_cond": {
+   "crowd": 61.39,
+   "fast_movers": 39.44,
+   "none": 83.06,
+   "pursuer": 52.78
+  },
+  "moving_by_cond": {
+   "crowd": 36.39,
+   "fast_movers": 58.89,
+   "none": 14.17,
+   "pursuer": 44.44
+  },
+  "mean_success": 59.167,
+  "mean_moving": 38.472,
+  "mean_override": 0.0
+ }
+}
+Frozen SNNv2             succ  59.17 mov  38.47 ovr    0.0 None
+Frozen SNNv2+loom#0      succ  37.50 mov  60.28 ovr   60.0 {'response': 'brake', 'ttc_s': 1.0, 'e_thr': 0.3, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#1      succ  43.68 mov  53.96 ovr   35.9 {'response': 'brake', 'ttc_s': 1.0, 'e_thr': 0.5, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#2      succ  29.44 mov  68.75 ovr   89.6 {'response': 'brake', 'ttc_s': 2.0, 'e_thr': 0.3, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#3      succ  38.61 mov  59.44 ovr   51.9 {'response': 'brake', 'ttc_s': 2.0, 'e_thr': 0.5, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#4      succ  57.43 mov  33.89 ovr   34.4 {'response': 'away', 'ttc_s': 1.0, 'e_thr': 0.3, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#5      succ  58.33 mov  37.08 ovr   20.2 {'response': 'away', 'ttc_s': 1.0, 'e_thr': 0.5, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#6      succ  53.33 mov  32.57 ovr   57.1 {'response': 'away', 'ttc_s': 2.0, 'e_thr': 0.3, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#7      succ  55.97 mov  36.39 ovr   31.1 {'response': 'away', 'ttc_s': 2.0, 'e_thr': 0.5, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#8      succ  59.58 mov  35.07 ovr   12.1 {'response': 'auto', 'ttc_s': 1.0, 'e_thr': 0.3, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#9      succ  60.14 mov  35.62 ovr    7.1 {'response': 'auto', 'ttc_s': 1.0, 'e_thr': 0.5, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#10     succ  57.50 mov  33.26 ovr   23.4 {'response': 'auto', 'ttc_s': 2.0, 'e_thr': 0.3, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}
+Frozen SNNv2+loom#11     succ  58.40 mov  35.14 ovr   11.9 {'response': 'auto', 'ttc_s': 2.0, 'e_thr': 0.5, 'k': 3, 'r_max_m': 4.0, 'hold_s': 0.2, 'jump_m': 0.5, 'robot_r_m': 0.35}

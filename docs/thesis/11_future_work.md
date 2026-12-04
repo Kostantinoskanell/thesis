@@ -4,7 +4,7 @@
 > question. Items completed in W1 (E5/E6, S4′ and its held-out test, the adaptive encoder, the
 > L7-style PPO, the walker device study) moved to Chapters 5–7. Items completed in W2 (L-C, L-C2, L9c,
 > F2, D-A2, HR, BL, S5, E2b, E4, E7/E7b, L-B) moved to Chapters 5, 6, 7 and 9; the D-A2 θ = 1 amendment
-> and the AV avoidability study are still running and not verified. If the proposed W2 reframing
+> and the AV avoidability study were verified on 2026-12-04 and shape item 1 (M12). If the proposed W2 reframing
 > (Chapter 10 §10.2(d)) is adopted, §11.2 item 1 (M12) becomes the first item of this chapter.
 
 ## 11.1 Adaptation
@@ -53,8 +53,14 @@
    an **obstacle-velocity / looming input channel** for the navigator (it currently sees only
    one-step sigma-delta events), plus the earlier options (an RL fine-tune with a decaying BC term, a
    teacher with better yielding) [src: archive/R1_thesis_review/README.md §6; ROADMAP.md row M12;
-   docs/references/sota_decisions.md D32 E4 amendment]. **Pending input: AV**, a study of whether
-   these collisions are avoidable at all, is running and not verified; M12's design waits for it.
+   docs/references/sota_decisions.md D32 E4 amendment]. **AV (2026-12-04) re-scopes M12** [src: archive/AV_avoidability/README.md]:
+   * On E4's units, a clairvoyant MPC with mover velocities, which is the T1 teacher SNN v2 was distilled from (except under the pursuer), avoids 95.7 / 78.1 / 71.8 / 90.2 % of Frozen SNN v2's moving collisions (no shift / fast ×5 / pursuer / crowd).
+   * So the floor is mainly a **student–teacher imitation gap** (+15 / +44 / +34 pts of moving collisions above its own teacher), not a world property or a missing teacher.
+   * Velocity information carries 83–96 % of it: a position-only planner gets 4–12 %.
+   * A geometric test on 465 Frozen collisions: 75 % are unavoidable from 1 s before impact, but only 13 % from 2 s. The robot commits too late.
+   * A LiDAR-only looming reflex removes 1.9–2.4 pts (exploratory). The warning is in the scan; the escape policy is missing.
+
+   M12 therefore becomes (i) give the student motion information (scan history / velocity estimate / recurrent memory), DAgger-trained in mover-shift worlds and measured against T1; and (ii) for the pursuer only, a pursuit-aware teacher with a wall-avoidance cost. Do not build a new teacher for constant-velocity movers.
    Also proposed by the audit: make movers bounce off static obstacles (as a new registry flag that
    keeps defaults bit-identical) and report the moving-collision rate per 100 s of exposure.
 2. **Learned membrane carry inside SNN-driven DAgger** (S2 retried properly; the carry student

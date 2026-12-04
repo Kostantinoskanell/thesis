@@ -1,0 +1,59 @@
+{
+ "exp": "bitcheck",
+ "arm": "Frozen SNNv2",
+ "n_rows": 1440,
+ "n_identical": 1440,
+ "all_ok": true,
+ "per_cond": {
+  "crowd": {
+   "rows": 360,
+   "identical": 360
+  },
+  "fast_movers": {
+   "rows": 360,
+   "identical": 360
+  },
+  "none": {
+   "rows": 360,
+   "identical": 360
+  },
+  "pursuer": {
+   "rows": 360,
+   "identical": 360
+  }
+ },
+ "fields_compared": [
+  "net",
+  "seed",
+  "ep",
+  "reached",
+  "collision",
+  "collision_kind",
+  "fell",
+  "steps",
+  "shift",
+  "severity",
+  "onset_s",
+  "shift_params",
+  "layout",
+  "env_seed",
+  "n_override",
+  "n_escape",
+  "max_still_s",
+  "t_still5",
+  "final_dist",
+  "t_end",
+  "t_exposed",
+  "n_movers_end",
+  "min_mover_dist",
+  "pursuer_min_dist",
+  "coll_obj",
+  "coll_src",
+  "coll_t",
+  "coll_bearing_deg",
+  "coll_robot_v",
+  "coll_mover_closing",
+  "coll_robot_toward"
+ ],
+ "mismatches": []
+}

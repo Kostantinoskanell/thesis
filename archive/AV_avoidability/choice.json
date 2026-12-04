@@ -1,0 +1,408 @@
+{
+ "rule": "maximise the mean over the 4 conditions of success %; ties within 0.1 pts -> lower mean moving %, then fewer overrides, then grid order; chosen even if it does not beat Frozen (also run on the screen)",
+ "time": "2026-12-04T05:15:29+0200",
+ "prereg_sha256": "90b8b00aeb1054eecf8f526749d527f563d8d206ffa6e08e1cbadff270d684ec",
+ "screen_rows": 18720,
+ "chosen_index": 9,
+ "chosen_cfg": {
+  "response": "auto",
+  "ttc_s": 1.0,
+  "e_thr": 0.5,
+  "k": 3,
+  "r_max_m": 4.0,
+  "hold_s": 0.2,
+  "jump_m": 0.5,
+  "robot_r_m": 0.35
+ },
+ "chosen_beats_frozen_on_screen": true,
+ "frozen": {
+  "arm": "Frozen SNNv2",
+  "grid_index": null,
+  "cfg": null,
+  "success_by_cond": {
+   "crowd": 61.39,
+   "fast_movers": 39.44,
+   "none": 83.06,
+   "pursuer": 52.78
+  },
+  "moving_by_cond": {
+   "crowd": 36.39,
+   "fast_movers": 58.89,
+   "none": 14.17,
+   "pursuer": 44.44
+  },
+  "mean_success": 59.167,
+  "mean_moving": 38.472,
+  "mean_override": 0.0
+ },
+ "table": [
+  {
+   "arm": "Frozen SNNv2",
+   "grid_index": null,
+   "cfg": null,
+   "success_by_cond": {
+    "crowd": 61.39,
+    "fast_movers": 39.44,
+    "none": 83.06,
+    "pursuer": 52.78
+   },
+   "moving_by_cond": {
+    "crowd": 36.39,
+    "fast_movers": 58.89,
+    "none": 14.17,
+    "pursuer": 44.44
+   },
+   "mean_success": 59.167,
+   "mean_moving": 38.472,
+   "mean_override": 0.0
+  },
+  {
+   "arm": "Frozen SNNv2+loom#0",
+   "grid_index": 0,
+   "cfg": {
+    "response": "brake",
+    "ttc_s": 1.0,
+    "e_thr": 0.3,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 33.61,
+    "fast_movers": 25.83,
+    "none": 66.94,
+    "pursuer": 23.61
+   },
+   "moving_by_cond": {
+    "crowd": 63.89,
+    "fast_movers": 73.06,
+    "none": 30.0,
+    "pursuer": 74.17
+   },
+   "mean_success": 37.5,
+   "mean_moving": 60.278,
+   "mean_override": 60.01
+  },
+  {
+   "arm": "Frozen SNNv2+loom#1",
+   "grid_index": 1,
+   "cfg": {
+    "response": "brake",
+    "ttc_s": 1.0,
+    "e_thr": 0.5,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 40.28,
+    "fast_movers": 30.28,
+    "none": 73.06,
+    "pursuer": 31.11
+   },
+   "moving_by_cond": {
+    "crowd": 56.67,
+    "fast_movers": 68.61,
+    "none": 24.17,
+    "pursuer": 66.39
+   },
+   "mean_success": 43.681,
+   "mean_moving": 53.958,
+   "mean_override": 35.88
+  },
+  {
+   "arm": "Frozen SNNv2+loom#2",
+   "grid_index": 2,
+   "cfg": {
+    "response": "brake",
+    "ttc_s": 2.0,
+    "e_thr": 0.3,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 25.0,
+    "fast_movers": 23.06,
+    "none": 59.17,
+    "pursuer": 10.56
+   },
+   "moving_by_cond": {
+    "crowd": 73.06,
+    "fast_movers": 76.39,
+    "none": 37.5,
+    "pursuer": 88.06
+   },
+   "mean_success": 29.444,
+   "mean_moving": 68.75,
+   "mean_override": 89.63
+  },
+  {
+   "arm": "Frozen SNNv2+loom#3",
+   "grid_index": 3,
+   "cfg": {
+    "response": "brake",
+    "ttc_s": 2.0,
+    "e_thr": 0.5,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 36.67,
+    "fast_movers": 25.83,
+    "none": 70.83,
+    "pursuer": 21.11
+   },
+   "moving_by_cond": {
+    "crowd": 60.56,
+    "fast_movers": 73.06,
+    "none": 27.5,
+    "pursuer": 76.67
+   },
+   "mean_success": 38.611,
+   "mean_moving": 59.444,
+   "mean_override": 51.89
+  },
+  {
+   "arm": "Frozen SNNv2+loom#4",
+   "grid_index": 4,
+   "cfg": {
+    "response": "away",
+    "ttc_s": 1.0,
+    "e_thr": 0.3,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 60.83,
+    "fast_movers": 38.06,
+    "none": 84.17,
+    "pursuer": 46.67
+   },
+   "moving_by_cond": {
+    "crowd": 28.33,
+    "fast_movers": 56.39,
+    "none": 8.89,
+    "pursuer": 41.94
+   },
+   "mean_success": 57.431,
+   "mean_moving": 33.889,
+   "mean_override": 34.41
+  },
+  {
+   "arm": "Frozen SNNv2+loom#5",
+   "grid_index": 5,
+   "cfg": {
+    "response": "away",
+    "ttc_s": 1.0,
+    "e_thr": 0.5,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 60.83,
+    "fast_movers": 37.78,
+    "none": 84.17,
+    "pursuer": 50.56
+   },
+   "moving_by_cond": {
+    "crowd": 34.44,
+    "fast_movers": 56.94,
+    "none": 13.33,
+    "pursuer": 43.61
+   },
+   "mean_success": 58.333,
+   "mean_moving": 37.083,
+   "mean_override": 20.24
+  },
+  {
+   "arm": "Frozen SNNv2+loom#6",
+   "grid_index": 6,
+   "cfg": {
+    "response": "away",
+    "ttc_s": 2.0,
+    "e_thr": 0.3,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 56.11,
+    "fast_movers": 32.78,
+    "none": 82.5,
+    "pursuer": 41.94
+   },
+   "moving_by_cond": {
+    "crowd": 28.33,
+    "fast_movers": 56.11,
+    "none": 9.72,
+    "pursuer": 36.11
+   },
+   "mean_success": 53.333,
+   "mean_moving": 32.569,
+   "mean_override": 57.06
+  },
+  {
+   "arm": "Frozen SNNv2+loom#7",
+   "grid_index": 7,
+   "cfg": {
+    "response": "away",
+    "ttc_s": 2.0,
+    "e_thr": 0.5,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 62.5,
+    "fast_movers": 34.17,
+    "none": 80.56,
+    "pursuer": 46.67
+   },
+   "moving_by_cond": {
+    "crowd": 32.5,
+    "fast_movers": 55.0,
+    "none": 13.61,
+    "pursuer": 44.44
+   },
+   "mean_success": 55.972,
+   "mean_moving": 36.389,
+   "mean_override": 31.09
+  },
+  {
+   "arm": "Frozen SNNv2+loom#8",
+   "grid_index": 8,
+   "cfg": {
+    "response": "auto",
+    "ttc_s": 1.0,
+    "e_thr": 0.3,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 61.94,
+    "fast_movers": 37.5,
+    "none": 84.17,
+    "pursuer": 54.72
+   },
+   "moving_by_cond": {
+    "crowd": 31.94,
+    "fast_movers": 57.78,
+    "none": 11.67,
+    "pursuer": 38.89
+   },
+   "mean_success": 59.583,
+   "mean_moving": 35.069,
+   "mean_override": 12.14
+  },
+  {
+   "arm": "Frozen SNNv2+loom#9",
+   "grid_index": 9,
+   "cfg": {
+    "response": "auto",
+    "ttc_s": 1.0,
+    "e_thr": 0.5,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 64.72,
+    "fast_movers": 38.33,
+    "none": 83.33,
+    "pursuer": 54.17
+   },
+   "moving_by_cond": {
+    "crowd": 31.39,
+    "fast_movers": 56.94,
+    "none": 12.78,
+    "pursuer": 41.39
+   },
+   "mean_success": 60.139,
+   "mean_moving": 35.625,
+   "mean_override": 7.09
+  },
+  {
+   "arm": "Frozen SNNv2+loom#10",
+   "grid_index": 10,
+   "cfg": {
+    "response": "auto",
+    "ttc_s": 2.0,
+    "e_thr": 0.3,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 60.83,
+    "fast_movers": 35.28,
+    "none": 83.06,
+    "pursuer": 50.83
+   },
+   "moving_by_cond": {
+    "crowd": 27.78,
+    "fast_movers": 59.17,
+    "none": 10.28,
+    "pursuer": 35.83
+   },
+   "mean_success": 57.5,
+   "mean_moving": 33.264,
+   "mean_override": 23.41
+  },
+  {
+   "arm": "Frozen SNNv2+loom#11",
+   "grid_index": 11,
+   "cfg": {
+    "response": "auto",
+    "ttc_s": 2.0,
+    "e_thr": 0.5,
+    "k": 3,
+    "r_max_m": 4.0,
+    "hold_s": 0.2,
+    "jump_m": 0.5,
+    "robot_r_m": 0.35
+   },
+   "success_by_cond": {
+    "crowd": 61.39,
+    "fast_movers": 38.33,
+    "none": 81.11,
+    "pursuer": 52.78
+   },
+   "moving_by_cond": {
+    "crowd": 33.33,
+    "fast_movers": 53.06,
+    "none": 13.89,
+    "pursuer": 40.28
+   },
+   "mean_success": 58.403,
+   "mean_moving": 35.139,
+   "mean_override": 11.93
+  }
+ ]
+}

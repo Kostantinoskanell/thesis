@@ -116,8 +116,10 @@ would change the story in three ways:
 3. **The moving-obstacle collision floor is the main failure mode.** About 90 % of no-shift failures,
    15.5 % of episodes rising to 37–56 % under E4, the same in every arm including the kinematic robot and
    the offline ceilings; side hits by movers the robot was not moving towards. No arm moves it; the lever
-   is the navigator's input (obstacle velocity / looming, M12), and whether these collisions are
-   avoidable at all is being tested (AV, pending, not verified).
+   is the navigator's input (obstacle velocity / looming, M12). AV shows that 72–96 % of these collisions are
+   avoidable by a velocity-aware MPC, which is SNN v2's own T1 teacher except under the pursuer. So the floor is
+   mainly a student–teacher motion-perception gap, not a property of the world
+   [src: archive/AV_avoidability/README.md].
 
 If adopted, H1′ and the "adaptation map" of Chapter 5 would be restated as "plasticity = safety layer,
 not adaptation" (D39 and the D30/D32/D34 amendments, themselves PROPOSED), and the abstract,

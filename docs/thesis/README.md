@@ -19,7 +19,7 @@ truth; these chapters only *report* them.
 | [08_energy.md](08_energy.md) | 8 Energy | M6 → E1 v2 → QNN twin → SNN v2 881 nJ; cost of learning; locomotion incl. L9, L9c; full stack µJ/m (L-C); CIM pointer |
 | [09_fpga.md](09_fpga.md) | 9 FPGA | reframed H3, architecture, memory budget, H3a–H3e, golden model + HLS (F1), F2 plasticity engine (W2, C-sim only) |
 | [10_discussion.md](10_discussion.md) | 10 Discussion | answers (Table 10.1, W2 rows), synthesis incl. **§10.2(d) proposed W2 reframing**, **limitations (§10.3, 14 items)**, **compute-in-memory (§10.4)**, process lessons, literature |
-| [11_future_work.md](11_future_work.md) | 11 Future work | M12 velocity/looming input (AV pending), different rule family for H1, adaptive gate / latency-aware D34, noise control, stronger DR, walker speed tracking, θ = 1 buffer, tier-2 devices, FPGA synthesis (licence), real robot |
+| [11_future_work.md](11_future_work.md) | 11 Future work | M12 motion-information input to close the student–teacher gap (AV done), different rule family for H1, adaptive gate / latency-aware D34, noise control, stronger DR, walker speed tracking, θ = 1 buffer, tier-2 devices, FPGA synthesis (licence), real robot |
 
 ## Chapter status
 
