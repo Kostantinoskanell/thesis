@@ -1,0 +1,50 @@
+{
+ "title": "L-C3 amendment 1: exploratory teacher-speed arms",
+ "written_utc": "2026-12-04T05:27:06Z",
+ "status": "written after screening (choice.json) and before any evaluation episode (env seeds 93000-95999)",
+ "why": "The pre-registered screening rule chose S3_dagger_sw: it is the only candidate that passed the fall guard (screening fall % <= e_lc2 + 1.0). But S3 is barely faster than the L-C2 walker (screening speed 0.420 vs 0.418; teacher 0.464), so the confirmatory n_lc3 arm cannot test the speed hypothesis. The three candidates that reached teacher-level speed (S1_gain 0.462, S2a_ppo_w2 0.464, S2b_ppo_w1 0.457 m/s) all failed the fall guard (3.2 / 2.5 / 2.5 % vs 1.2 %; 600 episodes each). The confirmatory analysis stays exactly as registered (n_lc3 = S3). To still answer 'does teacher-level forward speed help?', two teacher-speed candidates are added as EXPLORATORY arms on the same evaluation seeds.",
+ "exploratory_arms": {
+  "x_s2a": {
+   "ckpt": "assets/lc3/s2a_ppo_w2/lc3_ppo_w2_s{k}.pt",
+   "rule": "PPO mechanism: the teacher-level-speed candidate closest to the teacher's screening speed"
+  },
+  "x_s1": {
+   "ckpt": "assets/lc3/s1_gain/lc3_gain_s{k}.pt",
+   "rule": "gain mechanism (no training): the only gain candidate, teacher-level speed"
+  }
+ },
+ "not_added": "S2b_ppo_w1 (same mechanism as S2a, further from the teacher's speed, lowest screening success).",
+ "execution": "scripts/lc3_run.py --spec x_s2a=c_snn,<ckpt>,1.0 --spec x_s1=c_snn,<ckpt>,1.0, same seeds/layout as the confirmatory run (trajectories for i < 5), separate file results/episodes_exploratory.jsonl (the locked analysis asserts exactly 5 arms); analysis scripts/lc3_explore.py (new, reuses lc3_analysis functions unchanged).",
+ "exploratory_contrasts": {
+  "family_X (Holm over these rows, labelled exploratory)": [
+   "(x_s2a) - (c_snn) success",
+   "(x_s2a) - (b_teacher) success, TOST +-5",
+   "(x_s2a) - (e_lc2) success",
+   "(x_s1) - (c_snn) success",
+   "(x_s1) - (b_teacher) success, TOST +-5",
+   "(x_s1) - (e_lc2) success"
+  ],
+  "descriptive": [
+   "speed, moving-collision hazard per 100 s, moving / static collision %, fall %, 5-way split, uJ/m, time to goal, concordance vs e_lc2 and b_teacher; isolated walking on heldout_b"
+  ]
+ },
+ "prediction": "From screening (exploratory, 600 episodes): teacher speed buys fewer moving-obstacle collisions but more falls and static collisions, so little or no net success gain over e_lc2.",
+ "choice_sha256": "47fdbfb81b20356f0a4f7065ce2906654b6599daa76ead0be13ed963855cf480",
+ "preregistration_sha256": "4f605950da0bd73b5a2e0a682fa933af96d248a410d5e17961e20479318032b5",
+ "code_sha256": {
+  "scripts/lc3_amend1.py": "14c5980c0f38dc974ac1f4780f0440069c2f61aab7b7bfc2252ee87638c864ad",
+  "scripts/lc3_explore.py": "7475457875270b7ad9d51523b478507a6cffad3848c76351e8e82c64175d2b1a",
+  "scripts/lc3_run.py": "566f6740baf414bb07025665ececbe46ae677c570622841cd0a6fa79f9274702",
+  "scripts/lc3_core.py": "19e7507e1c4bef2e9ad6bf8bc7cf925a32239cb4777f7ad49e5c2e8b691b2365",
+  "scripts/lc3_analysis.py": "6b26c72f24eb82b3b28aa0138c89b2e8935f2efbd0458303b70cd5bdc2beeaee",
+  "assets/lc3/s2a_ppo_w2/lc3_ppo_w2_s0.pt": "43082cd08830c98f85ab7752a041946a4d34e9310a8f5a525cb8a1abda4d2b4f",
+  "assets/lc3/s2a_ppo_w2/lc3_ppo_w2_s1.pt": "d6dfd04b22aad51e257291625b64c28f38223311066230ff154b20898d7b8edb",
+  "assets/lc3/s2a_ppo_w2/lc3_ppo_w2_s2.pt": "17445e5b17a1e7581ae9aad42b570bac5e2e72d7196547f9d039c88dc19e2018",
+  "assets/lc3/s1_gain/lc3_gain_s0.pt": "5f77e59a5487e45dd200ac035a90586b40a4af2c7d782befa579713afc5f92ec",
+  "assets/lc3/s1_gain/lc3_gain_s1.pt": "724816f01b03670c848d1ce37be51c598c2ec83c7bd01620bb628066e0809119",
+  "assets/lc3/s1_gain/lc3_gain_s2.pt": "e9ca7270f68effb1b41f547f9d936292b0a297383d08425bbde85a096e3630b0",
+  "assets/lc3/s3_dagger_sw/lc3_dsw_s0.pt": "689b0e2914f0c8bad7db3a9409156dbc7b14d09078da1b706cf7adc96ccb7e9d",
+  "assets/lc3/s3_dagger_sw/lc3_dsw_s1.pt": "3353d84b75c394a3a8e1000b24b4128aabcdd5781636603a1bb4c3c85f0102ee",
+  "assets/lc3/s3_dagger_sw/lc3_dsw_s2.pt": "6ff57c11ee2245b6d09c5dd26c73b393888b3cebecfe013b1818a4a39b8ef38d"
+ }
+}

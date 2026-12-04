@@ -1,0 +1,19 @@
+{
+ "chosen": "S3_dagger_sw",
+ "fallback_used": false,
+ "eligible": {
+  "S1_gain": false,
+  "S2a_ppo_w2": false,
+  "S2b_ppo_w1": false,
+  "S3_dagger_sw": true
+ },
+ "speed_distance_to_teacher": {
+  "S1_gain": 0.00214118515855366,
+  "S2a_ppo_w2": 0.0003758325553182562,
+  "S2b_ppo_w1": 0.006319018370711915,
+  "S3_dagger_sw": 0.0440791935685545
+ },
+ "teacher_scale": 0.874,
+ "n_lc3_ckpt": "assets/lc3/s3_dagger_sw/lc3_dsw_s{k}.pt"
+} 
+sha256 47fdbfb81b20356f0a4f7065ce2906654b6599daa76ead0be13ed963855cf480

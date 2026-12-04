@@ -308,3 +308,11 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
 * **GIF viewed** (crowd G1). The velocity-aware MPC holds its line, times past the movers and reaches the goal at 12.3 s. Frozen, positions-only and the reflex are all hit by a mover near the goal at 12.7–13.0 s.
 * **Reading.** Problem B is mostly an SNN v2 student–teacher motion-perception gap (T1 already avoids it), not a world property. M12 re-scoped.
 * **Applied:** D32 amendment, ROADMAP AV row + M12 row, thesis Ch10/Ch11/README. The 25 MB of trajectories are git-ignored.
+
+### 2026-12-04 09:05 — L-C3 verified + committed
+* **Locks and timing.**
+  * prereg `4f605950…` (06:39 local) → choice `47fdbfb8…` (07:25) → amendment 1 `790030f5…` (07:27:06) → first evaluation episode 07:27:12.
+  * Deviation: the locked rule picked S3, which did not speed up, so the teacher-speed walkers enter only as exploratory arms (registered after the screening was seen).
+* **Recomputed (120 units):** teacher 82.3, original 76.5, LC2 78.5, slowed teacher 80.2, S3 75.4, S2a 76.8, S1 78.0. This gives P3 = −2.1, P2 = −1.1 and P1 = −6.9, matching the agent's report.
+* **GIF viewed** (all-fail, seed 93011). Teacher, original, S3 and S2a are all hit by the mover sweeping along the spawn wall at 2.6–3.7 s. The slowed teacher lets it pass, then is hit by another mover at 11.9 s.
+* **Reading.** Exposure time is about ⅓ of the walker gap. Raising forward speed alone doesn't help, because it brings falls. Next lever: yaw / turn tracking. D33 amended, ROADMAP row added.

@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "kind": "snn",
+  "data": "data/l9_data/teacher_0.npz,data/l9_data/teacher_1.npz,data/l9_data/teacher_2.npz,data/l9_final/own_t2c_sp_s1.npz,data/lc3_data/sw_r1_s1.npz,data/lc3_data/sw_r2_s1.npz",
+  "label_key": "label",
+  "out": "assets/lc3/s3_dagger_sw/lc3_dsw_s1.pt",
+  "init": "data/lc2_final/lc2_s1.pt",
+  "T": 2,
+  "carry": true,
+  "lam": 0.3,
+  "enc_lam": 0.3,
+  "epochs": 10,
+  "lr": 0.0005,
+  "lr_final": 5e-05,
+  "win_batch": 32,
+  "window": 32,
+  "burn_in": 8,
+  "batch": 512,
+  "seed": 301,
+  "name": "lc3_dsw_s1",
+  "no_graph": false,
+  "device": "cuda",
+  "final_val_mse": 0.02847256138920784
+ },
+ "log": [
+  {
+   "epoch": 0,
+   "train_mse": 0.029135791074882435,
+   "activity": 0.06288809915190761,
+   "val_mse": 0.02935267798602581,
+   "val_activity": 0.044531531631946564
+  },
+  {
+   "epoch": 1,
+   "train_mse": 0.028965679842969695,
+   "activity": 0.06248834716205735,
+   "val_mse": 0.028986413031816483,
+   "val_activity": 0.044175729155540466
+  },
+  {
+   "epoch": 2,
+   "train_mse": 0.028752109428457163,
+   "activity": 0.0622852534715434,
+   "val_mse": 0.028988895937800407,
+   "val_activity": 0.0445406436920166
+  },
+  {
+   "epoch": 3,
+   "train_mse": 0.02853478019040849,
+   "activity": 0.06197807286249171,
+   "val_mse": 0.02866366133093834,
+   "val_activity": 0.044167857617139816
+  },
+  {
+   "epoch": 4,
+   "train_mse": 0.028302063107607068,
+   "activity": 0.06162083347055802,
+   "val_mse": 0.028663020581007004,
+   "val_activity": 0.04402640089392662
+  },
+  {
+   "epoch": 5,
+   "train_mse": 0.02820944531202548,
+   "activity": 0.0615198526484394,
+   "val_mse": 0.028742488473653793,
+   "val_activity": 0.0436069592833519
+  },
+  {
+   "epoch": 6,
+   "train_mse": 0.028076384424114507,
+   "activity": 0.06132427897970697,
+   "val_mse": 0.028557389974594116,
+   "val_activity": 0.043826229870319366
+  },
+  {
+   "epoch": 7,
+   "train_mse": 0.02793547892075947,
+   "activity": 0.06128200194252555,
+   "val_mse": 0.02859625592827797,
+   "val_activity": 0.043656300753355026
+  },
+  {
+   "epoch": 8,
+   "train_mse": 0.027924417121647057,
+   "activity": 0.061328291257992204,
+   "val_mse": 0.028658010065555573,
+   "val_activity": 0.043475307524204254
+  },
+  {
+   "epoch": 9,
+   "train_mse": 0.02776328680054246,
+   "activity": 0.06123495496776821,
+   "val_mse": 0.02847256138920784,
+   "val_activity": 0.04364291951060295
+  }
+ ],
+ "seconds": 299.763787984848
+}

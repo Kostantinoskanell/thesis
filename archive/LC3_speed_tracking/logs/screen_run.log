@@ -1,0 +1,33 @@
+[2026-12-04 07:06:10] started runner 945290
+2400 episodes to run (0 already in archive/LC3_speed_tracking/results/screen/episodes.jsonl)
+[200/2400] 46s
+[400/2400] 91s
+[600/2400] 137s
+[800/2400] 181s
+[1000/2400] 229s
+[1200/2400] 276s
+[1400/2400] 322s
+[1600/2400] 368s
+[1800/2400] 414s
+[2000/2400] 458s
+[2026-12-04 07:14:16] paused runner 945290 (children  945295  945296 ) during distillation
+[2026-12-04 07:19:15] started runner 971467
+285 episodes to run (2115 already in archive/LC3_speed_tracking/results/screen/episodes.jsonl)
+[200/285] 44s
+[285/285] 62s
+[2026-12-04 07:20:18] runner 971467 exited rc=0
+[2026-12-04 07:20:18] started runner 974615
+600 episodes to run (2400 already in archive/LC3_speed_tracking/results/screen/episodes.jsonl)
+[200/600] 47s
+[400/600] 93s
+[600/600] 139s
+[2026-12-04 07:22:37] runner 974615 exited rc=0
+[2026-12-04 07:22:38] started runner 981501
+1200 episodes to run (3000 already in archive/LC3_speed_tracking/results/screen/episodes.jsonl)
+[200/1200] 33s
+[400/1200] 64s
+[600/1200] 97s
+[800/1200] 128s
+[1000/1200] 160s
+[1200/1200] 191s
+[2026-12-04 07:25:50] runner 981501 exited rc=0

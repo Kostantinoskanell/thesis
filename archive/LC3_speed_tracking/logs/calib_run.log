@@ -1,0 +1,24 @@
+4200 episodes to run (0 already in archive/LC3_speed_tracking/results/calib/episodes.jsonl)
+[200/4200] 48s
+[400/4200] 99s
+[600/4200] 142s
+[800/4200] 191s
+[1000/4200] 244s
+[1200/4200] 291s
+[1400/4200] 340s
+[1600/4200] 387s
+[1800/4200] 432s
+[2000/4200] 472s
+[2026-12-04 06:47:50] calib paused (killed PIDs 896741/896743/896744) while S3 s0 distillation runs (RSS budget)
+2040 episodes to run (2160 already in archive/LC3_speed_tracking/results/calib/episodes.jsonl)
+[200/2040] 48s
+[400/2040] 96s
+[600/2040] 143s
+[800/2040] 188s
+[1000/2040] 234s
+[1200/2040] 279s
+[1400/2040] 323s
+[1600/2040] 371s
+[1800/2040] 420s
+[2000/2040] 470s
+[2040/2040] 479s

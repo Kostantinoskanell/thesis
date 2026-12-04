@@ -1,0 +1,196 @@
+{
+ "title": "L-C3: forward-speed tracking of the spiking walker at navigator commands + speed-matched teacher control",
+ "written_utc": "2026-12-04T04:39:07Z",
+ "status": "written before any training run of a registered candidate recipe (only exploratory pilots with seed 999 exist: assets/lc3/pilot/, archive/LC3_speed_tracking/pilot/), before any calibration episode (env seeds 90000-92099), screening episode (90500-92699) or evaluation episode (93000-95999). A parity check re-ran 60 archived L-C/L-C2 rows (seeds 14000+/86000+) through lc3_core: 120/120 identical except wall_s.",
+ "question": "L-C: spiking walker t2c_sp in the full stack is -5.9 pts success vs the MLP teacher walker; L-C2 closed-loop DAgger closed only 0.23 of the gap. L-C2 exploratory (post hoc): the per-second moving-collision hazard is the same for teacher and spiking walkers (1.39 / 1.40 / 1.50 per 100 s), but the spiking walkers are slower (0.40-0.42 vs 0.46 m/s) and therefore exposed longer. (1) Does a walker that tracks forward speed at navigator commands as well as the teacher close the gap? (2) Does slowing the teacher to the spiking walker's speed reproduce the gap (is the gap 'just speed')?",
+ "pilot_facts_used_for_design": [
+  "In-stack (L-C2 R1 data, original walker): forward command 0.6 m/s is held 72 % of decisions; body-frame vx there is 0.421 m/s. Isolated walking under the navigator command chain (scripts/lc3_navchain_walk.py): teacher vx 0.460 at 'forward', lc2_s0 0.422, t2c_sp_s0 0.415.",
+  "PPO pilot (lc3_ppo.py, lc2_s0, seed 999, the S2a recipe below): forward vx 0.422 -> 0.503 in the chain test, 0 falls; 3.1 s / iteration, 2.4 GB RSS.",
+  "Gain pilot (lc2_s0): g 1.2 -> chain forward vx 0.501, g 1.4 -> 0.560, 0 falls.",
+  "Speed-weighted distillation pilot (S3 recipe, seed 999): 5 min, 4.1 GB peak RSS; chain forward vx 0.426 (lc2_s0 0.422), i.e. little speed effect, kept as a registered candidate anyway."
+ ],
+ "seeds": {
+  "calibration": "env seeds 90000 + 1000k + i, i < 100 (net k = 0, 1, 2)",
+  "screening": "env seeds 90500 + 1000k + i, i < 200",
+  "evaluation": "env seeds 93000 + 1000k + i, i < 1000 -> 3000 episodes per arm, 15000 total",
+  "training": "PPO / distillation torch + numpy seed 300 + k (L9/L9b/L9c used 0-2, pilots 999); PPO rollouts use MuJoCo reset draws from default_rng(20_000_300 + k) and the command chain default_rng([4242, 300 + k])",
+  "disjointness": "scanned every .json/.jsonl/.csv under archive/, data/, competition/ (22,413 files, fields seed / env_seed): no seed in 89000-129999 except L-C2 pilot 89900-89939 and P2 123xxx. Known env-seed ranges: L-C 14000-16999 (pilot 11900-13919), L-C2 80000-88999 + 89900-89999, L9c 17000-17159, P2/P3 screening 50000/60000, L9 demo 77000-77019, AV 55000-55099 (env 5.5M), walker walk-test seeds 100-199 / 9000-9359 (different RNG stream)."
+ },
+ "candidates": {
+  "common": "every candidate starts from the L-C2 walker lc2_s{k} (best existing spiking walker: fewer falls, slightly faster than t2c_sp); walker seed k goes with navigator net k",
+  "S1_gain": {
+   "what": "lc2_s{k} with a forward-command input gain g_k folded into its observation normalisation (obs index 45: mean' = m/g, std' = (s + 0.01)/g - 0.01; no weight trained, same energy model)",
+   "calibration": "grid g in [1.0, 1.1, 1.2, 1.3, 1.4, 1.5]; per k, linear interpolation of g at which the in-stack speed (sum path / sum t) on net k's calibration seeds equals the teacher's on the same seeds (3 decimals; outside the grid -> nearest grid point)",
+   "ckpt": "assets/lc3/s1_gain/lc3_gain_s{k}.pt"
+  },
+  "S2a_ppo_w2": {
+   "what": "PPO fine-tune (scripts/lc3_ppo.py = l9c_ppo + navigator command chain on 75 % of envs + forward-speed reward -W |v_x - c_x| dt), W = 2.0, final iterate",
+   "args": {
+    "iters": 80,
+    "envs": 256,
+    "horizon": 48,
+    "epochs": 4,
+    "minibatches": 4,
+    "lr": 5e-05,
+    "clip": 0.2,
+    "gamma": 0.99,
+    "lam_gae": 0.95,
+    "log_std0": -2.3,
+    "bc0": 1.0,
+    "bc1": 0.2,
+    "bc_scale": 50.0,
+    "power_w": 0.0,
+    "fall_penalty": 5.0,
+    "pg_mask_diverged": 0.001,
+    "dev_levels": 0,
+    "nav_frac": 0.75,
+    "seed": "300 + k",
+    "speed_w": 2.0
+   },
+   "init": "data/lc2_final/lc2_s{k}.pt",
+   "ckpt": "assets/lc3/s2a_ppo_w2/lc3_ppo_w2_s{k}.pt"
+  },
+  "S2b_ppo_w1": {
+   "what": "as S2a with W = 1.0",
+   "args": {
+    "iters": 80,
+    "envs": 256,
+    "horizon": 48,
+    "epochs": 4,
+    "minibatches": 4,
+    "lr": 5e-05,
+    "clip": 0.2,
+    "gamma": 0.99,
+    "lam_gae": 0.95,
+    "log_std0": -2.3,
+    "bc0": 1.0,
+    "bc1": 0.2,
+    "bc_scale": 50.0,
+    "power_w": 0.0,
+    "fall_penalty": 5.0,
+    "pg_mask_diverged": 0.001,
+    "dev_levels": 0,
+    "nav_frac": 0.75,
+    "seed": "300 + k",
+    "speed_w": 1.0
+   },
+   "init": "data/lc2_final/lc2_s{k}.pt",
+   "ckpt": "assets/lc3/s2b_ppo_w1/lc3_ppo_w1_s{k}.pt"
+  },
+  "S3_dagger_sw": {
+   "what": "speed-weighted distillation: one more DAgger fine-tune of lc2_s{k} on the L-C2 navigator-driven rounds R1 + R2 (teacher labels) re-weighted by the forward-speed deficit (w = 1 + clip((c_x - v_x)/0.1, 0, 4) where c_x > 0; scripts/lc3_weight_data.py) + L9 teacher data teacher_0-2 + own_t2c_sp_s{k} (unweighted)",
+   "args": "scripts/l9_distill.py --kind snn --T 2 --carry --lam 0.3 --enc-lam 0.3 --seed 300+k --epochs 10 --lr 5e-4 --lr-final 5e-5 --init data/lc2_final/lc2_s{k}.pt (L-C2 / L9 stage-C settings)",
+   "ckpt": "assets/lc3/s3_dagger_sw/lc3_dsw_s{k}.pt"
+  },
+  "training_driver": "scripts/lc3_train.sh",
+  "stop_rule": "if no candidate reaches teacher-level speed (|screening speed - teacher| <= 0.01 m/s) the rule below still picks one (the closest eligible); no further training beyond these 4 recipes x 3 seeds"
+ },
+ "teacher_scale_calibration": {
+  "what": "speed-matched teacher g_tslow: teacher walker with every forward command component scaled by s (vx -> s vx; yaw-rate and lateral commands unchanged); applied by wrapping Go2RLWalker.set_command for one episode (scripts/lc3_core.py)",
+  "rule": "grid s in [0.70, 0.75, ..., 1.00]; linear interpolation of s at which the teacher's pooled in-stack speed on the calibration seeds (3 nets) equals the original spiking walker's (c_snn = t2c_sp_s{k}) pooled speed on the same seeds (3 decimals)",
+  "note": "slowing the forward command with an unchanged yaw-rate command also tightens turning radii; this is part of what 'slower teacher' means here and is reported as a caveat"
+ },
+ "screening": {
+  "arms": "b_teacher, e_lc2 (reference), S1_gain, S2a_ppo_w2, S2b_ppo_w1, S3_dagger_sw; plus g_tslow at s* (descriptive check of the calibration only)",
+  "episodes": "3 nets x 200 screening seeds = 600 per arm",
+  "rule": "eligible iff screening fall % <= e_lc2 fall % + 1.0 pts; among eligible minimise |speed - teacher speed| (sum path / sum t over the 600 episodes); ties within 0.005 m/s -> higher screening success, then lower walker nJ/step; if none eligible -> lowest screening fall % (flagged as stop-rule fallback). Written by scripts/lc3_select.py screen -> choice.json + choice.sha256 before any evaluation episode."
+ },
+ "evaluation": {
+  "arms": {
+   "b_teacher": "MLP teacher walker (= L-C / L-C2 arm b)",
+   "c_snn": "original t2c_sp_s{k}, float",
+   "e_lc2": "L-C2 walker lc2_s{k}, float",
+   "n_lc3": "chosen L-C3 candidate (choice.json), float",
+   "g_tslow": "speed-matched teacher (s* from calibration.json via choice.json)"
+  },
+  "episodes": "5 arms x 3 nets x 1000 seeds = 15000, paired by env seed; runner scripts/lc3_run.py (3 workers, gc.collect() per episode)",
+  "units": "(net, block of 25 consecutive seeds) = 120 units per arm (L-C / L-C2 protocol)",
+  "why_fresh_seeds": "the speed-matched-teacher question arose from post-hoc inspection of the L-C2 evaluation episodes (86000+); re-using those rows would test a hypothesis on the data that suggested it. All 5 arms therefore run on fresh seeds; archived rows are used only for the parity check.",
+  "power": "L-C/L-C2 unit SD of paired success differences 8.2-8.6 pts -> MDE ~2.3 pts (80 %, alpha 0.025); TOST +-5 power 0.98 at a true -2 pts"
+ },
+ "statistics": "P1 protocol: paired t on unit means (Wilcoxon as check), 95 % bootstrap CI (10 000 resamples of units, default_rng(0)), TOST by paired t (90 % CI), Holm within each family; scripts/lc3_analysis.py",
+ "primary_family_holm3": {
+  "P1": "(n_lc3) - (b_teacher) success: TOST +-5 pts (same margin as L-C H1 / L-C2 P1); supported iff Holm p < 0.05",
+  "P2": "(n_lc3) - (c_snn) success: two-sided paired t; supported iff Holm p < 0.05 and delta > 0",
+  "P3": "(g_tslow) - (b_teacher) success: two-sided paired t; supported iff Holm p < 0.05 and delta < 0"
+ },
+ "verdict_rules": {
+  "speed_fix": "closes the gap = P1; reduces the gap = P2 without P1; does not help = neither",
+  "speed_matched_teacher": "R = (g - b)/(c - b) with unit-bootstrap 95 % CI. P3 supported and CI of R contains 1 -> 'slowing the teacher reproduces the gap (consistent with just speed)'; P3 supported and R CI upper < 1 -> 'reproduces part of the gap'; P3 supported and R CI lower > 1 -> 'costs more than the gap'; P3 not supported -> 'exposure alone not supported'"
+ },
+ "secondary_family_holm": [
+  "(n) - (c) speed (m/s; unit speed = sum path / sum t)",
+  "(n) - (b) speed, TOST +-0.02 m/s",
+  "(g) - (c) speed, TOST +-0.02 m/s (calibration check)",
+  "(n) - (c) fall %",
+  "(n) - (c) moving-collision hazard per 100 s",
+  "(g) - (b) moving-collision hazard per 100 s",
+  "(n) - (c) stack uJ/m",
+  "(n) - (e) success",
+  "(g) - (c) success, TOST +-5"
+ ],
+ "descriptive": [
+  "5-way outcome split (reached / moving collision / static collision / fall only / timeout), per arm",
+  "hazard per 100 m, time to goal (both reached), tracking, walker nJ/step, energy split, per-net",
+  "episode concordance (lost / rescued, by outcome)",
+  "isolated walking, L9b heldout_b set (l9b_walktest), t2c_sp vs n_lc3: falls by command, tracking, int8 nJ/step (descriptive; heldout_b was used by L9b/L-C2 as replication set)",
+  "navigator-command-chain isolated speeds per command (scripts/lc3_navchain_walk.py)"
+ ],
+ "prediction": "S2a or S1 is chosen; P2 positive (+1 to +4 pts); P1 probably still not supported; P3: a slowed teacher loses some success (delta -1 to -4) but R < 1 (speed explains part of the gap, not all).",
+ "gifs": "full-stack side-by-side (teacher / original / new / speed-matched teacher) on the same seed: one evaluation seed where n_lc3 reaches the goal and c_snn ends in a moving-obstacle collision, one where all four fail; picked by a fixed rule from the logged rows (lowest seed meeting the condition, net 0 first); replays checked against the logged rows; chase-cam GIF of n_lc3",
+ "code_sha256": {
+  "scripts/lc3_core.py": "19e7507e1c4bef2e9ad6bf8bc7cf925a32239cb4777f7ad49e5c2e8b691b2365",
+  "scripts/lc3_run.py": "566f6740baf414bb07025665ececbe46ae677c570622841cd0a6fa79f9274702",
+  "scripts/lc3_ppo.py": "ee5874f79c8f14e23d6da6208e755647c227fede30983bb1a3602b6d3e89322f",
+  "scripts/lc3_weight_data.py": "145696124e2217f0995d8b5e6dfef583a7a7819984c78f9aa770249a24d1502a",
+  "scripts/lc3_select.py": "a8cc8bc1bd95d81a1d260b44b3d11de9f070999bcfaeff98698374e777f05ef0",
+  "scripts/lc3_analysis.py": "6b26c72f24eb82b3b28aa0138c89b2e8935f2efbd0458303b70cd5bdc2beeaee",
+  "scripts/lc3_parity.py": "dcb2b31f5f052bd0e0cef098ad21907a14b84572714d7586a087309288b19674",
+  "scripts/lc3_navchain_walk.py": "66fe063afbcef74bd9922d8fba4d5a00583f8e9a6e5230d405667830eb895af4",
+  "scripts/lc3_train.sh": "79a0e441b01e74a3db154daf5155e4fc7d51670dad5b40956174ea1ea7063c48",
+  "scripts/lc3_prereg.py": "428d7187857bafa2b9adc699695bdd77241b1fbc93c19113463f0f9406a9c97c",
+  "scripts/lc_core.py": "c4e3f501581d3ce88675edde8fc8a1b26c01e4209baa8792045a728d0f5e2f0a",
+  "scripts/lc_run.py": "763ad7c872a7ee036f7a3870f0279150cc6c34cd466e2e11cd89421eab06b1a8",
+  "scripts/lc_analysis.py": "dfdc61f5e1d8a7fcc1c4c611ca2ab324951478823ddd25ded722176dcd7c10f7",
+  "scripts/lc2_core.py": "8085dffdc6d98b53e039d6d038888de4fdecfbf55a5ea469774701bf4c96b597",
+  "scripts/l9c_ppo.py": "86b30e774c6d036620c805b799ef690f18602c928f94fd69aac581ddd3baee44",
+  "scripts/l9_distill.py": "75e6e9d4bbfb645e6d081524978fba1f5c4bcfae92c1c8957224a15b03f7ae34",
+  "scripts/l9b_walktest.py": "152e7bd3979e6c0dede36dc03176bb7d7f9b5d98d9249b9f443f7794c5bd79bd",
+  "scripts/l9_walktest.py": "ea19a4476f195c6373497d82a40d8fbb03f0453982c37371a324f79dd6177707",
+  "scripts/l9_stats.py": "4c5d00c53a34b45e2df3be42a8139455ab107edbd7d437e71246924121473e64",
+  "scripts/l9_energy.py": "96c7e90ae27d9a5094a018ed3cee844c3f759b010d273d4351190486bbd3e97f",
+  "scripts/l9_variants.py": "5a3393cb04971dccb0df599987de2433dba57f15aa6e6aafde7fe0e21654e2d6",
+  "scripts/p2_shifts.py": "a0ef90279fd244585b1606aaa7b82ed3d3b6c197a2913a4bd0d51e1be228421f",
+  "src/nmc/locomotion/np_popsan.py": "7411061c216de949c0c976433d489350accf6c54c811e2a56c22801137b09be7",
+  "src/nmc/locomotion/l9_io.py": "167dc74976f26e8efb8603e0c29198d9e1503bb63083b3c414242d3d6d7a0631",
+  "src/nmc/locomotion/mujoco_walker.py": "d51009204b11c87b5245c3ce841a801dd96aa84ac91ea8c7a738c0a1502cb603",
+  "src/nmc/locomotion/popsan_actor.py": "4b0a11c12ffbda1a45c968bb56dda8eac5ccee231cdef8dc98b644c58ea5f3be",
+  "src/nmc/locomotion/l9b_protocol.py": "d7a8a5b60083ed49bf1db0058edf32932e10eed7243548a859d9dec19cfcbdf6",
+  "src/nmc/envs/go2_nav_env.py": "7ea785b8229ca9871e61e5d1246113679520e55de2973f6c42da47985a301743",
+  "src/nmc/platform/go2_rl_walker.py": "cad5507d4fbfc432f9476ec62f34e65b7a66cef4ae6b723c0d4ef6c2a05d411b",
+  "src/nmc/controllers/snn_v2.py": "d6b70732748f04cd7b20d635b3ad145405b000b4dc15129636c5086a7c5581fb",
+  "src/nmc/eval/energy_v2.py": "6f8b3ee103614acfd19a401126b36d12667b76a2f8212b213a69b3387b4ae7ca",
+  "assets/go2_policy_export.npz": "3ec53111e6eb6a0fc2e9cea8897c74de31b04b1d2888b6a21aae2b467dce7be6",
+  "assets/snn_v2/snn_v2_seed0.pt": "a7dad956c5811eff0c9c6326ac61f7a27e7367f6e4069927d75422c348b20267",
+  "assets/snn_v2/snn_v2_seed1.pt": "4fb0731958aff16425a988a398c26380cc4b42ff161b125e28723792a0ae9c49",
+  "assets/snn_v2/snn_v2_seed2.pt": "6d42273c9c572be7e5ae81fb21f36aac19161d8f54670e14845208541539b8bb",
+  "data/l9_final/t2c_sp_s0.pt": "a732d25d7eabf2dc608045a19a92534e7393619637717377c73925f0d7c12419",
+  "data/l9_final/t2c_sp_s1.pt": "1b26b03915f00937c99b864ce62e46d0c72c2253b7bc96322b61d269e7e1bbdf",
+  "data/l9_final/t2c_sp_s2.pt": "9c7f65362ddc762141548dca6cc796f848684d31d3a7734af4412ca01918d7d4",
+  "data/lc2_final/lc2_s0.pt": "799af297c5ee1f5b73844b0213c1b8b2383ee7b67b802a3ff9db2b4733aaba2b",
+  "data/lc2_final/lc2_s1.pt": "1f3e42aca10940a254064caf735e49637a1f1acbfb2841f512788860ef49e475",
+  "data/lc2_final/lc2_s2.pt": "bdbfc22926cc3e5c9bfc3a95b3ed454b41262027f913e4c47be13624848e4f30",
+  "data/l9_final/own_t2c_sp_s0.npz": "f4be268f453daee7ccb9caac976727a0a03ac3f3da2792a68b77e457998f44c4",
+  "data/l9_final/own_t2c_sp_s1.npz": "a3f38d53605c2a8f4da0eb60f7594bfe0668f81d820d7eb7504cc55ad6d79a42",
+  "data/l9_final/own_t2c_sp_s2.npz": "366cf532ed951232bf3a9b1dcd1c38956c0d56d20efa3788fc79896a1febbefe",
+  "data/lc3_data/sw_r1_s0.npz": "9d7008b257f64d930c4ba0c3336362255b983a018d91ec11f195958d29005428",
+  "data/lc3_data/sw_r2_s0.npz": "3ef971be80c21dea7f9e61b659b60515f0df7447fdbf055bce08a1ca6e01aa6e",
+  "data/lc3_data/sw_r1_s1.npz": "9252bdc658466bc5f0d18e79f07e831151f4036ab2d0bcdc2d4ddac805909265",
+  "data/lc3_data/sw_r2_s1.npz": "a3a41a57348fe04506080a37f938e0cee560554c125e8ffee63e0af7b25840eb",
+  "data/lc3_data/sw_r1_s2.npz": "39babc4607866eb16de82fead83a7f7980165bd68bc31e9789527da0b4df4b04",
+  "data/lc3_data/sw_r2_s2.npz": "2fef80927a74408ce88fdf47d1582882fc3bcad587a80f6f48eb7359af2ee17f",
+  "data/l9_data/teacher_0.npz": "c9d4381dca0e440e54b8919c0990eafe54bb65383164a7c6d4b98de958dbbd0b",
+  "data/l9_data/teacher_1.npz": "b73aa83295ab35bd8888d49162d4f5a5a2e396d4b7b91252113c5f2e42025712",
+  "data/l9_data/teacher_2.npz": "c23ca8650915eb62a29087ea9b5b9e33c79857fbeb9841c0c2f06321e6e018f6"
+ }
+}

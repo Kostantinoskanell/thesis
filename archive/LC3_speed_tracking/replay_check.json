@@ -1,0 +1,243 @@
+{
+ "episodes": {
+  "allfail": [
+   0,
+   93011
+  ],
+  "avoid": [
+   0,
+   93023
+  ]
+ },
+ "allfail_b_teacher": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 71,
+   "t": 2.84,
+   "path_m": 0.6838998175215056
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 71,
+   "t": 2.84,
+   "path_m": 0.6838998175215056
+  },
+  "match": true
+ },
+ "allfail_c_snn": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 67,
+   "t": 2.68,
+   "path_m": 0.6839157090456077
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 67,
+   "t": 2.68,
+   "path_m": 0.6839157090456077
+  },
+  "match": true
+ },
+ "allfail_n_lc3": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 95,
+   "t": 3.8,
+   "path_m": 1.1965753656675988
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 95,
+   "t": 3.8,
+   "path_m": 1.1965753656675988
+  },
+  "match": true
+ },
+ "allfail_x_s2a": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 87,
+   "t": 3.48,
+   "path_m": 1.1604082767297155
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 87,
+   "t": 3.48,
+   "path_m": 1.1604082767297155
+  },
+  "match": true
+ },
+ "allfail_g_tslow": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 297,
+   "t": 11.88,
+   "path_m": 4.2297434752871395
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 297,
+   "t": 11.88,
+   "path_m": 4.2297434752871395
+  },
+  "match": true
+ },
+ "avoid_b_teacher": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 308,
+   "t": 12.32,
+   "path_m": 5.939340379042488
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 308,
+   "t": 12.32,
+   "path_m": 5.939340379042488
+  },
+  "match": true
+ },
+ "avoid_c_snn": {
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 270,
+   "t": 10.8,
+   "path_m": 4.577977206000533
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "kind": "dynamic",
+   "fell": 0,
+   "decisions": 270,
+   "t": 10.8,
+   "path_m": 4.577977206000533
+  },
+  "match": true
+ },
+ "avoid_n_lc3": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 398,
+   "t": 15.92,
+   "path_m": 6.851538239833047
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 398,
+   "t": 15.92,
+   "path_m": 6.851538239833047
+  },
+  "match": true
+ },
+ "avoid_x_s2a": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 339,
+   "t": 13.56,
+   "path_m": 6.295575994683005
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 339,
+   "t": 13.56,
+   "path_m": 6.295575994683005
+  },
+  "match": true
+ },
+ "avoid_g_tslow": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 342,
+   "t": 13.68,
+   "path_m": 5.924674091061126
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 342,
+   "t": 13.68,
+   "path_m": 5.924674091061126
+  },
+  "match": true
+ },
+ "avoid_n_lc3_chase": {
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 398,
+   "t": 15.92,
+   "path_m": 6.851538239833047
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "kind": "",
+   "fell": 0,
+   "decisions": 398,
+   "t": 15.92,
+   "path_m": 6.851538239833047
+  },
+  "match": true
+ }
+}

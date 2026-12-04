@@ -1,0 +1,1210 @@
+{
+ "compared": 120,
+ "identical": 120,
+ "ignored_fields": [
+  "cmd_scale",
+  "wall_s"
+ ],
+ "rows": [
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 86000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 86000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 86001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 86001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 86002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 86002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 86003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 86003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 87000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 87000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 87001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 87001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 87002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 87002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 87003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 87003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 88000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 88000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 88001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 88001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 88002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 88002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 88003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 88003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 86000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 86000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 86001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 86001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 86002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 86002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 86003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 86003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 87000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 87000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 87001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 87001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 87002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 87002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 87003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 87003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 88000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 88000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 88001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 88001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 88002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 88002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 88003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 88003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 0,
+   "seed": 86000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 0,
+   "seed": 86000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 0,
+   "seed": 86001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 0,
+   "seed": 86001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 0,
+   "seed": 86002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 0,
+   "seed": 86002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 0,
+   "seed": 86003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 0,
+   "seed": 86003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 1,
+   "seed": 87000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 1,
+   "seed": 87000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 1,
+   "seed": 87001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 1,
+   "seed": 87001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 1,
+   "seed": 87002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 1,
+   "seed": 87002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 1,
+   "seed": 87003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 1,
+   "seed": 87003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 2,
+   "seed": 88000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 2,
+   "seed": 88000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 2,
+   "seed": 88001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 2,
+   "seed": 88001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 2,
+   "seed": 88002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 2,
+   "seed": 88002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "arm",
+   "arm": "e_lc2",
+   "net": 2,
+   "seed": 88003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC2_closed_loop_dagger",
+   "path": "spec",
+   "arm": "e_lc2",
+   "net": 2,
+   "seed": 88003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 14000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 14000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 14001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 14001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 14002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 14002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 14003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 0,
+   "seed": 14003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 15000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 15000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 15001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 15001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 15002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 15002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 15003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 1,
+   "seed": 15003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 16000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 16000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 16001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 16001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 16002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 16002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 16003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "b_teacher",
+   "net": 2,
+   "seed": 16003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 14000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 14000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 14001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 14001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 14002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 14002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 14003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 0,
+   "seed": 14003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 15000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 15000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 15001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 15001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 15002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 15002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 15003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 1,
+   "seed": 15003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 16000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 16000,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 16001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 16001,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 16002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 16002,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "arm",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 16003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  },
+  {
+   "src": "LC_full_stack",
+   "path": "spec",
+   "arm": "c_snn",
+   "net": 2,
+   "seed": 16003,
+   "traj": true,
+   "identical_except_wall": true,
+   "differing_fields": []
+  }
+ ]
+}

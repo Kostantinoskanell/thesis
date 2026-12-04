@@ -1530,6 +1530,11 @@ thing" must have an entry saying why and when to revisit._
   lever (proposed): forward-speed tracking at navigator commands (e.g. PPO-fp, speed-weighted distillation), with
   a speed-matched teacher control. Cost seen: high-speed walking erodes slightly (falls at fwd ≥ 0.8 m/s;
   replication non-inferiority fails). D31 unchanged; `lc2_s*` is an optional variant.
+* **Amendment 2026-12-04 (L-C3, `archive/LC3_speed_tracking/`; prereg `4f605950…`, choice `47fdbfb8…`, amendment 1 `790030f5…` written before the first evaluation episode; 15,000 confirmatory + 6,000 exploratory episodes on fresh seeds; lead recomputed the arm rates and P2/P3 contrasts and viewed GIFs).** This tested the L-C2 lever.
+  * **Speed-matched teacher (P3).** The teacher with forward command × 0.874 runs at 0.400 m/s, the same speed as t2c_sp. It loses **−2.1 [−3.3, −0.9]** pts (Holm p 0.003). Reproduction ratio 0.36 [0.17, 0.54]: exposure time explains about a third of the gap. At equal speed the teacher is still +3.7 pts better, mostly from fewer falls and static collisions.
+  * **Speed fix (P1, P2).** The pre-registered pick (S3, speed-weighted DAgger) was the only candidate that passed the fall guard, and it barely sped up (+0.02 m/s). It does not help: −1.1 vs original, −3.1 vs LC2.
+  * **Exploratory walkers at teacher speed** (PPO with a speed reward; forward-command gain) recover nothing over LC2 (−1.7 / −0.5 pts). They trade fewer moving collisions for more falls and static collisions.
+  * **Revised lever (proposed):** yaw-rate tracking and turn-time deceleration plus fall robustness at navigator commands, not forward speed alone. Isolated runs suggest the spiking walkers yaw at about half the teacher's rate (a hypothesis). D31 unchanged; LC2 stays the best spiking variant.
 
 ## D34. Task-signed integral threshold term (IWTA-style) on top of D30 (PROPOSED in R7, tested pre-registered 2026-12-03 in W2, `archive/S5_integral_threshold/`, prereg sha `d1ca8d9a…`; lead re-checked locks/timing and recomputed the steer_bias and latency contrasts; revisit)
 * **Context.** ThreshAdapt pulls firing rates toward clean statistics — wrong under a one-sided pull (steer_bias

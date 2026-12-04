@@ -39,3 +39,4 @@ Naming convention: `YYYY-MM-DD_short-slug.md`.
 - [2026-12-04 — E2b: memory watcher summed the wrong process group (`ps -g` is not PGID); a `pkill -f` killed its own shell — never use pkill -f](2026-12-04_e2b-memwatch-pgid.md)
 - [2026-12-04 — AV: LiDAR looming reflex saw closing obstacles in a static world (beam interpolation, grazing beams) — lower-envelope compensation + higher thresholds; numpy-bool crash in the locked choice script](2026-12-04_av-looming-reflex-false-closing.md)
 - [2026-12-04 — L-C3: full-stack workers ~1 GB RSS each (torch per worker) + 4.1 GB distillation exceed the 5 GB budget → runner gated by exact PID while distillation runs (`gate_run.sh`); no row affected](2026-12-04_lc3-rss-budget-gating.md)
+- [2026-12-04 — L-C3: full-stack workers ~1 GB RSS each (torch per worker) + 4.1 GB distillation exceed the 5 GB budget → runner gated by exact PID while distillation runs (`gate_run.sh`); no row affected](2026-12-04_lc3-rss-budget-gating.md)

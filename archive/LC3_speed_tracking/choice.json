@@ -1,0 +1,104 @@
+{
+ "frozen_utc": "2026-12-04T05:25:52Z",
+ "rule": "eligible iff screening fall % <= e_lc2 fall % + 1.0; among eligible minimise |speed - teacher speed|; ties within 0.005 m/s -> higher screening success, then lower walker nJ/step; none eligible -> lowest fall % (stop-rule fallback)",
+ "screening_summary": {
+  "b_teacher": {
+   "n": 600,
+   "speed": 0.4636993299431489,
+   "success": 83.16666666666667,
+   "fall": 0.0,
+   "coll_dynamic": 15.666666666666666,
+   "coll_static": 1.1666666666666667,
+   "hazard_dyn_100s": 1.2989094687736629,
+   "walk_nj_step": 1143.2224819058752
+  },
+  "e_lc2": {
+   "n": 600,
+   "speed": 0.41747833832546855,
+   "success": 77.0,
+   "fall": 1.1666666666666667,
+   "coll_dynamic": 19.5,
+   "coll_static": 2.3333333333333335,
+   "hazard_dyn_100s": 1.4804504618499306,
+   "walk_nj_step": 30.33090252498084
+  },
+  "S1_gain": {
+   "n": 600,
+   "speed": 0.4615581447845952,
+   "success": 78.0,
+   "fall": 3.1666666666666665,
+   "coll_dynamic": 16.0,
+   "coll_static": 2.8333333333333335,
+   "hazard_dyn_100s": 1.3322675193178786,
+   "walk_nj_step": 31.46572365414867
+  },
+  "g_tslow": {
+   "n": 600,
+   "speed": 0.3958975852189714,
+   "success": 77.5,
+   "fall": 0.8333333333333334,
+   "coll_dynamic": 20.5,
+   "coll_static": 0.8333333333333334,
+   "hazard_dyn_100s": 1.5062749208899475,
+   "walk_nj_step": 1143.2224819058752
+  },
+  "S2a_ppo_w2": {
+   "n": 600,
+   "speed": 0.46407516249846714,
+   "success": 77.33333333333333,
+   "fall": 2.5,
+   "coll_dynamic": 17.0,
+   "coll_static": 3.1666666666666665,
+   "hazard_dyn_100s": 1.4229116678756755,
+   "walk_nj_step": 32.76617855412804
+  },
+  "S2b_ppo_w1": {
+   "n": 600,
+   "speed": 0.45738031157243697,
+   "success": 74.33333333333333,
+   "fall": 2.5,
+   "coll_dynamic": 18.5,
+   "coll_static": 4.666666666666667,
+   "hazard_dyn_100s": 1.532285673266998,
+   "walk_nj_step": 32.7056314643842
+  },
+  "S3_dagger_sw": {
+   "n": 600,
+   "speed": 0.4196201363745944,
+   "success": 74.66666666666667,
+   "fall": 1.1666666666666667,
+   "coll_dynamic": 20.333333333333332,
+   "coll_static": 3.8333333333333335,
+   "hazard_dyn_100s": 1.5379030062222034,
+   "walk_nj_step": 29.43130405034083
+  }
+ },
+ "eligible": {
+  "S1_gain": false,
+  "S2a_ppo_w2": false,
+  "S2b_ppo_w1": false,
+  "S3_dagger_sw": true
+ },
+ "speed_distance_to_teacher": {
+  "S1_gain": 0.00214118515855366,
+  "S2a_ppo_w2": 0.0003758325553182562,
+  "S2b_ppo_w1": 0.006319018370711915,
+  "S3_dagger_sw": 0.0440791935685545
+ },
+ "teacher_level_speed": {
+  "S1_gain": true,
+  "S2a_ppo_w2": true,
+  "S2b_ppo_w1": true,
+  "S3_dagger_sw": false
+ },
+ "chosen": "S3_dagger_sw",
+ "fallback_used": false,
+ "n_lc3_ckpt": "assets/lc3/s3_dagger_sw/lc3_dsw_s{k}.pt",
+ "teacher_scale": 0.874,
+ "s1_gain": {
+  "0": 1.092,
+  "1": 1.114,
+  "2": 1.15
+ },
+ "calibration_sha256": "54470b21785310f30ae038129d3e9b8485502306495ff5bb5a2c5df31df40380"
+}

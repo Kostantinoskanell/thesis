@@ -1,0 +1,40 @@
+[teacher] heldout_b shift=none: falls 0/140, xy_err 0.083, 12s
+[t2c_sp_s0] heldout_b shift=none: falls 0/140, xy_err 0.128, 13s
+[lc2_s0] heldout_b shift=none: falls 4/140, xy_err 0.135, 13s
+[xs2a_s0] heldout_b shift=none: falls 2/140, xy_err 0.120, 12s
+[lc3_s0] heldout_b shift=none: falls 0/140, xy_err 0.176, 12s
+[xs1_s0] heldout_b shift=none: falls 2/140, xy_err 0.119, 12s
+[lc2_s1] heldout_b shift=none: falls 1/140, xy_err 0.137, 12s
+[t2c_sp_s1] heldout_b shift=none: falls 0/140, xy_err 0.132, 12s
+[lc3_s1] heldout_b shift=none: falls 0/140, xy_err 0.145, 12s
+[xs2a_s1] heldout_b shift=none: falls 1/140, xy_err 0.123, 11s
+[xs1_s1] heldout_b shift=none: falls 1/140, xy_err 0.117, 12s
+[t2c_sp_s2] heldout_b shift=none: falls 1/140, xy_err 0.130, 12s
+[lc2_s2] heldout_b shift=none: falls 0/140, xy_err 0.131, 12s
+[lc3_s2] heldout_b shift=none: falls 0/140, xy_err 0.152, 12s
+[xs2a_s2] heldout_b shift=none: falls 1/140, xy_err 0.104, 12s
+[xs1_s2] heldout_b shift=none: falls 3/140, xy_err 0.124, 11s
+saved archive/LC3_speed_tracking/results/walk/walk_heldout_b.json (16 jobs, 71s)
+	Command being timed: ".venv/bin/python scripts/l9b_walktest.py --set heldout_b --spec teacher=teacher --spec t2c_sp_s0=data/l9_final/t2c_sp_s0.pt --spec lc2_s0=data/lc2_final/lc2_s0.pt --spec lc3_s0=assets/lc3/s3_dagger_sw/lc3_dsw_s0.pt --spec xs2a_s0=assets/lc3/s2a_ppo_w2/lc3_ppo_w2_s0.pt --spec xs1_s0=assets/lc3/s1_gain/lc3_gain_s0.pt --spec t2c_sp_s1=data/l9_final/t2c_sp_s1.pt --spec lc2_s1=data/lc2_final/lc2_s1.pt --spec lc3_s1=assets/lc3/s3_dagger_sw/lc3_dsw_s1.pt --spec xs2a_s1=assets/lc3/s2a_ppo_w2/lc3_ppo_w2_s1.pt --spec xs1_s1=assets/lc3/s1_gain/lc3_gain_s1.pt --spec t2c_sp_s2=data/l9_final/t2c_sp_s2.pt --spec lc2_s2=data/lc2_final/lc2_s2.pt --spec lc3_s2=assets/lc3/s3_dagger_sw/lc3_dsw_s2.pt --spec xs2a_s2=assets/lc3/s2a_ppo_w2/lc3_ppo_w2_s2.pt --spec xs1_s2=assets/lc3/s1_gain/lc3_gain_s2.pt --workers 3 --out archive/LC3_speed_tracking/results/walk/walk_heldout_b.json"
+	User time (seconds): 190.37
+	System time (seconds): 1.53
+	Percent of CPU this job got: 271%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:10.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1360300
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 92
+	Minor (reclaiming a frame) page faults: 1015466
+	Voluntary context switches: 2594
+	Involuntary context switches: 1048
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2704
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
