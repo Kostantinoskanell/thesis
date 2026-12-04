@@ -1,0 +1,43 @@
+{
+ "id": "D-A2 amendment 3 -- direct test of the dither hypothesis (cancel suppression; random dither)",
+ "frozen": "2026-12-04, before any screening or evaluation episode of A10/A11",
+ "status_of_earlier_locks": "preregistration.json, _amendment1.json, _amendment2.json unchanged; A1-A9 results fixed",
+ "what_was_seen_before": "all A1-A9 results: A1 (theta 1/2) 95 % retained, 6.81e6 pulses/unit, 89 % reversing writes; A7 (theta 1) 38 %, 1.80e6 pulses, 86 % reversing; A9 54 %",
+ "label": "post-hoc-motivated (by the amendment-2 result); own Holm family; cannot change earlier verdicts",
+ "question": "Is the theta-1/2 buffer's gain due to frequent +-1 (reversing) writes -- dither -- or merely to the number/timeliness of state updates?",
+ "protocol": "unchanged P1 / tier 1, realistic L16 nl2 s2 d5 devices, 12-bit buffer, 120 paired units (nets 0-2 x seeds 7000-7039), 30 episodes, sensor dropout 0.20, PC 2, <= 3 workers",
+ "arms": {
+  "A10 (primary)": "e-prop dev L16 nl2 s2 d5 acc12 cs<k> SNN -- A1 (theta 1/2, nominal carry) but a write that would reverse this synapse's previous write within k decisions is withheld; the buffer is not debited (nothing of the requested update is discarded; the reversal is only delayed until k decisions have passed or the buffer falls back below threshold)",
+  "A11 (secondary, run after A10)": "e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN -- A7 (theta 1) plus learning-free +-1 dither: probability p = 0.0035 per synapse per decision, zero-mean pairs (+s then -s at the synapse's next dither event, s random). p calibrated BEFORE this lock from earlier arms: (A1 - A7 pulses per unit) / (70,144 synapses x 20,365 A7 decisions per unit) = (6.81e6 - 1.80e6) / (70144 x 20365) = 0.0035, i.e. the dither restores A1's extra write count without any learning signal",
+  "order": "screening (k) -> bit-identity gate -> A10 -> A11; A11 reported as incomplete if it does not finish"
+ },
+ "screening_for_k": {
+  "units": "nets 0-2 x seeds 6000-6001 (never evaluated), 10 episodes, sensor 0.20",
+  "arms": "A1 rule (acc12) and A10 candidates k in {1, 2, 5, 10, 20, 50}",
+  "metric": "write traffic only: per-unit pulses (both plastic layers, cumulative at the last episode) of A10_k divided by A1's on the same unit, mean over the 6 units",
+  "rule": "k = smallest candidate with mean traffic ratio <= 0.40 (a cut comparable to theta = 1's 0.27, so that the test manipulates the reversing writes strongly); if none, k = 50. Success on screening units is logged but NOT used",
+  "output": "amend3/screening/k_choice.json + sha256, written before any evaluation episode"
+ },
+ "reused_rows": "Frozen dev L16 nl2 s2 d5 SNN, Frozen SNN, e-prop SNN from the tier-1 grid CSV; A1 from ../episodes_da2.csv; A7 from amend2/episodes_amend2.csv (all PC 2), conditional on the bit-identity gate after the amendment-3 code edit (tier-1 default unit, P1 unit, one A1 unit, one A7 unit: 30/30 each)",
+ "primary": {
+  "P1": "A10 vs A1: paired TOST +-5 pts and two-sided paired t; gain retained of A10 with paired bootstrap CI",
+  "P2": "A10 vs Frozen dev L16 nl2 s2 d5: paired t, Holm over {A10, A11}",
+  "traffic": "per-unit pulse ratio A10/A1 (both layers, 30 episodes), mean with bootstrap CI; 'traffic cut' = upper CI bound < 0.5; reversal fraction and suppressed-write counts reported"
+ },
+ "secondary": {
+  "A11": "A11 vs A7 (paired t two-sided + TOST +-5) and vs Frozen dev (Holm family above); traffic ratio A11/A1",
+  "outcome_split": "success / timeout / static / moving / fall vs matched Frozen dev"
+ },
+ "verdict_rules_A10": {
+  "DITHER IS NECESSARY": "traffic cut AND A10 - A1 significantly < 0 (two-sided p < .05)",
+  "DITHER NOT NECESSARY (traffic can be cut freely)": "traffic cut AND TOST(A10 vs A1, +-5) p < .05 AND P2 significant with delta > 0",
+  "INCONCLUSIVE": "otherwise (including: traffic not cut -> manipulation failed)"
+ },
+ "verdict_rules_A11": {
+  "DITHER ALONE HELPS": "A11 - A7 significantly > 0",
+  "DITHER ALONE DOES NOT HELP": "TOST(A11 vs A7, +-5) p < .05 and not significantly > 0",
+  "INCONCLUSIVE": "otherwise"
+ },
+ "gifs": "net 0 seed 7002, episodes 20-29, panels Frozen dev | A1 | A10: (a) latest episode where A1 and A10 outcomes differ, (b) latest episode where A10 fails; if (a) does not exist, only (b)",
+ "exploratory_policy": "anything else is exploratory"
+}

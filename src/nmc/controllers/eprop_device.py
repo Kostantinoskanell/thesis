@@ -107,6 +107,10 @@ class DeviceConfig:
     acc_round: str = "stochastic"    # rounding of the update into a fixed-point buffer
     acc_strict: bool = False         # fire only if |acc| > theta (token "gt"); default >= theta
     acc_verify: bool = False         # token "wv": read-back carry (write-verify), see _verify_carry
+    acc_cancel_k: int = 0            # token "cs<k>": withhold a write that would reverse this
+                                     # synapse's previous write within k decisions (0 = off)
+    dither_p: float = 0.0            # token "dith<p>": learning-free +-1 dither writes, prob p per
+                                     # synapse per decision, in zero-mean +s/-s pairs (0 = off)
 
     @property
     def prog_sigma(self) -> float:
@@ -144,6 +148,10 @@ def parse_device_name(name: str):
                 raise ValueError("acc<bits>: bits must be 0 (float) or >= 4")
         elif key == "th":
             cfg.acc_theta = float(val)
+        elif key == "cs":
+            cfg.acc_cancel_k = int(val)
+        elif key == "dith":
+            cfg.dither_p = float(val)
         elif key == "nl":
             p, _, d = val.partition("-")
             cfg.nl_p = float(p)
@@ -163,7 +171,7 @@ def parse_device_name(name: str):
     if cfg.levels is not None and cfg.levels < 2:
         raise ValueError("levels must be >= 2")
     if cfg.acc_bits is None and (cfg.acc_theta != 0.5 or cfg.acc_round != "stochastic" or cfg.acc_strict
-                                or cfg.acc_verify):
+                                or cfg.acc_verify or cfg.acc_cancel_k or cfg.dither_p):
         raise ValueError(f"th/rn tokens need acc<bits> in {name!r}")
     if cfg.acc_bits is not None and cfg.levels is None:
         raise ValueError("accumulate-then-write needs a finite level count")
@@ -244,6 +252,14 @@ class DeviceArray:
             self.n_acc_sat = 0       # saturation events of the fixed-point buffer
             self.last_sign = np.zeros(self.shape)   # sign of each synapse's last write
             self.n_reversals = 0     # writes opposite in sign to that synapse's previous write
+            # D-A2 amendment 3 (only used when the tokens are present)
+            self.t = 0                               # decisions seen by this array
+            self.t_last = np.full(self.shape, -10 ** 9)
+            self.n_suppressed = 0    # withheld reversing writes (cs<k>)
+            self.dith_state = np.zeros(self.shape)  # sign of an open dither pair (0 = none)
+            self.n_dither = 0        # dither pulses issued (dith<p>)
+            self.rng_dith = np.random.default_rng([0xD17, int(rng_acc.integers(0, 2 ** 31))]) \
+                if (cfg.dither_p > 0 and rng_acc is not None) else None
 
     # weights ------------------------------------------------------------------------
     def read(self, noisy: bool = False) -> np.ndarray:
@@ -264,6 +280,8 @@ class DeviceArray:
         elif self.acc is not None:                             # D-A2 accumulate-then-write
             P = cfg.levels - 1
             n = self._accumulate(dW / (2.0 * self.Wr) * P)
+            if cfg.dither_p > 0:
+                n = self._dither(n)
             if n is None:
                 return
             g_old = self.g
@@ -331,6 +349,16 @@ class DeviceArray:
             self.acc = acc
             return None
         n = np.where(fire, np.sign(acc) * np.floor(np.abs(acc) - cfg.acc_theta + 1.0), 0.0)
+        if cfg.acc_cancel_k > 0:
+            # D-A2 amendment 3: withhold a write that would undo this synapse's previous write
+            # within k decisions. The buffer is NOT debited, so the write is re-evaluated at every
+            # decision and goes through once k decisions have passed (or the buffer falls back).
+            self.t += 1
+            sup = fire & (np.sign(n) == -self.last_sign) & (self.t - self.t_last <= cfg.acc_cancel_k)
+            if sup.any():
+                self.n_suppressed += int(sup.sum())
+                n = np.where(sup, 0.0, n)
+            self.t_last = np.where(n != 0, self.t, self.t_last)
         self.acc = acc - n                          # nominal carry (open loop)
         k = int((n != 0).sum())
         if k == 0:
@@ -341,6 +369,25 @@ class DeviceArray:
         self.n_reversals += int(((sg != 0) & (sg == -self.last_sign)).sum())
         self.last_sign = np.where(sg != 0, sg, self.last_sign)
         return n
+
+    def _dither(self, n):
+        """D-A2 amendment 3 (A11): learning-free dither. With probability p per synapse per decision
+        a +-1 pulse is added; pulses come in pairs (random sign s, then -s at the synapse's next
+        dither event), so the nominal dither is zero-mean. Not counted as learning writes."""
+        if self.rng_dith is None:
+            raise ValueError("dither needs rng_acc")
+        ev = self.rng_dith.random(self.shape) < self.cfg.dither_p
+        if not ev.any():
+            return n
+        s0 = np.where(self.rng_dith.random(self.shape) < 0.5, 1.0, -1.0)
+        d = np.where(ev, np.where(self.dith_state == 0, s0, -self.dith_state), 0.0)
+        self.dith_state = np.where(ev, np.where(self.dith_state == 0, s0, 0.0), self.dith_state)
+        k = int((d != 0).sum())
+        self.n_dither += k
+        self.n_pulses += k
+        out = d if n is None else n + d
+        self.n_events += int(((out != 0) & ((n == 0) if n is not None else True)).sum())
+        return out if np.any(out != 0) else None
 
 
 class EPropDeviceController(EPropNavController):
@@ -416,4 +463,8 @@ class EPropDeviceController(EPropNavController):
                 d[f"accmax_L{i}"] = float(np.abs(arr.acc).max())
                 d[f"accsat_L{i}"] = arr.n_acc_sat
                 d[f"rev_L{i}"] = arr.n_reversals          # cumulative, like pulses/events
+                if arr.cfg.acc_cancel_k:
+                    d[f"supp_L{i}"] = arr.n_suppressed
+                if arr.cfg.dither_p:
+                    d[f"dith_L{i}"] = arr.n_dither
         return d

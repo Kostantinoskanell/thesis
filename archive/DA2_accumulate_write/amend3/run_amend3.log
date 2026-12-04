@@ -1,0 +1,378 @@
+episodes_screen.csv: 0 tasks already done, 42 to run (420 episodes, 3 workers)
+  [1/42] e-prop dev L16 nl2 s2 d5 acc12 SNN net0 seed6000: 0.20  elapsed 1.3 min, eta 53.2 min
+  [2/42] e-prop dev L16 nl2 s2 d5 acc12 cs2 SNN net0 seed6000: 0.10  elapsed 1.4 min, eta 28.6 min
+  [3/42] e-prop dev L16 nl2 s2 d5 acc12 cs1 SNN net0 seed6000: 0.00  elapsed 1.5 min, eta 20.0 min
+  [4/42] e-prop dev L16 nl2 s2 d5 acc12 cs5 SNN net0 seed6000: 0.30  elapsed 2.9 min, eta 27.6 min
+  [5/42] e-prop dev L16 nl2 s2 d5 acc12 cs20 SNN net0 seed6000: 0.10  elapsed 2.9 min, eta 21.5 min
+  [6/42] e-prop dev L16 nl2 s2 d5 acc12 cs10 SNN net0 seed6000: 0.20  elapsed 3.1 min, eta 18.5 min
+  [7/42] e-prop dev L16 nl2 s2 d5 acc12 SNN net1 seed6000: 0.20  elapsed 4.0 min, eta 20.1 min
+  [8/42] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed6000: 0.10  elapsed 4.2 min, eta 17.7 min
+  [9/42] e-prop dev L16 nl2 s2 d5 acc12 cs1 SNN net1 seed6000: 0.10  elapsed 4.5 min, eta 16.5 min
+  [10/42] e-prop dev L16 nl2 s2 d5 acc12 cs5 SNN net1 seed6000: 0.10  elapsed 5.6 min, eta 18.0 min
+  [11/42] e-prop dev L16 nl2 s2 d5 acc12 cs2 SNN net1 seed6000: 0.10  elapsed 6.0 min, eta 17.0 min
+  [12/42] e-prop dev L16 nl2 s2 d5 acc12 cs10 SNN net1 seed6000: 0.40  elapsed 6.1 min, eta 15.3 min
+  [13/42] e-prop dev L16 nl2 s2 d5 acc12 cs20 SNN net1 seed6000: 0.20  elapsed 7.0 min, eta 15.6 min
+  [14/42] e-prop dev L16 nl2 s2 d5 acc12 SNN net2 seed6000: 0.20  elapsed 7.2 min, eta 14.4 min
+  [15/42] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed6000: 0.10  elapsed 7.5 min, eta 13.6 min
+  [16/42] e-prop dev L16 nl2 s2 d5 acc12 cs2 SNN net2 seed6000: 0.30  elapsed 8.6 min, eta 14.1 min
+  [17/42] e-prop dev L16 nl2 s2 d5 acc12 cs1 SNN net2 seed6000: 0.10  elapsed 8.8 min, eta 12.9 min
+  [18/42] e-prop dev L16 nl2 s2 d5 acc12 cs5 SNN net2 seed6000: 0.30  elapsed 8.9 min, eta 11.8 min
+  [19/42] e-prop dev L16 nl2 s2 d5 acc12 cs20 SNN net2 seed6000: 0.00  elapsed 9.9 min, eta 12.0 min
+  [20/42] e-prop dev L16 nl2 s2 d5 acc12 cs10 SNN net2 seed6000: 0.10  elapsed 9.9 min, eta 10.9 min
+  [21/42] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed6000: 0.20  elapsed 10.2 min, eta 10.2 min
+  [22/42] e-prop dev L16 nl2 s2 d5 acc12 SNN net0 seed6001: 0.20  elapsed 10.9 min, eta 9.9 min
+  [23/42] e-prop dev L16 nl2 s2 d5 acc12 cs1 SNN net0 seed6001: 0.10  elapsed 10.9 min, eta 9.0 min
+  [24/42] e-prop dev L16 nl2 s2 d5 acc12 cs2 SNN net0 seed6001: 0.10  elapsed 11.4 min, eta 8.6 min
+  [25/42] e-prop dev L16 nl2 s2 d5 acc12 cs10 SNN net0 seed6001: 0.20  elapsed 12.0 min, eta 8.2 min
+  [26/42] e-prop dev L16 nl2 s2 d5 acc12 cs5 SNN net0 seed6001: 0.00  elapsed 12.0 min, eta 7.4 min
+  [27/42] e-prop dev L16 nl2 s2 d5 acc12 cs20 SNN net0 seed6001: 0.20  elapsed 12.5 min, eta 6.9 min
+  [28/42] e-prop dev L16 nl2 s2 d5 acc12 SNN net1 seed6001: 0.10  elapsed 12.8 min, eta 6.4 min
+  [29/42] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed6001: 0.30  elapsed 13.1 min, eta 5.9 min
+  [30/42] e-prop dev L16 nl2 s2 d5 acc12 cs1 SNN net1 seed6001: 0.10  elapsed 13.5 min, eta 5.4 min
+  [31/42] e-prop dev L16 nl2 s2 d5 acc12 cs2 SNN net1 seed6001: 0.20  elapsed 13.9 min, eta 4.9 min
+  [32/42] e-prop dev L16 nl2 s2 d5 acc12 cs5 SNN net1 seed6001: 0.10  elapsed 14.4 min, eta 4.5 min
+  [33/42] e-prop dev L16 nl2 s2 d5 acc12 cs10 SNN net1 seed6001: 0.20  elapsed 14.6 min, eta 4.0 min
+  [34/42] e-prop dev L16 nl2 s2 d5 acc12 cs20 SNN net1 seed6001: 0.10  elapsed 15.1 min, eta 3.5 min
+  [35/42] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed6001: 0.10  elapsed 15.4 min, eta 3.1 min
+  [36/42] e-prop dev L16 nl2 s2 d5 acc12 SNN net2 seed6001: 0.30  elapsed 15.9 min, eta 2.7 min
+  [37/42] e-prop dev L16 nl2 s2 d5 acc12 cs1 SNN net2 seed6001: 0.20  elapsed 16.0 min, eta 2.2 min
+  [38/42] e-prop dev L16 nl2 s2 d5 acc12 cs5 SNN net2 seed6001: 0.20  elapsed 16.7 min, eta 1.8 min
+  [39/42] e-prop dev L16 nl2 s2 d5 acc12 cs2 SNN net2 seed6001: 0.10  elapsed 16.7 min, eta 1.3 min
+  [40/42] e-prop dev L16 nl2 s2 d5 acc12 cs10 SNN net2 seed6001: 0.00  elapsed 17.2 min, eta 0.9 min
+  [41/42] e-prop dev L16 nl2 s2 d5 acc12 cs20 SNN net2 seed6001: 0.30  elapsed 18.0 min, eta 0.4 min
+  [42/42] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed6001: 0.10  elapsed 18.1 min, eta 0.0 min
+done in 18.1 min -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/DA2_accumulate_write/amend3/screening/episodes_screen.csv
+{
+ "rule": "smallest k in [1,2,5,10,20,50] with mean per-unit traffic ratio (A10_k / A1) <= 0.40, else 50",
+ "units": [
+  [
+   0,
+   6000
+  ],
+  [
+   0,
+   6001
+  ],
+  [
+   1,
+   6000
+  ],
+  [
+   1,
+   6001
+  ],
+  [
+   2,
+   6000
+  ],
+  [
+   2,
+   6001
+  ]
+ ],
+ "traffic_ratio": {
+  "1": 1.067940458138836,
+  "2": 1.1118315932546612,
+  "5": 0.9763282730514228,
+  "10": 0.9260969953385337,
+  "20": 0.8117791069121423,
+  "50": 0.6839082163286108
+ },
+ "chosen_k": 50,
+ "screening_success_NOT_USED": {
+  "e-prop dev L16 nl2 s2 d5 acc12 SNN": 0.2,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs1 SNN": 0.1,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs10 SNN": 0.183,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs2 SNN": 0.15,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs20 SNN": 0.15,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs5 SNN": 0.167,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN": 0.15
+ }
+}
+chosen k = 50
+done ('e-prop SNN', 0, 7000)
+done ('e-prop dev L16 nl2 s2 d5 SNN', 0, 7000)
+done ('e-prop dev L16 nl2 s2 d5 acc12 SNN', 1, 7005)
+done ('e-prop dev L16 nl2 s2 d5 acc12 th1 SNN', 2, 7011)
+{'arm': 'e-prop dev L16 nl2 s2 d5 SNN', 'net': 0, 'seed': 7000, 'tier1_PC2': '30/30', 'P1_PC1': None}
+{'arm': 'e-prop SNN', 'net': 0, 'seed': 7000, 'tier1_PC2': '30/30', 'P1_PC1': '1/30'}
+{'arm': 'e-prop dev L16 nl2 s2 d5 acc12 SNN', 'net': 1, 'seed': 7005, 'tier1_PC2': None, 'P1_PC1': None}
+{'arm': 'e-prop dev L16 nl2 s2 d5 acc12 th1 SNN', 'net': 2, 'seed': 7011, 'tier1_PC2': None, 'P1_PC1': None}
+[
+ {
+  "arm": "e-prop dev L16 nl2 s2 d5 SNN",
+  "net": 0,
+  "seed": 7000,
+  "tier1_PC2": "30/30",
+  "P1_PC1": null
+ },
+ {
+  "arm": "e-prop SNN",
+  "net": 0,
+  "seed": 7000,
+  "tier1_PC2": "30/30",
+  "P1_PC1": "1/30"
+ },
+ {
+  "arm": "e-prop dev L16 nl2 s2 d5 acc12 SNN",
+  "net": 1,
+  "seed": 7005,
+  "tier1_PC2": null,
+  "P1_PC1": null,
+  "vs_own_rows": "30/30"
+ },
+ {
+  "arm": "e-prop dev L16 nl2 s2 d5 acc12 th1 SNN",
+  "net": 2,
+  "seed": 7011,
+  "tier1_PC2": null,
+  "P1_PC1": null,
+  "vs_own_rows": "30/30"
+ }
+] 
+ALL IDENTICAL
+episodes_amend3.csv: 0 tasks already done, 120 to run (3600 episodes, 3 workers)
+  [1/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7000: 0.17  elapsed 2.6 min, eta 312.6 min
+  [2/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7000: 0.17  elapsed 2.9 min, eta 168.5 min
+  [3/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7000: 0.30  elapsed 3.0 min, eta 115.8 min
+  [4/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7001: 0.53  elapsed 5.4 min, eta 156.7 min
+  [5/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7001: 0.27  elapsed 5.5 min, eta 125.7 min
+  [6/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7001: 0.33  elapsed 5.9 min, eta 112.4 min
+  [7/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7002: 0.43  elapsed 8.3 min, eta 133.7 min
+  [8/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7002: 0.30  elapsed 8.9 min, eta 124.2 min
+  [9/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7002: 0.23  elapsed 9.0 min, eta 110.8 min
+  [10/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7003: 0.20  elapsed 11.8 min, eta 129.7 min
+  [11/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7003: 0.30  elapsed 11.8 min, eta 117.4 min
+  [12/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7003: 0.13  elapsed 12.0 min, eta 108.3 min
+  [13/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7004: 0.23  elapsed 14.4 min, eta 118.6 min
+  [14/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7004: 0.33  elapsed 14.8 min, eta 112.1 min
+  [15/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7004: 0.20  elapsed 15.5 min, eta 108.6 min
+  [16/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7005: 0.17  elapsed 17.5 min, eta 113.6 min
+  [17/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7005: 0.23  elapsed 18.9 min, eta 114.5 min
+  [18/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7005: 0.33  elapsed 19.2 min, eta 109.0 min
+  [19/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7006: 0.20  elapsed 20.9 min, eta 111.1 min
+  [20/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7006: 0.27  elapsed 23.3 min, eta 116.3 min
+  [21/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7006: 0.50  elapsed 23.3 min, eta 109.8 min
+  [22/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7007: 0.40  elapsed 23.4 min, eta 104.1 min
+  [23/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7008: 0.30  elapsed 25.8 min, eta 108.9 min
+  [24/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7007: 0.40  elapsed 26.2 min, eta 105.0 min
+  [25/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7007: 0.33  elapsed 26.4 min, eta 100.3 min
+  [26/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7008: 0.17  elapsed 29.2 min, eta 105.5 min
+  [27/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7009: 0.37  elapsed 29.3 min, eta 100.8 min
+  [28/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7008: 0.23  elapsed 29.7 min, eta 97.4 min
+  [29/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7009: 0.17  elapsed 32.6 min, eta 102.4 min
+  [30/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7010: 0.43  elapsed 32.8 min, eta 98.4 min
+  [31/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7009: 0.33  elapsed 33.0 min, eta 94.7 min
+  [32/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7011: 0.10  elapsed 35.8 min, eta 98.4 min
+  [33/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7010: 0.13  elapsed 35.8 min, eta 94.4 min
+  [34/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7010: 0.20  elapsed 35.9 min, eta 90.9 min
+  [35/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7011: 0.27  elapsed 38.5 min, eta 93.4 min
+  [36/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7011: 0.27  elapsed 39.0 min, eta 91.1 min
+  [37/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7012: 0.27  elapsed 39.6 min, eta 88.8 min
+  [38/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7012: 0.27  elapsed 41.2 min, eta 88.9 min
+  [39/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7012: 0.23  elapsed 42.5 min, eta 88.2 min
+  [40/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7013: 0.40  elapsed 42.8 min, eta 85.7 min
+  [41/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7013: 0.17  elapsed 44.7 min, eta 86.2 min
+  [42/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7013: 0.17  elapsed 46.6 min, eta 86.5 min
+  [43/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7014: 0.27  elapsed 46.7 min, eta 83.6 min
+  [44/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7014: 0.30  elapsed 48.3 min, eta 83.5 min
+  [45/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7014: 0.20  elapsed 49.9 min, eta 83.1 min
+  [46/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7015: 0.20  elapsed 50.3 min, eta 81.0 min
+  [47/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7015: 0.20  elapsed 51.9 min, eta 80.6 min
+  [48/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7015: 0.33  elapsed 53.6 min, eta 80.4 min
+  [49/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7016: 0.37  elapsed 54.3 min, eta 78.6 min
+  [50/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7016: 0.33  elapsed 54.7 min, eta 76.5 min
+  [51/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7016: 0.27  elapsed 57.5 min, eta 77.8 min
+  [52/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7017: 0.20  elapsed 57.7 min, eta 75.4 min
+  [53/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7017: 0.27  elapsed 57.7 min, eta 73.0 min
+  [54/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7018: 0.30  elapsed 60.3 min, eta 73.7 min
+  [55/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7017: 0.27  elapsed 61.0 min, eta 72.0 min
+  [56/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7018: 0.13  elapsed 61.9 min, eta 70.7 min
+  [57/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7018: 0.40  elapsed 64.0 min, eta 70.7 min
+  [58/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7019: 0.37  elapsed 64.2 min, eta 68.7 min
+  [59/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7019: 0.27  elapsed 65.0 min, eta 67.3 min
+  [60/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7019: 0.27  elapsed 66.4 min, eta 66.4 min
+  [61/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7020: 0.40  elapsed 67.8 min, eta 65.5 min
+  [62/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7020: 0.23  elapsed 69.1 min, eta 64.6 min
+  [63/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7020: 0.20  elapsed 70.0 min, eta 63.4 min
+  [64/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7021: 0.40  elapsed 71.8 min, eta 62.8 min
+  [65/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7021: 0.17  elapsed 72.6 min, eta 61.4 min
+  [66/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7021: 0.33  elapsed 73.8 min, eta 60.4 min
+  [67/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7022: 0.33  elapsed 75.3 min, eta 59.6 min
+  [68/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7022: 0.10  elapsed 75.9 min, eta 58.0 min
+  [69/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7022: 0.27  elapsed 76.5 min, eta 56.5 min
+  [70/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7023: 0.10  elapsed 78.8 min, eta 56.3 min
+  [71/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7023: 0.17  elapsed 79.2 min, eta 54.6 min
+  [72/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7023: 0.20  elapsed 79.5 min, eta 53.0 min
+  [73/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7024: 0.27  elapsed 81.8 min, eta 52.7 min
+  [74/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7024: 0.30  elapsed 82.4 min, eta 51.2 min
+  [75/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7024: 0.30  elapsed 83.2 min, eta 49.9 min
+  [76/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7025: 0.33  elapsed 84.5 min, eta 48.9 min
+  [77/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7025: 0.30  elapsed 86.6 min, eta 48.3 min
+  [78/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7025: 0.30  elapsed 86.8 min, eta 46.8 min
+  [79/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7026: 0.20  elapsed 87.9 min, eta 45.6 min
+  [80/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7026: 0.13  elapsed 89.8 min, eta 44.9 min
+  [81/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7026: 0.13  elapsed 90.7 min, eta 43.7 min
+  [82/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7027: 0.23  elapsed 91.6 min, eta 42.4 min
+  [83/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7027: 0.30  elapsed 93.6 min, eta 41.7 min
+  [84/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7027: 0.17  elapsed 93.6 min, eta 40.1 min
+  [85/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7028: 0.27  elapsed 95.1 min, eta 39.2 min
+  [86/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7028: 0.33  elapsed 96.2 min, eta 38.0 min
+  [87/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7028: 0.30  elapsed 96.6 min, eta 36.6 min
+  [88/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7029: 0.17  elapsed 98.7 min, eta 35.9 min
+  [89/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7029: 0.23  elapsed 99.8 min, eta 34.8 min
+  [90/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7029: 0.43  elapsed 99.9 min, eta 33.3 min
+  [91/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7030: 0.17  elapsed 102.7 min, eta 32.7 min
+  [92/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7030: 0.23  elapsed 103.6 min, eta 31.5 min
+  [93/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7030: 0.33  elapsed 103.8 min, eta 30.1 min
+  [94/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7031: 0.27  elapsed 105.8 min, eta 29.3 min
+  [95/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7031: 0.33  elapsed 106.4 min, eta 28.0 min
+  [96/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7031: 0.30  elapsed 107.0 min, eta 26.8 min
+  [97/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7032: 0.40  elapsed 109.6 min, eta 26.0 min
+  [98/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7032: 0.37  elapsed 109.7 min, eta 24.6 min
+  [99/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7032: 0.47  elapsed 110.2 min, eta 23.4 min
+  [100/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7033: 0.13  elapsed 112.0 min, eta 22.4 min
+  [101/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7033: 0.20  elapsed 112.9 min, eta 21.2 min
+  [102/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7033: 0.27  elapsed 113.1 min, eta 20.0 min
+  [103/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7034: 0.30  elapsed 115.3 min, eta 19.0 min
+  [104/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7034: 0.17  elapsed 116.8 min, eta 18.0 min
+  [105/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7034: 0.23  elapsed 116.8 min, eta 16.7 min
+  [106/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7035: 0.30  elapsed 118.9 min, eta 15.7 min
+  [107/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7035: 0.20  elapsed 120.3 min, eta 14.6 min
+  [108/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7035: 0.23  elapsed 120.3 min, eta 13.4 min
+  [109/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7036: 0.43  elapsed 122.0 min, eta 12.3 min
+  [110/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7036: 0.27  elapsed 124.1 min, eta 11.3 min
+  [111/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7036: 0.20  elapsed 124.4 min, eta 10.1 min
+  [112/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7037: 0.40  elapsed 125.2 min, eta 8.9 min
+  [113/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7037: 0.33  elapsed 127.2 min, eta 7.9 min
+  [114/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7037: 0.20  elapsed 127.8 min, eta 6.7 min
+  [115/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7038: 0.20  elapsed 129.0 min, eta 5.6 min
+  [116/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7038: 0.20  elapsed 131.4 min, eta 4.5 min
+  [117/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7038: 0.20  elapsed 131.5 min, eta 3.4 min
+  [118/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net0 seed7039: 0.27  elapsed 132.6 min, eta 2.2 min
+  [119/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net2 seed7039: 0.27  elapsed 134.8 min, eta 1.1 min
+  [120/120] e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN net1 seed7039: 0.20  elapsed 135.8 min, eta 0.0 min
+done in 135.8 min -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/DA2_accumulate_write/amend3/episodes_amend3.csv
+episodes_amend3.csv: 120 tasks already done, 120 to run (3600 episodes, 3 workers)
+  [1/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7000: 0.07  elapsed 3.2 min, eta 376.4 min
+  [2/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7000: 0.20  elapsed 3.3 min, eta 194.2 min
+  [3/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7000: 0.07  elapsed 3.8 min, eta 146.8 min
+  [4/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7001: 0.20  elapsed 6.4 min, eta 185.5 min
+  [5/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7001: 0.13  elapsed 6.8 min, eta 156.1 min
+  [6/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7001: 0.17  elapsed 8.2 min, eta 155.0 min
+  [7/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7002: 0.17  elapsed 10.8 min, eta 174.4 min
+  [8/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7002: 0.07  elapsed 11.0 min, eta 153.9 min
+  [9/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7002: 0.10  elapsed 12.0 min, eta 148.4 min
+  [10/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7003: 0.13  elapsed 14.6 min, eta 160.4 min
+  [11/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7003: 0.27  elapsed 15.0 min, eta 148.7 min
+  [12/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7003: 0.17  elapsed 15.8 min, eta 142.3 min
+  [13/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7004: 0.07  elapsed 18.4 min, eta 151.1 min
+  [14/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7004: 0.10  elapsed 18.7 min, eta 141.7 min
+  [15/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7004: 0.17  elapsed 20.0 min, eta 140.1 min
+  [16/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7005: 0.10  elapsed 22.9 min, eta 149.1 min
+  [17/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7005: 0.13  elapsed 23.2 min, eta 140.4 min
+  [18/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7005: 0.10  elapsed 24.6 min, eta 139.2 min
+  [19/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7006: 0.13  elapsed 27.0 min, eta 143.4 min
+  [20/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7006: 0.20  elapsed 27.2 min, eta 135.8 min
+  [21/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7006: 0.30  elapsed 29.1 min, eta 137.0 min
+  [22/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7007: 0.23  elapsed 31.0 min, eta 138.0 min
+  [23/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7007: 0.10  elapsed 31.6 min, eta 133.3 min
+  [24/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7007: 0.27  elapsed 33.1 min, eta 132.3 min
+  [25/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7008: 0.27  elapsed 35.1 min, eta 133.3 min
+  [26/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7008: 0.03  elapsed 36.0 min, eta 130.0 min
+  [27/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7008: 0.13  elapsed 36.8 min, eta 126.8 min
+  [28/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7009: 0.37  elapsed 39.0 min, eta 128.2 min
+  [29/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7009: 0.23  elapsed 40.2 min, eta 126.3 min
+  [30/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7009: 0.17  elapsed 40.4 min, eta 121.2 min
+  [31/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7010: 0.07  elapsed 42.6 min, eta 122.2 min
+  [32/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7010: 0.20  elapsed 44.5 min, eta 122.4 min
+  [33/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7010: 0.07  elapsed 44.6 min, eta 117.6 min
+  [34/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7011: 0.20  elapsed 46.4 min, eta 117.3 min
+  [35/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7011: 0.13  elapsed 48.1 min, eta 116.7 min
+  [36/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7011: 0.13  elapsed 48.8 min, eta 113.9 min
+  [37/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7012: 0.33  elapsed 50.3 min, eta 112.8 min
+  [38/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7012: 0.17  elapsed 51.8 min, eta 111.9 min
+  [39/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7012: 0.17  elapsed 53.3 min, eta 110.7 min
+  [40/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7013: 0.23  elapsed 54.4 min, eta 108.8 min
+  [41/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7013: 0.10  elapsed 55.8 min, eta 107.4 min
+  [42/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7013: 0.27  elapsed 57.2 min, eta 106.3 min
+  [43/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7014: 0.10  elapsed 58.3 min, eta 104.5 min
+  [44/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7014: 0.00  elapsed 59.1 min, eta 102.0 min
+  [45/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7014: 0.13  elapsed 61.1 min, eta 101.8 min
+  [46/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7015: 0.13  elapsed 62.4 min, eta 100.3 min
+  [47/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7015: 0.13  elapsed 62.6 min, eta 97.2 min
+  [48/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7015: 0.13  elapsed 65.0 min, eta 97.5 min
+  [49/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7016: 0.20  elapsed 66.5 min, eta 96.3 min
+  [50/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7016: 0.20  elapsed 66.9 min, eta 93.7 min
+  [51/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7016: 0.23  elapsed 68.7 min, eta 93.0 min
+  [52/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7017: 0.10  elapsed 70.3 min, eta 91.9 min
+  [53/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7017: 0.27  elapsed 71.1 min, eta 89.9 min
+  [54/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7017: 0.07  elapsed 72.6 min, eta 88.7 min
+  [55/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7018: 0.10  elapsed 74.6 min, eta 88.2 min
+  [56/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7018: 0.20  elapsed 74.8 min, eta 85.5 min
+  [57/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7018: 0.23  elapsed 77.3 min, eta 85.4 min
+  [58/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7019: 0.23  elapsed 78.2 min, eta 83.6 min
+  [59/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7019: 0.07  elapsed 78.4 min, eta 81.1 min
+  [60/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7019: 0.20  elapsed 80.1 min, eta 80.1 min
+  [61/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7020: 0.13  elapsed 81.5 min, eta 78.9 min
+  [62/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7020: 0.27  elapsed 82.7 min, eta 77.4 min
+  [63/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7020: 0.33  elapsed 84.9 min, eta 76.9 min
+  [64/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7021: 0.20  elapsed 85.1 min, eta 74.5 min
+  [65/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7021: 0.03  elapsed 86.0 min, eta 72.7 min
+  [66/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7022: 0.17  elapsed 88.3 min, eta 72.3 min
+  [67/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7021: 0.17  elapsed 88.6 min, eta 70.1 min
+  [68/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7022: 0.13  elapsed 89.6 min, eta 68.5 min
+  [69/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7022: 0.10  elapsed 91.4 min, eta 67.5 min
+  [70/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7023: 0.33  elapsed 92.5 min, eta 66.1 min
+  [71/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7023: 0.10  elapsed 93.2 min, eta 64.3 min
+  [72/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7023: 0.20  elapsed 95.3 min, eta 63.5 min
+  [73/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7024: 0.23  elapsed 96.1 min, eta 61.9 min
+  [74/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7024: 0.17  elapsed 96.8 min, eta 60.2 min
+  [75/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7024: 0.20  elapsed 98.7 min, eta 59.2 min
+  [76/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7025: 0.07  elapsed 100.1 min, eta 58.0 min
+  [77/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7025: 0.30  elapsed 100.4 min, eta 56.1 min
+  [78/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7026: 0.13  elapsed 103.4 min, eta 55.7 min
+  [79/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7025: 0.17  elapsed 103.5 min, eta 53.7 min
+  [80/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7026: 0.20  elapsed 104.2 min, eta 52.1 min
+  [81/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7026: 0.13  elapsed 106.4 min, eta 51.2 min
+  [82/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7027: 0.20  elapsed 107.1 min, eta 49.6 min
+  [83/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7027: 0.07  elapsed 107.7 min, eta 48.0 min
+  [84/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7027: 0.17  elapsed 109.9 min, eta 47.1 min
+  [85/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7028: 0.13  elapsed 111.4 min, eta 45.9 min
+  [86/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7028: 0.27  elapsed 111.4 min, eta 44.1 min
+  [87/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7028: 0.23  elapsed 114.0 min, eta 43.2 min
+  [88/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7029: 0.03  elapsed 115.1 min, eta 41.8 min
+  [89/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7029: 0.07  elapsed 115.1 min, eta 40.1 min
+  [90/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7030: 0.10  elapsed 118.1 min, eta 39.4 min
+  [91/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7029: 0.10  elapsed 118.4 min, eta 37.7 min
+  [92/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7030: 0.07  elapsed 119.0 min, eta 36.2 min
+  [93/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7030: 0.17  elapsed 121.7 min, eta 35.3 min
+  [94/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7031: 0.23  elapsed 122.5 min, eta 33.9 min
+  [95/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7031: 0.07  elapsed 123.1 min, eta 32.4 min
+  [96/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7031: 0.20  elapsed 125.4 min, eta 31.4 min
+  [97/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7032: 0.23  elapsed 126.7 min, eta 30.0 min
+  [98/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7032: 0.13  elapsed 127.3 min, eta 28.6 min
+  [99/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7032: 0.10  elapsed 128.9 min, eta 27.3 min
+  [100/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7033: 0.13  elapsed 130.0 min, eta 26.0 min
+  [101/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7033: 0.10  elapsed 132.1 min, eta 24.8 min
+  [102/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7033: 0.20  elapsed 133.4 min, eta 23.5 min
+  [103/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7034: 0.17  elapsed 134.1 min, eta 22.1 min
+  [104/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7034: 0.03  elapsed 135.8 min, eta 20.9 min
+  [105/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7034: 0.03  elapsed 136.8 min, eta 19.5 min
+  [106/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7035: 0.17  elapsed 138.6 min, eta 18.3 min
+  [107/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7035: 0.03  elapsed 139.5 min, eta 16.9 min
+  [108/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7035: 0.17  elapsed 140.5 min, eta 15.6 min
+  [109/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7036: 0.13  elapsed 142.7 min, eta 14.4 min
+  [110/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7036: 0.10  elapsed 143.6 min, eta 13.1 min
+  [111/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7036: 0.20  elapsed 144.4 min, eta 11.7 min
+  [112/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7037: 0.10  elapsed 146.8 min, eta 10.5 min
+  [113/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7037: 0.20  elapsed 147.4 min, eta 9.1 min
+  [114/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7037: 0.23  elapsed 148.1 min, eta 7.8 min
+  [115/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7038: 0.07  elapsed 150.9 min, eta 6.6 min
+  [116/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7038: 0.17  elapsed 151.0 min, eta 5.2 min
+  [117/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7038: 0.13  elapsed 152.5 min, eta 3.9 min
+  [118/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net0 seed7039: 0.10  elapsed 154.7 min, eta 2.6 min
+  [119/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net1 seed7039: 0.17  elapsed 155.4 min, eta 1.3 min
+  [120/120] e-prop dev L16 nl2 s2 d5 acc12 th1 dith0.0035 SNN net2 seed7039: 0.10  elapsed 157.0 min, eta 0.0 min
+done in 157.0 min -> /home/ricky-stanicky/Bobot_Kanellos/thesis/archive/DA2_accumulate_write/amend3/episodes_amend3.csv
+CHAIN_DONE

@@ -1,0 +1,35 @@
+{
+ "all_identical": true,
+ "units": [
+  {
+   "arm": "e-prop dev L16 nl2 s2 d5 SNN",
+   "net": 0,
+   "seed": 7000,
+   "tier1_PC2": "30/30",
+   "P1_PC1": null
+  },
+  {
+   "arm": "e-prop SNN",
+   "net": 0,
+   "seed": 7000,
+   "tier1_PC2": "30/30",
+   "P1_PC1": "1/30"
+  },
+  {
+   "arm": "e-prop dev L16 nl2 s2 d5 acc12 SNN",
+   "net": 1,
+   "seed": 7005,
+   "tier1_PC2": null,
+   "P1_PC1": null,
+   "vs_own_rows": "30/30"
+  },
+  {
+   "arm": "e-prop dev L16 nl2 s2 d5 acc12 th1 SNN",
+   "net": 2,
+   "seed": 7011,
+   "tier1_PC2": null,
+   "P1_PC1": null,
+   "vs_own_rows": "30/30"
+  }
+ ]
+}

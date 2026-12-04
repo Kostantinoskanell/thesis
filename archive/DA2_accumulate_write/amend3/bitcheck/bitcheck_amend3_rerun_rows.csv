@@ -1,0 +1,121 @@
+controller,net,seed,ep,reached,collision,collision_kind,fell,steps
+e-prop SNN,0,7000,0,0,0,,0,1501
+e-prop SNN,0,7000,1,0,1,dynamic,0,80
+e-prop SNN,0,7000,2,0,1,dynamic,0,1248
+e-prop SNN,0,7000,3,1,0,,0,503
+e-prop SNN,0,7000,4,0,1,dynamic,0,266
+e-prop SNN,0,7000,5,1,0,,0,846
+e-prop SNN,0,7000,6,1,0,,0,822
+e-prop SNN,0,7000,7,1,0,,0,726
+e-prop SNN,0,7000,8,0,1,dynamic,0,174
+e-prop SNN,0,7000,9,0,1,static,0,1116
+e-prop SNN,0,7000,10,0,0,,1,440
+e-prop SNN,0,7000,11,0,1,dynamic,0,824
+e-prop SNN,0,7000,12,0,1,dynamic,0,320
+e-prop SNN,0,7000,13,0,1,dynamic,0,100
+e-prop SNN,0,7000,14,0,1,dynamic,0,37
+e-prop SNN,0,7000,15,1,0,,0,376
+e-prop SNN,0,7000,16,0,1,static,0,143
+e-prop SNN,0,7000,17,0,0,,0,1501
+e-prop SNN,0,7000,18,0,1,dynamic,0,687
+e-prop SNN,0,7000,19,0,1,dynamic,0,116
+e-prop SNN,0,7000,20,0,1,dynamic,0,182
+e-prop SNN,0,7000,21,0,1,dynamic,0,282
+e-prop SNN,0,7000,22,0,1,static,0,1217
+e-prop SNN,0,7000,23,1,0,,0,654
+e-prop SNN,0,7000,24,0,1,dynamic,0,664
+e-prop SNN,0,7000,25,0,1,static,0,277
+e-prop SNN,0,7000,26,0,1,dynamic,0,285
+e-prop SNN,0,7000,27,0,1,static,0,302
+e-prop SNN,0,7000,28,0,1,dynamic,0,141
+e-prop SNN,0,7000,29,0,1,static,0,381
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,0,0,1,dynamic,0,808
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,1,0,1,dynamic,0,59
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,2,0,1,dynamic,0,474
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,3,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,4,0,1,dynamic,0,228
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,5,0,1,dynamic,0,913
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,6,0,1,dynamic,0,166
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,7,1,0,,0,757
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,8,0,1,static,0,462
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,9,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,10,1,0,,0,245
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,11,0,1,dynamic,0,87
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,12,0,1,dynamic,0,168
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,13,0,1,dynamic,0,68
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,14,0,1,dynamic,0,35
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,15,1,0,,0,645
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,16,0,1,dynamic,0,212
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,17,0,1,static,0,428
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,18,0,1,static,0,274
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,19,0,1,dynamic,0,106
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,20,0,1,dynamic,0,1205
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,21,0,1,dynamic,0,476
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,22,1,0,,0,874
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,23,0,1,dynamic,0,266
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,24,0,1,dynamic,0,701
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,25,0,1,dynamic,0,362
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,26,1,0,,0,860
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,27,0,1,static,0,890
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,28,0,1,dynamic,0,124
+e-prop dev L16 nl2 s2 d5 SNN,0,7000,29,0,1,dynamic,0,1225
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,0,0,1,static,0,213
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,1,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,2,0,1,static,0,988
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,3,0,1,static,0,376
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,4,1,0,,0,277
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,5,1,0,,0,742
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,6,0,1,static,0,263
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,7,0,1,static,0,189
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,8,0,1,dynamic,0,988
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,9,0,1,dynamic,0,438
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,10,1,0,,0,498
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,11,1,0,,0,1165
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,12,0,1,static,0,1325
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,13,0,1,dynamic,0,748
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,14,0,1,dynamic,0,49
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,15,1,0,,0,967
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,16,0,0,,1,179
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,17,0,0,,1,605
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,18,0,1,static,0,274
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,19,0,1,static,0,491
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,20,0,1,static,0,305
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,21,0,1,static,0,472
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,22,1,0,,0,591
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,23,1,0,,0,503
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,24,0,1,static,0,512
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,25,0,1,static,0,149
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,26,1,0,,0,197
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,27,0,1,dynamic,0,868
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,28,0,1,static,0,85
+e-prop dev L16 nl2 s2 d5 acc12 SNN,1,7005,29,0,1,static,0,421
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,0,0,1,static,0,813
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,1,1,0,,0,603
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,2,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,3,0,1,dynamic,0,207
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,4,0,1,static,0,241
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,5,0,1,static,0,660
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,6,0,1,dynamic,0,152
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,7,0,1,dynamic,0,544
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,8,1,0,,0,699
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,9,1,0,,0,1014
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,10,0,1,dynamic,0,720
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,11,0,1,dynamic,0,463
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,12,1,0,,0,361
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,13,1,0,,0,1422
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,14,1,0,,0,675
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,15,1,0,,0,900
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,16,0,1,static,0,322
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,17,0,1,dynamic,0,798
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,18,1,0,,0,259
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,19,0,1,dynamic,0,465
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,20,0,1,dynamic,0,453
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,21,1,0,,0,398
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,22,0,1,dynamic,0,126
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,23,1,0,,0,704
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,24,0,1,static,0,428
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,25,0,1,dynamic,0,230
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,26,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,27,0,0,,0,1501
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,28,1,0,,0,979
+e-prop dev L16 nl2 s2 d5 acc12 th1 SNN,2,7011,29,0,0,,0,1501

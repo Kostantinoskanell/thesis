@@ -1,0 +1,47 @@
+{
+ "rule": "smallest k in [1,2,5,10,20,50] with mean per-unit traffic ratio (A10_k / A1) <= 0.40, else 50",
+ "units": [
+  [
+   0,
+   6000
+  ],
+  [
+   0,
+   6001
+  ],
+  [
+   1,
+   6000
+  ],
+  [
+   1,
+   6001
+  ],
+  [
+   2,
+   6000
+  ],
+  [
+   2,
+   6001
+  ]
+ ],
+ "traffic_ratio": {
+  "1": 1.067940458138836,
+  "2": 1.1118315932546612,
+  "5": 0.9763282730514228,
+  "10": 0.9260969953385337,
+  "20": 0.8117791069121423,
+  "50": 0.6839082163286108
+ },
+ "chosen_k": 50,
+ "screening_success_NOT_USED": {
+  "e-prop dev L16 nl2 s2 d5 acc12 SNN": 0.2,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs1 SNN": 0.1,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs10 SNN": 0.183,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs2 SNN": 0.15,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs20 SNN": 0.15,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs5 SNN": 0.167,
+  "e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN": 0.15
+ }
+}

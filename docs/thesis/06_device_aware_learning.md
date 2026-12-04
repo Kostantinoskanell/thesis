@@ -305,11 +305,15 @@ identical to tier 1, so tier 1's Frozen-dev arms are the matched baselines [src:
   device (−106 %). Over 30 episodes, 86 % of θ = 1 writes still reverse the previous write (89 % at ½ step),
   so hysteresis makes writes rarer but does not remove the ping-pong. The earlier one-unit screening
   observation does not hold. Exploratory: across arms, gain retained tracks write count (SR 24 %, θ = 1 38 %,
-  θ = 1 + verify 54 %, ½ step 95 %). This fits frequent ±1 writes acting as dither that adds sub-level
-  resolution; it is a correlation, not a test [src: archive/DA2_accumulate_write/amend2/README.md].
+  θ = 1 + verify 54 %, ½ step 95 %). Amendment 3 then tested this dither reading directly, and **it does not hold**
+  [src: archive/DA2_accumulate_write/amend3/README.md; lock `8ab5fecf…`, 120 units]:
+  * learning-free ±1 dither at A1's extra write rate, added to θ = 1, *lowers* success (−6.2 [−7.8, −4.6] vs θ = 1, below the frozen device);
+  * delaying reversing writes by up to 50 decisions removes 37 % of the ½-step traffic, and the result stays TOST-equivalent to the ½-step buffer (86 % retained; −0.9 [−2.9, +1.0]).
+
+  Both pre-registered verdicts are formally inconclusive: the traffic cut missed the 0.5 target, and there was no "hurts" category. The exploratory reading is that the ½-step buffer works because credited updates reach the device promptly, not because of dither.
 
 **Hardware guidance (D26 outcome).** ≥ 32 levels without a buffer, or 16 levels plus a 12-bit buffer
-at the ½-step threshold, which costs about 3× SR write traffic. Hysteresis is **not** recommended (amendment 2).
+at the ½-step threshold, which costs about 3× SR write traffic. Hysteresis is **not** recommended (amendment 2), and learning-free write dither must not be added (amendment 3). A 50-decision cancel window saves about a third of the writes at no detectable cost.
 Where endurance or write energy binds, prefer ≥ 32 levels with plain SR. The reference-offset sensitivity (D26 (d)) is still open
 [src: docs/references/sota_decisions.md D26 "Outcome 2026-12-03"].
 

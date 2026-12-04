@@ -12,7 +12,7 @@
 > 2. **Headroom exists but is not reachable by these rules.** The offline ceilings are +7.2 to +50.4 pts above Frozen, depending on the shift (HR); steer_bias is +23.5 (E7). e-prop captures 0–9 % (HR, D25 outcome 2).
 > 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. **AV:** 72–96 % of them are avoidable by a velocity-aware MPC, which is SNN v2's own T1 teacher. So the floor is a student–teacher gap. The M12 pilot (a motion-trace input plus mover DAgger) was negative: no net gets above 60 % agreement with T1. The next lever is imitation fidelity, not new inputs (D40). M12f measured it: near collisions Frozen agrees with T1 in 45 % of states vs an 89 % re-plan ceiling, and no fine-tuning recipe beat Frozen offline. M12g fixed a real DAgger label bug (+3.8 pts), but the best student is only +4.0 pts over Frozen (target +10). The M12 chain is paused; capacity, DART or q-regression is your call.
 > 4. **Hardware results are positive.**
->    * D-A2: a 12-bit accumulate-then-write buffer gives 16-level memristors 95 % of the ideal e-prop gain. It costs about 3× SR write traffic. θ = 1 hysteresis loses most of the gain (38 %), so the write ping-pong is useful dither.
+>    * D-A2: a 12-bit accumulate-then-write buffer gives 16-level memristors 95 % of the ideal e-prop gain. It costs about 3× SR write traffic. θ = 1 hysteresis loses most of the gain (38 %). Random dither hurts, while a cancel window saves 37 % of writes at no loss. So prompt credited writes matter, not dither (amendment 3).
 >    * L9c: device-in-the-loop PPO walker.
 >    * F2: FPGA plasticity engine, bit-exact.
 >    * L-C: full stack at −65 % energy/m, though not equivalent to the teacher.
@@ -352,3 +352,12 @@ The credentials on this PC are for `stathis-liap`, which has no write access to 
 * **Recomputed (120 units):** teacher 81.4, original 75.5, LC2 78.1, LC4 77.2, slowed teacher 80.4. LC4 − LC2 = −0.9 and LC4 − teacher = −4.2, matching the agent's report.
 * **GIF viewed** (seed 103011). LC4 and the original detour left around the cluster and reach the goal. The teacher hits a static obstacle and LC2 is hit by a mover in the centre.
 * **Reading.** The yaw fix works mechanically but doesn't raise success. The walker gap needs an architectural change, or should be accepted. D33 amended, ROADMAP row added.
+
+### 2026-12-04 — D-A2 amendment 3 verified + committed
+* **Locks and timing.** Lock `8ab5fecf…` (11:03) was written before the k choice (11:22, from screening traffic only) and before the evaluation.
+* **Recomputed (120 units):**
+  * A10 (cancel window k = 50) +8.7 vs frozen device and −0.9 [−3.0, 1.0] vs A1;
+  * A11 (random dither) −2.4 vs frozen device and −6.2 vs A7.
+  These match the agent's report.
+* **GIF viewed** (ep 28). A10 is hit by a mover at 3.4 s, the frozen device at 4.8 s; A1 survives until 47.7 s.
+* **Reading.** The dither interpretation is withdrawn; prompt credited writes matter. Applied: D26 update, ROADMAP row (and the am.2 row annotated), thesis Ch6/Ch10/Ch11, brief.

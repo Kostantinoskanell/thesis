@@ -124,7 +124,49 @@ def main_amend2(net=0, seed=7002):
                           f"beams 8-13 dead from 0.5 s: red = what the net sees, grey = true scan")
 
 
+def main_amend3(net=0, seed=7002):
+    """Pre-registered rule (preregistration_amendment3.json, 'gifs'): episodes 20-29, Frozen dev | A1 |
+    A10; (a) latest episode where A1 and A10 differ, (b) latest A10 failure."""
+    import json
+    k = json.loads((D / "amend3/screening/k_choice.json").read_text())["chosen_k"]
+    arms = [AM2[0], AM2[1], (f"e-prop dev L16 nl2 s2 d5 acc12 cs{k} SNN", D / "amend3/episodes_amend3.csv")]
+    a = pd.concat([pd.read_csv(D / "episodes_da2.csv", keep_default_na=False),
+                   pd.read_csv(D / "amend3/episodes_amend3.csv", keep_default_na=False)])
+    a = a[(a.net == net) & (a.seed == seed) & (a.ep >= 20)]
+    oc = lambda r: "reached" if r.reached else ("fell" if r.fell else (f"collision_{r.collision_kind}" if r.collision else "timeout"))
+    A1o = {r.ep: oc(r) for r in a[a.controller == arms[1][0]].itertuples()}
+    A10o = {r.ep: oc(r) for r in a[a.controller == arms[2][0]].itertuples()}
+    div = [e for e in sorted(A10o) if A10o[e] != A1o[e]]
+    fail = [e for e in sorted(A10o) if A10o[e] != "reached"]
+    e_div, e_fail = (div[-1] if div else None), (fail[-1] if fail else None)
+    eps = sorted({e for e in (e_div, e_fail) if e is not None})
+    print(f"k = {k}; selection: divergent ep {e_div} (A1 {A1o.get(e_div)}, A10 {A10o.get(e_div)}), "
+          f"failure ep {e_fail} (A10 {A10o.get(e_fail)})", flush=True)
+    with concurrent.futures.ProcessPoolExecutor(3) as ex:
+        recs = [f.result() for f in [ex.submit(run, n, net, seed, eps) for n, _ in arms]]
+    from r4_shift_gifs import save_gif
+    for (name, csv), rec in zip(arms, recs):
+        ref = pd.read_csv(csv, keep_default_na=False)
+        for ep in eps:
+            row = ref[(ref.controller == name) & (ref.net == net) & (ref.seed == seed) & (ref.ep == ep)].iloc[0]
+            got = rec[ep][2]
+            ok = all(int(row[c]) == got[c] for c in ("reached", "collision", "steps"))
+            print(f"{name} ep{ep}: replay {got} vs CSV reached={row.reached} collision={row.collision} "
+                  f"steps={row.steps} -> {'MATCH' if ok else 'MISMATCH'}", flush=True)
+    short = ["Frozen dev L16", "A1: acc12, theta 1/2", f"A10: A1 + cancel suppression k={k}"]
+    for ep, tag in ((e_div, "divergent"), (e_fail, "failure")):
+        if ep is None:
+            continue
+        panels = [(recs[i][ep][0], recs[i][ep][1], short[i], True) for i in range(3)]
+        save_gif(panels, D / "amend3" / f"gif_amend3_{tag}_net{net}_seed{seed}_ep{ep}.gif", ncols=3, step=6,
+                 fps=12, size=3.0, max_kb=390,
+                 suptitle=f"L16 nl2 s2 d5, net {net} seed {seed}, ep {ep}/30 ({tag})\n"
+                          f"beams 8-13 dead from 0.5 s: red = what the net sees, grey = true scan")
+
+
 def main():
+    if "--amend3" in sys.argv:
+        return main_amend3()
     if "--amend2" in sys.argv:
         return main_amend2()
     ap = argparse.ArgumentParser()

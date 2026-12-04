@@ -287,7 +287,7 @@ engineer would care about: the buffer is 12 bits per synapse — 3× the bits of
 it serves, which must sit in SRAM beside the crossbar — and with a ½-step threshold most writes are
 immediate reversals (write ping-pong: 3× the per-update scheme's traffic on realistic devices, 235× on
 linear ones); a 1-step hysteresis cuts traffic to 0.27× but keeps only 38 % [16, 61] of the gain, and 86 % of its writes
-still reverse. So the ping-pong acts as useful dither, not a defect (D-A2 amendment 2). Two further device-level points follow from the data and the literature: a unit
+still reverse. Amendment 3 showed the reversals are not useful dither: random dither hurts, and 37 % of the writes can be delayed away at no detectable cost. What matters is that credited updates reach the device promptly. Two further device-level points follow from the data and the literature: a unit
 issues ≈ 1–1.7×10⁶ write pulses per 30 episodes on each plastic layer (the tier-1 archive's ≈ 2×10⁷ was
 a cumulative-counter error, ≈ 16× too high; D-A2 erratum), so endurance and per-pulse write energy, not
 read energy, would decide the cost of on-chip learning;

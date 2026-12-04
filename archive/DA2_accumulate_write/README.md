@@ -286,8 +286,9 @@ archive/DA2_accumulate_write/run_eval.sh ; archive/DA2_accumulate_write/run_eval
 ## Files
 
 * `preregistration.json` / `.sha256`, `preregistration_amendment1.json` / `.sha256`,
-  `preregistration_amendment2.json` / `.sha256`
+  `preregistration_amendment2.json` / `.sha256`, `preregistration_amendment3.json` / `.sha256`
 * `amend2/`: θ = 1 hysteresis and write-verify arms, with their own README, figures, GIFs and bit-check
+* `amend3/`: dither test (cancel suppression, random dither), with lock `../preregistration_amendment3.json`
 * `screening/`: `screening_fidelity.csv`, `screening_summary.csv`, `screening_choice.json` /
   `.sha256`, `screening.log`
 * `bitcheck/`: `bitcheck.json`, `bitcheck_frozen_L16lin.json`, re-run rows, logs
@@ -362,6 +363,17 @@ Summary: the hysteresis threshold cuts write traffic about 4× but loses most of
 Pre-registered verdict: "PING-PONG WAS HELPING". At 16 levels, the frequent ±1 writes of the θ = ½
 buffer act as useful dither: they time-average adjacent levels while learning. They are not just
 wasted energy.
+
+## 6c. Amendment 3 (dither test): see `amend3/README.md`
+
+* **Random learning-free dither added to θ = 1 (A11) hurts.** It is −6.2 pts vs A7 and below the
+  frozen device, so the extra writes are not useful as dither.
+* **Delaying reversals by up to 50 decisions (A10) removes 37 % of A1's writes**, and A10 stays
+  TOST-equivalent to A1 (−0.9 [−2.9, +1.0]; 86 % retained).
+* Both pre-registered verdicts are **INCONCLUSIVE**. For A10, the traffic cut missed the
+  pre-registered 0.5. For A11, the rules had no "hurts" category.
+* Exploratory reading: what matters is prompt writing of *credited* updates (½-step threshold), not
+  dither.
 
 ## 7. Episode replays (same unit, same episode, same devices)
 

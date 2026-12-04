@@ -1,0 +1,20 @@
+k = 50; selection: divergent ep 27 (A1 timeout, A10 collision_static), failure ep 28 (A10 collision_dynamic)
+Frozen dev L16 nl2 s2 d5 SNN ep27: replay {'reached': 0, 'collision': 1, 'steps': 211} vs CSV reached=0 collision=1 steps=211 -> MATCH
+Frozen dev L16 nl2 s2 d5 SNN ep28: replay {'reached': 0, 'collision': 1, 'steps': 119} vs CSV reached=0 collision=1 steps=119 -> MATCH
+e-prop dev L16 nl2 s2 d5 acc12 SNN ep27: replay {'reached': 0, 'collision': 0, 'steps': 1501} vs CSV reached=0 collision=0 steps=1501 -> MATCH
+e-prop dev L16 nl2 s2 d5 acc12 SNN ep28: replay {'reached': 0, 'collision': 1, 'steps': 1192} vs CSV reached=0 collision=1 steps=1192 -> MATCH
+e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN ep27: replay {'reached': 0, 'collision': 1, 'steps': 418} vs CSV reached=0 collision=1 steps=418 -> MATCH
+e-prop dev L16 nl2 s2 d5 acc12 cs50 SNN ep28: replay {'reached': 0, 'collision': 1, 'steps': 84} vs CSV reached=0 collision=1 steps=84 -> MATCH
+gif_amend3_divergent_net0_seed7002_ep27.gif: 259 frames, dpi 80, 3049 KB
+gif_amend3_divergent_net0_seed7002_ep27.gif: 196 frames, dpi 70, 1970 KB
+gif_amend3_divergent_net0_seed7002_ep27.gif: 145 frames, dpi 62, 1262 KB
+gif_amend3_divergent_net0_seed7002_ep27.gif: 109 frames, dpi 55, 765 KB
+gif_amend3_divergent_net0_seed7002_ep27.gif: 84 frames, dpi 55, 599 KB
+gif_amend3_divergent_net0_seed7002_ep27.gif: 64 frames, dpi 55, 443 KB
+gif_amend3_divergent_net0_seed7002_ep27.gif: 50 frames, dpi 55, 345 KB
+gif_amend3_failure_net0_seed7002_ep28.gif: 207 frames, dpi 80, 2413 KB
+gif_amend3_failure_net0_seed7002_ep28.gif: 158 frames, dpi 70, 1415 KB
+gif_amend3_failure_net0_seed7002_ep28.gif: 117 frames, dpi 62, 929 KB
+gif_amend3_failure_net0_seed7002_ep28.gif: 88 frames, dpi 55, 575 KB
+gif_amend3_failure_net0_seed7002_ep28.gif: 68 frames, dpi 55, 452 KB
+gif_amend3_failure_net0_seed7002_ep28.gif: 53 frames, dpi 55, 348 KB
