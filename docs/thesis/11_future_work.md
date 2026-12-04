@@ -61,6 +61,7 @@
    * A LiDAR-only looming reflex removes 1.9–2.4 pts (exploratory). The warning is in the scan; the escape policy is missing.
 
    M12 therefore becomes (i) give the student motion information (scan history / velocity estimate / recurrent memory), DAgger-trained in mover-shift worlds and measured against T1; and (ii) for the pursuer only, a pursuit-aware teacher with a wall-avoidance cost. Do not build a new teacher for constant-velocity movers.
+   **M12 pilot (2026-12-04, negative)** [src: archive/M12p_motion_input/README.md; sota_decisions D40]: the pilot added a slow synaptic trace on the sigma-delta events (τ 0.38 s) and ran 3 mover-world DAgger rounds. The result was ≡ the same-recipe control ≡ Frozen. Gap to T1 closed −9 / +4 / −0 % (none / fast / crowd); no-shift success −2.4 pts. Every net agrees with T1 on only 59–60 % of unseen mover decisions. **So the next step is imitation fidelity on near-collision states** (stronger or mover-weighted training, sharper labels when time to collision is under 2 s, a fixed validation set). Re-test motion inputs only once a student fits T1 better than Frozen offline.
    Also proposed by the audit: make movers bounce off static obstacles (as a new registry flag that
    keeps defaults bit-identical) and report the moving-collision rate per 100 s of exposure.
 2. **Learned membrane carry inside SNN-driven DAgger** (S2 retried properly; the carry student

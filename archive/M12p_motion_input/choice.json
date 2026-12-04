@@ -1,0 +1,60 @@
+{
+ "written": "2026-12-04T11:02:05+0200",
+ "prereg_sha256": "1b454c42d5b1051a94eec2e0e5ab9f49b8db5606bbbb5b09f536a942d69ac1ab",
+ "rule": "M = pooled in-distribution moving-collision % of the motion arm (mean of the three per-condition rates over\nall its screening episodes), C = same for the control. If M < C: full evaluation (n_eval_seeds = 40); else the\nstop rule applies and the evaluation is run at reduced size (n_eval_seeds = 20), reported as a negative screen.",
+ "pooled_moving_pct": {
+  "Motion SNNv2@M12p": 40.666666666666664,
+  "Frozen SNNv2@M12p-ctrl": 40.148148148148145,
+  "Frozen SNNv2": 40.62962962962963
+ },
+ "motion_below_control": false,
+ "n_eval_seeds": 20,
+ "stop_rule_triggered": true,
+ "table": {
+  "Frozen SNNv2|crowd": {
+   "success": 52.222,
+   "moving": 45.444,
+   "static": 2.222
+  },
+  "Frozen SNNv2|fast_movers": {
+   "success": 43.222,
+   "moving": 55.778,
+   "static": 0.444
+  },
+  "Frozen SNNv2|none": {
+   "success": 77.889,
+   "moving": 20.667,
+   "static": 1.111
+  },
+  "Frozen SNNv2@M12p-ctrl|crowd": {
+   "success": 52.111,
+   "moving": 44.889,
+   "static": 2.667
+  },
+  "Frozen SNNv2@M12p-ctrl|fast_movers": {
+   "success": 42.889,
+   "moving": 56.111,
+   "static": 0.444
+  },
+  "Frozen SNNv2@M12p-ctrl|none": {
+   "success": 78.333,
+   "moving": 19.444,
+   "static": 1.222
+  },
+  "Motion SNNv2@M12p|crowd": {
+   "success": 49.889,
+   "moving": 45.667,
+   "static": 3.778
+  },
+  "Motion SNNv2@M12p|fast_movers": {
+   "success": 42.111,
+   "moving": 56.0,
+   "static": 0.556
+  },
+  "Motion SNNv2@M12p|none": {
+   "success": 77.444,
+   "moving": 20.333,
+   "static": 2.0
+  }
+ }
+}

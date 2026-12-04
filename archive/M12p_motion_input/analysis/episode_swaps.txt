@@ -1,0 +1,9 @@
+EXPLORATORY episode-level swaps (same net, same env episode). 'rescued' = Frozen moving -> arm success; 'lost' = Frozen success -> arm moving/static
+none         Motion SNNv2@M12p        rescued   74  lost  133  identical outcome 85.4%  (n 1800)
+none         Frozen SNNv2@M12p-ctrl   rescued   57  lost   96  identical outcome 88.8%  (n 1800)
+fast_movers  Motion SNNv2@M12p        rescued  128  lost  121  identical outcome 84.1%  (n 1800)
+fast_movers  Frozen SNNv2@M12p-ctrl   rescued  109  lost  107  identical outcome 85.8%  (n 1800)
+crowd        Motion SNNv2@M12p        rescued  142  lost  197  identical outcome 76.5%  (n 1800)
+crowd        Frozen SNNv2@M12p-ctrl   rescued  128  lost  163  identical outcome 79.7%  (n 1800)
+pursuer      Motion SNNv2@M12p        rescued  113  lost  111  identical outcome 84.4%  (n 1800)
+pursuer      Frozen SNNv2@M12p-ctrl   rescued   98  lost  102  identical outcome 86.5%  (n 1800)

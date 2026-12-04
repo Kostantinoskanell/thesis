@@ -1,0 +1,13 @@
+  Frozen SNNv2 vs E4 archived Frozen: Frozen SNNv2 net0 seed53000 fast_movers: 30/30 identical
+  e4_runner bitcheck unit vs archived rows: Frozen SNNv2 net0 seed8000 none: 30/30 identical
+  Frozen SNNv2 vs E4 archived Frozen: Frozen SNNv2 net1 seed53001 crowd: 30/30 identical
+  Frozen SNNv2 vs E4 archived Frozen: Frozen SNNv2 net2 seed53002 pursuer: 30/30 identical
+  Motion SNNv2@init vs E4 archived Frozen: Motion SNNv2@init net0 seed53000 fast_movers: 30/30 identical
+  Motion SNNv2@init vs E4 archived Frozen: Motion SNNv2@init net1 seed53001 none: 30/30 identical
+  e4_runner bitcheck unit vs archived rows: Frozen SNN net0 seed7000 sensor: 30/30 identical
+  MPC-exact vs AV archived: MPC-exact net-1 seed53001 fast_movers: 30/30 identical
+  MPC-exact vs AV archived: MPC-exact net-1 seed53000 none: 30/30 identical
+  e4_runner bitcheck unit vs archived rows: e-prop SNN net0 seed7000 sensor: 30/30 identical
+  MPC-exact vs AV archived: MPC-exact net-1 seed53002 crowd: 30/30 identical
+  MPC-T1 vs AV archived: MPC-T1 net-1 seed53003 pursuer: 30/30 identical
+BITCHECK ALL OK 360 / 360

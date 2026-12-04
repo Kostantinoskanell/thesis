@@ -1,0 +1,3 @@
+seed 0 n 232302 {'motion': {'all': 0.593, 'none': 0.605, 'fast': 0.586, 'crowd': 0.585}, 'ctrl': {'all': 0.593, 'none': 0.606, 'fast': 0.585, 'crowd': 0.585}, 'frozen': {'all': 0.595, 'none': 0.609, 'fast': 0.587, 'crowd': 0.588}}
+seed 1 n 236703 {'motion': {'all': 0.601, 'none': 0.608, 'fast': 0.599, 'crowd': 0.594}, 'ctrl': {'all': 0.598, 'none': 0.605, 'fast': 0.596, 'crowd': 0.593}, 'frozen': {'all': 0.598, 'none': 0.605, 'fast': 0.595, 'crowd': 0.593}}
+seed 2 n 229579 {'motion': {'all': 0.59, 'none': 0.595, 'fast': 0.592, 'crowd': 0.582}, 'ctrl': {'all': 0.591, 'none': 0.596, 'fast': 0.592, 'crowd': 0.583}, 'frozen': {'all': 0.601, 'none': 0.609, 'fast': 0.597, 'crowd': 0.594}}

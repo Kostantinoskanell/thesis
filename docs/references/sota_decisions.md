@@ -1595,3 +1595,17 @@ thing" must have an entry saying why and when to revisit._
     * −37 % of the ceiling.
   * **Conclusion.** E7's +3.4 was a reward-free perturbation. Within the 21-parameter ABCD rule family at this ES budget, there is **no reward-dependent online adaptation to an unseen shift family**.
   * **Fallback (exploratory only).** A different rule family (node perturbation, or a learned critic as the third factor) or a much larger ES.
+
+## D40. M12 pilot: a slow synaptic trace on the sigma-delta LiDAR events does not close the moving-obstacle gap; keep SNN v2's input (PROPOSED — decided autonomously 2026-12-04 in W2 by track M12p, pre-registered `1b454c42…`, trained-checkpoint lock `05221476…`, choice `06b56958…`; lead recomputed the moving-collision and success rates against E4 Frozen on the same seeds and viewed GIFs; revisit)
+* **Context.** AV (D32 AV amendment): the moving-collision floor is a student–teacher gap (T1 avoids 72–96 %), and velocity information is the key.
+* **Tested.** SNN v2 + 64 trace inputs `tr ← 0.9 tr + ev` (≈ 0.38 s; one slow accumulator per layer-1 neuron on hardware), zero-init warm start (bit-identical to Frozen at init). 3 training seeds × (fine-tune on T2 base + 600 T1-labelled mover-world episodes, then 2 DAgger rounds); pursuer held out. Compared against a same-recipe control (same data and rounds, SNN v2 input) on E4 units. The pre-registered stop rule fired at screening (motion 40.7 vs control 40.1 vs Frozen 40.6 % moving), so the evaluation ran at reduced size (20 seeds × 3 nets × 30 episodes).
+* **Result.**
+  * Motion − control on moving %: +0.2 / −1.0 / −0.7 pts (none / fast ×5 / crowd), all n.s.
+  * Gap to T1 closed: −9 / +4 / −0 %.
+  * No-shift success −2.4 [−3.8, −1.0] (Holm 0.045; non-inferiority at −3 not shown). Static collisions +1–2 pts.
+  * Pursuer (held out): −2.3 moving, n.s.
+  * MDE about 3–5 pts after Holm, so 1–2-pt effects cannot be excluded.
+  * Exploratory: the trace is used (zeroing it changes 9–12 % of decisions), but offline T1 agreement stays at 59–60 % for Frozen, control and motion nets alike. The DAgger recipe did not raise imitation fidelity.
+* **Choice.** Keep SNN v2's 105-input encoder; do not add the trace (+10 % parameters, no benefit).
+* **Next M12 lever.** Imitation fidelity on near-collision states: longer / mover-weighted fine-tuning or more on-policy rounds; hard labels or a lower soft-label temperature when time to collision is under 2 s; a fixed unseen validation set. Re-test motion inputs only once a student fits T1 better than Frozen offline. Pursuer: the pursuit-aware teacher with wall cost (AV) remains open.
+* **Caveat.** The literature citations in the M12p design note (Perez-Nieves 2021, Fang 2021, Clady 2014) were written from memory and are not yet verified.

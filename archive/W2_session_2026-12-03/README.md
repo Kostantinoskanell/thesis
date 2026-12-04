@@ -10,7 +10,7 @@
 >      * D30/D34 as safety layers (protective on all body shifts);
 >      * D34's steer_bias gain, which carries a latency trade-off.
 > 2. **Headroom exists but is not reachable by these rules.** The offline ceilings are +7.2 to +50.4 pts above Frozen, depending on the shift (HR); steer_bias is +23.5 (E7). e-prop captures 0–9 % (HR, D25 outcome 2).
-> 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. **AV:** 72–96 % of them are avoidable by a velocity-aware MPC, which is SNN v2's own T1 teacher. So the floor is a student–teacher motion-perception gap, and M12 is re-scoped to give the student motion information.
+> 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. **AV:** 72–96 % of them are avoidable by a velocity-aware MPC, which is SNN v2's own T1 teacher. So the floor is a student–teacher gap. The M12 pilot (a motion-trace input plus mover DAgger) was negative: no net gets above 60 % agreement with T1. The next lever is imitation fidelity, not new inputs (D40).
 > 4. **Hardware results are positive.**
 >    * D-A2: a 12-bit accumulate-then-write buffer gives 16-level memristors 95 % of the ideal e-prop gain. It costs about 3× SR write traffic. θ = 1 hysteresis loses most of the gain (38 %), so the write ping-pong is useful dither.
 >    * L9c: device-in-the-loop PPO walker.
@@ -316,3 +316,18 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
 * **Recomputed (120 units):** teacher 82.3, original 76.5, LC2 78.5, slowed teacher 80.2, S3 75.4, S2a 76.8, S1 78.0. This gives P3 = −2.1, P2 = −1.1 and P1 = −6.9, matching the agent's report.
 * **GIF viewed** (all-fail, seed 93011). Teacher, original, S3 and S2a are all hit by the mover sweeping along the spawn wall at 2.6–3.7 s. The slowed teacher lets it pass, then is hit by another mover at 11.9 s.
 * **Reading.** Exposure time is about ⅓ of the walker gap. Raising forward speed alone doesn't help, because it brings falls. Next lever: yaw / turn tracking. D33 amended, ROADMAP row added.
+
+### 2026-12-04 12:00 — Fourth usage-limit pause (~09:20–11:00); M12p + D-A2 am.3 resumed
+
+### 2026-12-04 12:10 — M12p verified + committed
+* **Locks and timing.**
+  * prereg `1b454c42…` (07:34) → checkpoint lock `trained.json` (08:26) → screening (finished 08:37, before the pause) → choice `06b56958…` (11:02:05) → evaluation 11:02:11.
+  * The stop rule fired, so the evaluation ran at reduced size.
+* **Recomputed against E4 Frozen on the same seeds (pooled).**
+  * none: moving 14.9 / 16.2 / 15.9 % and success 82.7 / 80.3 / 81.6 % (Frozen / motion / control).
+  * fast: motion 54.1 vs control 55.0 vs Frozen 55.8 % moving.
+  * pursuer: motion −2.3 moving.
+  * These match the agent's report.
+* **GIF viewed** (fast G1). In this single episode the motion net turns right and survives a ×5 mover that hits Frozen and the control at about 7 s; T1 brakes instead. Over all units it is no better.
+* **Reading.** Negative pilot. The bottleneck is imitation fidelity (59–60 % T1 agreement), not the input.
+* **Applied:** new D40, M12 ROADMAP row, thesis Ch11. Literature citations from memory are flagged as unverified.
