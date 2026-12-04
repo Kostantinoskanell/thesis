@@ -31,7 +31,7 @@ truth; these chapters only *report* them.
 | 03 Platform | outline + draft paragraphs; W2 mover/fall-flag notes, E4 shifts | 1,612 | PC 1 RAM / MuJoCo version not recorded |
 | 04 Navigator | **results draft** | 2,599 | optional TOST SNN v2 vs MLP; side-by-side render |
 | 05 Plasticity | **results draft**; §5.6 W2 added (AU, BL, HR, S5, E2b, E4, E7/E7b) | 12,103 | framing decision (§5.6.8); possibly trim |
-| 06 Device-aware learning | **results draft**; §6.5.5 D-A2 filled | 4,312 | `TODO(W2-amend2)` θ = 1 arm (running); SNN v2 re-scope decision |
+| 06 Device-aware learning | **results draft**; §6.5.5 D-A2 filled | 4,312 | SNN v2 re-scope decision |
 | 07 Locomotion | **results draft**; §7.10 L9c, L-C, L-C2, L-B filled | 6,496 | — |
 | 08 Energy | **results draft**; L-C µJ/m, L9c row | 2,498 | SNN v2 per-task energy; learning-cost re-pricing on SNN v2 |
 | 09 FPGA | plan + F1 + F2 results (C-sim only) | 2,321 | synthesis needs a licensed toolchain (student's decision) |
@@ -50,7 +50,7 @@ precision). Values marked *derived* are arithmetic on archived counts, not archi
 (P4, S4′, D-A grid, F1, L9) and 2026-12-03 (S4b, E5/E6, L9b were added as new sections; no
 `TODO(W1)` remains). `TODO(W2)` slots (L-C, L9c, F2, D-A2) were all filled on 2026-12-04 from the
 verified, committed W2 archives, together with the other W2 studies (L-C2, HR, AU, S5, BL, E2b, E4,
-E7/E7b, L-B); none remains. `TODO(W2-amend2)` = the D-A2 θ = 1 amendment, still running on 2026-12-04;
+E7/E7b, L-B); none remains. The D-A2 θ = 1 amendment was filled on 2026-12-04 (no `TODO(W2-amend2)` remains);
 fill only from its archive after the lead verifies it, never from memory. The AV avoidability study
 (uncommitted on 2026-12-04) is referred to only as "pending". `<!-- PROPOSED FRAMING (W2), student to
 confirm -->` marks text that states the lead's proposed W2 reframing ("plasticity = safety layer, not

@@ -219,7 +219,7 @@ not affect.
     nonlinearity, c2c/d2d and programming error; no read noise in the grid, no IR drop, drift,
     retention or endurance; an exact mid-scale reference conductance; only the old networks under
     dropout 0.20. The tier-1 grid does not isolate the c2c limit (tier 2 not run). The D-A2 buffer is
-    open loop and its θ = 1 hysteresis variant is untested for the gain (still running). The walker
+    open loop and its θ = 1 hysteresis variant loses most of the gain (38 %; amendment 2). The walker
     device results use frozen weights, except L9c's exploratory on-chip adaptation; write-verify assumes
     an exact read.
 12. **Limited mechanism and parameter coverage.** ThreshAdapt's η sits at the edge of its screening
@@ -284,8 +284,8 @@ test of exactly this (D-A2, Chapter 6 §6.5.5) confirms it: a 12-bit per-synapse
 engineer would care about: the buffer is 12 bits per synapse — 3× the bits of the 4-bit analog weight
 it serves, which must sit in SRAM beside the crossbar — and with a ½-step threshold most writes are
 immediate reversals (write ping-pong: 3× the per-update scheme's traffic on realistic devices, 235× on
-linear ones); a 1-step hysteresis removes the ping-pong on a screening unit but is untested for the gain
-(`TODO(W2-amend2)`). Two further device-level points follow from the data and the literature: a unit
+linear ones); a 1-step hysteresis cuts traffic to 0.27× but keeps only 38 % [16, 61] of the gain, and 86 % of its writes
+still reverse. So the ping-pong acts as useful dither, not a defect (D-A2 amendment 2). Two further device-level points follow from the data and the literature: a unit
 issues ≈ 1–1.7×10⁶ write pulses per 30 episodes on each plastic layer (the tier-1 archive's ≈ 2×10⁷ was
 a cumulative-counter error, ≈ 16× too high; D-A2 erratum), so endurance and per-pulse write energy, not
 read energy, would decide the cost of on-chip learning;

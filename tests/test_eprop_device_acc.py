@@ -115,3 +115,41 @@ def test_tie_toggling_and_strict_fix():
         assert arr.n_pulses == expect
     _, c = parse_device_name("e-prop dev L16 nl2 s2 d5 acc12 gt SNN")
     assert c.acc_strict
+
+
+def test_theta_one_hysteresis_and_reversal_count():
+    """theta = 1: after a write the residual is ~0, so +-small jitter cannot trigger a reverse write
+    (theta = 0.5 ping-pongs). Reversals are counted per synapse."""
+    res = {}
+    for th in (0.5, 1.0):
+        cfg = DeviceConfig(levels=16, acc_bits=0, acc_theta=th)
+        mk = lambda k: np.random.default_rng(k)
+        arr = DeviceArray(np.array([[1.0, 0.0]]), cfg, mk(1), mk(2), mk(3), mk(4), rng_acc=mk(5))
+        arr.g[...] = 0.5
+        step = 2 * arr.Wr / 15
+        arr.update(np.array([[0.0, th + 0.01]]) * step)          # first write
+        for k in range(40):                                      # sign-alternating jitter
+            arr.update(np.array([[0.0, (0.03 if k % 2 else -0.03)]]) * step)
+        res[th] = (arr.n_events, arr.n_reversals)
+    assert res[1.0] == (1, 0)
+    assert res[0.5][1] >= 1
+
+
+def test_write_verify_carries_realised_change():
+    """Nonlinear device: with wv the buffer holds (requested - realised) so the device converges
+    to the requested total; without wv the nominal carry forgets the step-size error."""
+    out = {}
+    for wv in (False, True):
+        cfg = DeviceConfig(levels=16, nl_p=3.0, nl_d=3.0, acc_bits=0, acc_theta=1.0, acc_verify=wv)
+        mk = lambda k: np.random.default_rng(k)
+        arr = DeviceArray(np.array([[1.0, 0.0]]), cfg, mk(1), mk(2), mk(3), mk(4), rng_acc=mk(5))
+        arr.g[...] = 0.8                                         # potentiation steps are small here
+        step = 2 * arr.Wr / 15
+        g0 = arr.g[0, 1]
+        for _ in range(30):
+            arr.update(np.array([[0.0, 0.1]]) * step)            # request +3 steps in total
+        out[wv] = (arr.g[0, 1] - g0) * 15
+    assert abs(out[True] - 3.0) < abs(out[False] - 3.0)
+    assert abs(out[True] - 3.0) < 1.0
+    _, c = parse_device_name("e-prop dev L16 nl2 s2 d5 acc12 th1 wv SNN")
+    assert c.acc_verify and c.acc_theta == 1.0

@@ -46,3 +46,15 @@ a small part of the problem.
 * θ = 1 is untested for the closed-loop gain and is the recommended next arm.
 * Lesson revised: a threshold-with-carry quantiser needs **hysteresis** (θ ≥ 1 step, or a dead
   zone), not just a half-open interval.
+
+**Update 2 (2026-12-04, amendment 2, 120 units per arm; `archive/DA2_accumulate_write/amend2/`).**
+The θ = 1 recommendation above was wrong on both counts.
+* Over 30 episodes, θ = 1 still has 86 % reversing writes (A1: 89 %). It only makes writes about 4×
+  rarer. The 0–0.6 % reversal rate came from a 400-decision screening window with almost no writes.
+* θ = 1 loses most of the gain: 38 % vs 95 % retained (A7 − A1 = −5.8 pts, p 2e-8).
+
+The θ = ½ "ping-pong" is useful dither for learning on 16-level devices, not a defect to remove.
+The real trade-off is write energy/endurance against gain.
+
+Lesson: never extrapolate a write-statistics diagnosis from a few hundred decisions of one
+screening unit. It must be measured over the full adaptation run before a design recommendation.

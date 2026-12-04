@@ -33,10 +33,16 @@ arms A5/A6 are in §6.
   * linear L16: **235×** (3.1×10⁸).
 
   A strict "> ½" threshold (amendment 1, run on 120 units) keeps the gain (88–89 %) but cuts the
-  traffic by only 7–24 %. Exploratory diagnosis on a screening unit (net 0, seed 6000; first 400
-  decisions; not an evaluation unit): a hysteresis threshold θ = 1 step removes the ping-pong
-  (reversals 0–0.6 %, writes 18–6000× fewer). θ = 1 has **not** been tested for the gain, so it is
-  the recommended next arm.
+  traffic by only 7–24 %.
+* **Amendment 2 (θ = 1 hysteresis, 120 units; `amend2/`): the extra writes were helping.**
+  * θ = 1 cuts write traffic to 27 % of A1's, but keeps only **38 % [16, 61]** of the gain on
+    realistic 16-level devices. A7 − A1 = −5.8 [−7.7, −4.0] pts (p 2e-8); pre-registered verdict
+    **"PING-PONG WAS HELPING"**.
+  * On harsh 8-level devices θ = 1 collapses to −106 % (below the frozen device).
+  * Adding write-verify (read-back carry) recovers part of the gain: 54 % [32, 81].
+  * The earlier exploratory claim that θ = 1 "removes the ping-pong" (a 400-decision screening
+    window) does **not** hold over 30 episodes. 86 % of θ = 1 writes still reverse the previous one
+    (A1: 89 %). Hysteresis makes writes about 4× rarer, not less oscillatory.
 
 ## Question
 
@@ -249,7 +255,7 @@ cumulative counter and are ≈ 16× too high; see
    modelled.
 3. **Write ping-pong** inflates write traffic (§ above and §6). The pre-registered rule is
    reported as is. The strict variant is a separate, post-hoc-motivated amendment and does not fix
-   the traffic. θ = 1 is untested for the gain.
+   the traffic. θ = 1 (amendment 2) cuts traffic 4× but keeps only 38 % of the gain.
 4. **Anchor.** The digital W0 anchor is part of every arm. With a buffer, the accumulated anchor
    pull moves devices towards the float W0 more effectively than SR does (e.g. A1 net 0 seed 7000:
    relative drift from W0 0.25 vs 0.41 with SR). Part of the recovery could be this
@@ -279,7 +285,9 @@ archive/DA2_accumulate_write/run_eval.sh ; archive/DA2_accumulate_write/run_eval
 
 ## Files
 
-* `preregistration.json` / `.sha256`, `preregistration_amendment1.json` / `.sha256`
+* `preregistration.json` / `.sha256`, `preregistration_amendment1.json` / `.sha256`,
+  `preregistration_amendment2.json` / `.sha256`
+* `amend2/`: θ = 1 hysteresis and write-verify arms, with their own README, figures, GIFs and bit-check
 * `screening/`: `screening_fidelity.csv`, `screening_summary.csv`, `screening_choice.json` /
   `.sha256`, `screening.log`
 * `bitcheck/`: `bitcheck.json`, `bitcheck_frozen_L16lin.json`, re-run rows, logs
@@ -339,12 +347,21 @@ family and is SECONDARY; it cannot change the verdicts above.
   * After a write at θ = ½, the residual sits within a few LSB of the opposite threshold.
   * The per-decision update |q| ≈ 0.0013 steps is about 0.7 LSB, and its sign alternates with the
     TD error. One or two noisy updates therefore trigger the reverse write.
-  * With θ = 1 the residual after a write is ≈ 0, one full step from either threshold, so the
-    ping-pong disappears. This is the "write only when ≥ 1 conductance step is accumulated"
-    variant.
-  * Whether θ = 1 keeps the gain is **untested**. The ping-pong dither could itself be part of
-    why θ = ½ works: it time-averages two adjacent levels. A4 shows that dither alone does not
-    produce a gain, but dither combined with learning has not been separated.
+  * With θ = 1 the residual after a write is ≈ 0, one full step from either threshold. In the
+    400-decision screening window the reversals disappeared. **Amendment 2 corrected this:** over
+    30 episodes θ = 1 still has 86 % reversing writes. It is 4× rarer, not less oscillatory, and
+    it loses most of the gain (§6b).
+
+## 6b. Amendment 2 (θ = 1 hysteresis, write-verify): see `amend2/README.md`
+
+Summary: the hysteresis threshold cuts write traffic about 4× but loses most of the gain.
+* A7 (16-level realistic): 38 % [16, 61] retained, vs 95 % for A1.
+* A8 (8-level harsh): −106 %.
+* A9 (A7 + write-verify): 54 %.
+
+Pre-registered verdict: "PING-PONG WAS HELPING". At 16 levels, the frequent ±1 writes of the θ = ½
+buffer act as useful dither: they time-average adjacent levels while learning. They are not just
+wasted energy.
 
 ## 7. Episode replays (same unit, same episode, same devices)
 

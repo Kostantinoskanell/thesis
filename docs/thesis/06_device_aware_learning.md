@@ -5,7 +5,7 @@
 > `pilot_table.md`, and recomputed from `episodes_pilot.csv` (unit means, paired Δ) on
 > 2026-11-27. Grid numbers from the same README ("Powered grid tier 1 — result") and
 > `grid_t1/grid_t1_analysis.md`. §6.5.5 (accumulate-then-write, D-A2) filled 2026-12-04 from the
-> verified W2 archive; its θ = 1 amendment is still running (`TODO(W2-amend2)`). W2 also added a
+> verified W2 archive; its θ = 1 amendment (amendment 2) was added on 2026-12-04 from `archive/DA2_accumulate_write/amend2/README.md`. W2 also added a
 > net-as-unit re-analysis of the noiseless tier-1 arms and a pulse-count erratum (§6.5.3). §6.6 links to
 > the walker results of Chapter 7 §7.9–§7.10 (L9b, L9c).
 >
@@ -296,14 +296,21 @@ identical to tier 1, so tier 1's Frozen-dev arms are the matched baselines [src:
   reversals (87.5–99 % on a screening unit). Write traffic per unit: realistic L16 3× the SR arm
   (3.95×10⁶ vs 1.26×10⁶ pulses on the input layer), linear L16 235× (3.15×10⁸). A strict ">" threshold
   (amendment 1, A5/A6, 120 units each) keeps the gain (88 % [63, 118] and 89 % [68, 116], each
-  TOST-equivalent to its "≥" twin) but cuts the traffic by only 7–24 %. A θ = 1-step hysteresis removes
-  the ping-pong on one screening unit (exploratory) but has **not** been tested for the gain [src: same
-  "Headline", §6].
-* `TODO(W2-amend2)`: the θ = 1 hysteresis arm (amendment 2, `archive/DA2_accumulate_write/amend2/`) is
-  still running and not verified; fill from that archive only after the lead verifies and commits it.
+  TOST-equivalent to its "≥" twin) but cuts the traffic by only 7–24 %. [src: same "Headline", §6].
+* **θ = 1-step hysteresis (amendment 2, pre-registered sha `1177095b…`, 120 units per arm).** The verdict is
+  **"ping-pong was helping"**. Realistic L16 with θ = 1 keeps only **38 % [16, 61]** of the gain (+3.8
+  [+1.7, +5.9] vs the matched frozen device), significantly below the ½-step buffer (−5.8 [−7.7, −4.0],
+  p 2e-8; not TOST-equivalent). Its write traffic is 0.27× the ½-step buffer's. Adding read-back
+  write-verify gives 54 % [32, 81]. On harsh L8, θ = 1 breaks learning: −10.8 [−13.8, −7.9] vs the frozen
+  device (−106 %). Over 30 episodes, 86 % of θ = 1 writes still reverse the previous write (89 % at ½ step),
+  so hysteresis makes writes rarer but does not remove the ping-pong. The earlier one-unit screening
+  observation does not hold. Exploratory: across arms, gain retained tracks write count (SR 24 %, θ = 1 38 %,
+  θ = 1 + verify 54 %, ½ step 95 %). This fits frequent ±1 writes acting as dither that adds sub-level
+  resolution; it is a correlation, not a test [src: archive/DA2_accumulate_write/amend2/README.md].
 
 **Hardware guidance (D26 outcome).** ≥ 32 levels without a buffer, or 16 levels plus a 12-bit buffer
-(with hysteresis, pending the θ = 1 test). The reference-offset sensitivity (D26 (d)) is still open
+at the ½-step threshold, which costs about 3× SR write traffic. Hysteresis is **not** recommended (amendment 2).
+Where endurance or write energy binds, prefer ≥ 32 levels with plain SR. The reference-offset sensitivity (D26 (d)) is still open
 [src: docs/references/sota_decisions.md D26 "Outcome 2026-12-03"].
 
 ## 6.6 Discussion paragraphs (draft)

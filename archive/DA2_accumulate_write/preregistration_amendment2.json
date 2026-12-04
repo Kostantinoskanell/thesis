@@ -1,0 +1,37 @@
+{
+ "id": "D-A2 amendment 2 -- hysteresis write threshold theta = 1 step (+ optional write-verify)",
+ "frozen": "2026-12-03 ~22:45, before any episode of A7/A8/A9",
+ "status_of_earlier_locks": "preregistration.json (e5825d60...) and preregistration_amendment1.json (a4105fe3...) are unchanged; their results (A1-A6) are fixed and reported as before",
+ "what_was_seen_before_this_amendment": "all A1-A6 results; the exploratory ping-pong diagnosis (pingpong_diag.log, screening unit net 0 seed 6000, first 400 decisions): theta = 1 removes write reversals (0-0.6 %) and cuts writes 18-6000x; no closed-loop success of any theta = 1 arm has been run",
+ "label": "post-hoc-motivated (by the A1/A3 write-traffic finding) -> its own Holm families; cannot change earlier verdicts",
+ "question": "Does a hysteresis threshold (write only when |acc| >= 1 nominal step) keep the A1 gain while cutting write traffic? If theta = 1/2 ping-pong was helping, theta = 1 should lose gain.",
+ "protocol": "unchanged P1 / tier 1: old ALIF nets 0-2, sensor dropout 0.20 (beams 8-13 dead from 0.5 s), 30 episodes per unit, 120 paired units (nets 0-2 x seeds 7000-7039), PC 2, MuJoCo 3.17.0, scripts/powered_retest.py, <= 3 workers",
+ "arms": {
+  "A7 (primary)": "e-prop dev L16 nl2 s2 d5 acc12 th1 SNN",
+  "A8 (secondary)": "e-prop dev L8 nl3 s5 d5 acc12 th1 SNN",
+  "A9 (secondary, run last, reported as incomplete if not all 120 units finish)": "e-prop dev L16 nl2 s2 d5 acc12 th1 wv SNN  -- write-verify implemented as read-back carry: after each write the realised device change (not the nominal n) is subtracted from the buffer, so nonlinear step sizes, c2c noise and bound clipping are corrected by later writes (src/nmc/controllers/eprop_device.py, token 'wv')",
+  "execution_order": "A7 + A8 interleaved first, then A9"
+ },
+ "fixed_not_tuned": "12-bit buffer (same width as A1-A6; chosen on screening seeds for integrated-update fidelity, which does not depend on theta; range [-4, 4) steps covers theta = 1), stochastic rounding into the buffer, nominal carry for A7/A8; theta = 1 is the 'write when >= 1 conductance step is accumulated' variant of the D-A2 brief -- no screening on evaluation units",
+ "reused_rows": "matched Frozen dev rows and the float Frozen SNN / e-prop SNN rows from archive/DA_device_plasticity/grid_t1/episodes_grid_t1.csv; A1 = 'e-prop dev L16 nl2 s2 d5 acc12 SNN' and A2 rows from archive/DA2_accumulate_write/episodes_da2.csv (all PC 2; reuse conditional on the bit-identity re-check after the amendment-2 code edit: one tier-1 default unit, one P1 unit, and A1 units 30/30 vs their archived rows)",
+ "primary": {
+  "P1_superiority": "A7 vs Frozen dev L16 nl2 s2 d5: paired t on unit means, Holm over the family {A7, A8, A9 (if complete)} vs their matched Frozen dev; significant only with delta > 0",
+  "P2_equivalence_to_A1": "A7 vs A1: paired TOST +-5 pts (alpha .05) = 'keeps the gain'; also paired t two-sided",
+  "retention": "gain retained = mean(A7 - Frozen dev) / mean(e-prop SNN - Frozen SNN), paired bootstrap 95 % CI (10,000 unit resamples)"
+ },
+ "secondary_preregistered": {
+  "write_traffic": "per unit, total pulses on both plastic layers after 30 episodes (cumulative counter at ep 29); ratio A7/A1 per unit, mean ratio with bootstrap CI; 'cuts write traffic' = upper 95 % CI bound of the mean ratio < 0.5",
+  "reversal_rate": "fraction of write events whose sign is opposite to that synapse's previous write (cumulative counter rev_L*, new side-car); A7 on all 120 units; A1 on the 6 re-run units nets 0-2 x seeds 7000-7001 (re-run for the bit-identity check with the new counter; A1 rows must be identical)",
+  "A8": "A8 vs Frozen dev L8 nl3 s5 d5 (in the Holm family above), A8 vs A2 paired t + TOST +-5, traffic ratio A8/A2",
+  "A9": "A9 vs A7 paired t + TOST +-5; traffic ratio A9/A7",
+  "outcome_split": "success / timeout / static / moving collision / fall vs matched Frozen dev, as in the D-A2 section 7"
+ },
+ "verdict_rules": {
+  "KEEPS GAIN AND CUTS TRAFFIC": "P1 significant AND P2 TOST p < .05 AND traffic criterion met",
+  "KEEPS GAIN, TRAFFIC NOT CUT": "P1 and P2 met, traffic criterion not met",
+  "PING-PONG WAS HELPING": "A7 - A1 significantly < 0 (two-sided paired t p < .05)",
+  "INCONCLUSIVE": "otherwise (report CIs)"
+ },
+ "gifs": "replays on net 0 seed 7002 (same unit as the A1 GIFs), Frozen dev vs A1 vs A7, episodes 20-29: (a) the latest episode where A1 and A7 outcomes differ ('divergent'), (b) the latest episode where A7 fails ('failure'); selection rule fixed here, applied after the A7 rows exist",
+ "exploratory_policy": "anything else is labelled exploratory"
+}

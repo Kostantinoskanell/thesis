@@ -285,3 +285,14 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
 * **Consistency pass:** 9 thesis/archive disagreements fixed, 2 flagged for the student. Archive discrepancies 25–32 are listed in docs/thesis/README.md.
   * The last-digit CI differences between my log and the archive READMEs come from bootstrap resampling. The thesis quotes the archive values.
   * My brief's "+23 pts ceiling" was corrected: +23.5 is steer_bias only, and HR gives +7.2 to +50.4.
+
+### 2026-12-04 07:50 — D-A2 amendment 2 verified + committed
+* **Lock and timing.** Lock `1177095b…` (3 Dec 22:30) was written before the chain started. The bit-identity gate (tier-1 unit, P1 unit, 6 A1 re-runs, all 30/30) ran before the evaluation.
+* **Recomputed (120 units):**
+  * A7 (θ = 1) vs frozen device +3.8 [1.7, 6.1];
+  * A7 − A1 −5.8 [−7.7, −4.0];
+  * A9 (+ write-verify) +5.6;
+  * A8 (L8) −10.8.
+  These match the agent's report.
+* **GIF viewed** (ep 27). A7 reaches the goal at 10.8 s along the right wall. A1 wanders the central cluster to the timeout. The frozen device hits a static obstacle at 8.4 s. This single episode goes against the average.
+* **Reading.** Hysteresis loses most of the gain, so the ping-pong is useful dither. The agent retracted its earlier "θ = 1 removes ping-pong" claim (one screening unit). Applied: the D26 update, a ROADMAP row, and the thesis `TODO(W2-amend2)` slots (Ch6 §6.5.5, Ch10, Ch11, README).

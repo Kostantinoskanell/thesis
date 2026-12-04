@@ -98,8 +98,8 @@
    pre-registered "maximum c2c" read-out — plus a reference-conductance offset sensitivity (D26 (d))
    [src: archive/DA_device_plasticity/README.md "Powered grid design"; docs/references/sota_decisions.md
    D26]. The accumulate-then-write arm (D26 (b)) was run in W2 (D-A2, Chapter 6 §6.5.5: 95 % at
-   realistic L16); its θ = 1-step hysteresis arm, which removes the write ping-pong on a screening unit,
-   is running (`TODO(W2-amend2)`). Sharing or sparsifying the 12-bit buffer is open [src:
+   realistic L16); its θ = 1-step hysteresis arm loses most of the gain (38 %; amendment 2), so the ping-pong is useful
+   dither. A direct dither test (suppress only writes that cancel within k decisions) is open. Sharing or sparsifying the 12-bit buffer is open [src:
    archive/DA2_accumulate_write/README.md "Write traffic and buffer cost"].
 3. A device-aware run on SNN v2 needs a re-scope (e.g. device-aware ThreshAdapt), since synaptic e-prop
    has no gain there to retain (Chapter 6 §6.5.4).

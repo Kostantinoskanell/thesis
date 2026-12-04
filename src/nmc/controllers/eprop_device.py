@@ -106,6 +106,7 @@ class DeviceConfig:
     acc_theta: float = 0.5           # write threshold in nominal device steps
     acc_round: str = "stochastic"    # rounding of the update into a fixed-point buffer
     acc_strict: bool = False         # fire only if |acc| > theta (token "gt"); default >= theta
+    acc_verify: bool = False         # token "wv": read-back carry (write-verify), see _verify_carry
 
     @property
     def prog_sigma(self) -> float:
@@ -129,6 +130,9 @@ def parse_device_name(name: str):
             continue
         if tok == "gt":                      # D-A2 amendment: strict threshold |acc| > theta
             cfg.acc_strict = True
+            continue
+        if tok == "wv":                      # D-A2 amendment 2: write-verify (read-back carry)
+            cfg.acc_verify = True
             continue
         mt = re.match(r"([a-z]+)([0-9.\-]+)$", tok)
         if mt is None:
@@ -158,7 +162,8 @@ def parse_device_name(name: str):
             raise ValueError(f"unknown device token {tok!r} in {name!r}")
     if cfg.levels is not None and cfg.levels < 2:
         raise ValueError("levels must be >= 2")
-    if cfg.acc_bits is None and (cfg.acc_theta != 0.5 or cfg.acc_round != "stochastic" or cfg.acc_strict):
+    if cfg.acc_bits is None and (cfg.acc_theta != 0.5 or cfg.acc_round != "stochastic" or cfg.acc_strict
+                                or cfg.acc_verify):
         raise ValueError(f"th/rn tokens need acc<bits> in {name!r}")
     if cfg.acc_bits is not None and cfg.levels is None:
         raise ValueError("accumulate-then-write needs a finite level count")
@@ -237,6 +242,8 @@ class DeviceArray:
                 self.acc_lsb = 2.0 ** -(cfg.acc_bits - 3)
                 self.acc_max = 4.0 - self.acc_lsb
             self.n_acc_sat = 0       # saturation events of the fixed-point buffer
+            self.last_sign = np.zeros(self.shape)   # sign of each synapse's last write
+            self.n_reversals = 0     # writes opposite in sign to that synapse's previous write
 
     # weights ------------------------------------------------------------------------
     def read(self, noisy: bool = False) -> np.ndarray:
@@ -259,6 +266,7 @@ class DeviceArray:
             n = self._accumulate(dW / (2.0 * self.Wr) * P)
             if n is None:
                 return
+            g_old = self.g
         else:
             P = cfg.levels - 1
             q = dW / (2.0 * self.Wr) * P
@@ -282,6 +290,21 @@ class DeviceArray:
             sig = cfg.c2c * (np.sqrt(np.abs(n)) if cfg.levels is not None else 1.0)
             g = g + np.where(n != 0, self.rng_write.normal(0.0, 1.0, self.shape) * sig, 0.0)
         self.g = np.clip(g, self.a, self.b)
+        if self.acc is not None and cfg.acc_verify:
+            self._verify_carry(n, g_old, P)
+
+    def _verify_carry(self, n: np.ndarray, g_old: np.ndarray, P: int) -> None:
+        """D-A2 amendment 2, write-verify as a read-back carry: after the pulses, read the
+        device and replace the nominal carry (acc -= n) by the REALISED change, acc -= dg * P
+        (dg in nominal-range units, so dg * P is in nominal steps). Nonlinear step sizes, c2c
+        noise and clipping at the device bounds are thus corrected over the following writes
+        instead of being forgotten. The correction is rounded to the buffer LSB (nearest)."""
+        corr = np.where(n != 0, n - (self.g - g_old) * P, 0.0)
+        if self.cfg.acc_bits > 0:
+            corr = np.round(corr / self.acc_lsb) * self.acc_lsb
+            self.acc = np.clip(self.acc + corr, -self.acc_max - self.acc_lsb, self.acc_max)
+        else:
+            self.acc = self.acc + corr
 
     def _accumulate(self, q: np.ndarray):
         """Add the update q (nominal device steps) to the buffer; return the integer pulse
@@ -314,6 +337,9 @@ class DeviceArray:
             return None
         self.n_pulses += int(np.abs(n).sum())
         self.n_events += k
+        sg = np.sign(n)
+        self.n_reversals += int(((sg != 0) & (sg == -self.last_sign)).sum())
+        self.last_sign = np.where(sg != 0, sg, self.last_sign)
         return n
 
 
@@ -389,4 +415,5 @@ class EPropDeviceController(EPropNavController):
                 d[f"accabs_L{i}"] = float(np.abs(arr.acc).mean())
                 d[f"accmax_L{i}"] = float(np.abs(arr.acc).max())
                 d[f"accsat_L{i}"] = arr.n_acc_sat
+                d[f"rev_L{i}"] = arr.n_reversals          # cumulative, like pulses/events
         return d
