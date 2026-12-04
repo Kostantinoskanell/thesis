@@ -1,0 +1,57 @@
+10
+{"episodes": 300, "replay_ok": 300, "minutes": 13.074187242984772}
+{"out": "assets/m12g/trace_D1_seed0.pt", "selected_epoch": 3, "holdout_agree": 0.8659362836961222}
+{"out": "assets/m12g/trace_D2-L0_seed0.pt", "selected_epoch": 8, "holdout_agree": 0.6862862137329724}
+{"out": "assets/m12g/trace_D2-La_seed0.pt", "selected_epoch": 6, "holdout_agree": 0.721130273508282}
+{"out": "assets/m12g/trace_D2-Lb_seed0.pt", "selected_epoch": 7, "holdout_agree": 0.714980067790829}
+{"out": "assets/m12g/sd_D1_seed0.pt", "selected_epoch": 3, "holdout_agree": 0.8633895536014607}
+{"out": "assets/m12g/sd_D2-L0_seed0.pt", "selected_epoch": 8, "holdout_agree": 0.6857745848344667}
+{"out": "assets/m12g/sd_D2-La_seed0.pt", "selected_epoch": 7, "holdout_agree": 0.7237417126777378}
+{"out": "assets/m12g/sd_D2-Lb_seed0.pt", "selected_epoch": 8, "holdout_agree": 0.7166215438402013}
+{"out": "assets/m12g/trace_D1_seed1.pt", "selected_epoch": 1, "holdout_agree": 0.8347905898265784}
+{"out": "assets/m12g/trace_D2-L0_seed1.pt", "selected_epoch": 8, "holdout_agree": 0.6869063562377665}
+{"out": "assets/m12g/trace_D2-La_seed1.pt", "selected_epoch": 3, "holdout_agree": 0.71898629854744}
+{"out": "assets/m12g/trace_D2-Lb_seed1.pt", "selected_epoch": 8, "holdout_agree": 0.7152261254764603}
+{"out": "assets/m12g/sd_D1_seed1.pt", "selected_epoch": 3, "holdout_agree": 0.8436307424762088}
+{"out": "assets/m12g/sd_D2-L0_seed1.pt", "selected_epoch": 8, "holdout_agree": 0.6858658699907283}
+{"out": "assets/m12g/sd_D2-La_seed1.pt", "selected_epoch": 5, "holdout_agree": 0.7207376120325538}
+{"out": "assets/m12g/sd_D2-Lb_seed1.pt", "selected_epoch": 6, "holdout_agree": 0.7122488925517668}
+{"out": "assets/m12g/trace_D1_seed2.pt", "selected_epoch": 4, "holdout_agree": 0.873748088213528}
+{"out": "assets/m12g/trace_D2-L0_seed2.pt", "selected_epoch": 8, "holdout_agree": 0.7114188868258561}
+{"out": "assets/m12g/trace_D2-La_seed2.pt", "selected_epoch": 3, "holdout_agree": 0.7433179325532191}
+{"out": "assets/m12g/trace_D2-Lb_seed2.pt", "selected_epoch": 6, "holdout_agree": 0.738471004792953}
+{"out": "assets/m12g/sd_D1_seed2.pt", "selected_epoch": 1, "holdout_agree": 0.8782377028960482}
+{"out": "assets/m12g/sd_D2-L0_seed2.pt", "selected_epoch": 8, "holdout_agree": 0.71435511032428}
+{"out": "assets/m12g/sd_D2-La_seed2.pt", "selected_epoch": 6, "holdout_agree": 0.7473012651668898}
+{"out": "assets/m12g/sd_D2-Lb_seed2.pt", "selected_epoch": 8, "holdout_agree": 0.741137354808066}
+    -0.004737465455981027,
+    0.0049348598499802665
+   ]
+  },
+  "trace - sd: D2-La": {
+   "mean": 0.004342676667982622,
+   "per_seed": [
+    0.006514015001973961,
+    0.000986971969996031,
+    0.005527043031977874
+   ]
+  },
+  "trace - sd: D2-Lb": {
+   "mean": -0.006448216870640844,
+   "per_seed": [
+    -0.0035530990919857564,
+    -0.007698381365969176,
+    -0.0080931701539676
+   ]
+  }
+ }
+}
+['sd', 'D1'] 0.5175 0.7731 True conf d_ttc2 [0.041, 0.035, 0.044] d_all [0.028, 0.022, 0.033]
+['sd', 'D2-L0'] 0.4414 0.7123 False conf d_ttc2 [-0.03, -0.015, -0.015] d_all [-0.028, -0.026, -0.023]
+['sd', 'D2-La'] 0.4787 0.7473 True conf d_ttc2 [0.007, 0.025, 0.021] d_all [0.006, 0.008, 0.01]
+['sd', 'D2-Lb'] 0.4672 0.7404 True conf d_ttc2 [-0.002, 0.016, 0.021] d_all [-0.0, 0.002, 0.005]
+['trace', 'D1'] 0.5137 0.7705 True conf d_ttc2 [0.036, 0.049, 0.05] d_all [0.024, 0.03, 0.03]
+['trace', 'D2-L0'] 0.4372 0.7059 False conf d_ttc2 [-0.019, -0.02, -0.01] d_all [-0.032, -0.033, -0.024]
+['trace', 'D2-La'] 0.4771 0.7443 True conf d_ttc2 [0.014, 0.026, 0.026] d_all [-0.001, 0.011, 0.009]
+['trace', 'D2-Lb'] 0.4657 0.7317 False conf d_ttc2 [-0.006, 0.008, 0.013] d_all [-0.008, -0.007, -0.001]
+M12G PIPELINE DONE

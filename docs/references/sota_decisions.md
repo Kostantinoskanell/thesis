@@ -1616,3 +1616,10 @@ thing" must have an entry saying why and when to revisit._
   * D40's choice stands.
   * **Next M12 lever (untested):** consistent DAgger labels (T1 re-planned from the executed trajectory, or averaged re-plans); early stopping on a fixed unseen set; teacher-only near-collision augmentation; a larger student. Target: ≥ +10 pts at TTC < 2 s offline before any closed-loop test.
   * Deviation: the locked `m12f_choose.py` crashed on the no-candidate branch and got a guard. The rule is unchanged; the original is archived.
+* **M12g amendment 2026-12-04 (W2, `archive/M12g_label_consistency/`, prereg `724b9d60…` written before any training; Step 0 criterion time-stamped before the two-round result; lead checked the summary against the per-cell offline files and viewed the figures).**
+  * **The DAgger labelling bug is real.** T1 carried hysteresis and warm-start state from actions the student never executed. This changed 12–13 % of DAgger labels (31 % of near-ties), as much as T1's own sampling noise.
+  * **Fixing it gives +3.8 pts** of offline agreement at TTC < 2 s. Student-driven DAgger data still hurts vs teacher-only data (−2.2 pts), and averaging re-plans adds nothing.
+  * **Best student** (teacher-driven data, early-stopped, SNN v2 input): **+4.0 pts** vs Frozen at TTC < 2 s. That is short of the +10 target, so there was no closed loop. The trace stays within ±0.6.
+  * D40's choice stands.
+  * **Remaining levers (student's decision; not pursued autonomously):** student capacity (2–4× layer-2 synapses), DART-style teacher-driven noisy near-collision data, and q-regression distillation.
+  * **Suggested thesis framing:** the moving-obstacle floor is an imitation-capacity / data limit of the 512-512 SNN student, not a missing input.

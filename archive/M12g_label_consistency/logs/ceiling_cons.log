@@ -1,0 +1,5 @@
+stored_vs_cons0 {'all': 0.959, 'ttc2': 0.919, 'imp2': 0.899}
+stored_vs_avg {'all': 0.923, 'ttc2': 0.872, 'imp2': 0.865}
+cons0_vs_cons1 {'all': 0.919, 'ttc2': 0.904, 'imp2': 0.912}
+retest_vs_stored {'all': 0.894, 'ttc2': 0.89, 'imp2': 0.916}
+{'stored_vs_cons0_driver0': 0.958, 'stored_vs_cons0_driver1': 0.96}

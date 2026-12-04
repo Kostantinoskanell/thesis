@@ -10,7 +10,7 @@
 >      * D30/D34 as safety layers (protective on all body shifts);
 >      * D34's steer_bias gain, which carries a latency trade-off.
 > 2. **Headroom exists but is not reachable by these rules.** The offline ceilings are +7.2 to +50.4 pts above Frozen, depending on the shift (HR); steer_bias is +23.5 (E7). e-prop captures 0–9 % (HR, D25 outcome 2).
-> 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. **AV:** 72–96 % of them are avoidable by a velocity-aware MPC, which is SNN v2's own T1 teacher. So the floor is a student–teacher gap. The M12 pilot (a motion-trace input plus mover DAgger) was negative: no net gets above 60 % agreement with T1. The next lever is imitation fidelity, not new inputs (D40). M12f measured it: near collisions Frozen agrees with T1 in 45 % of states vs an 89 % re-plan ceiling, and no fine-tuning recipe beat Frozen offline. Label consistency in DAgger is the open lever.
+> 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. **AV:** 72–96 % of them are avoidable by a velocity-aware MPC, which is SNN v2's own T1 teacher. So the floor is a student–teacher gap. The M12 pilot (a motion-trace input plus mover DAgger) was negative: no net gets above 60 % agreement with T1. The next lever is imitation fidelity, not new inputs (D40). M12f measured it: near collisions Frozen agrees with T1 in 45 % of states vs an 89 % re-plan ceiling, and no fine-tuning recipe beat Frozen offline. M12g fixed a real DAgger label bug (+3.8 pts), but the best student is only +4.0 pts over Frozen (target +10). The M12 chain is paused; capacity, DART or q-regression is your call.
 > 4. **Hardware results are positive.**
 >    * D-A2: a 12-bit accumulate-then-write buffer gives 16-level memristors 95 % of the ideal e-prop gain. It costs about 3× SR write traffic. θ = 1 hysteresis loses most of the gain (38 %), so the write ping-pong is useful dither.
 >    * L9c: device-in-the-loop PPO walker.
@@ -19,7 +19,7 @@
 >
 > **Decisions for you:**
 > * Accept the reframing "plasticity = safety layer, not adaptation" (D39, D32/D30/D34 amendments) for the thesis chapters. docs/thesis is **not yet** updated with the W2 results.
-> * M12, re-scoped by AV: a motion-information input for the student, measured against T1, as the next big lever.
+> * M12: three steps (M12p, M12f, M12g) show the SNN student cannot imitate T1 near collisions with this capacity and data. Options: a bigger student, DART data or q-regression, or accept it as a limitation.
 > * Push: nothing has been pushed; all commits are local (`git log c0f72f7..HEAD`).
 > * Security: sshd still accepts password logins (see the first entry).
 > * FPGA synthesis needs a licensed toolchain: your call.
@@ -338,3 +338,8 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
 * **Figures viewed.** Agreement vs TTC: the re-plan stays flat at about 0.85–0.92. All students dip to about 0.32–0.37 at 0.5–1.5 s, and the grid nets sit on or under Frozen.
 * **Reading.** The track was stopped offline by the pre-registered margin; there was no closed loop and no GIFs, which is legitimate. DAgger overfits student-episode labels. D40 amended, M12 row extended, thesis Ch11 updated. The M12p citations are verified.
 * **Note for the student.** `data/m12f/cache` (4.4 GB, regenerable) can be deleted.
+
+### 2026-12-04 14:30 — M12g verified + committed; M12 chain paused
+* **Locks.** Prereg `724b9d60…` (12:39) was written before the first weights (14:00). choice `06daae6c…` says the target was not met.
+* **Checked.** summary.txt per-cell agreement: Frozen 0.437, sd D1 0.477 (+4.0), D2-La − D2-L0 +3.8. These match the agent's report. Figures viewed.
+* **Reading.** The label bug is real, but fidelity is still far from T1, so there was no closed loop. I paused the M12 chain: the remaining levers are design and capacity decisions for the student. D40 amendment 2, M12 row, thesis Ch11 and the brief are updated.
