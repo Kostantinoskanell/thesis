@@ -1,0 +1,5 @@
+  frozen: fell True (step 141) xy_err 0.296 wz_mean +0.320 vx -0.151 td [3.7 1.2 3.7 2.4] | replay==log: True
+  rm: fell True (step 162) xy_err 0.253 wz_mean +0.096 vx -0.153 td [4.8 3.2 3.2 3.2] | replay==log: True
+  dr: fell True (step 139) xy_err 0.257 wz_mean +0.626 vx -0.095 td [5.1 1.3 5.1 2.6] | replay==log: True
+  rstdp: fell True (step 238) xy_err 0.203 wz_mean +0.178 vx -0.144 td [3.3 2.2 3.3 3.6] | replay==log: True
+archive/LB_weak_leg/gifs/rl06_latL_all_fall_s0_b0_e16.gif: 24 frames, 608 KB; strip frames [0, 4, 9, 13, 18, 23]

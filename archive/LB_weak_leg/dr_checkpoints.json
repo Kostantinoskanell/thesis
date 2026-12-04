@@ -1,0 +1,110 @@
+{
+ "written": "2026-12-04 00:43:09 EET",
+ "note": "DR / nomft checkpoints and DAgger rounds, locked before any evaluation episode (prereg promised these hashes in choice.json; lb_choose.py does not write them, so they are locked here)",
+ "sha256": {
+  "assets/lb_dr/dr2_s0.pt": "f77522f5aa5a119869448acb9ff575d3764f9df2d94bbc151f75163c577db29f",
+  "assets/lb_dr/dr2_s1.pt": "ca6f494e44b55964dde5517ece5e5ce7c997f23956bf420d09b312529448d481",
+  "assets/lb_dr/dr2_s2.pt": "9e1fe77b1995e1f9962ff4096dacdc9a230e632166e5417a445ffa96bd9f5925",
+  "assets/lb_dr/nominal2_s0.pt": "416e0916d6ccaaa011fc06ba834353bd9335cdb3377dcff49b8ecf9cc000bf56",
+  "assets/lb_dr/nominal2_s1.pt": "8d996f337a2558b2f19471868fe96186ae8a36f0397ff09b2317f7e8d0736a24",
+  "assets/lb_dr/nominal2_s2.pt": "cfe16025dd8dad70dcdd2a1d5978d3e6b123f9f4aedc9a29e23cde1123b3bcd4",
+  "data/lb_data/dr_r1_s0.npz": "2021105d3a0f8002358a81ccd2fcff9d22126bfd55fe8fd8366f1438f999eaba",
+  "data/lb_data/dr_r1_s1.npz": "8939cabb39ca12cdf4d0496dd58b4f4f06ead4d3c030072cf1481a045e30016d",
+  "data/lb_data/dr_r1_s2.npz": "96f95b536bca46bd290386cced068726633a8c126c3b304158590b63f5c89063",
+  "data/lb_data/dr_r2_s0.npz": "53b69c210de5a36338141d571cb045030b0cb7ba733c22107a245856416d09b7",
+  "data/lb_data/dr_r2_s1.npz": "b00b505890e434925616c3997f3368575ff65237ea7e624eacc981cb18a90fc3",
+  "data/lb_data/dr_r2_s2.npz": "61729e9d0bba0e6d6318ffdec51a48b9feb09c1bf3497aa0e4971d29359d6034",
+  "data/lb_data/nominal_r1_s0.npz": "3db3155a268c1798742647a57014f830e4bb695c0ad2da9558c19922bd64c41e",
+  "data/lb_data/nominal_r1_s1.npz": "3e3c353035d05626f57aaf37d4443cbe5d8f7462393fb8eb2134c904b0868b68",
+  "data/lb_data/nominal_r1_s2.npz": "309c180050bfb442627c21b2eb4891948d7efb3ba687c403d307bb77b58583d3",
+  "data/lb_data/nominal_r2_s0.npz": "e807e0e57e0510e06063694a386fa8bec2e9ff32353b1799f6463b09b8a9d69f",
+  "data/lb_data/nominal_r2_s1.npz": "cf6ab7e0787fa5afa7edf3cc61bef01133bf9c76729bf54fa29d90d11d1c9412",
+  "data/lb_data/nominal_r2_s2.npz": "9a44405c913eb7d7795cce028df96cafcf7b74e415b84c264aeb2216d07c8988"
+ },
+ "train_summary": {
+  "assets/lb_dr/dr1_s0_train.json": {
+   "epoch": 9,
+   "train_mse": 0.018048468383226525,
+   "activity": 0.061308626095820135,
+   "val_mse": 0.018631940707564354,
+   "val_activity": 0.043359167873859406
+  },
+  "assets/lb_dr/dr1_s1_train.json": {
+   "epoch": 9,
+   "train_mse": 0.017990933210877965,
+   "activity": 0.06223927464020914,
+   "val_mse": 0.02029888518154621,
+   "val_activity": 0.04541920870542526
+  },
+  "assets/lb_dr/dr1_s2_train.json": {
+   "epoch": 9,
+   "train_mse": 0.017579632364349923,
+   "activity": 0.06105067354418856,
+   "val_mse": 0.018175147473812103,
+   "val_activity": 0.04232170805335045
+  },
+  "assets/lb_dr/dr2_s0_train.json": {
+   "epoch": 9,
+   "train_mse": 0.01857067673662084,
+   "activity": 0.06281948213614474,
+   "val_mse": 0.019205691292881966,
+   "val_activity": 0.043897878378629684
+  },
+  "assets/lb_dr/dr2_s1_train.json": {
+   "epoch": 9,
+   "train_mse": 0.01845477110420177,
+   "activity": 0.06272218990949244,
+   "val_mse": 0.020698826760053635,
+   "val_activity": 0.04640301689505577
+  },
+  "assets/lb_dr/dr2_s2_train.json": {
+   "epoch": 9,
+   "train_mse": 0.018362026328357976,
+   "activity": 0.062467353876415985,
+   "val_mse": 0.019094090908765793,
+   "val_activity": 0.043988581746816635
+  },
+  "assets/lb_dr/nominal1_s0_train.json": {
+   "epoch": 9,
+   "train_mse": 0.01583019555439048,
+   "activity": 0.058160474223475304,
+   "val_mse": 0.01631205528974533,
+   "val_activity": 0.040760744363069534
+  },
+  "assets/lb_dr/nominal1_s1_train.json": {
+   "epoch": 9,
+   "train_mse": 0.015730020455385577,
+   "activity": 0.058204619639347206,
+   "val_mse": 0.016611255705356598,
+   "val_activity": 0.04147068038582802
+  },
+  "assets/lb_dr/nominal1_s2_train.json": {
+   "epoch": 9,
+   "train_mse": 0.015780186915135646,
+   "activity": 0.05802778795961932,
+   "val_mse": 0.016428373754024506,
+   "val_activity": 0.04109982028603554
+  },
+  "assets/lb_dr/nominal2_s0_train.json": {
+   "epoch": 9,
+   "train_mse": 0.01584491308085785,
+   "activity": 0.057921281871622037,
+   "val_mse": 0.016570230945944786,
+   "val_activity": 0.04095545411109924
+  },
+  "assets/lb_dr/nominal2_s1_train.json": {
+   "epoch": 9,
+   "train_mse": 0.01577505722544552,
+   "activity": 0.058414708555134295,
+   "val_mse": 0.016819680109620094,
+   "val_activity": 0.04164054989814758
+  },
+  "assets/lb_dr/nominal2_s2_train.json": {
+   "epoch": 9,
+   "train_mse": 0.01569172307463811,
+   "activity": 0.058036086257519985,
+   "val_mse": 0.01632072776556015,
+   "val_activity": 0.04183395951986313
+  }
+ }
+}

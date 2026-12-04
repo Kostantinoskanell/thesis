@@ -1455,6 +1455,13 @@ thing" must have an entry saying why and when to revisit._
   training of a device-tuned walker breaks it (45 %). At 32 levels use write-verify with ~3 retries (one-time cost,
   1.7 attempts/device; dq32 ≡ noise-free L32, 3.5 % falls). On-chip gradient adaptation not recommended below 32
   levels. Neither option is float-equivalent on tracking yet (+0.02–0.05 m/s).
+* **L-B amendment 2026-12-04 (W2, `archive/LB_weak_leg/`, prereg sha `c1900b34…`, choice `fd9e16b4…`, DR lock `c5091176…`; 72,000 episodes; lead recomputed the late-window task-failure contrasts from the raw JSONL and viewed the GIFs).** Under the rear-left × 0.6 weak leg, **no online rule adapts the walker**. Late-window task-failure deltas:
+  * per-leg reward-modulated amplitude/phase/offset **+29.4** [+22.5, +36.2] vs frozen (and +28.5 vs its own noise control, so the learning itself hurts);
+  * CPG amplitude/phase modulation **+11.2**;
+  * R-STDP +2.2, TOST-equivalent;
+  * ThreshAdapt (exploratory) +41.8.
+
+  All learning curves go the wrong way, and the rules destabilise the no-fault gait (rm 35.5 % falls vs 0.3 %). **The DR-trained walker helps: −15.8 [−18.7, −13.3]**, and −13.8 vs a nominal fine-tune control, so it is the DR data and not the extra training. It removes turn-in-place falls (94 → 4 %) but not the forward heading drift. Front-right × 0.5: same picture, DR −4.2. **Decision:** no online adaptation on the walker. For actuator faults, train with DR (`assets/lb_dr/dr2_s*` as an optional variant; int8 energy not re-measured). 'No homeostasis' stands. Caveat: the speed/yaw tracking reward is only loosely tied to falls. A fall-risk-driven rule (e.g. L9b servo error) would be a new design, not a re-tune.
 ## D32. Closing R4 phase 1 with DR-frozen and offline-retrain ceilings (PROPOSED — decided autonomously 2026-11-27 in W1 by Track B; verified by the lead; revisit)
 * *Context.* The R4 "adapts" criterion needs Δ vs a DR-frozen net and the % of an offline-retrain ceiling;
   P3 had neither. Archived PC-1 rows are not bit-reproducible on PC 2.

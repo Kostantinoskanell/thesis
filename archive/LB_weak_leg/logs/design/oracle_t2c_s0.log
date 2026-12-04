@@ -1,0 +1,9 @@
+data/l9_final/t2c_sp_s0.pt t2c: zero {'theta': {'amp': 0.0, 'phase': 0.0, 'off': 0.0}, 'n': 30, 'falls': 0.3, 'taskfail': 0.36666666666666664, 'drift_surv': 0.051637480204561104, 'speed_err_surv': 0.20805687052016403}  (124s)
+   {'theta': {'amp': 0.4, 'phase': -0.3, 'off': -0.1}, 'n': 30, 'falls': 0.1, 'taskfail': 0.2, 'drift_surv': 0.06546147881144374, 'speed_err_surv': 0.2651974317195368}
+   {'theta': {'amp': 0.2, 'phase': -0.3, 'off': 0.0}, 'n': 30, 'falls': 0.2, 'taskfail': 0.26666666666666666, 'drift_surv': 0.040705159934824604, 'speed_err_surv': 0.20952223270164014}
+   {'theta': {'amp': 0.2, 'phase': 0.0, 'off': -0.1}, 'n': 30, 'falls': 0.16666666666666666, 'taskfail': 0.26666666666666666, 'drift_surv': 0.04308688508376132, 'speed_err_surv': 0.20605140932978214}
+   {'theta': {'amp': 0.2, 'phase': 0.3, 'off': 0.0}, 'n': 30, 'falls': 0.13333333333333333, 'taskfail': 0.26666666666666666, 'drift_surv': 0.05489041473496467, 'speed_err_surv': 0.2322553486869325}
+   {'theta': {'amp': 0.4, 'phase': 0.0, 'off': -0.2}, 'n': 30, 'falls': 0.16666666666666666, 'taskfail': 0.26666666666666666, 'drift_surv': 0.05350154594237261, 'speed_err_surv': 0.2581153704995387}
+   {'theta': {'amp': 0.4, 'phase': 0.0, 'off': -0.1}, 'n': 30, 'falls': 0.16666666666666666, 'taskfail': 0.26666666666666666, 'drift_surv': 0.053313408371111676, 'speed_err_surv': 0.2618689680567771}
+   {'theta': {'amp': 0.2, 'phase': -0.3, 'off': -0.2}, 'n': 30, 'falls': 0.2, 'taskfail': 0.3, 'drift_surv': 0.05142897991793429, 'speed_err_surv': 0.21441725972157705}
+   {'theta': {'amp': 0.2, 'phase': -0.3, 'off': -0.1}, 'n': 30, 'falls': 0.2, 'taskfail': 0.3, 'drift_surv': 0.04802781387589442, 'speed_err_surv': 0.20943948185756767}

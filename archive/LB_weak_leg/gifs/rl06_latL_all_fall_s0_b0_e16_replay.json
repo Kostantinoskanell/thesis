@@ -1,0 +1,137 @@
+{
+ "args": {
+  "arms": "frozen,rm,dr,rstdp",
+  "wseed": 0,
+  "block": 0,
+  "ep": 16,
+  "shift": "{\"weak_leg\":\"RL\",\"weak_gain\":0.6}",
+  "set": "eval",
+  "blocks": 40,
+  "hp": "archive/LB_weak_leg/choice.json",
+  "log": [
+   "archive/LB_weak_leg/results/eval.jsonl"
+  ],
+  "every": 10,
+  "w": 260,
+  "h": 200,
+  "out": "archive/LB_weak_leg/gifs/rl06_latL_all_fall_s0_b0_e16.gif"
+ },
+ "checks": [
+  {
+   "arm": "frozen",
+   "logged_found": true,
+   "identical": true,
+   "diff": {},
+   "row": {
+    "steps": 142,
+    "fell": true,
+    "fall_step": 141,
+    "height_mean": 0.2783717885442366,
+    "xy_err": 0.2957907284070687,
+    "wz_err": 0.37512210486777237,
+    "vx_body": -0.15110436608589162,
+    "vy_body": 0.6018830079306561,
+    "wz_mean": 0.3200560764966201,
+    "path_m": 1.2280499332861137,
+    "disp_m": 1.1572768157036224,
+    "mech_power_w": 107.6984045384092,
+    "action_jitter": 0.12788199785663076,
+    "tag": "latL0.4",
+    "seed": 24016,
+    "touchdown_hz": [
+     3.6585365853658534,
+     1.2195121951219512,
+     3.6585365853658534,
+     2.4390243902439024
+    ]
+   }
+  },
+  {
+   "arm": "rm",
+   "logged_found": true,
+   "identical": true,
+   "diff": {},
+   "row": {
+    "steps": 163,
+    "fell": true,
+    "fall_step": 162,
+    "height_mean": 0.28310530146632734,
+    "xy_err": 0.2529501250416421,
+    "wz_err": 0.27390115722497427,
+    "vx_body": -0.15300748674637935,
+    "vy_body": 0.39472184246778313,
+    "wz_mean": 0.09616271531766996,
+    "path_m": 1.258163913895447,
+    "disp_m": 1.1720820964449306,
+    "mech_power_w": 108.94609995157049,
+    "action_jitter": 0.15175584060239197,
+    "tag": "latL0.4",
+    "seed": 24016,
+    "touchdown_hz": [
+     4.838709677419355,
+     3.2258064516129035,
+     3.2258064516129035,
+     3.2258064516129035
+    ]
+   }
+  },
+  {
+   "arm": "dr",
+   "logged_found": true,
+   "identical": true,
+   "diff": {},
+   "row": {
+    "steps": 140,
+    "fell": true,
+    "fall_step": 139,
+    "height_mean": 0.26892166969540643,
+    "xy_err": 0.2571315891622014,
+    "wz_err": 0.6369136299962118,
+    "vx_body": -0.09517478573966684,
+    "vy_body": 0.48475865974735255,
+    "wz_mean": 0.6260958007475874,
+    "path_m": 1.1038749269277557,
+    "disp_m": 1.0207508802426588,
+    "mech_power_w": 113.00891678880632,
+    "action_jitter": 0.13233009885998814,
+    "tag": "latL0.4",
+    "seed": 24016,
+    "touchdown_hz": [
+     5.128205128205128,
+     1.282051282051282,
+     5.128205128205128,
+     2.564102564102564
+    ]
+   }
+  },
+  {
+   "arm": "rstdp",
+   "logged_found": true,
+   "identical": true,
+   "diff": {},
+   "row": {
+    "steps": 239,
+    "fell": true,
+    "fall_step": 238,
+    "height_mean": 0.28214582541721134,
+    "xy_err": 0.20339712552221598,
+    "wz_err": 0.26634288706424547,
+    "vx_body": -0.14394156746536843,
+    "vy_body": 0.41999275606327446,
+    "wz_mean": 0.17777108237486336,
+    "path_m": 1.9972234029268316,
+    "disp_m": 1.904991695049934,
+    "mech_power_w": 118.84291702737951,
+    "action_jitter": 0.13064764008801222,
+    "tag": "latL0.4",
+    "seed": 24016,
+    "touchdown_hz": [
+     3.260869565217391,
+     2.1739130434782608,
+     3.260869565217391,
+     3.623188405797101
+    ]
+   }
+  }
+ ]
+}

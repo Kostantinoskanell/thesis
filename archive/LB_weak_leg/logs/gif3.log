@@ -1,0 +1,5 @@
+  frozen: fell False (step -1) xy_err 0.265 wz_mean +0.123 vx +0.361 td [2.3 2.3 2.4 2.7] | replay==log: True
+  dr: fell False (step -1) xy_err 0.207 wz_mean +0.092 vx +0.415 td [2.2 2.3 2.2 2.4] | replay==log: True
+  cpg_frozen: fell False (step -1) xy_err 0.400 wz_mean +0.099 vx +0.227 td [2.2 2.3 2.1 2.4] | replay==log: True
+  cpg_rm: fell True (step 464) xy_err 0.291 wz_mean +0.120 vx +0.330 td [2.3 3.7 1.8 2.3] | replay==log: True
+archive/LB_weak_leg/gifs/rl06_fwd06_drift_cpg_s0_b0_e11.gif: 100 frames, 2895 KB; strip frames [0, 19, 39, 59, 79, 99]

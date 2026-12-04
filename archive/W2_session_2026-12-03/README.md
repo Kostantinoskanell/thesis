@@ -212,3 +212,19 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
 * **Reading.** No arm helps on body shifts. D30 and D34 are protective only. Body shifts are a locomotion problem.
 * **Rule slip.** The agent used `pkill -f` once; it matched only its own watcher and shell. Debug-log entry kept.
 * **Applied:** D30 and D34 amendments, ROADMAP row.
+
+### 2026-12-04 02:50 — L-B verified + committed
+* **Locks and timing.**
+  * Prereg `c1900b34…` (23:15, before the rule screen); choice `fd9e16b4…` (00:42:42); DR lock `c5091176…` (00:43:09).
+  * The evaluation file was created at 00:43:16, after all three.
+  * Deviation: the DR hashes went into a separate lock instead of `choice.json`.
+* **Recomputed from raw JSONL (late window, weakRL0.6, 120 units):**
+  * rm − frozen +29.4;
+  * CPG mod − CPG frozen +11.2;
+  * R-STDP +2.2;
+  * DR − frozen −15.8;
+  * DR − nominal fine-tune −13.8.
+
+  These match the agent's report. My unit-level CIs are narrower than the agent's hierarchical ones; the hierarchical ones are kept.
+* **GIF viewed** (turn left in place). Frozen collapses at 3.8 s and R-STDP at 6 s. DR keeps looping upright for 20 s; rm wanders and falls at 18.4 s.
+* **Reading.** For actuator faults on the walker: DR, not online plasticity. D31 amended, ROADMAP row added.

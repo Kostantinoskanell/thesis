@@ -36,3 +36,4 @@ Naming convention: `YYYY-MM-DD_short-slug.md`.
 - [2026-12-03 — L9b/L9c: paired Δ task failure computed on both-survived episodes only (L9b columns understated; verdicts unchanged)](2026-12-03_l9b-taskfail-both-survived.md)
 - [2026-12-03 — E7: pre-registered 'meta-rule > DR-frozen' passes against a hold-out-degraded control (−5.9 vs Frozen); shuffled-modulator control keeps the gain → reward-free perturbation, not learning](2026-12-03_e7-criterion-pass-degraded-control.md)
 - [2026-12-04 — E2b: memory watcher summed the wrong process group (`ps -g` is not PGID); a `pkill -f` killed its own shell — never use pkill -f](2026-12-04_e2b-memwatch-pgid.md)
+- [2026-12-03 — L-B: one MjModel per DR shift group cost 2.8–4.5 GB per collector; per-env actuator rows swapped into one shared model instead (bit-identical with equal actions)](2026-12-03_lb-dr-collector-rss.md)

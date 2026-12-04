@@ -1,0 +1,38 @@
+step 0/1000  falls so far 0  (0s)
+step 200/1000  falls so far 32  (12s)
+step 400/1000  falls so far 125  (23s)
+step 600/1000  falls so far 208  (34s)
+step 800/1000  falls so far 278  (45s)
+saved data/lb_data/dr_r2_s0.npz: 1000 steps x 512 envs, falls 356, 59s
+  group  0 nominal: falls 8
+  group  1 {'weak_leg': 'RL', 'weak_gain': 0.5400236592753384}: falls 15
+  group  2 nominal: falls 6
+  group  3 {'weak_leg': 'FR', 'weak_gain': 0.7098520917943173}: falls 8
+  group  4 {'weak_leg': 'RR', 'weak_gain': 0.6076288803422293}: falls 4
+  group  5 nominal: falls 4
+  group  6 {'weak_leg': 'FL', 'weak_gain': 0.9136442831567283}: falls 5
+  group  7 {'weak_leg': 'RR', 'weak_gain': 0.8335430525356908}: falls 11
+  group  8 {'weak_leg': 'FL', 'weak_gain': 0.7941148385186434}: falls 6
+  group  9 {'weak_leg': 'FL', 'weak_gain': 0.44848785908534033}: falls 50
+  group 10 {'weak_leg': 'FL', 'weak_gain': 0.721403288727835}: falls 15
+  group 11 nominal: falls 4
+  group 12 {'weak_leg': 'FR', 'weak_gain': 0.7358286956128787}: falls 7
+  group 13 {'weak_leg': 'RR', 'weak_gain': 0.6768670008062883}: falls 6
+  group 14 {'weak_leg': 'FL', 'weak_gain': 0.9906007701891291}: falls 3
+  group 15 {'weak_leg': 'RR', 'weak_gain': 0.8885347813971063}: falls 6
+  group 16 {'weak_leg': 'RR', 'weak_gain': 0.9901412266883357}: falls 2
+  group 17 {'weak_leg': 'FR', 'weak_gain': 0.6242935958088651}: falls 10
+  group 18 {'weak_leg': 'FR', 'weak_gain': 0.9197664711191791}: falls 5
+  group 19 nominal: falls 7
+  group 20 {'weak_leg': 'FL', 'weak_gain': 0.4027301444173423}: falls 54
+  group 21 {'weak_leg': 'RL', 'weak_gain': 0.7903868726662866}: falls 9
+  group 22 {'weak_leg': 'RR', 'weak_gain': 0.9418264494971227}: falls 5
+  group 23 {'weak_leg': 'FL', 'weak_gain': 0.9138920895713984}: falls 3
+  group 24 {'weak_leg': 'FR', 'weak_gain': 0.8041209701670677}: falls 7
+  group 25 {'weak_leg': 'RR', 'weak_gain': 0.9084825994952506}: falls 5
+  group 26 {'weak_leg': 'RL', 'weak_gain': 0.8730238377437165}: falls 4
+  group 27 {'weak_leg': 'FL', 'weak_gain': 0.6721304333108569}: falls 7
+  group 28 {'weak_leg': 'FR', 'weak_gain': 0.46649588288328037}: falls 42
+  group 29 {'weak_leg': 'RR', 'weak_gain': 0.7874638657245991}: falls 8
+  group 30 {'weak_leg': 'FL', 'weak_gain': 0.6413038673669087}: falls 13
+  group 31 {'weak_leg': 'FL', 'weak_gain': 0.5957332757708271}: falls 17
