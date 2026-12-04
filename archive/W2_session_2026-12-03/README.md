@@ -10,7 +10,7 @@
 >      * D30/D34 as safety layers (protective on all body shifts);
 >      * D34's steer_bias gain, which carries a latency trade-off.
 > 2. **Headroom exists but is not reachable by these rules.** The offline ceilings are +7.2 to +50.4 pts above Frozen, depending on the shift (HR); steer_bias is +23.5 (E7). e-prop captures 0–9 % (HR, D25 outcome 2).
-> 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. **AV:** 72–96 % of them are avoidable by a velocity-aware MPC, which is SNN v2's own T1 teacher. So the floor is a student–teacher gap. The M12 pilot (a motion-trace input plus mover DAgger) was negative: no net gets above 60 % agreement with T1. The next lever is imitation fidelity, not new inputs (D40).
+> 3. **The real failure floor is moving-obstacle collisions** (problem B; 15 % → 37–56 % under E4), and no arm moves it. **AV:** 72–96 % of them are avoidable by a velocity-aware MPC, which is SNN v2's own T1 teacher. So the floor is a student–teacher gap. The M12 pilot (a motion-trace input plus mover DAgger) was negative: no net gets above 60 % agreement with T1. The next lever is imitation fidelity, not new inputs (D40). M12f measured it: near collisions Frozen agrees with T1 in 45 % of states vs an 89 % re-plan ceiling, and no fine-tuning recipe beat Frozen offline. Label consistency in DAgger is the open lever.
 > 4. **Hardware results are positive.**
 >    * D-A2: a 12-bit accumulate-then-write buffer gives 16-level memristors 95 % of the ideal e-prop gain. It costs about 3× SR write traffic. θ = 1 hysteresis loses most of the gain (38 %), so the write ping-pong is useful dither.
 >    * L9c: device-in-the-loop PPO walker.
@@ -331,3 +331,10 @@ The background runs survived the pause. E4 and L-B were resumed with SendMessage
 * **GIF viewed** (fast G1). In this single episode the motion net turns right and survives a ×5 mover that hits Frozen and the control at about 7 s; T1 brakes instead. Over all units it is no better.
 * **Reading.** Negative pilot. The bottleneck is imitation fidelity (59–60 % T1 agreement), not the input.
 * **Applied:** new D40, M12 ROADMAP row, thesis Ch11. Literature citations from memory are flagged as unverified.
+
+### 2026-12-04 12:55 — M12f verified + committed
+* **Locks.** Prereg `de35e0b8…` (11:39:55) was written before the first trained weights (11:47). The validation-set sha matches (`24089027…`). choiceA and choice say "no admissible cell".
+* **Recomputed from the raw validation set.** Frozen agreement 0.751 overall, 0.452 at TTC < 2 s, 0.357 in the last 2 s before impact; T1 re-plan 0.894 / 0.890. These match the agent's report.
+* **Figures viewed.** Agreement vs TTC: the re-plan stays flat at about 0.85–0.92. All students dip to about 0.32–0.37 at 0.5–1.5 s, and the grid nets sit on or under Frozen.
+* **Reading.** The track was stopped offline by the pre-registered margin; there was no closed loop and no GIFs, which is legitimate. DAgger overfits student-episode labels. D40 amended, M12 row extended, thesis Ch11 updated. The M12p citations are verified.
+* **Note for the student.** `data/m12f/cache` (4.4 GB, regenerable) can be deleted.

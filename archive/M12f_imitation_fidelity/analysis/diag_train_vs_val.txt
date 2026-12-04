@@ -1,0 +1,5 @@
+snn_v2_seed0.pt {'train_1200(teacher)': 0.816, 'train_1242(student)': 0.595, 'val_all': 0.754, 'val_T1driven': 0.753, 'val_SNNdriven': 0.754}
+ctrl_r0_seed0.pt {'train_1200(teacher)': 0.893, 'train_1242(student)': 0.566, 'val_all': 0.786, 'val_T1driven': 0.786, 'val_SNNdriven': 0.786}
+sd_Sshort_W1_Lsoft_seed0.pt {'train_1200(teacher)': 0.81, 'train_1242(student)': 0.682, 'val_all': 0.729, 'val_T1driven': 0.729, 'val_SNNdriven': 0.729}
+sd_Slong_W1_Lsoft_seed0.pt {'train_1200(teacher)': 0.84, 'train_1242(student)': 0.756, 'val_all': 0.711, 'val_T1driven': 0.71, 'val_SNNdriven': 0.712}
+sd_Slong_W4_Lsharp_seed0.pt {'train_1200(teacher)': 0.843, 'train_1242(student)': 0.76, 'val_all': 0.711, 'val_T1driven': 0.712, 'val_SNNdriven': 0.71}

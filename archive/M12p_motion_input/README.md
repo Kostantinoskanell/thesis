@@ -90,13 +90,18 @@ student commits too late (75 % of collisions unavoidable 1 s ahead, 13 % at 2 s)
 **Why B′.**
 * It is the smallest additive change that gives a spiking net temporal integration of motion: the same events, a
   second synaptic pathway with a slow time constant.
-* Multi-timescale synapses and heterogeneous time constants are a standard SNN tool for temporal tasks (e.g.
-  Perez-Nieves et al. 2021, *Nat. Commun.*, heterogeneous time constants; Fang et al. 2021, *ICCV*, learnable
-  membrane constants). Event-based time-to-contact estimation also works by integrating event rates over a short
-  window (e.g. Clady et al. 2014, *Front. Neurosci.*). These citations are from memory and were not re-checked in
-  this track. `docs/references/` and R6 / R7 contain no specific method for this, only the motivation: Hart et al.
-  2021, as cited by T2 (missing velocity hurts dynamic avoidance), R6's G-TTC looming gate, and
-  `neuromorphic_robotics.md` (event-enhanced SNN for dynamic obstacles, arXiv 2310.02361).
+* Multi-timescale synapses and heterogeneous time constants are a standard SNN tool for temporal tasks:
+  * Perez-Nieves, Leung, Dragotti & Goodman 2021, *Nat. Commun.* 12:5791, doi:10.1038/s41467-021-26022-3: per-neuron
+    membrane **and synaptic** time constants help on temporally complex tasks;
+  * Fang et al. 2021, *ICCV*, pp. 2661–2671, arXiv 2007.05785: learnable membrane time constants (PLIF).
+* Event-based time-to-contact can be estimated directly from an event stream, updated per event: Clady et al. 2014,
+  *Front. Neurosci.* 8:9, doi:10.3389/fnins.2014.00009 (neuromorphic vision sensor on a wheeled robot, compared with a
+  laser range finder).
+* *(Verified by web search 2026-12-04 in M12f; the M12p draft had cited them from memory, and the Clady sentence there
+  said "integrating event rates over a short window", which misdescribed the method.)*
+* `docs/references/` and R6 / R7 contain no specific method for this, only the motivation: Hart et al. 2021, as cited
+  by T2 (missing velocity hurts dynamic avoidance), R6's G-TTC looming gate, and `neuromorphic_robotics.md`
+  (event-enhanced SNN for dynamic obstacles, arXiv 2310.02361).
 * It keeps the network reset per decision. The trace is input-side state like the sd accumulator, so it avoids
   option C's copycat failure mode. Ego-motion events depend on the robot's own past actions, so a weak copycat
   channel remains. On-policy DAgger is the standard remedy, and the pre-registered recipe uses it.

@@ -41,3 +41,4 @@ Naming convention: `YYYY-MM-DD_short-slug.md`.
 - [2026-12-04 — L-C3: full-stack workers ~1 GB RSS each (torch per worker) + 4.1 GB distillation exceed the 5 GB budget → runner gated by exact PID while distillation runs (`gate_run.sh`); no row affected](2026-12-04_lc3-rss-budget-gating.md)
 - [2026-12-04 — L-C3: full-stack workers ~1 GB RSS each (torch per worker) + 4.1 GB distillation exceed the 5 GB budget → runner gated by exact PID while distillation runs (`gate_run.sh`); no row affected](2026-12-04_lc3-rss-budget-gating.md)
 - [2026-12-04 — M12p: mover-world DAgger does not raise imitation fidelity (growing val set misleads); usage-limit pause, nothing lost](2026-12-04_m12p-dagger-no-fidelity-gain.md)
+- [2026-12-04 — M12f: more fine-tuning on DAgger data lowers agreement with T1 on fresh episodes (T2 best-epoch selection was implicit early stopping); unhandled no-candidate branch in the choose script](2026-12-04_m12f-dagger-overfits-onpolicy-labels.md)

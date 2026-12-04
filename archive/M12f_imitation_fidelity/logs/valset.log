@@ -1,0 +1,301 @@
+[1/300] seed 7900001 fast_movers net0 steps 132 reached False coll dynamic  3s
+[2/300] seed 7900004 fast_movers net1 steps 88 reached False coll dynamic  4s
+[3/300] seed 7900000 none net0 steps 239 reached True coll   4s
+[4/300] seed 7900003 none net1 steps 394 reached True coll   6s
+[5/300] seed 7900002 crowd net0 steps 434 reached True coll   7s
+[6/300] seed 7900006 none net2 steps 257 reached True coll   8s
+[7/300] seed 7900007 fast_movers net2 steps 248 reached True coll   10s
+[8/300] seed 7900005 crowd net1 steps 400 reached False coll dynamic  10s
+[9/300] seed 7900009 none net0 steps 219 reached True coll   11s
+[10/300] seed 7900008 crowd net2 steps 330 reached True coll   13s
+[11/300] seed 7900011 crowd net0 steps 219 reached True coll   14s
+[12/300] seed 7900010 fast_movers net0 steps 310 reached True coll   14s
+[13/300] seed 7900013 fast_movers net1 steps 183 reached True coll   15s
+[14/300] seed 7900012 none net1 steps 302 reached True coll   15s
+[15/300] seed 7900015 none net2 steps 229 reached True coll   18s
+[16/300] seed 7900014 crowd net1 steps 380 reached True coll   19s
+[17/300] seed 7900017 crowd net2 steps 321 reached True coll   20s
+[18/300] seed 7900019 fast_movers net0 steps 95 reached False coll dynamic  21s
+[19/300] seed 7900018 none net0 steps 238 reached True coll   21s
+[20/300] seed 7900016 fast_movers net2 steps 424 reached True coll   21s
+[21/300] seed 7900022 fast_movers net1 steps 237 reached True coll   24s
+[22/300] seed 7900021 none net1 steps 311 reached True coll   25s
+[23/300] seed 7900020 crowd net0 steps 401 reached True coll   26s
+[24/300] seed 7900025 fast_movers net2 steps 203 reached False coll dynamic  28s
+[25/300] seed 7900023 crowd net1 steps 615 reached True coll   30s
+[26/300] seed 7900026 crowd net2 steps 289 reached True coll   31s
+[27/300] seed 7900024 none net2 steps 525 reached True coll   32s
+[28/300] seed 7900027 none net0 steps 451 reached True coll   34s
+[29/300] seed 7900029 crowd net0 steps 353 reached True coll   36s
+[30/300] seed 7900028 fast_movers net0 steps 478 reached True coll   37s
+[31/300] seed 7900031 fast_movers net1 steps 252 reached True coll   38s
+[32/300] seed 7900030 none net1 steps 577 reached True coll   40s
+[33/300] seed 7900032 crowd net1 steps 277 reached True coll   40s
+[34/300] seed 7900034 fast_movers net2 steps 309 reached True coll   43s
+[35/300] seed 7900033 none net2 steps 409 reached True coll   43s
+[36/300] seed 7900037 fast_movers net0 steps 94 reached False coll dynamic  44s
+[37/300] seed 7900035 crowd net2 steps 368 reached False coll dynamic  46s
+[38/300] seed 7900036 none net0 steps 436 reached True coll   46s
+[39/300] seed 7900038 crowd net0 steps 248 reached True coll   47s
+[40/300] seed 7900040 fast_movers net1 steps 185 reached False coll dynamic  48s
+[41/300] seed 7900043 fast_movers net2 steps 92 reached False coll dynamic  50s
+[42/300] seed 7900039 none net1 steps 426 reached True coll   50s
+[43/300] seed 7900042 none net2 steps 343 reached True coll   52s
+[44/300] seed 7900045 none net0 steps 217 reached True coll   53s
+[45/300] seed 7900041 crowd net1 steps 493 reached False coll dynamic  54s
+[46/300] seed 7900044 crowd net2 steps 287 reached True coll   54s
+[47/300] seed 7900046 fast_movers net0 steps 461 reached False coll dynamic  58s
+[48/300] seed 7900049 fast_movers net1 steps 300 reached True coll   58s
+[49/300] seed 7900048 none net1 steps 318 reached True coll   58s
+[50/300] seed 7900047 crowd net0 steps 405 reached False coll   59s
+[51/300] seed 7900052 fast_movers net2 steps 249 reached True coll   62s
+[52/300] seed 7900053 crowd net2 steps 225 reached True coll   63s
+[53/300] seed 7900051 none net2 steps 532 reached True coll   65s
+[54/300] seed 7900050 crowd net1 steps 566 reached False coll dynamic  66s
+[55/300] seed 7900055 fast_movers net0 steps 302 reached True coll   67s
+[56/300] seed 7900054 none net0 steps 351 reached True coll   67s
+[57/300] seed 7900057 none net1 steps 292 reached True coll   70s
+[58/300] seed 7900056 crowd net0 steps 406 reached True coll   71s
+[59/300] seed 7900058 fast_movers net1 steps 325 reached True coll   72s
+[60/300] seed 7900059 crowd net1 steps 322 reached True coll   72s
+[61/300] seed 7900061 fast_movers net2 steps 184 reached False coll dynamic  74s
+[62/300] seed 7900063 none net0 steps 262 reached True coll   75s
+[63/300] seed 7900062 crowd net2 steps 290 reached True coll   76s
+[64/300] seed 7900060 none net2 steps 483 reached False coll dynamic  77s
+[65/300] seed 7900064 fast_movers net0 steps 361 reached True coll   78s
+[66/300] seed 7900066 none net1 steps 179 reached True coll   79s
+[67/300] seed 7900067 fast_movers net1 steps 130 reached False coll dynamic  79s
+[68/300] seed 7900065 crowd net0 steps 268 reached True coll   79s
+[69/300] seed 7900070 fast_movers net2 steps 149 reached False coll dynamic  81s
+[70/300] seed 7900069 none net2 steps 270 reached True coll   82s
+[71/300] seed 7900068 crowd net1 steps 374 reached False coll static  84s
+[72/300] seed 7900071 crowd net2 steps 341 reached True coll   84s
+[73/300] seed 7900072 none net0 steps 286 reached True coll   85s
+[74/300] seed 7900073 fast_movers net0 steps 246 reached True coll   86s
+[75/300] seed 7900074 crowd net0 steps 217 reached False coll dynamic  87s
+[76/300] seed 7900075 none net1 steps 221 reached True coll   87s
+[77/300] seed 7900076 fast_movers net1 steps 306 reached True coll   89s
+[78/300] seed 7900079 fast_movers net2 steps 183 reached True coll   90s
+[79/300] seed 7900078 none net2 steps 361 reached True coll   92s
+[80/300] seed 7900081 none net0 steps 152 reached False coll dynamic  92s
+[81/300] seed 7900077 crowd net1 steps 499 reached True coll   93s
+[82/300] seed 7900080 crowd net2 steps 361 reached True coll   94s
+[83/300] seed 7900084 none net1 steps 221 reached True coll   97s
+[84/300] seed 7900082 fast_movers net0 steps 330 reached False coll dynamic  97s
+[85/300] seed 7900083 crowd net0 steps 424 reached True coll   99s
+[86/300] seed 7900085 fast_movers net1 steps 355 reached True coll   99s
+[87/300] seed 7900087 none net2 steps 312 reached True coll   101s
+[88/300] seed 7900086 crowd net1 steps 407 reached True coll   102s
+[89/300] seed 7900090 none net0 steps 234 reached True coll   105s
+[90/300] seed 7900088 fast_movers net2 steps 445 reached False coll dynamic  105s
+[91/300] seed 7900089 crowd net2 steps 431 reached True coll   106s
+[92/300] seed 7900091 fast_movers net0 steps 317 reached True coll   107s
+[93/300] seed 7900092 crowd net0 steps 216 reached False coll dynamic  108s
+[94/300] seed 7900093 none net1 steps 305 reached True coll   109s
+[95/300] seed 7900096 none net2 steps 237 reached True coll   111s
+[96/300] seed 7900097 fast_movers net2 steps 217 reached True coll   113s
+[97/300] seed 7900094 fast_movers net1 steps 471 reached True coll   113s
+[98/300] seed 7900095 crowd net1 steps 504 reached False coll dynamic  114s
+[99/300] seed 7900098 crowd net2 steps 260 reached True coll   115s
+[100/300] seed 7900100 fast_movers net0 steps 217 reached False coll dynamic  116s
+[101/300] seed 7900099 none net0 steps 364 reached True coll   118s
+[102/300] seed 7900101 crowd net0 steps 270 reached True coll   119s
+[103/300] seed 7900102 none net1 steps 327 reached True coll   120s
+[104/300] seed 7900103 fast_movers net1 steps 319 reached False coll dynamic  120s
+[105/300] seed 7900104 crowd net1 steps 290 reached True coll   122s
+[106/300] seed 7900105 none net2 steps 359 reached True coll   124s
+[107/300] seed 7900107 crowd net2 steps 269 reached True coll   124s
+[108/300] seed 7900108 none net0 steps 247 reached True coll   125s
+[109/300] seed 7900106 fast_movers net2 steps 442 reached True coll   126s
+[110/300] seed 7900109 fast_movers net0 steps 284 reached False coll dynamic  128s
+[111/300] seed 7900112 fast_movers net1 steps 227 reached False coll dynamic  129s
+[112/300] seed 7900111 none net1 steps 297 reached True coll   130s
+[113/300] seed 7900115 fast_movers net2 steps 124 reached False coll dynamic  132s
+[114/300] seed 7900113 crowd net1 steps 296 reached True coll   132s
+[115/300] seed 7900110 crowd net0 steps 556 reached True coll   133s
+[116/300] seed 7900114 none net2 steps 341 reached True coll   133s
+[117/300] seed 7900117 none net0 steps 357 reached True coll   137s
+[118/300] seed 7900118 fast_movers net0 steps 254 reached True coll   137s
+[119/300] seed 7900121 fast_movers net1 steps 95 reached False coll dynamic  138s
+[120/300] seed 7900116 crowd net2 steps 500 reached True coll   139s
+[121/300] seed 7900119 crowd net0 steps 427 reached False coll dynamic  140s
+[122/300] seed 7900122 crowd net1 steps 203 reached True coll   141s
+[123/300] seed 7900120 none net1 steps 312 reached True coll   141s
+[124/300] seed 7900123 none net2 steps 208 reached True coll   142s
+[125/300] seed 7900124 fast_movers net2 steps 248 reached True coll   144s
+[126/300] seed 7900125 crowd net2 steps 220 reached False coll dynamic  144s
+[127/300] seed 7900127 fast_movers net0 steps 251 reached False coll dynamic  146s
+[128/300] seed 7900126 none net0 steps 351 reached False coll   146s
+[129/300] seed 7900128 crowd net0 steps 212 reached True coll   147s
+[130/300] seed 7900130 fast_movers net1 steps 92 reached False coll dynamic  147s
+[131/300] seed 7900132 none net2 steps 201 reached True coll   149s
+[132/300] seed 7900129 none net1 steps 389 reached True coll   150s
+[133/300] seed 7900135 none net0 steps 181 reached True coll   152s
+[134/300] seed 7900131 crowd net1 steps 410 reached True coll   152s
+[135/300] seed 7900134 crowd net2 steps 225 reached True coll   153s
+[136/300] seed 7900133 fast_movers net2 steps 445 reached True coll   154s
+[137/300] seed 7900136 fast_movers net0 steps 215 reached False coll dynamic  155s
+[138/300] seed 7900138 none net1 steps 255 reached True coll   157s
+[139/300] seed 7900139 fast_movers net1 steps 259 reached True coll   158s
+[140/300] seed 7900137 crowd net0 steps 369 reached True coll   158s
+[141/300] seed 7900142 fast_movers net2 steps 317 reached False coll dynamic  161s
+[142/300] seed 7900140 crowd net1 steps 496 reached True coll   163s
+[143/300] seed 7900143 crowd net2 steps 428 reached True coll   164s
+[144/300] seed 7900145 fast_movers net0 steps 174 reached False coll dynamic  165s
+[145/300] seed 7900146 crowd net0 steps 207 reached True coll   167s
+[146/300] seed 7900144 none net0 steps 421 reached True coll   167s
+[147/300] seed 7900147 none net1 steps 174 reached True coll   168s
+[148/300] seed 7900148 fast_movers net1 steps 247 reached True coll   170s
+[149/300] seed 7900141 none net2 steps 1003 reached True coll   170s
+[150/300] seed 7900149 crowd net1 steps 335 reached True coll   172s
+[151/300] seed 7900152 crowd net2 steps 211 reached True coll   173s
+[152/300] seed 7900150 none net2 steps 527 reached True coll   174s
+[153/300] seed 7900153 none net0 steps 226 reached False coll dynamic  175s
+[154/300] seed 7900151 fast_movers net2 steps 377 reached True coll   175s
+[155/300] seed 7900155 crowd net0 steps 144 reached False coll dynamic  177s
+[156/300] seed 7900154 fast_movers net0 steps 342 reached True coll   178s
+[157/300] seed 7900158 crowd net1 steps 213 reached True coll   180s
+[158/300] seed 7900156 none net1 steps 369 reached True coll   180s
+[159/300] seed 7900159 none net2 steps 210 reached True coll   181s
+[160/300] seed 7900157 fast_movers net1 steps 480 reached True coll   182s
+[161/300] seed 7900161 crowd net2 steps 245 reached False coll   184s
+[162/300] seed 7900163 fast_movers net0 steps 242 reached False coll dynamic  186s
+[163/300] seed 7900160 fast_movers net2 steps 444 reached True coll   186s
+[164/300] seed 7900162 none net0 steps 383 reached True coll   186s
+[165/300] seed 7900164 crowd net0 steps 219 reached True coll   187s
+[166/300] seed 7900165 none net1 steps 229 reached True coll   189s
+[167/300] seed 7900167 crowd net1 steps 194 reached False coll static  189s
+[168/300] seed 7900168 none net2 steps 188 reached True coll   190s
+[169/300] seed 7900166 fast_movers net1 steps 351 reached False coll dynamic  191s
+[170/300] seed 7900171 none net0 steps 231 reached True coll   193s
+[171/300] seed 7900169 fast_movers net2 steps 382 reached False coll dynamic  194s
+[172/300] seed 7900172 fast_movers net0 steps 222 reached False coll dynamic  194s
+[173/300] seed 7900170 crowd net2 steps 362 reached True coll   195s
+[174/300] seed 7900173 crowd net0 steps 330 reached True coll   197s
+[175/300] seed 7900174 none net1 steps 259 reached True coll   198s
+[176/300] seed 7900175 fast_movers net1 steps 251 reached True coll   198s
+[177/300] seed 7900176 crowd net1 steps 260 reached True coll   199s
+[178/300] seed 7900178 fast_movers net2 steps 167 reached False coll dynamic  200s
+[179/300] seed 7900180 none net0 steps 251 reached True coll   202s
+[180/300] seed 7900179 crowd net2 steps 409 reached True coll   204s
+[181/300] seed 7900181 fast_movers net0 steps 291 reached True coll   205s
+[182/300] seed 7900183 none net1 steps 235 reached False coll dynamic  207s
+[183/300] seed 7900177 none net2 steps 699 reached True coll   207s
+[184/300] seed 7900182 crowd net0 steps 345 reached True coll   207s
+[185/300] seed 7900184 fast_movers net1 steps 310 reached True coll   209s
+[186/300] seed 7900186 none net2 steps 340 reached True coll   212s
+[187/300] seed 7900188 crowd net2 steps 276 reached True coll   213s
+[188/300] seed 7900187 fast_movers net2 steps 483 reached True coll   215s
+[189/300] seed 7900189 none net0 steps 229 reached True coll   215s
+[190/300] seed 7900190 fast_movers net0 steps 201 reached True coll   215s
+[191/300] seed 7900185 crowd net1 steps 647 reached True coll   217s
+[192/300] seed 7900193 fast_movers net1 steps 239 reached True coll   219s
+[193/300] seed 7900191 crowd net0 steps 433 reached False coll dynamic  221s
+[194/300] seed 7900196 fast_movers net2 steps 94 reached False coll dynamic  223s
+[195/300] seed 7900192 none net1 steps 575 reached True coll   223s
+[196/300] seed 7900194 crowd net1 steps 543 reached True coll   225s
+[197/300] seed 7900195 none net2 steps 437 reached True coll   225s
+[198/300] seed 7900197 crowd net2 steps 272 reached True coll   227s
+[199/300] seed 7900199 fast_movers net0 steps 269 reached True coll   229s
+[200/300] seed 7900198 none net0 steps 471 reached True coll   229s
+[201/300] seed 7900200 crowd net0 steps 513 reached True coll   233s
+[202/300] seed 7900202 fast_movers net1 steps 271 reached False coll dynamic  233s
+[203/300] seed 7900203 crowd net1 steps 273 reached True coll   233s
+[204/300] seed 7900201 none net1 steps 500 reached True coll   234s
+[205/300] seed 7900204 none net2 steps 231 reached True coll   236s
+[206/300] seed 7900206 crowd net2 steps 289 reached True coll   237s
+[207/300] seed 7900207 none net0 steps 253 reached True coll   238s
+[208/300] seed 7900208 fast_movers net0 steps 119 reached False coll dynamic  238s
+[209/300] seed 7900205 fast_movers net2 steps 456 reached True coll   240s
+[210/300] seed 7900209 crowd net0 steps 176 reached True coll   240s
+[211/300] seed 7900210 none net1 steps 255 reached True coll   242s
+[212/300] seed 7900211 fast_movers net1 steps 370 reached True coll   243s
+[213/300] seed 7900212 crowd net1 steps 272 reached True coll   244s
+[214/300] seed 7900213 none net2 steps 296 reached True coll   244s
+[215/300] seed 7900214 fast_movers net2 steps 242 reached True coll   245s
+[216/300] seed 7900215 crowd net2 steps 304 reached True coll   247s
+[217/300] seed 7900216 none net0 steps 276 reached True coll   247s
+[218/300] seed 7900218 crowd net0 steps 299 reached True coll   250s
+[219/300] seed 7900217 fast_movers net0 steps 409 reached True coll   250s
+[220/300] seed 7900219 none net1 steps 260 reached True coll   251s
+[221/300] seed 7900220 fast_movers net1 steps 431 reached True coll   254s
+[222/300] seed 7900223 fast_movers net2 steps 276 reached True coll   254s
+[223/300] seed 7900222 none net2 steps 304 reached False coll dynamic  254s
+[224/300] seed 7900221 crowd net1 steps 349 reached True coll   255s
+[225/300] seed 7900226 fast_movers net0 steps 182 reached False coll dynamic  257s
+[226/300] seed 7900227 crowd net0 steps 278 reached True coll   259s
+[227/300] seed 7900225 none net0 steps 398 reached True coll   260s
+[228/300] seed 7900224 crowd net2 steps 461 reached True coll   261s
+[229/300] seed 7900228 none net1 steps 391 reached True coll   263s
+[230/300] seed 7900230 crowd net1 steps 323 reached False coll dynamic  265s
+[231/300] seed 7900231 none net2 steps 340 reached True coll   266s
+[232/300] seed 7900229 fast_movers net1 steps 486 reached True coll   266s
+[233/300] seed 7900232 fast_movers net2 steps 220 reached True coll   266s
+[234/300] seed 7900233 crowd net2 steps 372 reached True coll   270s
+[235/300] seed 7900235 fast_movers net0 steps 312 reached False coll dynamic  271s
+[236/300] seed 7900236 crowd net0 steps 345 reached True coll   271s
+[237/300] seed 7900238 fast_movers net1 steps 255 reached True coll   274s
+[238/300] seed 7900237 none net1 steps 242 reached True coll   274s
+[239/300] seed 7900239 crowd net1 steps 358 reached False coll dynamic  276s
+[240/300] seed 7900241 fast_movers net2 steps 219 reached True coll   277s
+[241/300] seed 7900240 none net2 steps 371 reached True coll   279s
+[242/300] seed 7900244 fast_movers net0 steps 94 reached False coll dynamic  281s
+[243/300] seed 7900243 none net0 steps 306 reached True coll   281s
+[244/300] seed 7900242 crowd net2 steps 404 reached True coll   282s
+[245/300] seed 7900246 none net1 steps 230 reached True coll   285s
+[246/300] seed 7900234 none net0 steps 1452 reached True coll   287s
+[247/300] seed 7900245 crowd net0 steps 412 reached True coll   287s
+[248/300] seed 7900247 fast_movers net1 steps 353 reached True coll   287s
+[249/300] seed 7900248 crowd net1 steps 227 reached True coll   288s
+[250/300] seed 7900251 crowd net2 steps 177 reached False coll dynamic  290s
+[251/300] seed 7900252 none net0 steps 202 reached True coll   291s
+[252/300] seed 7900250 fast_movers net2 steps 329 reached True coll   291s
+[253/300] seed 7900249 none net2 steps 412 reached True coll   292s
+[254/300] seed 7900256 fast_movers net1 steps 117 reached False coll dynamic  294s
+[255/300] seed 7900253 fast_movers net0 steps 292 reached True coll   294s
+[256/300] seed 7900257 crowd net1 steps 176 reached False coll   296s
+[257/300] seed 7900255 none net1 steps 361 reached True coll   297s
+[258/300] seed 7900254 crowd net0 steps 428 reached True coll   297s
+[259/300] seed 7900258 none net2 steps 294 reached True coll   298s
+[260/300] seed 7900262 fast_movers net0 steps 103 reached False coll dynamic  300s
+[261/300] seed 7900261 none net0 steps 249 reached True coll   301s
+[262/300] seed 7900259 fast_movers net2 steps 354 reached True coll   301s
+[263/300] seed 7900260 crowd net2 steps 356 reached True coll   302s
+[264/300] seed 7900263 crowd net0 steps 259 reached True coll   304s
+[265/300] seed 7900266 crowd net1 steps 189 reached True coll   305s
+[266/300] seed 7900265 fast_movers net1 steps 392 reached True coll   307s
+[267/300] seed 7900267 none net2 steps 283 reached True coll   308s
+[268/300] seed 7900268 fast_movers net2 steps 296 reached True coll   309s
+[269/300] seed 7900264 none net1 steps 613 reached True coll   309s
+[270/300] seed 7900269 crowd net2 steps 257 reached True coll   311s
+[271/300] seed 7900272 crowd net0 steps 176 reached True coll   312s
+[272/300] seed 7900271 fast_movers net0 steps 203 reached True coll   312s
+[273/300] seed 7900270 none net0 steps 310 reached True coll   312s
+[274/300] seed 7900274 fast_movers net1 steps 224 reached True coll   315s
+[275/300] seed 7900273 none net1 steps 325 reached True coll   315s
+[276/300] seed 7900275 crowd net1 steps 219 reached True coll   316s
+[277/300] seed 7900276 none net2 steps 275 reached True coll   316s
+[278/300] seed 7900277 fast_movers net2 steps 202 reached True coll   318s
+[279/300] seed 7900279 none net0 steps 285 reached True coll   319s
+[280/300] seed 7900280 fast_movers net0 steps 255 reached True coll   320s
+[281/300] seed 7900278 crowd net2 steps 402 reached True coll   321s
+[282/300] seed 7900282 none net1 steps 212 reached True coll   322s
+[283/300] seed 7900281 crowd net0 steps 276 reached False coll dynamic  322s
+[284/300] seed 7900283 fast_movers net1 steps 218 reached True coll   323s
+[285/300] seed 7900286 fast_movers net2 steps 196 reached True coll   325s
+[286/300] seed 7900285 none net2 steps 324 reached True coll   326s
+[287/300] seed 7900287 crowd net2 steps 218 reached False coll dynamic  327s
+[288/300] seed 7900288 none net0 steps 172 reached True coll   327s
+[289/300] seed 7900289 fast_movers net0 steps 184 reached False coll dynamic  329s
+[290/300] seed 7900292 fast_movers net1 steps 83 reached False coll dynamic  330s
+[291/300] seed 7900284 crowd net1 steps 610 reached True coll   330s
+[292/300] seed 7900290 crowd net0 steps 299 reached True coll   331s
+[293/300] seed 7900291 none net1 steps 452 reached True coll   333s
+[294/300] seed 7900295 fast_movers net2 steps 260 reached True coll   334s
+[295/300] seed 7900293 crowd net1 steps 404 reached True coll   336s
+[296/300] seed 7900294 none net2 steps 402 reached True coll   336s
+[297/300] seed 7900296 crowd net2 steps 300 reached True coll   338s
+[298/300] seed 7900297 none net0 steps 285 reached True coll   338s
+[299/300] seed 7900298 fast_movers net0 steps 275 reached False coll dynamic  340s
+[300/300] seed 7900299 crowd net0 steps 399 reached True coll   342s
+{"out": "/home/ricky-stanicky/Bobot_Kanellos/thesis/data/m12f/valset.npz", "sha256": "24089027cb4c4fb80aaa80204424973453599926e7a6bdde8b62dbda298fe5f0", "episodes": 300, "states": 94037, "minutes": 5.711299085617066}

@@ -1,0 +1,227 @@
+{
+ "rule": "chosen = the best admissible cell among the 16 stage-A cells and the 2 stage-B cells;\n           control = the same recipe and stage with the other input.\n           OFFLINE MARGIN on the CONFIRMATION half (odd episodes), per seed s:\n             d2_s = agree_conf_ttc2(chosen, s) - agree_conf_ttc2(Frozen net s);  dA_s = same on all states\n           PASS iff mean_s d2_s >= 0.05 AND d2_s > 0 for all 3 seeds AND mean_s dA_s >= -0.01\n           -> step 2 (closed loop) runs iff PASS. Also reported: the trace factor = trace - sd on conf|ttc2 over the\n           8 stage-A recipes x 3 seeds (24 pairs; mean, seed-cluster bootstrap CI) and at the chosen recipe/stage.",
+ "frozen_sel": {
+  "sel|all": [
+   0.7422454021410925,
+   [
+    0.7465951561477228,
+    0.741147405984079,
+    0.7389936442914757
+   ]
+  ],
+  "sel|ttc2": [
+   0.47477437490753066,
+   [
+    0.48535286284953394,
+    0.46604527296937415,
+    0.47292498890368395
+   ]
+  ]
+ },
+ "table": [
+  {
+   "cell": [
+    "sd",
+    "Sshort_W1_Lsoft",
+    "A"
+   ],
+   "M_sel": 0.4485130936529072,
+   "O_sel": 0.7181246788713164,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "sd",
+    "Sshort_W1_Lsharp",
+    "A"
+   ],
+   "M_sel": 0.45272969374167776,
+   "O_sel": 0.7194971740675831,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "sd",
+    "Sshort_W4_Lsoft",
+    "A"
+   ],
+   "M_sel": 0.4466637076490605,
+   "O_sel": 0.7107835891805148,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "sd",
+    "Sshort_W4_Lsharp",
+    "A"
+   ],
+   "M_sel": 0.4540612516644474,
+   "O_sel": 0.7130147736790612,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "sd",
+    "Slong_W1_Lsoft",
+    "A"
+   ],
+   "M_sel": 0.4433348128421364,
+   "O_sel": 0.7011338921852235,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "sd",
+    "Slong_W1_Lsharp",
+    "A"
+   ],
+   "M_sel": 0.4380825565912117,
+   "O_sel": 0.6992827832794893,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "sd",
+    "Slong_W4_Lsoft",
+    "A"
+   ],
+   "M_sel": 0.43645509690782663,
+   "O_sel": 0.6997754738627645,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "sd",
+    "Slong_W4_Lsharp",
+    "A"
+   ],
+   "M_sel": 0.44052374611628936,
+   "O_sel": 0.7002329722615203,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "trace",
+    "Sshort_W1_Lsoft",
+    "A"
+   ],
+   "M_sel": 0.4571682201509099,
+   "O_sel": 0.7156260337704202,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "trace",
+    "Sshort_W1_Lsharp",
+    "A"
+   ],
+   "M_sel": 0.4602751886373724,
+   "O_sel": 0.7156682643918438,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "trace",
+    "Sshort_W4_Lsoft",
+    "A"
+   ],
+   "M_sel": 0.4598313359964492,
+   "O_sel": 0.7113607410066374,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "trace",
+    "Sshort_W4_Lsharp",
+    "A"
+   ],
+   "M_sel": 0.45872170439414117,
+   "O_sel": 0.7128528896302709,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "trace",
+    "Slong_W1_Lsoft",
+    "A"
+   ],
+   "M_sel": 0.42676431424766975,
+   "O_sel": 0.691709425170858,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "trace",
+    "Slong_W1_Lsharp",
+    "A"
+   ],
+   "M_sel": 0.43578931794644177,
+   "O_sel": 0.689738662837757,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "trace",
+    "Slong_W4_Lsoft",
+    "A"
+   ],
+   "M_sel": 0.43231247225920993,
+   "O_sel": 0.6898653547020278,
+   "admissible": false
+  },
+  {
+   "cell": [
+    "trace",
+    "Slong_W4_Lsharp",
+    "A"
+   ],
+   "M_sel": 0.43209054593874835,
+   "O_sel": 0.6902524687317441,
+   "admissible": false
+  }
+ ],
+ "chosen": null,
+ "pass_margin": false,
+ "step2": false,
+ "reason": "no admissible cell",
+ "trace_factor_conf|ttc2": {
+  "mean": -0.0017272009474931006,
+  "ci_seed_cluster": [
+   -0.008216541650217145,
+   0.002590801421239637
+  ],
+  "n_pos": 12,
+  "n_pairs": 24,
+  "per_recipe": {
+   "Sshort_W1_Lsoft": 0.0020397420713251604,
+   "Sshort_W1_Lsharp": 0.004869061718647187,
+   "Sshort_W4_Lsoft": 0.0008553757073299084,
+   "Sshort_W4_Lsharp": 0.006316620607974739,
+   "Slong_W1_Lsoft": -0.0005921831819976445,
+   "Slong_W1_Lsharp": -0.010461902881958177,
+   "Slong_W4_Lsoft": -0.010132912225292834,
+   "Slong_W4_Lsharp": -0.006711409395973145
+  }
+ },
+ "trace_factor_conf|all": {
+  "mean": -0.004599775768741886,
+  "ci_seed_cluster": [
+   -0.005939628947255679,
+   -0.003749089506834044
+  ],
+  "n_pos": 1,
+  "n_pairs": 24,
+  "per_recipe": {
+   "Sshort_W1_Lsoft": -0.002927860376765623,
+   "Sshort_W1_Lsharp": -0.00244226402159479,
+   "Sshort_W4_Lsoft": 4.9987860091138536e-05,
+   "Sshort_W4_Lsharp": -0.00047131410943057617,
+   "Slong_W1_Lsoft": -0.0071125583786794495,
+   "Slong_W1_Lsharp": -0.008755016638816282,
+   "Slong_W4_Lsoft": -0.006462716197494944,
+   "Slong_W4_Lsharp": -0.008676464287244556
+  }
+ },
+ "prereg_sha256": "de35e0b8cfd2626c68768e33755d367258dd92b7f4663554f9c2c45f43ecb06b",
+ "written": "2026-12-04T12:15:54+0200"
+}
