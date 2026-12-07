@@ -1,0 +1,93 @@
+=== Phase 2: Stage-2 L-ReS-RMA (H=96 dual-bank bipolar ALIF, 3 seeds parallel) ===
+--- L-ReS-RMA s0 ---
+  ep 20/30 loss=0.0770 z_mse=0.0229 nom_e=0.026 r2={'FR': 0.7656, 'FL': 0.8674, 'RR': 0.6452, 'RL': 0.707, 'ice': 0.7041, 'pay': 0.2034} spk=0.1123/0.2257 [347.4s]
+  ep 30/30 loss=0.0756 z_mse=0.0222 nom_e=0.028 r2={'FR': 0.7681, 'FL': 0.8649, 'RR': 0.6676, 'RL': 0.7538, 'ice': 0.6947, 'pay': 0.2137} spk=0.1176/0.2326 [525.0s]
+  INT8 offline parity: r2={'FR': 0.7663, 'FL': 0.8628, 'RR': 0.6745, 'RL': 0.754, 'ice': 0.6916, 'pay': 0.2219} z_mse=0.02173 nom_e=0.0272
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_res_rma_s0.pt
+--- L-ReS-RMA s1 ---
+  ep 20/30 loss=0.0376 z_mse=0.0030 nom_e=0.030 r2={'FR': 0.7706, 'FL': 0.8657, 'RR': 0.6675, 'RL': 0.7738, 'ice': 0.6964, 'pay': 0.167} spk=0.0863/0.1701 [358.2s]
+  ep 30/30 loss=0.0365 z_mse=0.0028 nom_e=0.030 r2={'FR': 0.7774, 'FL': 0.8719, 'RR': 0.6825, 'RL': 0.7873, 'ice': 0.6907, 'pay': 0.155} spk=0.0829/0.1741 [531.1s]
+  INT8 offline parity: r2={'FR': 0.7815, 'FL': 0.87, 'RR': 0.6903, 'RL': 0.788, 'ice': 0.6919, 'pay': 0.1734} z_mse=0.00278 nom_e=0.0297
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_res_rma_s1.pt
+--- L-ReS-RMA s2 ---
+  ep 20/30 loss=0.1548 z_mse=0.0629 nom_e=0.023 r2={'FR': 0.7389, 'FL': 0.7503, 'RR': 0.638, 'RL': -0.0784, 'ice': 0.7087, 'pay': 0.1766} spk=0.119/0.2567 [352.5s]
+  ep 30/30 loss=0.1413 z_mse=0.0539 nom_e=0.027 r2={'FR': 0.7568, 'FL': 0.8334, 'RR': 0.6661, 'RL': 0.6979, 'ice': 0.6817, 'pay': 0.2355} spk=0.1207/0.2695 [523.8s]
+  INT8 offline parity: r2={'FR': 0.7592, 'FL': 0.8304, 'RR': 0.6581, 'RL': 0.6921, 'ice': 0.6819, 'pay': 0.2361} z_mse=0.05505 nom_e=0.0269
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_res_rma_s2.pt
+=== Phase 3: Stage-2 L-Re-SMA (896 decoupled 3-factor plastic synapses, 3 seeds parallel) ===
+=== Phase 3: Stage-2 L-Re-SMA (896 decoupled 3-factor plastic synapses, 3 seeds parallel) ===
+--- L-Re-SMA s0 ---
+  ep 10/30 loss=0.1167 z_mse=0.0314 nom_e=0.018 r2={'FR': -0.0941, 'FL': -0.1258, 'RR': 0.1201, 'RL': 0.2062, 'ice': -0.1436, 'pay': 0.1519} spk=0.0225/0.0489 [385.3s]
+  ep 20/30 loss=0.1026 z_mse=0.0275 nom_e=0.017 r2={'FR': 0.4982, 'FL': 0.6025, 'RR': 0.3486, 'RL': 0.3481, 'ice': -0.1436, 'pay': 0.1786} spk=0.0193/0.0488 [746.1s]
+  ep 30/30 loss=0.1032 z_mse=0.0271 nom_e=0.018 r2={'FR': 0.5116, 'FL': 0.631, 'RR': 0.3956, 'RL': 0.3585, 'ice': -0.1436, 'pay': 0.2001} spk=0.0196/0.0495 [1105.4s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_re_sma_s0.pt
+--- L-Re-SMA s1 ---
+  ep 10/30 loss=0.0734 z_mse=0.0038 nom_e=0.017 r2={'FR': -0.0911, 'FL': 0.4745, 'RR': 0.5289, 'RL': 0.572, 'ice': -0.1436, 'pay': 0.0998} spk=0.0472/0.064 [378.5s]
+  ep 20/30 loss=0.0705 z_mse=0.0035 nom_e=0.016 r2={'FR': -0.0918, 'FL': 0.5341, 'RR': 0.5584, 'RL': 0.5727, 'ice': -0.1434, 'pay': 0.148} spk=0.0526/0.0669 [734.5s]
+  ep 30/30 loss=0.0698 z_mse=0.0034 nom_e=0.018 r2={'FR': -0.0917, 'FL': 0.5062, 'RR': 0.5666, 'RL': 0.5725, 'ice': -0.1434, 'pay': 0.1784} spk=0.0524/0.0661 [1089.0s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_re_sma_s1.pt
+--- L-Re-SMA s2 ---
+  ep 10/30 loss=0.1830 z_mse=0.0472 nom_e=0.004 r2={'FR': -0.0921, 'FL': -0.1271, 'RR': -0.1039, 'RL': 0.4342, 'ice': -0.1436, 'pay': -0.0906} spk=0.02/0.0599 [374.1s]
+  ep 20/30 loss=0.1632 z_mse=0.0439 nom_e=0.007 r2={'FR': 0.2815, 'FL': -0.1268, 'RR': -0.1149, 'RL': 0.4564, 'ice': -0.144, 'pay': 0.0816} spk=0.0143/0.0514 [725.2s]
+  ep 30/30 loss=0.1579 z_mse=0.0431 nom_e=0.009 r2={'FR': 0.3733, 'FL': -0.1268, 'RR': -0.113, 'RL': 0.3986, 'ice': -0.144, 'pay': 0.1127} spk=0.0143/0.0505 [1082.7s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_re_sma_s2.pt
+=== Phase 4a: Stage-2 L-CNN-RMA (1D-CNN win=25, 3 seeds parallel) ===
+--- L-CNN-RMA s0 ---
+  ep 10/30 loss=0.0703 z_mse=0.0276 nom_e=0.036 r2={'FR': 0.7649, 'FL': 0.8451, 'RR': 0.5701, 'RL': -0.0783, 'ice': 0.6878, 'pay': 0.232} spk=0.0/0.0 [1.9s]
+  ep 20/30 loss=0.0683 z_mse=0.0237 nom_e=0.033 r2={'FR': 0.7702, 'FL': 0.8514, 'RR': 0.6629, 'RL': -0.0783, 'ice': 0.6818, 'pay': 0.2857} spk=0.0/0.0 [4.2s]
+  ep 30/30 loss=0.0630 z_mse=0.0237 nom_e=0.033 r2={'FR': 0.7782, 'FL': 0.8731, 'RR': 0.6804, 'RL': 0.7093, 'ice': 0.6898, 'pay': 0.2819} spk=0.0/0.0 [6.6s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_cnn_rma_s0.pt
+--- L-CNN-RMA s1 ---
+  ep 10/30 loss=0.0395 z_mse=0.0037 nom_e=0.025 r2={'FR': 0.7179, 'FL': 0.8338, 'RR': 0.6219, 'RL': 0.7113, 'ice': 0.735, 'pay': -0.0906} spk=0.0/0.0 [1.9s]
+  ep 20/30 loss=0.0379 z_mse=0.0031 nom_e=0.028 r2={'FR': 0.7811, 'FL': 0.8491, 'RR': 0.6535, 'RL': 0.7811, 'ice': 0.726, 'pay': -0.0906} spk=0.0/0.0 [4.4s]
+  ep 30/30 loss=0.0340 z_mse=0.0031 nom_e=0.029 r2={'FR': 0.7739, 'FL': 0.8767, 'RR': 0.6604, 'RL': 0.7853, 'ice': 0.7102, 'pay': -0.0906} spk=0.0/0.0 [6.8s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_cnn_rma_s1.pt
+--- L-CNN-RMA s2 ---
+  ep 10/30 loss=0.1508 z_mse=0.0654 nom_e=0.033 r2={'FR': -0.0909, 'FL': 0.7845, 'RR': 0.5789, 'RL': -0.0795, 'ice': 0.5631, 'pay': -0.0906} spk=0.0/0.0 [1.9s]
+  ep 20/30 loss=0.1338 z_mse=0.0596 nom_e=0.029 r2={'FR': -0.0908, 'FL': 0.8551, 'RR': 0.6114, 'RL': -0.0784, 'ice': 0.6433, 'pay': -0.0906} spk=0.0/0.0 [4.4s]
+  ep 30/30 loss=0.1294 z_mse=0.0599 nom_e=0.024 r2={'FR': -0.0908, 'FL': 0.8561, 'RR': 0.6362, 'RL': -0.0784, 'ice': 0.7041, 'pay': -0.0906} spk=0.0/0.0 [6.8s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_cnn_rma_s2.pt
+=== Phase 4b: Stage-2 L-Raw-S-RMA (no-reafference ablation, 3 seeds parallel) ===
+--- L-Raw-S-RMA s0 ---
+  ep 10/30 loss=0.1485 z_mse=0.0877 nom_e=0.042 r2={'FR': 0.1623, 'FL': 0.2352, 'RR': 0.179, 'RL': 0.1325, 'ice': 0.709, 'pay': -0.0463} spk=0.1349/0.1627 [175.6s]
+  ep 20/30 loss=0.1280 z_mse=0.0630 nom_e=0.035 r2={'FR': 0.2974, 'FL': 0.4726, 'RR': 0.2781, 'RL': 0.292, 'ice': 0.7496, 'pay': -0.0217} spk=0.1345/0.1855 [348.7s]
+  ep 30/30 loss=0.1232 z_mse=0.0604 nom_e=0.042 r2={'FR': 0.319, 'FL': 0.4876, 'RR': 0.2644, 'RL': 0.3438, 'ice': 0.7479, 'pay': -0.0281} spk=0.1388/0.1948 [520.0s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_raw_s_rma_s0.pt
+--- L-Raw-S-RMA s1 ---
+  ep 10/30 loss=0.0619 z_mse=0.0059 nom_e=0.037 r2={'FR': 0.081, 'FL': 0.0809, 'RR': -0.0015, 'RL': 0.088, 'ice': 0.7347, 'pay': -0.0812} spk=0.0988/0.1322 [182.4s]
+  ep 20/30 loss=0.0520 z_mse=0.0054 nom_e=0.037 r2={'FR': 0.3126, 'FL': 0.4813, 'RR': 0.1855, 'RL': 0.2825, 'ice': 0.7686, 'pay': -0.0341} spk=0.1219/0.1653 [362.9s]
+  ep 30/30 loss=0.0535 z_mse=0.0052 nom_e=0.038 r2={'FR': 0.2793, 'FL': 0.4744, 'RR': 0.2208, 'RL': 0.2956, 'ice': 0.8069, 'pay': -0.0317} spk=0.1237/0.1743 [535.4s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_raw_s_rma_s1.pt
+--- L-Raw-S-RMA s2 ---
+  ep 10/30 loss=0.3191 z_mse=0.2360 nom_e=0.033 r2={'FR': 0.1384, 'FL': -0.1273, 'RR': 0.1315, 'RL': -0.0783, 'ice': 0.654, 'pay': -0.0389} spk=0.167/0.1912 [180.4s]
+  ep 20/30 loss=0.2679 z_mse=0.2018 nom_e=0.042 r2={'FR': 0.2038, 'FL': -0.127, 'RR': 0.1536, 'RL': -0.0782, 'ice': 0.724, 'pay': -0.0444} spk=0.149/0.1926 [359.9s]
+  ep 30/30 loss=0.2639 z_mse=0.1758 nom_e=0.038 r2={'FR': 0.2704, 'FL': -0.1271, 'RR': 0.2606, 'RL': 0.1347, 'ice': 0.7696, 'pay': -0.0252} spk=0.1577/0.211 [533.3s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_raw_s_rma_s2.pt
+ALL REMAINING 9 STAGE-2 ADAPTERS TRAINED SUCCESSFULLY.
+=== Retraining 3x L-CNN-RMA (dying-ReLU fixed, ~8s) ===
+--- L-CNN-RMA s0 ---
+  ep 20/30 loss=0.0698 z_mse=0.0249 nom_e=0.037 r2={'FR': 0.6664, 'FL': 0.8011, 'RR': 0.5784, 'RL': 0.6969, 'ice': 0.6518, 'pay': 0.1983} spk=0.0/0.0 [6.3s]
+  ep 30/30 loss=0.0675 z_mse=0.0238 nom_e=0.035 r2={'FR': 0.7008, 'FL': 0.8131, 'RR': 0.5895, 'RL': 0.7083, 'ice': 0.6646, 'pay': 0.226} spk=0.0/0.0 [9.0s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_cnn_rma_s0.pt
+--- L-CNN-RMA s1 ---
+  ep 20/30 loss=0.0368 z_mse=0.0028 nom_e=0.039 r2={'FR': 0.7253, 'FL': 0.8182, 'RR': 0.6027, 'RL': 0.6857, 'ice': 0.6846, 'pay': 0.224} spk=0.0/0.0 [6.1s]
+  ep 30/30 loss=0.0333 z_mse=0.0027 nom_e=0.038 r2={'FR': 0.7325, 'FL': 0.8282, 'RR': 0.6343, 'RL': 0.6881, 'ice': 0.688, 'pay': 0.2283} spk=0.0/0.0 [8.6s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_cnn_rma_s1.pt
+--- L-CNN-RMA s2 ---
+  ep 20/30 loss=0.1237 z_mse=0.0579 nom_e=0.039 r2={'FR': 0.6986, 'FL': 0.7805, 'RR': 0.5436, 'RL': 0.6956, 'ice': 0.6175, 'pay': 0.1398} spk=0.0/0.0 [6.0s]
+  ep 30/30 loss=0.1191 z_mse=0.0599 nom_e=0.034 r2={'FR': 0.6971, 'FL': 0.8119, 'RR': 0.5569, 'RL': 0.707, 'ice': 0.6659, 'pay': 0.1986} spk=0.0/0.0 [8.5s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_cnn_rma_s2.pt
+=== Retraining 3x L-Re-SMA (dying-ReLU fixed, 25 epochs) ===
+--- L-Re-SMA s0 ---
+  ep 20/25 loss=0.0991 z_mse=0.0280 nom_e=0.034 r2={'FR': 0.4193, 'FL': 0.4544, 'RR': 0.4005, 'RL': 0.444, 'ice': 0.4112, 'pay': 0.1456} spk=0.0489/0.0661 [725.6s]
+  ep 25/25 loss=0.0983 z_mse=0.0278 nom_e=0.034 r2={'FR': 0.4227, 'FL': 0.4591, 'RR': 0.4041, 'RL': 0.4506, 'ice': 0.4103, 'pay': 0.1457} spk=0.049/0.0663 [908.9s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_re_sma_s0.pt
+--- L-Re-SMA s1 ---
+  ep 20/25 loss=0.0552 z_mse=0.0035 nom_e=0.039 r2={'FR': 0.5712, 'FL': 0.6004, 'RR': 0.4602, 'RL': 0.5409, 'ice': 0.4227, 'pay': 0.1524} spk=0.0631/0.0737 [731.4s]
+  ep 25/25 loss=0.0533 z_mse=0.0034 nom_e=0.038 r2={'FR': 0.5732, 'FL': 0.5987, 'RR': 0.4719, 'RL': 0.5232, 'ice': 0.4453, 'pay': 0.1638} spk=0.0634/0.0742 [915.6s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_re_sma_s1.pt
+--- L-Re-SMA s2 ---
+  ep 20/25 loss=0.1616 z_mse=0.0460 nom_e=0.008 r2={'FR': 0.1217, 'FL': 0.4068, 'RR': 0.1953, 'RL': 0.3761, 'ice': 0.4366, 'pay': 0.0123} spk=0.0155/0.0457 [733.3s]
+  ep 25/25 loss=0.1571 z_mse=0.0459 nom_e=0.009 r2={'FR': 0.1202, 'FL': 0.4246, 'RR': 0.1944, 'RL': 0.3878, 'ice': 0.4434, 'pay': 0.0137} spk=0.0156/0.046 [913.4s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_re_sma_s2.pt
+FAIR RETRAIN DONE.

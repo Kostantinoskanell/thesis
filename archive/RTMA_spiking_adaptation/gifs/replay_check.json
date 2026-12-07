@@ -1,0 +1,502 @@
+[
+  {
+    "gif": "gif_lidar_yaw_pos",
+    "cond": "lidar_yaw_pos",
+    "arm": "Frozen",
+    "replay": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 145
+    },
+    "logged": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "145"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_lidar_yaw_pos",
+    "cond": "lidar_yaw_pos",
+    "arm": "D34-Integral",
+    "replay": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 208
+    },
+    "logged": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "208"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_lidar_yaw_pos",
+    "cond": "lidar_yaw_pos",
+    "arm": "ReS-RMA",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 311
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "311"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_lidar_yaw_pos",
+    "cond": "lidar_yaw_pos",
+    "arm": "CNN-RMA",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 324
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "324"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_lidar_yaw_pos",
+    "cond": "lidar_yaw_pos",
+    "arm": "Oracle-TM",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 306
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "306"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_pos",
+    "cond": "steer_pos",
+    "arm": "Frozen",
+    "replay": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 176
+    },
+    "logged": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "176"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_pos",
+    "cond": "steer_pos",
+    "arm": "D34-Integral",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 309
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "309"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_pos",
+    "cond": "steer_pos",
+    "arm": "ReS-RMA",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 290
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "290"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_pos",
+    "cond": "steer_pos",
+    "arm": "Re-SMA",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 300
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "300"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_pos",
+    "cond": "steer_pos",
+    "arm": "Oracle-TM",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 291
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "291"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_compound_sb_lat",
+    "cond": "compound_sb_lat",
+    "arm": "Frozen",
+    "replay": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 670
+    },
+    "logged": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "670"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_compound_sb_lat",
+    "cond": "compound_sb_lat",
+    "arm": "ReS-RMA-Shuf",
+    "replay": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 392
+    },
+    "logged": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "392"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_compound_sb_lat",
+    "cond": "compound_sb_lat",
+    "arm": "ReS-RMA",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 698
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "698"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_compound_sb_lat",
+    "cond": "compound_sb_lat",
+    "arm": "Re-SMA",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 697
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "697"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_compound_sb_lat",
+    "cond": "compound_sb_lat",
+    "arm": "Oracle-TM",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 795
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "795"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_flip",
+    "cond": "steer_flip",
+    "arm": "Frozen",
+    "replay": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 599
+    },
+    "logged": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "599"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_flip",
+    "cond": "steer_flip",
+    "arm": "D34-Integral",
+    "replay": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "dynamic",
+      "fell": 0,
+      "steps": 352
+    },
+    "logged": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "dynamic",
+      "fell": "0",
+      "steps": "352"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_flip",
+    "cond": "steer_flip",
+    "arm": "ReS-RMA",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 478
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "478"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_flip",
+    "cond": "steer_flip",
+    "arm": "CNN-RMA",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 497
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "497"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_flip",
+    "cond": "steer_flip",
+    "arm": "Oracle-TM",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 457
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "457"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_neg_resma_fail",
+    "cond": "steer_neg",
+    "arm": "Frozen",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 574
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "574"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_neg_resma_fail",
+    "cond": "steer_neg",
+    "arm": "D34-Integral",
+    "replay": {
+      "reached": 0,
+      "collision": 1,
+      "collision_kind": "static",
+      "fell": 0,
+      "steps": 1223
+    },
+    "logged": {
+      "reached": "0",
+      "collision": "1",
+      "collision_kind": "static",
+      "fell": "0",
+      "steps": "1223"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_neg_resma_fail",
+    "cond": "steer_neg",
+    "arm": "ReS-RMA",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 552
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "552"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_neg_resma_fail",
+    "cond": "steer_neg",
+    "arm": "Re-SMA",
+    "replay": {
+      "reached": 0,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 1501
+    },
+    "logged": {
+      "reached": "0",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "1501"
+    },
+    "match": true
+  },
+  {
+    "gif": "gif_steer_neg_resma_fail",
+    "cond": "steer_neg",
+    "arm": "Oracle-TM",
+    "replay": {
+      "reached": 1,
+      "collision": 0,
+      "collision_kind": "",
+      "fell": 0,
+      "steps": 567
+    },
+    "logged": {
+      "reached": "1",
+      "collision": "0",
+      "collision_kind": "",
+      "fell": "0",
+      "steps": "567"
+    },
+    "match": true
+  }
+]

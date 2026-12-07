@@ -1,0 +1,52 @@
+{
+  "base_popsan_nj": 26.0,
+  "manifold_params": 0,
+  "manifold_active_nj": 0.0,
+  "reaff_frontend_nj": 0.19,
+  "measured_rates": {
+    "l_res_rma_nom": 0.12546,
+    "l_res_rma_shift": 0.29182,
+    "wake_ratio": 2.33,
+    "l_re_sma_nom": 0.04495,
+    "l_re_sma_shift": 0.07924
+  },
+  "methods": {
+    "L-ReS-RMA": {
+      "adapter_params": 13632,
+      "plastic_synapses": 0,
+      "adapter_nj_nom": 8.2,
+      "adapter_nj_shift": 11.08,
+      "total_with_manifold_nj": 11.08,
+      "extra_bram36": 3,
+      "extra_dsp48": 6,
+      "online_weight_writes_per_step": 0,
+      "cnn_adapter_ratio": 13.7
+    },
+    "L-Re-SMA": {
+      "adapter_params": 5440,
+      "plastic_synapses": 896,
+      "adapter_nj_nom": 16.68,
+      "adapter_nj_shift": 16.68,
+      "total_with_manifold_nj": 16.68,
+      "extra_bram36": 3,
+      "extra_dsp48": 12,
+      "online_weight_writes_per_step": 896
+    },
+    "L-CNN-RMA": {
+      "adapter_params": 15808,
+      "plastic_synapses": 0,
+      "adapter_nj_nom": 152.09,
+      "adapter_nj_shift": 152.09,
+      "total_with_manifold_nj": 152.09,
+      "extra_bram36": 5,
+      "extra_dsp48": 16,
+      "online_weight_writes_per_step": 0
+    },
+    "L-RSTDP_reference": {
+      "plastic_synapses": 76800,
+      "online_weight_writes_per_step": 76800,
+      "extra_bram36": 28,
+      "extra_dsp48": 64
+    }
+  }
+}

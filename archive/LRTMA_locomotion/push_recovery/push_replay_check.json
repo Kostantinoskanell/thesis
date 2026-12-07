@@ -1,0 +1,173 @@
+{
+  "total_gifs": 3,
+  "panels_matched": 11,
+  "panels_total": 12,
+  "all_match": false,
+  "gifs": [
+    {
+      "name": "gif_push_01_walk_kick_150N",
+      "cond": "walk_healthy_dv1.0",
+      "wseed": 0,
+      "ep_seed": 73000,
+      "angle_deg": 270,
+      "size_kb": 318.9,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "survived": 0,
+            "fall_step": 205
+          },
+          "csv": {
+            "survived": 0,
+            "fall_step": 205
+          }
+        },
+        "L-ReS-RMA": {
+          "match": true,
+          "replay": {
+            "survived": 0,
+            "fall_step": 204
+          },
+          "csv": {
+            "survived": 0,
+            "fall_step": 204
+          }
+        },
+        "L-ReS-RMA+VSR": {
+          "match": true,
+          "replay": {
+            "survived": 1,
+            "fall_step": -1
+          },
+          "csv": {
+            "survived": 1,
+            "fall_step": -1
+          }
+        },
+        "L-ReS-RMA+VSR-INT8": {
+          "match": true,
+          "replay": {
+            "survived": 1,
+            "fall_step": -1
+          },
+          "csv": {
+            "survived": 1,
+            "fall_step": -1
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_push_02_stand_4kick_gauntlet",
+      "cond": "stand_4kick_dv1.2",
+      "wseed": 1,
+      "ep_seed": 73000,
+      "angle_deg": 270,
+      "size_kb": 342.0,
+      "all_match": false,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "survived": 0,
+            "fall_step": 272
+          },
+          "csv": {
+            "survived": 0,
+            "fall_step": 272
+          }
+        },
+        "L-RSTDP": {
+          "match": false,
+          "replay": {
+            "survived": 0,
+            "fall_step": 258
+          },
+          "csv": {
+            "survived": 0,
+            "fall_step": 241
+          }
+        },
+        "L-ReS-RMA+VSR": {
+          "match": true,
+          "replay": {
+            "survived": 1,
+            "fall_step": -1
+          },
+          "csv": {
+            "survived": 1,
+            "fall_step": -1
+          }
+        },
+        "L-ReS-RMA+VSR-INT8": {
+          "match": true,
+          "replay": {
+            "survived": 1,
+            "fall_step": -1
+          },
+          "csv": {
+            "survived": 1,
+            "fall_step": -1
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_push_03_weak_FR05_kick_synergy",
+      "cond": "walk_weak_FR05_dv1.0",
+      "wseed": 0,
+      "ep_seed": 73000,
+      "angle_deg": 90,
+      "size_kb": 266.9,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "survived": 0,
+            "fall_step": 81
+          },
+          "csv": {
+            "survived": 0,
+            "fall_step": 81
+          }
+        },
+        "Frozen+VSR": {
+          "match": true,
+          "replay": {
+            "survived": 0,
+            "fall_step": 328
+          },
+          "csv": {
+            "survived": 0,
+            "fall_step": 328
+          }
+        },
+        "L-ReS-RMA": {
+          "match": true,
+          "replay": {
+            "survived": 0,
+            "fall_step": 135
+          },
+          "csv": {
+            "survived": 0,
+            "fall_step": 135
+          }
+        },
+        "L-ReS-RMA+VSR-INT8": {
+          "match": true,
+          "replay": {
+            "survived": 1,
+            "fall_step": -1
+          },
+          "csv": {
+            "survived": 1,
+            "fall_step": -1
+          }
+        }
+      }
+    }
+  ]
+}

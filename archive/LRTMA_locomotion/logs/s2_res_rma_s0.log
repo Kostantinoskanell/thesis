@@ -1,0 +1,7 @@
+L-RTMA Stage 2 [res_rma, H=96, params=13646, tr=1037, va=115, dev=cuda]
+  ep  1/30 loss=0.1441 z_mse=0.0397 nom_e=0.034 r2={'FR': 0.5251, 'FL': 0.7142, 'RR': 0.455, 'RL': 0.6034, 'ice': 0.5446, 'pay': 0.0206} spk=0.1043/0.1792 [19.6s]
+  ep 10/30 loss=0.0861 z_mse=0.0269 nom_e=0.030 r2={'FR': 0.7711, 'FL': 0.8639, 'RR': 0.6329, 'RL': 0.7137, 'ice': 0.6737, 'pay': 0.1398} spk=0.1187/0.2204 [176.5s]
+  ep 20/30 loss=0.0770 z_mse=0.0229 nom_e=0.026 r2={'FR': 0.7656, 'FL': 0.8674, 'RR': 0.6452, 'RL': 0.707, 'ice': 0.7041, 'pay': 0.2034} spk=0.1123/0.2257 [347.4s]
+  ep 30/30 loss=0.0756 z_mse=0.0222 nom_e=0.028 r2={'FR': 0.7681, 'FL': 0.8649, 'RR': 0.6676, 'RL': 0.7538, 'ice': 0.6947, 'pay': 0.2137} spk=0.1176/0.2326 [525.0s]
+  INT8 offline parity: r2={'FR': 0.7663, 'FL': 0.8628, 'RR': 0.6745, 'RL': 0.754, 'ice': 0.6916, 'pay': 0.2219} z_mse=0.02173 nom_e=0.0272
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s2_res_rma_s0.pt

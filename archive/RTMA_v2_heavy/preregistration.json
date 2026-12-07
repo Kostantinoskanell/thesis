@@ -1,0 +1,112 @@
+{
+  "study": "RTMA_v2_heavy_stress_and_fpga_int8",
+  "created_utc": "2026-12-04T17:41:46Z",
+  "description": "Heavy pre-registered evaluation of ReS-RMA v2 (dual-bank heterogeneous bipolar ALIF, 0 online weight writes), ReS-RMA-v2-INT8 (FPGA-exact int8 + Q8.16 fixed-point), and Re-SMA v2 (decoupled 704-synapse 3-factor SMA, fixing v1 z_to_e coupling), vs Frozen, D34-Integral, ReS-RMA-v2-Shuf, CNN-RMA, and Oracle-TM.",
+  "primary_arms": [
+    "Frozen",
+    "D34-Integral",
+    "ReS-RMA-v2-Shuf",
+    "Re-SMA-v2",
+    "ReS-RMA-v2",
+    "ReS-RMA-v2-INT8",
+    "CNN-RMA",
+    "Oracle-TM"
+  ],
+  "batch_A_conds": [
+    "none",
+    "steer_pos",
+    "steer_neg",
+    "steer_extreme",
+    "lidar_yaw_pos",
+    "lidar_yaw_neg",
+    "lidar_yaw_45",
+    "cmd_latency"
+  ],
+  "batch_B_conds_zero_shot_ood": [
+    "compound_sb_lat",
+    "compound_sb_yaw",
+    "triple_shift",
+    "steer_flip",
+    "yaw_flip",
+    "onset_offset_onset"
+  ],
+  "batch_C_dose_conds": [
+    "steer_m095",
+    "steer_m045",
+    "steer_m025",
+    "steer_p025",
+    "steer_p045",
+    "yaw_m45",
+    "yaw_m15",
+    "yaw_p15"
+  ],
+  "primary_seeds": {
+    "nets": [
+      0,
+      1,
+      2
+    ],
+    "seed_start": 63000,
+    "n_seeds": 20,
+    "n_eps": 4,
+    "units_per_cell": 60,
+    "eps_per_cell": 240,
+    "total_eps": 26880
+  },
+  "dose_seeds": {
+    "nets": [
+      0,
+      1,
+      2
+    ],
+    "seed_start": 63100,
+    "n_seeds": 10,
+    "n_eps": 4,
+    "arms": [
+      "Frozen",
+      "D34-Integral",
+      "Re-SMA-v2",
+      "ReS-RMA-v2",
+      "CNN-RMA",
+      "Oracle-TM"
+    ],
+    "total_eps": 5760
+  },
+  "hypotheses": {
+    "H1_safety": "ReS-RMA-v2 and ReS-RMA-v2-INT8 TOST-equivalent to Frozen within +-5 pts on none.",
+    "H2_fpga_int8_parity": "ReS-RMA-v2-INT8 TOST-equivalent to Float ReS-RMA-v2 within +-5 pts across shifts.",
+    "H3_resma_v2_fix": "Re-SMA-v2 eliminates v1 steer_neg collapse (non-inferior / positive vs Frozen).",
+    "H4_resrma_v2_beats_prior": "ReS-RMA-v2 beats Frozen, ReS-RMA-v2-Shuf, and D34-Integral across symmetric, extreme OOD, compound, triple, and flipping shifts (Holm-corrected).",
+    "H5_zero_forgetting": "ReS-RMA-v2 outperforms Frozen/D34 on onset_offset_onset and exhibits wake-on-shift sparsity."
+  },
+  "stats_protocol": {
+    "unit": "(net, seed) paired mean over 4 eps",
+    "test": "two-sided paired sign-flip permutation (20,000 flips)",
+    "ci": "10,000-rep bootstrap 95% CI (and 90% CI for +-5 pt TOST)",
+    "multiple_testing": "Holm-Bonferroni per condition family"
+  },
+  "file_sha256": {
+    "src/nmc/controllers/rtma.py": "73b130f13cde722422e1495bc26928989b4707db158694c80e2d20ea720f3d55",
+    "scripts/rtma_train_stage2_v2.py": "71bfc70b15750c114098e950307d669c88f62e898efad81a48f4b3bc11e8f8ae",
+    "scripts/rtma_v2_eval.py": "51c4561d5330a349788e7d80d8eddf861ac8c7b04f980201018cfc73d325aa0d",
+    "scripts/rtma_v2_stats.py": "6de7dd107b8ab2bdab78397f707374e02a5d8d2bb83f384336096366732c820c",
+    "assets/snn_v2/snn_v2_seed0.pt": "a7dad956c5811eff0c9c6326ac61f7a27e7367f6e4069927d75422c348b20267",
+    "archive/S5_integral_threshold/loadings/snn_v2_seed0_loading.npz": "e6a7fe7752fb01ee92b70510a148dece434ca9c520b748a7b090615d6e457257",
+    "assets/rtma/s1_jrtma_net0.pt": "1eaa60c34308c88db313903e6793ee8d795b999e02a11cbbc96b457420ba3740",
+    "assets/rtma/s2_res_rma_v2_net0.pt": "f9098b9cd65ed28be10f970b1848d15025f226ec84deda9fc545acf8fcfce0c8",
+    "assets/rtma/s2_re_sma_v2_net0.pt": "4492d7bc6bf981f1a5dfc6d14c81f43f4524ca3bd3884b2b8e7147a6225f8491",
+    "assets/rtma/s2_cnn_rma_jrtma_net0.pt": "884e0b34ab9185da5e54b0df4e9e8e47a1ff1e0d267860d7bc584574b0e024d2",
+    "assets/snn_v2/snn_v2_seed1.pt": "4fb0731958aff16425a988a398c26380cc4b42ff161b125e28723792a0ae9c49",
+    "archive/S5_integral_threshold/loadings/snn_v2_seed1_loading.npz": "426196c0fb046cf90076b93615b7d3055d872a244ecf963c3e0d93d48ca7cc70",
+    "assets/rtma/s1_jrtma_net1.pt": "22763aabfa7a1e0040283b1bfc08b06aa6d7f4b680c7bd5f9771a50243de6594",
+    "assets/rtma/s2_res_rma_v2_net1.pt": "9bf11270869f218341b4c9af394c090114b7f89b22f2c6944eeaec764e4441f8",
+    "assets/rtma/s2_re_sma_v2_net1.pt": "7dedf9014c6df0d7326b891fce2d456bc94f0605495f070c7029cc5c4cedd8ea",
+    "assets/rtma/s2_cnn_rma_jrtma_net1.pt": "da0cd5e2d4b45b719922d7c1bf263aec198271d01cded6eb69b0e4e195fb1eeb",
+    "assets/snn_v2/snn_v2_seed2.pt": "6d42273c9c572be7e5ae81fb21f36aac19161d8f54670e14845208541539b8bb",
+    "archive/S5_integral_threshold/loadings/snn_v2_seed2_loading.npz": "567c4e3760eeabf5cc4adca8ff54575b37de643214dce03372557467ef307516",
+    "assets/rtma/s1_jrtma_net2.pt": "1579defe3f10f17bdb7eae0bd4448ea51e2869ddbc41b6ba12893e4df8ad7d6c",
+    "assets/rtma/s2_res_rma_v2_net2.pt": "675dd47bc79bd2adf7c3ac082ccfe7f79825204f38093652df3f6449b3c21063",
+    "assets/rtma/s2_re_sma_v2_net2.pt": "599009a9fd134aa73194bcc645dc3838202449d0653e7be7a7d93a95d04c0f79",
+    "assets/rtma/s2_cnn_rma_jrtma_net2.pt": "beca2579ecce0136c5176773465e6b85220e54001e34a1d735e0d1a813ec3e44"
+  }
+}

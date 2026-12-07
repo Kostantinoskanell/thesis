@@ -1,0 +1,381 @@
+=== STAGE 1: J-RTMA Latency Threshold-Gain Manifold (3 seeds) ===
+Stage 1 [film, net=0, params=16416] train_frames=64036 val_frames=9165 dev=cuda
+Frozen val acc: {'all': 0.6423, 'cmd_latency': 0.6423}
+ep  1/20 loss=0.3950 val={'all': 0.7077, 'cmd_latency': 0.7077} [1.6s]
+ep  5/20 loss=0.3797 val={'all': 0.7307, 'cmd_latency': 0.7307} [6.9s]
+ep 10/20 loss=0.3773 val={'all': 0.7294, 'cmd_latency': 0.7294} [13.7s]
+ep 15/20 loss=0.3761 val={'all': 0.7346, 'cmd_latency': 0.7346} [19.9s]
+ep 20/20 loss=0.3756 val={'all': 0.7329, 'cmd_latency': 0.7329} [25.9s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s1_jrtma_net0.pt",
+  "frozen_val": {
+    "all": 0.6423349699945444,
+    "cmd_latency": 0.6423349699945444
+  },
+  "best_val": {
+    "all": 0.7346426623022367,
+    "cmd_latency": 0.7346426623022367
+  }
+}
+Stage 1 [film, net=1, params=16416] train_frames=64036 val_frames=9165 dev=cuda
+Frozen val acc: {'all': 0.6475, 'cmd_latency': 0.6475}
+ep  1/20 loss=0.3948 val={'all': 0.7085, 'cmd_latency': 0.7085} [1.6s]
+ep  5/20 loss=0.3784 val={'all': 0.7312, 'cmd_latency': 0.7312} [6.7s]
+ep 10/20 loss=0.3758 val={'all': 0.7285, 'cmd_latency': 0.7285} [13.0s]
+ep 15/20 loss=0.3746 val={'all': 0.7292, 'cmd_latency': 0.7292} [19.3s]
+ep 20/20 loss=0.3742 val={'all': 0.7278, 'cmd_latency': 0.7278} [25.8s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s1_jrtma_net1.pt",
+  "frozen_val": {
+    "all": 0.6474631751227496,
+    "cmd_latency": 0.6474631751227496
+  },
+  "best_val": {
+    "all": 0.7311511183851609,
+    "cmd_latency": 0.7311511183851609
+  }
+}
+Stage 1 [film, net=2, params=16416] train_frames=64036 val_frames=9165 dev=cuda
+Frozen val acc: {'all': 0.6503, 'cmd_latency': 0.6503}
+ep  1/20 loss=0.3929 val={'all': 0.7201, 'cmd_latency': 0.7201} [1.6s]
+ep  5/20 loss=0.3776 val={'all': 0.7339, 'cmd_latency': 0.7339} [7.2s]
+ep 10/20 loss=0.3755 val={'all': 0.737, 'cmd_latency': 0.737} [13.7s]
+ep 15/20 loss=0.3744 val={'all': 0.7382, 'cmd_latency': 0.7382} [20.2s]
+ep 20/20 loss=0.3740 val={'all': 0.7342, 'cmd_latency': 0.7342} [26.7s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s1_jrtma_net2.pt",
+  "frozen_val": {
+    "all": 0.6503000545553737,
+    "cmd_latency": 0.6503000545553737
+  },
+  "best_val": {
+    "all": 0.7407528641571195,
+    "cmd_latency": 0.7407528641571195
+  }
+}
+=== STAGE 2: Online Latent Estimators (4 kinds x 3 seeds = 12 models) ===
+--- Training cnn_rma net=0 ---
+Stage 2 [cnn_rma, net=0, params=14539] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.1890 z_mse=0.0093 r2={'steer': 0.768, 'lat': 0.023, 'yaw': 0.344} spk=0.0/0.0 acc={'none': 0.8285, 'steer_bias': 0.4832, 'cmd_latency': 0.6514, 'lidar_yaw': 0.7276} [1.8s]
+ep 10/30 loss=0.1167 z_mse=0.0038 r2={'steer': 0.869, 'lat': 0.461, 'yaw': 0.484} spk=0.0/0.0 acc={'none': 0.8283, 'steer_bias': 0.4559, 'cmd_latency': 0.7045, 'lidar_yaw': 0.7311} [4.0s]
+ep 20/30 loss=0.1131 z_mse=0.0039 r2={'steer': 0.894, 'lat': 0.433, 'yaw': 0.506} spk=0.0/0.0 acc={'none': 0.8244, 'steer_bias': 0.458, 'cmd_latency': 0.6992, 'lidar_yaw': 0.7176} [6.5s]
+ep 30/30 loss=0.1116 z_mse=0.0038 r2={'steer': 0.895, 'lat': 0.447, 'yaw': 0.515} spk=0.0/0.0 acc={'none': 0.8263, 'steer_bias': 0.4551, 'cmd_latency': 0.701, 'lidar_yaw': 0.721} [9.0s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_cnn_rma_jrtma_net0.pt",
+  "best_val": {
+    "z_mse": 0.003768448019400239,
+    "nom_z_rms": 0.01662645861506462,
+    "r2": {
+      "steer": 0.895,
+      "lat": 0.447,
+      "yaw": 0.515
+    },
+    "spk_nom": 0.0,
+    "spk_sh": 0.0,
+    "val_acc": {
+      "none": 0.8263,
+      "steer_bias": 0.4551,
+      "cmd_latency": 0.701,
+      "lidar_yaw": 0.721
+    },
+    "score": 0.6257225850921135
+  }
+}
+--- Training cnn_rma net=1 ---
+Stage 2 [cnn_rma, net=1, params=14539] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.1911 z_mse=0.0063 r2={'steer': 0.783, 'lat': 0.093, 'yaw': 0.25} spk=0.0/0.0 acc={'none': 0.8412, 'steer_bias': 0.4494, 'cmd_latency': 0.6779, 'lidar_yaw': 0.7755} [1.2s]
+ep 10/30 loss=0.1147 z_mse=0.0036 r2={'steer': 0.859, 'lat': 0.413, 'yaw': 0.483} spk=0.0/0.0 acc={'none': 0.8351, 'steer_bias': 0.441, 'cmd_latency': 0.6939, 'lidar_yaw': 0.7416} [4.1s]
+ep 20/30 loss=0.1092 z_mse=0.0032 r2={'steer': 0.895, 'lat': 0.452, 'yaw': 0.51} spk=0.0/0.0 acc={'none': 0.8372, 'steer_bias': 0.4403, 'cmd_latency': 0.7008, 'lidar_yaw': 0.7434} [7.4s]
+ep 30/30 loss=0.1091 z_mse=0.0032 r2={'steer': 0.896, 'lat': 0.451, 'yaw': 0.514} spk=0.0/0.0 acc={'none': 0.835, 'steer_bias': 0.4452, 'cmd_latency': 0.7013, 'lidar_yaw': 0.7425} [10.5s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_cnn_rma_jrtma_net1.pt",
+  "best_val": {
+    "z_mse": 0.0031812808010727167,
+    "nom_z_rms": 0.015622114762663841,
+    "r2": {
+      "steer": 0.896,
+      "lat": 0.451,
+      "yaw": 0.514
+    },
+    "spk_nom": 0.0,
+    "spk_sh": 0.0,
+    "val_acc": {
+      "none": 0.835,
+      "steer_bias": 0.4452,
+      "cmd_latency": 0.7013,
+      "lidar_yaw": 0.7425
+    },
+    "score": 0.6296411235315006
+  }
+}
+--- Training cnn_rma net=2 ---
+Stage 2 [cnn_rma, net=2, params=14539] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.1806 z_mse=0.0088 r2={'steer': 0.758, 'lat': 0.098, 'yaw': 0.411} spk=0.0/0.0 acc={'none': 0.8164, 'steer_bias': 0.441, 'cmd_latency': 0.6756, 'lidar_yaw': 0.7283} [1.1s]
+ep 10/30 loss=0.1098 z_mse=0.0048 r2={'steer': 0.864, 'lat': 0.399, 'yaw': 0.462} spk=0.0/0.0 acc={'none': 0.8152, 'steer_bias': 0.4647, 'cmd_latency': 0.7059, 'lidar_yaw': 0.7105} [3.4s]
+ep 20/30 loss=0.1097 z_mse=0.0045 r2={'steer': 0.891, 'lat': 0.424, 'yaw': 0.511} spk=0.0/0.0 acc={'none': 0.8178, 'steer_bias': 0.45, 'cmd_latency': 0.7089, 'lidar_yaw': 0.7132} [5.9s]
+ep 30/30 loss=0.1100 z_mse=0.0043 r2={'steer': 0.897, 'lat': 0.439, 'yaw': 0.522} spk=0.0/0.0 acc={'none': 0.8164, 'steer_bias': 0.4548, 'cmd_latency': 0.7117, 'lidar_yaw': 0.7109} [8.3s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_cnn_rma_jrtma_net2.pt",
+  "best_val": {
+    "z_mse": 0.004325385205447674,
+    "nom_z_rms": 0.01976933144032955,
+    "r2": {
+      "steer": 0.897,
+      "lat": 0.439,
+      "yaw": 0.522
+    },
+    "spk_nom": 0.0,
+    "spk_sh": 0.0,
+    "val_acc": {
+      "none": 0.8164,
+      "steer_bias": 0.4548,
+      "cmd_latency": 0.7117,
+      "lidar_yaw": 0.7109
+    },
+    "score": 0.625816177259408
+  }
+}
+--- Training res_rma net=0 ---
+Stage 2 [res_rma, net=0, params=6336] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.2226 z_mse=0.0068 r2={'steer': 0.109, 'lat': -0.255, 'yaw': 0.023} spk=0.0318/0.0308 acc={'none': 0.8321, 'steer_bias': 0.4596, 'cmd_latency': 0.6647, 'lidar_yaw': 0.7226} [7.3s]
+ep 10/30 loss=0.1348 z_mse=0.0049 r2={'steer': 0.742, 'lat': 0.164, 'yaw': 0.438} spk=0.0301/0.052 acc={'none': 0.8318, 'steer_bias': 0.4494, 'cmd_latency': 0.6935, 'lidar_yaw': 0.7214} [44.3s]
+ep 20/30 loss=0.1260 z_mse=0.0047 r2={'steer': 0.817, 'lat': 0.21, 'yaw': 0.519} spk=0.0284/0.054 acc={'none': 0.831, 'steer_bias': 0.458, 'cmd_latency': 0.6943, 'lidar_yaw': 0.7196} [84.4s]
+ep 30/30 loss=0.1255 z_mse=0.0046 r2={'steer': 0.822, 'lat': 0.213, 'yaw': 0.524} spk=0.0277/0.0541 acc={'none': 0.8286, 'steer_bias': 0.4608, 'cmd_latency': 0.6969, 'lidar_yaw': 0.7187} [124.9s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_res_rma_jrtma_net0.pt",
+  "best_val": {
+    "z_mse": 0.004640370141714811,
+    "nom_z_rms": 0.014947759918868542,
+    "r2": {
+      "steer": 0.822,
+      "lat": 0.213,
+      "yaw": 0.524
+    },
+    "spk_nom": 0.0277,
+    "spk_sh": 0.0541,
+    "val_acc": {
+      "none": 0.8286,
+      "steer_bias": 0.4608,
+      "cmd_latency": 0.6969,
+      "lidar_yaw": 0.7187
+    },
+    "score": 0.6254537371379828
+  }
+}
+--- Training res_rma net=1 ---
+Stage 2 [res_rma, net=1, params=6336] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.2170 z_mse=0.0057 r2={'steer': 0.179, 'lat': -0.243, 'yaw': 0.018} spk=0.0339/0.0313 acc={'none': 0.8429, 'steer_bias': 0.4442, 'cmd_latency': 0.6648, 'lidar_yaw': 0.7567} [5.2s]
+ep 10/30 loss=0.1313 z_mse=0.0041 r2={'steer': 0.762, 'lat': 0.212, 'yaw': 0.423} spk=0.0287/0.0467 acc={'none': 0.8359, 'steer_bias': 0.4397, 'cmd_latency': 0.6914, 'lidar_yaw': 0.7537} [41.3s]
+ep 20/30 loss=0.1190 z_mse=0.0037 r2={'steer': 0.815, 'lat': 0.292, 'yaw': 0.507} spk=0.0236/0.0459 acc={'none': 0.8369, 'steer_bias': 0.4484, 'cmd_latency': 0.6973, 'lidar_yaw': 0.7505} [81.5s]
+ep 30/30 loss=0.1183 z_mse=0.0036 r2={'steer': 0.82, 'lat': 0.295, 'yaw': 0.514} spk=0.0227/0.0457 acc={'none': 0.8358, 'steer_bias': 0.4449, 'cmd_latency': 0.6969, 'lidar_yaw': 0.7537} [124.2s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_res_rma_jrtma_net1.pt",
+  "best_val": {
+    "z_mse": 0.0036183896008878946,
+    "nom_z_rms": 0.013873797841370106,
+    "r2": {
+      "steer": 0.82,
+      "lat": 0.295,
+      "yaw": 0.514
+    },
+    "spk_nom": 0.0227,
+    "spk_sh": 0.0457,
+    "val_acc": {
+      "none": 0.8358,
+      "steer_bias": 0.4449,
+      "cmd_latency": 0.6969,
+      "lidar_yaw": 0.7537
+    },
+    "score": 0.6318394933576575
+  }
+}
+--- Training res_rma net=2 ---
+Stage 2 [res_rma, net=2, params=6336] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.2235 z_mse=0.0079 r2={'steer': 0.13, 'lat': -0.27, 'yaw': 0.019} spk=0.0294/0.0275 acc={'none': 0.8224, 'steer_bias': 0.4562, 'cmd_latency': 0.6695, 'lidar_yaw': 0.7063} [5.5s]
+ep 10/30 loss=0.1292 z_mse=0.0058 r2={'steer': 0.734, 'lat': 0.118, 'yaw': 0.438} spk=0.0277/0.0472 acc={'none': 0.8182, 'steer_bias': 0.4513, 'cmd_latency': 0.6992, 'lidar_yaw': 0.713} [41.9s]
+ep 20/30 loss=0.1169 z_mse=0.0052 r2={'steer': 0.802, 'lat': 0.256, 'yaw': 0.491} spk=0.0222/0.0459 acc={'none': 0.8189, 'steer_bias': 0.4582, 'cmd_latency': 0.704, 'lidar_yaw': 0.7095} [82.1s]
+ep 30/30 loss=0.1208 z_mse=0.0051 r2={'steer': 0.812, 'lat': 0.263, 'yaw': 0.5} spk=0.0216/0.0461 acc={'none': 0.8217, 'steer_bias': 0.4565, 'cmd_latency': 0.705, 'lidar_yaw': 0.7089} [123.0s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_res_rma_jrtma_net2.pt",
+  "best_val": {
+    "z_mse": 0.005095008295029402,
+    "nom_z_rms": 0.017544321715831757,
+    "r2": {
+      "steer": 0.812,
+      "lat": 0.263,
+      "yaw": 0.5
+    },
+    "spk_nom": 0.0216,
+    "spk_sh": 0.0461,
+    "val_acc": {
+      "none": 0.8217,
+      "steer_bias": 0.4565,
+      "cmd_latency": 0.705,
+      "lidar_yaw": 0.7089
+    },
+    "score": 0.6234431029815148
+  }
+}
+--- Training re_sma net=0 ---
+Stage 2 [re_sma, net=0, params=2753] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.2277 z_mse=0.0156 r2={'steer': 0.328, 'lat': -0.028, 'yaw': -0.009} spk=0.024/0.0309 acc={'none': 0.8448, 'steer_bias': 0.4576, 'cmd_latency': 0.6999, 'lidar_yaw': 0.7235} [10.9s]
+ep 10/30 loss=0.1500 z_mse=0.0398 r2={'steer': 0.793, 'lat': 0.5, 'yaw': 0.347} spk=0.0345/0.0398 acc={'none': 0.838, 'steer_bias': 0.4756, 'cmd_latency': 0.7278, 'lidar_yaw': 0.7116} [99.6s]
+ep 20/30 loss=0.1431 z_mse=0.0295 r2={'steer': 0.79, 'lat': 0.498, 'yaw': 0.423} spk=0.0303/0.0344 acc={'none': 0.8361, 'steer_bias': 0.4807, 'cmd_latency': 0.7247, 'lidar_yaw': 0.7148} [187.9s]
+ep 30/30 loss=0.1427 z_mse=0.0293 r2={'steer': 0.78, 'lat': 0.503, 'yaw': 0.435} spk=0.0296/0.0336 acc={'none': 0.8354, 'steer_bias': 0.4843, 'cmd_latency': 0.7232, 'lidar_yaw': 0.7127} [273.8s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_re_sma_jrtma_net0.pt",
+  "best_val": {
+    "z_mse": 0.029266279190778732,
+    "nom_z_rms": 0.04402514174580574,
+    "r2": {
+      "steer": 0.78,
+      "lat": 0.503,
+      "yaw": 0.435
+    },
+    "spk_nom": 0.0296,
+    "spk_sh": 0.0336,
+    "val_acc": {
+      "none": 0.8354,
+      "steer_bias": 0.4843,
+      "cmd_latency": 0.7232,
+      "lidar_yaw": 0.7127
+    },
+    "score": 0.6400811070570995
+  }
+}
+--- Training re_sma net=1 ---
+Stage 2 [re_sma, net=1, params=2753] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.2286 z_mse=0.0213 r2={'steer': 0.566, 'lat': -0.347, 'yaw': -0.004} spk=0.0271/0.0317 acc={'none': 0.8435, 'steer_bias': 0.4935, 'cmd_latency': 0.6729, 'lidar_yaw': 0.7528} [10.8s]
+ep 10/30 loss=0.1447 z_mse=0.0346 r2={'steer': 0.806, 'lat': 0.476, 'yaw': 0.423} spk=0.0388/0.0417 acc={'none': 0.8459, 'steer_bias': 0.4027, 'cmd_latency': 0.7232, 'lidar_yaw': 0.7622} [101.8s]
+ep 20/30 loss=0.1385 z_mse=0.0278 r2={'steer': 0.808, 'lat': 0.504, 'yaw': 0.445} spk=0.0324/0.0362 acc={'none': 0.8446, 'steer_bias': 0.3994, 'cmd_latency': 0.7215, 'lidar_yaw': 0.7617} [189.5s]
+ep 30/30 loss=0.1372 z_mse=0.0274 r2={'steer': 0.798, 'lat': 0.505, 'yaw': 0.456} spk=0.031/0.0352 acc={'none': 0.845, 'steer_bias': 0.4024, 'cmd_latency': 0.7222, 'lidar_yaw': 0.762} [283.0s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_re_sma_jrtma_net1.pt",
+  "best_val": {
+    "z_mse": 0.027368761599063873,
+    "nom_z_rms": 0.045147281140089035,
+    "r2": {
+      "steer": 0.798,
+      "lat": 0.505,
+      "yaw": 0.456
+    },
+    "spk_nom": 0.031,
+    "spk_sh": 0.0352,
+    "val_acc": {
+      "none": 0.845,
+      "steer_bias": 0.4024,
+      "cmd_latency": 0.7222,
+      "lidar_yaw": 0.762
+    },
+    "score": 0.628867439966478
+  }
+}
+--- Training re_sma net=2 ---
+Stage 2 [re_sma, net=2, params=2753] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.2273 z_mse=0.0196 r2={'steer': 0.461, 'lat': -0.183, 'yaw': -0.03} spk=0.0273/0.0331 acc={'none': 0.8374, 'steer_bias': 0.4687, 'cmd_latency': 0.6987, 'lidar_yaw': 0.7251} [12.1s]
+ep 10/30 loss=0.1399 z_mse=0.0450 r2={'steer': 0.823, 'lat': 0.522, 'yaw': 0.363} spk=0.0332/0.0402 acc={'none': 0.8263, 'steer_bias': 0.4843, 'cmd_latency': 0.7321, 'lidar_yaw': 0.6802} [95.1s]
+ep 20/30 loss=0.1340 z_mse=0.0322 r2={'steer': 0.819, 'lat': 0.505, 'yaw': 0.422} spk=0.0261/0.0334 acc={'none': 0.8313, 'steer_bias': 0.4799, 'cmd_latency': 0.7282, 'lidar_yaw': 0.6848} [181.3s]
+ep 30/30 loss=0.1376 z_mse=0.0317 r2={'steer': 0.817, 'lat': 0.515, 'yaw': 0.443} spk=0.026/0.0331 acc={'none': 0.8305, 'steer_bias': 0.4745, 'cmd_latency': 0.7291, 'lidar_yaw': 0.6931} [277.5s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_re_sma_jrtma_net2.pt",
+  "best_val": {
+    "z_mse": 0.0317268967628479,
+    "nom_z_rms": 0.04399007931351662,
+    "r2": {
+      "steer": 0.817,
+      "lat": 0.515,
+      "yaw": 0.443
+    },
+    "spk_nom": 0.026,
+    "spk_sh": 0.0331,
+    "val_acc": {
+      "none": 0.8305,
+      "steer_bias": 0.4745,
+      "cmd_latency": 0.7291,
+      "lidar_yaw": 0.6931
+    },
+    "score": 0.6322146324599329
+  }
+}
+--- Training raw_s_rma net=0 ---
+Stage 2 [raw_s_rma, net=0, params=5696] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.2245 z_mse=0.0074 r2={'steer': 0.029, 'lat': -0.242, 'yaw': -0.003} spk=0.0382/0.0329 acc={'none': 0.8323, 'steer_bias': 0.4645, 'cmd_latency': 0.6486, 'lidar_yaw': 0.7251} [5.5s]
+ep 10/30 loss=0.1803 z_mse=0.0067 r2={'steer': 0.513, 'lat': -0.191, 'yaw': 0.015} spk=0.0235/0.0337 acc={'none': 0.8334, 'steer_bias': 0.451, 'cmd_latency': 0.663, 'lidar_yaw': 0.7224} [41.3s]
+ep 20/30 loss=0.1769 z_mse=0.0065 r2={'steer': 0.584, 'lat': -0.149, 'yaw': 0.033} spk=0.0224/0.0358 acc={'none': 0.8346, 'steer_bias': 0.4545, 'cmd_latency': 0.6674, 'lidar_yaw': 0.7228} [82.3s]
+ep 30/30 loss=0.1803 z_mse=0.0065 r2={'steer': 0.593, 'lat': -0.146, 'yaw': 0.032} spk=0.0226/0.0363 acc={'none': 0.8331, 'steer_bias': 0.4559, 'cmd_latency': 0.6669, 'lidar_yaw': 0.723} [123.7s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_raw_s_rma_jrtma_net0.pt",
+  "best_val": {
+    "z_mse": 0.006507693789899349,
+    "nom_z_rms": 0.012838313356041908,
+    "r2": {
+      "steer": 0.593,
+      "lat": -0.146,
+      "yaw": 0.032
+    },
+    "spk_nom": 0.0226,
+    "spk_sh": 0.0363,
+    "val_acc": {
+      "none": 0.8331,
+      "steer_bias": 0.4559,
+      "cmd_latency": 0.6669,
+      "lidar_yaw": 0.723
+    },
+    "score": 0.6152811948170885
+  }
+}
+--- Training raw_s_rma net=1 ---
+Stage 2 [raw_s_rma, net=1, params=5696] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.2237 z_mse=0.0063 r2={'steer': 0.026, 'lat': -0.248, 'yaw': -0.003} spk=0.0307/0.0267 acc={'none': 0.8422, 'steer_bias': 0.4458, 'cmd_latency': 0.6587, 'lidar_yaw': 0.7498} [5.2s]
+ep 10/30 loss=0.1812 z_mse=0.0056 r2={'steer': 0.476, 'lat': -0.171, 'yaw': 0.01} spk=0.02/0.0275 acc={'none': 0.8419, 'steer_bias': 0.4377, 'cmd_latency': 0.6658, 'lidar_yaw': 0.756} [42.9s]
+ep 20/30 loss=0.1722 z_mse=0.0054 r2={'steer': 0.577, 'lat': -0.125, 'yaw': 0.019} spk=0.0192/0.0295 acc={'none': 0.837, 'steer_bias': 0.4394, 'cmd_latency': 0.6723, 'lidar_yaw': 0.7539} [84.2s]
+ep 30/30 loss=0.1688 z_mse=0.0053 r2={'steer': 0.592, 'lat': -0.121, 'yaw': 0.025} spk=0.0191/0.0298 acc={'none': 0.8396, 'steer_bias': 0.4442, 'cmd_latency': 0.6744, 'lidar_yaw': 0.7553} [125.8s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_raw_s_rma_jrtma_net1.pt",
+  "best_val": {
+    "z_mse": 0.005318810697644949,
+    "nom_z_rms": 0.011788221076130867,
+    "r2": {
+      "steer": 0.592,
+      "lat": -0.121,
+      "yaw": 0.025
+    },
+    "spk_nom": 0.0191,
+    "spk_sh": 0.0298,
+    "val_acc": {
+      "none": 0.8396,
+      "steer_bias": 0.4442,
+      "cmd_latency": 0.6744,
+      "lidar_yaw": 0.7553
+    },
+    "score": 0.6246538729404222
+  }
+}
+--- Training raw_s_rma net=2 ---
+Stage 2 [raw_s_rma, net=2, params=5696] tr_eps=990 va_eps=110 dev=cuda
+ep  1/30 loss=0.2239 z_mse=0.0081 r2={'steer': 0.034, 'lat': -0.211, 'yaw': -0.004} spk=0.035/0.0309 acc={'none': 0.8251, 'steer_bias': 0.4509, 'cmd_latency': 0.6652, 'lidar_yaw': 0.7109} [5.6s]
+ep 10/30 loss=0.1771 z_mse=0.0076 r2={'steer': 0.482, 'lat': -0.181, 'yaw': 0.017} spk=0.0225/0.0318 acc={'none': 0.8223, 'steer_bias': 0.4465, 'cmd_latency': 0.6785, 'lidar_yaw': 0.7137} [43.1s]
+ep 20/30 loss=0.1652 z_mse=0.0072 r2={'steer': 0.559, 'lat': -0.114, 'yaw': 0.025} spk=0.023/0.0349 acc={'none': 0.826, 'steer_bias': 0.4472, 'cmd_latency': 0.6845, 'lidar_yaw': 0.7127} [84.0s]
+ep 30/30 loss=0.1704 z_mse=0.0072 r2={'steer': 0.582, 'lat': -0.103, 'yaw': 0.038} spk=0.023/0.0353 acc={'none': 0.8228, 'steer_bias': 0.4497, 'cmd_latency': 0.6866, 'lidar_yaw': 0.7123} [123.4s]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_raw_s_rma_jrtma_net2.pt",
+  "best_val": {
+    "z_mse": 0.0071607609279453754,
+    "nom_z_rms": 0.013912552036345005,
+    "r2": {
+      "steer": 0.582,
+      "lat": -0.103,
+      "yaw": 0.038
+    },
+    "spk_nom": 0.023,
+    "spk_sh": 0.0353,
+    "val_acc": {
+      "none": 0.8228,
+      "steer_bias": 0.4497,
+      "cmd_latency": 0.6866,
+      "lidar_yaw": 0.7123
+    },
+    "score": 0.6162031791532723
+  }
+}
+=== ALL 15 MODELS TRAINED ===

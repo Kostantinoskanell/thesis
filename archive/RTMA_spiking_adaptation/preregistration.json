@@ -1,0 +1,113 @@
+{
+  "study": "RTMA \u2014 Reafferent Threshold-Manifold Adaptation (Spiking RMA vs Three-Factor SMA)",
+  "written_utc": "2026-12-04T15:27:33Z",
+  "chosen_stage1_mode": "jrtma",
+  "design": {
+    "nets": [
+      0,
+      1,
+      2
+    ],
+    "eval_seed0": 62000,
+    "n_seeds": 20,
+    "n_eps_per_unit": 4,
+    "n_units_per_cond_arm": 60,
+    "screening_seeds_excluded": "61000..61019",
+    "training_seeds_excluded": "11_000_000+",
+    "in_family_conditions": [
+      "none",
+      "steer_pos",
+      "steer_neg",
+      "cmd_latency",
+      "lidar_yaw_pos",
+      "lidar_yaw_neg"
+    ],
+    "held_out_ood_conditions": [
+      "compound_sb_lat",
+      "compound_sb_yaw",
+      "steer_flip",
+      "actuator_asym"
+    ],
+    "onset_s": 3.0
+  },
+  "hypotheses": {
+    "H_safety": "On 'none', ReS-RMA and Re-SMA are TOST-equivalent to Frozen within +/-5 pts (90% CI inside [-5, +5]).",
+    "H_in_family": "On steer_pos, steer_neg, cmd_latency, lidar_yaw_pos, lidar_yaw_neg: ReS-RMA and Re-SMA significantly beat Frozen (Holm p < 0.05) AND beat their own shuffled-reafference controls (proving true shift identification, not perturbation/deadlock escape), WITHOUT D34's steer-vs-latency trade-off.",
+    "H_ood_composition": "On UNSEEN compound shifts (compound_sb_lat, compound_sb_yaw) and dynamic mid-episode sign reversal (steer_flip), ReS-RMA and Re-SMA significantly beat Frozen and D34-Integral.",
+    "H_ood_body": "On UNSEEN physical body fault (actuator_asym, weak FL+RL legs x 0.6), test zero-shot transfer vs Frozen (where 0/28 prior arms gained in E2b).",
+    "H_reafference": "ReS-RMA beats Raw-S-RMA (isolating the predictive-coding reafference contribution).",
+    "H_state_vs_synapse": "Head-to-head comparison of multi-timescale ALIF state-space adaptation (ReS-RMA, 0 online weight writes) vs differentiable 3-factor synaptic plasticity (Re-SMA, 512 plastic synapses) vs classic dense 1D-CNN RMA (CNN-RMA) in accuracy, online ID speed, 45 nm energy, and FPGA BRAM."
+  },
+  "arms": {
+    "Frozen": {
+      "kind": "frozen"
+    },
+    "D34-Integral": {
+      "kind": "d34_integral"
+    },
+    "Oracle-TM": {
+      "kind": "oracle",
+      "stage1": "assets/rtma/s1_jrtma_net{net}.pt"
+    },
+    "ReS-RMA": {
+      "kind": "res_rma",
+      "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+      "adapter": "assets/rtma/s2_res_rma_jrtma_net{net}.pt"
+    },
+    "Re-SMA": {
+      "kind": "re_sma",
+      "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+      "adapter": "assets/rtma/s2_re_sma_jrtma_net{net}.pt"
+    },
+    "CNN-RMA": {
+      "kind": "cnn_rma",
+      "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+      "adapter": "assets/rtma/s2_cnn_rma_jrtma_net{net}.pt"
+    },
+    "Raw-S-RMA": {
+      "kind": "raw_s_rma",
+      "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+      "adapter": "assets/rtma/s2_raw_s_rma_jrtma_net{net}.pt"
+    },
+    "ReS-RMA-Shuf": {
+      "kind": "res_rma",
+      "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+      "adapter": "assets/rtma/s2_res_rma_jrtma_net{net}.pt",
+      "shuffle_reaff": true
+    },
+    "Re-SMA-Shuf": {
+      "kind": "re_sma",
+      "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+      "adapter": "assets/rtma/s2_re_sma_jrtma_net{net}.pt",
+      "shuffle_reaff": true
+    }
+  },
+  "sha256": {
+    "src/nmc/controllers/rtma.py": "723459a98916e7ebcd7dad3ef5a3728b55d9d19d68db67f6f57ec1a955ec6f18",
+    "scripts/rtma_collect.py": "94ad0feb30664e8a6e8bc7ece1242d9a86d4354ac0e40401e20b684bb62e0349",
+    "scripts/rtma_train_stage1.py": "eba2bcb7790d7ef80cb3e807d9d988678f34fb95c21b05c0cdcfe60d25568353",
+    "scripts/rtma_train_stage2.py": "97def1d9b255b79785e58ef96a0c20f678bee111813de993581941195698f4a9",
+    "scripts/rtma_eval.py": "421acec08117db2acc3e210536da3b0718fbb24587d37df555dc5c6f6f2f4263",
+    "scripts/rtma_stats.py": "d0a28a586ce8aa069edf338d90f69c7ac8e92cae526ba66040db683faf13de2c",
+    "scripts/rtma_energy.py": "5fe940abb2057163d68ac970a4d26f4d51ae83f885d820a63642093cde842c0f",
+    "scripts/rtma_gifs.py": "1bc495fd4d4682210e7930e5ff0e17ab40c4ea45fda0cde2f5cd7ac6ca4cd309",
+    "assets/snn_v2/snn_v2_seed0.pt": "a7dad956c5811eff0c9c6326ac61f7a27e7367f6e4069927d75422c348b20267",
+    "assets/snn_v2/snn_v2_seed1.pt": "4fb0731958aff16425a988a398c26380cc4b42ff161b125e28723792a0ae9c49",
+    "assets/snn_v2/snn_v2_seed2.pt": "6d42273c9c572be7e5ae81fb21f36aac19161d8f54670e14845208541539b8bb",
+    "assets/rtma/s1_jrtma_net0.pt": "1eaa60c34308c88db313903e6793ee8d795b999e02a11cbbc96b457420ba3740",
+    "assets/rtma/s2_res_rma_jrtma_net0.pt": "c937dbafe1ee872de5cba7a4e27b521ca56d88d3545b9a2a1068370a55dd2fe5",
+    "assets/rtma/s2_re_sma_jrtma_net0.pt": "3d45df6dde97392129b46cf76129278892af4ec1c5b1cda6c6fca7e3d47aad9c",
+    "assets/rtma/s2_cnn_rma_jrtma_net0.pt": "884e0b34ab9185da5e54b0df4e9e8e47a1ff1e0d267860d7bc584574b0e024d2",
+    "assets/rtma/s2_raw_s_rma_jrtma_net0.pt": "af2a35dfcdbbdea594162325a171ba08c157d8a1be9e23ada36ba9dac088eea9",
+    "assets/rtma/s1_jrtma_net1.pt": "22763aabfa7a1e0040283b1bfc08b06aa6d7f4b680c7bd5f9771a50243de6594",
+    "assets/rtma/s2_res_rma_jrtma_net1.pt": "9eeed34ed359ca807ba571600ec73ad26388144be208ccda33e5166b977085fe",
+    "assets/rtma/s2_re_sma_jrtma_net1.pt": "a3d38096bd0ded0074d633e77e2b95da63ee8b82a45a1a791e0274034f8f6264",
+    "assets/rtma/s2_cnn_rma_jrtma_net1.pt": "da0cd5e2d4b45b719922d7c1bf263aec198271d01cded6eb69b0e4e195fb1eeb",
+    "assets/rtma/s2_raw_s_rma_jrtma_net1.pt": "ae161b5261b36051ae043c9d992d7f9f1aed5e5f97ecd50467170c871c94a233",
+    "assets/rtma/s1_jrtma_net2.pt": "1579defe3f10f17bdb7eae0bd4448ea51e2869ddbc41b6ba12893e4df8ad7d6c",
+    "assets/rtma/s2_res_rma_jrtma_net2.pt": "df801c3cee0497cc033b56729aa812401015f652adf842302a7581777fa6aca7",
+    "assets/rtma/s2_re_sma_jrtma_net2.pt": "5ffccad6de46c8bb90861d2a86b1649f56605c925ff12698a7dc72f308e75e81",
+    "assets/rtma/s2_cnn_rma_jrtma_net2.pt": "beca2579ecce0136c5176773465e6b85220e54001e34a1d735e0d1a813ec3e44",
+    "assets/rtma/s2_raw_s_rma_jrtma_net2.pt": "0013ac287afd332e297139945b47b4c86ea783f95bdc9c00a5eadc75d6d6c88b"
+  }
+}

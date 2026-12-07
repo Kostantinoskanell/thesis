@@ -1,0 +1,7 @@
+L-RTMA Stage 1 [base=assets/lrtma/t2c_sp_s0.pt, manifold_params=8160, tr_envs=1037, va_envs=115, dev=cuda]
+  ep  1/20 tr_mse=0.06006 val_mse=0.05552 [24.3s]
+  ep  5/20 tr_mse=0.05658 val_mse=0.05468 [112.7s]
+  ep 10/20 tr_mse=0.05628 val_mse=0.05812 [223.2s]
+  ep 15/20 tr_mse=0.05660 val_mse=0.06057 [334.1s]
+  ep 20/20 tr_mse=0.05525 val_mse=0.06173 [443.8s]
+Saved /mnt/c/Users/hapos/Desktop/thesis/assets/lrtma/s1_popsan_tm_s0.pt (best val_mse=0.05468)

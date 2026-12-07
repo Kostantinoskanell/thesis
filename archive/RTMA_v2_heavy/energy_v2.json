@@ -1,0 +1,55 @@
+{
+  "base_snn_v2_nj": 881.0,
+  "manifold_params": 17440,
+  "manifold_active_nj": 35.82,
+  "reaff_frontend_nj": 0.54,
+  "measured_rates": {
+    "res_rma_v2_nom": 0.10401,
+    "res_rma_v2_shift": 0.29204,
+    "wake_ratio": 2.81,
+    "re_sma_v2_nom": 0.07114,
+    "re_sma_v2_shift": 0.07667
+  },
+  "methods": {
+    "ReS-RMA-v2": {
+      "adapter_params": 12576,
+      "plastic_synapses": 0,
+      "adapter_nj_nom": 6.5,
+      "adapter_nj_shift": 9.54,
+      "total_overhead_shift_nj": 45.36,
+      "pct_of_snn_v2": 5.15,
+      "extra_bram36": 7,
+      "extra_dsp48": 6,
+      "online_weight_writes_per_dec": 0,
+      "cnn_adapter_ratio": 13.0
+    },
+    "Re-SMA-v2": {
+      "adapter_params": 4128,
+      "plastic_synapses": 704,
+      "adapter_nj_nom": 13.28,
+      "adapter_nj_shift": 13.28,
+      "total_overhead_shift_nj": 49.1,
+      "pct_of_snn_v2": 5.57,
+      "extra_bram36": 7,
+      "extra_dsp48": 12,
+      "online_weight_writes_per_dec": 704
+    },
+    "CNN-RMA": {
+      "adapter_params": 14432,
+      "plastic_synapses": 0,
+      "adapter_nj_nom": 124.52,
+      "adapter_nj_shift": 124.52,
+      "total_overhead_shift_nj": 160.34,
+      "pct_of_snn_v2": 18.2,
+      "extra_bram36": 9,
+      "extra_dsp48": 16,
+      "online_weight_writes_per_dec": 0
+    },
+    "F2_eprop_reference": {
+      "plastic_synapses": 55808,
+      "extra_bram36": 33,
+      "extra_dsp48": 94,
+      "online_weight_writes_per_dec": 55808
+    }
+  }
+}

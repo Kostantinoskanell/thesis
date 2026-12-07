@@ -1,0 +1,44 @@
+{
+  "Frozen": {
+    "kind": "frozen"
+  },
+  "D34-Integral": {
+    "kind": "d34_integral"
+  },
+  "Oracle-TM": {
+    "kind": "oracle",
+    "stage1": "assets/rtma/s1_jrtma_net{net}.pt"
+  },
+  "ReS-RMA": {
+    "kind": "res_rma",
+    "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+    "adapter": "assets/rtma/s2_res_rma_jrtma_net{net}.pt"
+  },
+  "Re-SMA": {
+    "kind": "re_sma",
+    "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+    "adapter": "assets/rtma/s2_re_sma_jrtma_net{net}.pt"
+  },
+  "CNN-RMA": {
+    "kind": "cnn_rma",
+    "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+    "adapter": "assets/rtma/s2_cnn_rma_jrtma_net{net}.pt"
+  },
+  "Raw-S-RMA": {
+    "kind": "raw_s_rma",
+    "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+    "adapter": "assets/rtma/s2_raw_s_rma_jrtma_net{net}.pt"
+  },
+  "ReS-RMA-Shuf": {
+    "kind": "res_rma",
+    "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+    "adapter": "assets/rtma/s2_res_rma_jrtma_net{net}.pt",
+    "shuffle_reaff": true
+  },
+  "Re-SMA-Shuf": {
+    "kind": "re_sma",
+    "stage1": "assets/rtma/s1_jrtma_net{net}.pt",
+    "adapter": "assets/rtma/s2_re_sma_jrtma_net{net}.pt",
+    "shuffle_reaff": true
+  }
+}

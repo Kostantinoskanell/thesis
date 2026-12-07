@@ -1,0 +1,34 @@
+Stage 2 v2 [res_rma_v2, net=1, H=96, params=12587] tr=990 va=110 dev=cuda
+ep  1/40 loss=0.2741 z_mse=0.0069 nom_e=0.117 r2={'steer': 0.733, 'lat': -0.0598, 'yaw': 0.474} spk=0.1163/0.1952 [20.3s]
+ep 10/40 loss=0.1684 z_mse=0.0040 nom_e=0.076 r2={'steer': 0.8055, 'lat': 0.2677, 'yaw': 0.5808} spk=0.1145/0.2867 [175.6s]
+ep 20/40 loss=0.1487 z_mse=0.0035 nom_e=0.071 r2={'steer': 0.8497, 'lat': 0.3565, 'yaw': 0.6465} spk=0.1101/0.2954 [338.9s]
+ep 30/40 loss=0.1365 z_mse=0.0028 nom_e=0.066 r2={'steer': 0.8826, 'lat': 0.4926, 'yaw': 0.6657} spk=0.102/0.2998 [507.5s]
+ep 40/40 loss=0.1365 z_mse=0.0026 nom_e=0.072 r2={'steer': 0.8841, 'lat': 0.5301, 'yaw': 0.6787} spk=0.1026/0.3041 [673.1s]
+  INT8 offline parity: r2={'steer': 0.8829, 'lat': 0.5215, 'yaw': 0.6589} z_mse=0.00259 nom_e=0.0659 learned_beta_e=[0.718999981880188, 0.921999990940094, 0.8899999856948853]
+{
+  "out": "/mnt/c/Users/hapos/Desktop/thesis/assets/rtma/s2_res_rma_v2_net1.pt",
+  "best_val": {
+    "z_mse": 0.00255,
+    "nom_z_rms": 0.0122,
+    "nom_e_rms": 0.0717,
+    "r2": {
+      "steer": 0.8841,
+      "lat": 0.5301,
+      "yaw": 0.6787
+    },
+    "spk_nom": 0.1026,
+    "spk_sh": 0.3041
+  },
+  "best_val_int8": {
+    "z_mse": 0.00259,
+    "nom_z_rms": 0.0096,
+    "nom_e_rms": 0.0659,
+    "r2": {
+      "steer": 0.8829,
+      "lat": 0.5215,
+      "yaw": 0.6589
+    },
+    "spk_nom": 0.1007,
+    "spk_sh": 0.3031
+  }
+}

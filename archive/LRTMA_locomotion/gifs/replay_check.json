@@ -1,0 +1,524 @@
+{
+  "total_gifs": 6,
+  "panels_matched": 30,
+  "panels_total": 30,
+  "all_match": true,
+  "gifs": [
+    {
+      "name": "gif_01_weak_RL06_lb_primary",
+      "cond": "weak_RL_0.6",
+      "wseed": 0,
+      "cmd_tag": "yawL0.8",
+      "ep_seed": 71001,
+      "size_kb": 338.5,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 267,
+            "xy_err": 0.2777
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "267",
+            "xy_err": "0.2777"
+          }
+        },
+        "L-RSTDP": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 354,
+            "xy_err": 0.2347
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "354",
+            "xy_err": "0.2347"
+          }
+        },
+        "L-Re-SMA": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.1208
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.1208"
+          }
+        },
+        "L-ReS-RMA": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.1408
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.1408"
+          }
+        },
+        "L-Oracle-TM": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.1224
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.1224"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_02_weak_FR05_resma",
+      "cond": "weak_FR_0.5",
+      "wseed": 0,
+      "cmd_tag": "fwd0.6",
+      "ep_seed": 71000,
+      "size_kb": 368.2,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 833,
+            "xy_err": 0.5392
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "833",
+            "xy_err": "0.5392"
+          }
+        },
+        "L-RSTDP": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 78,
+            "xy_err": 9.99
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "78",
+            "xy_err": "9.99"
+          }
+        },
+        "L-Re-SMA": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.1847
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.1847"
+          }
+        },
+        "L-ReS-RMA": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.1808
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.1808"
+          }
+        },
+        "L-Oracle-TM": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.2117
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.2117"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_03_ood_dual_FL_RL",
+      "cond": "weak_FL_RL_0.6",
+      "wseed": 0,
+      "cmd_tag": "arc0.6",
+      "ep_seed": 71000,
+      "size_kb": 332.9,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 192,
+            "xy_err": 0.4645
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "192",
+            "xy_err": "0.4645"
+          }
+        },
+        "L-RSTDP": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 792,
+            "xy_err": 0.3747
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "792",
+            "xy_err": "0.3747"
+          }
+        },
+        "L-ReS-RMA-Shuf": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 418,
+            "xy_err": 0.4081
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "418",
+            "xy_err": "0.4081"
+          }
+        },
+        "L-ReS-RMA": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.2981
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.2981"
+          }
+        },
+        "L-Oracle-TM": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.1997
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.1997"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_04_mid_stride_injury",
+      "cond": "mid_stride_injury",
+      "wseed": 0,
+      "cmd_tag": "yawL0.8",
+      "ep_seed": 71001,
+      "size_kb": 314.0,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 448,
+            "xy_err": 0.1716
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "448",
+            "xy_err": "0.1716"
+          }
+        },
+        "L-RSTDP": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 343,
+            "xy_err": 0.1912
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "343",
+            "xy_err": "0.1912"
+          }
+        },
+        "L-Re-SMA": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 370,
+            "xy_err": 0.1547
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "370",
+            "xy_err": "0.1547"
+          }
+        },
+        "L-ReS-RMA": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.1228
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.1228"
+          }
+        },
+        "L-Oracle-TM": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.1299
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.1299"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_05_ice015_and_int8",
+      "cond": "ice_0.15",
+      "wseed": 0,
+      "cmd_tag": "fwd0.3",
+      "ep_seed": 71000,
+      "size_kb": 323.0,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 426,
+            "xy_err": 0.2836
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "426",
+            "xy_err": "0.2836"
+          }
+        },
+        "L-RSTDP": {
+          "match": true,
+          "replay": {
+            "fell": 1,
+            "task_fail": 1,
+            "steps": 249,
+            "xy_err": 0.5004
+          },
+          "csv": {
+            "fell": "1",
+            "task_fail": "1",
+            "steps": "249",
+            "xy_err": "0.5004"
+          }
+        },
+        "L-ReS-RMA": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.2984
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.2984"
+          }
+        },
+        "L-ReS-RMA-INT8": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.3019
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.3019"
+          }
+        },
+        "L-Oracle-TM": {
+          "match": true,
+          "replay": {
+            "fell": 0,
+            "task_fail": 0,
+            "steps": 1000,
+            "xy_err": 0.3215
+          },
+          "csv": {
+            "fell": "0",
+            "task_fail": "0",
+            "steps": "1000",
+            "xy_err": "0.3215"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_06_fullstack_actuator_asym",
+      "cond": "nav_actuator_asym",
+      "net": 0,
+      "seed": 72000,
+      "ep": 2,
+      "size_kb": 120.6,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 1,
+            "steps": 131
+          },
+          "csv": {
+            "reached": "0",
+            "fell": "1",
+            "steps": "131"
+          }
+        },
+        "L-RSTDP": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 1,
+            "steps": 414
+          },
+          "csv": {
+            "reached": "0",
+            "fell": "1",
+            "steps": "414"
+          }
+        },
+        "L-Re-SMA": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 1,
+            "steps": 108
+          },
+          "csv": {
+            "reached": "0",
+            "fell": "1",
+            "steps": "108"
+          }
+        },
+        "L-ReS-RMA": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 1162
+          },
+          "csv": {
+            "reached": "1",
+            "fell": "0",
+            "steps": "1162"
+          }
+        },
+        "L-ReS-RMA-INT8": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 989
+          },
+          "csv": {
+            "reached": "1",
+            "fell": "0",
+            "steps": "989"
+          }
+        }
+      }
+    }
+  ]
+}

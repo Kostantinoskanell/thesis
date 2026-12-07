@@ -1,0 +1,54 @@
+{
+  "base_snn_v2_nj": 881.0,
+  "manifold_mode": "film",
+  "manifold_params": 16416,
+  "manifold_active_nj": 32.82,
+  "reaff_frontend_nj": 0.51,
+  "methods": {
+    "ReS-RMA": {
+      "adapter_params": 6336,
+      "plastic_synapses": 0,
+      "adapter_nj_nom": 3.05,
+      "adapter_nj_shift": 3.21,
+      "total_overhead_shift_nj": 36.04,
+      "pct_of_snn_v2": 4.09,
+      "extra_bram36": 6,
+      "extra_dsp48": 6,
+      "online_weight_writes_per_dec": 0
+    },
+    "Re-SMA": {
+      "adapter_params": 3096,
+      "plastic_synapses": 512,
+      "adapter_nj_nom": 9.88,
+      "adapter_nj_shift": 9.88,
+      "total_overhead_shift_nj": 42.7,
+      "pct_of_snn_v2": 4.85,
+      "extra_bram36": 7,
+      "extra_dsp48": 10,
+      "online_weight_writes_per_dec": 512
+    },
+    "CNN-RMA": {
+      "adapter_params": 14432,
+      "plastic_synapses": 0,
+      "adapter_nj_nom": 124.5,
+      "adapter_nj_shift": 124.5,
+      "total_overhead_shift_nj": 157.32,
+      "pct_of_snn_v2": 17.86,
+      "extra_bram36": 9,
+      "extra_dsp48": 16,
+      "online_weight_writes_per_dec": 0
+    },
+    "F2_eprop_reference": {
+      "plastic_synapses": 55808,
+      "extra_bram36": 33,
+      "extra_dsp48": 94,
+      "online_weight_writes_per_dec": 55808
+    }
+  },
+  "measured_adapter_rates": {
+    "ReS-RMA_nom": 0.0242,
+    "ReS-RMA_shift": 0.0515,
+    "Re-SMA_nom": 0.0295,
+    "Re-SMA_shift": 0.0323
+  }
+}

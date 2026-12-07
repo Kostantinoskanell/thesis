@@ -1,0 +1,840 @@
+{
+  "total_gifs": 8,
+  "panels_matched": 40,
+  "panels_total": 40,
+  "all_match": true,
+  "gifs": [
+    {
+      "name": "gif_01_lidar_yaw_45_ood",
+      "cond": "lidar_yaw_45",
+      "net": 0,
+      "seed": 63000,
+      "ep": 2,
+      "arms": [
+        "Frozen",
+        "D34-Integral",
+        "ReS-RMA-v2",
+        "CNN-RMA",
+        "Oracle-TM"
+      ],
+      "focus_arm": "ReS-RMA-v2",
+      "size_kb": 227.8,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "static",
+            "fell": 0,
+            "steps": 315
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "static",
+            "fell": "0",
+            "steps": "315"
+          }
+        },
+        "D34-Integral": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "static",
+            "fell": 0,
+            "steps": 292
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "static",
+            "fell": "0",
+            "steps": "292"
+          }
+        },
+        "ReS-RMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 332
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "332"
+          }
+        },
+        "CNN-RMA": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 347
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "347"
+          }
+        },
+        "Oracle-TM": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 305
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "305"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_02_steer_pos_race",
+      "cond": "steer_pos",
+      "net": 0,
+      "seed": 63000,
+      "ep": 0,
+      "arms": [
+        "Frozen",
+        "D34-Integral",
+        "Re-SMA-v2",
+        "ReS-RMA-v2",
+        "Oracle-TM"
+      ],
+      "focus_arm": "ReS-RMA-v2",
+      "size_kb": 222.8,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "dynamic",
+            "fell": 0,
+            "steps": 220
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "dynamic",
+            "fell": "0",
+            "steps": "220"
+          }
+        },
+        "D34-Integral": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 460
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "460"
+          }
+        },
+        "Re-SMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 446
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "446"
+          }
+        },
+        "ReS-RMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 489
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "489"
+          }
+        },
+        "Oracle-TM": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 447
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "447"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_03_steer_neg_resma_fixed",
+      "cond": "steer_neg",
+      "net": 0,
+      "seed": 63000,
+      "ep": 2,
+      "arms": [
+        "Frozen",
+        "D34-Integral",
+        "Re-SMA-v2",
+        "ReS-RMA-v2",
+        "Oracle-TM"
+      ],
+      "focus_arm": "Re-SMA-v2",
+      "size_kb": 222.7,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "dynamic",
+            "fell": 0,
+            "steps": 790
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "dynamic",
+            "fell": "0",
+            "steps": "790"
+          }
+        },
+        "D34-Integral": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "dynamic",
+            "fell": 0,
+            "steps": 816
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "dynamic",
+            "fell": "0",
+            "steps": "816"
+          }
+        },
+        "Re-SMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 522
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "522"
+          }
+        },
+        "ReS-RMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 532
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "532"
+          }
+        },
+        "Oracle-TM": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 541
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "541"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_04_triple_shift_chaos",
+      "cond": "triple_shift",
+      "net": 0,
+      "seed": 63002,
+      "ep": 1,
+      "arms": [
+        "Frozen",
+        "D34-Integral",
+        "ReS-RMA-v2-Shuf",
+        "ReS-RMA-v2",
+        "Oracle-TM"
+      ],
+      "focus_arm": "ReS-RMA-v2",
+      "size_kb": 243.2,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "dynamic",
+            "fell": 0,
+            "steps": 552
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "dynamic",
+            "fell": "0",
+            "steps": "552"
+          }
+        },
+        "D34-Integral": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "dynamic",
+            "fell": 0,
+            "steps": 366
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "dynamic",
+            "fell": "0",
+            "steps": "366"
+          }
+        },
+        "ReS-RMA-v2-Shuf": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "dynamic",
+            "fell": 0,
+            "steps": 428
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "dynamic",
+            "fell": "0",
+            "steps": "428"
+          }
+        },
+        "ReS-RMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 490
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "490"
+          }
+        },
+        "Oracle-TM": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 585
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "585"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_05_steer_flip_live",
+      "cond": "steer_flip",
+      "net": 0,
+      "seed": 63003,
+      "ep": 2,
+      "arms": [
+        "Frozen",
+        "D34-Integral",
+        "Re-SMA-v2",
+        "ReS-RMA-v2",
+        "Oracle-TM"
+      ],
+      "focus_arm": "ReS-RMA-v2",
+      "size_kb": 207.1,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "dynamic",
+            "fell": 0,
+            "steps": 796
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "dynamic",
+            "fell": "0",
+            "steps": "796"
+          }
+        },
+        "D34-Integral": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "dynamic",
+            "fell": 0,
+            "steps": 931
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "dynamic",
+            "fell": "0",
+            "steps": "931"
+          }
+        },
+        "Re-SMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 498
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "498"
+          }
+        },
+        "ReS-RMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 525
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "525"
+          }
+        },
+        "Oracle-TM": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 498
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "498"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_06_yaw_flip_live",
+      "cond": "yaw_flip",
+      "net": 0,
+      "seed": 63002,
+      "ep": 3,
+      "arms": [
+        "Frozen",
+        "D34-Integral",
+        "ReS-RMA-v2-Shuf",
+        "ReS-RMA-v2",
+        "Oracle-TM"
+      ],
+      "focus_arm": "ReS-RMA-v2",
+      "size_kb": 231.5,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "static",
+            "fell": 0,
+            "steps": 313
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "static",
+            "fell": "0",
+            "steps": "313"
+          }
+        },
+        "D34-Integral": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "static",
+            "fell": 0,
+            "steps": 446
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "static",
+            "fell": "0",
+            "steps": "446"
+          }
+        },
+        "ReS-RMA-v2-Shuf": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "dynamic",
+            "fell": 0,
+            "steps": 358
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "dynamic",
+            "fell": "0",
+            "steps": "358"
+          }
+        },
+        "ReS-RMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 712
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "712"
+          }
+        },
+        "Oracle-TM": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 354
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "354"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_07_onset_offset_onset",
+      "cond": "onset_offset_onset",
+      "net": 2,
+      "seed": 63015,
+      "ep": 1,
+      "arms": [
+        "Frozen",
+        "D34-Integral",
+        "ReS-RMA-v2-Shuf",
+        "ReS-RMA-v2",
+        "Oracle-TM"
+      ],
+      "focus_arm": "ReS-RMA-v2",
+      "size_kb": 233.5,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 898
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "898"
+          }
+        },
+        "D34-Integral": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 589
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "589"
+          }
+        },
+        "ReS-RMA-v2-Shuf": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "static",
+            "fell": 0,
+            "steps": 284
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "static",
+            "fell": "0",
+            "steps": "284"
+          }
+        },
+        "ReS-RMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 842
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "842"
+          }
+        },
+        "Oracle-TM": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "static",
+            "fell": 0,
+            "steps": 257
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "static",
+            "fell": "0",
+            "steps": "257"
+          }
+        }
+      }
+    },
+    {
+      "name": "gif_08_int8_fpga_parity",
+      "cond": "compound_sb_yaw",
+      "net": 0,
+      "seed": 63002,
+      "ep": 0,
+      "arms": [
+        "Frozen",
+        "D34-Integral",
+        "ReS-RMA-v2",
+        "ReS-RMA-v2-INT8",
+        "Oracle-TM"
+      ],
+      "focus_arm": "ReS-RMA-v2-INT8",
+      "size_kb": 222.5,
+      "all_match": true,
+      "panels": {
+        "Frozen": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "static",
+            "fell": 0,
+            "steps": 249
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "static",
+            "fell": "0",
+            "steps": "249"
+          }
+        },
+        "D34-Integral": {
+          "match": true,
+          "replay": {
+            "reached": 0,
+            "collision": 1,
+            "collision_kind": "dynamic",
+            "fell": 0,
+            "steps": 282
+          },
+          "csv": {
+            "reached": "0",
+            "collision": "1",
+            "collision_kind": "dynamic",
+            "fell": "0",
+            "steps": "282"
+          }
+        },
+        "ReS-RMA-v2": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 418
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "418"
+          }
+        },
+        "ReS-RMA-v2-INT8": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 419
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "419"
+          }
+        },
+        "Oracle-TM": {
+          "match": true,
+          "replay": {
+            "reached": 1,
+            "collision": 0,
+            "collision_kind": "",
+            "fell": 0,
+            "steps": 335
+          },
+          "csv": {
+            "reached": "1",
+            "collision": "0",
+            "collision_kind": "",
+            "fell": "0",
+            "steps": "335"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+=== Phase 1: Training 3x ReS-RMA v2 (H=96 dual-bank bipolar ALIF) in parallel ===
+=== Phase 1 DONE ===
+--- ReS-RMA v2 net=0 ---
+    "z_mse": 0.00345,
+    "nom_z_rms": 0.0124,
+    "nom_e_rms": 0.0728,
+    "r2": {
+      "steer": 0.8887,
+      "lat": 0.4585,
+      "yaw": 0.6773
+    },
+    "spk_nom": 0.0894,
+    "spk_sh": 0.3053
+  }
+}
+--- ReS-RMA v2 net=1 ---
+    "z_mse": 0.00259,
+    "nom_z_rms": 0.0096,
+    "nom_e_rms": 0.0659,
+    "r2": {
+      "steer": 0.8829,
+      "lat": 0.5215,
+      "yaw": 0.6589
+    },
+    "spk_nom": 0.1007,
+    "spk_sh": 0.3031
+  }
+}
+--- ReS-RMA v2 net=2 ---
+    "z_mse": 0.00333,
+    "nom_z_rms": 0.0142,
+    "nom_e_rms": 0.0707,
+    "r2": {
+      "steer": 0.8783,
+      "lat": 0.5569,
+      "yaw": 0.6698
+    },
+    "spk_nom": 0.1014,
+    "spk_sh": 0.3116
+  }
+}
+=== Phase 2: Training 3x Re-SMA v2 (H=64 decoupled 704-synapse 3-factor SMA) in parallel ===
+=== Phase 2 DONE ===
+--- Re-SMA v2 net=0 ---
+    "nom_z_rms": 0.0158,
+    "nom_e_rms": 0.0748,
+    "r2": {
+      "steer": 0.8063,
+      "lat": 0.422,
+      "yaw": 0.5491
+    },
+    "spk_nom": 0.0653,
+    "spk_sh": 0.0721
+  },
+  "best_val_int8": null
+}
+--- Re-SMA v2 net=1 ---
+    "nom_z_rms": 0.0133,
+    "nom_e_rms": 0.0736,
+    "r2": {
+      "steer": 0.7982,
+      "lat": 0.3883,
+      "yaw": 0.5508
+    },
+    "spk_nom": 0.0726,
+    "spk_sh": 0.0808
+  },
+  "best_val_int8": null
+}
+--- Re-SMA v2 net=2 ---
+    "nom_z_rms": 0.0165,
+    "nom_e_rms": 0.0763,
+    "r2": {
+      "steer": 0.802,
+      "lat": 0.4189,
+      "yaw": 0.5369
+    },
+    "spk_nom": 0.0762,
+    "spk_sh": 0.0846
+  },
+  "best_val_int8": null
+}
+ALL 6 V2 MODELS TRAINED SUCCESSFULLY.

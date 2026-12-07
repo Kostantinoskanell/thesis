@@ -1,0 +1,63 @@
+{
+  "script_sha256": "4436905742922ad2c700a403de18dc5bbbcbaad352e9801da8d73b87ed61c706",
+  "arms": [
+    "MLP-Teacher",
+    "Frozen",
+    "L-RSTDP",
+    "L-Re-SMA",
+    "L-CNN-RMA",
+    "L-ReS-RMA",
+    "L-ReS-RMA-INT8"
+  ],
+  "conditions": [
+    "stand_healthy_dv0.5",
+    "stand_healthy_dv1.0",
+    "stand_healthy_dv1.5",
+    "stand_healthy_dv2.0",
+    "stand_healthy_dv2.5",
+    "walk_healthy_dv0.5",
+    "walk_healthy_dv1.0",
+    "walk_healthy_dv1.5",
+    "walk_healthy_dv2.0",
+    "walk_healthy_dv2.5",
+    "walk_weak_RL06_dv0.5",
+    "walk_weak_RL06_dv1.0",
+    "walk_weak_RL06_dv1.5",
+    "walk_weak_RL06_dv2.0",
+    "walk_weak_RL06_dv2.5",
+    "walk_weak_FR05_dv0.5",
+    "walk_weak_FR05_dv1.0",
+    "walk_weak_FR05_dv1.5",
+    "walk_weak_FR05_dv2.0",
+    "walk_weak_FR05_dv2.5",
+    "stand_4kick_dv1.2",
+    "walk_4kick_dv1.2"
+  ],
+  "dvs_mps": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5
+  ],
+  "angles_deg": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "push_dur_s": 0.1,
+  "seed_start": 73000,
+  "n_seeds": 3,
+  "walker_seeds": [
+    0,
+    1,
+    2
+  ],
+  "episodes_per_cell": 72,
+  "total_episodes": 11088
+}
