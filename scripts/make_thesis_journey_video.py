@@ -3,6 +3,8 @@
 Output: docs/meeting_hatzilygeroudis/thesis_full_journey.mp4 (~3 min 35 s, 20 fps, H.264)
 Tone: Clear, professional, accessible academic narration — no hype phrases, no exclamation marks,
 concrete bottom explanations under every archival video clip and quantitative figure.
+Text corrected 2026-12-08 after the Track 3 audit (D41-D43 amendments in docs/references/sota_decisions.md);
+the .mp4 must be re-rendered to pick up the corrections.
 """
 from __future__ import annotations
 
@@ -185,7 +187,7 @@ def slide_cover() -> np.ndarray:
         ("Stage 1: Platform & SNNs", "Unitree Go2 in MuJoCo.\n25 Hz SNN navigator and\n50 Hz spiking walker.", ACCENT),
         ("Stage 2: Plasticity Audit", "Tested R-STDP, e-prop,\nand meta-learned rules\nunder sensor & leg faults.", ACCENT_RED),
         ("Stage 3: Reafferent SNNs", "Frozen main weights plus\nsmall spiking helpers for\nsensors, legs, and kicks.", ACCENT_TEAL),
-        ("Stage 4: FPGA Hardware", "Closed-loop INT8 verified.\nNext: Vitis HLS synthesis,\nHIL, and power tests.", ACCENT_AMBER),
+        ("Stage 4: FPGA Hardware", "INT8 adapters simulated.\nNext: Vitis HLS synthesis,\nHIL, and power tests.", ACCENT_AMBER),
     ]
     cw = 408
     gap = 28
@@ -200,8 +202,9 @@ def slide_cover() -> np.ndarray:
     dr.rounded_rectangle([100, 845, W - 100, 965], radius=12, fill=(20, 26, 36), outline=BORDER, width=1)
     draw_wrapped(
         dr,
-        "All results shown in this video come directly from pre-registered MuJoCo evaluations "
-        "and logged simulation runs across the thesis archive (more than 400,000 total episodes).",
+        "All results shown in this video come from logged MuJoCo evaluations in the thesis archive "
+        "(more than 400,000 total episodes); most were pre-registered, the push reflex was added post hoc. "
+        "Clips are selected examples.",
         132, 876, F_BODY, TEXT_SUB, W - 264, line_gap=8,
     )
     return np.asarray(im, dtype=np.uint8)
@@ -213,7 +216,7 @@ def slide_reafference_method() -> np.ndarray:
     draw_chapter_bar(dr, 4)
 
     dr.text((80, 82), "The Turning Point: Freezing Main Weights and Adding Reafferent Helpers", font=F_TITLE, fill=TEXT_MAIN)
-    dr.text((80, 128), "How our new architecture solves both the credit-assignment limit and the FPGA hardware limit",
+    dr.text((80, 128), "Adapting without online weight updates: avoiding the credit-assignment and FPGA write-cost problems",
             font=F_SUB, fill=TEXT_SUB)
 
     # Top flow diagram: 3 connected boxes
@@ -227,12 +230,12 @@ def slide_reafference_method() -> np.ndarray:
          "96 bipolar spiking neurons emitting values in {-1, 0, +1}.\n\n"
          "32 fast neurons track sudden changes (0.04 to 0.25 s).\n"
          "64 slow neurons integrate persistent faults (0.3 to 4.0 s).\n"
-         "Quiet during normal operation; wakes up only when a fault occurs.",
+         "Less active at nominal (about 10% firing); 2.3 to 2.8 times more active under a fault.",
          ACCENT_TEAL),
         ("3. Safe Modulation on Frozen Brains",
          "All 535,296 weights in the navigator and walker stay completely frozen.\n\n"
-         "Navigation: realigns rotated LiDAR and trims firing thresholds.\n"
-         "Locomotion: restores torque on the weak leg and damps slip on ice.\n"
+         "Navigation: hand-designed pathways realign rotated LiDAR and trim firing thresholds.\n"
+         "Locomotion: a hand-designed compensation restores torque on the weak leg and damps slip on ice.\n"
          "Zero online weight writes needed in hardware.",
          ACCENT_AMBER),
     ]
@@ -269,23 +272,23 @@ def slide_fpga_roadmap() -> np.ndarray:
     draw_chapter_bar(dr, 6)
 
     dr.text((80, 82), "Hardware Readiness and Final Phase: Physical FPGA Implementation", font=F_TITLE, fill=TEXT_MAIN)
-    dr.text((80, 128), "Closed-loop 8-bit integer verification is complete; next is real silicon synthesis, HIL testing, and power measurement",
+    dr.text((80, 128), "8-bit adapter quantisation is simulated in closed loop; next is synthesis, HIL testing, and power measurement",
             font=F_SUB, fill=TEXT_SUB)
 
     # Left card: What is already verified
     dr.rounded_rectangle([80, 186, 930, 845], radius=14, fill=PANEL, outline=ACCENT_TEAL, width=2)
     dr.text((110, 214), "Completed Hardware Preparation (Simulation)", font=F_CARD_H, fill=ACCENT_TEAL)
     left_txt = (
-        "1. Closed-Loop Fixed-Point Parity (INT8 weights, Q8.16 states):\n"
-        "   - Navigation: INT8 matches float within 0.77 pts across 840 paired runs (TOST +-2 pts pass).\n"
-        "   - Locomotion: INT8 reduces mean task failure by 20.3 pts (matching or exceeding float).\n"
-        "   - Push Recovery: INT8 matches the MLP teacher on broken-leg kicks (54.2%) and 4-kick standing (52.8%).\n\n"
-        "2. Compact On-Chip Resource Footprint:\n"
-        "   - Navigation stack (SNN v2 + ReS-RMA-v2): 91 BRAM36 and 38 DSP48.\n"
-        "   - Locomotion adapters (L-ReS-RMA + VSR): only 5 extra BRAM36 and 10 DSP48.\n"
+        "1. Simulated Fixed-Point Adapters (PyTorch fake-quant INT8 weights, Q8.16 states; SNN stays float):\n"
+        "   - Navigation: INT8 minus float -0.77 pts, 90% CI [-2.22, +0.67] over 60 units: within +-5, not +-2.\n"
+        "   - Locomotion: INT8 -20.3 vs float -19.3 pts task failure; 90% CI [-3.02, +0.83]: within +-5, not +-2.\n"
+        "   - Push recovery (exploratory): no INT8-vs-float test; single cells differ by 8 to 12 pts.\n\n"
+        "2. Estimated On-Chip Footprint (analytic, no synthesis yet):\n"
+        "   - Navigation stack (SNN v2 + ReS-RMA-v2): about 88 to 91 BRAM36.\n"
+        "   - Locomotion adapter about +3 BRAM36; VSR about 6 BRAM36 by the same rule.\n"
         "   - Zero online weight-write memory traffic; bipolar {-1, 0, +1} spikes avoid hardware multipliers.\n\n"
         "3. Existing HLS C++ Forward Core:\n"
-        "   - Bit-exact C-simulation already passes in fpga/hls/, ready to add the compact adapter modules."
+        "   - Bit-exact C-simulation passes in fpga/hls/; HLS for the Track 3 adapters is not written yet."
     )
     draw_wrapped(dr, left_txt, 110, 268, F_SMALL, TEXT_MAIN, 790, line_gap=8)
 
@@ -294,17 +297,18 @@ def slide_fpga_roadmap() -> np.ndarray:
     dr.text((1000, 214), "Remaining Hardware Phase (Milestones M7' and M8)", font=F_CARD_H, fill=ACCENT_AMBER)
     right_txt = (
         "Why a Physical Board Is Needed Now:\n"
-        "Current energy and latency figures are analytical 45 nm estimates. "
-        "Closing Hypothesis H3 requires real Vivado synthesis reports, live Ethernet "
-        "Hardware-in-the-Loop (HIL) runs with MuJoCo, and measured board power vs. CPU and GPU.\n\n"
+        "Current energy, latency and resource figures are analytic estimates. Synthesis and "
+        "place-and-route need no board (free licence). The board is needed for Ethernet "
+        "Hardware-in-the-Loop (HIL) with MuJoCo and for power: PL vs the same network as "
+        "event-driven code on the board's ARM (H3a), and the static-power share (H3e).\n\n"
         "Target FPGA Board Options:\n"
         "  Option A (Check Lab First — Zynq-7020): PYNQ-Z2, Arty Z7-20, or ZedBoard "
-        "(140 BRAM36, 220 DSP48). Fits the full navigation stack at 65% BRAM; pair with an external "
+        "(140 BRAM36, 220 DSP48). Fits the navigation stack or the locomotion stack, not both; pair with an external "
         "INA260/INA228 I2C current sensor (~18 EUR) for real power logging.\n\n"
         "  Option B (Best Value New Order — Zynq UltraScale+): AMD Kria KV260 Starter Kit (~260 EUR). "
-        "Provides 144 BRAM36 + 64 UltraRAM and 1,248 DSPs, fitting both navigation and locomotion "
-        "on one chip with Ubuntu, Gigabit Ethernet, and onboard power monitoring.\n\n"
-        "  Note: Boards with 50-60 BRAM (Basys 3, Zybo Z7-10, PYNQ-Z1) are too small for on-chip weights."
+        "Provides 144 BRAM36 + 64 UltraRAM and 1,248 DSPs; both layers (about 148 BRAM36 estimated) fit "
+        "only with locomotion weights in UltraRAM. An Ultra96-V2 (ZU3EG, 216 BRAM36) also fits both.\n\n"
+        "  Note: Boards with 50-60 BRAM (Basys 3, Arty A7-35T, Zybo Z7-10) are too small for on-chip weights."
     )
     draw_wrapped(dr, right_txt, 1000, 268, F_SMALL, TEXT_MAIN, 820, line_gap=8)
 
@@ -312,9 +316,9 @@ def slide_fpga_roadmap() -> np.ndarray:
     dr.rounded_rectangle([80, 882, W - 80, 1032], radius=12, fill=(20, 27, 38), outline=BORDER, width=1)
     draw_wrapped(
         dr,
-        "Summary: By separating frozen spiking motor/navigation policies from lightweight reafferent spiking adapters and a "
-        "wake-on-impact balance reflex, the robot recovers online from sensor twists, steering bias, leg weakness, ice, and "
-        "external pushes — within an integer hardware budget small enough for a single entry-level FPGA.",
+        "Summary: frozen spiking policies plus small reafferent spiking adapters and hand-designed correction pathways "
+        "reduce failures under LiDAR rotation, steering bias and leg weakness in simulation; push recovery is exploratory. "
+        "Estimated hardware: one layer per Zynq-7020, both layers on a Zynq UltraScale+ board. Controls X1/X2 and synthesis are next.",
         112, 910, F_CAP, TEXT_MAIN, W - 224, line_gap=8,
     )
     return np.asarray(im, dtype=np.uint8)
@@ -469,7 +473,8 @@ def main():
             "What this graph explains",
             "Using sigma-delta LiDAR events and on-policy DAgger distillation, SNN v2 reaches 80.9% goal-reaching "
             "success, matching the 81.3% MLP baseline. When both arithmetic and SRAM memory reads are counted in "
-            "8-bit integer hardware, the SNN uses 1.53 to 1.84 times less energy per decision than the equivalent MLP.",
+            "8-bit integer hardware, SNN v2 uses 881 nJ per decision: 2.70 times less than a dense MLP and 1.37 times less "
+            "than a sparse MLP, but about 17% more than its own equally sparse 3-bit quantised twin.",
             light_stage=True,
         ),
         seconds=12.0, save_preview=PREV_DIR / "05_energy_v2.png",
@@ -484,9 +489,10 @@ def main():
             "Where Classical Online Plasticity Hit a Wall",
             "Milestones M5, P3, E7, and E2b: Testing R-STDP, e-prop, and meta-learned weight updates under faults",
             "What this forest plot shows",
-            "Across six sensor shifts, four body shifts (shown here, 0 gains out of 28 comparisons), and moving-world "
-            "shifts, local weight-update rules did not recover performance above the frozen network. A single scalar "
-            "reward cannot tell 55,808 navigation synapses which specific sensor or joint experienced a fault.",
+            "Across sensor, body (shown here, 0 gains out of 28 comparisons) and moving-world shifts, local weight-update "
+            "rules were at best protective on the strong SNN v2 navigator. Exceptions: e-prop's dropout gain on older, weaker "
+            "nets survived controls, and a threshold integral (D34) helped steering bias without changing weights. A single "
+            "scalar reward cannot tell 55,808 synapses which sensor or joint experienced a fault.",
             light_stage=True,
         ),
         seconds=12.5, save_preview=PREV_DIR / "06_e2b_plasticity_wall.png",
@@ -501,8 +507,9 @@ def main():
             "The Hardware Bottleneck of Online Synaptic Weight Updates",
             "Milestone F2: Bit-exact HLS C++ datapath for rank-1 e-prop with stochastic rounding on Zynq-7020",
             "What this architecture diagram shows",
-            "Implementing online weight updates for the full SNN in HLS C++ proved bit-exact in simulation, but "
-            "required 117 BRAM36 blocks (84% of a Zynq-7020), 126 DSP slices, and per-lane random rounding hardware. "
+            "Implementing online weight updates for the full SNN in HLS C++ is bit-exact in C-simulation, but the whole "
+            "engine including the forward core is estimated (analytically) at 117 BRAM36 blocks (84% of a Zynq-7020), "
+            "126 DSP slices, and per-lane random rounding hardware. "
             "This motivated searching for an adaptation method that does not rewrite policy weights online.",
             light_stage=True,
         ),
@@ -534,8 +541,8 @@ def main():
         "Milestones L9 and L-B: Clean walking on nominal hardware, but online rules destabilize weak-leg gaits",
         "What this clip and experiment L-B showed",
         "Under normal conditions the distilled two-step spiking walker tracks commands smoothly with zero falls. "
-        "However, when we reduced rear-left leg torque to 60% in experiment L-B (72,000 episodes), every online "
-        "locomotion plasticity rule increased falls rather than helping, confirming that a different mechanism was needed.",
+        "However, when we reduced rear-left leg torque to 60% in experiment L-B (72,000 episodes), two online "
+        "locomotion rules increased failures and R-STDP only matched the frozen walker, so a different mechanism was needed.",
         seconds=10.5, light_stage=False, hold_end_s=1.2, save_preview=PREV_DIR / "09_l9_walk.png",
     )
     print("  [09/18] L9 nominal walk", flush=True)
@@ -547,9 +554,9 @@ def main():
     # 11. Ch 5 — Navigation Triple Shift Live Clip (RTMA-v2)
     enc.add_gif_scene(
         ROOT / "archive/RTMA_v2_heavy/gifs/gif_04_triple_shift_chaos.gif", 4,
-        "Navigation Adaptation Under Three Simultaneous Unseen Faults",
-        "RTMA-v2: Steering bias (+0.5), rotated LiDAR (+25 deg), and command delay applied together at t = 3 s",
-        "What improves in this episode",
+        "Navigation Adaptation Under Three Simultaneous Faults (Held-Out Combination)",
+        "RTMA-v2: Steering bias (+0.6 rad/s), rotated LiDAR (+25 deg), and a 15-step command delay applied together at t = 3 s",
+        "What improves in this selected episode",
         "The frozen navigator and integral threshold trim veer into obstacles once the triple shift begins. "
         "ReS-RMA-v2 (zero weight writes) infers all three faults in the bottom-left curves, wakes its 96-neuron "
         "spiking raster only after the shift onset, realigns the LiDAR scan, and guides the robot to the green goal.",
@@ -565,22 +572,23 @@ def main():
             "Navigation Adaptation Across 14 Shift Conditions (32,640 Episodes)",
             "RTMA-v2: Comparing ReS-RMA-v2 (float and INT8), Re-SMA-v2 (704 plastic synapses), and a non-spiking 1D-CNN",
             "What this bar chart shows",
-            "Across 13 fault regimes — including unseen 45-degree LiDAR twists and mid-episode reversals — ReS-RMA-v2 "
-            "improves goal-reaching by an average of 15.5 percentage points (85% of the oracle), stays statistically "
-            "equivalent in INT8, and outperforms the non-spiking CNN on 13 of 14 conditions using 9.5 nJ instead of 124.5 nJ.",
+            "Across 13 shift conditions, including 45-degree LiDAR rotations beyond the trained range and mid-episode "
+            "reversals, ReS-RMA-v2 improves goal-reaching by an average of 15.5 points over the frozen navigator (exploratory "
+            "summary). Simulated INT8 stays within 5 points of float. Against the non-spiking CNN adapter, none of the 14 "
+            "differences is significant, and that CNN used an older training recipe.",
             light_stage=True,
         ),
         seconds=13.5, save_preview=PREV_DIR / "12_nav_bars.png",
     )
     print("  [12/18] RTMA-v2 14-cond bars", flush=True)
 
-    # 13. Ch 6 — Locomotion Unseen 3-Phase Mid-Stride Injury (L-RTMA)
+    # 13. Ch 6 — Locomotion Held-Out 3-Phase Mid-Stride Injury (L-RTMA)
     enc.add_gif_scene(
         ROOT / "archive/LRTMA_locomotion/gifs/gif_04_mid_stride_injury.gif", 5,
-        "50 Hz Locomotion Under an Unseen Three-Phase Mid-Stride Injury",
+        "50 Hz Locomotion Under a Held-Out Three-Phase Mid-Stride Injury",
         "L-RTMA: Healthy walking (0-5 s), rear-left leg weakened to 50% (5-12 s), then swapped to front-right leg (12-20 s)",
-        "What improves in this episode",
-        "During the healthy phase, L-ReS-RMA stays quiet at 11% firing so nominal walking is unaffected. When the "
+        "What improves in this selected episode",
+        "During the healthy phase, L-ReS-RMA fires at about 11%. When the "
         "rear-left leg weakens at 5 s, Frozen and L-RSTDP fall. L-ReS-RMA raises its spike rate to track the weak leg "
         "(gold curve), restores torque, and cleanly switches to the front-right leg (red curve) when the injury swaps at 12 s.",
         seconds=14.5, light_stage=False, hold_end_s=1.8, save_preview=PREV_DIR / "13_loco_midstride.png",
@@ -593,11 +601,11 @@ def main():
         make_visual_frame(
             im_loco, 5,
             "Locomotion Failure Reduction Across 10 Physical Conditions (8,640 Episodes)",
-            "L-RTMA: Task failure rate (lower is better) across single-leg, unseen dual-leg, mid-stride, and ice shifts",
+            "L-RTMA: Task failure rate (lower is better) across single-leg, held-out dual-leg, mid-stride, and ice shifts",
             "What this figure shows",
-            "While L-RSTDP slightly increases failures (+1.2 pts), L-ReS-RMA in INT8 reduces mean task failure by "
-            "20.3 percentage points across all nine shifts, cuts front-leg failures by 44 to 59 pts, and lowers forward "
-            "heading drift on weak front legs from 0.35 to 0.05 rad/s while using 11.1 nJ versus 152.1 nJ for the CNN.",
+            "L-RSTDP is about equal to the frozen walker (+1.2 pts). L-ReS-RMA (simulated INT8) lowers mean task failure "
+            "by 20.3 points across nine shifts (float 19.3, CNN adapter 19.2: a tie), with the largest gains on weak front "
+            "legs (44 to 59 points). These walkers are weaker than the archived one, and a hand-crafted-estimator control is still running.",
             light_stage=True,
         ),
         seconds=13.5, save_preview=PREV_DIR / "14_loco_bars.png",
@@ -608,11 +616,12 @@ def main():
     enc.add_gif_scene(
         ROOT / "archive/LRTMA_locomotion/gifs/gif_06_fullstack_actuator_asym.gif", 5,
         "Full-Stack Integration: Frozen SNN Navigator Over Adaptive Spiking Walker",
-        "Go2NavEnv under unseen dual-leg weakness (FL and RL at 60% torque) — the exact body fault E2b could not solve",
+        "Go2NavEnv under dual-leg weakness (FL and RL at 60% torque), the body fault from E2b",
         "What improves in full-stack navigation",
         "High-level navigation plasticity could not prevent a weak leg from collapsing (E2b). Placing our adaptive "
-        "spiking walker underneath the unmodified frozen SNN navigator keeps the robot upright around obstacles so "
-        "both float and INT8 L-ReS-RMA reach the goal; on rear-left weakness, goal-reaching rises from 4.4% to 21-33%.",
+        "walker underneath the frozen SNN navigator: in this selected episode float and simulated-INT8 L-ReS-RMA reach "
+        "the goal. Over all episodes falls drop significantly, but the reach gain here is not significant; on rear-left "
+        "weakness goal-reaching rises from 4.4% to 21-33% (45 paired units).",
         seconds=13.0, light_stage=True, hold_end_s=1.8, save_preview=PREV_DIR / "15_fullstack.png",
     )
     print("  [15/18] Full-stack Go2NavEnv clip", flush=True)
@@ -620,12 +629,12 @@ def main():
     # 16. Ch 6 — Push Recovery 4-Kick Standing Gauntlet (VSR)
     enc.add_gif_scene(
         ROOT / "archive/LRTMA_locomotion/push_recovery/gif_push_02_stand_4kick_gauntlet.gif", 5,
-        "External Push Recovery: Wake-on-Impact Brainstem Spiking Reflex (VSR)",
+        "External Push Recovery: Spiking Vestibular Reflex (VSR, exploratory)",
         "Standing gauntlet: four rotating 182 N horizontal trunk impulses (0.10 s each) from right, front, left, and back",
         "What this reflex adds",
-        "Initial push testing showed a survival gap against the MLP teacher under strong kicks. We added a two-step "
-        "bipolar spiking vestibular reflex that remains off 99.6% of the time during calm standing (flat green line) "
-        "and wakes within 20 ms at each red impact band, raising 4-kick survival from 18.1% (Frozen) to 52.8% in INT8.",
+        "Initial push testing showed a survival gap against the MLP teacher. We then added (post hoc) a two-step spiking "
+        "reflex that is off 99.6% of the time in calm standing and fires at each impact in this selected episode. Over all "
+        "episodes, 4-kick survival is 18.1% (Frozen), 44.4% (float VSR), 52.8% (INT8 VSR) and 58.3% (teacher).",
         seconds=14.5, light_stage=False, hold_end_s=1.8, save_preview=PREV_DIR / "16_push_4kick.png",
     )
     print("  [16/18] Push 4-kick gauntlet clip", flush=True)
@@ -633,12 +642,12 @@ def main():
     # 17. Ch 6 — Double Dissociation: Broken Front Leg + 150 N Kick
     enc.add_gif_scene(
         ROOT / "archive/LRTMA_locomotion/push_recovery/gif_push_03_weak_FR05_kick_synergy.gif", 5,
-        "Combined Faults: Broken Front Leg (50%) Plus 150 N Sideways Kick",
-        "Double dissociation separating slow reafferent torque restoration (L-ReS-RMA) from fast balance reflex (VSR)",
-        "Why both modules are needed together",
+        "Combined Faults: Weak Front Leg (50%) Plus 150 N Sideways Kick",
+        "Selected episode comparing slow reafferent torque restoration (L-ReS-RMA) with the fast balance reflex (VSR)",
+        "What this selected episode shows",
         "Frozen falls from the weak leg before the kick arrives. Slow reafference alone (L-ReS-RMA) stays upright "
         "until impact, then falls from the sudden impulse. Fast reflex alone (Frozen+VSR) survives the kick, then "
-        "later collapses from the weak leg. Combining both in INT8 keeps tilt under 6 degrees and ties the MLP teacher (54.2%).",
+        "later collapses. Combined (simulated INT8) stays upright here. All episodes: INT8 54.2%, float 45.8%, teacher 54.2%; exploratory.",
         seconds=14.0, light_stage=False, hold_end_s=1.8, save_preview=PREV_DIR / "17_push_synergy.png",
     )
     print("  [17/18] Push broken-leg double dissociation clip", flush=True)

@@ -1,15 +1,17 @@
 """Build a crisp 1280x720 H.264 MP4 highlight reel video for Prof. Hatzilygeroudis.
 
-Output: docs/meeting_hatzilygeroudis/thesis_demo_reel.mp4 (~80 seconds, 15 fps)
-Stitches clean, plain-English theory/architecture slides with our best live MuJoCo clips:
+Output: docs/meeting_hatzilygeroudis/thesis_demo_reel.mp4 (~81 seconds, 15 fps)
+Stitches clean, plain-English theory/architecture slides with selected (best-case) live MuJoCo clips.
+Text corrected 2026-12-08 after the Track 3 audit (see the D41-D43 amendments in
+docs/references/sota_decisions.md); the .mp4 must be re-rendered to pick up the corrections.
   1. Title & 2-Brain Architecture Diagram (5.5 s)
-  2. The Problem & Our Novel Idea (5.5 s)
-  3. Clip 1: Layer 1 Navigation — Triple Simultaneous Shift + Live Spiking Raster (12 s)
-  4. Clip 2: Layer 2 Locomotion — Unseen 3-Phase Mid-Stride Injury + 3x Wake Raster (13 s)
-  5. Clip 3: Full-Stack All-Spiking Go2NavEnv — Dual-Leg Injury Goal Reaching (11 s)
-  6. Clip 4: Brainstem Reflex (VSR) — 4 Rotating 182 N Kicks While Standing (13 s)
-  7. Clip 5: Synergy (FPGA INT8) — Broken Front Leg + 150 N Sideways Kick (12 s)
-  8. Summary Scorecard & FPGA Hardware Next Step (7 s)
+  2. The Problem & the Track 3 Idea (5.5 s)
+  3. Clip 1: Layer 1 Navigation — Held-Out Triple Shift Combination + Live Spiking Raster (12.5 s)
+  4. Clip 2: Layer 2 Locomotion — Held-Out 3-Phase Mid-Stride Injury + Raster (13 s)
+  5. Clip 3: Full-Stack All-Spiking Go2NavEnv — Dual-Leg Weakness (11.5 s)
+  6. Clip 4: Push-Recovery Reflex (VSR, exploratory) — 4 Rotating 182 N Kicks While Standing (13.5 s)
+  7. Clip 5: Simulated INT8 — Weak Front Leg + 150 N Sideways Kick (12 s)
+  8. Summary Scorecard & FPGA Hardware Next Step (7.5 s)
 """
 from __future__ import annotations
 
@@ -77,14 +79,14 @@ def slide_title() -> np.ndarray:
     # Top Brain box
     draw_rounded(dr, [70, 175, 620, 325], CARD, CYAN, width=2)
     dr.text((95, 192), "TOP BRAIN: 25 Hz SNN Navigator (FROZEN)", font=F_H3, fill=CYAN)
-    dr.text((95, 228), "Reads LiDAR + Goal  ->  Commands [vx, vy, yaw]", font=F_BODY, fill=WHITE)
+    dr.text((95, 228), "Reads LiDAR + Goal  ->  1 of 4 discrete actions", font=F_BODY, fill=WHITE)
     dr.text((95, 264), "317,952 synapses | 100% frozen online | 881 nJ/dec", font=F_SMALL, fill=MUTED)
 
     # Helper 1 box
     draw_rounded(dr, [690, 175, 1210, 325], (20, 44, 48), TEAL, width=2)
-    dr.text((715, 192), "HELPER 1: ReS-RMA-v2 (96 Bipolar ALIF)", font=F_H3, fill=TEAL)
-    dr.text((715, 228), "Fixes LiDAR Twist, Steering Bias & Delay", font=F_BODY, fill=WHITE)
-    dr.text((715, 264), "0 weight writes | +15.5 pts | 13x less energy than CNN", font=F_SMALL, fill=AMBER)
+    dr.text((715, 192), "HELPER 1: ReS-RMA-v2 (32 LIF + 64 ALIF)", font=F_H3, fill=TEAL)
+    dr.text((715, 228), "Estimates LiDAR Rotation, Steering Bias & Delay", font=F_BODY, fill=WHITE)
+    dr.text((715, 264), "0 weight writes | +15.5 pts vs Frozen | ties CNN (n.s.)", font=F_SMALL, fill=AMBER)
     dr.line([(620, 250), (690, 250)], fill=TEAL, width=4)
 
     # Arrow down
@@ -95,19 +97,19 @@ def slide_title() -> np.ndarray:
     # Bottom Brain box
     draw_rounded(dr, [70, 405, 620, 565], CARD, CYAN, width=2)
     dr.text((95, 422), "BOTTOM BRAIN: 50 Hz Spiking Walker (FROZEN)", font=F_H3, fill=CYAN)
-    dr.text((95, 458), "Reads IMU + 12 Joints  ->  12 Leg Motor Torques", font=F_BODY, fill=WHITE)
-    dr.text((95, 494), "217,344 synapses | PopSAN T=2 | 26 nJ/step (44x < MLP)", font=F_SMALL, fill=MUTED)
+    dr.text((95, 458), "Reads IMU + 12 Joints  ->  12 Joint Targets", font=F_BODY, fill=WHITE)
+    dr.text((95, 494), "217,344 synapses | PopSAN T=2 | 26 nJ/step (43x < teacher)", font=F_SMALL, fill=MUTED)
 
     # Helper 2 + 3 box
     draw_rounded(dr, [690, 405, 1210, 565], (20, 44, 48), TEAL, width=2)
     dr.text((715, 422), "HELPERS 2 & 3: L-ReS-RMA + VSR Reflex", font=F_H3, fill=TEAL)
-    dr.text((715, 458), "Fixes Weak/Broken Legs, Ice & 150-300 N Kicks", font=F_BODY, fill=WHITE)
-    dr.text((715, 494), "0 weight writes | Matches MLP Teacher | FPGA INT8!", font=F_SMALL, fill=AMBER)
+    dr.text((715, 458), "Weak Legs & Ice; Pushes (exploratory)", font=F_BODY, fill=WHITE)
+    dr.text((715, 494), "0 weight writes | Loco ties CNN | INT8 simulated", font=F_SMALL, fill=AMBER)
     dr.line([(620, 485), (690, 485)], fill=TEAL, width=4)
 
     # Bottom bar
     draw_rounded(dr, [70, 608, 1210, 676], (22, 28, 40), BORDER, width=1)
-    dr.text((95, 628), "Pre-registered Evidence:  80,340+ Paired MuJoCo Episodes  |  Closed-Loop INT8 Verified  |  Ready for FPGA HIL",
+    dr.text((95, 628), "80,340 MuJoCo episodes (push reflex post hoc)  |  INT8 simulated, within +-5 pts  |  No synthesis yet",
             font=F_H3, fill=WHITE)
     return np.asarray(im, dtype=np.uint8)
 
@@ -117,23 +119,23 @@ def slide_theory() -> np.ndarray:
     dr = ImageDraw.Draw(im)
     dr.rectangle([0, 0, W, 8], fill=CYAN)
 
-    dr.text((64, 44), "Why Standard Online Plasticity Failed — And Our Novel Idea", font=F_H1, fill=WHITE)
+    dr.text((64, 44), "Why Standard Online Plasticity Struggled — And the Track 3 Idea", font=F_H1, fill=WHITE)
 
     # Left card: What failed
     draw_rounded(dr, [64, 130, 610, 585], (42, 22, 26), RED, width=2)
     dr.text((92, 154), "Earlier Chapters: Online Weight Updates", font=F_H2, fill=RED)
     bullets_l = [
-        "Tested R-STDP, e-prop & meta-ES across",
-        "400,000+ episodes on sensors & legs.",
+        "Tested R-STDP, e-prop & meta-ES on",
+        "sensor, body & world shifts.",
         "",
-        "Result: 0 significant shift wins on nav,",
-        "and ALL online rules harmed locomotion!",
+        "On strong SNN v2: protective at best.",
+        "R-STDP 0/6 shifts; rm & CPG hurt gait.",
         "",
-        "Why it hit a wall:",
+        "Why it struggles:",
         "  - 1 scalar reward cannot guide 55,000+",
         "    synapses on which sensor/leg broke.",
-        "  - Updating 55k weights on FPGA needs",
-        "    +33 BRAM / +94 DSP + stochastic rounding.",
+        "  - F2 engine (core + plasticity): est.",
+        "    117 BRAM / 126 DSP (C-sim only).",
     ]
     y = 212
     for b in bullets_l:
@@ -150,19 +152,19 @@ def slide_theory() -> np.ndarray:
         "   'What I commanded' vs 'What happened'",
         "",
         "3. Feed into 96 Bipolar Ternary Spiking",
-        "   Neurons ({-1, 0, +1} = no multipliers!):",
+        "   Neurons ({-1, 0, +1}: no multipliers):",
         "   - Fast Reflex bank (0.04-0.25 s)",
         "   - Slow Memory bank (0.30-4.0 s)",
         "",
-        "4. Zero online weight writes, wakes up",
-        "   2.3-2.8x ONLY when a fault occurs!",
+        "4. Hand-designed pathways apply the fix;",
+        "   0 weight writes, 2.3-2.8x more spikes.",
     ]
     y = 212
     for b in bullets_r:
         dr.text((688, y), b, font=F_BODY, fill=WHITE if not b.startswith("   ") else AMBER)
         y += 29
 
-    dr.text((64, 632), "Next: Watch 5 real MuJoCo clips (all verified against logged CSVs) across Navigation, Locomotion & Push Recovery ->",
+    dr.text((64, 632), "Next: 5 selected (best-case) MuJoCo clips, replay-checked against logged CSVs: Navigation, Locomotion, Push ->",
             font=F_H3, fill=CYAN)
     return np.asarray(im, dtype=np.uint8)
 
@@ -176,9 +178,9 @@ def slide_fpga() -> np.ndarray:
 
     # Top scorecard row
     cards = [
-        ("Navigation (32,640 eps)", "+15.5 pts mean", "Beats CNN on 13/14 shifts\n13.0x lower adapter energy\nINT8 TOST +-2 pts PASS", CYAN),
-        ("Locomotion (12,420 eps)", "-20.3 pts fail (INT8)", "Beats L-B DR & CNN\n7.3x less heading drift\nFull-Stack Nav: 4.8-7.6x!", TEAL),
-        ("Push Recovery (15,840 eps)", "Matches MLP Teacher", "Stand 58.3% | Walk 50.0%\n4x182N Kicks: 52.8% (2.9x)\nBroken Leg+Kick: 54.2%", AMBER),
+        ("Navigation (32,640 eps)", "+15.5 pts vs Frozen", "vs CNN: 0/14 signif. (tie)\n~3x lower est. adapter energy\nSim. INT8 within +-5 (not +-2)", CYAN),
+        ("Locomotion (12,420 eps)", "-20.3 pts fail (sim. INT8)", "Ties CNN (-19.3 vs -19.2)\nDrift -60% (RL_0.6 survivors)\nFull stack 4.8-7.6x: weak RL only", TEAL),
+        ("Push Recovery (VSR)", "Exploratory, post hoc", "VSR 44.1% vs Teacher 48.7%\n4 kicks: 44.4% (INT8 52.8%)\nTeacher 58.3%, Frozen 18.1%", AMBER),
     ]
     cx = 64
     for title, big, desc, col in cards:
@@ -195,14 +197,14 @@ def slide_fpga() -> np.ndarray:
     draw_rounded(dr, [64, 368, 1216, 668], (22, 30, 44), TEAL, width=2)
     dr.text((92, 388), "Why We Need a Physical FPGA Now (Completing Hypothesis H3)", font=F_H2, fill=TEAL)
     lines = [
-        "• Total extra FPGA cost for ALL 3 zero-weight-write adapters combined:  +12 BRAM36 / +16 DSP48!",
-        "• Goals on real silicon:  (1) Vitis HLS/Vivado synthesis   (2) Ethernet Hardware-in-the-Loop w/ MuJoCo",
-        "                          (3) Real measured Watt/Joule power vs. CPU & RTX 4060 GPU.",
+        "• Adapter cost (nav + loco, analytic estimate): +10 BRAM36 / +12 DSP48; VSR >= 6 BRAM. No synthesis yet.",
+        "• Steps:  (1) Vitis HLS/Vivado synthesis (no board needed)   (2) Ethernet Hardware-in-the-Loop w/ MuJoCo",
+        "          (3) Board power: PL vs event-driven code on the ARM (H3a); static power share (H3e).",
         "",
-        "• Recommended Hardware Options (Check Lab First!):",
-        "    1. BEST VALUE NEW ORDER:  AMD Kria KV260 (~260 EUR) — Zynq UltraScale+, 144 BRAM + 64 UltraRAM,",
-        "       1,248 DSPs, Ubuntu + Ethernet + onboard power monitoring. Fits BOTH Nav + Loco on 1 chip!",
-        "    2. IF LAB ALREADY HAS ONE:  PYNQ-Z2 / Arty Z7-20 / ZedBoard (Zynq-7020, 140 BRAM) + 18 EUR INA260.",
+        "• Hardware Options (Check Lab First):",
+        "    1. BEST VALUE NEW ORDER:  AMD Kria KV260 (~260 EUR) — 144 BRAM + 64 UltraRAM, 1,248 DSPs.",
+        "       Full stack (~148 BRAM est.) needs URAM here; Ultra96-V2 (ZU3EG, 216 BRAM) also fits both layers.",
+        "    2. IF LAB ALREADY HAS ONE:  PYNQ-Z1/Z2, Arty Z7-20, ZedBoard (Zynq-7020, 140 BRAM): one layer at a time.",
     ]
     y = 438
     for ln in lines:
@@ -272,7 +274,7 @@ def main():
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
-    # Save slide preview PNGs so we can visually inspect them!
+    # Save slide preview PNGs so we can visually inspect them.
     s1 = slide_title()
     s2 = slide_theory()
     s3 = slide_fpga()
@@ -289,40 +291,40 @@ def main():
     clips = [
         (
             ROOT / "archive/RTMA_v2_heavy/gifs/gif_04_triple_shift_chaos.gif",
-            "CLIP 1 — Layer 1 Navigation (25 Hz): Unseen Triple Simultaneous Fault",
-            "Steer Bias +0.5 + LiDAR Twist +25 deg + Delay | ReS-RMA-v2 (+16.2) & Re-SMA-v2 (+19.2) reach goal with live spikes!",
-            "NAV: 13x < CNN", CYAN, 12.5,
+            "CLIP 1 — Layer 1 Navigation (25 Hz): Held-Out Triple Shift Combination",
+            "Steer +0.6 rad/s + LiDAR +25 deg + 15-step delay | best-case episode; condition means ReS +16.2, Re-SMA +19.2",
+            "NAV: 0 WRITES", CYAN, 12.5,
         ),
         (
             ROOT / "archive/LRTMA_locomotion/gifs/gif_04_mid_stride_injury.gif",
-            "CLIP 2 — Layer 2 Locomotion (50 Hz): Unseen 3-Phase Mid-Stride Injury",
-            "Healthy (0-5s) -> RL Leg 50% (5-12s) -> FR Leg 50% (12-20s) | L-ReS-RMA wakes 3x & switches legs live!",
+            "CLIP 2 — Layer 2 Locomotion (50 Hz): Held-Out 3-Phase Mid-Stride Injury",
+            "Healthy (0-5s) -> RL 50% (5-12s) -> FR 50% (12-20s) | selected episode: activity rises ~3x, switches legs",
             "LOCO: 0 WRITES", TEAL, 13.0,
         ),
         (
             ROOT / "archive/LRTMA_locomotion/gifs/gif_06_fullstack_actuator_asym.gif",
-            "CLIP 3 — Full-Stack All-Spiking Go2NavEnv: Unseen Dual-Leg Injury (E2b)",
-            "Frozen SNN Navigator + L-ReS-RMA (Float & FPGA INT8) weave past obstacles & reach goal while Frozen/R-STDP fall!",
+            "CLIP 3 — Full-Stack All-Spiking Go2NavEnv: Dual-Leg Weakness (E2b fault)",
+            "Selected episode: L-ReS-RMA (float & sim. INT8) reach goal | all episodes: falls drop, reach gain n.s.",
             "FULL STACK", CYAN, 11.5,
         ),
         (
             ROOT / "archive/LRTMA_locomotion/push_recovery/gif_push_02_stand_4kick_gauntlet.gif",
-            "CLIP 4 — Brainstem Wake-on-Impact Reflex (VSR): 4 Rotating 182 N Kicks",
-            "0.00 nJ between kicks (flat green) -> wakes in 20 ms on each shove -> FPGA INT8 survives 52.8% (2.9x Frozen!)",
-            "VSR: 0.39% DUTY", AMBER, 13.5,
+            "CLIP 4 — Push-Recovery Reflex (VSR, post hoc): 4 Rotating 182 N Kicks",
+            "Selected standing episode | 4-kick survival: float 44.4%, sim. INT8 52.8%, teacher 58.3%, Frozen 18.1%",
+            "VSR: EXPLORATORY", AMBER, 13.5,
         ),
         (
             ROOT / "archive/LRTMA_locomotion/push_recovery/gif_push_03_weak_FR05_kick_synergy.gif",
-            "CLIP 5 — Double Dissociation (FPGA INT8): Broken Front Leg (50%) + 150 N Kick",
-            "Frozen, L-ReS-RMA alone, and VSR alone ALL fall — ONLY combined L-ReS-RMA + VSR-INT8 stays upright & ties MLP!",
-            "SYNERGY: INT8", TEAL, 12.0,
+            "CLIP 5 — Weak Front Leg (50%) + 150 N Kick (simulated INT8)",
+            "Selected episode: only L-ReS-RMA + VSR stays up | condition: INT8 54.2%, float 45.8%, teacher 54.2%",
+            "EXPLORATORY", TEAL, 12.0,
         ),
     ]
 
     for idx, (gp, title, sub, badge, col, target_sec) in enumerate(clips, 1):
         gframes = load_gif_frames(gp)
         n_target = int(target_sec * FPS)
-        # Hold last frame 1.5 s so viewer reads the final outcome badge clearly!
+        # Hold last frame 1.5 s so viewer reads the final outcome badge clearly.
         hold_end = int(1.6 * FPS)
         play_n = max(1, n_target - hold_end)
         idxs = np.linspace(0, len(gframes) - 1, play_n).round().astype(int)
