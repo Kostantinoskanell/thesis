@@ -2,6 +2,8 @@
 
 > **Audit 2026-12-08 (lead + 3 independent audits; read before the results).** The CSV arithmetic is correct, train/eval seeds are disjoint, and no test-time leak of privileged information was found: the non-Oracle arms see only the observation and the previous action. That is a real strength. The points below change how the results may be read. The original text is kept unchanged below, with inline `[corrected: …]` notes.
 >
+> **X1 update (2026-12-08, `archive/X1_d34_rebaseline/`):** with the *locked* D34 on PC 2, cmd_latency is −2.9 [−5.9, +0.1] vs Frozen (n.s.). The RTMA D34 variant reproduces the crash (−11.6). So the 'D34 crash' and the large 'vs D34' margins below come from the parameter choice. Against the locked D34, ReS-RMA-v2's advantage is about +13.4 mean (yaw +21 to +33, cmd_latency ≈ +12, none n.s.); this is an indirect, cross-platform comparison.
+>
 > 1. **The "D34-Integral" arm is not the locked D34.** `scripts/rtma_eval.py:168` runs `gate_beta=0.05, gate_lo=0.25, gate_hi=0.50, i_max=2^-3`. The locked D34 (`archive/S5_integral_threshold/integral_choice.json`) is `gate_beta=2^-6, gate_lo=0.2, gate_hi=0.4, i_max=2^-4`. The arm used here is close to `imax3`, a variant that S5 screening **rejected** (latency −8.3, none −3.3). **Every "beats / eliminates D34" claim is therefore against a non-locked variant and is suspended** until track X1, a re-baseline with the locked D34 that is now running, reports. This covers the cmd_latency +12.5, lidar_yaw +12.1, steer_neg +10.8, "D34 crashes −12.5" and §2b "Eliminating D34's Trade-Off".
 > 2. **One pre-registered condition was silently dropped.** `preregistration.json` lists `lidar_yaw_neg` as in-family, but it was never run.
 > 3. **The pre-registered hypotheses were never scored.** Scored now:

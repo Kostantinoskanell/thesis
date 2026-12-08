@@ -1690,6 +1690,15 @@ thing" must have an entry saying why and when to revisit._
   * **Wording.** Oracle-TM is a privileged-input reference (online arms beat it on several conditions). Shuf injects noise (−6.7 at none), so beating it is not shift identification. "Exact s = 0 at nominal" is false (fires 10.4 %). "Zero crosstalk / zero forgetting" are unsupported. GIFs are selected best-case showcases; gif_07 omits that Frozen and D34 reached the goal.
   * **Holds.** Large Holm-significant gains vs Frozen on yaw, steer_pos and most combinations (11/13 shifts, 3/3 nets). Simulated INT8 ≡ float within ±5. Re-SMA-v2 no longer collapses on steer_neg.
   * **Status.** Decision downgraded to **candidate**, pending X1 and a matched (retrained, same budget) CNN baseline.
+* **X1 result 2026-12-08 (`archive/X1_d34_rebaseline/`, prereg `5ef99a84…` locked 17 s before the first episode; runner reproduces archived S5 episodes 72/72; PC 2, MuJoCo 3.17.0; lead recomputed the cmd_latency / none / steer_pos contrasts and viewed GIFs).** The "D34 crashes on cmd_latency" claim comes from the **non-locked parameters**.
+  * The RTMA variant reproduces the crash on PC 2: −11.6 [−14.6, −8.6] vs Frozen.
+  * The **locked D34** gives −2.9 [−5.9, +0.1] on cmd_latency (240 units, n.s.; non-inferiority at −5 narrowly fails) and is equivalent to Frozen on none (+1.0).
+  * Locked − variant on cmd_latency: +8.6 [+5.8, +11.5] (p_holm 7e-8). The variant is better only on steer_extreme (−7.5), thanks to its doubled clamp.
+  * The locked D34 gains on steer_pos (+14.2), compound_sb_lat (+13.3) and steer_extreme (+5.0) vs Frozen.
+  * The D30 variant does not differ from the locked D30 at this power.
+  * Platform check: the variant's Δs reproduce pooled (−0.2 [−1.6, +1.3]), but not on triple_shift or none.
+  * **Indirect, cross-platform:** ReS-RMA-v2 (PC 1) − D34-locked (PC 2) is +13.4 mean over 13 shifts. The yaw advantages stand (+21 to +33). cmd_latency is about +11.7 (not +20.8), and none +4.2 [−1.7, +9.6] (n.s.).
+  * **Restate:** "ReS-RMA-v2 adds large gains on yaw shifts and moderate gains on latency over the locked D34; the 'D34 crash' was a parameter artefact." A same-platform run of ReS-RMA-v2 vs the locked D34 is still needed.
 
 ## D43. L-RTMA — Reafferent Spiking Adaptation for 50 Hz Quadruped Locomotion & Full-Stack `Go2NavEnv` Integration (2026-12-05, `archive/LRTMA_locomotion/`, pre-registered sha `b54f566a…`, 12,420 paired episodes, 6 cinema 3D GIFs 30/30 exact replay MATCH) (PROPOSED — under audit 2026-12-08; see amendment)
 * **Context.** `E2b` (`0/28` navigator gains) and `L-B` (`rm +29.4`, CPG `+11.2`, `L-RSTDP ≡/+2.1` task failure) proved that physical leg weakness, actuator asymmetry, and slippery terrain cannot be solved by high-level navigation plasticity or local locomotion Hebbian rules, while L-B's offline DR walker only cut turn-in-place falls (`−15.8` on `RL × 0.6`, `−4.2` on `FR × 0.5`) and left forward heading drift unsolved.

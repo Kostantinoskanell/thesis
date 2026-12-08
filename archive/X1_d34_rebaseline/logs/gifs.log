@@ -1,0 +1,19 @@
+cmd_latency divergent Frozen: match True (static collision, t=13.1)
+cmd_latency divergent D34-locked: match True (goal, t=11.5)
+cmd_latency divergent D34-RTMAvar: match True (static collision, t=9.9)
+gif_cmd_latency_divergent_net0_seed63002_ep0.gif: 41 frames, dpi 80, 287 KB
+cmd_latency allfail Frozen: match True (timeout, t=60.0)
+cmd_latency allfail D34-locked: match True (static collision, t=20.2)
+cmd_latency allfail D34-RTMAvar: match True (timeout, t=60.0)
+gif_cmd_latency_allfail_net0_seed63000_ep0.gif: 159 frames, dpi 80, 917 KB
+gif_cmd_latency_allfail_net0_seed63000_ep0.gif: 116 frames, dpi 70, 531 KB
+gif_cmd_latency_allfail_net0_seed63000_ep0.gif: 88 frames, dpi 62, 372 KB
+none divergent Frozen: match True (dynamic collision, t=8.5)
+none divergent D34-locked: match True (dynamic collision, t=8.4)
+none divergent D34-RTMAvar: match True (goal, t=12.0)
+gif_none_divergent_net1_seed63000_ep2.gif: 39 frames, dpi 80, 281 KB
+none allfail Frozen: match True (dynamic collision, t=2.9)
+none allfail D34-locked: match True (dynamic collision, t=3.2)
+none allfail D34-RTMAvar: match True (static collision, t=15.0)
+gif_none_allfail_net0_seed63000_ep3.gif: 46 frames, dpi 80, 283 KB
+all replays match: True

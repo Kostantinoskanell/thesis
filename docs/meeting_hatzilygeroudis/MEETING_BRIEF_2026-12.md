@@ -62,8 +62,10 @@ RMA (Kumar et al. 2021) than to plasticity.
 **What was corrected (do not present the old claims):**
 * "Beats the CNN baseline on 13/14": numerically ahead on 11, **none significant**; and the CNN was
   trained with a smaller budget, so the comparison is not fair yet.
-* "Beats D34 by up to +30.8": the D34 used there was **not the locked D34** (different parameters).
-  **[pending X1: re-baseline with the locked D34]**
+* "Beats D34 by up to +30.8" and "D34 crashes on latency": the D34 used there was **not the locked D34**.
+  Re-baselined (X1): the variant does crash (−11.6), but the locked D34 costs only −2.9 (n.s.) on latency
+  and gains +14.2 on steer_pos. Against the locked D34, ReS-RMA-v2 still wins clearly on yaw shifts
+  (+21 to +33) and moderately on latency (≈ +12); indirect, cross-platform comparison.
 * "INT8 passes TOST ±2": pseudo-replicated; with correct units it passes only ±5.
 * "Unseen/zero-shot": the test shifts are new combinations and magnitudes of the three trained shift
   families, not new kinds of shift.

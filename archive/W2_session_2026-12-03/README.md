@@ -361,3 +361,16 @@ The credentials on this PC are for `stathis-liap`, which has no write access to 
   These match the agent's report.
 * **GIF viewed** (ep 28). A10 is hit by a mover at 3.4 s, the frozen device at 4.8 s; A1 survives until 47.7 s.
 * **Reading.** The dither interpretation is withdrawn; prompt credited writes matter. Applied: D26 update, ROADMAP row (and the am.2 row annotated), thesis Ch6/Ch10/Ch11, brief.
+
+### 2026-12-08 — Student's Track 3 + meeting kit pulled, audited, corrected
+* **Pulled** 5 commits: Track 3 (D41–D43, RTMA / L-RTMA, 80,340 episodes) and the meeting kit. Rebased my 2 unpushed commits (LC4, D-A2 am.3) on top; the ROADMAP conflict was resolved by keeping both.
+* **Audit.** 3 independent audits; I personally confirmed the critical findings:
+  * the D34 comparator was not the locked D34;
+  * INT8 TOST ±2 was pseudo-replicated (60 units: [−2.22, +0.67]);
+  * MLP-Teacher push rows are triplicated (1,584 rows = 528 unique);
+  * D43's base walkers are weaker (FR_0.5 falls 68.8 % vs 32.2 %);
+  * Track 3 ran on MuJoCo 3.10.0 (PC 1).
+* **Errata and kit fixes** committed in 949f788, along with the meeting brief `docs/meeting_hatzilygeroudis/MEETING_BRIEF_2026-12.md`.
+* **X1 verified.** The locked D34 on cmd_latency is −2.9 (240 units); the variant gives −11.6. The 'D34 crash' was a parameter artefact. GIF viewed.
+* **Pending:** X2 (Pathway-A heuristic controls on archived walkers). The PC-1 assets (`assets/rtma`, `assets/lrtma`, `data/rtma`, `data/lrtma`) are needed to re-run Track 3 arms here.
+* **Note.** 4 `.mp4` files (31 MB) are tracked in git despite the no-video rule; that is the student's decision.

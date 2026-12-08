@@ -2,6 +2,8 @@
 
 > **Audit 2026-12-08 (lead + 3 independent audits; read before the results).** The CSV arithmetic is correct, train/eval seeds are disjoint, and no test-time leak was found: the non-Oracle arms see only the observation and the previous action. The original text below is unchanged except for inline `[corrected: …]` notes. Corrections:
 >
+> **X1 update (2026-12-08, `archive/X1_d34_rebaseline/`):** with the *locked* D34 on PC 2, cmd_latency is −2.9 [−5.9, +0.1] vs Frozen (n.s.). The RTMA D34 variant reproduces the crash (−11.6). So the 'D34 crash' and the large 'vs D34' margins below come from the parameter choice. Against the locked D34, ReS-RMA-v2's advantage is about +13.4 mean (yaw +21 to +33, cmd_latency ≈ +12, none n.s.); this is an indirect, cross-platform comparison.
+>
 > 1. **The "D34-Integral" arm is not the locked D34.** `scripts/rtma_v2_eval.py:237` runs `gate_beta=0.05, gate_lo=0.25, gate_hi=0.50, i_max=2^-3`. The locked D34 (`archive/S5_integral_threshold/integral_choice.json`) is `gate_beta=2^-6, lo=0.2, hi=0.4, i_max=2^-4`; the S5 screen rejected the `imax3` variant. **All "beats D34 on 8 conditions / up to +30.8" claims are suspended** until track X1, a locked-D34 re-baseline that is now running, reports.
 > 2. **"Beats CNN-RMA on 13/14" is false as a statistical claim.** ReS-RMA-v2 is numerically ≥ CNN on 13/14 conditions: 11 higher, 2 ties (steer_neg, compound_sb_yaw) and 1 lower (triple_shift 56.7 vs 57.1). **0/14 of these differences are Holm-significant.** Pooled over the 13 shifts the difference is +3.3 [+1.0, +5.7] pts, which is exploratory and was not pre-registered. The comparison is also **confounded with recipe and budget**:
 >    * The CNN is the v1 checkpoint, reused without retraining.

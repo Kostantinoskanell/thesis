@@ -1,0 +1,502 @@
+{
+ "rules": "see scripts/x1_gifs.py docstring / preregistration.json",
+ "gifs": [
+  {
+   "cond": "cmd_latency",
+   "kind": "divergent",
+   "seed": 63002,
+   "net": 0,
+   "ep": 0,
+   "rule": "D34-locked != D34-RTMAvar",
+   "outcomes": {
+    "D34-RTMAvar": 0.0,
+    "D34-locked": 1.0,
+    "Frozen": 0.0
+   },
+   "panels": {
+    "Frozen": {
+     "replay": [
+      [
+       0,
+       327
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       327
+      ]
+     ],
+     "match": true,
+     "final": "static collision",
+     "t_end": 13.08
+    },
+    "D34-locked": {
+     "replay": [
+      [
+       1,
+       288
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       288
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 11.52,
+     "trace_summary": {
+      "frac_gate_open_c>0": 0.5173611111111112,
+      "max_abs_s": 0.5153965835263076,
+      "Ik0_end": 0.022922085014356365,
+      "max_abs_Ik0": 0.02729948027722098,
+      "n_sign_changes_s": 0,
+      "action_counts": {
+       "0": 193,
+       "1": 81,
+       "2": 14,
+       "3": 0
+      }
+     }
+    },
+    "D34-RTMAvar": {
+     "replay": [
+      [
+       0,
+       248
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       248
+      ]
+     ],
+     "match": true,
+     "final": "static collision",
+     "t_end": 9.92,
+     "trace_summary": {
+      "frac_gate_open_c>0": 0.592741935483871,
+      "max_abs_s": 0.9269022734871225,
+      "Ik0_end": 0.03168737245579274,
+      "max_abs_Ik0": 0.04361055331550471,
+      "n_sign_changes_s": 9,
+      "action_counts": {
+       "0": 29,
+       "1": 152,
+       "2": 63,
+       "3": 4
+      }
+     }
+    }
+   },
+   "gif": "gifs/gif_cmd_latency_divergent_net0_seed63002_ep0.gif",
+   "gif_kb": 286.7
+  },
+  {
+   "cond": "cmd_latency",
+   "kind": "allfail",
+   "seed": 63000,
+   "net": 0,
+   "ep": 0,
+   "rule": "all three fail",
+   "outcomes": {
+    "D34-RTMAvar": 0.0,
+    "D34-locked": 0.0,
+    "Frozen": 0.0
+   },
+   "panels": {
+    "Frozen": {
+     "replay": [
+      [
+       0,
+       1501
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       1501
+      ]
+     ],
+     "match": true,
+     "final": "timeout",
+     "t_end": 60.04
+    },
+    "D34-locked": {
+     "replay": [
+      [
+       0,
+       505
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       505
+      ]
+     ],
+     "match": true,
+     "final": "static collision",
+     "t_end": 20.2,
+     "trace_summary": {
+      "frac_gate_open_c>0": 0.7960396039603961,
+      "max_abs_s": 0.7158986044057176,
+      "Ik0_end": -0.012354880311553672,
+      "max_abs_Ik0": 0.04072012751334304,
+      "n_sign_changes_s": 5,
+      "action_counts": {
+       "0": 39,
+       "1": 194,
+       "2": 272,
+       "3": 0
+      }
+     }
+    },
+    "D34-RTMAvar": {
+     "replay": [
+      [
+       0,
+       1501
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       1501
+      ]
+     ],
+     "match": true,
+     "final": "timeout",
+     "t_end": 60.04,
+     "trace_summary": {
+      "frac_gate_open_c>0": 0.916055962691539,
+      "max_abs_s": 0.9999754831969483,
+      "Ik0_end": 0.09058808611591201,
+      "max_abs_Ik0": 0.09058808611591201,
+      "n_sign_changes_s": 14,
+      "action_counts": {
+       "0": 82,
+       "1": 1032,
+       "2": 385,
+       "3": 2
+      }
+     }
+    }
+   },
+   "gif": "gifs/gif_cmd_latency_allfail_net0_seed63000_ep0.gif",
+   "gif_kb": 371.7
+  },
+  {
+   "cond": "none",
+   "kind": "divergent",
+   "seed": 63000,
+   "net": 1,
+   "ep": 2,
+   "rule": "D34-locked != D34-RTMAvar",
+   "outcomes": {
+    "D34-RTMAvar": 1.0,
+    "D34-locked": 0.0,
+    "Frozen": 0.0
+   },
+   "panels": {
+    "Frozen": {
+     "replay": [
+      [
+       1,
+       295
+      ],
+      [
+       1,
+       317
+      ],
+      [
+       0,
+       213
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       295
+      ],
+      [
+       1,
+       317
+      ],
+      [
+       0,
+       213
+      ]
+     ],
+     "match": true,
+     "final": "dynamic collision",
+     "t_end": 8.52
+    },
+    "D34-locked": {
+     "replay": [
+      [
+       1,
+       310
+      ],
+      [
+       1,
+       328
+      ],
+      [
+       0,
+       210
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       310
+      ],
+      [
+       1,
+       328
+      ],
+      [
+       0,
+       210
+      ]
+     ],
+     "match": true,
+     "final": "dynamic collision",
+     "t_end": 8.4,
+     "trace_summary": {
+      "frac_gate_open_c>0": 0.23333333333333334,
+      "max_abs_s": 0.33598947662277895,
+      "Ik0_end": -0.007348951312653156,
+      "max_abs_Ik0": 0.013373242573228056,
+      "n_sign_changes_s": 0,
+      "action_counts": {
+       "0": 167,
+       "1": 10,
+       "2": 33,
+       "3": 0
+      }
+     }
+    },
+    "D34-RTMAvar": {
+     "replay": [
+      [
+       1,
+       335
+      ],
+      [
+       1,
+       309
+      ],
+      [
+       1,
+       301
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       335
+      ],
+      [
+       1,
+       309
+      ],
+      [
+       1,
+       301
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 12.04,
+     "trace_summary": {
+      "frac_gate_open_c>0": 0.1461794019933555,
+      "max_abs_s": 0.7621731147446675,
+      "Ik0_end": -0.008394645246870907,
+      "max_abs_Ik0": 0.02264154824638023,
+      "n_sign_changes_s": 1,
+      "action_counts": {
+       "0": 265,
+       "1": 8,
+       "2": 28,
+       "3": 0
+      }
+     }
+    }
+   },
+   "gif": "gifs/gif_none_divergent_net1_seed63000_ep2.gif",
+   "gif_kb": 281.0
+  },
+  {
+   "cond": "none",
+   "kind": "allfail",
+   "seed": 63000,
+   "net": 0,
+   "ep": 3,
+   "rule": "all three fail",
+   "outcomes": {
+    "D34-RTMAvar": 0.0,
+    "D34-locked": 0.0,
+    "Frozen": 0.0
+   },
+   "panels": {
+    "Frozen": {
+     "replay": [
+      [
+       1,
+       315
+      ],
+      [
+       1,
+       313
+      ],
+      [
+       1,
+       312
+      ],
+      [
+       0,
+       73
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       315
+      ],
+      [
+       1,
+       313
+      ],
+      [
+       1,
+       312
+      ],
+      [
+       0,
+       73
+      ]
+     ],
+     "match": true,
+     "final": "dynamic collision",
+     "t_end": 2.92
+    },
+    "D34-locked": {
+     "replay": [
+      [
+       1,
+       342
+      ],
+      [
+       1,
+       327
+      ],
+      [
+       0,
+       322
+      ],
+      [
+       0,
+       79
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       342
+      ],
+      [
+       1,
+       327
+      ],
+      [
+       0,
+       322
+      ],
+      [
+       0,
+       79
+      ]
+     ],
+     "match": true,
+     "final": "dynamic collision",
+     "t_end": 3.16,
+     "trace_summary": {
+      "frac_gate_open_c>0": 0.4050632911392405,
+      "max_abs_s": 0.29281561879238527,
+      "Ik0_end": 0.0004460651138895239,
+      "max_abs_Ik0": 0.003471507843073062,
+      "n_sign_changes_s": 1,
+      "action_counts": {
+       "0": 56,
+       "1": 22,
+       "2": 1,
+       "3": 0
+      }
+     }
+    },
+    "D34-RTMAvar": {
+     "replay": [
+      [
+       1,
+       561
+      ],
+      [
+       1,
+       303
+      ],
+      [
+       0,
+       250
+      ],
+      [
+       0,
+       374
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       561
+      ],
+      [
+       1,
+       303
+      ],
+      [
+       0,
+       250
+      ],
+      [
+       0,
+       374
+      ]
+     ],
+     "match": true,
+     "final": "static collision",
+     "t_end": 14.96,
+     "trace_summary": {
+      "frac_gate_open_c>0": 0.48663101604278075,
+      "max_abs_s": 0.6866911691631213,
+      "Ik0_end": 0.006652722408766377,
+      "max_abs_Ik0": 0.01715942794508929,
+      "n_sign_changes_s": 3,
+      "action_counts": {
+       "0": 236,
+       "1": 79,
+       "2": 59,
+       "3": 0
+      }
+     }
+    }
+   },
+   "gif": "gifs/gif_none_allfail_net0_seed63000_ep3.gif",
+   "gif_kb": 282.6
+  }
+ ],
+ "all_match": true
+}

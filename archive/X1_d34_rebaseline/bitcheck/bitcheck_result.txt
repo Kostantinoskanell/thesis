@@ -1,0 +1,10 @@
+Frozen      cmd_latency  net 0 seed 4200: 8/8 episodes identical to S5 ev_cmd_latency [Frozen SNNv2] (wall 3.9 s, 0.48 s/ep, worker rss 739 MB)
+D30-locked  cmd_latency  net 0 seed 4200: 8/8 episodes identical to S5 ev_cmd_latency [ThreshAdapt gated SNNv2] (wall 3.2 s, 0.40 s/ep, worker rss 740 MB)
+D34-locked  cmd_latency  net 0 seed 4200: 8/8 episodes identical to S5 ev_cmd_latency [ThreshIntegral SNNv2] (wall 3.9 s, 0.48 s/ep, worker rss 740 MB)
+Frozen      cmd_latency  net 2 seed 4211: 8/8 episodes identical to S5 ev_cmd_latency [Frozen SNNv2] (wall 3.1 s, 0.38 s/ep, worker rss 739 MB)
+D30-locked  cmd_latency  net 2 seed 4211: 8/8 episodes identical to S5 ev_cmd_latency [ThreshAdapt gated SNNv2] (wall 3.3 s, 0.41 s/ep, worker rss 827 MB)
+D34-locked  cmd_latency  net 2 seed 4211: 8/8 episodes identical to S5 ev_cmd_latency [ThreshIntegral SNNv2] (wall 3.4 s, 0.43 s/ep, worker rss 828 MB)
+Frozen      none         net 1 seed 4203: 8/8 episodes identical to S5 ev_none [Frozen SNNv2] (wall 2.3 s, 0.28 s/ep, worker rss 828 MB)
+D30-locked  none         net 1 seed 4203: 8/8 episodes identical to S5 ev_none [ThreshAdapt gated SNNv2] (wall 2.2 s, 0.28 s/ep, worker rss 878 MB)
+D34-locked  none         net 1 seed 4203: 8/8 episodes identical to S5 ev_none [ThreshIntegral SNNv2] (wall 2.6 s, 0.32 s/ep, worker rss 869 MB)
+MuJoCo 3.17.0; ALL OK: True

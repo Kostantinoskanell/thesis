@@ -1,0 +1,250 @@
+{
+ "id": "X1_d34_rebaseline",
+ "date": "2026-12-08 03:08",
+ "machine": "PC 2 (Linux, MuJoCo 3.17.0, <= 4 workers, OMP_NUM_THREADS=1)",
+ "status": "pre-registered before any X1 evaluation episode (the only episodes run so far are the bitcheck re-runs of archived S5 seeds 4200/4211/4203, bitcheck/bitcheck_result.txt)",
+ "why": "Audit: D42 (archive/RTMA_v2_heavy) compares its adapters against a 'D34-Integral' arm built in scripts/rtma_v2_eval.py:244 with gate_beta=0.05, gate_lo=0.25, gate_hi=0.50, i_max=2^-3, which is NOT the locked D34 (S5 integral_choice.json: gate_beta=2^-6, gate_lo=0.2, gate_hi=0.4, i_max=2^-4; the imax3 clamp was rejected by S5's own screening). D42 claims ReS-RMA-v2 beats D34 by up to +30.8 pts and that 'D34 crashes on cmd_latency' (-10.8 vs Frozen). The v1 script scripts/rtma_eval.py:162 builds 'D30 gated' with the same non-locked gate (beta 0.05, lo 0.25, hi 0.50) instead of S4' gate_choice.json (beta 2^-6, lo 0.2, hi 0.4).",
+ "questions": {
+  "Q1_primary": "D34-locked - Frozen per condition on the D42 14-condition suite (Holm over 14), especially cmd_latency and none.",
+  "Q2_primary": "D34-locked - D34-RTMAvar per condition (Holm over 14): does the parameter change explain D42's D34 'crash'?",
+  "Q3_secondary": "Platform reproducibility: D34-RTMAvar - Frozen on PC 2 vs the same contrast in D42's eval_v2_primary.csv (PC 1, MuJoCo 3.10.0), unit-matched.",
+  "Q4_indirect": "Indirect, cross-platform: ReS-RMA-v2 (PC 1, Delta vs PC-1 Frozen) - D34-locked (PC 2, Delta vs PC-2 Frozen), unit-matched; descriptive only, never a confirmatory claim."
+ },
+ "arms": {
+  "Frozen": {
+   "controller": "Frozen SNNv2",
+   "kwargs": {}
+  },
+  "D34-locked": {
+   "controller": "ThreshIntegral SNNv2",
+   "kwargs": {
+    "eta": 0.0009765625,
+    "gate_gain": 1.0,
+    "gate_beta": 0.015625,
+    "gate_rev": 0.03125,
+    "gate_lo": 0.2,
+    "gate_hi": 0.4,
+    "eta_i": 0.001953125,
+    "lam_i": 0.00390625,
+    "k_sign": "true",
+    "i_max": 0.0625
+   }
+  },
+  "D34-RTMAvar": {
+   "controller": "ThreshIntegral SNNv2",
+   "kwargs": {
+    "eta": 0.0009765625,
+    "gate_beta": 0.05,
+    "gate_lo": 0.25,
+    "gate_hi": 0.5,
+    "eta_i": 0.001953125,
+    "lam_i": 0.00390625,
+    "i_max": 0.125
+   }
+  },
+  "D30-locked": {
+   "controller": "ThreshAdapt gated SNNv2",
+   "kwargs": {
+    "eta": 0.0009765625,
+    "gate_gain": 1.0,
+    "gate_beta": 0.015625,
+    "gate_rev": 0.03125,
+    "gate_lo": 0.2,
+    "gate_hi": 0.4
+   }
+  },
+  "D30-RTMAvar": {
+   "controller": "ThreshAdapt gated SNNv2",
+   "kwargs": {
+    "eta": 0.0009765625,
+    "gate_beta": 0.05,
+    "gate_lo": 0.25,
+    "gate_hi": 0.5
+   }
+  }
+ },
+ "arm_notes": {
+  "Frozen": "SNN v2, no plasticity (the same object D42 calls Frozen).",
+  "D34-locked": "S5 integral_choice.json params verbatim (variant imax4); unpassed params = class defaults (alpha 2^-3, lam 2^-8, dmax 2^-2, z_clip default), as in S5's runner.",
+  "D34-RTMAvar": "verbatim kwargs of scripts/rtma_v2_eval.py:244 (D42 'D34-Integral'); unpassed = class defaults (gate_gain 1, gate_rev 2^-5, k_sign 'true', alpha/lam/dmax defaults). Differs from locked in gate_beta (0.05 vs 0.015625), gate_lo (0.25 vs 0.2), gate_hi (0.50 vs 0.4), i_max (0.125 vs 0.0625).",
+  "D30-locked": "S4' gate_choice.json params verbatim (= S5 'ThreshAdapt gated SNNv2').",
+  "D30-RTMAvar": "verbatim kwargs of scripts/rtma_eval.py:162 (v1 RTMA 'd30_gated'); differs from locked in gate_beta (0.05 vs 0.015625), gate_lo (0.25 vs 0.2), gate_hi (0.50 vs 0.4)."
+ },
+ "construction_check": "bitcheck/bitcheck_result.txt: this runner reproduces archived PC-2 S5 rows episode-for-episode for Frozen, D30-locked and D34-locked (cmd_latency x2 units, none x1 unit, 8 eps each). Effective params of every arm are read back from the constructed controller and written to run_<block>.json.",
+ "conditions": "the 14 primary conditions of scripts/rtma_v2_eval.py (COND_SPECS / build_env, imported unchanged): none, steer_pos, steer_neg, steer_extreme, lidar_yaw_pos, lidar_yaw_neg, lidar_yaw_45, cmd_latency, compound_sb_lat, compound_sb_yaw, triple_shift, steer_flip, yaw_flip, onset_offset_onset; onset 3.0 s; 60 s episodes.",
+ "blocks": {
+  "primary": {
+   "conds": [
+    "none",
+    "steer_pos",
+    "steer_neg",
+    "steer_extreme",
+    "lidar_yaw_pos",
+    "lidar_yaw_neg",
+    "lidar_yaw_45",
+    "cmd_latency",
+    "compound_sb_lat",
+    "compound_sb_yaw",
+    "triple_shift",
+    "steer_flip",
+    "yaw_flip",
+    "onset_offset_onset"
+   ],
+   "arms": [
+    "Frozen",
+    "D34-locked",
+    "D34-RTMAvar",
+    "D30-locked",
+    "D30-RTMAvar"
+   ],
+   "seeds": [
+    63000,
+    63019
+   ],
+   "eps": 4
+  },
+  "focus_ext": {
+   "conds": [
+    "cmd_latency",
+    "none"
+   ],
+   "arms": [
+    "Frozen",
+    "D34-locked",
+    "D34-RTMAvar"
+   ],
+   "seeds": [
+    63300,
+    63359
+   ],
+   "eps": 4
+  }
+ },
+ "block_notes": {
+  "primary": "D42-matched units: nets 0-2 x seeds 63000..63019 (60 units) x 4 eps; env seed 100*seed+ep, controller seed = unit seed, controller state carried across the 4 episodes (exactly D42's _run_unit).",
+  "focus_ext": "power extension for the two focus conditions only (cmd_latency, none) and the three D34 arms: 180 fresh units (seeds 63300..63359, never used before), same unit structure. Reason: at D42's design (60 units x 4 eps, paired SD ~18-26 pts) the Holm-14 MDE is ~9-13 pts, too coarse to separate S5's -3 pt latency cost from D42's -10.8 'crash'."
+ },
+ "units_and_unit_of_analysis": "unit = (net, seed); unit success = mean over its 4 episodes; all contrasts paired on units.",
+ "hypotheses": {
+  "H1_none": "D34-locked ~ Frozen on none (S5 PC-2: +0.6 [-1.2, +2.3]); expected TOST +-5 pass in the focus analysis (240 units); at 60 units TOST may be underpowered.",
+  "H2_cmd_latency": "D34-locked - Frozen on cmd_latency is a small cost (S5 PC-2: -3.1 [-4.7, -1.6]), not a -10.8 'crash'. Test: non-inferiority at margin -5 (one-sided t, alpha 0.05) in the focus analysis; also report whether the CI excludes -10.8.",
+  "H3_param_effect": "D34-locked - D34-RTMAvar > 0 on cmd_latency (if D42's -10.8 reproduces on PC 2); two-sided, no directional prior on the other 13 conditions.",
+  "H4_platform": "D34-RTMAvar - Frozen on PC 2 reproduces D42's PC-1 values within noise (no prior direction)."
+ },
+ "statistics": {
+  "primary_test": "paired t-test on unit means (two-sided), Holm-Bonferroni over the 14 conditions within each contrast family",
+  "families_primary": {
+   "F1": "D34-locked - Frozen (14)",
+   "F2": "D34-locked - D34-RTMAvar (14)"
+  },
+  "families_secondary": {
+   "F3": "D34-RTMAvar - Frozen (14)",
+   "F4": "D30-locked - Frozen (14)",
+   "F5": "D30-RTMAvar - Frozen (14)",
+   "F6": "D30-locked - D30-RTMAvar (14)",
+   "F7": "D34-locked - D30-locked (14; integral term on top of the locked gate)"
+  },
+  "focus_family": "cmd_latency and none, primary 60 + focus_ext 180 = 240 units: D34-locked - Frozen, D34-locked - D34-RTMAvar, D34-RTMAvar - Frozen -> 6 tests, Holm over 6; plus the H2 non-inferiority test (margin 5) and TOST +-5 for none.",
+  "also_reported": "Wilcoxon signed-rank, sign-flip permutation p (20000 flips, as D42), 95 % bootstrap CI (10000 resamples of units), outcome split (success / timeout / static collision / moving collision / fall).",
+  "tost": "+-5 pts, two one-sided t-tests on unit differences, alpha 0.05",
+  "verdict_rule": "beats: Delta>0 & p_holm<0.05; worse: Delta<0 & p_holm<0.05; equivalent: TOST p<0.05; else inconclusive",
+  "platform_Q3": "per condition dd_u = [D34-RTMAvar - Frozen]_PC2,u - [D34-Integral - Frozen]_PC1,u (unit-matched), mean + 95 % bootstrap CI; pooled over the 14 conditions with a unit cluster bootstrap; 'reproduced' = pooled TOST +-5 passes AND for each condition where D42 reported a Holm-significant D34 effect the PC-2 Delta has the same sign and its 95 % CI contains the PC-1 point value. Frozen PC2 vs PC1 episode-level agreement reported descriptively.",
+  "indirect_Q4": "per condition [ReS-RMA-v2 - Frozen]_PC1,u - [D34-locked - Frozen]_PC2,u, unit-matched, mean + 95 % bootstrap CI; shown next to D42's direct ReS-RMA-v2 - D34-Integral (PC 1) and the indirect version with D34-RTMAvar (PC 2) so the platform and parameter parts can be separated. Labelled INDIRECT + CROSS-PLATFORM; no Holm verdicts.",
+  "exploratory": "mechanism columns (gate closure fraction, integral saturation, integral drive) by arm; anything chosen after seeing results is labelled exploratory."
+ },
+ "mde": {
+  "source": "paired unit SD of D42 D34-Integral - Frozen per condition (PC 1)",
+  "paired_sd_pts": {
+   "none": 18.0,
+   "steer_pos": 27.5,
+   "steer_neg": 29.9,
+   "steer_extreme": 18.7,
+   "lidar_yaw_pos": 22.9,
+   "lidar_yaw_neg": 21.6,
+   "lidar_yaw_45": 18.5,
+   "cmd_latency": 26.2,
+   "compound_sb_lat": 31.0,
+   "compound_sb_yaw": 28.7,
+   "triple_shift": 29.3,
+   "steer_flip": 29.6,
+   "yaw_flip": 27.7,
+   "onset_offset_onset": 26.3
+  },
+  "primary_60_units_alpha_0.05/14_power_0.8_pts": {
+   "none": 9.1,
+   "steer_pos": 13.8,
+   "steer_neg": 15.0,
+   "steer_extreme": 9.4,
+   "lidar_yaw_pos": 11.5,
+   "lidar_yaw_neg": 10.9,
+   "lidar_yaw_45": 9.3,
+   "cmd_latency": 13.2,
+   "compound_sb_lat": 15.6,
+   "compound_sb_yaw": 14.4,
+   "triple_shift": 14.7,
+   "steer_flip": 14.9,
+   "yaw_flip": 13.9,
+   "onset_offset_onset": 13.2
+  },
+  "focus_240_units_alpha_0.05/6_power_0.8_pts": {
+   "cmd_latency": 5.9,
+   "none": 4.1
+  },
+  "note": "TOST +-5 at 60 units needs |Delta| small and SD <~ 15 to pass; inconclusive is the expected verdict for many primary-block cells. This is a property of the D42 design."
+ },
+ "d42_reference_values_pts": {
+  "D34-Integral_minus_Frozen": {
+   "cmd_latency": -10.83,
+   "compound_sb_lat": 17.08,
+   "compound_sb_yaw": 6.67,
+   "lidar_yaw_45": -5.42,
+   "lidar_yaw_neg": -0.83,
+   "lidar_yaw_pos": -3.75,
+   "none": -5.83,
+   "onset_offset_onset": -8.33,
+   "steer_extreme": 12.08,
+   "steer_flip": -5.83,
+   "steer_neg": -5.42,
+   "steer_pos": 16.67,
+   "triple_shift": 12.08,
+   "yaw_flip": -2.08
+  }
+ },
+ "gifs": {
+  "conditions": [
+   "cmd_latency",
+   "none"
+  ],
+  "panels": [
+   "Frozen",
+   "D34-locked",
+   "D34-RTMAvar"
+  ],
+  "rule_divergent": "primary block: first (seed, net, ep) in sorted order where reached(D34-locked) != reached(D34-RTMAvar); if none, first where the three arms do not all agree.",
+  "rule_all_fail": "primary block: first (seed, net, ep) in sorted order where all three arms fail.",
+  "replay_check": "re-drive episodes 0..ep with state carried; (reached, steps) must match the CSV for every episode 0..ep of every panel -> gifs/replay_check.json",
+  "extras": "6-frame strip PNG per GIF + gate signal s / integral projection traces for the two adaptive panels"
+ },
+ "resources": "<= 4 workers, OMP_NUM_THREADS=1, gc.collect() per episode, wait if MemAvailable < 8 GB, RSS budget 5 GB total",
+ "hashed_files": {
+  "scripts/x1_runner.py": "cee7ec078a1d50adce79bc79b107ec0f6faeeeea3cf496871b59d9fb4a816dc9",
+  "scripts/x1_prereg.py": "fd4734df05b6a47cf7dd9fe2c9d904dfa7ebe008c2838f8ab6579bd0429445b1",
+  "scripts/rtma_v2_eval.py": "51c4561d5330a349788e7d80d8eddf861ac8c7b04f980201018cfc73d325aa0d",
+  "scripts/rtma_eval.py": "421acec08117db2acc3e210536da3b0718fbb24587d37df555dc5c6f6f2f4263",
+  "scripts/p2_shifts.py": "a0ef90279fd244585b1606aaa7b82ed3d3b6c197a2913a4bd0d51e1be228421f",
+  "src/nmc/envs/go2_nav_env.py": "7ea785b8229ca9871e61e5d1246113679520e55de2973f6c42da47985a301743",
+  "src/nmc/controllers/snn_v2.py": "d6b70732748f04cd7b20d635b3ad145405b000b4dc15129636c5086a7c5581fb",
+  "src/nmc/controllers/thresh_integral.py": "db7e3b70e805f61435c94cec04a57607c572436577d8c177532b06a1f12a23a9",
+  "src/nmc/controllers/rtma.py": "73b130f13cde722422e1495bc26928989b4707db158694c80e2d20ea720f3d55",
+  "archive/S5_integral_threshold/integral_choice.json": "6b3f11d3b5709b25f966e535d932559c60cea1216057d326f619638831b4c224",
+  "archive/S4_homeostatic_gate/gate_choice.json": "8974246d9ad4ca1d62c567fba0eb21e92f29ec66ab3952f1136d984892d8af57",
+  "archive/RTMA_v2_heavy/eval_v2_primary.csv": "e6abe00b6544952eac995f2bf2e921315f0b05ef05688853d097d53970d00ccc",
+  "archive/RTMA_v2_heavy/preregistration.json": "bbe7304ed359e75261120b180d47a13fb5c128c951bfeda3cfe6893d359ae6bd",
+  "assets/snn_v2/snn_v2_seed0.pt": "a7dad956c5811eff0c9c6326ac61f7a27e7367f6e4069927d75422c348b20267",
+  "assets/snn_v2/snn_v2_seed1.pt": "4fb0731958aff16425a988a398c26380cc4b42ff161b125e28723792a0ae9c49",
+  "assets/snn_v2/snn_v2_seed2.pt": "6d42273c9c572be7e5ae81fb21f36aac19161d8f54670e14845208541539b8bb",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed0_loading.npz": "e6a7fe7752fb01ee92b70510a148dece434ca9c520b748a7b090615d6e457257",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed1_loading.npz": "426196c0fb046cf90076b93615b7d3055d872a244ecf963c3e0d93d48ca7cc70",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed2_loading.npz": "567c4e3760eeabf5cc4adca8ff54575b37de643214dce03372557467ef307516"
+ }
+}
