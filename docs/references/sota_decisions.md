@@ -1735,7 +1735,11 @@ thing" must have an entry saying why and when to revisit._
     * VSR raises pre-push falls in weak-leg walking (walk_weak_FR05: 22.2 % vs 0 %). The gate fires before the kick, so it is not wake-on-impact. "Matches exactly / completely closes the gap / double dissociation" are unsupported.
   * **Holds.** On these fresh walkers, estimator + Pathway A strongly cuts weak-leg failures. L-RSTDP ≈ Frozen, consistent with L-B. Simulated INT8 ≡ float within ±5.
   * **Status.** Decision downgraded to **candidate**, pending X1/X2 and a matched CNN baseline.
-
-
-
-
+* **X2 result 2026-12-08 (`archive/X2_pathwayA_controls/`, prereg `b15e2c59…` before screening, choice `fa47a7eb…` before evaluation; archived t2c_sp seeds 0–2; 96,000 episodes, 120 walker × block units per cell, hierarchical CIs; lead recomputed the mean-9 contrasts and shares and viewed GIFs).** D43's exact Suite 1 was re-run with D43's Pathway A driven by simple controllers:
+  * **One-line hand-crafted estimator** (`clip(1.5·underreach_rel, 0, 0.72)` + yaw-slip ice channel, no training, no privileged info): **−18.6 pts [−21.6, −16.3]** task failure, mean over 9 shifts. That is **76.9 % [66.8, 83.9] of the Oracle-A gain**, vs D43's L-ReS-RMA at 65.5 % [55.6, 75.4] when re-analysed the same way (indirect: different walkers, different PC).
+  * **Constant all-leg boost** (c = 0.2): 64.2 %. The heuristic beats it by −3.1 [−4.0, −2.1], mostly on weak front legs. The exploratory c = 0.3 equals the heuristic, but costs +2.0 pts nominally.
+  * Nominal safety holds for all arms. Survived-only heading drift on weak_RL_0.6 drops 0.097 → 0.011 rad/s with the heuristic; the constant boost does not fix it.
+  * The heuristic **harms ice** (+3.3 [+0.9, +5.8]), the one place a learned estimator may add value.
+  * **Conclusion:** D43's locomotion gains should be credited to the hand-designed Pathway A. The spiking estimator's added value over a zero-training heuristic is **not demonstrated** (possible exception: ice).
+  * **Next:** a same-walker head-to-head of L-ReS-RMA vs the heuristic. This needs D43's `assets/lrtma/` from PC 1.
+  * Caveat: the current `lrtma.py` hash differs from D43's prereg (VSR added later), so byte-identity of `physics_compensate_action` with D43's run is unconfirmed.

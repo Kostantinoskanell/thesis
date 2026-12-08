@@ -374,3 +374,9 @@ The credentials on this PC are for `stathis-liap`, which has no write access to 
 * **X1 verified.** The locked D34 on cmd_latency is −2.9 (240 units); the variant gives −11.6. The 'D34 crash' was a parameter artefact. GIF viewed.
 * **Pending:** X2 (Pathway-A heuristic controls on archived walkers). The PC-1 assets (`assets/rtma`, `assets/lrtma`, `data/rtma`, `data/lrtma`) are needed to re-run Track 3 arms here.
 * **Note.** 4 `.mp4` files (31 MB) are tracked in git despite the no-video rule; that is the student's decision.
+* **X2 verified (2026-12-08).**
+  * Locks: prereg before screening, choice before evaluation.
+  * Recomputed from 96,000 rows: mean-9 task failure Frozen-TM 52.6 → heuristic 34.0 (−18.6), constant 37.0 (−15.6), oracle 28.4. Shares 76.9 % / 64.2 %; ice +3.3 for the heuristic.
+  * GIF viewed (FR_0.5 rescue): only the FR boost bar lights up for the heuristic; Frozen falls at 13.9 s; the constant boost survives but loops.
+  * Reading: D43's locomotion gain is the hand-designed compensator.
+  * Applied: D43 amendment, ROADMAP row, LRTMA README note, meeting brief.

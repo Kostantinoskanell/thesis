@@ -1,0 +1,21 @@
+cond fell% | mean features over episodes with >=100 alive steps (t>=100)
+none               fell   0.0 n=192 urel_FR=-0.01 urel_FL=+0.02 urel_RR=+0.00 urel_RL=-0.02 ur_FR=+0.11 ur_FL=+0.14 ur_RR=+0.12 ur_RL=+0.10 slip_v=+0.02 slip_w=+0.15
+weak_RL_0.6        fell  24.5 n=183 urel_FR=-0.08 urel_FL=+0.01 urel_RR=-0.02 urel_RL=+0.17 ur_FR=+0.09 ur_FL=+0.19 ur_RR=+0.16 ur_RL=+0.34 slip_v=+0.18 slip_w=+0.36
+weak_FR_0.5        fell  33.3 n=181 urel_FR=+0.10 urel_FL=+0.00 urel_RR=+0.01 urel_RL=-0.10 ur_FR=+0.26 ur_FL=+0.16 ur_RR=+0.17 ur_RL=+0.06 slip_v=+0.10 slip_w=+0.25
+weak_FL_0.5        fell  62.0 n=170 urel_FR=-0.04 urel_FL=+0.24 urel_RR=-0.07 urel_RL=+0.03 ur_FR=+0.11 ur_FL=+0.39 ur_RR=+0.08 ur_RL=+0.18 slip_v=+0.18 slip_w=+0.39
+weak_RL_0.35       fell  64.1 n=156 urel_FR=-0.11 urel_FL=+0.03 urel_RR=-0.03 urel_RL=+0.42 ur_FR=+0.01 ur_FL=+0.14 ur_RR=+0.08 ur_RL=+0.53 slip_v=+0.34 slip_w=+0.40
+weak_FL_RL_0.6     fell  57.8 n=135 urel_FR=-0.13 urel_FL=+0.12 urel_RR=-0.09 urel_RL=+0.16 ur_FR=+0.07 ur_FL=+0.32 ur_RR=+0.11 ur_RL=+0.36 slip_v=+0.24 slip_w=+0.32
+weak_FR_RL_0.55    fell  24.5 n=190 urel_FR=+0.00 urel_FL=-0.03 urel_RR=-0.04 urel_RL=+0.14 ur_FR=+0.23 ur_FL=+0.20 ur_RR=+0.19 ur_RL=+0.36 slip_v=+0.17 slip_w=+0.36
+mid_stride_injury  fell  46.9 n=192 urel_FR=-0.02 urel_FL=+0.02 urel_RR=-0.01 urel_RL=+0.07 ur_FR=+0.13 ur_FL=+0.17 ur_RR=+0.14 ur_RL=+0.22 slip_v=+0.13 slip_w=+0.28
+ice_0.15           fell  85.9 n=148 urel_FR=-0.01 urel_FL=+0.08 urel_RR=+0.10 urel_RL=+0.00 ur_FR=+0.17 ur_FL=+0.25 ur_RR=+0.27 ur_RL=+0.18 slip_v=+0.30 slip_w=+0.98
+payload_4kg        fell   8.3 n=192 urel_FR=+0.01 urel_FL=+0.06 urel_RR=-0.02 urel_RL=-0.05 ur_FR=+0.19 ur_FL=+0.24 ur_RR=+0.16 ur_RL=+0.13 slip_v=+0.03 slip_w=+0.24
+none               max-urel p10/p50/p90 [0.01 0.02 0.05] slip_v p10/50/90 [-0.05 -0.01  0.14]
+weak_RL_0.6        max-urel p10/p50/p90 [0.11 0.17 0.23] slip_v p10/50/90 [0.05 0.14 0.39]
+weak_FR_0.5        max-urel p10/p50/p90 [0.05 0.1  0.17] slip_v p10/50/90 [-0.04  0.08  0.27]
+weak_FL_0.5        max-urel p10/p50/p90 [0.11 0.24 0.36] slip_v p10/50/90 [-0.01  0.21  0.37]
+weak_RL_0.35       max-urel p10/p50/p90 [0.12 0.29 0.87] slip_v p10/50/90 [0.17 0.33 0.5 ]
+weak_FL_RL_0.6     max-urel p10/p50/p90 [0.11 0.17 0.31] slip_v p10/50/90 [0.09 0.24 0.44]
+weak_FR_RL_0.55    max-urel p10/p50/p90 [0.07 0.12 0.25] slip_v p10/50/90 [0.03 0.13 0.41]
+mid_stride_injury  max-urel p10/p50/p90 [0.02 0.06 0.15] slip_v p10/50/90 [0.   0.12 0.29]
+ice_0.15           max-urel p10/p50/p90 [0.03 0.08 0.61] slip_v p10/50/90 [0.15 0.25 0.48]
+payload_4kg        max-urel p10/p50/p90 [0.04 0.06 0.11] slip_v p10/50/90 [-0.05  0.01  0.14]

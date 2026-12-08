@@ -1,8 +1,7 @@
 # Meeting brief — Prof. Hatzilygeroudis (December 2026)
 
 *Prepared 2026-12-08 from the archives, after an independent audit of Track 3. Every number below
-was verified against the raw data (archive paths in brackets). Items marked **[pending X1/X2]**
-are being re-checked by two control experiments running now; fill them in before the meeting.*
+was verified against the raw data (archive paths in brackets). The two audit controls (X1, X2) are done and included.*
 
 ---
 
@@ -69,8 +68,11 @@ RMA (Kumar et al. 2021) than to plasticity.
 * "INT8 passes TOST ±2": pseudo-replicated; with correct units it passes only ±5.
 * "Unseen/zero-shot": the test shifts are new combinations and magnitudes of the three trained shift
   families, not new kinds of shift.
-* Locomotion gains act only through a hand-designed torque compensator; how much the spiking network
-  adds over a simple hand-made estimator is **[pending X2]**. The base walkers were weaker than the
+* Locomotion gains act only through a hand-designed torque compensator. Control X2 on the archived
+  walkers: a one-line hand-made estimator driving the same compensator cuts task failure by −18.6 pts
+  (77 % of the oracle gain), a constant boost gets 64 %, and the spiking adapter got 65 % in D43
+  (indirect comparison). **So the locomotion gain is the compensator's; the spiking estimator's extra
+  value is not shown** (possible exception: ice, where the heuristic fails). The base walkers were weaker than the
   archived walker (falls 68.8 % vs 32.2 % on the same fault), which inflates the effect sizes.
 * Push recovery with the vestibular reflex is **exploratory** (designed after seeing results, same
   seeds); overall it is below the teacher (44 % vs 49 %), not equal.
@@ -94,8 +96,9 @@ RMA (Kumar et al. 2021) than to plasticity.
 2. **"What is new vs RMA (Kumar 2021) / SMA (Schmidgall 2023)?"** A spiking, zero-write estimator on
    reafference signals, int8-ready, and a controlled comparison against synaptic plasticity on the
    same robot. Not the RMA idea itself.
-3. **"How much does the SNN do vs the hand-designed parts?"** Being measured (X2). Be ready to say the
-   corrections are engineered.
+3. **"How much does the SNN do vs the hand-designed parts?"** In navigation: a lot (no simple
+   estimator baseline yet, but large yaw gains). In locomotion: X2 shows a hand-made estimator does as
+   well, so the honest claim is the compensator, plus a spiking estimator that is int8-ready.
 4. **"Sample sizes?"** 3 trained networks/walkers, 60–120 paired units per cell; many smaller effects
    (< 7–10 pts) are below detection power.
 5. **"Why no FPGA synthesis yet?"** Prioritised simulation results; synthesis needs no board — propose
@@ -108,7 +111,7 @@ RMA (Kumar et al. 2021) than to plasticity.
 1. Accept the negative plasticity result + "safety layer" framing as the main thesis line, with
    Track 3 as the constructive answer?
 2. Scope for the remaining time: (a) FPGA synthesis of the navigator + adapter (no board needed),
-   (b) fair CNN baseline + X1/X2 controls for Track 3, (c) the moving-obstacle gap (M12) — which first?
+   (b) fair CNN baseline + same-walker spiking-vs-heuristic test for Track 3, (c) the moving-obstacle gap (M12) — which first?
 3. Is buying/borrowing a board (Ultra96-V2 or KV260 + INA228) realistic, or should the thesis stop at
    synthesis reports?
 4. Thesis length and language; deadline.

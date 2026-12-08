@@ -1,0 +1,25 @@
+picked rescue: walker 0 seed 75000 cmd yawR0.8 (chunk 75000)
+  Frozen-TM: fell 1 steps 695 task_fail 1 xy 0.139 wz +0.238 e [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | replay==log True
+  Heuristic-A: fell 0 steps 1000 task_fail 0 xy 0.110 wz +0.153 e [0.5128, 0.0123, 0.0015, 0.031, 0.032, 0.0] | replay==log True
+  Constant-A: fell 0 steps 1000 task_fail 0 xy 0.111 wz +0.212 e [0.2, 0.2, 0.2, 0.2, 0.0, 0.0] | replay==log True
+  Oracle-A: fell 0 steps 1000 task_fail 0 xy 0.102 wz +0.146 e [0.5, 0.0, 0.0, 0.0, 0.0, 0.0] | replay==log True
+archive/X2_pathwayA_controls/gifs/weak_FR_0.5_rescue.gif: 167 frames, 5718 KB; strip frames [0, 33, 66, 99, 132, 166]
+picked allfail: walker 0 seed 75000 cmd fwd1.0 (chunk 75000)
+  Frozen-TM: fell 1 steps 825 task_fail 1 xy 0.320 wz +0.005 e [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | replay==log True
+  Heuristic-A: fell 1 steps 236 task_fail 1 xy 0.465 wz +0.150 e [0.0291, 0.0509, 0.061, 0.0029, 0.3124, 0.0] | replay==log True
+  Constant-A: fell 1 steps 772 task_fail 1 xy 0.230 wz -0.035 e [0.2, 0.2, 0.2, 0.2, 0.0, 0.0] | replay==log True
+  Oracle-A: fell 0 steps 1000 task_fail 1 xy 0.451 wz -0.138 e [0.5, 0.0, 0.0, 0.0, 0.0, 0.0] | replay==log True
+archive/X2_pathwayA_controls/gifs/weak_FR_0.5_allfail.gif: 167 frames, 5019 KB; strip frames [0, 33, 66, 99, 132, 166]
+picked rescue: walker 0 seed 75000 cmd fwd0.6 (chunk 75000)
+  Frozen-TM: fell 1 steps 949 task_fail 1 xy 0.293 wz +0.100 e [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | replay==log True
+  Heuristic-A: fell 0 steps 1000 task_fail 0 xy 0.282 wz +0.072 e [0.0, 0.2391, 0.0, 0.2369, 0.2458, 0.0] | replay==log True
+  Constant-A: fell 0 steps 1000 task_fail 0 xy 0.269 wz +0.138 e [0.2, 0.2, 0.2, 0.2, 0.0, 0.0] | replay==log True
+  Oracle-A: fell 0 steps 1000 task_fail 0 xy 0.303 wz -0.027 e [0.0, 0.4, 0.0, 0.4, 0.0, 0.0] | replay==log True
+archive/X2_pathwayA_controls/gifs/weak_FL_RL_0.6_rescue.gif: 167 frames, 5810 KB; strip frames [0, 33, 66, 99, 132, 166]
+picked allfail: walker 0 seed 75000 cmd fwd1.0 (chunk 75000)
+  Frozen-TM: fell 1 steps 223 task_fail 1 xy 0.567 wz +0.100 e [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | replay==log True
+  Heuristic-A: fell 0 steps 1000 task_fail 1 xy 0.631 wz +0.068 e [0.001, 0.2638, 0.0036, 0.317, 0.3445, 0.0] | replay==log True
+  Constant-A: fell 1 steps 598 task_fail 1 xy 0.522 wz +0.113 e [0.2, 0.2, 0.2, 0.2, 0.0, 0.0] | replay==log True
+  Oracle-A: fell 0 steps 1000 task_fail 1 xy 0.667 wz -0.024 e [0.0, 0.4, 0.0, 0.4, 0.0, 0.0] | replay==log True
+archive/X2_pathwayA_controls/gifs/weak_FL_RL_0.6_allfail.gif: 167 frames, 4816 KB; strip frames [0, 33, 66, 99, 132, 166]
+ALLDONE

@@ -1,0 +1,112 @@
+{
+ "args": {
+  "cond": "weak_FL_RL_0.6",
+  "pick": "allfail",
+  "log": "/home/ricky-stanicky/Bobot_Kanellos/thesis/archive/X2_pathwayA_controls/results/eval.jsonl",
+  "every": 6,
+  "w": 280,
+  "h": 210,
+  "out": "archive/X2_pathwayA_controls/gifs/weak_FL_RL_0.6_allfail.gif"
+ },
+ "walker": 0,
+ "seed": 75000,
+ "cmd": "fwd1.0",
+ "checks": [
+  {
+   "arm": "Frozen-TM",
+   "identical": true,
+   "diff": {},
+   "row": {
+    "fell": 1,
+    "task_fail": 1,
+    "steps": 223,
+    "xy_err": 0.5667,
+    "wz_err": 0.31408,
+    "wz_signed": 0.09992,
+    "e_mean": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "boost_on_frac": 0.0,
+    "ice_on_frac": 0.0,
+    "da_mean": 0.0
+   }
+  },
+  {
+   "arm": "Heuristic-A",
+   "identical": true,
+   "diff": {},
+   "row": {
+    "fell": 0,
+    "task_fail": 1,
+    "steps": 1000,
+    "xy_err": 0.63073,
+    "wz_err": 0.21044,
+    "wz_signed": 0.0675,
+    "e_mean": [
+     0.001,
+     0.2638,
+     0.0036,
+     0.317,
+     0.3445,
+     0.0
+    ],
+    "boost_on_frac": 0.9768,
+    "ice_on_frac": 0.7095,
+    "da_mean": 0.06891
+   }
+  },
+  {
+   "arm": "Constant-A",
+   "identical": true,
+   "diff": {},
+   "row": {
+    "fell": 1,
+    "task_fail": 1,
+    "steps": 598,
+    "xy_err": 0.52167,
+    "wz_err": 0.29958,
+    "wz_signed": 0.11332,
+    "e_mean": [
+     0.2,
+     0.2,
+     0.2,
+     0.2,
+     0.0,
+     0.0
+    ],
+    "boost_on_frac": 1.0,
+    "ice_on_frac": 0.0,
+    "da_mean": 0.07202
+   }
+  },
+  {
+   "arm": "Oracle-A",
+   "identical": true,
+   "diff": {},
+   "row": {
+    "fell": 0,
+    "task_fail": 1,
+    "steps": 1000,
+    "xy_err": 0.66721,
+    "wz_err": 0.17875,
+    "wz_signed": -0.0237,
+    "e_mean": [
+     0.0,
+     0.4,
+     0.0,
+     0.4,
+     0.0,
+     0.0
+    ],
+    "boost_on_frac": 1.0,
+    "ice_on_frac": 0.0,
+    "da_mean": 0.08491
+   }
+  }
+ ]
+}

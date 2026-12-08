@@ -2,6 +2,8 @@
 
 > **Audit 2026-12-08 (lead + 3 independent audits; read before the results).** The CSV arithmetic is correct, train/eval seeds are disjoint, and no test-time privileged leak was found. The original text below is unchanged except for inline `[corrected: …]` notes. Push recovery has its own short block in §8.
 >
+> **X2 update (2026-12-08, `archive/X2_pathwayA_controls/`):** on the archived t2c_sp walkers, a one-line hand-crafted estimator driving the same Pathway A gives −18.6 pts [−21.6, −16.3] (77 % of the oracle gain), and a constant all-leg boost gives 64 %. That is versus 65 % [55.6, 75.4] for L-ReS-RMA here (indirect comparison). The locomotion gains belong to Pathway A; the spiking estimator's added value is not demonstrated (possible exception: ice, where the heuristic hurts +3.3).
+>
 > 1. **Credit for the spiking adapter is suspended pending track X2.**
 >    * Every adapter gain acts only through the hand-designed `physics_compensate_action` (Pathway A). No arm tests Pathway A driven by a simple hand-crafted estimator.
 >    * An audit pilot on the archived walkers suggests a zero-training heuristic recovers about 56–69 % of the oracle headroom. ReS-RMA recovers 65 %.

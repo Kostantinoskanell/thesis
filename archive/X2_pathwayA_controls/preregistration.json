@@ -1,0 +1,315 @@
+{
+ "study": "X2_pathwayA_controls",
+ "written": "2026-12-08 03:12:30",
+ "question": "Does D43's hand-designed Pathway A (physics_compensate_action, phys_scale 0.85), driven by a one-line hand-crafted estimator from LocoReafferenceExtractor features (no learning, no privileged info), reduce task failure of the ARCHIVED L9 t2c_sp walkers under D43's Suite-1 shifts; does it beat a constant all-leg boost (generic stiffening); and what share of the privileged Oracle-A headroom does it capture, compared (indirectly) with D43's L-ReS-RMA share?",
+ "walkers": {
+  "files": [
+   "data/l9_final/t2c_sp_s0.pt",
+   "data/l9_final/t2c_sp_s1.pt",
+   "data/l9_final/t2c_sp_s2.pt"
+  ],
+  "note": "hashes equal archive/LB_weak_leg/preregistration.json walker_sha256 (and LC2/LC3/LC4)"
+ },
+ "conditions": {
+  "none": {
+   "gains": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mu": 0.6,
+   "pay": 0.0,
+   "px": 0.0
+  },
+  "weak_RL_0.6": {
+   "gains": [
+    1.0,
+    1.0,
+    1.0,
+    0.6
+   ],
+   "mu": 0.6,
+   "pay": 0.0,
+   "px": 0.0
+  },
+  "weak_FR_0.5": {
+   "gains": [
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mu": 0.6,
+   "pay": 0.0,
+   "px": 0.0
+  },
+  "weak_FL_0.5": {
+   "gains": [
+    1.0,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "mu": 0.6,
+   "pay": 0.0,
+   "px": 0.0
+  },
+  "weak_RL_0.35": {
+   "gains": [
+    1.0,
+    1.0,
+    1.0,
+    0.35
+   ],
+   "mu": 0.6,
+   "pay": 0.0,
+   "px": 0.0
+  },
+  "weak_FL_RL_0.6": {
+   "gains": [
+    1.0,
+    0.6,
+    1.0,
+    0.6
+   ],
+   "mu": 0.6,
+   "pay": 0.0,
+   "px": 0.0
+  },
+  "weak_FR_RL_0.55": {
+   "gains": [
+    0.55,
+    1.0,
+    1.0,
+    0.55
+   ],
+   "mu": 0.6,
+   "pay": 0.0,
+   "px": 0.0
+  },
+  "mid_stride_injury": {
+   "dynamic": true
+  },
+  "ice_0.15": {
+   "gains": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mu": 0.15,
+   "pay": 0.0,
+   "px": 0.0
+  },
+  "payload_4kg": {
+   "gains": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mu": 0.6,
+   "pay": 4.0,
+   "px": 0.12
+  }
+ },
+ "conditions_note": "exact D43 Suite-1 definitions imported from scripts/lrtma_eval.py (LOCO_CONDS, apply_cond_to_batch; mid_stride_injury: healthy 0-250, RL x0.5 250-600, FR x0.5 600-1000 steps); env = lrtma_collect.PerEnvBodyShiftBatch; weak leg = kp, kd and torque limit x g",
+ "commands": {
+  "CANONICAL": {
+   "fwd0.3": [
+    0.3,
+    0.0,
+    0.0
+   ],
+   "fwd0.6": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "fwd1.0": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "back0.5": [
+    -0.5,
+    0.0,
+    0.0
+   ],
+   "yawL0.8": [
+    0.0,
+    0.0,
+    0.8
+   ],
+   "yawR0.8": [
+    0.0,
+    0.0,
+    -0.8
+   ],
+   "latL0.4": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "latR0.4": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "arc0.6": [
+    0.6,
+    0.0,
+    0.5
+   ],
+   "stop": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "NOVEL": {
+   "fwd0.8": [
+    0.8,
+    0.0,
+    0.0
+   ],
+   "back0.3": [
+    -0.3,
+    0.0,
+    0.0
+   ],
+   "diag0.4/0.3": [
+    0.4,
+    0.3,
+    0.0
+   ],
+   "arcR0.3": [
+    0.3,
+    0.0,
+    -0.6
+   ],
+   "backarc": [
+    -0.3,
+    0.0,
+    0.4
+   ],
+   "latyaw": [
+    0.0,
+    -0.3,
+    0.5
+   ]
+  },
+  "note": "16 commands, D43 build_loco_episodes"
+ },
+ "episode": {
+  "steps": 1000,
+  "dt": 0.02,
+  "reset": "Go2Batch.reset_env(rng(ep_seed), randomize=True)",
+  "fall": "upz < 0.5 or h < 0.15",
+  "settle_excluded_steps": 100
+ },
+ "metric": {
+  "primary": "task_fail = fell OR xy_err > 0.35 m/s (xy_err = mean |v_xy - c_xy| over steps 100..L; episodes with L <= 100 get xy_err 9.99) - D43/L9b/L-B metric, all episodes",
+  "secondary": [
+   "fell",
+   "survived-only forward heading drift (signed mean wz - c_wz) on weak_RL_0.6"
+  ]
+ },
+ "seeds": {
+  "design_probe_exploratory": "74900-74903 (Frozen-TM feature probe, already run; sets grid ranges and the ice feature only - results/design/feature_probe.jsonl)",
+  "screening": "74000-74007 (8 blocks x 16 cmds x 3 walkers = 384 eps per config x condition)",
+  "evaluation": "75000-75039 (40 blocks x 16 cmds x 3 walkers = 1,920 eps per arm x condition)",
+  "disjointness": "scan of every seed-named column in archive/**/*.csv and *.jsonl(.gz) (34,588 distinct values) and all prereg/README seed ranges: 0 values in 74000-79999 except L9 demo 77000-77019; D43 used 71000-71001 (loco), 72000-72014 (nav), 73000-73002 (push); the audit pilot used 71000-71001"
+ },
+ "arms": {
+  "Frozen-native": "NpPopSAN (load_policy) - D43's Frozen code path; parity reference only",
+  "Frozen-TM": "PRIMARY REFERENCE. ThresholdManifoldPopSAN(walker).step_norm(x, state, z=None) (D43 adapter path, torch float32, x = (obs - mean)/(std + 0.01)) -> physics_compensate_action(a, obs, e=0, 0.85)",
+  "Heuristic-A": "same path; e[:4] = clip(k_w * underreach_rel, 0, 0.72) with underreach_rel = reaff[:,24:28]/1.5 (cross-leg signed-underreach contrast); e[4] = clip(k_i * slip_w_ratio, 0, 1) with slip_w_ratio = reaff[:,30]; e[5] = 0. Pathway A's own deadzones unchanged (weak 0.14, ice 0.30).",
+  "Constant-A": "same path; e[:4] = c on all four legs at every step; e[4] = e[5] = 0",
+  "Oracle-A": "same path; e = shift_to_e_body(true gains, mu, payload) at every step (as D43 L-Oracle-TM, use_manifold=False)"
+ },
+ "ice_feature_choice": "Design probe (exploratory, seeds 74900-74903, Frozen-TM): time-averaged slip_v_ratio is not ice-specific (weak legs 0.10-0.34 vs ice 0.30), slip_w_ratio is (ice 0.98 vs <= 0.40 elsewhere, 0.15 nominal). Weak-leg underreach_rel: weak leg 0.10-0.42, healthy legs <= 0.05.",
+ "screening_grid": {
+  "Heuristic": {
+   "k_w": [
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "k_i": [
+    0.0,
+    0.4,
+    0.6
+   ]
+  },
+  "Constant": {
+   "c": [
+    0.15,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ]
+  },
+  "reference": "Frozen-TM on the same screening seeds"
+ },
+ "choice_rule": "scripts/x2_choose.py, per family: S9 = mean over the 9 shifts of pooled task failure, N0 = task failure on none. Eligible if N0 <= N0(Frozen-TM) + 2.0 pts. Choose eligible config with lowest S9; ties (<= 0.1 pt) -> smaller k_w then smaller k_i (Constant: smaller c). If none eligible: lowest N0 then lowest S9 (flagged). choice.json + sha written before evaluation.",
+ "units_and_stats": {
+  "unit": "(walker seed k, eval block b); outcome = mean over the 16 commands; 120 units per arm x condition",
+  "ci": "95 % hierarchical bootstrap: resample walker seeds, then blocks within each drawn walker, 10,000 reps",
+  "p": "two-sided sign-flip permutation on the 120 paired unit differences, 20,000 flips",
+  "tost": "+-5 pts via the 90 % hierarchical CI",
+  "verdict": "improves: Holm p < 0.05 AND 95 % CI upper < 0; harms: Holm p < 0.05 AND CI lower > 0; else n.s.",
+  "per_seed": "per-walker deltas reported for every contrast"
+ },
+ "primary": {
+  "family_A_holm2": [
+   "P1: Heuristic-A - Frozen-TM, task failure, mean over the 9 shifts",
+   "P2: Heuristic-A - Constant-A, task failure, mean over the 9 shifts"
+  ],
+  "family_B_holm9": "Heuristic-A - Frozen-TM per shift (9 shifts, Holm over the 9)",
+  "headroom_share": "S_H = (F - H)/(F - O) on the mean-9 task failure (F = Frozen-TM, O = Oracle-A), hierarchical bootstrap CI (ratio of resampled means); compared with D43 L-ReS-RMA 19.33/29.51 = 65.5 % - INDIRECT comparison (different walkers, different PC, D43 used 2 seeds per command and a native Frozen reference)"
+ },
+ "secondary": [
+  "Heuristic-A - Constant-A per shift (Holm over 9)",
+  "Constant-A - Frozen-TM and Oracle-A - Frozen-TM per shift (Holm over 9 each); Oracle-A - Heuristic-A",
+  "headroom share of Constant-A",
+  "nominal safety: TOST +-5 pts on none for Heuristic-A, Constant-A, Oracle-A vs Frozen-TM",
+  "falls: all contrasts above on fell",
+  "survived-only forward heading drift on weak_RL_0.6: signed mean (wz - c_wz) over episodes that did not fall, commands fwd0.3/0.6/0.8/1.0; Heuristic-A - Frozen-TM with hierarchical CI (same resamples)",
+  "closed-loop parity: Frozen-TM - Frozen-native per condition and mean-9 (TOST +-5)"
+ ],
+ "exploratory": [
+  "per-command tables",
+  "estimator diagnostics (e_mean, boost-on fraction, ice-on fraction)",
+  "per-condition headroom shares",
+  "drift on weak_FR_0.5 / weak_FL_0.5",
+  "D43-style drift",
+  "anything chosen after seeing eval results"
+ ],
+ "gifs": "weak_FR_0.5 and weak_FL_RL_0.6: Frozen-TM / Heuristic-A / Constant-A / Oracle-A side by side, chase cam; per shift one episode where Heuristic-A survives and Frozen-TM falls ('rescue') and one where all four fail; episode picked mechanically from the eval log (walker 0 first, lowest block, command order); strips; replay must equal the logged row.",
+ "resources": "<= 4 workers, OMP_NUM_THREADS=1, RSS <= 5 GB, gc per job, no max_tasks_per_child",
+ "code_and_data_sha256": {
+  "scripts/x2_pathwayA.py": "b2232841f2084da5ffb759621f9b5d8aff1177ecf427c3900502df625ec40f75",
+  "scripts/x2_launch.py": "7d6dd720e38d5a7b77d54564aa57b3f63422ff5238745353fa9e654a5024d954",
+  "scripts/x2_choose.py": "c6bbc18f920336984a61a64f320ca230d0eabd89e2cd93cf226807690342d02e",
+  "scripts/x2_analysis.py": "cab8975720c8ac0c4c08633d6f04123c884f50b3bc7b3c9ac1a8a8d7e18c02e1",
+  "scripts/x2_prereg.py": "b05ff2570083937c5d92026694dcb58f6cf5539b7abd4356f7ff21c1429c9e63",
+  "scripts/x2_probe.py": "af5ad266f8d5a9d4d072afe358170f7f2f7b8dce2efb1a15bae38d8c8765f230",
+  "src/nmc/locomotion/lrtma.py": "e80ee8d8fbd1e1792604dc4bba173b37283adac5dfbea62f9a279eb5d2926783",
+  "scripts/lrtma_eval.py": "d340dbdf1b2eba275c07cceb0ab5de269859a2e5380cea366f47c7b07f954f1e",
+  "scripts/lrtma_collect.py": "ab1c2ab4b1ffa670f338f8ab6856d4d9a61ac7250718ce493f5d8f1387796c42",
+  "src/nmc/locomotion/mujoco_walker.py": "d51009204b11c87b5245c3ce841a801dd96aa84ac91ea8c7a738c0a1502cb603",
+  "src/nmc/locomotion/np_popsan.py": "7411061c216de949c0c976433d489350accf6c54c811e2a56c22801137b09be7",
+  "src/nmc/locomotion/l9_io.py": "167dc74976f26e8efb8603e0c29198d9e1503bb63083b3c414242d3d6d7a0631",
+  "src/nmc/locomotion/l9_protocol.py": "728b999676593874d2db5bd089823a9e8705b07a81b300151473a5e11e080fcc",
+  "src/nmc/locomotion/popsan_actor.py": "4b0a11c12ffbda1a45c968bb56dda8eac5ccee231cdef8dc98b644c58ea5f3be",
+  "data/l9_final/t2c_sp_s0.pt": "a732d25d7eabf2dc608045a19a92534e7393619637717377c73925f0d7c12419",
+  "data/l9_final/t2c_sp_s1.pt": "1b26b03915f00937c99b864ce62e46d0c72c2253b7bc96322b61d269e7e1bbdf",
+  "data/l9_final/t2c_sp_s2.pt": "9c7f65362ddc762141548dca6cc796f848684d31d3a7734af4412ca01918d7d4"
+ },
+ "design_probe_sha256": "c7078fdbd51eb3235215e8c0245bd24c3a10ce06cd1777ecb2243db75a0bd13a"
+}

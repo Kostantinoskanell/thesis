@@ -1,0 +1,127 @@
+/home/ricky-stanicky/Bobot_Kanellos/thesis/scripts/x2_analysis.py:46: RuntimeWarning: divide by zero encountered in divide
+  return Num[self.W[:, :, None], self.B].mean(axis=(1, 2)) / Den[self.W[:, :, None], self.B].mean(axis=(1, 2))
+rows 96000; crosscheck paired==pooled: True
+
+Task failure % (120 units x 16 cmds per cell)
+cond               Frozen-native     Frozen-TM   Heuristic-A    Constant-A      Oracle-A
+none                         0.5           0.5           0.7           1.6           0.5
+weak_RL_0.6                 38.7          38.6          10.5           6.7           8.5
+weak_FR_0.5                 37.0          37.0          10.2          23.3           7.8
+weak_FL_0.5                 65.8          65.8          19.5          32.2          14.2
+weak_RL_0.35                84.4          84.8          76.5          83.0          76.5
+weak_FL_RL_0.6              68.0          67.7          36.8          42.3          17.7
+weak_FR_RL_0.55             35.8          36.1          17.8          12.0          24.0
+mid_stride_injury           49.3          48.6          38.1          37.3          27.2
+ice_0.15                    86.1          85.8          89.2          91.3          70.5
+payload_4kg                  9.0           9.1           7.1           5.3           9.1
+mean9                       52.7          52.6          34.0          37.0          28.4
+
+Falls %
+none                         0.4           0.4           0.6           1.3           0.4
+weak_RL_0.6                 28.5          28.1           4.4           6.2           4.4
+weak_FR_0.5                 32.8          32.9           7.1          21.0           2.2
+weak_FL_0.5                 62.4          62.3           4.0          31.6           6.9
+weak_RL_0.35                66.2          66.2          66.2          68.9          66.2
+weak_FL_RL_0.6              62.2          62.0          31.4          40.6           9.9
+weak_FR_RL_0.55             23.5          23.4          10.5           5.9          11.5
+mid_stride_injury           46.5          45.2          33.9          36.7          20.3
+ice_0.15                    85.0          84.4          82.8          91.1          42.0
+payload_4kg                  8.9           9.0           7.1           5.2           9.0
+mean9                       46.2          45.9          27.5          34.2          19.2
+
+Primary:
+  P1_H-F_mean9:  -18.6 [ -21.6, -16.3] pH=0.0001  per-seed [-18.0, -21.7, -16.2] -> improves
+  P2_H-C_mean9:   -3.1 [  -4.0,  -2.1] pH=0.0001  per-seed [-4.0, -2.2, -3.0] -> improves
+
+H-F (task fail, Holm over 9):
+  weak_RL_0.6         -28.1 [ -35.2, -22.7] pH=0.0004  seeds [-26.4, -35.5, -22.5]
+  weak_FR_0.5         -26.8 [ -30.9, -22.8] pH=0.0004  seeds [-22.7, -30.9, -26.7]
+  weak_FL_0.5         -46.3 [ -56.8, -34.3] pH=0.0004  seeds [-48.0, -57.0, -33.9]
+  weak_RL_0.35         -8.3 [ -16.5,  +3.4] pH=0.0004  seeds [-16.7, 3.6, -11.7]
+  weak_FL_RL_0.6      -30.8 [ -33.9, -27.4] pH=0.0004  seeds [-27.3, -31.4, -33.8]
+  weak_FR_RL_0.55     -18.3 [ -27.2, -12.7] pH=0.0004  seeds [-13.4, -27.5, -13.9]
+  mid_stride_injury   -10.5 [ -15.1,  -6.9] pH=0.0004  seeds [-8.8, -15.2, -7.7]
+  ice_0.15             +3.3 [  +0.9,  +5.8] pH=0.0010  seeds [1.9, 2.8, 5.3]
+  payload_4kg          -2.0 [  -4.3,  -0.2] pH=0.0025  seeds [-0.9, -4.2, -0.9]
+  none                 +0.2 90%CI [-0.3,+0.7] TOST5=True
+  mean9               -18.6 [ -21.6, -16.3] pH=nan
+
+H-C (task fail, Holm over 9):
+  weak_RL_0.6          +3.9 [  -1.6,  +7.7] pH=0.0004  seeds [6.4, -1.9, 7.0]
+  weak_FR_0.5         -13.1 [ -21.5,  -7.1] pH=0.0004  seeds [-7.0, -10.5, -21.9]
+  weak_FL_0.5         -12.7 [ -17.0,  -8.6] pH=0.0004  seeds [-17.2, -12.2, -8.8]
+  weak_RL_0.35         -6.5 [ -16.5,  +7.7] pH=0.0004  seeds [-16.7, 8.0, -10.6]
+  weak_FL_RL_0.6       -5.5 [  -8.8,  -1.9] pH=0.0004  seeds [-6.2, -8.4, -1.7]
+  weak_FR_RL_0.55      +5.8 [  +2.6,  +9.7] pH=0.0004  seeds [3.0, 4.5, 10.0]
+  mid_stride_injury    +0.7 [  -2.0,  +3.0] pH=0.5206  seeds [1.2, -1.1, 2.0]
+  ice_0.15             -2.1 [  -4.3,  -0.1] pH=0.0315  seeds [-0.9, -1.7, -3.8]
+  payload_4kg          +1.8 [  +0.1,  +3.5] pH=0.0096  seeds [1.7, 3.3, 0.3]
+  none                 -0.9 90%CI [-1.7,+0.0] TOST5=True
+  mean9                -3.1 [  -4.0,  -2.1] pH=nan
+
+C-F (task fail, Holm over 9):
+  weak_RL_0.6         -32.0 [ -34.3, -29.6] pH=0.0004  seeds [-32.8, -33.6, -29.5]
+  weak_FR_0.5         -13.6 [ -20.4,  -5.3] pH=0.0004  seeds [-15.6, -20.5, -4.8]
+  weak_FL_0.5         -33.6 [ -44.5, -25.4] pH=0.0004  seeds [-30.8, -44.8, -25.2]
+  weak_RL_0.35         -1.8 [  -4.4,  +0.4] pH=0.0078  seeds [0.0, -4.4, -1.1]
+  weak_FL_RL_0.6      -25.4 [ -31.8, -20.7] pH=0.0004  seeds [-21.1, -23.0, -32.0]
+  weak_FR_RL_0.55     -24.1 [ -31.8, -16.7] pH=0.0004  seeds [-16.4, -32.0, -23.9]
+  mid_stride_injury   -11.2 [ -14.1,  -8.6] pH=0.0004  seeds [-10.0, -14.1, -9.7]
+  ice_0.15             +5.5 [  +2.3,  +9.0] pH=0.0004  seeds [2.8, 4.5, 9.1]
+  payload_4kg          -3.8 [  -7.2,  -1.0] pH=0.0004  seeds [-2.7, -7.5, -1.2]
+  none                 +1.1 90%CI [+0.4,+1.9] TOST5=True
+  mean9               -15.6 [ -19.4, -13.1] pH=nan
+
+O-F (task fail, Holm over 9):
+  weak_RL_0.6         -30.2 [ -33.6, -27.2] pH=0.0004  seeds [-29.2, -33.8, -27.5]
+  weak_FR_0.5         -29.2 [ -32.7, -26.0] pH=0.0004  seeds [-26.1, -32.7, -28.9]
+  weak_FL_0.5         -51.6 [ -62.7, -41.2] pH=0.0004  seeds [-40.9, -63.0, -50.8]
+  weak_RL_0.35         -8.3 [ -16.1,  +0.5] pH=0.0004  seeds [-16.4, 0.8, -9.4]
+  weak_FL_RL_0.6      -50.0 [ -54.2, -44.8] pH=0.0004  seeds [-44.4, -51.4, -54.2]
+  weak_FR_RL_0.55     -12.1 [ -15.6,  -7.8] pH=0.0004  seeds [-7.5, -13.8, -15.2]
+  mid_stride_injury   -21.4 [ -26.0, -17.9] pH=0.0004  seeds [-18.3, -26.2, -19.7]
+  ice_0.15            -15.4 [ -18.1, -12.9] pH=0.0004  seeds [-18.0, -14.2, -13.9]
+  payload_4kg          +0.0 [  +0.0,  +0.0] pH=1.0000  seeds [0.0, 0.0, 0.0]
+  none                 +0.0 90%CI [+0.0,+0.0] TOST5=True
+  mean9               -24.2 [ -26.0, -22.4] pH=nan
+
+O-H (task fail, Holm over 9):
+  weak_RL_0.6          -2.0 [  -5.1,  +1.6] pH=0.0091  seeds [-2.8, 1.7, -5.0]
+  weak_FR_0.5          -2.4 [  -3.9,  -1.2] pH=0.0004  seeds [-3.4, -1.7, -2.2]
+  weak_FL_0.5          -5.3 [ -16.6,  +6.8] pH=0.0004  seeds [7.0, -5.9, -16.9]
+  weak_RL_0.35         -0.1 [  -2.8,  +2.6] pH=1.0000  seeds [0.3, -2.8, 2.3]
+  weak_FL_RL_0.6      -19.2 [ -21.4, -16.6] pH=0.0004  seeds [-17.0, -20.0, -20.5]
+  weak_FR_RL_0.55      +6.1 [  -0.8, +13.4] pH=0.0004  seeds [5.9, 13.8, -1.2]
+  mid_stride_injury   -10.9 [ -13.2,  -8.6] pH=0.0004  seeds [-9.5, -11.1, -12.0]
+  ice_0.15            -18.7 [ -20.8, -16.5] pH=0.0004  seeds [-19.8, -17.0, -19.2]
+  payload_4kg          +2.0 [  +0.2,  +4.3] pH=0.0076  seeds [0.9, 4.2, 0.9]
+  none                 -0.2 90%CI [-0.7,+0.3] TOST5=True
+  mean9                -5.6 [  -8.1,  -4.0] pH=nan
+
+Parity Frozen-TM − Frozen-native (task fail):
+  none                 +0.0 90%CI [+0.0,+0.0] TOST5=True
+  weak_RL_0.6          -0.1 90%CI [-1.6,+1.4] TOST5=True
+  weak_FR_0.5          -0.1 90%CI [-1.1,+1.1] TOST5=True
+  weak_FL_0.5          -0.1 90%CI [-0.8,+0.7] TOST5=True
+  weak_RL_0.35         +0.4 90%CI [-0.4,+1.1] TOST5=True
+  weak_FL_RL_0.6       -0.4 90%CI [-1.2,+0.4] TOST5=True
+  weak_FR_RL_0.55      +0.3 90%CI [-1.0,+1.7] TOST5=True
+  mid_stride_injury    -0.7 90%CI [-1.7,+0.4] TOST5=True
+  ice_0.15             -0.3 90%CI [-2.4,+1.8] TOST5=True
+  payload_4kg          +0.2 90%CI [-0.3,+0.6] TOST5=True
+  mean9                -0.1 90%CI [-0.6,+0.5] TOST5=True
+
+Headroom share (task fail, mean9):
+  Heuristic-A: 76.9% [66.8, 83.9] (oracle headroom 24.2 pts)
+  Constant-A: 64.2% [54.4, 74.5] (oracle headroom 24.2 pts)
+  D43 L-ReS-RMA share 65.5% inside Heuristic CI: False
+
+Survived-only fwd drift (signed rad/s):
+  weak_RL_0.6: Frozen-native=+0.096(n477)  Frozen-TM=+0.097(n477)  Heuristic-A=+0.011(n475)  Constant-A=+0.089(n477)  Oracle-A=+0.002(n476)
+     Heuristic-A-F_signed=-0.086[-0.115,-0.061]  Constant-A-F_signed=-0.008[-0.016,-0.003]  Oracle-A-F_signed=-0.095[-0.118,-0.056]
+  weak_FR_0.5: Frozen-native=-0.000(n280)  Frozen-TM=-0.001(n273)  Heuristic-A=-0.037(n395)  Constant-A=+0.016(n330)  Oracle-A=-0.050(n458)
+     Heuristic-A-F_signed=-0.036[-0.049,-0.023]  Constant-A-F_signed=+0.016[+0.004,+0.038]  Oracle-A-F_signed=-0.049[-0.060,-0.037]
+  weak_FL_0.5: Frozen-native=-0.013(n44)  Frozen-TM=-0.015(n50)  Heuristic-A=+0.041(n450)  Constant-A=-0.031(n218)  Oracle-A=+0.025(n421)
+     Heuristic-A-F_signed=+0.056[-0.024,+0.095]  Constant-A-F_signed=-0.016[-0.062,+0.015]  Oracle-A-F_signed=+0.040[-0.000,+0.088]
+  none: Frozen-native=+0.009(n474)  Frozen-TM=+0.008(n473)  Heuristic-A=+0.008(n468)  Constant-A=+0.008(n456)  Oracle-A=+0.008(n473)
+     Heuristic-A-F_signed=-0.000[-0.003,+0.002]  Constant-A-F_signed=+0.000[-0.006,+0.008]  Oracle-A-F_signed=+0.000[+0.000,+0.000]

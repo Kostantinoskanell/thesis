@@ -1,0 +1,386 @@
+{
+ "written": "2026-12-08 03:50:29",
+ "rule": "min S9 among configs with N0 <= N0(Frozen-TM)+2 pts; ties <=0.1 pt -> smaller gain; fallback lowest N0",
+ "source": "archive/X2_pathwayA_controls/results/screen.jsonl",
+ "source_sha256": "f5abc1eb5570f0195f373b78ac6864872c0d6b98fbe7d0586b18e64a0b49be7b",
+ "frozen_tm_screen": {
+  "S9": 52.748842592592595,
+  "N0": 0.2604166666666667,
+  "rates": {
+   "none": 0.2604166666666667,
+   "weak_RL_0.6": 38.541666666666664,
+   "weak_FR_0.5": 36.979166666666664,
+   "weak_FL_0.5": 62.5,
+   "weak_RL_0.35": 84.63541666666667,
+   "weak_FL_RL_0.6": 69.01041666666667,
+   "weak_FR_RL_0.55": 37.760416666666664,
+   "mid_stride_injury": 48.4375,
+   "ice_0.15": 87.76041666666667,
+   "payload_4kg": 9.114583333333334
+  }
+ },
+ "heuristic": {
+  "config": "H_kw1.5_ki0.6",
+  "k_w": 1.5,
+  "k_i": 0.6,
+  "fallback": false,
+  "eligible": [
+   "H_kw1.0_ki0.0",
+   "H_kw1.0_ki0.4",
+   "H_kw1.0_ki0.6",
+   "H_kw1.5_ki0.0",
+   "H_kw1.5_ki0.4",
+   "H_kw1.5_ki0.6",
+   "H_kw2.0_ki0.0",
+   "H_kw2.0_ki0.4",
+   "H_kw2.0_ki0.6"
+  ]
+ },
+ "constant": {
+  "config": "C_0.2",
+  "c": 0.2,
+  "fallback": false,
+  "eligible": [
+   "C_0.15",
+   "C_0.2"
+  ]
+ },
+ "table": {
+  "C_0.15": {
+   "S9": 41.088,
+   "N0": 0.781,
+   "rates": {
+    "none": 0.78,
+    "weak_RL_0.6": 13.54,
+    "weak_FR_0.5": 26.3,
+    "weak_FL_0.5": 41.67,
+    "weak_RL_0.35": 82.29,
+    "weak_FL_RL_0.6": 50.78,
+    "weak_FR_RL_0.55": 17.97,
+    "mid_stride_injury": 41.15,
+    "ice_0.15": 90.62,
+    "payload_4kg": 5.47
+   }
+  },
+  "C_0.2": {
+   "S9": 37.182,
+   "N0": 0.781,
+   "rates": {
+    "none": 0.78,
+    "weak_RL_0.6": 7.29,
+    "weak_FR_0.5": 23.96,
+    "weak_FL_0.5": 30.73,
+    "weak_RL_0.35": 81.51,
+    "weak_FL_RL_0.6": 44.01,
+    "weak_FR_RL_0.55": 12.5,
+    "mid_stride_injury": 36.98,
+    "ice_0.15": 91.67,
+    "payload_4kg": 5.99
+   }
+  },
+  "C_0.3": {
+   "S9": 32.436,
+   "N0": 2.604,
+   "rates": {
+    "none": 2.6,
+    "weak_RL_0.6": 3.65,
+    "weak_FR_0.5": 23.44,
+    "weak_FL_0.5": 22.66,
+    "weak_RL_0.35": 78.12,
+    "weak_FL_RL_0.6": 30.99,
+    "weak_FR_RL_0.55": 3.91,
+    "mid_stride_injury": 27.08,
+    "ice_0.15": 95.83,
+    "payload_4kg": 6.25
+   }
+  },
+  "C_0.4": {
+   "S9": 33.594,
+   "N0": 4.688,
+   "rates": {
+    "none": 4.69,
+    "weak_RL_0.6": 5.73,
+    "weak_FR_0.5": 24.74,
+    "weak_FL_0.5": 23.18,
+    "weak_RL_0.35": 76.04,
+    "weak_FL_RL_0.6": 31.51,
+    "weak_FR_RL_0.55": 7.55,
+    "mid_stride_injury": 26.04,
+    "ice_0.15": 97.4,
+    "payload_4kg": 10.16
+   }
+  },
+  "C_0.5": {
+   "S9": 37.413,
+   "N0": 8.333,
+   "rates": {
+    "none": 8.33,
+    "weak_RL_0.6": 10.42,
+    "weak_FR_0.5": 31.77,
+    "weak_FL_0.5": 33.33,
+    "weak_RL_0.35": 75.0,
+    "weak_FL_RL_0.6": 37.24,
+    "weak_FR_RL_0.55": 11.2,
+    "mid_stride_injury": 28.91,
+    "ice_0.15": 99.22,
+    "payload_4kg": 9.64
+   }
+  },
+  "Frozen-TM": {
+   "S9": 52.749,
+   "N0": 0.26,
+   "rates": {
+    "none": 0.26,
+    "weak_RL_0.6": 38.54,
+    "weak_FR_0.5": 36.98,
+    "weak_FL_0.5": 62.5,
+    "weak_RL_0.35": 84.64,
+    "weak_FL_RL_0.6": 69.01,
+    "weak_FR_RL_0.55": 37.76,
+    "mid_stride_injury": 48.44,
+    "ice_0.15": 87.76,
+    "payload_4kg": 9.11
+   }
+  },
+  "H_kw1.0_ki0.0": {
+   "S9": 36.95,
+   "N0": 0.521,
+   "rates": {
+    "none": 0.52,
+    "weak_RL_0.6": 11.46,
+    "weak_FR_0.5": 19.79,
+    "weak_FL_0.5": 13.54,
+    "weak_RL_0.35": 77.34,
+    "weak_FL_RL_0.6": 54.95,
+    "weak_FR_RL_0.55": 19.79,
+    "mid_stride_injury": 40.1,
+    "ice_0.15": 88.02,
+    "payload_4kg": 7.55
+   }
+  },
+  "H_kw1.0_ki0.4": {
+   "S9": 37.008,
+   "N0": 0.521,
+   "rates": {
+    "none": 0.52,
+    "weak_RL_0.6": 11.72,
+    "weak_FR_0.5": 20.05,
+    "weak_FL_0.5": 14.32,
+    "weak_RL_0.35": 76.56,
+    "weak_FL_RL_0.6": 55.21,
+    "weak_FR_RL_0.55": 19.01,
+    "mid_stride_injury": 39.32,
+    "ice_0.15": 88.8,
+    "payload_4kg": 8.07
+   }
+  },
+  "H_kw1.0_ki0.6": {
+   "S9": 36.487,
+   "N0": 0.0,
+   "rates": {
+    "none": 0.0,
+    "weak_RL_0.6": 13.28,
+    "weak_FR_0.5": 17.71,
+    "weak_FL_0.5": 15.62,
+    "weak_RL_0.35": 74.74,
+    "weak_FL_RL_0.6": 54.95,
+    "weak_FR_RL_0.55": 20.57,
+    "mid_stride_injury": 38.8,
+    "ice_0.15": 83.85,
+    "payload_4kg": 8.85
+   }
+  },
+  "H_kw1.5_ki0.0": {
+   "S9": 33.883,
+   "N0": 0.26,
+   "rates": {
+    "none": 0.26,
+    "weak_RL_0.6": 9.64,
+    "weak_FR_0.5": 10.94,
+    "weak_FL_0.5": 16.93,
+    "weak_RL_0.35": 76.56,
+    "weak_FL_RL_0.6": 36.46,
+    "weak_FR_RL_0.55": 16.15,
+    "mid_stride_injury": 38.28,
+    "ice_0.15": 94.53,
+    "payload_4kg": 5.47
+   }
+  },
+  "H_kw1.5_ki0.4": {
+   "S9": 33.623,
+   "N0": 0.26,
+   "rates": {
+    "none": 0.26,
+    "weak_RL_0.6": 9.9,
+    "weak_FR_0.5": 11.46,
+    "weak_FL_0.5": 17.45,
+    "weak_RL_0.35": 74.48,
+    "weak_FL_RL_0.6": 37.24,
+    "weak_FR_RL_0.55": 16.41,
+    "mid_stride_injury": 37.76,
+    "ice_0.15": 91.67,
+    "payload_4kg": 6.25
+   }
+  },
+  "H_kw1.5_ki0.6": {
+   "S9": 33.507,
+   "N0": 0.781,
+   "rates": {
+    "none": 0.78,
+    "weak_RL_0.6": 11.2,
+    "weak_FR_0.5": 10.68,
+    "weak_FL_0.5": 20.05,
+    "weak_RL_0.35": 75.52,
+    "weak_FL_RL_0.6": 33.59,
+    "weak_FR_RL_0.55": 16.67,
+    "mid_stride_injury": 39.84,
+    "ice_0.15": 87.24,
+    "payload_4kg": 6.77
+   }
+  },
+  "H_kw2.0_ki0.0": {
+   "S9": 34.664,
+   "N0": 0.521,
+   "rates": {
+    "none": 0.52,
+    "weak_RL_0.6": 8.59,
+    "weak_FR_0.5": 15.62,
+    "weak_FL_0.5": 16.15,
+    "weak_RL_0.35": 75.52,
+    "weak_FL_RL_0.6": 29.69,
+    "weak_FR_RL_0.55": 21.61,
+    "mid_stride_injury": 35.42,
+    "ice_0.15": 96.61,
+    "payload_4kg": 12.76
+   }
+  },
+  "H_kw2.0_ki0.4": {
+   "S9": 34.954,
+   "N0": 0.521,
+   "rates": {
+    "none": 0.52,
+    "weak_RL_0.6": 8.59,
+    "weak_FR_0.5": 15.62,
+    "weak_FL_0.5": 16.93,
+    "weak_RL_0.35": 76.56,
+    "weak_FL_RL_0.6": 30.21,
+    "weak_FR_RL_0.55": 20.31,
+    "mid_stride_injury": 37.76,
+    "ice_0.15": 95.57,
+    "payload_4kg": 13.02
+   }
+  },
+  "H_kw2.0_ki0.6": {
+   "S9": 35.561,
+   "N0": 0.26,
+   "rates": {
+    "none": 0.26,
+    "weak_RL_0.6": 10.68,
+    "weak_FR_0.5": 17.45,
+    "weak_FL_0.5": 21.88,
+    "weak_RL_0.35": 76.3,
+    "weak_FL_RL_0.6": 27.08,
+    "weak_FR_RL_0.55": 19.53,
+    "mid_stride_injury": 39.32,
+    "ice_0.15": 93.49,
+    "payload_4kg": 14.32
+   }
+  },
+  "H_kw3.0_ki0.0": {
+   "S9": 38.05,
+   "N0": 5.729,
+   "rates": {
+    "none": 5.73,
+    "weak_RL_0.6": 11.72,
+    "weak_FR_0.5": 22.92,
+    "weak_FL_0.5": 17.19,
+    "weak_RL_0.35": 73.96,
+    "weak_FL_RL_0.6": 19.01,
+    "weak_FR_RL_0.55": 31.51,
+    "mid_stride_injury": 34.38,
+    "ice_0.15": 98.96,
+    "payload_4kg": 32.81
+   }
+  },
+  "H_kw3.0_ki0.4": {
+   "S9": 37.934,
+   "N0": 6.51,
+   "rates": {
+    "none": 6.51,
+    "weak_RL_0.6": 10.94,
+    "weak_FR_0.5": 22.92,
+    "weak_FL_0.5": 17.19,
+    "weak_RL_0.35": 76.04,
+    "weak_FL_RL_0.6": 19.27,
+    "weak_FR_RL_0.55": 31.77,
+    "mid_stride_injury": 33.85,
+    "ice_0.15": 98.7,
+    "payload_4kg": 30.73
+   }
+  },
+  "H_kw3.0_ki0.6": {
+   "S9": 39.323,
+   "N0": 6.51,
+   "rates": {
+    "none": 6.51,
+    "weak_RL_0.6": 14.58,
+    "weak_FR_0.5": 23.96,
+    "weak_FL_0.5": 20.31,
+    "weak_RL_0.35": 75.52,
+    "weak_FL_RL_0.6": 22.14,
+    "weak_FR_RL_0.55": 28.91,
+    "mid_stride_injury": 39.06,
+    "ice_0.15": 97.4,
+    "payload_4kg": 32.03
+   }
+  },
+  "H_kw4.0_ki0.0": {
+   "S9": 40.914,
+   "N0": 17.708,
+   "rates": {
+    "none": 17.71,
+    "weak_RL_0.6": 11.46,
+    "weak_FR_0.5": 30.47,
+    "weak_FL_0.5": 16.41,
+    "weak_RL_0.35": 77.6,
+    "weak_FL_RL_0.6": 16.15,
+    "weak_FR_RL_0.55": 35.16,
+    "mid_stride_injury": 39.58,
+    "ice_0.15": 99.74,
+    "payload_4kg": 41.67
+   }
+  },
+  "H_kw4.0_ki0.4": {
+   "S9": 41.58,
+   "N0": 16.146,
+   "rates": {
+    "none": 16.15,
+    "weak_RL_0.6": 12.24,
+    "weak_FR_0.5": 30.47,
+    "weak_FL_0.5": 20.31,
+    "weak_RL_0.35": 78.65,
+    "weak_FL_RL_0.6": 16.15,
+    "weak_FR_RL_0.55": 36.2,
+    "mid_stride_injury": 39.84,
+    "ice_0.15": 99.22,
+    "payload_4kg": 41.15
+   }
+  },
+  "H_kw4.0_ki0.6": {
+   "S9": 42.101,
+   "N0": 13.021,
+   "rates": {
+    "none": 13.02,
+    "weak_RL_0.6": 11.2,
+    "weak_FR_0.5": 30.47,
+    "weak_FL_0.5": 21.88,
+    "weak_RL_0.35": 78.12,
+    "weak_FL_RL_0.6": 19.27,
+    "weak_FR_RL_0.55": 38.28,
+    "mid_stride_injury": 43.75,
+    "ice_0.15": 98.44,
+    "payload_4kg": 37.5
+   }
+  }
+ }
+}
