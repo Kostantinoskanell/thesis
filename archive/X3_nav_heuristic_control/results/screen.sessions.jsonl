@@ -1,0 +1,1 @@
+{"start": "2026-12-10 13:59:00", "label": "screen", "pid": 14928, "workers": 14, "units_total": 1890, "units_todo": 1890, "versions": {"mujoco": "3.10.0", "torch": "2.13.0+cpu", "numpy": "2.4.6", "python": "3.11.15", "host": "akk-pc1", "os": "Windows-10-10.0.26300-SP0", "omp_num_threads": "1"}, "runner_sha256": "410660dff5fa5a45040069640b9b4bb601dac2dffbd2d02a9215c7063d4dba8a"}

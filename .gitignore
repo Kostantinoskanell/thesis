@@ -63,3 +63,6 @@ archive/DA2_accumulate_write/amend3/screening/weightlog/
 
 # short journey video output (no mp4 in the repo)
 /media/
+
+# AMD/Xilinx installer files (never commit)
+/FPGAs_AdaptiveSoCs_*

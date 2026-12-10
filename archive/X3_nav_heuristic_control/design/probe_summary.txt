@@ -1,0 +1,98 @@
+== cmd_latency  (n_steps 1531, reached 0.25)
+  e_true median [0. 1. 0.] | adapter e_hat median [ 0.011  0.642 -0.001]
+  b_hat_w/0.7: median +0.032  p10 -1.012  p90 +1.163
+  yaw_ema [-30,-15,+15,+30] median [0.086 0.025 0.022 0.064]  min-contrast median +0.000
+  lat_ema [5..25] median [-0.0647 -0.0798 -0.0517 -0.0176  0.0011]  min-contrast median -0.0892
+  heuristic(tau=0) e_hat median [0.032 0.458 0.   ]  p10 [-1.012  0.    -0.269]  p90 [1.163 0.866 0.584]
+  frac |yaw e|*30>=2deg 0.37 | frac |steer e|>=0.08 0.81 | frac lat e>0 0.88
+== compound_sb_lat  (n_steps 438, reached 0.00)
+  e_true median [1.  0.6 0. ] | adapter e_hat median [0.952 0.215 0.   ]
+  b_hat_w/0.7: median +0.952  p10 +0.631  p90 +1.263
+  yaw_ema [-30,-15,+15,+30] median [ 0.007 -0.012  0.032  0.077]  min-contrast median -0.012
+  lat_ema [5..25] median [-0.0233 -0.0534 -0.0405  0.0284  0.0903]  min-contrast median -0.0652
+  heuristic(tau=0) e_hat median [ 0.952  0.424 -0.447]  p10 [ 0.631  0.273 -0.609]  p90 [1.263 0.556 0.329]
+  frac |yaw e|*30>=2deg 0.84 | frac |steer e|>=0.08 1.00 | frac lat e>0 1.00
+== compound_sb_yaw  (n_steps 1871, reached 0.42)
+  e_true median [1.    0.    0.833] | adapter e_hat median [0.975 0.005 0.031]
+  b_hat_w/0.7: median +0.882  p10 +0.802  p90 +1.011
+  yaw_ema [-30,-15,+15,+30] median [ 0.09   0.036 -0.017 -0.006]  min-contrast median -0.019
+  lat_ema [5..25] median [0.1054 0.1157 0.1205 0.1163 0.1311]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [0.882 0.    0.552]  p10 [0.802 0.    0.   ]  p90 [1.011 0.    1.125]
+  frac |yaw e|*30>=2deg 0.84 | frac |steer e|>=0.08 1.00 | frac lat e>0 0.00
+== lidar_yaw_45  (n_steps 967, reached 0.42)
+  e_true median [0.  0.  1.5] | adapter e_hat median [0.003 0.018 0.997]
+  b_hat_w/0.7: median +0.016  p10 -0.056  p90 +0.119
+  yaw_ema [-30,-15,+15,+30] median [ 0.268  0.139 -0.132 -0.227]  min-contrast median -0.227
+  lat_ema [5..25] median [0.0403 0.0461 0.0515 0.0519 0.0538]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [0.016 0.    1.5  ]  p10 [-0.056  0.     1.348]  p90 [0.119 0.    1.5  ]
+  frac |yaw e|*30>=2deg 1.00 | frac |steer e|>=0.08 0.22 | frac lat e>0 0.01
+== lidar_yaw_neg  (n_steps 1577, reached 0.75)
+  e_true median [ 0.  0. -1.] | adapter e_hat median [-0.003 -0.006 -0.84 ]
+  b_hat_w/0.7: median -0.004  p10 -0.078  p90 +0.099
+  yaw_ema [-30,-15,+15,+30] median [-0.149 -0.099  0.117  0.241]  min-contrast median -0.149
+  lat_ema [5..25] median [0.074  0.0794 0.0847 0.0888 0.0861]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [-0.004  0.    -1.251]  p10 [-0.078  0.    -1.5  ]  p90 [ 0.099  0.    -0.894]
+  frac |yaw e|*30>=2deg 1.00 | frac |steer e|>=0.08 0.22 | frac lat e>0 0.02
+== lidar_yaw_pos  (n_steps 1594, reached 0.75)
+  e_true median [0. 0. 1.] | adapter e_hat median [0.001 0.016 0.901]
+  b_hat_w/0.7: median +0.014  p10 -0.055  p90 +0.113
+  yaw_ema [-30,-15,+15,+30] median [ 0.291  0.142 -0.104 -0.142]  min-contrast median -0.142
+  lat_ema [5..25] median [0.0628 0.0796 0.0747 0.0654 0.0769]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [0.014 0.    1.047]  p10 [-0.055  0.     0.771]  p90 [0.113 0.    1.446]
+  frac |yaw e|*30>=2deg 1.00 | frac |steer e|>=0.08 0.22 | frac lat e>0 0.00
+== none  (n_steps 1462, reached 0.75)
+  e_true median [0. 0. 0.] | adapter e_hat median [-0.     0.021  0.003]
+  b_hat_w/0.7: median +0.019  p10 -0.050  p90 +0.102
+  yaw_ema [-30,-15,+15,+30] median [0.147 0.038 0.046 0.15 ]  min-contrast median +0.000
+  lat_ema [5..25] median [0.0463 0.06   0.0709 0.0646 0.0662]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [0.019 0.    0.   ]  p10 [-0.05  0.    0.  ]  p90 [0.102 0.    0.   ]
+  frac |yaw e|*30>=2deg 0.06 | frac |steer e|>=0.08 0.19 | frac lat e>0 0.00
+== onset_offset_onset  (n_steps 724, reached 0.50)
+  e_true median [1. 0. 0.] | adapter e_hat median [0.97  0.02  0.009]
+  b_hat_w/0.7: median +0.861  p10 +0.773  p90 +0.969
+  yaw_ema [-30,-15,+15,+30] median [0.042 0.01  0.015 0.054]  min-contrast median +0.000
+  lat_ema [5..25] median [0.0713 0.0955 0.1054 0.1109 0.1343]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [0.861 0.    0.   ]  p10 [ 0.773  0.    -0.775]  p90 [0.969 0.    0.258]
+  frac |yaw e|*30>=2deg 0.43 | frac |steer e|>=0.08 1.00 | frac lat e>0 0.01
+== steer_extreme  (n_steps 1705, reached 0.00)
+  e_true median [1.357 0.    0.   ] | adapter e_hat median [1.135 0.07  0.002]
+  b_hat_w/0.7: median +1.199  p10 +1.155  p90 +1.247
+  yaw_ema [-30,-15,+15,+30] median [ 0.025 -0.004  0.042  0.106]  min-contrast median -0.004
+  lat_ema [5..25] median [0.0004 0.0004 0.0011 0.0018 0.0037]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [ 1.199  0.    -0.315]  p10 [ 1.155  0.    -0.536]  p90 [1.247 0.738 0.   ]
+  frac |yaw e|*30>=2deg 0.67 | frac |steer e|>=0.08 1.00 | frac lat e>0 0.36
+== steer_flip  (n_steps 1161, reached 0.33)
+  e_true median [1. 0. 0.] | adapter e_hat median [0.979 0.014 0.001]
+  b_hat_w/0.7: median +0.905  p10 +0.800  p90 +1.069
+  yaw_ema [-30,-15,+15,+30] median [0.031 0.006 0.014 0.046]  min-contrast median +0.000
+  lat_ema [5..25] median [0.1076 0.1387 0.1425 0.1618 0.1618]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [0.905 0.    0.   ]  p10 [ 0.8    0.    -0.669]  p90 [1.069 0.    0.278]
+  frac |yaw e|*30>=2deg 0.50 | frac |steer e|>=0.08 1.00 | frac lat e>0 0.00
+== steer_neg  (n_steps 2998, reached 0.75)
+  e_true median [-1.  0.  0.] | adapter e_hat median [-1.006e+00  2.600e-02 -1.000e-03]
+  b_hat_w/0.7: median -0.863  p10 -0.968  p90 -0.776
+  yaw_ema [-30,-15,+15,+30] median [0.035 0.01  0.009 0.035]  min-contrast median -0.009
+  lat_ema [5..25] median [0.1128 0.1129 0.1125 0.1126 0.1276]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [-0.863  0.     0.   ]  p10 [-0.968  0.    -0.823]  p90 [-0.776  0.     0.833]
+  frac |yaw e|*30>=2deg 0.78 | frac |steer e|>=0.08 1.00 | frac lat e>0 0.00
+== steer_pos  (n_steps 1576, reached 0.33)
+  e_true median [1. 0. 0.] | adapter e_hat median [0.981 0.017 0.   ]
+  b_hat_w/0.7: median +0.894  p10 +0.800  p90 +1.042
+  yaw_ema [-30,-15,+15,+30] median [0.031 0.005 0.016 0.05 ]  min-contrast median +0.000
+  lat_ema [5..25] median [0.0981 0.1224 0.1324 0.1418 0.136 ]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [0.894 0.    0.   ]  p10 [ 0.8    0.    -0.595]  p90 [1.042 0.    0.   ]
+  frac |yaw e|*30>=2deg 0.45 | frac |steer e|>=0.08 1.00 | frac lat e>0 0.00
+== triple_shift  (n_steps 708, reached 0.08)
+  e_true median [0.857 0.6   0.833] | adapter e_hat median [0.728 0.35  0.02 ]
+  b_hat_w/0.7: median +0.805  p10 +0.318  p90 +1.182
+  yaw_ema [-30,-15,+15,+30] median [0.082 0.029 0.002 0.038]  min-contrast median -0.002
+  lat_ema [5..25] median [-0.0538 -0.0749 -0.0613  0.0295  0.0942]  min-contrast median -0.0879
+  heuristic(tau=0) e_hat median [0.805 0.399 0.   ]  p10 [0.318 0.241 0.   ]  p90 [1.182 0.551 1.079]
+  frac |yaw e|*30>=2deg 0.53 | frac |steer e|>=0.08 0.98 | frac lat e>0 0.93
+== yaw_flip  (n_steps 1478, reached 0.75)
+  e_true median [0. 0. 1.] | adapter e_hat median [0.002 0.016 0.903]
+  b_hat_w/0.7: median +0.018  p10 -0.055  p90 +0.116
+  yaw_ema [-30,-15,+15,+30] median [ 0.292  0.143 -0.103 -0.143]  min-contrast median -0.143
+  lat_ema [5..25] median [0.0646 0.0858 0.0792 0.0677 0.0812]  min-contrast median +0.0000
+  heuristic(tau=0) e_hat median [0.018 0.    1.051]  p10 [-0.055  0.     0.778]  p90 [0.116 0.    1.43 ]
+  frac |yaw e|*30>=2deg 1.00 | frac |steer e|>=0.08 0.24 | frac lat e>0 0.00

@@ -1,0 +1,6 @@
+Frozen         vs D42 Frozen    : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+ReS-RMA-v2     vs D42 ReS-RMA-v2: 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+Oracle-TM      vs D42 Oracle-TM : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+Oracle-TM-sub  vs D42 Oracle-TM : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+units: [(0, 63000), (1, 63007), (2, 63014)] x 14 conditions x 4 eps; MuJoCo 3.10.0 torch 2.13.0+cpu numpy 2.4.6 Windows-10-10.0.26300-SP0
+ALL OK: True

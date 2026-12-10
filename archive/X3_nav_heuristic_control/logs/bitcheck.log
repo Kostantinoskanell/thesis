@@ -1,0 +1,25 @@
+[2026-12-10 13:54:44] X3 bitcheck: 168 units, 168 to do, workers=14, MuJoCo 3.10.0 -> bitcheck_rows.csv
+  [13:54:58] 10/168 none Oracle-TM net2 s63014 succ 0.75 | 0.2 min, eta 3 min
+  [13:55:09] 20/168 steer_pos Oracle-TM net0 s63000 succ 0.75 | 0.4 min, eta 3 min
+  [13:55:17] 30/168 steer_neg Oracle-TM-sub net1 s63007 succ 0.50 | 0.5 min, eta 2 min
+  [13:55:26] 40/168 steer_extreme Oracle-TM net0 s63000 succ 0.25 | 0.7 min, eta 2 min
+  [13:55:31] 50/168 lidar_yaw_pos Oracle-TM net1 s63007 succ 0.25 | 0.8 min, eta 2 min
+  [13:55:36] 60/168 lidar_yaw_neg Frozen net0 s63000 succ 0.25 | 0.8 min, eta 2 min
+  [13:55:41] 70/168 lidar_yaw_45 Frozen net0 s63000 succ 0.25 | 0.9 min, eta 1 min
+  [13:55:44] 80/168 lidar_yaw_45 ReS-RMA-v2 net1 s63007 succ 0.50 | 1.0 min, eta 1 min
+  [13:55:50] 90/168 cmd_latency Frozen net1 s63007 succ 0.00 | 1.1 min, eta 1 min
+  [13:55:59] 100/168 compound_sb_lat Oracle-TM net1 s63007 succ 0.50 | 1.2 min, eta 1 min
+  [13:56:09] 110/168 compound_sb_yaw Oracle-TM net1 s63007 succ 0.25 | 1.4 min, eta 1 min
+  [13:56:21] 120/168 triple_shift Oracle-TM net0 s63000 succ 0.50 | 1.6 min, eta 1 min
+  [13:56:38] 130/168 triple_shift Frozen net2 s63014 succ 1.00 | 1.9 min, eta 1 min
+  [13:56:56] 140/168 yaw_flip Frozen net1 s63007 succ 0.25 | 2.2 min, eta 0 min
+  [13:57:04] 150/168 yaw_flip Oracle-TM net1 s63007 succ 0.25 | 2.3 min, eta 0 min
+  [13:57:16] 160/168 onset_offset_onset ReS-RMA-v2 net1 s63007 succ 0.25 | 2.5 min, eta 0 min
+  [13:57:23] 168/168 onset_offset_onset ReS-RMA-v2 net2 s63014 succ 0.75 | 2.6 min, eta 0 min
+[2026-12-10 13:57:25] bitcheck done (2.7 min)
+Frozen         vs D42 Frozen    : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+ReS-RMA-v2     vs D42 ReS-RMA-v2: 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+Oracle-TM      vs D42 Oracle-TM : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+Oracle-TM-sub  vs D42 Oracle-TM : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+units: [(0, 63000), (1, 63007), (2, 63014)] x 14 conditions x 4 eps; MuJoCo 3.10.0 torch 2.13.0+cpu numpy 2.4.6 Windows-10-10.0.26300-SP0
+ALL OK: True

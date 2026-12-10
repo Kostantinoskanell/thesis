@@ -1,0 +1,208 @@
+{
+ "experiment": "X3",
+ "written": "2026-12-10 14:32:22",
+ "chosen": "c5",
+ "params": {
+  "k_s": 1.15,
+  "lam_s": 0.0,
+  "tau_y": 0.08,
+  "k_l": 1.0,
+  "s_y": 1.0,
+  "k_y": 1.0,
+  "tau_l": 0.02
+ },
+ "flag": null,
+ "frozen_screen": {
+  "none": 88.33333333333333,
+  "mean13": 59.102564102564095,
+  "per_cond": {
+   "none": 88.33333333333333,
+   "steer_pos": 55.00000000000001,
+   "steer_neg": 63.33333333333333,
+   "steer_extreme": 0.0,
+   "lidar_yaw_pos": 76.66666666666667,
+   "lidar_yaw_neg": 68.33333333333333,
+   "lidar_yaw_45": 56.666666666666664,
+   "cmd_latency": 80.0,
+   "compound_sb_lat": 35.0,
+   "compound_sb_yaw": 76.66666666666667,
+   "triple_shift": 51.66666666666667,
+   "steer_flip": 51.66666666666667,
+   "yaw_flip": 71.66666666666667,
+   "onset_offset_onset": 81.66666666666667
+  }
+ },
+ "table": {
+  "c0": {
+   "none": 90.0,
+   "mean13": 71.02564102564102,
+   "eligible": true,
+   "per_cond": {
+    "none": 90.0,
+    "steer_pos": 65.0,
+    "steer_neg": 90.0,
+    "steer_extreme": 21.666666666666668,
+    "lidar_yaw_pos": 88.33333333333333,
+    "lidar_yaw_neg": 83.33333333333334,
+    "lidar_yaw_45": 83.33333333333334,
+    "cmd_latency": 73.33333333333333,
+    "compound_sb_lat": 43.333333333333336,
+    "compound_sb_yaw": 75.0,
+    "triple_shift": 56.666666666666664,
+    "steer_flip": 65.0,
+    "yaw_flip": 88.33333333333333,
+    "onset_offset_onset": 90.0
+   }
+  },
+  "c1": {
+   "none": 93.33333333333333,
+   "mean13": 70.12820512820514,
+   "eligible": true,
+   "per_cond": {
+    "none": 93.33333333333333,
+    "steer_pos": 60.0,
+    "steer_neg": 83.33333333333334,
+    "steer_extreme": 20.0,
+    "lidar_yaw_pos": 90.0,
+    "lidar_yaw_neg": 85.0,
+    "lidar_yaw_45": 83.33333333333334,
+    "cmd_latency": 70.0,
+    "compound_sb_lat": 45.0,
+    "compound_sb_yaw": 73.33333333333333,
+    "triple_shift": 65.0,
+    "steer_flip": 58.333333333333336,
+    "yaw_flip": 88.33333333333333,
+    "onset_offset_onset": 90.0
+   }
+  },
+  "c2": {
+   "none": 91.66666666666666,
+   "mean13": 68.97435897435898,
+   "eligible": true,
+   "per_cond": {
+    "none": 91.66666666666666,
+    "steer_pos": 70.0,
+    "steer_neg": 75.0,
+    "steer_extreme": 8.333333333333332,
+    "lidar_yaw_pos": 88.33333333333333,
+    "lidar_yaw_neg": 85.0,
+    "lidar_yaw_45": 81.66666666666667,
+    "cmd_latency": 76.66666666666667,
+    "compound_sb_lat": 46.666666666666664,
+    "compound_sb_yaw": 73.33333333333333,
+    "triple_shift": 55.00000000000001,
+    "steer_flip": 58.333333333333336,
+    "yaw_flip": 88.33333333333333,
+    "onset_offset_onset": 90.0
+   }
+  },
+  "c3": {
+   "none": 91.66666666666666,
+   "mean13": 70.25641025641026,
+   "eligible": true,
+   "per_cond": {
+    "none": 91.66666666666666,
+    "steer_pos": 65.0,
+    "steer_neg": 85.0,
+    "steer_extreme": 8.333333333333332,
+    "lidar_yaw_pos": 85.0,
+    "lidar_yaw_neg": 86.66666666666667,
+    "lidar_yaw_45": 85.0,
+    "cmd_latency": 80.0,
+    "compound_sb_lat": 56.666666666666664,
+    "compound_sb_yaw": 73.33333333333333,
+    "triple_shift": 63.33333333333333,
+    "steer_flip": 50.0,
+    "yaw_flip": 85.0,
+    "onset_offset_onset": 90.0
+   }
+  },
+  "c4": {
+   "none": 83.33333333333334,
+   "mean13": 70.12820512820514,
+   "eligible": true,
+   "per_cond": {
+    "none": 83.33333333333334,
+    "steer_pos": 60.0,
+    "steer_neg": 86.66666666666667,
+    "steer_extreme": 18.333333333333332,
+    "lidar_yaw_pos": 90.0,
+    "lidar_yaw_neg": 85.0,
+    "lidar_yaw_45": 83.33333333333334,
+    "cmd_latency": 76.66666666666667,
+    "compound_sb_lat": 46.666666666666664,
+    "compound_sb_yaw": 73.33333333333333,
+    "triple_shift": 60.0,
+    "steer_flip": 63.33333333333333,
+    "yaw_flip": 85.0,
+    "onset_offset_onset": 83.33333333333334
+   }
+  },
+  "c5": {
+   "none": 88.33333333333333,
+   "mean13": 72.82051282051283,
+   "eligible": true,
+   "per_cond": {
+    "none": 88.33333333333333,
+    "steer_pos": 66.66666666666666,
+    "steer_neg": 85.0,
+    "steer_extreme": 25.0,
+    "lidar_yaw_pos": 91.66666666666666,
+    "lidar_yaw_neg": 83.33333333333334,
+    "lidar_yaw_45": 85.0,
+    "cmd_latency": 68.33333333333333,
+    "compound_sb_lat": 46.666666666666664,
+    "compound_sb_yaw": 81.66666666666667,
+    "triple_shift": 75.0,
+    "steer_flip": 60.0,
+    "yaw_flip": 90.0,
+    "onset_offset_onset": 88.33333333333333
+   }
+  },
+  "c6": {
+   "none": 88.33333333333333,
+   "mean13": 70.25641025641025,
+   "eligible": true,
+   "per_cond": {
+    "none": 88.33333333333333,
+    "steer_pos": 68.33333333333333,
+    "steer_neg": 78.33333333333333,
+    "steer_extreme": 10.0,
+    "lidar_yaw_pos": 91.66666666666666,
+    "lidar_yaw_neg": 83.33333333333334,
+    "lidar_yaw_45": 81.66666666666667,
+    "cmd_latency": 86.66666666666667,
+    "compound_sb_lat": 45.0,
+    "compound_sb_yaw": 76.66666666666667,
+    "triple_shift": 63.33333333333333,
+    "steer_flip": 61.66666666666667,
+    "yaw_flip": 86.66666666666667,
+    "onset_offset_onset": 80.0
+   }
+  },
+  "c7": {
+   "none": 90.0,
+   "mean13": 70.64102564102565,
+   "eligible": true,
+   "per_cond": {
+    "none": 90.0,
+    "steer_pos": 61.66666666666667,
+    "steer_neg": 88.33333333333333,
+    "steer_extreme": 16.666666666666664,
+    "lidar_yaw_pos": 91.66666666666666,
+    "lidar_yaw_neg": 83.33333333333334,
+    "lidar_yaw_45": 83.33333333333334,
+    "cmd_latency": 80.0,
+    "compound_sb_lat": 46.666666666666664,
+    "compound_sb_yaw": 76.66666666666667,
+    "triple_shift": 58.333333333333336,
+    "steer_flip": 55.00000000000001,
+    "yaw_flip": 88.33333333333333,
+    "onset_offset_onset": 88.33333333333333
+   }
+  }
+ },
+ "source": "archive\\X3_nav_heuristic_control\\results\\screen.csv",
+ "source_sha256": "2dcb534682e3682c0a0e299e1053dfd3d58b00fa334e897a64ede33c7ce8fbed",
+ "n_rows": 7560
+}

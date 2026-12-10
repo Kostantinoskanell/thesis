@@ -1,0 +1,271 @@
+{
+ "experiment": "X3: heuristic-estimator control for the navigation spiking RMA (D42)",
+ "created_local": "2026-12-10 13:58:58",
+ "created_utc": "2026-12-10T11:58:58Z",
+ "why": "D42's RTMAController acts through z (threshold manifold; latency only, latency_manifold=True), Pathway A (hand-designed LiDAR un-rotation by e_hat[2]) and Pathway B (hand-designed Jacobian trim by e_hat[0]). No D42 arm drove those pathways with a hand-crafted estimator (X2 analogue).",
+ "done_before_this_file": [
+  "exploratory feature probe (seeds 64900-64901, ReS-RMA-v2 behaviour policy; design/probe_summary.txt) used to fix s_y=+1, k_y=1, tau_l=0.02 and to centre the screening grid",
+  "bit-check (bitcheck/bitcheck_result.txt): this runner reproduces D42 Frozen / ReS-RMA-v2 / Oracle-TM rows on 3 units x 14 conditions x 4 eps each (504 rows per arm), and the oracle-estimator subclass reproduces Oracle-TM rows; ALL OK"
+ ],
+ "platform": "PC 1 (Windows 11, MuJoCo 3.10.0, torch 2.13.0+cpu, numpy 2.4.6) = D42's platform",
+ "arms": {
+  "Frozen / ReS-RMA-v2 / Oracle-TM": "D42 rows reused from eval_v2_primary.csv (bit-check passed)",
+  "Heuristic-TM": "HeuristicRTMAController(estimator=heuristic, use_manifold=True, params=choice.json)",
+  "Heuristic-Paths": "same heuristic e_hat, use_manifold=False (z = 0); Pathways A and B only",
+  "ReS-RMA-v2-NoPaths": "RTMAController(res_rma_v2, sensory_realign=False, jacobian_alpha=0.0): z only",
+  "Oracle-Paths (optional block)": "oracle e_hat, z = 0; Pathways A and B only"
+ },
+ "heuristic": "e0 = k_s*b_s/0.7 (b_s = b_hat_w, or extra EMA lam_s); e2 = s_y*k_y*psi*/30 with psi* the parabolic vertex of yaw_ema contrasts on [-30,-15,0,15,30] deg if min contrast < -tau_y else 0 (clip +-45); e1 = k_l*d*/25, d* the vertex of [0, lat_ema] on taps [0,5,..,25] if min < -tau_l (clip 0..30). Downstream (priv_enc masking, Pathway deadzones 2 deg / 0.08, e_clip 1.8) = D42.",
+ "screen_grid": {
+  "c0": {
+   "k_s": 1.0,
+   "lam_s": 0.0,
+   "tau_y": 0.03,
+   "k_l": 1.0,
+   "s_y": 1.0,
+   "k_y": 1.0,
+   "tau_l": 0.02
+  },
+  "c1": {
+   "k_s": 1.15,
+   "lam_s": 0.0,
+   "tau_y": 0.03,
+   "k_l": 2.0,
+   "s_y": 1.0,
+   "k_y": 1.0,
+   "tau_l": 0.02
+  },
+  "c2": {
+   "k_s": 1.0,
+   "lam_s": 0.95,
+   "tau_y": 0.03,
+   "k_l": 2.0,
+   "s_y": 1.0,
+   "k_y": 1.0,
+   "tau_l": 0.02
+  },
+  "c3": {
+   "k_s": 1.15,
+   "lam_s": 0.95,
+   "tau_y": 0.03,
+   "k_l": 1.0,
+   "s_y": 1.0,
+   "k_y": 1.0,
+   "tau_l": 0.02
+  },
+  "c4": {
+   "k_s": 1.0,
+   "lam_s": 0.0,
+   "tau_y": 0.08,
+   "k_l": 2.0,
+   "s_y": 1.0,
+   "k_y": 1.0,
+   "tau_l": 0.02
+  },
+  "c5": {
+   "k_s": 1.15,
+   "lam_s": 0.0,
+   "tau_y": 0.08,
+   "k_l": 1.0,
+   "s_y": 1.0,
+   "k_y": 1.0,
+   "tau_l": 0.02
+  },
+  "c6": {
+   "k_s": 1.0,
+   "lam_s": 0.95,
+   "tau_y": 0.08,
+   "k_l": 1.0,
+   "s_y": 1.0,
+   "k_y": 1.0,
+   "tau_l": 0.02
+  },
+  "c7": {
+   "k_s": 1.15,
+   "lam_s": 0.95,
+   "tau_y": 0.08,
+   "k_l": 2.0,
+   "s_y": 1.0,
+   "k_y": 1.0,
+   "tau_l": 0.02
+  }
+ },
+ "screen": {
+  "seeds": [
+   64000,
+   64004
+  ],
+  "arms": [
+   "Frozen",
+   "H:c0",
+   "H:c1",
+   "H:c2",
+   "H:c3",
+   "H:c4",
+   "H:c5",
+   "H:c6",
+   "H:c7"
+  ],
+  "conds": [
+   "none",
+   "steer_pos",
+   "steer_neg",
+   "steer_extreme",
+   "lidar_yaw_pos",
+   "lidar_yaw_neg",
+   "lidar_yaw_45",
+   "cmd_latency",
+   "compound_sb_lat",
+   "compound_sb_yaw",
+   "triple_shift",
+   "steer_flip",
+   "yaw_flip",
+   "onset_offset_onset"
+  ]
+ },
+ "screen_note": "2^(4-1) fractional factorial (D = ABC); 14 conditions x 3 nets x 5 seeds x 4 eps",
+ "choice_rule": "scripts/x3_choose.py: eligible if screening none success >= Frozen screening none - 5 pts; pick highest mean success over the 13 shifts; ties within 0.5 pts -> lowest config index; Heuristic-Paths uses the same params. choice.json + sha256 written before evaluation.",
+ "blocks": {
+  "primary": {
+   "seeds": [
+    63000,
+    63019
+   ],
+   "arms": [
+    "Heuristic-TM",
+    "Heuristic-Paths",
+    "ReS-RMA-v2-NoPaths"
+   ],
+   "conds": [
+    "none",
+    "steer_pos",
+    "steer_neg",
+    "steer_extreme",
+    "lidar_yaw_pos",
+    "lidar_yaw_neg",
+    "lidar_yaw_45",
+    "cmd_latency",
+    "compound_sb_lat",
+    "compound_sb_yaw",
+    "triple_shift",
+    "steer_flip",
+    "yaw_flip",
+    "onset_offset_onset"
+   ]
+  },
+  "optional": {
+   "seeds": [
+    63000,
+    63019
+   ],
+   "arms": [
+    "Oracle-Paths"
+   ],
+   "conds": [
+    "none",
+    "steer_pos",
+    "steer_neg",
+    "steer_extreme",
+    "lidar_yaw_pos",
+    "lidar_yaw_neg",
+    "lidar_yaw_45",
+    "cmd_latency",
+    "compound_sb_lat",
+    "compound_sb_yaw",
+    "triple_shift",
+    "steer_flip",
+    "yaw_flip",
+    "onset_offset_onset"
+   ]
+  }
+ },
+ "bitcheck_units": [
+  [
+   0,
+   63000
+  ],
+  [
+   1,
+   63007
+  ],
+  [
+   2,
+   63014
+  ]
+ ],
+ "conditions": [
+  "none",
+  "steer_pos",
+  "steer_neg",
+  "steer_extreme",
+  "lidar_yaw_pos",
+  "lidar_yaw_neg",
+  "lidar_yaw_45",
+  "cmd_latency",
+  "compound_sb_lat",
+  "compound_sb_yaw",
+  "triple_shift",
+  "steer_flip",
+  "yaw_flip",
+  "onset_offset_onset"
+ ],
+ "seeds": {
+  "probe": [
+   64900,
+   64901
+  ],
+  "screen": [
+   64000,
+   64004
+  ],
+  "eval": [
+   63000,
+   63019
+  ],
+  "note": "env seed = 100*seed + ep; D42 eval 63000-63019 (dose 63100-63109); screening disjoint"
+ },
+ "questions": {
+  "P1": "Heuristic-TM - Frozen, mean success over 13 shifts (Family A, Holm 2)",
+  "P2": "ReS-RMA-v2 - Heuristic-TM: mean over 13 shifts (Family A, Holm 2, + TOST +-5) and per condition (Family B, Holm 14, + TOST +-5 each)",
+  "P3": "share of Oracle-TM headroom (mean13 (X - Frozen) / mean13 (Oracle-TM - Frozen)) for Heuristic-TM and ReS-RMA-v2, and their difference; hierarchical bootstrap 95 % CIs",
+  "secondary": [
+   "P1 per shift (Holm 13)",
+   "pathway decomposition, each Holm 14 + mean13: Heuristic-Paths - Frozen; Heuristic-TM - Heuristic-Paths; ReS-RMA-v2-NoPaths - Frozen; ReS-RMA-v2 - ReS-RMA-v2-NoPaths; ReS-RMA-v2 - Heuristic-Paths; (optional) Oracle-Paths - Frozen; Oracle-TM - Oracle-Paths",
+   "nominal safety: none, X - Frozen TOST +-5 for Heuristic-TM, Heuristic-Paths, NoPaths, Oracle-Paths",
+   "MDE (80 % power, alpha 0.05 and Holm-adjusted) per contrast"
+  ]
+ },
+ "statistics": "unit = (net, seed), 60 per cell, unit success = mean of 4 episodes; paired differences; 95/90 % CI = hierarchical bootstrap (nets, then seeds within net; 10,000 reps, rng 20261210); p = two-sided sign-flip permutation on unit differences (20,000); Holm within family; verdict improves/harms = Holm p < 0.05 and 95 % CI excludes 0; equivalent = 90 % CI within +-5; else n.s. Rows deduplicated on (arm, cond, net, seed, ep). Implemented in scripts/x3_analysis.py (hashed).",
+ "gifs": "side-by-side Frozen / ReS-RMA-v2 / Heuristic-TM, one yaw and one steer-bias episode, same seed; selection rule: the first eval episode (order cond, net 0..2, seed, ep) where the replayed rows of all three arms match the logged rows and the three outcomes are not all identical; labelled as selected (not typical); plus an animated forest plot",
+ "hashed_files": {
+  "src/nmc/controllers/rtma.py": "73b130f13cde722422e1495bc26928989b4707db158694c80e2d20ea720f3d55",
+  "src/nmc/controllers/rtma_heuristic.py": "0a363da11814b301993ccc3f07ee7a365801a892b73d50bac08bf956731b05d1",
+  "src/nmc/controllers/snn_v2.py": "e1fd476004c3712fb9153866cd6ce6bb6b4db6ee52e0d68c14a88dbae628a24f",
+  "src/nmc/controllers/thresh_integral.py": "463679a77be7e52de7c7e63bf02fbc25ede036db2f889cf01a83ea2dea28253a",
+  "src/nmc/envs/go2_nav_env.py": "eb581dd4de70c6582570695d55f6ce3b574449d309c2c7e5a3afac4c5675da2d",
+  "src/nmc/encoding/lidar_events.py": "efe5b4db613563069201ad1d74ab3721bb3cf33c1cb12882daa59196df5d3e61",
+  "scripts/rtma_v2_eval.py": "51c4561d5330a349788e7d80d8eddf861ac8c7b04f980201018cfc73d325aa0d",
+  "scripts/p2_shifts.py": "d41fbdac41cfd1b72b1ef24d74bf2b1c34ac2c5c6c733736af417a41c03e9deb",
+  "scripts/x3_runner.py": "410660dff5fa5a45040069640b9b4bb601dac2dffbd2d02a9215c7063d4dba8a",
+  "scripts/x3_choose.py": "18ded57ea429fc68007f47e35ab17ee83077c28c42640fa7096b19fd1d2cad40",
+  "scripts/x3_analysis.py": "de420884ffe448b462f414ee8f76578072ca799705bbe4fecef90a7c973ca7c2",
+  "scripts/x3_probe.py": "4e3bb86e4ca9f17dc4e15a5effca7a6b40eb8737f21aa2e002bff12f58818e42",
+  "scripts/x3_probe_analysis.py": "2bb3b65edd46b20a956bd861f8709a199adc144c5c689ef5dfc54c94bf75a0c7",
+  "archive/RTMA_v2_heavy/eval_v2_primary.csv": "22b7ad95200ebe84c77a04a6a14bd0a8c9f3d32eb2f6d853b3a5f8d20fa3666a",
+  "archive/RTMA_v2_heavy/preregistration.json": "bbe7304ed359e75261120b180d47a13fb5c128c951bfeda3cfe6893d359ae6bd",
+  "archive/X3_nav_heuristic_control/bitcheck/bitcheck_result.txt": "5090080872a663eb6d97b302af821afc34cae4d297e4b6d41e9fc23740bb2439",
+  "archive/X3_nav_heuristic_control/design/probe_summary.txt": "3175a4bb3cb249a6d21191d97ce3a4aa058e920d40ac7b7d20e9958c9ee132c3",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed0_loading.npz": "e6a7fe7752fb01ee92b70510a148dece434ca9c520b748a7b090615d6e457257",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed1_loading.npz": "426196c0fb046cf90076b93615b7d3055d872a244ecf963c3e0d93d48ca7cc70",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed2_loading.npz": "567c4e3760eeabf5cc4adca8ff54575b37de643214dce03372557467ef307516",
+  "assets/rtma/s1_jrtma_net0.pt": "1eaa60c34308c88db313903e6793ee8d795b999e02a11cbbc96b457420ba3740",
+  "assets/rtma/s1_jrtma_net1.pt": "22763aabfa7a1e0040283b1bfc08b06aa6d7f4b680c7bd5f9771a50243de6594",
+  "assets/rtma/s1_jrtma_net2.pt": "1579defe3f10f17bdb7eae0bd4448ea51e2869ddbc41b6ba12893e4df8ad7d6c",
+  "assets/rtma/s2_res_rma_v2_net0.pt": "f9098b9cd65ed28be10f970b1848d15025f226ec84deda9fc545acf8fcfce0c8",
+  "assets/rtma/s2_res_rma_v2_net1.pt": "9bf11270869f218341b4c9af394c090114b7f89b22f2c6944eeaec764e4441f8",
+  "assets/rtma/s2_res_rma_v2_net2.pt": "675dd47bc79bd2adf7c3ac082ccfe7f79825204f38093652df3f6449b3c21063",
+  "assets/snn_v2/snn_v2_seed0.pt": "a7dad956c5811eff0c9c6326ac61f7a27e7367f6e4069927d75422c348b20267",
+  "assets/snn_v2/snn_v2_seed1.pt": "4fb0731958aff16425a988a398c26380cc4b42ff161b125e28723792a0ae9c49",
+  "assets/snn_v2/snn_v2_seed2.pt": "6d42273c9c572be7e5ae81fb21f36aac19161d8f54670e14845208541539b8bb"
+ }
+}

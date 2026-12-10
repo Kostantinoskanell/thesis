@@ -1,0 +1,12 @@
+lidar_yaw_pos Frozen: match True (static collision, t=5.6)
+lidar_yaw_pos ReS-RMA-v2: match True (static collision, t=7.3)
+lidar_yaw_pos Heuristic-TM: match True (goal, t=11.5)
+x3_lidar_yaw_pos_net0_seed63000_ep0.gif: 44 frames, dpi 80, 475 KB
+x3_lidar_yaw_pos_net0_seed63000_ep0.gif: 35 frames, dpi 70, 324 KB
+steer_pos Frozen: match True (dynamic collision, t=8.8)
+steer_pos ReS-RMA-v2: match True (goal, t=19.6)
+steer_pos Heuristic-TM: match True (goal, t=19.6)
+x3_steer_pos_net0_seed63000_ep0.gif: 70 frames, dpi 80, 429 KB
+x3_steer_pos_net0_seed63000_ep0.gif: 53 frames, dpi 70, 261 KB
+x3_forest_animated.gif 47 KB
+all replays match: True

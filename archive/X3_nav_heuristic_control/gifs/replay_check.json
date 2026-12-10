@@ -1,0 +1,150 @@
+{
+ "rule": "(per condition lidar_yaw_pos and steer_pos): the first eval episode in the order (net 0..2, seed, ep)\nwhose three outcomes (Frozen, ReS-RMA-v2, Heuristic-TM; D42 rows for the first two) are not all identical.\nThese are SELECTED (divergent) episodes, not typical ones.",
+ "gifs": [
+  {
+   "cond": "lidar_yaw_pos",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "logged": {
+    "Frozen": 0,
+    "Heuristic-TM": 1,
+    "ReS-RMA-v2": 0
+   },
+   "panels": {
+    "Frozen": {
+     "replay": [
+      [
+       0,
+       1,
+       140
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       1,
+       140
+      ]
+     ],
+     "match": true,
+     "final": "static collision",
+     "t_end": 5.6
+    },
+    "ReS-RMA-v2": {
+     "replay": [
+      [
+       0,
+       1,
+       183
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       1,
+       183
+      ]
+     ],
+     "match": true,
+     "final": "static collision",
+     "t_end": 7.32
+    },
+    "Heuristic-TM": {
+     "replay": [
+      [
+       1,
+       0,
+       287
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       0,
+       287
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 11.48
+    }
+   },
+   "gif": "gifs/x3_lidar_yaw_pos_net0_seed63000_ep0.gif",
+   "gif_kb": 323.7
+  },
+  {
+   "cond": "steer_pos",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "logged": {
+    "Frozen": 0,
+    "Heuristic-TM": 1,
+    "ReS-RMA-v2": 1
+   },
+   "panels": {
+    "Frozen": {
+     "replay": [
+      [
+       0,
+       1,
+       220
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       1,
+       220
+      ]
+     ],
+     "match": true,
+     "final": "dynamic collision",
+     "t_end": 8.8
+    },
+    "ReS-RMA-v2": {
+     "replay": [
+      [
+       1,
+       0,
+       489
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       0,
+       489
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 19.56
+    },
+    "Heuristic-TM": {
+     "replay": [
+      [
+       1,
+       0,
+       489
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       0,
+       489
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 19.56
+    }
+   },
+   "gif": "gifs/x3_steer_pos_net0_seed63000_ep0.gif",
+   "gif_kb": 261.2
+  }
+ ],
+ "all_match": true
+}
