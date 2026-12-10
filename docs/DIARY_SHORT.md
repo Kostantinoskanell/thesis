@@ -53,9 +53,20 @@ the audited archives (after the 2026-12-08 audit and X1/X2). Video companion (no
   - In locomotion a one-line heuristic gets **77 %** of the oracle gain and a fixed stiffness
     boost 64 %, so the credit goes to the hand-designed compensator.
 - **10 Dec** (this review), see below.
+- **10 Dec**, X3 (navigation X2, pre-registered, 13,440 new episodes, D42 rows reused after
+  a bit-exact check):
+  - A training-free heuristic estimator driving the same pathways gets **+14.6** (mean of 13
+    shifts) vs ReS-RMA-v2's **+15.5**. The difference, +1.0 [−2.4, +4.3], is equivalent
+    within ±5.
+  - Oracle estimate through the pathways alone: +19.0 (104 % of Oracle-TM).
+  - Trained spiking threshold-manifold signal with both pathways off: **+2.1**.
+  - So, as in locomotion, the navigation gains come mainly from the hand-designed Pathways A
+    and B. The spiking estimator may add something only on command latency (+7.9, n.s.).
+  - On the nominal (no-shift) condition the heuristic is −2.9 and not shown equivalent
+    (inconclusive).
 
 ## Review 10 Dec — what to improve next
-1. **Navigation needs its own X2.** ReS-RMA-v2 also acts through hand-designed paths: LiDAR
+1. **[DONE → X3, see above: the pathways carry the gain.]** **Navigation needs its own X2.** ReS-RMA-v2 also acts through hand-designed paths: LiDAR
    un-rotation by the estimated yaw (`RTMAController.act`, "Pathway A") and a Jacobian
    threshold trim for steering ("Pathway B"). The reafference extractor already computes
    hand-crafted estimates of each shift:
