@@ -3,3 +3,4 @@
 
 # X3 pre-registration hashed this file with CRLF bytes; keep them byte-exact on every OS.
 src/nmc/controllers/rtma_heuristic.py -text
+scripts/x3_*.py -text

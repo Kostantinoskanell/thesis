@@ -405,3 +405,8 @@ $PY scripts/x3_runner.py eval --block optional --workers 14
 $PY scripts/x3_analysis.py && $PY scripts/x3_gifs.py
 ```
 All runner commands are resumable: re-issue the same command after an interruption.
+
+**Line-ending note (added at commit).** The pre-registration hashes are of the Windows working-copy bytes on this PC.
+`rtma_heuristic.py` and `scripts/x3_*.py` are pinned with `-text` in `.gitattributes`, so they stay byte-exact on any
+OS. The older shared files (`snn_v2.py`, `go2_nav_env.py`, etc.) follow `core.autocrlf=true`. On a Linux checkout,
+convert them to CRLF before running the hash check.
