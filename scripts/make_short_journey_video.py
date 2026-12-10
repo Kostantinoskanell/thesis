@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageSequence
 
 ROOT = Path(__file__).resolve().parents[1]
 W, H, FPS = 1280, 720, 15
+MIN_READ_S = 7.0  # minimum on-screen time per clip (whole loops are added to reach it)
 BG = (16, 20, 28)
 FG = (235, 238, 245)
 ACC = (110, 190, 255)
@@ -140,15 +141,21 @@ def card(title, lines):
 
 
 def scene_frames(kind, path, date, title, lines, secs):
-    n_out = int(secs * FPS)
     if kind == "card":
         fr = np.asarray(card(title, lines))
-        return [fr] * n_out
+        return [fr] * int(secs * FPS)
     frames, durs = load_frames(ROOT / path)
     canvas, (x0, y0, x1, y1) = base(date, title, lines)
     fitted = [fit(f, x1 - x0, y1 - y0) for f in frames]
     t_cum = np.cumsum(durs) / 1000.0
     total = t_cum[-1]
+    if len(frames) > 1:
+        # Play every clip whole: an integer number of complete loops, at least once, and long
+        # enough (>= MIN_READ_S) to read the caption. Never cut a clip mid-play.
+        loops = max(1, int(np.ceil(MIN_READ_S / total)))
+        n_out = int(round(loops * total * FPS))
+    else:
+        n_out = int(secs * FPS)
     out = []
     for k in range(n_out):
         t = (k / FPS) % total
