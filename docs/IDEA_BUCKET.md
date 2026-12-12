@@ -30,6 +30,8 @@ a matched heuristic/hand-crafted control.
 | I3 | Cross-leg weight redistribution (3-legged limp) | 2026-12-12 | reviewed | 3 (gated by a 1-day feasibility test) | several days, GPU |
 | I4 | Reafference residual as an on-chip safety/anomaly trigger | 2026-12-12 | reviewed | **1** | 1–2 days, CPU |
 | I5 | FPGA driving the real lab Go2 (Sport Mode) with physical switches | 2026-12-12 | parked | 4 (needs board + supervisor OK) | 1–2 weeks |
+| I6 | v3: closed-loop predictive-coding RMA (post-correction error, integrate to zero) | 2026-12-12 | reviewed | **1 (with I4)** | 2–4 days, CPU |
+| I7 | v3: climbing-fiber error-gated plasticity (CF-Re-SMA) | 2026-12-12 | reviewed | 3 (only after I6) | 2–3 days, CPU |
 
 ---
 
@@ -54,6 +56,12 @@ Argument: a streaming CNN-RMA must run every tick, a gated spiking adapter can s
 **Needed controls:** the same gating applied to the heuristic estimator and to a streaming CNN-RMA.
 Report power from Vivado `report_power` with SAIF activity (healthy vs shifted, gated vs ungated)
 before claiming any measured number.
+
+**v3 update (2026-12-12, item 3).** With I6's closed loop, δ_PC → 0 also once a *steady* fault is
+compensated (v2 stays at ≈29 % firing under a steady shift). That fixes the main design catch above:
+the gate can sleep under compensated faults too, and the comparator is the same as I4's. The
+absolute saving is still sub-µW compute plus clock-tree power. The predictor itself (warp, rotation)
+must also be shift-add, or it carries the DSPs.
 
 **Verdict:** worth doing as a **Vivado power-estimate study**, merged with I2. Drop the "measured
 milliwatt step on the board" claim unless a rail-level sensor is available.
@@ -101,6 +109,11 @@ away from it.
 the detected weak leg) and an oracle version. The spiking residual only "wins" if it beats the
 hand-crafted shift; otherwise this repeats X2.
 
+**v3 update (2026-12-12, item 4).** Test head-to-head **on the archived L9 walkers** against X2's
+Heuristic-A and Constant-A. That fixes D43's weak-walker problem and is the right design. Note:
+X2's heuristic harmed ice_0.15 (+3.3 [+0.9, +5.8] task failure), through its yaw-slip channel
+misfiring during weak-front-leg sprints. A hand-crafted cross-leg shift is still the required control.
+
 **Gate:** a 1-day feasibility test first. Can oracle + hand-crafted shift walk at weak_RL_0.35 (and
 0.0) at all? If not, park the idea.
 
@@ -147,6 +160,87 @@ toggles the adapter, with an LED lit when it wakes. Film a side-by-side lab vide
 
 **Verdict:** **parked.** Great defence demo; raise it with the supervisor. Plan it as a 1–2 week stretch
 goal after the board is bought and approved. Not a thesis claim.
+
+
+## I6 — v3: closed-loop predictive-coding RMA ("ReS-RMA v3")
+
+**Added:** 2026-12-12 · **Status:** reviewed · **Source:** student ("4 innovations of v3", item 1)
+
+**Idea.** Feed the adapter's current estimate ê_{t−1} back into the reafference predictor, so the
+error it sees is the **post-correction** error δ_PC = measured − predicted(a_{t−1}, ê_{t−1}). An
+integrator keeps moving ê until δ_PC → 0. This can extrapolate beyond the training magnitudes
+(yaw 60°, steer 1.2), go quiet once a steady fault is compensated, and give a built-in "cannot fix
+this" signal (= I4).
+
+**Claim check against the code (`src/nmc/controllers/rtma.py`):**
+- **LiDAR yaw: saturation is real.** The warp predictor tests 5 fixed hypotheses
+  (`YAW_PSIS` = −30…+30°), and ê is clipped at `e_clip` 1.3 × 30° = 39°. Yaw 45°/60° are outside the
+  grid. Computing the warp residual on the **un-rotated** scan and integrating removes that limit.
+  This is the strongest part of the idea. (X3 already hints at it: the heuristic's parabolic-vertex
+  yaw beat the SNN on lidar_yaw_45 by +10.)
+- **Steering: the measurement is already direct.** `b_hat_w` = EMA of (measured ω − nominal ω of the
+  chosen action). Pathway B changes which action is chosen, not the body, so b_hat_w already
+  estimates the physical bias and does not "stop short". The limits are elsewhere: the clip
+  (1.3 × 0.7 = 0.91), the linear Jacobian trim, and **actuation authority**. The 4 discrete actions
+  turn at ±0.9 rad/s, so a bias near or above that cannot be cancelled by any estimator
+  (steer_extreme: Frozen 0.4 %, Oracle-TM only 16.2 %). Closing the loop cannot fix an actuation limit.
+- **Command latency:** not obviously observable post-correction; expect little.
+- **"Kumar's RMA is open-loop" is not accurate.** RMA's adaptation module reads the state–action
+  history generated under its own z, so it is implicitly closed-loop. The accurate statement is
+  "our v2 extractor computes the yaw residual on the raw scan, against a fixed hypothesis grid".
+- **"Silent even while the fault is active"** needs the estimate held in a register/integrator,
+  not in spiking activity. Then the integrator does the main work, and the SNN at most shapes the gain.
+- **Prior art in the thesis:** S5/D34 (integral threshold term) already closed an integral loop on
+  steering (+12.9 on steer_bias). Classical counterparts: integral action / disturbance observers,
+  model-reference adaptive control.
+
+**Needed controls (the X3 lesson):**
+- **Closed-loop heuristic integrator:** same post-correction residual, plain integrator, no SNN.
+- Open-loop v2 (D42 rows) and the X3 open-loop heuristic.
+- Oracle.
+- Primary test set: **out-of-range magnitudes** (yaw ±45/60°, steer beyond training but within
+  actuation authority), plus the D42 suite for non-inferiority and `none` for safety (TOST ±5).
+
+**Honest expectation:** closed loop will very likely beat open loop on large yaw. The closed-loop
+heuristic will likely match the closed-loop SNN. That is still a clean, publishable algorithmic
+result ("post-correction reafference closes the loop and extrapolates"), independent of spiking.
+
+**Cost:** 2–4 days CPU (predictor change, integrator, gain/stability tuning on screening seeds,
+pre-registered eval). Watch for **oscillation**: an integrator acting through loop delay (25 Hz, plus
+latency shifts) needs gain limits and a deadband.
+
+**Verdict:** **do, together with I4** (same δ_PC signal feeds the safety trigger). Frame the
+contribution as closed-loop reafference compensation, with spiking and heuristic variants compared
+honestly.
+
+## I7 — v3: climbing-fiber error-gated plasticity (CF-Re-SMA)
+
+**Added:** 2026-12-12 · **Status:** reviewed · **Source:** student (item 2)
+
+**Idea.** Use δ_PC from I6 as the third factor (cerebellar climbing-fiber signal) for Re-SMA's
+512–704 plastic synapses. When δ_PC = 0 plasticity stops (no drift, no unnecessary writes). On a
+sign flip the error reverses, so weights re-adapt quickly. Weights can grow to fit unseen gains.
+
+**Claim check:**
+- This is the classic **Marr–Albus–Ito cerebellar learning rule / adaptive filter** (Dean & Porrill's
+  decorrelation control). Its auto-braking is the standard property of an LMS/delta rule: the update
+  is proportional to the error. Strong biological framing, not a new rule. Cite it as such.
+- **"Zero drift / zero forgetting / zero writes"** only holds if δ_PC is exactly 0. With sensor noise it
+  never is, so a **deadband** is needed (cheap, and the same comparator as I1/I4).
+- **"2× faster reversals"** is a prediction, not a measured number. Don't quote it before a run.
+- Track record in this thesis: plasticity was null on SNN v2 (P3); Re-SMA-v2 trailed ReS-RMA-v2; and
+  in locomotion `L-Re-SMA`'s ê was worse than all-zeros on most conditions (generic stiffening). An
+  error-gated rule is the right fix in principle, but the prior is not encouraging.
+- **Devices:** online writes on memristive devices need ≥32 levels or accumulate-then-write (D-A, D-A2).
+  An error-gated rule reduces writes, which is a real plus there.
+
+**Needed controls:** the I6 closed-loop integrator (a one-parameter LMS is essentially an integrator,
+so the plastic net must beat it); I6 frozen-weight v3; shuffled-error control; write counts and the
+16/32-level device models from D-A.
+
+**Verdict:** **run only after I6**, and only if I6 leaves a gap (e.g. reversals, gains beyond the
+integrator's reach). The best angle is "fewer writes at equal accuracy, device-friendly", not "learns
+better".
 
 ---
 
