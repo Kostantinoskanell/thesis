@@ -1,0 +1,58 @@
+V3 exploratory probe (seeds 65900-65901, 3 nets, 2 eps per unit = 12 eps per cell). NOT confirmatory.
+Purpose: fix lag_comp (Smith-predictor compensation of the contrast-EMA lag) and check the new conditions.
+Probe configs: p0: {'k_i': 0.1, 'deadband_deg': 0.5, 'psi_max_deg': 180.0, 'leak': 0.0, 'lag_comp': False}; p1: {'k_i': 0.1, 'deadband_deg': 0.5, 'psi_max_deg': 180.0, 'leak': 0.0, 'lag_comp': True}; p2: {'k_i': 0.4, 'deadband_deg': 0.5, 'psi_max_deg': 180.0, 'leak': 0.0, 'lag_comp': False}; p3: {'k_i': 0.4, 'deadband_deg': 0.5, 'psi_max_deg': 180.0, 'leak': 0.0, 'lag_comp': True}
+
+                        reached  collision  yaw_abs_err_post  phi_mean_post  yaw_true_post  t_comp  osc_sign_per_s  osc_rev_per_s  gate_duty_post  sat_frac  post_rate  adapter_rate  t_comp_ok
+cond        arm                                                                                                                                                                                
+none        CL-Heur:p0    0.917      0.083             0.000          0.000          0.000  -1.000           0.000          0.016           0.000     0.000      0.000         0.000      0.000
+            CL-Heur:p1    0.917      0.083             0.000          0.000          0.000  -1.000           0.007          0.118           0.000     0.000      0.000         0.000      0.000
+            CL-Heur:p2    0.917      0.083             0.000          0.000          0.000  -1.000           0.027          0.052           0.000     0.000      0.000         0.000      0.000
+            CL-Heur:p3    0.917      0.083             0.000          0.000          0.000  -1.000           0.014          0.155           0.000     0.000      0.000         0.000      0.000
+            CL-SNN:p0     0.750      0.250             0.000          0.000          0.000  -1.000           0.054          0.550           0.000     0.000      0.103         0.104      0.000
+            CL-SNN:p1     0.833      0.167             0.000          0.000          0.000  -1.000           0.017          0.801           0.000     0.000      0.100         0.109      0.000
+            CL-SNN:p2     0.750      0.250             0.000          0.000          0.000  -1.000           0.296          0.558           0.000     0.000      0.112         0.112      0.000
+            CL-SNN:p3     0.917      0.083             0.000          0.000          0.000  -1.000           0.011          1.159           0.000     0.000      0.096         0.103      0.000
+steer_pos   CL-Heur:p0    0.750      0.167            11.170         -6.700          0.000  -1.000           0.009          0.017           0.009     0.000      0.000         0.000      0.000
+            CL-Heur:p1    0.833      0.167             3.691         -3.480          0.000  -1.000           0.005          0.081           0.016     0.000      0.000         0.000      0.000
+            CL-Heur:p2    0.667      0.333            13.056         -7.077          0.000  -1.000           0.023          0.038           0.008     0.000      0.000         0.000      0.000
+            CL-Heur:p3    0.833      0.167             4.802         -4.779          0.000  -1.000           0.005          0.116           0.009     0.000      0.000         0.000      0.000
+            CL-SNN:p0     0.750      0.250             8.432          1.964          0.000  -1.000           0.014          0.498           0.376     0.000      0.403         0.403      0.000
+            CL-SNN:p1     0.750      0.250             4.207          0.244          0.000  -1.000           0.000          0.800           0.226     0.000      0.398         0.399      0.000
+            CL-SNN:p2     0.667      0.333            14.174          7.226          0.000  -1.000           0.059          0.530           0.358     0.000      0.399         0.400      0.000
+            CL-SNN:p3     0.750      0.250             4.454          1.784          0.000  -1.000           0.008          1.492           0.149     0.000      0.401         0.402      0.000
+yaw_flip_45 CL-Heur:p0    0.667      0.333            20.813         34.846         35.697   2.217           0.053          0.081           0.110     0.000      0.000         0.000      0.917
+            CL-Heur:p1    0.667      0.333            24.785         21.717         33.578   0.963           0.058          0.683           0.433     0.000      0.000         0.000      0.583
+            CL-Heur:p2    0.750      0.250            26.342         27.339         24.988   0.773           0.078          0.132           0.053     0.012      0.000         0.000      0.833
+            CL-Heur:p3    0.667      0.333            25.386         19.169         32.470   2.160           0.079          1.258           0.328     0.000      0.000         0.000      0.917
+            CL-SNN:p0     0.750      0.250            23.326         36.035         33.978   1.820           0.035          0.387           0.895     0.000      0.130         0.234      1.000
+            CL-SNN:p1     0.750      0.250            21.082         32.006         32.452   2.533           0.036          0.621           0.720     0.000      0.144         0.226      0.833
+            CL-SNN:p2     0.583      0.417            65.811         53.216         36.866   1.410           0.221          0.495           0.871     0.024      0.132         0.219      1.000
+            CL-SNN:p3     0.750      0.250            16.907         33.621         34.739   2.313           0.038          1.284           0.510     0.000      0.131         0.229      0.917
+yaw_m45     CL-Heur:p0    0.833      0.167            13.707        -33.830        -45.000   0.197           0.000          0.000           0.042     0.000      0.000         0.000      0.417
+            CL-Heur:p1    0.833      0.167            21.138        -23.888        -45.000   1.563           0.000          0.598           0.345     0.000      0.000         0.000      0.500
+            CL-Heur:p2    0.833      0.167            17.344        -37.840        -45.000   1.673           0.000          0.099           0.033     0.000      0.000         0.000      0.583
+            CL-Heur:p3    0.833      0.167            22.247        -22.849        -45.000   1.463           0.000          1.348           0.244     0.000      0.000         0.000      0.667
+            CL-SNN:p0     0.917      0.083            16.795        -38.643        -45.000   1.760           0.044          0.381           0.854     0.000      0.124         0.228      0.917
+            CL-SNN:p1     0.833      0.167            14.291        -31.638        -45.000   1.043           0.030          0.716           0.639     0.000      0.123         0.233      0.583
+            CL-SNN:p2     0.667      0.250            65.958        -43.120        -45.000   1.333           0.289          0.446           0.924     0.002      0.150         0.222      1.000
+            CL-SNN:p3     0.833      0.167            11.754        -33.867        -45.000   1.923           0.045          1.165           0.438     0.000      0.110         0.234      0.833
+yaw_p60     CL-Heur:p0    0.833      0.167            20.190         52.557         60.000   1.433           0.036          0.069           0.085     0.000      0.000         0.000      0.833
+            CL-Heur:p1    0.667      0.333            25.331         34.722         60.000   2.600           0.036          0.514           0.383     0.000      0.000         0.000      0.750
+            CL-Heur:p2    0.667      0.333            35.568         44.763         60.000   0.077           0.043          0.086           0.097     0.046      0.000         0.000      0.417
+            CL-Heur:p3    0.667      0.333            28.364         31.706         60.000   3.363           0.035          1.261           0.266     0.000      0.000         0.000      0.750
+            CL-SNN:p0     0.917      0.083            22.441         56.135         60.000   2.297           0.020          0.379           0.872     0.000      0.132         0.244      1.000
+            CL-SNN:p1     0.750      0.250            17.375         44.335         60.000   5.843           0.016          0.683           0.722     0.000      0.152         0.242      0.917
+            CL-SNN:p2     0.500      0.500            69.342         76.979         60.000   1.560           0.239          0.459           0.898     0.080      0.136         0.223      1.000
+            CL-SNN:p3     0.750      0.250            14.724         47.738         60.000   3.907           0.015          1.266           0.488     0.000      0.139         0.235      0.917
+
+DECISION (written before the pre-registration, from this table only):
+* lag_comp = False for every screened / evaluated config (CL_FIXED in scripts/v3_runner.py).
+  The Smith-predictor compensation (p1, p3) roughly halves the spurious yaw correction under steer_pos
+  (CL-Heur mean applied yaw -6.7 -> -3.5 deg; CL-SNN +2.0 -> +0.2 deg) but under-compensates the true yaw
+  (yaw_p60: mean applied 52.6 -> 34.7 deg for CL-Heur, 56.1 -> 44.3 for CL-SNN), reverses direction 5-10x more
+  often, and is not better on success in this 12-episode-per-cell probe. The plain integrator is also what PLAN.md
+  specifies, so it is kept.
+* Visible already (to be tested, not concluded here): k_i = 0.4 without compensation makes CL-SNN oscillate on
+  the yaw conditions (|phi - true| ~ 66-69 deg, saturation episodes); k_i = 0.1 tracks (yaw_p60 mean applied
+  ~53-56 deg vs 60 true). Both CL arms produce a spurious negative/positive yaw correction under steer_pos.
+* The new conditions (yaw_p60, yaw_m45, yaw_flip_45) and the oracle run without error.

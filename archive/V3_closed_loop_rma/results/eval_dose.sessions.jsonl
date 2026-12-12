@@ -1,0 +1,1 @@
+{"start": "2026-12-12 22:14:33", "label": "eval dose", "pid": 23880, "workers": 14, "units_total": 360, "units_todo": 360, "versions": {"mujoco": "3.10.0", "torch": "2.13.0+cpu", "numpy": "2.4.6", "python": "3.11.15", "host": "akk-pc1", "os": "Windows-10-10.0.26300-SP0", "omp_num_threads": "1"}, "runner_sha256": "ca226b734a7c752277b6eb0bee18fe2c8a71a86898733cd35362c839c4bba42c"}

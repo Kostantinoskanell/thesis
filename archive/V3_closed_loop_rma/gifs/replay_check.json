@@ -1,0 +1,1088 @@
+{
+ "rule": "V3 replay figures + GIFs (rules pre-registered in preregistration.json -> \"gifs\").\n\n  python scripts/v3_gifs.py   -> archive/V3_closed_loop_rma/gifs/*.gif, *_strip.png, replay_check.json,\n                                 figures/fig_psi_traces.png, figures/fig_firing_gating.png\n\nEvery panel re-drives episodes 0..ep of its unit (controller state carried exactly as in the runner) and must",
+ "gifs": [
+  {
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "logged": {
+    "CL-Heur": 1,
+    "CL-SNN": 0,
+    "Heuristic-Paths": 0,
+    "ReS-RMA-v2": 0
+   },
+   "panels": {
+    "ReS-RMA-v2": {
+     "replay": [
+      [
+       0,
+       1,
+       147
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       1,
+       147
+      ]
+     ],
+     "match": true,
+     "final": "static collision",
+     "t_end": 5.88
+    },
+    "CL-SNN": {
+     "replay": [
+      [
+       0,
+       1,
+       138
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       1,
+       138
+      ]
+     ],
+     "match": true,
+     "final": "static collision",
+     "t_end": 5.52
+    },
+    "Heuristic-Paths": {
+     "replay": [
+      [
+       0,
+       1,
+       156
+      ]
+     ],
+     "csv": [
+      [
+       0,
+       1,
+       156
+      ]
+     ],
+     "match": true,
+     "final": "static collision",
+     "t_end": 6.24
+    },
+    "CL-Heur": {
+     "replay": [
+      [
+       1,
+       0,
+       296
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       0,
+       296
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 11.84
+    }
+   },
+   "gif": "gifs/v3_yaw_p60_net0_seed63000_ep0.gif",
+   "gif_kb": 416.6
+  }
+ ],
+ "replays": [
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     156
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     156
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     296
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     296
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     147
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     147
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     138
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     138
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     0,
+     1,
+     156
+    ],
+    [
+     1,
+     0,
+     336
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     156
+    ],
+    [
+     1,
+     0,
+     336
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     1,
+     0,
+     296
+    ],
+    [
+     1,
+     0,
+     442
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     296
+    ],
+    [
+     1,
+     0,
+     442
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     0,
+     1,
+     147
+    ],
+    [
+     1,
+     0,
+     334
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     147
+    ],
+    [
+     1,
+     0,
+     334
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     0,
+     1,
+     138
+    ],
+    [
+     1,
+     0,
+     314
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     138
+    ],
+    [
+     1,
+     0,
+     314
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "yaw_m60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     153
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     153
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "yaw_m60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     361
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     361
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_m60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     202
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     202
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "yaw_m60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     205
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     205
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "yaw_m60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     0,
+     1,
+     153
+    ],
+    [
+     1,
+     0,
+     315
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     153
+    ],
+    [
+     1,
+     0,
+     315
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "yaw_m60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     1,
+     0,
+     361
+    ],
+    [
+     1,
+     0,
+     348
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     361
+    ],
+    [
+     1,
+     0,
+     348
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_m60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     0,
+     1,
+     202
+    ],
+    [
+     1,
+     0,
+     315
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     202
+    ],
+    [
+     1,
+     0,
+     315
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "yaw_m60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     0,
+     1,
+     205
+    ],
+    [
+     1,
+     0,
+     307
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     205
+    ],
+    [
+     1,
+     0,
+     307
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "yaw_ramp",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     303
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     303
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "yaw_ramp",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     303
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     303
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_ramp",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     330
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     330
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "yaw_ramp",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     304
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     304
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "yaw_ramp",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     1,
+     0,
+     303
+    ],
+    [
+     1,
+     0,
+     310
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     303
+    ],
+    [
+     1,
+     0,
+     310
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "yaw_ramp",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     1,
+     0,
+     303
+    ],
+    [
+     1,
+     0,
+     434
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     303
+    ],
+    [
+     1,
+     0,
+     434
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_ramp",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     1,
+     0,
+     330
+    ],
+    [
+     1,
+     0,
+     305
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     330
+    ],
+    [
+     1,
+     0,
+     305
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "yaw_ramp",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     1,
+     0,
+     304
+    ],
+    [
+     1,
+     0,
+     311
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     304
+    ],
+    [
+     1,
+     0,
+     311
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     172
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     172
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     326
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     326
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     155
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     155
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     348
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     348
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     0,
+     1,
+     172
+    ],
+    [
+     1,
+     0,
+     307
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     172
+    ],
+    [
+     1,
+     0,
+     307
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     1,
+     0,
+     326
+    ],
+    [
+     1,
+     0,
+     383
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     326
+    ],
+    [
+     1,
+     0,
+     383
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     0,
+     1,
+     155
+    ],
+    [
+     1,
+     0,
+     325
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     155
+    ],
+    [
+     1,
+     0,
+     325
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 63000,
+   "ep": 1,
+   "replay": [
+    [
+     1,
+     0,
+     348
+    ],
+    [
+     1,
+     0,
+     316
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     348
+    ],
+    [
+     1,
+     0,
+     316
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "firing_gating",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     147
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     147
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "firing_gating",
+   "arm": "CL-SNN",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     138
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     138
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "firing_gating",
+   "arm": "ReS-RMA-v2",
+   "cond": "none",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     344
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     344
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "firing_gating",
+   "arm": "CL-SNN",
+   "cond": "none",
+   "net": 0,
+   "seed": 63000,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     330
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     330
+    ]
+   ],
+   "match": true
+  }
+ ],
+ "all_match": true
+}

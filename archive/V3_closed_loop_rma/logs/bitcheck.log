@@ -1,0 +1,36 @@
+[2026-12-12 19:31:11] V3 bitcheck: 252 units, 252 to do, workers=14, MuJoCo 3.10.0 -> bitcheck_rows.csv
+  [19:31:49] 10/252 none CL-Heur-OL net0 s63000 succ 0.75 | 0.6 min, eta 14 min
+  [19:31:59] 20/252 none CL-SNN-OL net2 s63014 succ 1.00 | 0.7 min, eta 9 min
+  [19:32:07] 30/252 steer_pos Frozen net2 s63014 succ 1.00 | 0.9 min, eta 7 min
+  [19:32:14] 40/252 steer_neg Frozen net0 s63000 succ 0.50 | 1.0 min, eta 5 min
+  [19:32:23] 50/252 steer_neg Oracle-Paths net2 s63014 succ 0.75 | 1.1 min, eta 5 min
+  [19:32:30] 60/252 steer_extreme ReS-RMA-v2 net0 s63000 succ 0.50 | 1.3 min, eta 4 min
+  [19:32:41] 70/252 lidar_yaw_pos Heuristic-Paths net0 s63000 succ 0.75 | 1.4 min, eta 4 min
+  [19:32:44] 80/252 lidar_yaw_pos CL-SNN-OL net0 s63000 succ 0.50 | 1.5 min, eta 3 min
+  [19:32:51] 90/252 lidar_yaw_neg Oracle-Paths net0 s63000 succ 0.75 | 1.6 min, eta 3 min
+  [19:32:57] 100/252 lidar_yaw_neg Frozen net2 s63014 succ 0.50 | 1.7 min, eta 3 min
+  [19:33:01] 110/252 lidar_yaw_45 Heuristic-Paths net0 s63000 succ 0.25 | 1.8 min, eta 2 min
+  [19:33:06] 120/252 lidar_yaw_45 CL-Heur-OL net1 s63007 succ 0.25 | 1.9 min, eta 2 min
+  [19:33:12] 130/252 cmd_latency CL-Heur-OL net0 s63000 succ 0.25 | 2.0 min, eta 2 min
+  [19:33:20] 140/252 cmd_latency Heuristic-Paths net2 s63014 succ 0.25 | 2.1 min, eta 2 min
+  [19:33:29] 150/252 compound_sb_lat Oracle-Paths net1 s63007 succ 0.25 | 2.2 min, eta 2 min
+  [19:33:38] 160/252 compound_sb_yaw Frozen net0 s63000 succ 0.50 | 2.4 min, eta 1 min
+  [19:33:47] 170/252 compound_sb_yaw CL-Heur-OL net1 s63007 succ 0.00 | 2.5 min, eta 1 min
+  [19:33:57] 180/252 triple_shift ReS-RMA-v2 net0 s63000 succ 0.50 | 2.7 min, eta 1 min
+  [19:34:04] 190/252 triple_shift Heuristic-Paths net1 s63007 succ 0.25 | 2.8 min, eta 1 min
+  [19:34:13] 200/252 steer_flip Frozen net0 s63000 succ 0.50 | 3.0 min, eta 1 min
+  [19:34:22] 210/252 steer_flip Frozen net2 s63014 succ 1.00 | 3.1 min, eta 1 min
+  [19:34:26] 220/252 steer_flip CL-Heur-OL net2 s63014 succ 0.75 | 3.2 min, eta 0 min
+  [19:34:32] 230/252 yaw_flip CL-SNN-OL net1 s63007 succ 0.00 | 3.3 min, eta 0 min
+  [19:34:38] 240/252 onset_offset_onset ReS-RMA-v2 net1 s63007 succ 0.25 | 3.4 min, eta 0 min
+  [19:34:43] 250/252 onset_offset_onset CL-Heur-OL net2 s63014 succ 0.50 | 3.5 min, eta 0 min
+  [19:34:45] 252/252 onset_offset_onset CL-SNN-OL net2 s63014 succ 0.75 | 3.5 min, eta 0 min
+[2026-12-12 19:34:47] bitcheck done (3.6 min)
+Frozen           vs D42 Frozen          : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+ReS-RMA-v2       vs D42 ReS-RMA-v2      : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+Heuristic-Paths  vs X3 Heuristic-Paths : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae', 'pA_frac', 'pB_frac', 'e0_mean', 'e1_mean', 'e2_mean']
+Oracle-Paths     vs X3 Oracle-Paths    : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae', 'pA_frac', 'pB_frac', 'e0_mean', 'e1_mean', 'e2_mean']
+CL-Heur-OL       vs X3 Heuristic-Paths : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae', 'pA_frac', 'pB_frac', 'e0_mean', 'e1_mean', 'e2_mean']
+CL-SNN-OL        vs D42 ReS-RMA-v2      : 168/168 episode rows identical on ['env_seed', 'reached', 'collision', 'collision_kind', 'fell', 'steps', 'snn_spikes_per_dec', 'adapter_rate', 'mean_z_norm', 'e_mae']
+units: [(0, 63000), (1, 63007), (2, 63014)] x 14 conditions x 4 eps; MuJoCo 3.10.0 torch 2.13.0+cpu numpy 2.4.6 Windows-10-10.0.26300-SP0
+ALL OK: True

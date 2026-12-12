@@ -1,0 +1,402 @@
+{
+ "experiment": "V3: closed-loop predictive-coding RMA (ReS-RMA v3) on LiDAR mount yaw",
+ "created_local": "2026-12-12 19:39:25",
+ "created_utc": "2026-12-12T17:39:25Z",
+ "plan": "archive/V3_closed_loop_rma/PLAN.md (ideas I6; I4 = stage 4, separate addendum)",
+ "done_before_this_file": [
+  "unit tests tests/test_rtma_closed_loop.py 7/7 pass (psi_hat=0 -> post contrasts bit-identical to raw; whole-bin rotation with psi_hat = true yaw -> post contrasts == nominal raw contrasts exactly; MuJoCo yaw 60 with psi_hat = 60 -> null residual; closed_loop=False / k_i=0 -> actions, logits, e_hat bit-identical to X3 Heuristic-Paths and D42 ReS-RMA-v2; integrator arithmetic)",
+  "bit-check (bitcheck/bitcheck_result.txt, ALL OK): this runner reproduces D42 Frozen / ReS-RMA-v2 and X3 Heuristic-Paths / Oracle-Paths (e_clip 3.0) rows on 3 units x 14 conditions x 4 eps; CL-Heur and CL-SNN with closed_loop=False, k_i=0 reproduce Heuristic-Paths / ReS-RMA-v2 rows",
+  "exploratory probe (seeds 65900-65901, 2 eps per unit; design/probe_rows.csv, design/probe_summary.txt) used ONLY to fix lag_comp (see cl_grid) and check the code runs on the new conditions"
+ ],
+ "platform": "Windows 11, MuJoCo 3.10.0, torch CPU = D42 / X3 platform (PC 1)",
+ "arms": {
+  "Frozen": "D42 rows on the 14 D42 conditions (bit-checked); new rows on the new conditions",
+  "OL-SNN = ReS-RMA-v2": "D42 RTMAController(res_rma_v2, e_clip 1.8); D42 rows reused on the D42 suite",
+  "OL-Heur = Heuristic-Paths": "X3 HeuristicRTMAController(heuristic, use_manifold=False, X3 choice c5, e_clip 1.8); X3 rows reused on the D42 suite",
+  "CL-Heur": "ClosedLoopHeuristicController: Heuristic-Paths + closed-loop yaw (choice.json params)",
+  "CL-SNN": "ClosedLoopSNNController: ReS-RMA-v2 + closed-loop yaw from a 2nd frozen copy of the adapter fed post-correction reafference (choice.json params); no retraining",
+  "Oracle-Paths": "X3 Oracle-Paths (oracle e, z = 0) with e_clip 3.0 so 60/75 deg are not clipped; identical to X3's e_clip 1.8 on the D42 suite (bit-checked); X3 rows reused"
+ },
+ "closed_loop": "phi_t = psi_hat_t if |psi_hat_t| >= 2 deg else 0 (applied in Pathway A, no e_clip); prev and current RAW scans both un-rotated by phi_t; D42 warp-contrast EMA on that pair; psi_res = X3 vertex (tau_y 0.08, +-45) [CL-Heur] or 30 * e_post[2] of the post adapter [CL-SNN]; r = psi_res if |psi_res| >= deadband else 0; psi_hat <- clip((1-leak) psi_hat + k_i r, +-psi_max). Steer / latency / z / Pathway B exactly as the open-loop parent.",
+ "cl_grid": {
+  "c0": {
+   "k_i": 0.1,
+   "deadband_deg": 0.5,
+   "psi_max_deg": 90.0,
+   "leak": 0.0,
+   "lag_comp": false
+  },
+  "c1": {
+   "k_i": 0.1,
+   "deadband_deg": 0.5,
+   "psi_max_deg": 180.0,
+   "leak": 0.002,
+   "lag_comp": false
+  },
+  "c2": {
+   "k_i": 0.1,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 90.0,
+   "leak": 0.002,
+   "lag_comp": false
+  },
+  "c3": {
+   "k_i": 0.1,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "leak": 0.0,
+   "lag_comp": false
+  },
+  "c4": {
+   "k_i": 0.2,
+   "deadband_deg": 0.5,
+   "psi_max_deg": 90.0,
+   "leak": 0.0,
+   "lag_comp": false
+  },
+  "c5": {
+   "k_i": 0.2,
+   "deadband_deg": 0.5,
+   "psi_max_deg": 180.0,
+   "leak": 0.002,
+   "lag_comp": false
+  },
+  "c6": {
+   "k_i": 0.2,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 90.0,
+   "leak": 0.002,
+   "lag_comp": false
+  },
+  "c7": {
+   "k_i": 0.2,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "leak": 0.0,
+   "lag_comp": false
+  },
+  "c8": {
+   "k_i": 0.4,
+   "deadband_deg": 0.5,
+   "psi_max_deg": 90.0,
+   "leak": 0.0,
+   "lag_comp": false
+  },
+  "c9": {
+   "k_i": 0.4,
+   "deadband_deg": 0.5,
+   "psi_max_deg": 180.0,
+   "leak": 0.002,
+   "lag_comp": false
+  },
+  "c10": {
+   "k_i": 0.4,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 90.0,
+   "leak": 0.002,
+   "lag_comp": false
+  },
+  "c11": {
+   "k_i": 0.4,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "leak": 0.0,
+   "lag_comp": false
+  }
+ },
+ "cl_grid_note": "k_i {0.1, 0.2, 0.4} per decision (25 Hz) x a 2^(3-1) half fraction of deadband {0.5, 2} deg, psi_max {90, 180} deg, leak {0, 0.002} per decision (leak = -(deadband x psi_max) in +-1 coding) = 12 configs per CL arm (PLAN.md lists the full 24; halved for compute)",
+ "screen": {
+  "seeds": [
+   65000,
+   65009
+  ],
+  "conds": [
+   "yaw_p60",
+   "yaw_m60",
+   "yaw_p75",
+   "yaw_m45",
+   "yaw_ramp",
+   "yaw_flip_45",
+   "lidar_yaw_pos",
+   "lidar_yaw_neg",
+   "lidar_yaw_45",
+   "yaw_flip",
+   "none"
+  ],
+  "arms": [
+   "Heuristic-Paths",
+   "ReS-RMA-v2",
+   "CL-Heur:c0",
+   "CL-Heur:c1",
+   "CL-Heur:c2",
+   "CL-Heur:c3",
+   "CL-Heur:c4",
+   "CL-Heur:c5",
+   "CL-Heur:c6",
+   "CL-Heur:c7",
+   "CL-Heur:c8",
+   "CL-Heur:c9",
+   "CL-Heur:c10",
+   "CL-Heur:c11",
+   "CL-SNN:c0",
+   "CL-SNN:c1",
+   "CL-SNN:c2",
+   "CL-SNN:c3",
+   "CL-SNN:c4",
+   "CL-SNN:c5",
+   "CL-SNN:c6",
+   "CL-SNN:c7",
+   "CL-SNN:c8",
+   "CL-SNN:c9",
+   "CL-SNN:c10",
+   "CL-SNN:c11"
+  ]
+ },
+ "screen_note": "11 conditions x 3 nets x 10 seeds x 4 eps per arm; seeds disjoint from D42 63000+, X3 64000+",
+ "choice_rule": "scripts/v3_choose.py, per CL arm: score = mean screening success over the 10 yaw conditions (OOR6 + D42 yaw4) - 2 * max(0, parent none - config none); highest score; ties within 0.5 pts -> lowest config index. choice.json + sha256 written before any evaluation episode.",
+ "conditions": {
+  "d42_suite": [
+   "none",
+   "steer_pos",
+   "steer_neg",
+   "steer_extreme",
+   "lidar_yaw_pos",
+   "lidar_yaw_neg",
+   "lidar_yaw_45",
+   "cmd_latency",
+   "compound_sb_lat",
+   "compound_sb_yaw",
+   "triple_shift",
+   "steer_flip",
+   "yaw_flip",
+   "onset_offset_onset"
+  ],
+  "out_of_range_yaw_oor6": [
+   "yaw_p60",
+   "yaw_m60",
+   "yaw_p75",
+   "yaw_m45",
+   "yaw_ramp",
+   "yaw_flip_45"
+  ],
+  "d42_yaw4": [
+   "lidar_yaw_pos",
+   "lidar_yaw_neg",
+   "lidar_yaw_45",
+   "yaw_flip"
+  ],
+  "dose_extra": [
+   "yaw_p15"
+  ],
+  "definitions": {
+   "yaw_p60 / yaw_m60 / yaw_p75": "lidar_yaw +60 / -60 / +75 deg from 3 s",
+   "yaw_m45": "D42 spec yaw_m45 (lidar_yaw -45 from 3 s)",
+   "yaw_ramp": "lidar_yaw 0 -> +60 deg linearly from 3 s to 60 s",
+   "yaw_flip_45": "lidar_yaw +45 from 3 s, -45 from 12 s",
+   "yaw_p15": "D42 spec yaw_p15 (dose-response point only)"
+  }
+ },
+ "blocks": {
+  "d42": {
+   "seeds": [
+    63000,
+    63019
+   ],
+   "arms": [
+    "CL-Heur",
+    "CL-SNN"
+   ],
+   "conds": [
+    "none",
+    "steer_pos",
+    "steer_neg",
+    "steer_extreme",
+    "lidar_yaw_pos",
+    "lidar_yaw_neg",
+    "lidar_yaw_45",
+    "cmd_latency",
+    "compound_sb_lat",
+    "compound_sb_yaw",
+    "triple_shift",
+    "steer_flip",
+    "yaw_flip",
+    "onset_offset_onset"
+   ]
+  },
+  "oor": {
+   "seeds": [
+    63000,
+    63019
+   ],
+   "arms": [
+    "Frozen",
+    "ReS-RMA-v2",
+    "Heuristic-Paths",
+    "CL-Heur",
+    "CL-SNN",
+    "Oracle-Paths"
+   ],
+   "conds": [
+    "yaw_p60",
+    "yaw_m60",
+    "yaw_p75",
+    "yaw_m45",
+    "yaw_ramp",
+    "yaw_flip_45"
+   ]
+  },
+  "dose": {
+   "seeds": [
+    63000,
+    63019
+   ],
+   "arms": [
+    "Frozen",
+    "ReS-RMA-v2",
+    "Heuristic-Paths",
+    "CL-Heur",
+    "CL-SNN",
+    "Oracle-Paths"
+   ],
+   "conds": [
+    "yaw_p15"
+   ]
+  }
+ },
+ "bitcheck": {
+  "units": [
+   [
+    0,
+    63000
+   ],
+   [
+    1,
+    63007
+   ],
+   [
+    2,
+    63014
+   ]
+  ],
+  "arms": {
+   "Frozen": [
+    "Frozen",
+    "d42"
+   ],
+   "ReS-RMA-v2": [
+    "ReS-RMA-v2",
+    "d42"
+   ],
+   "Heuristic-Paths": [
+    "Heuristic-Paths",
+    "x3"
+   ],
+   "Oracle-Paths": [
+    "Oracle-Paths",
+    "x3"
+   ],
+   "CL-Heur-OL": [
+    "Heuristic-Paths",
+    "x3"
+   ],
+   "CL-SNN-OL": [
+    "ReS-RMA-v2",
+    "d42"
+   ]
+  }
+ },
+ "probe": {
+  "seeds": [
+   65900,
+   65901
+  ],
+  "conds": [
+   "yaw_p60",
+   "yaw_m45",
+   "yaw_flip_45",
+   "none",
+   "steer_pos"
+  ],
+  "arms": [
+   "CL-Heur:p0",
+   "CL-Heur:p1",
+   "CL-Heur:p2",
+   "CL-Heur:p3",
+   "CL-SNN:p0",
+   "CL-SNN:p1",
+   "CL-SNN:p2",
+   "CL-SNN:p3"
+  ]
+ },
+ "seeds": {
+  "probe": [
+   65900,
+   65901
+  ],
+  "screen": [
+   65000,
+   65009
+  ],
+  "eval": [
+   63000,
+   63019
+  ],
+  "note": "env seed = 100*seed + ep; controller seed = unit seed"
+ },
+ "hypotheses": {
+  "H1": "CL-Heur - OL-Heur > 0 on oor6 (mean of the 6 out-of-range yaw conditions). Family H (Holm 2).",
+  "H2": "CL-SNN - OL-SNN > 0 on oor6. Family H (Holm 2).",
+  "H3": "CL-SNN - CL-Heur on oor6: equivalence within +-5 pts (TOST, 90 % CI). A significant difference (p < 0.05, 95 % CI excludes 0) in either direction is reported as such.",
+  "H4": "no harm: (a) D42 mean of 13 shifts, CL - OL non-inferior with margin -3 pts (90 % CI lower bound > -3) for both CL arms; (b) none: CL - Frozen TOST +-5 for both CL arms.",
+  "H5": "safety trigger: separate addendum (preregistration_stage4.json) written before stage 4 runs",
+  "exploratory": [
+   "dose-response 0..75 deg (none, yaw_p15, lidar_yaw_pos, lidar_yaw_45, yaw_p60, yaw_p75) and negative side",
+   "per-condition contrasts",
+   "time-to-compensate (|phi - true| < 5 deg)",
+   "oscillation index (sign changes of applied yaw per s; direction reversals of psi_hat)",
+   "integrator gating duty and post-adapter firing (CL-SNN vs OL-SNN)",
+   "share of the OL -> Oracle-Paths headroom closed on oor6"
+  ]
+ },
+ "statistics": "unit = (net, seed), 60 per cell, unit success = mean of 4 episodes; paired differences; 95/90 % CI = hierarchical bootstrap (nets, then seeds within net; 10,000 reps, rng 20261212); p = two-sided sign-flip permutation (20,000); Holm within family; H1/H2 supported = Holm p < 0.05 and 95 % CI lower bound > 0; per-condition verdict improves/harms = Holm p < 0.05 and 95 % CI excludes 0, equivalent = 90 % CI within +-5, else n.s. Implemented in scripts/v3_analysis.py (hashed).",
+ "gifs": "(1) yaw_p60 replay, 4 panels OL-SNN / CL-SNN / OL-Heur / CL-Heur, same seed: the first eval episode in the order (net 0..2, seed, ep) whose 4 outcomes are not all identical (SELECTED, labelled); (2) an animated dose-response; psi_hat(t) traces: net 0 seed 63000 ep 0-1 (not selected) on yaw_p60, yaw_m60, yaw_ramp, yaw_flip_45; every replayed panel must reproduce its logged row (reached, collision, steps).",
+ "hashed_files": {
+  "src/nmc/controllers/rtma.py": "73b130f13cde722422e1495bc26928989b4707db158694c80e2d20ea720f3d55",
+  "src/nmc/controllers/rtma_heuristic.py": "0a363da11814b301993ccc3f07ee7a365801a892b73d50bac08bf956731b05d1",
+  "src/nmc/controllers/snn_v2.py": "e1fd476004c3712fb9153866cd6ce6bb6b4db6ee52e0d68c14a88dbae628a24f",
+  "src/nmc/controllers/thresh_integral.py": "463679a77be7e52de7c7e63bf02fbc25ede036db2f889cf01a83ea2dea28253a",
+  "src/nmc/envs/go2_nav_env.py": "eb581dd4de70c6582570695d55f6ce3b574449d309c2c7e5a3afac4c5675da2d",
+  "src/nmc/encoding/lidar_events.py": "efe5b4db613563069201ad1d74ab3721bb3cf33c1cb12882daa59196df5d3e61",
+  "scripts/rtma_v2_eval.py": "51c4561d5330a349788e7d80d8eddf861ac8c7b04f980201018cfc73d325aa0d",
+  "scripts/p2_shifts.py": "d41fbdac41cfd1b72b1ef24d74bf2b1c34ac2c5c6c733736af417a41c03e9deb",
+  "scripts/x3_runner.py": "410660dff5fa5a45040069640b9b4bb601dac2dffbd2d02a9215c7063d4dba8a",
+  "scripts/r4_shift_gifs.py": "3a661f2de6499c5f529f5b21d485c9d1860fa2ce937ccc2ace8a31b37b38d156",
+  "archive/RTMA_v2_heavy/eval_v2_primary.csv": "22b7ad95200ebe84c77a04a6a14bd0a8c9f3d32eb2f6d853b3a5f8d20fa3666a",
+  "archive/RTMA_v2_heavy/preregistration.json": "bbe7304ed359e75261120b180d47a13fb5c128c951bfeda3cfe6893d359ae6bd",
+  "archive/X3_nav_heuristic_control/results/eval_primary.csv": "7b82f83b8c69c1e2c26fe72425e41670e84dcb2b78c415862b7f9f77848cfa32",
+  "archive/X3_nav_heuristic_control/results/eval_optional.csv": "7983e23bff6852a7e5b13422282c52e9c11306eacb63b20a598fbe640161ebb9",
+  "archive/X3_nav_heuristic_control/choice.json": "d7f70516f713bce52f97ea69d69847fdbe414f09e4db909d791b2207c1a8783a",
+  "archive/X3_nav_heuristic_control/preregistration.json": "cb54a966de549576e06d13f47a3c03d6aa8ec9ee04a17b0e51204228a179bcc2",
+  "src/nmc/controllers/rtma_closed_loop.py": "5d5b387cefec42d5a6a9712bbfa4b967bddb13b4093f566819fe2a56cc1cdc35",
+  "scripts/v3_runner.py": "ca226b734a7c752277b6eb0bee18fe2c8a71a86898733cd35362c839c4bba42c",
+  "scripts/v3_choose.py": "3b95fb70ded3d24c92823b6ee2b30d5f1bc19b75462584cd7cfccc2275bd0595",
+  "scripts/v3_analysis.py": "94f446ac89cdc5a6d44eee8c7cc772a85d3e31457a6f7fd881af51dc3a07067c",
+  "scripts/v3_prereg.py": "45f0ce1d087cf696708ef0040dd03dc02fc5b38022e55fcd0db2023d9fe6b371",
+  "tests/test_rtma_closed_loop.py": "e923b8eefa117d8c6db5b425c2c798cb1cb24569a346744bf0bd02be957d8fca",
+  "archive/V3_closed_loop_rma/PLAN.md": "dbed520ffdbc62802f980364c65989bc91698781bf1a1055b31048930d7cf210",
+  "archive/V3_closed_loop_rma/bitcheck/bitcheck_result.txt": "5596f6bf64e4b7405fc2a45d68754903a11f9d4dc2b39ff0b4e916dac5cd9c24",
+  "archive/V3_closed_loop_rma/design/probe_summary.txt": "edd8d171b5a149c14c807814784d372b3b944b1701e78d40b4ffe79064121b0b",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed0_loading.npz": "e6a7fe7752fb01ee92b70510a148dece434ca9c520b748a7b090615d6e457257",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed1_loading.npz": "426196c0fb046cf90076b93615b7d3055d872a244ecf963c3e0d93d48ca7cc70",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed2_loading.npz": "567c4e3760eeabf5cc4adca8ff54575b37de643214dce03372557467ef307516",
+  "assets/rtma/s1_jrtma_net0.pt": "1eaa60c34308c88db313903e6793ee8d795b999e02a11cbbc96b457420ba3740",
+  "assets/rtma/s1_jrtma_net1.pt": "22763aabfa7a1e0040283b1bfc08b06aa6d7f4b680c7bd5f9771a50243de6594",
+  "assets/rtma/s1_jrtma_net2.pt": "1579defe3f10f17bdb7eae0bd4448ea51e2869ddbc41b6ba12893e4df8ad7d6c",
+  "assets/rtma/s2_res_rma_v2_net0.pt": "f9098b9cd65ed28be10f970b1848d15025f226ec84deda9fc545acf8fcfce0c8",
+  "assets/rtma/s2_res_rma_v2_net1.pt": "9bf11270869f218341b4c9af394c090114b7f89b22f2c6944eeaec764e4441f8",
+  "assets/rtma/s2_res_rma_v2_net2.pt": "675dd47bc79bd2adf7c3ac082ccfe7f79825204f38093652df3f6449b3c21063",
+  "assets/snn_v2/snn_v2_seed0.pt": "a7dad956c5811eff0c9c6326ac61f7a27e7367f6e4069927d75422c348b20267",
+  "assets/snn_v2/snn_v2_seed1.pt": "4fb0731958aff16425a988a398c26380cc4b42ff161b125e28723792a0ae9c49",
+  "assets/snn_v2/snn_v2_seed2.pt": "6d42273c9c572be7e5ae81fb21f36aac19161d8f54670e14845208541539b8bb"
+ }
+}

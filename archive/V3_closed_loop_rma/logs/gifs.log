@@ -1,0 +1,8 @@
+yaw_p60 ReS-RMA-v2: match True (static collision, t=5.9)
+yaw_p60 CL-SNN: match True (static collision, t=5.5)
+yaw_p60 Heuristic-Paths: match True (static collision, t=6.2)
+yaw_p60 CL-Heur: match True (goal, t=11.8)
+v3_yaw_p60_net0_seed63000_ep0.gif: 46 frames, dpi 80, 607 KB
+v3_yaw_p60_net0_seed63000_ep0.gif: 35 frames, dpi 70, 417 KB
+v3_dose_response_animated.gif 31 KB
+all replays match: True

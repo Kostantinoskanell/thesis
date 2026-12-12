@@ -1,0 +1,1 @@
+{"start": "2026-12-12 23:52:11", "label": "mon", "pid": 2416, "units_total": 2700, "units_todo": 2700, "versions": {"mujoco": "3.10.0", "torch": "2.13.0+cpu", "numpy": "2.4.6", "python": "3.11.15", "host": "akk-pc1", "os": "Windows-10-10.0.26300-SP0", "omp_num_threads": "1"}, "script_sha256": "ba983a43333d15a3837cadc089d94a0b233332f63d557fcb2507553e9780f35c"}

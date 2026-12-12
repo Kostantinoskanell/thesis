@@ -1,0 +1,27 @@
+CL-Heur: parent Heuristic-Paths none 82.5 yaw10 66.1 oor6 61.7
+  c0 {'k_i': 0.1, 'deadband_deg': 0.5, 'psi_max_deg': 90.0, 'leak': 0.0, 'lag_comp': False}: score 56.4 yaw10 69.7 oor6 69.4 none 75.8 drop 6.7
+  c1 {'k_i': 0.1, 'deadband_deg': 0.5, 'psi_max_deg': 180.0, 'leak': 0.002, 'lag_comp': False}: score 53.6 yaw10 68.6 oor6 67.4 none 75.0 drop 7.5
+  c2 {'k_i': 0.1, 'deadband_deg': 2.0, 'psi_max_deg': 90.0, 'leak': 0.002, 'lag_comp': False}: score 55.7 yaw10 69.1 oor6 68.3 none 75.8 drop 6.7
+  c3 {'k_i': 0.1, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'leak': 0.0, 'lag_comp': False}: score 54.1 yaw10 69.1 oor6 67.8 none 75.0 drop 7.5
+  c4 {'k_i': 0.2, 'deadband_deg': 0.5, 'psi_max_deg': 90.0, 'leak': 0.0, 'lag_comp': False}: score 54.9 yaw10 71.6 oor6 70.4 none 74.2 drop 8.3
+  c5 {'k_i': 0.2, 'deadband_deg': 0.5, 'psi_max_deg': 180.0, 'leak': 0.002, 'lag_comp': False}: score 55.9 yaw10 69.2 oor6 66.0 none 75.8 drop 6.7
+  c6 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 90.0, 'leak': 0.002, 'lag_comp': False}: score 57.1 yaw10 70.4 oor6 67.5 none 75.8 drop 6.7
+  c7 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'leak': 0.0, 'lag_comp': False}: score 61.3 yaw10 71.3 oor6 69.4 none 77.5 drop 5.0  <- chosen
+  c8 {'k_i': 0.4, 'deadband_deg': 0.5, 'psi_max_deg': 90.0, 'leak': 0.0, 'lag_comp': False}: score 44.3 yaw10 67.6 oor6 66.4 none 70.8 drop 11.7
+  c9 {'k_i': 0.4, 'deadband_deg': 0.5, 'psi_max_deg': 180.0, 'leak': 0.002, 'lag_comp': False}: score 54.1 yaw10 67.4 oor6 64.2 none 75.8 drop 6.7
+  c10 {'k_i': 0.4, 'deadband_deg': 2.0, 'psi_max_deg': 90.0, 'leak': 0.002, 'lag_comp': False}: score 52.8 yaw10 69.5 oor6 67.1 none 74.2 drop 8.3
+  c11 {'k_i': 0.4, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'leak': 0.0, 'lag_comp': False}: score 49.2 yaw10 67.6 oor6 64.6 none 73.3 drop 9.2
+CL-SNN: parent ReS-RMA-v2 none 79.2 yaw10 57.0 oor6 48.3
+  c0 {'k_i': 0.1, 'deadband_deg': 0.5, 'psi_max_deg': 90.0, 'leak': 0.0, 'lag_comp': False}: score 69.8 yaw10 69.8 oor6 67.8 none 79.2 drop 0.0  <- chosen
+  c1 {'k_i': 0.1, 'deadband_deg': 0.5, 'psi_max_deg': 180.0, 'leak': 0.002, 'lag_comp': False}: score 69.5 yaw10 69.5 oor6 65.6 none 82.5 drop 0.0
+  c2 {'k_i': 0.1, 'deadband_deg': 2.0, 'psi_max_deg': 90.0, 'leak': 0.002, 'lag_comp': False}: score 70.3 yaw10 70.3 oor6 67.9 none 80.8 drop 0.0
+  c3 {'k_i': 0.1, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'leak': 0.0, 'lag_comp': False}: score 68.3 yaw10 68.3 oor6 65.7 none 79.2 drop 0.0
+  c4 {'k_i': 0.2, 'deadband_deg': 0.5, 'psi_max_deg': 90.0, 'leak': 0.0, 'lag_comp': False}: score 59.7 yaw10 59.7 oor6 61.1 none 81.7 drop 0.0
+  c5 {'k_i': 0.2, 'deadband_deg': 0.5, 'psi_max_deg': 180.0, 'leak': 0.002, 'lag_comp': False}: score 57.2 yaw10 57.2 oor6 57.8 none 80.8 drop 0.0
+  c6 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 90.0, 'leak': 0.002, 'lag_comp': False}: score 61.8 yaw10 61.8 oor6 62.5 none 80.8 drop 0.0
+  c7 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'leak': 0.0, 'lag_comp': False}: score 48.1 yaw10 54.8 oor6 54.6 none 75.8 drop 3.3
+  c8 {'k_i': 0.4, 'deadband_deg': 0.5, 'psi_max_deg': 90.0, 'leak': 0.0, 'lag_comp': False}: score 15.9 yaw10 50.9 oor6 53.9 none 61.7 drop 17.5
+  c9 {'k_i': 0.4, 'deadband_deg': 0.5, 'psi_max_deg': 180.0, 'leak': 0.002, 'lag_comp': False}: score 6.6 yaw10 43.2 oor6 41.4 none 60.8 drop 18.3
+  c10 {'k_i': 0.4, 'deadband_deg': 2.0, 'psi_max_deg': 90.0, 'leak': 0.002, 'lag_comp': False}: score 35.1 yaw10 48.4 oor6 52.6 none 72.5 drop 6.7
+  c11 {'k_i': 0.4, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'leak': 0.0, 'lag_comp': False}: score 26.0 yaw10 39.3 oor6 39.9 none 72.5 drop 6.7
+sha256 307815f58a7e1793233b79ed8c4ceb04557af3a108246f51184be2cec684d7a7

@@ -28,9 +28,9 @@ a matched heuristic/hand-crafted control.
 | I1 | Clock-gate the adapter when healthy | 2026-12-12 | reviewed | 2 (merge with I2) | days (FPGA) |
 | I2 | 0-DSP shift-add bipolar spiking adapter | 2026-12-12 | reviewed | 2 | a few days (retrain + FPGA) |
 | I3 | Cross-leg weight redistribution (3-legged limp) | 2026-12-12 | reviewed | 3 (gated by a 1-day feasibility test) | several days, GPU |
-| I4 | Reafference residual as an on-chip safety/anomaly trigger | 2026-12-12 | reviewed | **1** | 1–2 days, CPU |
+| I4 | Reafference residual as an on-chip safety/anomaly trigger | 2026-12-12 | done → archive/V3_closed_loop_rma (stage 4) | **1** | 1–2 days, CPU |
 | I5 | FPGA driving the real lab Go2 (Sport Mode) with physical switches | 2026-12-12 | parked | 4 (needs board + supervisor OK) | 1–2 weeks |
-| I6 | v3: closed-loop predictive-coding RMA (post-correction error, integrate to zero) | 2026-12-12 | reviewed | **1 (with I4)** | 2–4 days, CPU |
+| I6 | v3: closed-loop predictive-coding RMA (post-correction error, integrate to zero) | 2026-12-12 | done → archive/V3_closed_loop_rma | **1 (with I4)** | 2–4 days, CPU |
 | I7 | v3: climbing-fiber error-gated plasticity (CF-Re-SMA) | 2026-12-12 | reviewed | 3 (only after I6) | 2–3 days, CPU |
 
 ---
@@ -164,7 +164,7 @@ goal after the board is bought and approved. Not a thesis claim.
 
 ## I6 — v3: closed-loop predictive-coding RMA ("ReS-RMA v3")
 
-**Added:** 2026-12-12 · **Status:** reviewed · **Source:** student ("4 innovations of v3", item 1)
+**Added:** 2026-12-12 · **Status:** done → `archive/V3_closed_loop_rma/` (2026-12-13): closed loop +19.2 on out-of-range yaw for the spiking adapter, equivalent to a closed-loop heuristic; no-harm test failed (−2 to −5 pts). Follow-up: leaky / gated integrator. · **Source:** student ("4 innovations of v3", item 1)
 
 **Idea.** Feed the adapter's current estimate ê_{t−1} back into the reafference predictor, so the
 error it sees is the **post-correction** error δ_PC = measured − predicted(a_{t−1}, ê_{t−1}). An

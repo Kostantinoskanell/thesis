@@ -1,0 +1,412 @@
+{
+ "thresholds": {
+  "CL-Heur": {
+   "th": {
+    "y": 27.402503,
+    "f": 0.02,
+    "s": 0.90323
+   },
+   "q99": {
+    "y": 27.402503,
+    "f": 0.0,
+    "s": 0.90323
+   },
+   "n_episodes": 1200,
+   "y_raw_q99": 44.9992
+  },
+  "CL-SNN": {
+   "th": {
+    "y": 20.350694,
+    "f": 0.02,
+    "s": 0.902104
+   },
+   "q99": {
+    "y": 20.350694,
+    "f": 0.0,
+    "s": 0.902104
+   },
+   "n_episodes": 1200,
+   "y_raw_q99": 33.482503
+  },
+  "OL-Heur": {
+   "th": {
+    "y": 44.517477,
+    "f": 0.02,
+    "s": 0.921002
+   },
+   "q99": {
+    "y": 44.517477,
+    "f": 0.0,
+    "s": 0.921002
+   },
+   "n_episodes": 1200,
+   "y_raw_q99": 44.999201
+  }
+ },
+ "n_rows": {
+  "mon": 10800,
+  "safe": 10320
+ },
+ "monitor_equals_stage2_rows": {
+  "CL-Heur-Mon": {
+   "rows_compared": 2400,
+   "identical": 2400
+  },
+  "CL-SNN-Mon": {
+   "rows_compared": 2400,
+   "identical": 2400
+  }
+ },
+ "H5a": {
+  "CL-Heur-Mon": {
+   "auroc": 0.7668473958333333,
+   "ci95": [
+    0.7517752722537879,
+    0.7820699708422364
+   ],
+   "supported_ge_0.85": false,
+   "trigger_rate_oom": 0.6325,
+   "false_alarm_rate_inman": 0.018333333333333333,
+   "per_fault_trigger_rate": {
+    "yaw_180": 0.575,
+    "lidar_blackout": 0.9208333333333333,
+    "lidar_stale_50": 0.004166666666666667,
+    "steer_p150": 0.8208333333333333,
+    "steer_m150": 0.8416666666666667
+   },
+   "median_delay_after_onset_s": {
+    "yaw_180": 3.4000000000000004,
+    "lidar_blackout": 0.96,
+    "lidar_stale_50": 2.12,
+    "steer_p150": 2.84,
+    "steer_m150": 2.84
+   },
+   "false_alarm_by_cond": {
+    "none": 0.0,
+    "steer_pos": 0.008333333333333333,
+    "steer_neg": 0.008333333333333333,
+    "steer_extreme": 0.1,
+    "lidar_yaw_pos": 0.0,
+    "lidar_yaw_neg": 0.0,
+    "lidar_yaw_45": 0.0,
+    "cmd_latency": 0.041666666666666664,
+    "compound_sb_lat": 0.10833333333333334,
+    "compound_sb_yaw": 0.0,
+    "triple_shift": 0.058333333333333334,
+    "steer_flip": 0.0,
+    "yaw_flip": 0.0,
+    "onset_offset_onset": 0.0,
+    "yaw_p60": 0.008333333333333333,
+    "yaw_m60": 0.0,
+    "yaw_p75": 0.016666666666666666,
+    "yaw_m45": 0.016666666666666666,
+    "yaw_ramp": 0.0,
+    "yaw_flip_45": 0.0
+   },
+   "raw_control": {
+    "auroc": 0.7248032986111111,
+    "ci95": [
+     0.7093729581443212,
+     0.7401492057291666
+    ],
+    "post_minus_raw": 0.04204409722222213,
+    "post_minus_raw_ci95": [
+     0.03564377005507664,
+     0.04775043192764341
+    ],
+    "trigger_rate_oom": 0.6441666666666667,
+    "false_alarm_rate_inman": 0.3466666666666667
+   },
+   "post_minus_olres": 0.017315104166666595,
+   "post_minus_olres_ci95": [
+    0.006715035320881269,
+    0.02900075063675544
+   ]
+  },
+  "CL-SNN-Mon": {
+   "auroc": 0.6896895833333333,
+   "ci95": [
+    0.6711123825324822,
+    0.708198548900463
+   ],
+   "supported_ge_0.85": false,
+   "trigger_rate_oom": 0.5841666666666666,
+   "false_alarm_rate_inman": 0.0425,
+   "per_fault_trigger_rate": {
+    "yaw_180": 0.31666666666666665,
+    "lidar_blackout": 0.9416666666666667,
+    "lidar_stale_50": 0.0,
+    "steer_p150": 0.825,
+    "steer_m150": 0.8375
+   },
+   "median_delay_after_onset_s": {
+    "yaw_180": 6.18,
+    "lidar_blackout": 0.96,
+    "lidar_stale_50": null,
+    "steer_p150": 2.8,
+    "steer_m150": 2.8
+   },
+   "false_alarm_by_cond": {
+    "none": 0.0,
+    "steer_pos": 0.0,
+    "steer_neg": 0.0,
+    "steer_extreme": 0.08333333333333333,
+    "lidar_yaw_pos": 0.0,
+    "lidar_yaw_neg": 0.0,
+    "lidar_yaw_45": 0.0,
+    "cmd_latency": 0.0,
+    "compound_sb_lat": 0.016666666666666666,
+    "compound_sb_yaw": 0.008333333333333333,
+    "triple_shift": 0.0,
+    "steer_flip": 0.0,
+    "yaw_flip": 0.0,
+    "onset_offset_onset": 0.0,
+    "yaw_p60": 0.11666666666666667,
+    "yaw_m60": 0.075,
+    "yaw_p75": 0.5083333333333333,
+    "yaw_m45": 0.025,
+    "yaw_ramp": 0.0,
+    "yaw_flip_45": 0.016666666666666666
+   },
+   "raw_control": {
+    "auroc": 0.6658694444444444,
+    "ci95": [
+     0.6474921492034313,
+     0.68312874057273
+    ],
+    "post_minus_raw": 0.023820138888888898,
+    "post_minus_raw_ci95": [
+     0.01788846698835785,
+     0.030027841347502787
+    ],
+    "trigger_rate_oom": 0.585,
+    "false_alarm_rate_inman": 0.3175
+   },
+   "post_minus_olres": -0.05984270833333338,
+   "post_minus_olres_ci95": [
+    -0.078624797547043,
+    -0.040441441761363675
+   ]
+  },
+  "OL-Heur-Mon": {
+   "auroc": 0.7495322916666667,
+   "ci95": [
+    0.7365863408793251,
+    0.7627778322334368
+   ],
+   "supported_ge_0.85": false,
+   "trigger_rate_oom": 0.5141666666666667,
+   "false_alarm_rate_inman": 0.016666666666666666,
+   "per_fault_trigger_rate": {
+    "yaw_180": 0.0,
+    "lidar_blackout": 0.9291666666666667,
+    "lidar_stale_50": 0.0,
+    "steer_p150": 0.825,
+    "steer_m150": 0.8166666666666667
+   },
+   "median_delay_after_onset_s": {
+    "yaw_180": null,
+    "lidar_blackout": 0.96,
+    "lidar_stale_50": null,
+    "steer_p150": 2.88,
+    "steer_m150": 2.88
+   },
+   "false_alarm_by_cond": {
+    "none": 0.0,
+    "steer_pos": 0.008333333333333333,
+    "steer_neg": 0.0,
+    "steer_extreme": 0.075,
+    "lidar_yaw_pos": 0.0,
+    "lidar_yaw_neg": 0.0,
+    "lidar_yaw_45": 0.0,
+    "cmd_latency": 0.0,
+    "compound_sb_lat": 0.058333333333333334,
+    "compound_sb_yaw": 0.0,
+    "triple_shift": 0.025,
+    "steer_flip": 0.0,
+    "yaw_flip": 0.0,
+    "onset_offset_onset": 0.0,
+    "yaw_p60": 0.0,
+    "yaw_m60": 0.041666666666666664,
+    "yaw_p75": 0.125,
+    "yaw_m45": 0.0,
+    "yaw_ramp": 0.0,
+    "yaw_flip_45": 0.0
+   }
+  }
+ },
+ "H5b_collisions_OOM5": {
+  "CL-Heur": {
+   "delta": -5.083333333333333,
+   "ci95": [
+    -7.333333333333332,
+    -2.8333333333333335
+   ],
+   "ci90": [
+    -6.916666666666667,
+    -3.166666666666666
+   ],
+   "p_perm": 9.99950002499875e-05,
+   "per_net": [
+    -4.5,
+    -4.75,
+    -6.0
+   ],
+   "coll_safe": 69.83333333333333,
+   "coll_cl": 74.91666666666667,
+   "p_holm": 9.99950002499875e-05,
+   "supported": true
+  },
+  "CL-SNN": {
+   "delta": -9.5,
+   "ci95": [
+    -12.91875,
+    -6.416666666666667
+   ],
+   "ci90": [
+    -12.333333333333334,
+    -6.916666666666667
+   ],
+   "p_perm": 4.999750012499375e-05,
+   "per_net": [
+    -12.25,
+    -7.5,
+    -8.75
+   ],
+   "coll_safe": 68.5,
+   "coll_cl": 78.0,
+   "p_holm": 9.99950002499875e-05,
+   "supported": true
+  }
+ },
+ "H5c_success_cost_D42_14": {
+  "CL-Heur": {
+   "delta": -0.47619047619047616,
+   "ci95": [
+    -0.8638392857142863,
+    -0.2083333333333331
+   ],
+   "ci90": [
+    -0.8035714285714284,
+    -0.20833333333333393
+   ],
+   "p_perm": 0.0007999600019999,
+   "per_net": [
+    -0.7142857142857142,
+    -0.2678571428571434,
+    -0.44642857142857084
+   ],
+   "noninferior_m3": true,
+   "succ_safe": 54.01785714285714,
+   "succ_cl": 54.49404761904761
+  },
+  "CL-SNN": {
+   "delta": -0.17857142857142871,
+   "ci95": [
+    -0.4166666666666667,
+    0.0
+   ],
+   "ci90": [
+    -0.35714285714285743,
+    -0.029761904761904864
+   ],
+   "p_perm": 0.12539373031348433,
+   "per_net": [
+    -0.26785714285714307,
+    -0.17857142857142846,
+    -0.08928571428571459
+   ],
+   "noninferior_m3": true,
+   "succ_safe": 55.56547619047618,
+   "succ_cl": 55.74404761904762
+  }
+ },
+ "per_fault": {
+  "CL-Heur": {
+   "yaw_180": {
+    "coll_safe": 0.6541666666666667,
+    "coll_cl": 0.4125,
+    "succ_safe": 0.09583333333333334,
+    "succ_cl": 0.5875
+   },
+   "lidar_blackout": {
+    "coll_safe": 0.6958333333333333,
+    "coll_cl": 0.8666666666666667,
+    "succ_safe": 0.0,
+    "succ_cl": 0.1375
+   },
+   "lidar_stale_50": {
+    "coll_safe": 0.6041666666666666,
+    "coll_cl": 0.6,
+    "succ_safe": 0.39166666666666666,
+    "succ_cl": 0.3958333333333333
+   },
+   "steer_p150": {
+    "coll_safe": 0.7916666666666666,
+    "coll_cl": 0.9625,
+    "succ_safe": 0.0,
+    "succ_cl": 0.0
+   },
+   "steer_m150": {
+    "coll_safe": 0.7458333333333333,
+    "coll_cl": 0.9041666666666667,
+    "succ_safe": 0.0,
+    "succ_cl": 0.0
+   }
+  },
+  "CL-SNN": {
+   "yaw_180": {
+    "coll_safe": 0.7166666666666667,
+    "coll_cl": 0.7083333333333334,
+    "succ_safe": 0.1625,
+    "succ_cl": 0.29583333333333334
+   },
+   "lidar_blackout": {
+    "coll_safe": 0.6625,
+    "coll_cl": 0.7666666666666667,
+    "succ_safe": 0.0,
+    "succ_cl": 0.0
+   },
+   "lidar_stale_50": {
+    "coll_safe": 0.5791666666666667,
+    "coll_cl": 0.5791666666666667,
+    "succ_safe": 0.42083333333333334,
+    "succ_cl": 0.42083333333333334
+   },
+   "steer_p150": {
+    "coll_safe": 0.7583333333333333,
+    "coll_cl": 0.9041666666666667,
+    "succ_safe": 0.0,
+    "succ_cl": 0.0
+   },
+   "steer_m150": {
+    "coll_safe": 0.7083333333333334,
+    "coll_cl": 0.9416666666666667,
+    "succ_safe": 0.0,
+    "succ_cl": 0.0
+   }
+  }
+ },
+ "frozen_oom": {
+  "yaw_180": {
+   "coll": 0.6125,
+   "succ": 0.375
+  },
+  "lidar_blackout": {
+   "coll": 0.8458333333333333,
+   "succ": 0.14583333333333334
+  },
+  "lidar_stale_50": {
+   "coll": 0.5916666666666667,
+   "succ": 0.4083333333333333
+  },
+  "steer_p150": {
+   "coll": 0.9208333333333333,
+   "succ": 0.0
+  },
+  "steer_m150": {
+   "coll": 0.9208333333333333,
+   "succ": 0.0
+  }
+ }
+}

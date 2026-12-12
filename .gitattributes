@@ -4,3 +4,14 @@
 # X3 pre-registration hashed this file with CRLF bytes; keep them byte-exact on every OS.
 src/nmc/controllers/rtma_heuristic.py -text
 scripts/x3_*.py -text
+
+# V3 pre-registration hashed these files byte-exact; keep them byte-exact on every OS.
+src/nmc/controllers/rtma_closed_loop.py -text
+scripts/v3_*.py -text
+tests/test_rtma_closed_loop.py -text
+archive/V3_closed_loop_rma/PLAN.md -text
+archive/V3_closed_loop_rma/preregistration*.json -text
+archive/V3_closed_loop_rma/choice.json -text
+archive/V3_closed_loop_rma/bitcheck/bitcheck_result.txt -text
+archive/V3_closed_loop_rma/design/probe_summary.txt -text
+src/nmc/controllers/rtma_safety.py -text

@@ -1,0 +1,26 @@
+[2026-12-12 19:34:58] V3 probe: 240 units, 240 to do, workers=14, MuJoCo 3.10.0 -> probe_rows.csv
+  [19:35:36] 10/240 yaw_p60 CL-SNN:p1 net1 s65900 succ 1.00 | 0.2 min, eta 5 min
+  [19:35:41] 20/240 yaw_p60 CL-Heur:p2 net2 s65900 succ 1.00 | 0.3 min, eta 3 min
+  [19:35:45] 30/240 yaw_p60 CL-SNN:p2 net0 s65901 succ 0.50 | 0.4 min, eta 3 min
+  [19:35:48] 40/240 yaw_p60 CL-SNN:p0 net1 s65901 succ 1.00 | 0.4 min, eta 2 min
+  [19:35:53] 50/240 yaw_m45 CL-Heur:p3 net0 s65900 succ 1.00 | 0.5 min, eta 2 min
+  [19:35:58] 60/240 yaw_m45 CL-Heur:p3 net1 s65900 succ 1.00 | 0.6 min, eta 2 min
+  [19:36:02] 70/240 yaw_m45 CL-SNN:p1 net2 s65900 succ 1.00 | 0.6 min, eta 2 min
+  [19:36:07] 80/240 yaw_m45 CL-Heur:p1 net1 s65901 succ 1.00 | 0.7 min, eta 1 min
+  [19:36:11] 90/240 yaw_m45 CL-SNN:p1 net1 s65901 succ 1.00 | 0.8 min, eta 1 min
+  [19:36:16] 100/240 yaw_flip_45 CL-Heur:p0 net1 s65900 succ 1.00 | 0.9 min, eta 1 min
+  [19:36:19] 110/240 yaw_flip_45 CL-SNN:p3 net1 s65900 succ 1.00 | 0.9 min, eta 1 min
+  [19:36:24] 120/240 yaw_flip_45 CL-SNN:p0 net2 s65900 succ 1.00 | 1.0 min, eta 1 min
+  [19:36:28] 130/240 yaw_flip_45 CL-Heur:p1 net1 s65901 succ 0.50 | 1.1 min, eta 1 min
+  [19:36:31] 140/240 yaw_flip_45 CL-Heur:p3 net2 s65901 succ 0.50 | 1.1 min, eta 1 min
+  [19:36:37] 150/240 none CL-Heur:p0 net1 s65900 succ 1.00 | 1.2 min, eta 1 min
+  [19:36:41] 160/240 none CL-Heur:p1 net2 s65900 succ 1.00 | 1.3 min, eta 1 min
+  [19:36:45] 170/240 none CL-Heur:p1 net0 s65901 succ 1.00 | 1.4 min, eta 1 min
+  [19:36:49] 180/240 none CL-Heur:p3 net1 s65901 succ 0.50 | 1.4 min, eta 0 min
+  [19:36:54] 190/240 none CL-SNN:p1 net2 s65901 succ 0.50 | 1.5 min, eta 0 min
+  [19:37:03] 200/240 steer_pos CL-Heur:p1 net1 s65900 succ 1.00 | 1.7 min, eta 0 min
+  [19:37:07] 210/240 steer_pos CL-SNN:p1 net1 s65900 succ 1.00 | 1.7 min, eta 0 min
+  [19:37:15] 220/240 steer_pos CL-SNN:p1 net0 s65901 succ 0.50 | 1.9 min, eta 0 min
+  [19:37:21] 230/240 steer_pos CL-SNN:p0 net1 s65901 succ 0.50 | 2.0 min, eta 0 min
+  [19:37:24] 240/240 steer_pos CL-SNN:p3 net2 s65901 succ 0.50 | 2.0 min, eta 0 min
+[2026-12-12 19:37:31] probe done (2.1 min)

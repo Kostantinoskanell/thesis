@@ -64,6 +64,14 @@ the audited archives (after the 2026-12-08 audit and X1/X2). Video companion (no
     and B. The spiking estimator may add something only on command latency (+7.9, n.s.).
   - On the nominal (no-shift) condition the heuristic is −2.9 and not shown equivalent
     (inconclusive).
+- **12–13 Dec**, V3 closed-loop ReS-RMA (I6) + safety trigger (I4), pre-registered:
+  - Integrating the yaw estimate from the *post-correction* residual lifts out-of-range LiDAR yaw
+    (±60°, +75°, flips) from 43.1 % to **62.2 %** for the spiking adapter (+19.2) and 56.2 → 61.0 % for
+    the heuristic (+4.8). Spiking and heuristic closed loops are equivalent within ±5.
+  - Cost: −2 to −3 pts on the D42 suite and −5.0 on the no-shift case (no leak; steer bias read as
+    yaw), so the pre-registered no-harm test fails.
+  - Safety trigger: AUROC 0.77 / 0.69, below the 0.85 target; safe mode cuts collisions on unfixable
+    faults by 5–10 pts at almost no success cost.
 
 ## Review 10 Dec — what to improve next
 1. **[DONE → X3, see above: the pathways carry the gain.]** **Navigation needs its own X2.** ReS-RMA-v2 also acts through hand-designed paths: LiDAR

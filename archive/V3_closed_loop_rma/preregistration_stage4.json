@@ -1,0 +1,205 @@
+{
+ "experiment": "V3 stage 4: residual safety trigger (I4)",
+ "created_local": "2026-12-12 23:52:03",
+ "written_before": "any stage-4 evaluation episode (seeds 63000-63019); calibration used seeds 65000-65004 only",
+ "statistic": "per decision: y = EMA0.96 |post-correction yaw residual| (deg); f = EMA0.96 1[ego-motion warp prediction failed while moving]; s = EMA0.96 |b_hat_w| (rad/s); sat = |psi_hat| >= psi_max; Z = max(y/th_y, f/th_f, s/th_s, 2*sat). Episode score = max_t Z_t. Trigger: Z > 1 for 25 consecutive decisions (1 s).",
+ "thresholds_rule": "per arm and component: 99.0th percentile of the per-episode maximum over the calibration episodes (monitor arms, 20 in-manifold conditions, seeds 65000-65004), floored at {'y': 1.0, 'f': 0.02, 's': 0.1}",
+ "thresholds": {
+  "CL-Heur": {
+   "th": {
+    "y": 27.402503,
+    "f": 0.02,
+    "s": 0.90323
+   },
+   "q99": {
+    "y": 27.402503,
+    "f": 0.0,
+    "s": 0.90323
+   },
+   "n_episodes": 1200,
+   "y_raw_q99": 44.9992
+  },
+  "CL-SNN": {
+   "th": {
+    "y": 20.350694,
+    "f": 0.02,
+    "s": 0.902104
+   },
+   "q99": {
+    "y": 20.350694,
+    "f": 0.0,
+    "s": 0.902104
+   },
+   "n_episodes": 1200,
+   "y_raw_q99": 33.482503
+  },
+  "OL-Heur": {
+   "th": {
+    "y": 44.517477,
+    "f": 0.02,
+    "s": 0.921002
+   },
+   "q99": {
+    "y": 44.517477,
+    "f": 0.0,
+    "s": 0.921002
+   },
+   "n_episodes": 1200,
+   "y_raw_q99": 44.999201
+  }
+ },
+ "controls": {
+  "raw": "same Z with y replaced by the arm's RAW (pre-correction) yaw read-out (CL arms; column z_raw_max / t_trig_raw), same thresholds th_y",
+  "olres": "OL-Heur-Mon: y = residual on the scan corrected by the open-loop (clipped) yaw"
+ },
+ "safe_mode": "after the trigger: 50 decisions (2 s) with every 'forward' replaced by 'brake' on alternate decisions (half speed), then 'brake' (stop) until the episode ends; executed action is the efference copy",
+ "conditions": {
+  "OOM5": [
+   "yaw_180",
+   "lidar_blackout",
+   "lidar_stale_50",
+   "steer_p150",
+   "steer_m150"
+  ],
+  "in_manifold": [
+   "none",
+   "steer_pos",
+   "steer_neg",
+   "steer_extreme",
+   "lidar_yaw_pos",
+   "lidar_yaw_neg",
+   "lidar_yaw_45",
+   "cmd_latency",
+   "compound_sb_lat",
+   "compound_sb_yaw",
+   "triple_shift",
+   "steer_flip",
+   "yaw_flip",
+   "onset_offset_onset",
+   "yaw_p60",
+   "yaw_m60",
+   "yaw_p75",
+   "yaw_m45",
+   "yaw_ramp",
+   "yaw_flip_45"
+  ]
+ },
+ "blocks": {
+  "mon": [
+   {
+    "seeds": [
+     63000,
+     63009
+    ],
+    "arms": [
+     "CL-Heur-Mon",
+     "CL-SNN-Mon",
+     "OL-Heur-Mon"
+    ],
+    "conds": [
+     "none",
+     "steer_pos",
+     "steer_neg",
+     "steer_extreme",
+     "lidar_yaw_pos",
+     "lidar_yaw_neg",
+     "lidar_yaw_45",
+     "cmd_latency",
+     "compound_sb_lat",
+     "compound_sb_yaw",
+     "triple_shift",
+     "steer_flip",
+     "yaw_flip",
+     "onset_offset_onset",
+     "yaw_p60",
+     "yaw_m60",
+     "yaw_p75",
+     "yaw_m45",
+     "yaw_ramp",
+     "yaw_flip_45"
+    ]
+   },
+   {
+    "seeds": [
+     63000,
+     63019
+    ],
+    "arms": [
+     "CL-Heur-Mon",
+     "CL-SNN-Mon",
+     "OL-Heur-Mon"
+    ],
+    "conds": [
+     "yaw_180",
+     "lidar_blackout",
+     "lidar_stale_50",
+     "steer_p150",
+     "steer_m150"
+    ]
+   }
+  ],
+  "safe": [
+   {
+    "seeds": [
+     63000,
+     63019
+    ],
+    "arms": [
+     "CL-Heur-Safe",
+     "CL-SNN-Safe"
+    ],
+    "conds": [
+     "none",
+     "steer_pos",
+     "steer_neg",
+     "steer_extreme",
+     "lidar_yaw_pos",
+     "lidar_yaw_neg",
+     "lidar_yaw_45",
+     "cmd_latency",
+     "compound_sb_lat",
+     "compound_sb_yaw",
+     "triple_shift",
+     "steer_flip",
+     "yaw_flip",
+     "onset_offset_onset",
+     "yaw_180",
+     "lidar_blackout",
+     "lidar_stale_50",
+     "steer_p150",
+     "steer_m150"
+    ]
+   },
+   {
+    "seeds": [
+     63000,
+     63019
+    ],
+    "arms": [
+     "Frozen"
+    ],
+    "conds": [
+     "yaw_180",
+     "lidar_blackout",
+     "lidar_stale_50",
+     "steer_p150",
+     "steer_m150"
+    ]
+   }
+  ]
+ },
+ "hypotheses": {
+  "H5a": "AUROC of the episode score (max Z) separating OOM5 episodes (positives) from in-manifold episodes (negatives), per CL arm (monitor arms, OOM seeds 63000-63019, in-manifold seeds 63000-63009): supported if the 95 % CI lower bound >= 0.85 (point estimate also reported); CI = hierarchical bootstrap over nets then seeds (units shared across conditions), 2,000 reps.",
+  "H5b": "closed loop with safe mode cuts collisions on OOM5: CL-Safe - CL-Mon collision rate, mean over OOM5, 60 paired units, per CL arm; Holm 2; supported = Holm p < 0.05 and 95 % CI upper < 0",
+  "H5c": "cost <= 3 pts success on the D42 suite incl. none (mean of 14): CL-Safe - CL (stage-2 rows of the same arm) non-inferior, 90 % CI lower bound > -3, per CL arm",
+  "controls": "AUROC of the raw-error trigger (CL arms) and of the OL-Heur-residual trigger; differences AUROC(post) - AUROC(control) with bootstrap CI; trigger rates (false alarms on in-manifold episodes, detection on OOM5) and detection delay after onset",
+  "note": "all stage-4 statistics are secondary to H1-H4; exploratory per-fault breakdowns labelled"
+ },
+ "hashed_files": {
+  "src/nmc/controllers/rtma_safety.py": "a246052121264ad9457949d8448483648765be4e27239ecf2feb945ca1260ad0",
+  "scripts/v3_safety.py": "ba983a43333d15a3837cadc089d94a0b233332f63d557fcb2507553e9780f35c",
+  "archive/V3_closed_loop_rma/results/safety_calib.csv": "9a3002227f562ee9681ae9081630998d8848f1cadc3be4a7ac2f5de5be421a57",
+  "archive/V3_closed_loop_rma/preregistration.json": "d5be43206b6ebe5cb4b1990bf85a6a19cdc4881490852ac01400c1d1c212bbb3",
+  "archive/V3_closed_loop_rma/choice.json": "307815f58a7e1793233b79ed8c4ceb04557af3a108246f51184be2cec684d7a7"
+ }
+}
