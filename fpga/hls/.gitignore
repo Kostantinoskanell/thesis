@@ -2,3 +2,6 @@
 tv/
 build/
 tv_f2/
+prj_*/
+*.log
+.Xil/
