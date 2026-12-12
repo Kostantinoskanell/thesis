@@ -71,10 +71,13 @@ void ta_update(const uint8_t cnt[2][N_H], int32_t DTH[2][N_H]) {
 
 void load(hls::stream<axis_word>& s, int8_t W0[N_H][N_IN], int8_t W2T[N_H][N_OUT], int32_t DTH[2][N_H]) {
     for (int i = 0; i < PE_HDR_WORDS; ++i) hdr[i] = (int32_t)rd(s);
-    int32_t (*per[3])[N_H] = {TH0, RSTAR, INV};
-    for (int a = 0; a < 3; ++a)
-        for (int l = 0; l < 2; ++l)
-            for (int j = 0; j < N_H; ++j) per[a][l][j] = (int32_t)rd(s);
+    // TH0, RSTAR, INV in stream order; explicit loops (Vitis HLS rejects pointer-to-pointer, HLS 214-134)
+    for (int l = 0; l < 2; ++l)
+        for (int j = 0; j < N_H; ++j) TH0[l][j] = (int32_t)rd(s);
+    for (int l = 0; l < 2; ++l)
+        for (int j = 0; j < N_H; ++j) RSTAR[l][j] = (int32_t)rd(s);
+    for (int l = 0; l < 2; ++l)
+        for (int j = 0; j < N_H; ++j) INV[l][j] = (int32_t)rd(s);
     for (int i = 0; i < hdr[P_LUTN]; ++i) LUT[i] = (int32_t)rd(s);
     for (int l = 0; l < 2; ++l)
         for (int j = 0; j < N_H; ++j) VQ[l][j] = (int32_t)rd(s);

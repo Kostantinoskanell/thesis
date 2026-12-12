@@ -94,25 +94,38 @@ uint32_t read_u32(hls::stream<axis_word>& s) { return (uint32_t)s.read().data; }
 
 void load(hls::stream<axis_word>& s) {
     for (int i = 0; i < HDR_WORDS; ++i) hdr[i] = (int32_t)read_u32(s);
-    int32_t (*per[4])[N_H] = {TH0, KA, RSTAR, INV};
-    for (int a = 0; a < 4; ++a)
-        for (int l = 0; l < 2; ++l)
-            for (int j = 0; j < N_H; ++j) per[a][l][j] = (int32_t)read_u32(s);
-    // int8 weights, 4 per word, little-endian byte order, in file order
+    // per-neuron constants in stream order TH0, KA, RSTAR, INV (each [2][N_H]); explicit loops instead
+    // of an array of pointers (Vitis HLS rejects pointer-to-pointer, HLS 214-134). Same read order.
+    for (int l = 0; l < 2; ++l)
+        for (int j = 0; j < N_H; ++j) TH0[l][j] = (int32_t)read_u32(s);
+    for (int l = 0; l < 2; ++l)
+        for (int j = 0; j < N_H; ++j) KA[l][j] = (int32_t)read_u32(s);
+    for (int l = 0; l < 2; ++l)
+        for (int j = 0; j < N_H; ++j) RSTAR[l][j] = (int32_t)read_u32(s);
+    for (int l = 0; l < 2; ++l)
+        for (int j = 0; j < N_H; ++j) INV[l][j] = (int32_t)read_u32(s);
+    // int8 weights, 4 per word, little-endian byte order, in file order. One flat byte counter k runs
+    // across W0, W1T, W2T (as before: a word may straddle two tensors).
     uint32_t w = 0;
     int k = 0;
-    auto next = [&]() -> int8_t {
-        if ((k & 3) == 0) w = read_u32(s);
-        int8_t b = (int8_t)((w >> (8 * (k & 3))) & 0xFF);
-        ++k;
-        return b;
-    };
     for (int j = 0; j < N_H; ++j)
-        for (int i = 0; i < N_IN; ++i) W0[j][i] = next();
+        for (int i = 0; i < N_IN; ++i) {
+            if ((k & 3) == 0) w = read_u32(s);
+            W0[j][i] = (int8_t)((w >> (8 * (k & 3))) & 0xFF);
+            ++k;
+        }
     for (int i = 0; i < N_H; ++i)
-        for (int j = 0; j < N_H; ++j) W1T[i][j] = next();
+        for (int j = 0; j < N_H; ++j) {
+            if ((k & 3) == 0) w = read_u32(s);
+            W1T[i][j] = (int8_t)((w >> (8 * (k & 3))) & 0xFF);
+            ++k;
+        }
     for (int i = 0; i < N_H; ++i)
-        for (int o = 0; o < N_OUT; ++o) W2T[i][o] = next();
+        for (int o = 0; o < N_OUT; ++o) {
+            if ((k & 3) == 0) w = read_u32(s);
+            W2T[i][o] = (int8_t)((w >> (8 * (k & 3))) & 0xFF);
+            ++k;
+        }
     n_sat = 0;
     sd_valid = false;
     ta_reset();
