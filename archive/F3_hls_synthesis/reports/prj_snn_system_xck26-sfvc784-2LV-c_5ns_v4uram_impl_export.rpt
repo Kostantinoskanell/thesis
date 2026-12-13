@@ -1,0 +1,24 @@
+
+
+Implementation tool: Xilinx Vivado v.2026.1
+Project:             prj_snn_system_xck26-sfvc784-2LV-c_5nsu
+Solution:            sol
+Device target:       xck26-sfvc784-2LV-c
+Report date:         Sun Dec 13 02:09:11 +0200 2026
+
+#=== Post-Implementation Resource usage ===
+SLICE:            0
+LUT:          72848
+FF:           38861
+DSP:            399
+BRAM:           153
+URAM:             8
+LATCH:            0
+SRL:           1117
+CLB:          12396
+
+#=== Final timing ===
+CP required:                     5.000
+CP achieved post-synthesis:      4.934
+CP achieved post-implementation: 5.383
+Timing not met

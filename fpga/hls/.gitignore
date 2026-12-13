@@ -5,3 +5,4 @@ tv_f2/
 prj_*/
 *.log
 .Xil/
+.hls.failed

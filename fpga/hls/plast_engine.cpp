@@ -138,7 +138,11 @@ void learn(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, uint32_t
     uint32_t nch0 = 0, nch2 = 0;
     if (ep_on) {
         const int Fs = hdr[P_FS], G = hdr[P_G], Fp = hdr[P_FP];
+        const int64_t one_fs = (int64_t)1 << Fs;  // F3: hoisted; z << Fs == (z ? 1 << Fs : 0) for z in {0, 1}
         static int64_t L1[N_H], P[N_H], h[N_H], zbar[N_H], ebar[N_H], q[N_H];
+        // F3: q is read LANES-wide by the W1T.q backprop; as BRAM that is 8 banks x 64 x int64 = 16 BRAM36,
+        // as distributed RAM ~1k LUT
+#pragma HLS BIND_STORAGE variable = q type = ram_2p impl = lutram
         for (int j = 0; j < N_H; ++j) {
 #pragma HLS PIPELINE II = 1
             int64_t acc = 0;
@@ -152,18 +156,30 @@ void learn(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, uint32_t
                 q[i] = rsr(rsr(psi(1, i, REC_V[1][t][i]) * L1[i], Fs) * S1M[i], hdr[P_S1SH] - 16);
             }
             for (int j = 0; j < N_H; ++j) {
-                int64_t acc = 0;  // L0_j = sum_i W1[i][j] q_i = row j of W1T . q (LANES MACs / cycle)
-                for (int i = 0; i < N_H; ++i) {
+                // L0_j = sum_i W1[i][j] q_i = row j of W1T . q (LANES MACs / cycle).
+                // F3: LANES products are summed per cycle (adder tree outside the recurrence), and the
+                // running sum is kept as two short accumulators of the low / high 32-bit halves of each
+                // partial sum (2 x ~37-bit adds instead of one 64-bit add in the 1-cycle recurrence).
+                // part = (part >> 32) 2^32 + (part & 0xFFFFFFFF) exactly, so acc mod 2^64 is unchanged.
+                uint64_t acc_lo = 0;
+                int64_t acc_hi = 0;
+                for (int ib = 0; ib < N_H; ib += LANES) {
 #pragma HLS PIPELINE II = 1
-#pragma HLS UNROLL factor = 16
-                    acc += (int64_t)W1T[j][i] * q[i];
+                    int64_t part = 0;
+                    for (int u = 0; u < LANES; ++u) {
+#pragma HLS UNROLL
+                        part += (int64_t)W1T[j][ib + u] * q[ib + u];
+                    }
+                    acc_lo += (uint64_t)part & 0xFFFFFFFFu;
+                    acc_hi += part >> 32;
                 }
+                const int64_t acc = (int64_t)(((uint64_t)acc_hi << 32) + acc_lo);
                 const int64_t L0 = rsr(acc, 16);
                 const int64_t p0 = psi(0, j, REC_V[0][t][j]);
                 const int64_t e = rsr(p0 * (GQ[t] - rsr((int64_t)hdr[P_BAS] * h[j], Fs)), Fs);
                 P[j] += rsr(rsr(L0 * CQ[t], Fs) * e, Fs);
                 h[j] = rsr(p0 * GQ[t], Fs) + rsr((hdr[P_RQS] - rsr(p0 * hdr[P_BAS], Fs)) * h[j], Fs);
-                zbar[j] = rsr((int64_t)hdr[P_BQS] * zbar[j], Fs) + ((int64_t)REC_Z1[t][j] << Fs);
+                zbar[j] = rsr((int64_t)hdr[P_BQS] * zbar[j], Fs) + (REC_Z1[t][j] ? one_fs : 0);  // = z << Fs
                 ebar[j] += zbar[j];
             }
         }
@@ -171,21 +187,31 @@ void learn(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, uint32_t
         const int64_t wb0 = hdr[P_WB0], wb2 = hdr[P_WB2];
         for (int j = 0; j < N_H; ++j) {
             const int64_t post0 = rsr(P[j] * K0M[j], Fs + hdr[P_K0SH] - G - Fp);
-            for (int i = 0; i < N_IN; ++i) {
+            // F3: explicit lanes, lane u = i % LANES (ib is a multiple of LANES), so each lane RNG is a
+            // compile-time register and the per-cycle change count is a 16-input sum (was a serial chain)
+            for (int ib = 0; ib < N_IN; ib += LANES) {
 #pragma HLS PIPELINE II = 1
-#pragma HLS UNROLL factor = 16
-                const int8_t w = W0[j][i];
-                const int8_t wn = sr_apply(w, W0_anc[j][i], rsr(post0 * REC_X[i], Fp), i % LANES, wb0);
-                nch0 += wn != w;
-                W0[j][i] = wn;
+                uint32_t c = 0;
+                for (int u = 0; u < LANES; ++u) {
+#pragma HLS UNROLL
+                    const int i = ib + u;
+                    if (i < N_IN) {
+                        const int8_t w = W0[j][i];
+                        const int8_t wn = sr_apply(w, W0_anc[j][i], rsr(post0 * REC_X[i], Fp), u, wb0);
+                        c += wn != w;
+                        W0[j][i] = wn;
+                    }
+                }
+                nch0 += c;
             }
         }
         // readout: dWo_kj = rsr(post2_k ebar_j, Fs + Fp), ebar = rsr(ebar invT, Fs); column j on lane j % LANES
         for (int k = 0; k < N_OUT; ++k) {
             const int64_t post2 = rsr(Lout[k] * hdr[P_K2M], Fs + hdr[P_K2SH] - G - Fp);
+            // F3: one synapse per cycle (2,048 cycles); the 16-way unroll cost ~140 DSP48 for a pass that
+            // is < 3 % of PE_LEARN. Lane assignment j % LANES (and so every RNG draw) is unchanged.
             for (int j = 0; j < N_H; ++j) {
 #pragma HLS PIPELINE II = 1
-#pragma HLS UNROLL factor = 16
                 const int64_t eb = rsr(ebar[j] * hdr[P_INVT], Fs);
                 const int8_t w = W2T[j][k];
                 const int8_t wn = sr_apply(w, W2_anc[k][j], rsr(post2 * eb, Fs + Fp), j % LANES, wb2);

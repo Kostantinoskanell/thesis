@@ -1,0 +1,10 @@
+# logs/run_snn_system_xc7z020clg400-1_10ns_v4cos4_csynth-cosim.log (Vitis HLS 2026.1 cosim_design, xsim Verilog); testbench output (C run, then RTL run) + status
+INFO: [HLS 200-1510] Running: cosim_design -argv fpga/hls/tv_f2/cl -rtl verilog -trace_level none 
+[fpga/hls/tv_f2/cl] 4 (of 1861) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 4/4, W0 changes 0, W2 changes 0, LEARNs 4
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+// RTL Simulation : 0 / 10 [n/a] @ "125000"
+[fpga/hls/tv_f2/cl] 4 (of 1861) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 4/4, W0 changes 0, W2 changes 0, LEARNs 4
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+INFO: [HLS 200-2161] Finished Command cosim_design Elapsed time: 00:13:17; Allocated memory: 15.492 MB.
+rc=0 elapsed=1064s
+TB_MAX_FRAMES=4

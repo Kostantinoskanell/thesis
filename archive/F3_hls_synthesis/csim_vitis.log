@@ -1,0 +1,28 @@
+# Vitis HLS 2026.1 csim_design (clang-16) outputs of the final-source runs; grep of fpga/hls/logs/*.log
+== run_snn_infer_xc7z020clg400-1_10ns_v2_csim-csynth.log
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+frames: 709 of 709 in fpga/hls/tv
+[frozen] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[ta] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+C-SIM PASS (bit-exact with the Python golden model)
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+== run_snn_system_xc7z020clg400-1_10ns_v4_csim-csynth.log
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+[fpga/hls/tv_f2/cl] 1861 (of 1861) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 1861/1861, W0 changes 956, W2 changes 1564, LEARNs 1861
+[fpga/hls/tv_f2/ol] 709 (of 709) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 709/709, W0 changes 675385, W2 changes 2773, LEARNs 709
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+== run_snn_system_xck26-sfvc784-2LV-c_5ns_v3uram_csim-csynth.log
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+[fpga/hls/tv_f2/cl] 1861 (of 1861) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 1861/1861, W0 changes 956, W2 changes 1564, LEARNs 1861
+[fpga/hls/tv_f2/ol] 709 (of 709) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 709/709, W0 changes 675385, W2 changes 2773, LEARNs 709
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+== run_snn_core_xc7z020clg400-1_10ns_v3_csim-csynth.log
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+frames: 709 of 709 in fpga/hls/tv
+[frozen] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[ta] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[eprop] 709 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler

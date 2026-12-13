@@ -131,15 +131,17 @@ void load(hls::stream<axis_word>& s) {
     ta_reset();
 }
 
-// one ALIF layer tick; returns #spikes, writes their indices to spk
-int alif_tick(int l, int t, const int64_t cur[N_H], int32_t M[N_H], int32_t A[N_H], uint8_t cnt[N_H],
+// one ALIF layer tick; returns #spikes, writes their indices to spk. The layer's input current is
+// cur[j] << sh (F3: the shift is applied here instead of a separate in-place pass over I0 / I1 --
+// same values, one 512-cycle pass per tick less, and the 64-bit barrel shift is off the MAC path)
+int alif_tick(int l, int t, const int64_t cur[N_H], int sh, int32_t M[N_H], int32_t A[N_H], uint8_t cnt[N_H],
               uint16_t spk[N_H]) {
     const int Lb = hdr[H_LEAK_BITS], Fa = hdr[H_FA], mb = hdr[H_MEM_BITS];
     const int64_t BQ = hdr[H_BQ], RQ = hdr[H_RQ];
     int n = 0;
     for (int j = 0; j < N_H; ++j) {
 #pragma HLS PIPELINE II = 1
-        int64_t m = sat_bits(rsr(BQ * M[j], Lb) + cur[j], mb);
+        int64_t m = sat_bits(rsr(BQ * M[j], Lb) + (cur[j] << sh), mb);
         int64_t thr = (int64_t)TH0[l][j] + DTH[l][j] + rsr((int64_t)KA[l][j] * A[j], Fa);
         bool z = m > thr;
         REC_V[l][t][j] = m - thr;
@@ -201,14 +203,22 @@ void step(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, bool adap
     // ---- 2. held layer-0 current
     int64_t I0[N_H], I1[N_H];
 #pragma HLS ARRAY_PARTITION variable = I1 cyclic factor = 16
+#pragma HLS BIND_STORAGE variable = I1 type = ram_2p impl = lutram
+    // F3: LANES products per cycle are summed into `part` (an adder tree outside the recurrence),
+    // then acc += part; integer addition is associative, so the sum is the same as i-sequential.
     for (int j = 0; j < N_H; ++j) {
         int64_t acc = 0;
-        for (int i = 0; i < N_IN; ++i) {
+        for (int ib = 0; ib < N_IN; ib += LANES) {
 #pragma HLS PIPELINE II = 1
-#pragma HLS UNROLL factor = 16
-            acc += (int64_t)W0[j][i] * xq[i];
+            int64_t part = 0;
+            for (int u = 0; u < LANES; ++u) {
+#pragma HLS UNROLL
+                const int i = ib + u;
+                if (i < N_IN) part += (int64_t)W0[j][i] * xq[i];
+            }
+            acc += part;
         }
-        I0[j] = acc << hdr[H_F0];
+        I0[j] = acc;  // << H_F0 is applied in alif_tick
     }
     // ---- 3. T ticks
     static int32_t M[2][N_H], A[2][N_H];
@@ -220,9 +230,14 @@ void step(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, bool adap
     const int T = hdr[H_T], Lb = hdr[H_LEAK_BITS], mb = hdr[H_MEM_BITS], ob = hdr[H_OUT_BITS];
     const int64_t BQ = hdr[H_BQ];
     for (int t = 0; t < T; ++t) {
-        int n0 = alif_tick(0, t, I0, M[0], A[0], cnt[0], spk);
-        for (int j = 0; j < N_H; ++j) I1[j] = 0;
+        int n0 = alif_tick(0, t, I0, hdr[H_F0], M[0], A[0], cnt[0], spk);
+        for (int j = 0; j < N_H; ++j) {
+#pragma HLS PIPELINE II = 1
+#pragma HLS UNROLL factor = 16
+            I1[j] = 0;
+        }
         for (int s = 0; s < n0; ++s) {
+#pragma HLS LOOP_TRIPCOUNT min = 0 max = 512 avg = 30
             const int pre = spk[s];
             for (int j = 0; j < N_H; ++j) {
 #pragma HLS PIPELINE II = 1
@@ -230,19 +245,24 @@ void step(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, bool adap
                 I1[j] += W1T[pre][j];
             }
         }
-        for (int j = 0; j < N_H; ++j) I1[j] <<= hdr[H_F1];
-        int n1 = alif_tick(1, t, I1, M[1], A[1], cnt[1], spk);
+        int n1 = alif_tick(1, t, I1, hdr[H_F1], M[1], A[1], cnt[1], spk);
         int64_t co[N_OUT] = {0, 0, 0, 0};
-        for (int s = 0; s < n1; ++s)
+        for (int s = 0; s < n1; ++s) {
+#pragma HLS LOOP_TRIPCOUNT min = 0 max = 512 avg = 16
             for (int o = 0; o < N_OUT; ++o) co[o] += W2T[spk[s]][o];
+        }
         for (int o = 0; o < N_OUT; ++o) {
+#pragma HLS PIPELINE off
+            // F3: not pipelined -- two saturation counters (n_sat) per output made a 1-cycle recurrence
             O[o] = sat_bits(rsr(BQ * O[o], Lb) + (co[o] << hdr[H_F2]), mb);
             S[o] = sat_bits(S[o] + O[o], ob);
         }
     }
     int action = 0;
-    for (int o = 1; o < N_OUT; ++o)
+    for (int o = 1; o < N_OUT; ++o) {
+#pragma HLS PIPELINE off
         if (S[o] > S[action]) action = o;
+    }
     if (adapt) ta_update(cnt);
 
     // ---- 4. output

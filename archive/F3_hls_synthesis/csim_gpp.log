@@ -1,0 +1,17 @@
+# g++ C-sim (WSL2) on the final sources
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+== make csim
+frames: 709 of 709 in tv
+[frozen] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[ta] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[eprop] 709 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)
+== make csim_f2
+[tv_f2/cl/] 1861 (of 1861) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 1861/1861, W0 changes 956, W2 changes 1564, LEARNs 1861
+[tv_f2/ol/] 709 (of 709) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 709/709, W0 changes 675385, W2 changes 2773, LEARNs 709
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+== make csim_infer
+frames: 709 of 709 in tv
+[frozen] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[ta] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+C-SIM PASS (bit-exact with the Python golden model)

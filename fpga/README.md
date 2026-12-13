@@ -7,9 +7,16 @@ that is bit-exact with the golden model (F1). **F2 (2026-12-03):** a separate pl
 stochastic rounding, no shadow weights = D29 for a Zynq-7020) next to the forward core, sharing
 its BRAM; forward + plasticity C-simulated bit-exact over closed-loop MuJoCo episodes; static
 latency/resource estimate; the SR lane unit as hand-written SystemVerilog, checked with Verilator
-(pip wheel). No Xilinx toolchain is installed on the development PCs, so nothing is synthesised
-with Vivado/Vitis yet. Evidence and numbers: [`archive/F1_fixed_point/`](../archive/F1_fixed_point/README.md),
+(pip wheel). Evidence and numbers: [`archive/F1_fixed_point/`](../archive/F1_fixed_point/README.md),
 [`archive/F2_plasticity_engine/`](../archive/F2_plasticity_engine/README.md).
+**F3 (2026-12-13): first real Vitis HLS 2026.1 synthesis** (Windows PC, free licence) of three tops on
+Zynq-7020 @ 100 MHz, ZU3EG and K26 @ 200 MHz, timing met in HLS everywhere after bit-exact
+restructuring, C/RTL co-simulation bit-exact on subsets. **Inference (+ ThreshAdapt) fits a 7020:** new
+top `snn_infer` = 93 BRAM36 (66 %), 60 DSP (27 %), 36k LUT (68 %); 17.3k cycles = 173 µs per frozen
+decision (cosim median). **The F2 system (forward + engine) does not fit a 7020 or a ZU3EG** (371 DSP,
+118k LUT, int64 C datapath); on a KV260 it fits post-route (72.8k LUT = 62 %, 399 DSP, W1T in URAM)
+but closes at 186 MHz, not 200. The F1/F2 BRAM estimates were within
++11…+19 %, DSP/LUT were 3–10× too low. Evidence: [`archive/F3_hls_synthesis/`](../archive/F3_hls_synthesis/README.md).
 Plan of record: `archive/R1_thesis_review/README.md` §5 + Phase D, decision D28 in
 `docs/references/sota_decisions.md`. This file replaces the old "PL computes only the R-STDP
 weight update" scope, which R1 §5 rejected.
@@ -107,10 +114,14 @@ robot; flags TA + e-prop and TA only) and 4 open-loop stress sets (matched η: u
 weight changes per decision; int8/int6/int4; flags TA + e-prop and e-prop only).
 Verilator: `sr_lane.sv` bit-exact on 80,896 per-synapse vectors (3 lanes).
 
-**Not yet done:** synthesis (Vitis HLS / Vivado not installed), DMA/PYNQ driver, co-simulation of the
-HLS output. The F1 `snn_core` e-prop path (CMD_EP_LOAD / CMD_LEARN, shadow weights) is kept as the
+**Not yet done:** DMA/PYNQ driver, block design, narrowing the C types to the `ap_int<N>` width tables
+(the DSP/LUT lever found by F3). Synthesis, timing closure and C/RTL co-simulation (subsets) are done
+in F3 (`archive/F3_hls_synthesis/`; new top `snn_infer.{h,cpp}`, `make csim_infer`). The F1 `snn_core` e-prop path (CMD_EP_LOAD / CMD_LEARN, shadow weights) is kept as the
 UltraScale+ variant; the F2 engine is the Zynq-7020 variant.
 
+**F3 measured (C/RTL cosim, 7020 @ 100 MHz):** frozen STEP 17.3k cycles median / 18.6k max (173 / 186 µs),
+STEP + ThreshAdapt 19.3k median, PE_LEARN (TA + e-prop) 164.3k cycles = 1.64 ms (53.8k of it a diagnostic
+checksum), so one learning decision ≈ 1.83 ms = 4.6 % of the period. The original estimate follows.
 **Latency estimate (unsynthesised, 100 MHz, 16 lanes; F2 refines it in
 `archive/F2_plasticity_engine/resource_estimate.md`: forward 14.3k cycles median / 17.1k max,
 PE_LEARN TA + e-prop 101k cycles = 1.0 ms, 0.39 ms with a 64-lane W1T.q backprop, TA only 2.1k
@@ -141,7 +152,10 @@ recording memories and the engine (`archive/F2_plasticity_engine/resource_estima
 variant, DSP48E2 (FireFly family), aarch64 Linux (same ISA as the robot SDK), comparable with
 FireFly-S (KV260). **Fallback:** Zynq-7020 (PYNQ-Z2 / Arty Z7-20) with int8 weights, 16-bit
 ThreshAdapt state and e-prop by stochastic rounding (no shadow weights). int16 weights do not
-fit a 7020 even for inference.
+fit a 7020 even for inference. **F3 synthesis status:** the table above is the hand model; measured
+(HLS): inference + TA 93 BRAM36 on every part; F2 system 139.5 BRAM36 (7020: BRAM 99.6 %, but DSP 169 %,
+LUT 222 %), KV260 with W1T in URAM post-route 76.5 BRAM36 + 8 URAM, 72.8k LUT (62 %), 186 MHz — see
+`archive/F3_hls_synthesis/`.
 
 ## 5. Hypotheses H3a–H3e (R1 §5)
 
@@ -197,7 +211,7 @@ external rig.
 | step | content | status |
 |---|---|---|
 | D1 | fixed-point golden model + quantisation study + memory budget | **done in simulation** (F1) |
-| D2 | HLS core: forward + ThreshAdapt + e-prop rank-1 / ABCD engine (done, C-sim bit-exact); synthesis + co-sim | C-sim done, synthesis open |
+| D2 | HLS core: forward + ThreshAdapt + e-prop rank-1 / ABCD engine (done, C-sim bit-exact); synthesis + co-sim | **synthesised + co-simulated (F3)**: inference fits a 7020; F2 needs type narrowing (DSP/LUT) |
 | D2′ | F2: separate plasticity-engine IP (TA + e-prop SR, D29 Zynq-7020 variant), closed-loop C-sim bit-exact, static resource/latency estimate, SR lane RTL + Verilator | **done in simulation** (F2) |
 | D3 | UDP HIL with MuJoCo (PYNQ overlay, latency percentiles) | not started |
 | D4 | INA228 power rig, H3a–H3e | not started |

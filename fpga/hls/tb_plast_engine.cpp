@@ -4,6 +4,7 @@
 // compared with the Python golden model. Learned weights and thresholds feed back into the
 // next STEP, so one wrong bit anywhere propagates to later words.
 // Usage: tb_plast_engine <set_dir> [<set_dir> ...]   (exit code 0 = bit-exact)
+// Env TB_MAX_FRAMES=N limits each set to its first N decisions (C/RTL co-simulation subsets).
 #include <cstdio>
 #include <cstdlib>
 #include <string>
@@ -52,12 +53,15 @@ static int run_set(const std::string& dir) {
     const uint32_t pe_flags = u32(slurp(dir + "/cfg.bin").data());
 
     auto F = slurp(dir + "/frames.bin");
-    const int n_frames = (int)u32(F.data());
+    const int n_file = (int)u32(F.data());
+    int n_frames = n_file;
+    if (const char* m = std::getenv("TB_MAX_FRAMES"))
+        if (std::atoi(m) > 0 && std::atoi(m) < n_file) n_frames = std::atoi(m);
     const int FW = 1 + N_DIRECT + N_RAY;
     auto L = slurp(dir + "/lout.bin");
     auto X = slurp(dir + "/expected.bin");
     const int EW = OUT_WORDS + pe::PE_OUT_WORDS;
-    if ((int)X.size() != n_frames * EW * 4 || (int)L.size() != n_frames * 16) {
+    if ((int)X.size() != n_file * EW * 4 || (int)L.size() != n_file * 16) {
         std::fprintf(stderr, "vector sizes\n");
         return 2;
     }
@@ -101,9 +105,9 @@ static int run_set(const std::string& dir) {
         bad_frames += fb > 0;
     }
     if (!s_out.empty() || !s_in.empty()) { std::fprintf(stderr, "streams not drained\n"); ++bad; }
-    std::printf("[%s] %d decisions x %d words (STEP + PE_LEARN, flags %u): %d mismatching words, %d mismatching "
+    std::printf("[%s] %d (of %d) decisions x %d words (STEP + PE_LEARN, flags %u): %d mismatching words, %d mismatching "
                 "decisions (first %d), actions equal %d/%d, W0 changes %llu, W2 changes %llu, LEARNs %u\n",
-                dir.c_str(), n_frames, EW, pe_flags, bad, bad_frames, first_bad, actions, n_frames,
+                dir.c_str(), n_frames, n_file, EW, pe_flags, bad, bad_frames, first_bad, actions, n_frames,
                 (unsigned long long)changed_w0, (unsigned long long)changed_w2, status);
     return bad;
 }

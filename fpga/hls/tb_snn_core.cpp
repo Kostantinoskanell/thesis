@@ -1,12 +1,20 @@
 // C-simulation testbench: streams the exported parameters and frames (scripts/f1_export_vectors.py)
 // through snn_core and compares every output word with the Python golden model's expected words.
 // Usage: tb_snn_core <tv_dir>   (exit code 0 = bit-exact)
+// Build with -DTB_INFER to drive the inference-only top snn_infer (no e-prop pass).
+// Env TB_MAX_FRAMES=N limits every pass to the first N frames (C/RTL co-simulation subsets).
 #include <cstdio>
 #include <cstdlib>
 #include <string>
 #include <vector>
 
 #include "snn_core.h"
+#ifdef TB_INFER
+#include "snn_infer.h"
+#define DUT snn_infer
+#else
+#define DUT snn_core
+#endif
 
 static std::vector<uint8_t> slurp(const std::string& path) {
     FILE* f = std::fopen(path.c_str(), "rb");
@@ -42,19 +50,23 @@ int main(int argc, char** argv) {
     while (wb.size() % 4) wb.push_back(0);
     for (size_t i = 0; i < wb.size() / 4; ++i) put(s_in, u32(&wb[4 * i]), i + 1 == wb.size() / 4);
     uint32_t status = 0;
-    snn_core(s_in, s_out, CMD_LOAD, 0, &status);
+    DUT(s_in, s_out, CMD_LOAD, 0, &status);
     if (!s_in.empty()) { std::fprintf(stderr, "LOAD left %zu words\n", s_in.size()); return 2; }
 
     // ---- frames
     auto F = slurp(tv + "/frames.bin");
-    const int n_frames = (int)u32(F.data());
+    const int n_file = (int)u32(F.data());
+    int n_frames = n_file;
+    if (const char* m = std::getenv("TB_MAX_FRAMES"))
+        if (std::atoi(m) > 0 && std::atoi(m) < n_file) n_frames = std::atoi(m);
+    std::printf("frames: %d of %d in %s\n", n_frames, n_file, tv.c_str());
     const int FW = 1 + N_DIRECT + N_RAY;
     int total_bad = 0;
     for (int mode = 0; mode < 2; ++mode) {
         const char* name = mode ? "ta" : "frozen";
         auto E = slurp(tv + "/expected_" + name + ".bin");
-        if ((int)E.size() != n_frames * OUT_WORDS * 4) { std::fprintf(stderr, "expected size\n"); return 2; }
-        snn_core(s_in, s_out, CMD_TA_RESET, 0, &status);
+        if ((int)E.size() != n_file * OUT_WORDS * 4) { std::fprintf(stderr, "expected size\n"); return 2; }
+        DUT(s_in, s_out, CMD_TA_RESET, 0, &status);
         int bad = 0, bad_frames = 0, agree_action = 0;
         for (int n = 0; n < n_frames; ++n) {
             const uint8_t* fr = &F[4 + 4 * (size_t)n * FW];
@@ -70,7 +82,7 @@ int main(int argc, char** argv) {
             for (int w = 0; w < 16; ++w)
                 put(s_in, (uint32_t)(v[1 + N_DIRECT + 2 * w] & 0xFFFF) | ((uint32_t)(v[2 + N_DIRECT + 2 * w] & 0xFFFF) << 16),
                     w == 15);
-            snn_core(s_in, s_out, CMD_STEP, mode ? 1u : 0u, &status);
+            DUT(s_in, s_out, CMD_STEP, mode ? 1u : 0u, &status);
             int fb = 0;
             for (int w = 0; w < OUT_WORDS; ++w) {
                 axis_word o = s_out.read();
@@ -91,6 +103,7 @@ int main(int argc, char** argv) {
         total_bad += bad;
     }
     // ---- e-prop: STEP then LEARN (third factor from the "ARM" = lout.bin) on every frame
+#ifndef TB_INFER
     {
         FILE* fe = std::fopen((tv + "/eprop.bin").c_str(), "rb");
         if (fe) {
@@ -99,11 +112,11 @@ int main(int argc, char** argv) {
             auto L = slurp(tv + "/lout.bin");
             auto E = slurp(tv + "/expected_eprop.bin");
             const int EW = OUT_WORDS + 2;
-            if ((int)E.size() != n_frames * EW * 4 || (int)L.size() != n_frames * 16) {
+            if ((int)E.size() != n_file * EW * 4 || (int)L.size() != n_file * 16) {
                 std::fprintf(stderr, "e-prop vector sizes\n");
                 return 2;
             }
-            snn_core(s_in, s_out, CMD_TA_RESET, 0, &status);
+            DUT(s_in, s_out, CMD_TA_RESET, 0, &status);
             for (size_t i = 0; i < EP.size() / 4; ++i) put(s_in, u32(&EP[4 * i]), i + 1 == EP.size() / 4);
             snn_core(s_in, s_out, CMD_EP_LOAD, 0, &status);
             if (!s_in.empty()) { std::fprintf(stderr, "EP_LOAD left %zu words\n", s_in.size()); return 2; }
@@ -122,7 +135,7 @@ int main(int argc, char** argv) {
                 for (int w = 0; w < 16; ++w)
                     put(s_in, (uint32_t)(v[1 + N_DIRECT + 2 * w] & 0xFFFF) |
                                   ((uint32_t)(v[2 + N_DIRECT + 2 * w] & 0xFFFF) << 16), w == 15);
-                snn_core(s_in, s_out, CMD_STEP, 0u, &status);
+                DUT(s_in, s_out, CMD_STEP, 0u, &status);
                 for (int k = 0; k < 4; ++k) put(s_in, u32(&L[16 * (size_t)n + 4 * k]), k == 3);
                 snn_core(s_in, s_out, CMD_LEARN, 0u, &status);
                 int fb = 0;
@@ -142,6 +155,7 @@ int main(int argc, char** argv) {
             total_bad += bad;
         }
     }
+#endif
     std::printf(total_bad ? "C-SIM FAIL\n" : "C-SIM PASS (bit-exact with the Python golden model)\n");
     return total_bad ? 1 : 0;
 }

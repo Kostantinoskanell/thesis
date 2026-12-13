@@ -1,0 +1,14 @@
+# logs/run_snn_infer_xc7z020clg400-1_10ns_cos30_csynth-cosim.log (Vitis HLS 2026.1 cosim_design, xsim Verilog); testbench output (C run, then RTL run) + status
+INFO: [HLS 200-1510] Running: cosim_design -argv fpga/hls/tv -rtl verilog -trace_level none 
+frames: 30 of 709 in fpga/hls/tv
+[frozen] 30 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 30/30, saturations 0
+[ta] 30 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 30/30, saturations 0
+C-SIM PASS (bit-exact with the Python golden model)
+// RTL Simulation : 0 / 63 [n/a] @ "125000"
+frames: 30 of 709 in fpga/hls/tv
+[frozen] 30 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 30/30, saturations 0
+[ta] 30 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 30/30, saturations 0
+C-SIM PASS (bit-exact with the Python golden model)
+INFO: [HLS 200-2161] Finished Command cosim_design Elapsed time: 00:06:06; Allocated memory: 12.332 MB.
+rc=0 elapsed=527s
+TB_MAX_FRAMES=30
