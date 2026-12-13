@@ -25,7 +25,14 @@ void snn_infer(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, uint
 #pragma HLS BIND_STORAGE variable = W1T type = ram_2p impl = bram
 #endif
 #pragma HLS ARRAY_PARTITION variable = W0 cyclic factor = 16 dim = 2
+#ifdef SNN_BRAM_OREG
+    // F4, 200 MHz targets (ZU3EG / K26): W0 read through the BRAM output register (one more cycle of read
+    // latency, scheduled by HLS). Removes the BRAM -> DSP48E2 multiply-add path of the layer-0 MAC that failed
+    // 5 ns post-synthesis on the K26. Scheduling only: same numerics.
+#pragma HLS BIND_STORAGE variable = W0 type = ram_2p impl = bram latency = 2
+#else
 #pragma HLS BIND_STORAGE variable = W0 type = ram_2p impl = bram
+#endif
     switch (cmd) {
         case CMD_LOAD: load(s_in); break;
 #ifdef SNN_FWD_NO_TA

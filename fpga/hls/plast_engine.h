@@ -27,14 +27,18 @@
 //                       n_changed_W0, n_changed_W2 (weights changed by this LEARN), rng_xor (TLAST)
 //   status              number of LEARN commands since PE_LOAD
 //
-// Widths for synthesis (ap_int<N>): TA as snn_core (rbar uint20, D int24, INV uint17); e-prop
-// signals Q.16 in int32 (L1, q, P, h, zbar, ebar <= 2^31 checked by the golden model on the vectors),
-// psi LUT 1024 x uint17, accumulators int48, sub-LSB update t int8+G+2 = int26 (G = 16), lane RNG
-// 16 x uint32. The anchor copies are the only extra large memories (W0_anc 53,760 B + W2_anc 2 KB).
+// Widths (ap_int<N>): TA as snn_core (rbar uint20, D int24, INV uint17); e-prop signals Q.16 (L1, q, P, h,
+// zbar, ebar), psi LUT 1024 x uint17, lane RNG 16 x uint32. F4: applied to the C++ types, table and range
+// evidence in snn_types.h / archive/F4_narrow_types. The anchor copies are the only extra large memories
+// (W0_anc 53,760 B + W2_anc 2 KB).
+// F4 output note: chk_W0 / chk_W2 are diagnostic full-memory passes (53.8k + 2k cycles per LEARN). They are
+// computed by the IP only with -DSNN_DIAG; the synthesised default IP returns 0 in those two words (same word
+// count and positions) and the testbench recomputes them from the memories (snn_system_diag_checksums).
 #pragma once
 #include <cstdint>
 
 #include "hls_shim.h"
+#include "snn_types.h"
 
 namespace pe {
 constexpr int N_IN = 105;
@@ -58,5 +62,6 @@ enum PeHdr {
 
 void plast_engine(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, uint32_t cmd, uint32_t flags,
                   uint32_t* status, int8_t W0[pe::N_H][pe::N_IN], const int8_t W1T[pe::N_H][pe::N_H],
-                  int8_t W2T[pe::N_H][pe::N_OUT], const int64_t REC_V[2][pe::T_MAX][pe::N_H],
-                  const bool REC_Z1[pe::T_MAX][pe::N_H], const int32_t REC_X[pe::N_IN], int32_t DTH[2][pe::N_H]);
+                  int8_t W2T[pe::N_H][pe::N_OUT], const snnt::recv_t REC_V[2][pe::T_MAX][pe::N_H],
+                  const bool REC_Z1[pe::T_MAX][pe::N_H], const snnt::xq_t REC_X[pe::N_IN],
+                  snnt::dth_t DTH[2][pe::N_H]);

@@ -157,5 +157,8 @@ int main(int argc, char** argv) {
     }
 #endif
     std::printf(total_bad ? "C-SIM FAIL\n" : "C-SIM PASS (bit-exact with the Python golden model)\n");
+#ifdef SNN_RANGE
+    total_bad += snnt::range_report(stdout);
+#endif
     return total_bad ? 1 : 0;
 }

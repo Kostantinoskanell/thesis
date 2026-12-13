@@ -1,0 +1,601 @@
+================================================================
+== Vivado RTL Synthesis Results
+================================================================
++ General Information:
+    * Date:            Sun Dec 13 15:08:22 +0200 2026
+    * Version:         2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:         prj_snn_system_xc7z020clg400-1_10ns_f4impl
+    * Solution:        sol (Vivado IP Flow Target)
+    * Product family:  zynq
+    * Target device:   xc7z020-clg400-1
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * RTL Synthesis target clock:  10 ns
+    * C-Synthesis target clock:    10 ns
+    * C-Synthesis uncertainty:     27%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     default
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== RTL Synthesis Resource Summary
+================================================================
+LUT:              26679
+FF:               19110
+DSP:              132
+BRAM:             258
+URAM:             0
+SRL:              816
+
+
+================================================================
+== RTL Synthesis Timing Summary
+================================================================
+* Timing was met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 10.000      |
+| Post-Synthesis | 9.163       |
++----------------+-------------+
+
+
+================================================================
+== RTL Synthesis Resources
+================================================================
++----------------------------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+| Name                                                                                         | LUT | FF | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source |
++----------------------------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+| inst                                                                                         |     |    |     |      |      | 816 |        |      |         |          |        |
+|   (inst)                                                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|   CTRL_s_axi_U                                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   REC_Z1_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|   W2_anc_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_p_anonymous_namespace_learn_fu_411                                                     |     |    |     |      |      | 756 |        |      |         |          |        |
+|     (grp_p_anonymous_namespace_learn_fu_411)                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|     L1_U                                                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|     P_U                                                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     cnt_U                                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|     ebar_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_learn_Pipeline_3_fu_790                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_210_1_fu_734                         |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_210_1_fu_734)                     |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_215_2_VITIS_LOOP_216_3_fu_748        |     |    |     |      |      | 2   |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_215_2_VITIS_LOOP_216_3_fu_748)    |     |    |     |      |      | 2   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_250_5_fu_817                         |     |    |     |      |      | 11  |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_250_5_fu_817)                     |     |    |     |      |      | 11  |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_32s_8s_40_2_1_U78                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_32s_8s_40_2_1_U79                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_32s_8s_40_2_1_U80                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_32s_8s_40_2_1_U81                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_42s_18ns_59_2_1_U82                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_262_8_fu_846                         |     |    |     |      |      | 29  |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_262_8_fu_846)                     |     |    |     |      |      | 29  |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_29s_18ns_47_2_1_U101                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_267_9_VITIS_LOOP_272_10_fu_896       |     |    |     |      |      | 64  |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_267_9_VITIS_LOOP_272_10_fu_896)   |     |    |     |      |      | 64  |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_25s_8s_33s_34_4_1_U156                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_25s_8s_33s_34_4_1_U157                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_25s_8s_33s_34_4_1_U158                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_25s_8s_33s_34_4_1_U159                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_25s_8s_33s_34_4_1_U160                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_25s_8s_33s_34_4_1_U161                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_25s_8s_33s_34_4_1_U162                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_25s_8s_33s_34_4_1_U163                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_18ns_17ns_35_1_1_U153                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_24s_24s_24_1_1_U135                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_26s_20s_46_1_1_U136                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_32s_24s_56_2_1_U138                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_32s_25s_56_2_1_U140                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_40s_17ns_56_2_1_U141                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_296_12_VITIS_LOOP_300_13_fu_1002     |     |    |     |      |      | 563 |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_296_12_VITIS_LOOP_300_13_fu_1002) |     |    |     |      |      | 563 |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U251                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U252                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U253                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U254                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U255                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U256                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U257                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U258                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U259                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U260                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U261                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U262                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U263                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U264                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U265                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_8ns_41_2_1_U266                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_318_15_VITIS_LOOP_321_16_fu_1164     |     |    |     |      |      | 71  |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_318_15_VITIS_LOOP_321_16_fu_1164) |     |    |     |      |      | 71  |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_33s_17ns_50_2_1_U375                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_40s_23ns_63_2_1_U376                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_340_17_fu_1256                       |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_340_17_fu_1256)                   |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_341_18_fu_1277                       |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_learn_Pipeline_VITIS_LOOP_341_18_fu_1277)                   |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_ta_update_fu_796                                               |     |    |     |      |      | 16  |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_ta_update_fu_796)                                           |     |    |     |      |      |     |        |      |         |          |        |
+|       grp_p_anonymous_namespace_ta_update_Pipeline_VITIS_LOOP_61_1_VITIS_LOOP_62_2_fu_64     |     |    |     |      |      | 16  |        |      |         |          |        |
+|         (grp_p_anonymous_namespace_ta_update_Pipeline_VITIS_LOOP_61_1_VITIS_LOOP_62_2_fu_64) |     |    |     |      |      | 16  |        |      |         |          |        |
+|         flow_control_loop_pipe_sequential_init_U                                             |     |    |     |      |      |     |        |      |         |          |        |
+|         mac_muladd_24s_10ns_32s_32_4_1_U36                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|         mul_24s_20ns_44_1_1_U34                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     h_U                                                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_32s_18ns_50_2_1_U475                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|     o_U                                                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     p_anonymous_namespace_learn_stream_stream_unsigned_int_signed_char_105_sig_1_U           |     |    |     |      |      |     |        |      |         |          |        |
+|     p_anonymous_namespace_learn_stream_stream_unsigned_int_signed_char_105_sig_2_U           |     |    |     |      |      |     |        |      |         |          |        |
+|     p_anonymous_namespace_learn_stream_stream_unsigned_int_signed_char_105_sig_3_U           |     |    |     |      |      |     |        |      |         |          |        |
+|     p_anonymous_namespace_learn_stream_stream_unsigned_int_signed_char_105_sig_4_U           |     |    |     |      |      |     |        |      |         |          |        |
+|     p_anonymous_namespace_learn_stream_stream_unsigned_int_signed_char_105_sig_5_U           |     |    |     |      |      |     |        |      |         |          |        |
+|     p_anonymous_namespace_learn_stream_stream_unsigned_int_signed_char_105_sig_6_U           |     |    |     |      |      |     |        |      |         |          |        |
+|     p_anonymous_namespace_learn_stream_stream_unsigned_int_signed_char_105_sig_7_U           |     |    |     |      |      |     |        |      |         |          |        |
+|     p_anonymous_namespace_learn_stream_stream_unsigned_int_signed_char_105_sig_U             |     |    |     |      |      |     |        |      |         |          |        |
+|     zbar_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_p_anonymous_namespace_load_1_fu_988                                                    |     |    |     |      |      | 20  |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_135_1_fu_136                        |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_141_2_VITIS_LOOP_142_3_fu_150       |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_147_4_VITIS_LOOP_148_5_fu_158       |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_153_6_VITIS_LOOP_154_7_fu_166       |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_159_8_VITIS_LOOP_160_9_fu_172       |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_169_10_VITIS_LOOP_170_11_fu_178     |     |    |     |      |      | 5   |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_169_10_VITIS_LOOP_170_11_fu_178) |     |    |     |      |      | 5   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_175_12_VITIS_LOOP_176_13_fu_217     |     |    |     |      |      | 11  |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_175_12_VITIS_LOOP_176_13_fu_217) |     |    |     |      |      | 11  |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_181_14_VITIS_LOOP_182_15_fu_257     |     |    |     |      |      | 4   |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_181_14_VITIS_LOOP_182_15_fu_257) |     |    |     |      |      | 4   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_74_1_VITIS_LOOP_75_2_fu_144         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_p_anonymous_namespace_load_fu_678                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     (grp_p_anonymous_namespace_load_fu_678)                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_110_1_fu_196                          |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_115_2_VITIS_LOOP_116_3_fu_286         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_121_4_VITIS_LOOP_122_5_fu_294         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_127_6_VITIS_LOOP_128_7_fu_302         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_133_8_fu_322                          |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_138_9_VITIS_LOOP_139_10_fu_331        |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_145_11_fu_339                         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_150_12_fu_347                         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_155_13_fu_355                         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_160_14_fu_363                         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_165_15_fu_371                         |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_165_15_fu_371)                     |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_166_16_VITIS_LOOP_167_17_fu_204       |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_166_16_VITIS_LOOP_167_17_fu_204)   |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_168_18_VITIS_LOOP_169_19_fu_272       |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_168_18_VITIS_LOOP_169_19_fu_272)   |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_45_1_VITIS_LOOP_46_2_fu_310           |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_p_anonymous_namespace_step_fu_818                                                      |     |    |     |      |      | 40  |        |      |         |          |        |
+|     (grp_p_anonymous_namespace_step_fu_818)                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     I0_U                                                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|     ev_1_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     ev_U                                                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657                          |     |    |     |      |      | 24  |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657)                      |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_10_U                                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_11_U                                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_12_U                                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_13_U                                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_14_U                                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_15_U                                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_1_U                                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_2_U                                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_3_U                                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_4_U                                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_5_U                                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_6_U                                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_7_U                                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_8_U                                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_9_U                                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       I1_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|       grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674                                 |     |    |     |      |      | 12  |        |      |         |          |        |
+|         (grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674)                             |     |    |     |      |      |     |        |      |         |          |        |
+|         grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160       |     |    |     |      |      | 12  |        |      |         |          |        |
+|           (grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160)   |     |    |     |      |      | 12  |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                           |     |    |     |      |      |     |        |      |         |          |        |
+|           p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_A_10_U       |     |    |     |      |      |     |        |      |         |          |        |
+|           p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_M_9_U        |     |    |     |      |      |     |        |      |         |          |        |
+|       grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559                                 |     |    |     |      |      | 11  |        |      |         |          |        |
+|         (grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559)                             |     |    |     |      |      |     |        |      |         |          |        |
+|         grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114       |     |    |     |      |      | 11  |        |      |         |          |        |
+|           (grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114)   |     |    |     |      |      | 11  |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                           |     |    |     |      |      |     |        |      |         |          |        |
+|           p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_A_U          |     |    |     |      |      |     |        |      |         |          |        |
+|           p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_M_U          |     |    |     |      |      |     |        |      |         |          |        |
+|       grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_320_11_fu_600                       |     |    |     |      |      |     |        |      |         |          |        |
+|         flow_control_loop_pipe_sequential_init_U                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_325_12_VITIS_LOOP_328_13_fu_620     |     |    |     |      |      | 1   |        |      |         |          |        |
+|         (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_325_12_VITIS_LOOP_328_13_fu_620) |     |    |     |      |      | 1   |        |      |         |          |        |
+|         flow_control_loop_pipe_sequential_init_U                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_337_14_fu_731                       |     |    |     |      |      |     |        |      |         |          |        |
+|         (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_337_14_fu_731)                   |     |    |     |      |      |     |        |      |         |          |        |
+|         flow_control_loop_pipe_sequential_init_U                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_32s_16ns_48_2_1_U1099                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|       spk_U                                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_349_17_fu_774                          |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_243_1_fu_479                          |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_249_3_fu_501                          |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_259_4_fu_508                          |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_259_4_fu_508)                      |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|       p_anonymous_namespace_near_prev_U                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       p_anonymous_namespace_sd_acc_U                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_280_5_fu_522                          |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_280_5_fu_522)                      |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_8s_8s_8_1_1_U786                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_281_6_fu_545                          |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_281_6_fu_545)                      |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_290_7_VITIS_LOOP_292_8_fu_604         |     |    |     |      |      | 16  |        |      |         |          |        |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_290_7_VITIS_LOOP_292_8_fu_604)     |     |    |     |      |      | 16  |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_16s_17_4_1_U844                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_16s_17_4_1_U845                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_16s_17_4_1_U847                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_16s_17_4_1_U848                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_17s_18_4_1_U846                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_20s_20_4_1_U849                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_20s_20_4_1_U850                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_20s_20_4_1_U851                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_20s_20_4_1_U852                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_20s_20_4_1_U853                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_20s_20_4_1_U854                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_8ns_8s_20s_20_4_1_U855                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_8ns_8s_16_1_1_U840                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_8ns_8s_16_1_1_U841                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_8ns_8s_16_1_1_U842                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_8ns_8s_16_1_1_U843                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_357_18_fu_597                         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_359_19_fu_783                         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_368_20_fu_792                         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     near_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     outw_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_10_U                                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_11_U                                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_12_U                                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_13_U                                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_14_U                                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_15_U                                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_1_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_2_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_3_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_4_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_5_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_6_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_7_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_8_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_9_U                                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|     xq_U                                                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_snn_system_Pipeline_VITIS_LOOP_45_1_VITIS_LOOP_46_2_fu_393                             |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_snn_system_Pipeline_VITIS_LOOP_74_1_VITIS_LOOP_75_2_fu_405                             |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_0_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_10_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_11_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_12_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_13_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_14_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_15_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_1_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_2_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_3_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_4_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_5_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_6_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_7_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_8_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_12W0E_9_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_0_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_10_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_11_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_12_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_13_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_14_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_15_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_1_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_2_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_3_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_4_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_5_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_6_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_7_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_8_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W1TE_9_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W2TE_0_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W2TE_1_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W2TE_2_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_13W2TE_3_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_0_0_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_0_1_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_0_2_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_0_3_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_0_4_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_0_5_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_0_6_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_0_7_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_1_0_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_1_1_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_1_2_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_1_3_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_1_4_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_1_5_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_1_6_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_VE_1_7_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_0_U                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_10_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_11_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_12_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_13_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_14_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_15_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_1_U                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_2_U                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_3_U                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_4_U                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_5_U                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_6_U                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_7_U                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_8_U                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_15REC_XE_9_U                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_0_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_10_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_11_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_12_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_13_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_14_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_15_U                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_1_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_2_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_3_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_4_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_5_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_6_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_7_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_8_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_ZN12_GLOBAL_N_16W0_ancE_9_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_CQ_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_DTH_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_D_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_GQ_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_INV_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_K0M_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_KA_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_LUT_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_RSTAR_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_R_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_S1M_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_TH0_1_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_TH0_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_VQ_U                                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_hdr_1_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   p_anonymous_namespace_hdr_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   regslice_both_s_in_U                                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|   regslice_both_s_out_U                                                                      |     |    |     |      |      |     |        |      |         |          |        |
++----------------------------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+
+
+================================================================
+== RTL Synthesis Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 50.15% | OK     |
+| FD                                                        | 50%       | 17.96% | OK     |
+| LUTRAM+SRL                                                | 25%       | 9.95%  | OK     |
+| MUXF7                                                     | 15%       | 0.76%  | OK     |
+| LUT Combining                                             | 20%       | 15.87% | OK     |
+| DSP                                                       | 80%       | 60.00% | OK     |
+| RAMB/FIFO                                                 | 80%       | 92.14% | REVIEW |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 76.07% | REVIEW |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 0      | OK     |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 998       | 368    | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 2.99   | OK     |
+| Max Average Fanout for modules > 100k cells               | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.575ns)         | 0         | 0      | OK     |
+| Number of paths above max Net budgeting (0.403ns)         | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== RTL Synthesis Timing Paths
+================================================================
+* Timing was met
++-------+-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path  | SLACK | STARTPOINT PIN                                                                                                                                                                                                                                                          | ENDPOINT PIN                          | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|       |       |                                                                                                                                                                                                                                                                         |                                       |              |            |                |          DELAY |        DELAY |
++-------+-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path1 | 0.837 | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln74_reg_1565_reg[0]/C | p_anonymous_namespace_n_sat_reg[0]/R  |           15 |         64 |          8.555 |          4.196 |        4.359 |
+| Path2 | 0.837 | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln74_reg_1565_reg[0]/C | p_anonymous_namespace_n_sat_reg[10]/R |           15 |         64 |          8.555 |          4.196 |        4.359 |
+| Path3 | 0.837 | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln74_reg_1565_reg[0]/C | p_anonymous_namespace_n_sat_reg[11]/R |           15 |         64 |          8.555 |          4.196 |        4.359 |
+| Path4 | 0.837 | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln74_reg_1565_reg[0]/C | p_anonymous_namespace_n_sat_reg[12]/R |           15 |         64 |          8.555 |          4.196 |        4.359 |
+| Path5 | 0.837 | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln74_reg_1565_reg[0]/C | p_anonymous_namespace_n_sat_reg[13]/R |           15 |         64 |          8.555 |          4.196 |        4.359 |
++-------+-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------+--------------+------------+----------------+----------------+--------------+
+
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path1 Cells                                                                                                                                                                                                                                                                          | Primitive Type       |
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln74_reg_1565_reg[0]                | FLOP_LATCH.flop.FDRE |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry_i_3                | LUT.others.LUT4      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry                    | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__0                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__1                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__2                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__3                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__4                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__5                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__2_i_4        | LUT.others.LUT4      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__2            | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__3            | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/p_anonymous_namespace_n_sat_o_reg[0]_i_3 | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559/grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114/p_anonymous_namespace_n_sat[31]_i_4      | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559/grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114/p_anonymous_namespace_n_sat[31]_i_2      | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_load_1_fu_988/grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_181_14_VITIS_LOOP_182_15_fu_257/flow_control_loop_pipe_sequential_init_U/p_anonymous_namespace_n_sat[31]_i_1                                                                            | LUT.others.LUT6      |
+    | p_anonymous_namespace_n_sat_reg[0]                                                                                                                                                                                                                                                   | FLOP_LATCH.flop.FDRE |
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path2 Cells                                                                                                                                                                                                                                                                          | Primitive Type       |
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln74_reg_1565_reg[0]                | FLOP_LATCH.flop.FDRE |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry_i_3                | LUT.others.LUT4      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry                    | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__0                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__1                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__2                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__3                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__4                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__5                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__2_i_4        | LUT.others.LUT4      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__2            | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__3            | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/p_anonymous_namespace_n_sat_o_reg[0]_i_3 | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559/grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114/p_anonymous_namespace_n_sat[31]_i_4      | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559/grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114/p_anonymous_namespace_n_sat[31]_i_2      | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_load_1_fu_988/grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_181_14_VITIS_LOOP_182_15_fu_257/flow_control_loop_pipe_sequential_init_U/p_anonymous_namespace_n_sat[31]_i_1                                                                            | LUT.others.LUT6      |
+    | p_anonymous_namespace_n_sat_reg[10]                                                                                                                                                                                                                                                  | FLOP_LATCH.flop.FDRE |
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path3 Cells                                                                                                                                                                                                                                                                          | Primitive Type       |
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln74_reg_1565_reg[0]                | FLOP_LATCH.flop.FDRE |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry_i_3                | LUT.others.LUT4      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry                    | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__0                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__1                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__2                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__3                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__4                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__5                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__2_i_4        | LUT.others.LUT4      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__2            | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__3            | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/p_anonymous_namespace_n_sat_o_reg[0]_i_3 | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559/grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114/p_anonymous_namespace_n_sat[31]_i_4      | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559/grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114/p_anonymous_namespace_n_sat[31]_i_2      | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_load_1_fu_988/grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_181_14_VITIS_LOOP_182_15_fu_257/flow_control_loop_pipe_sequential_init_U/p_anonymous_namespace_n_sat[31]_i_1                                                                            | LUT.others.LUT6      |
+    | p_anonymous_namespace_n_sat_reg[11]                                                                                                                                                                                                                                                  | FLOP_LATCH.flop.FDRE |
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path4 Cells                                                                                                                                                                                                                                                                          | Primitive Type       |
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln74_reg_1565_reg[0]                | FLOP_LATCH.flop.FDRE |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry_i_3                | LUT.others.LUT4      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry                    | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__0                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__1                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__2                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__3                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__4                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__5                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__2_i_4        | LUT.others.LUT4      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__2            | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__3            | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/p_anonymous_namespace_n_sat_o_reg[0]_i_3 | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559/grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114/p_anonymous_namespace_n_sat[31]_i_4      | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559/grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114/p_anonymous_namespace_n_sat[31]_i_2      | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_load_1_fu_988/grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_181_14_VITIS_LOOP_182_15_fu_257/flow_control_loop_pipe_sequential_init_U/p_anonymous_namespace_n_sat[31]_i_1                                                                            | LUT.others.LUT6      |
+    | p_anonymous_namespace_n_sat_reg[12]                                                                                                                                                                                                                                                  | FLOP_LATCH.flop.FDRE |
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path5 Cells                                                                                                                                                                                                                                                                          | Primitive Type       |
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln74_reg_1565_reg[0]                | FLOP_LATCH.flop.FDRE |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry_i_3                | LUT.others.LUT4      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry                    | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__0                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__1                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__2                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__3                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__4                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/mpre_fu_1191_p2_carry__5                 | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__2_i_4        | LUT.others.LUT4      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__2            | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/icmp_ln67_fu_1202_p2_carry__3            | CARRY.others.CARRY4  |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_18_s_fu_674/grp_p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1_fu_160/p_anonymous_namespace_n_sat_o_reg[0]_i_3 | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559/grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114/p_anonymous_namespace_n_sat[31]_i_4      | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_step_fu_818/grp_p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10_fu_657/grp_p_anonymous_namespace_alif_tick_ap_int_23_s_fu_559/grp_p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1_fu_114/p_anonymous_namespace_n_sat[31]_i_2      | LUT.others.LUT5      |
+    | grp_p_anonymous_namespace_load_1_fu_988/grp_p_anonymous_namespace_load_1_Pipeline_VITIS_LOOP_181_14_VITIS_LOOP_182_15_fu_257/flow_control_loop_pipe_sequential_init_U/p_anonymous_namespace_n_sat[31]_i_1                                                                            | LUT.others.LUT6      |
+    | p_anonymous_namespace_n_sat_reg[13]                                                                                                                                                                                                                                                  | FLOP_LATCH.flop.FDRE |
+    +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+
+================================================================
+== RTL Synthesis Vivado Reports
+================================================================
++--------------------------+-------------------------------------------------------------------+
+| Report Type              | Report Location                                                   |
++--------------------------+-------------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/snn_system_design_analysis_synth.rpt          |
+| failfast                 | impl/verilog/report/snn_system_failfast_synth.rpt                 |
+| power                    | impl/verilog/report/snn_system_power_synth.rpt                    |
+| timing                   | impl/verilog/report/snn_system_timing_synth.rpt                   |
+| timing_paths             | impl/verilog/report/snn_system_timing_paths_synth.rpt             |
+| utilization              | impl/verilog/report/snn_system_utilization_synth.rpt              |
+| utilization_hierarchical | impl/verilog/report/snn_system_utilization_hierarchical_synth.rpt |
++--------------------------+-------------------------------------------------------------------+
+
+

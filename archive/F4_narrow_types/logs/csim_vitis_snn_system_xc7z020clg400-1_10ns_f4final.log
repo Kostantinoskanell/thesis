@@ -1,0 +1,13 @@
+INFO: [SIM 2] *************** CSIM start ***************
+   Compiling ../../../../tb_plast_engine.cpp in release mode
+   Compiling ../../../../plast_engine.cpp in release mode
+   Compiling ../../../../snn_system.cpp in release mode
+   Generating csim.exe
+[C:/Users/hapos/Desktop/thesis/fpga/hls/tv_f2/cl] 1861 (of 1861) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 1861/1861, W0 changes 956, W2 changes 1564, LEARNs 1861
+[C:/Users/hapos/Desktop/thesis/fpga/hls/tv_f2/cl] diagnostic words chk_W0 / chk_W2: 3722 compared via testbench recomputation from the memories, 0 not compared (co-simulation)
+[C:/Users/hapos/Desktop/thesis/fpga/hls/tv_f2/ol] 709 (of 709) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 709/709, W0 changes 675385, W2 changes 2773, LEARNs 709
+[C:/Users/hapos/Desktop/thesis/fpga/hls/tv_f2/ol] diagnostic words chk_W0 / chk_W2: 1418 compared via testbench recomputation from the memories, 0 not compared (co-simulation)
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 83616
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

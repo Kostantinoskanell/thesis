@@ -1,0 +1,11 @@
+INFO: [SIM 2] *************** CSIM start ***************
+   Compiling ../../../../tb_snn_core.cpp in debug mode
+   Compiling ../../../../snn_infer.cpp in debug mode
+   Generating csim.exe
+frames: 709 of 709 in C:/Users/hapos/Desktop/thesis/fpga/hls/tv
+[frozen] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[ta] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+C-SIM PASS (bit-exact with the Python golden model)
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 83616
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

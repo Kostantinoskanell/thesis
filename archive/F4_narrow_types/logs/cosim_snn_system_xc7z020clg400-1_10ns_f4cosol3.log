@@ -1,0 +1,8 @@
+[C:/Users/hapos/Desktop/thesis/fpga/hls/tv_f2/ol] 3 (of 709) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 3/3, W0 changes 4976, W2 changes 13, LEARNs 3
+[C:/Users/hapos/Desktop/thesis/fpga/hls/tv_f2/ol] diagnostic words chk_W0 / chk_W2: 6 compared via testbench recomputation from the memories, 0 not compared (co-simulation)
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+[C:/Users/hapos/Desktop/thesis/fpga/hls/tv_f2/ol] 3 (of 709) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 3/3, W0 changes 4976, W2 changes 13, LEARNs 3
+[C:/Users/hapos/Desktop/thesis/fpga/hls/tv_f2/ol] diagnostic words chk_W0 / chk_W2: 0 compared via testbench recomputation from the memories, 6 not compared (co-simulation)
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***

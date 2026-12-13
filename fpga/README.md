@@ -17,6 +17,17 @@ decision (cosim median). **The F2 system (forward + engine) does not fit a 7020 
 118k LUT, int64 C datapath); on a KV260 it fits post-route (72.8k LUT = 62 %, 399 DSP, W1T in URAM)
 but closes at 186 MHz, not 200. The F1/F2 BRAM estimates were within
 +11…+19 %, DSP/LUT were 3–10× too low. Evidence: [`archive/F3_hls_synthesis/`](../archive/F3_hls_synthesis/README.md).
+**F4 (2026-12-13): narrow `ap_int` types, bit-exact.** The F1/F2 width tables are now applied in the C++
+(`fpga/hls/snn_types.h`). Every narrowed signal is range-proven, with 0 overflows on all vectors. The
+diagnostic PE_LEARN checksums are behind `-DSNN_DIAG`. All output words are unchanged (g++ + Vitis
+C-sim on all vectors, cosim on subsets).
+* PE_LEARN: 164k → 94k cycles. A learning decision takes ≈ 1.1 ms @ 100 MHz.
+* **F2 (`snn_system`) now fits a Zynq-7020 post-route at 100 MHz:** 25.5k LUT (48 %), 132 DSP (60 %),
+  129 BRAM36 (92 %).
+* **It meets 200 MHz on a KV260** with W1T in URAM + `-DSNN_BRAM_OREG` (WNS +0.049 ns).
+* `snn_infer` on the 7020: 7.1k LUT, 25 DSP, 94 BRAM36 post-route.
+
+Evidence: [`archive/F4_narrow_types/`](../archive/F4_narrow_types/README.md).
 Plan of record: `archive/R1_thesis_review/README.md` §5 + Phase D, decision D28 in
 `docs/references/sota_decisions.md`. This file replaces the old "PL computes only the R-STDP
 weight update" scope, which R1 §5 rejected.

@@ -14,96 +14,154 @@
 //        spikes; leaky readout membrane O and its running sum S.
 //   4. action = first argmax of S; optional ThreshAdapt update of the per-neuron thresholds.
 // Arithmetic: fixed-width integers, saturation sat_bits (AP_SAT), rounding rsr = AP_RND.
+//
+// F4: every datapath signal has the width of snn_types.h (ap_int<W>; SNN_WIDE = the F3 int32/int64 types,
+// SNN_RANGE = range-checking build). Bit-exact restructurings (no output word changes):
+//   * the per-decision state initialisation pass (M, A, spike counters; 1,027 cycles) is folded into the first
+//     tick (t == 0 reads 0 instead of the stored value);
+//   * the output checksums are accumulated where the values are produced: spike totals / sum (j+1) cnt_j as a
+//     sum of (j+1) over the spikes in alif_tick (sum_j (j+1) cnt_j = sum over spikes, exact mod 2^32), and the
+//     ThreshAdapt offset checksum sum (j+1) D_j inside ta_update (1,031-cycle pass removed);
+//   * ta_apply (DTH = rsr(D TH0, FD)) fused into ta_update (one 1,024-cycle pass per STEP + TA less);
+//   * REC_V is stored saturated to 24 bits (recv_t in snn_types.h: exact for its two consumers).
+// The legacy in-core e-prop engine (CMD_EP_LOAD / CMD_LEARN, snn_core top only) keeps the F3 int64 code.
 #include "snn_core.h"
 
 #include <cstdint>
 
 namespace {
 using namespace snn;
+using namespace snnt;
 
 // ---------------------------------------------------------------- parameters (BRAM / regs)
 static int32_t hdr[HDR_WORDS];
-static int32_t TH0[2][N_H], KA[2][N_H], RSTAR[2][N_H], INV[2][N_H];
+static th_t TH0[2][N_H], KA[2][N_H];
+static rate_t RSTAR[2][N_H];
+static inv_t INV[2][N_H];
 static int8_t W0[N_H][N_IN];
 static int8_t W1T[N_H][N_H];
 static int8_t W2T[N_H][N_OUT];
 // ---------------------------------------------------------------- persistent state
-static int32_t near_prev[N_RAY], sd_acc[N_RAY];
+static near_t near_prev[N_RAY];
+static sdacc_t sd_acc[N_RAY];
 static bool sd_valid = false;
-static int32_t R[2][N_H], D[2][N_H], DTH[2][N_H];
+static rate_t R[2][N_H];
+static dstate_t D[2][N_H];
+static dth_t DTH[2][N_H];
 static uint32_t n_sat = 0;
-// ---------------------------------------------------------------- e-prop engine state
+// ---------------------------------------------------------------- recordings of the last STEP (engine input)
+static recv_t REC_V[2][T_MAX][N_H];                      // M - THR before the reset, per tick (saturated int24)
+static bool REC_Z1[T_MAX][N_H];
+static xq_t REC_X[N_IN];
+// ---------------------------------------------------------------- legacy e-prop engine state (F3 widths)
 static int32_t ehdr[EP_HDR_WORDS];
 static int32_t LUT[LUT_MAX], VQ[2][N_H], S1M[N_H], K0M[N_H], CQ[T_MAX], GQ[T_MAX];
 static int32_t W0_sh[N_H][N_IN], W0_anc[N_H][N_IN];      // int8 + G guard bits
 static int32_t W2_sh[N_OUT][N_H], W2_anc[N_OUT][N_H];
-static int64_t REC_V[2][T_MAX][N_H];                     // M - THR before the reset, per tick
-static bool REC_Z1[T_MAX][N_H];
-static int32_t REC_X[N_IN];
 
-inline int64_t rsr(int64_t x, int k) {
-    if (k > 0) return (x + (int64_t(1) << (k - 1))) >> k;
-    if (k < 0) return x << (-k);
-    return x;
+// saturate to `bits` (run time, <= WO) and count the saturation events (status register)
+template <int WO, class X> inline sw<WO> sat_bits(const X& x, sh_t bits) {
+    const sw<WO + 1> hi = shl<WO + 1>(1, (sh_t)(bits - 1)) - 1;
+    const sw<WO + 1> lo = -hi - 1;
+    if (x > hi) { ++n_sat; return sw<WO>(hi); }
+    if (x < lo) { ++n_sat; return sw<WO>(lo); }
+    return sw<WO>(x);
 }
-inline int64_t sat_bits(int64_t x, int bits) {
-    const int64_t hi = (int64_t(1) << (bits - 1)) - 1, lo = -(int64_t(1) << (bits - 1));
-    if (x > hi) { ++n_sat; return hi; }
-    if (x < lo) { ++n_sat; return lo; }
-    return x;
-}
-inline int64_t clip(int64_t x, int64_t lo, int64_t hi) { return x < lo ? lo : (x > hi ? hi : x); }
+inline uint32_t u32(int64_t x) { return (uint32_t)(uint64_t)x; }
 
-void ta_apply() {
-    const int Fd = hdr[H_FD];
-    for (int l = 0; l < 2; ++l)
-        for (int j = 0; j < N_H; ++j) {
-#pragma HLS PIPELINE II = 1
-            DTH[l][j] = (int32_t)rsr((int64_t)D[l][j] * TH0[l][j], Fd);
-        }
-}
-
+// ThreshAdapt state back to its initial value; DTH = rsr(0 * TH0, FD) = 0 written directly (was ta_apply)
 void ta_reset() {
     for (int l = 0; l < 2; ++l)
         for (int j = 0; j < N_H; ++j) {
 #pragma HLS PIPELINE II = 1
             R[l][j] = RSTAR[l][j];
             D[l][j] = 0;
+            DTH[l][j] = 0;
         }
-    ta_apply();
 }
 
-void ta_update(const uint8_t cnt[2][N_H]) {
-    const int Fr = hdr[H_FR], Fi = hdr[H_FI], Fz = hdr[H_FZ], Fd = hdr[H_FD];
-    const int64_t ZMAX = hdr[H_ZMAX], DMAX = hdr[H_DMAX];
+// ThreshAdapt update (fixed_point.ThreshAdaptInt.update) with the DTH write-back (was ta_apply) and the output
+// checksum dchk[l] = sum (j+1) D_j mod 2^32 (was a separate pass in step) fused, one neuron per cycle
+void ta_update(const cnt_t cnt[2][N_H], uint32_t dchk[2]) {
+    const sh_t Fr = hdr[H_FR], ash = hdr[H_ALPHA_SH], lsh = hdr[H_LAM_SH], esh = hdr[H_ETA_SH], Fd = hdr[H_FD];
+    const sh_t zsh = hdr[H_FR] + hdr[H_FI] - hdr[H_FZ], dz = hdr[H_FD] - hdr[H_FZ];
+    const zq_t ZMAX = hdr[H_ZMAX];
+    const dstate_t DMAX = hdr[H_DMAX];
+    dchk[0] = dchk[1] = 0;
     for (int l = 0; l < 2; ++l)
         for (int j = 0; j < N_H; ++j) {
 #pragma HLS PIPELINE II = 1
-            int64_t r = R[l][j];
-            r = r + rsr(((int64_t)cnt[l][j] << Fr) - r, hdr[H_ALPHA_SH]);
-            int64_t zq = clip(rsr((r - RSTAR[l][j]) * (int64_t)INV[l][j], Fr + Fi - Fz), -ZMAX, ZMAX);
-            int64_t d = D[l][j];
-            d = d - rsr(d, hdr[H_LAM_SH]) + rsr(zq << (Fd - Fz), hdr[H_ETA_SH]);
-            R[l][j] = (int32_t)r;
-            D[l][j] = (int32_t)clip(d, -DMAX, DMAX);
+            rate_t r = R[l][j];
+            r = r + rsr<22>(shl<22>(cnt[l][j], Fr) - r, ash);                // stays in [0, 2^19]
+            const zq_t zq = clip<16>(rsr<38>((r - RSTAR[l][j]) * INV[l][j], zsh), -ZMAX, ZMAX);
+            const dstate_t d0 = D[l][j];
+            const sw<34> dn = d0 - rsr<24>(d0, lsh) + rsr<32>(shl<32>(zq, dz), esh);
+            const dstate_t d = clip<24>(dn, -DMAX, DMAX);
+            R[l][j] = r;
+            D[l][j] = d;
+            DTH[l][j] = rsr<21>(d * TH0[l][j], Fd);
+            dchk[l] += u32(i64(sw<35>(uw<10>(j + 1) * d)));
         }
-    ta_apply();
 }
 
 uint32_t read_u32(hls::stream<axis_word>& s) { return (uint32_t)s.read().data; }
 
+#ifndef __SYNTHESIS__
+void hdr_domain_check() {
+    const int32_t* h = hdr;
+    SNN_DOMAIN(h[H_T] >= 1 && h[H_T] <= T_MAX, "T 1..8");
+    SNN_DOMAIN(h[H_F0] >= 0 && h[H_F0] <= 8 && h[H_F1] >= 0 && h[H_F1] <= 8 && h[H_F2] >= 0 && h[H_F2] <= 8,
+               "F0, F1, F2 0..8");
+    SNN_DOMAIN(h[H_MEM_BITS] >= 2 && h[H_MEM_BITS] <= 32, "MEM_BITS 2..32");
+    SNN_DOMAIN(h[H_OUT_BITS] >= 2 && h[H_OUT_BITS] <= 40, "OUT_BITS 2..40");
+    SNN_DOMAIN(h[H_LEAK_BITS] >= 1 && h[H_LEAK_BITS] <= 16, "LEAK_BITS 1..16");
+    SNN_DOMAIN(h[H_BQ] >= 0 && h[H_BQ] < (1 << h[H_LEAK_BITS]) && h[H_RQ] >= 0 && h[H_RQ] < (1 << h[H_LEAK_BITS]),
+               "BQ, RQ < 2^LEAK_BITS");
+    SNN_DOMAIN(h[H_FA] >= 0 && h[H_FA] <= 12, "FA 0..12");
+    SNN_DOMAIN(h[H_EV_UNIT] >= 0 && h[H_NMAX] >= 0 && h[H_NMAX] <= 255 && (int64_t)h[H_EV_UNIT] * h[H_NMAX] <= 255,
+               "EV_UNIT * NMAX <= 255");
+    SNN_DOMAIN(h[H_SD_K] >= 0 && h[H_SD_K] <= 16, "SD_K 0..16");
+    SNN_DOMAIN(h[H_FR] >= 0 && h[H_FR] <= 16, "FR 0..16");
+    SNN_DOMAIN(h[H_FD] >= 1 && h[H_FD] <= 24 && h[H_FD] - h[H_FZ] >= 0 && h[H_FD] - h[H_FZ] <= 15, "FD 1..24, FD-FZ 0..15");
+    SNN_DOMAIN(h[H_FR] + h[H_FI] - h[H_FZ] >= 1 && h[H_FR] + h[H_FI] - h[H_FZ] <= 40, "FR+FI-FZ 1..40");
+    SNN_DOMAIN(h[H_ALPHA_SH] >= 1 && h[H_ALPHA_SH] <= 31 && h[H_ETA_SH] >= 1 && h[H_ETA_SH] <= 31 &&
+                   h[H_LAM_SH] >= 1 && h[H_LAM_SH] <= 31, "ALPHA_SH, ETA_SH, LAM_SH 1..31");
+    SNN_DOMAIN(h[H_DMAX] >= 0 && (int64_t)h[H_DMAX] <= ((int64_t)1 << (h[H_FD] - 1)), "DMAX <= 2^(FD-1)");
+    SNN_DOMAIN(h[H_ZMAX] >= 0 && h[H_ZMAX] < (1 << 15), "ZMAX < 2^15");
+}
+#endif
+
 void load(hls::stream<axis_word>& s) {
     for (int i = 0; i < HDR_WORDS; ++i) hdr[i] = (int32_t)read_u32(s);
+#ifndef __SYNTHESIS__
+    hdr_domain_check();
+#endif
     // per-neuron constants in stream order TH0, KA, RSTAR, INV (each [2][N_H]); explicit loops instead
     // of an array of pointers (Vitis HLS rejects pointer-to-pointer, HLS 214-134). Same read order.
     for (int l = 0; l < 2; ++l)
-        for (int j = 0; j < N_H; ++j) TH0[l][j] = (int32_t)read_u32(s);
+        for (int j = 0; j < N_H; ++j) {
+            const int32_t v = (int32_t)read_u32(s);
+            SNN_DOMAIN(v >= 0 && v < (1 << 20), "TH0 < 2^20");
+            TH0[l][j] = v;
+        }
     for (int l = 0; l < 2; ++l)
-        for (int j = 0; j < N_H; ++j) KA[l][j] = (int32_t)read_u32(s);
+        for (int j = 0; j < N_H; ++j) {
+            const int32_t v = (int32_t)read_u32(s);
+            SNN_DOMAIN(v >= 0 && v < (1 << 20), "KA < 2^20");
+            KA[l][j] = v;
+        }
     for (int l = 0; l < 2; ++l)
-        for (int j = 0; j < N_H; ++j) RSTAR[l][j] = (int32_t)read_u32(s);
+        for (int j = 0; j < N_H; ++j) {
+            const int32_t v = (int32_t)read_u32(s);
+            SNN_DOMAIN(v >= 0 && (int64_t)v <= ((int64_t)hdr[H_T] << hdr[H_FR]), "RSTAR <= T 2^FR");
+            RSTAR[l][j] = v;
+        }
     for (int l = 0; l < 2; ++l)
-        for (int j = 0; j < N_H; ++j) INV[l][j] = (int32_t)read_u32(s);
+        for (int j = 0; j < N_H; ++j) {
+            const int32_t v = (int32_t)read_u32(s);
+            SNN_DOMAIN(v >= 0 && v < (1 << 17), "INV < 2^17");
+            INV[l][j] = v;
+        }
     // int8 weights, 4 per word, little-endian byte order, in file order. One flat byte counter k runs
     // across W0, W1T, W2T (as before: a word may straddle two tensors).
     uint32_t w = 0;
@@ -132,42 +190,62 @@ void load(hls::stream<axis_word>& s) {
 }
 
 // one ALIF layer tick; returns #spikes, writes their indices to spk. The layer's input current is
-// cur[j] << sh (F3: the shift is applied here instead of a separate in-place pass over I0 / I1 --
-// same values, one 512-cycle pass per tick less, and the 64-bit barrel shift is off the MAC path)
-int alif_tick(int l, int t, const int64_t cur[N_H], int sh, int32_t M[N_H], int32_t A[N_H], uint8_t cnt[N_H],
-              uint16_t spk[N_H]) {
-    const int Lb = hdr[H_LEAK_BITS], Fa = hdr[H_FA], mb = hdr[H_MEM_BITS];
-    const int64_t BQ = hdr[H_BQ], RQ = hdr[H_RQ];
+// cur[j] << sh (F3: the shift is applied here instead of a separate in-place pass over I0 / I1).
+// F4: at t == 0 the state M, A, cnt is read as 0 (the per-decision reset, formerly a separate pass), and
+// chk += j + 1 per spike accumulates the spike-count checksum sum_j (j+1) cnt_j.
+template <class CUR>
+int alif_tick(int l, int t, const CUR cur[N_H], sh_t sh, mem_t M[N_H], adapt_t A[N_H], cnt_t cnt[N_H],
+              idx_t spk[N_H], uint32_t& chk) {
+    const sh_t Lb = hdr[H_LEAK_BITS], Fa = hdr[H_FA], mb = hdr[H_MEM_BITS];
+    const uw<16> BQ = hdr[H_BQ], RQ = hdr[H_RQ];
+    const bool first = (t == 0);
     int n = 0;
+    uint32_t ck = 0;
     for (int j = 0; j < N_H; ++j) {
 #pragma HLS PIPELINE II = 1
-        int64_t m = sat_bits(rsr(BQ * M[j], Lb) + (cur[j] << sh), mb);
-        int64_t thr = (int64_t)TH0[l][j] + DTH[l][j] + rsr((int64_t)KA[l][j] * A[j], Fa);
-        bool z = m > thr;
-        REC_V[l][t][j] = m - thr;
+        mem_t m0 = M[j];
+        adapt_t a0 = A[j];
+        cnt_t c0 = cnt[j];
+        if (first) {
+            m0 = 0;
+            a0 = 0;
+            c0 = 0;
+        }
+        // rsr(BQ M, Lb) <= |M| (BQ < 2^Lb); cur << sh < 2^31 (I0 < 2^22, I1 <= 2^16, sh <= 8)
+        const sw<34> mpre = rsr<33>(BQ * m0, Lb) + shl<32>(cur[j], sh);
+        mem_t m = sat_bits<32>(mpre, mb);
+        const thr_t thr = TH0[l][j] + DTH[l][j] + rsr<25>(KA[l][j] * a0, Fa);
+        const bool z = m > thr;
+        const vpre_t v = m - thr;
+        REC_V[l][t][j] = clip<24>(v, sw<25>(-8388608), sw<25>(8388607));  // exact, see recv_t
         if (l == 1) REC_Z1[t][j] = z;
         if (z) {
-            m -= thr;
-            spk[n++] = (uint16_t)j;
-            cnt[j] += 1;
+            m = m - thr;
+            spk[n++] = j;
+            c0 = c0 + 1;
+            ck += (uint32_t)(j + 1);
         }
-        M[j] = (int32_t)m;
-        A[j] = (int32_t)(rsr(RQ * A[j], Lb) + ((int64_t)z << Fa));
+        cnt[j] = c0;
+        M[j] = m;
+        uw<16> zin = 0;
+        if (z) zin = shlu<16>(1, Fa);
+        A[j] = rsr<17>(RQ * a0, Lb) + zin;
     }
+    chk += ck;
     return n;
 }
 
 void step(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, bool adapt) {
     // ---- 1. frame
     const bool new_ep = read_u32(s_in) != 0;
-    int32_t xq[N_IN];
+    xq_t xq[N_IN];
 #pragma HLS ARRAY_PARTITION variable = xq cyclic factor = 16
     for (int w = 0; w < 11; ++w) {
         uint32_t v = read_u32(s_in);
         for (int b = 0; b < 4; ++b)
             if (4 * w + b < N_DIRECT) xq[4 * w + b] = (v >> (8 * b)) & 0xFF;
     }
-    int32_t near[N_RAY];
+    near_t near[N_RAY];
     for (int w = 0; w < 16; ++w) {
         uint32_t v = read_u32(s_in);
         near[2 * w] = v & 0xFFFF;
@@ -176,18 +254,20 @@ void step(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, bool adap
     // ---- sigma-delta encoder
     if (new_ep) sd_valid = false;
     uint8_t ev[2 * N_RAY];
-    const int k = hdr[H_SD_K], nmax = hdr[H_NMAX];
+    const sh_t k = hdr[H_SD_K];
+    const uw<8> nmax = hdr[H_NMAX];
     for (int r = 0; r < N_RAY; ++r) {
 #pragma HLS PIPELINE II = 1
         ev[r] = 0;
         ev[N_RAY + r] = 0;
         if (sd_valid) {
-            int32_t acc = sd_acc[r] + (near[r] - near_prev[r]);
-            int32_t mag = acc < 0 ? -acc : acc;
-            int32_t n = mag >> k;
+            sw<19> acc = sd_acc[r] + (near[r] - near_prev[r]);  // |sd_acc| < 2^SD_K <= 2^16, |diff| <= 65535
+            uw<18> mag;
+            if (acc < 0) mag = -acc; else mag = acc;
+            uw<18> n = mag >> k;
             if (n > nmax) n = nmax;
             if (n > 0) {
-                if (acc > 0) ev[r] = (uint8_t)n; else ev[N_RAY + r] = (uint8_t)n;
+                if (acc > 0) ev[r] = (uint8_t)i64(n); else ev[N_RAY + r] = (uint8_t)i64(n);
                 acc = 0;
             }
             sd_acc[r] = acc;
@@ -201,36 +281,42 @@ void step(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, bool adap
     for (int i = 0; i < N_IN; ++i) REC_X[i] = xq[i];
 
     // ---- 2. held layer-0 current
-    int64_t I0[N_H], I1[N_H];
+    i0_t I0[N_H];
+    i1_t I1[N_H];
 #pragma HLS ARRAY_PARTITION variable = I1 cyclic factor = 16
 #pragma HLS BIND_STORAGE variable = I1 type = ram_2p impl = lutram
     // F3: LANES products per cycle are summed into `part` (an adder tree outside the recurrence),
     // then acc += part; integer addition is associative, so the sum is the same as i-sequential.
     for (int j = 0; j < N_H; ++j) {
-        int64_t acc = 0;
+        i0_t acc = 0;
         for (int ib = 0; ib < N_IN; ib += LANES) {
 #pragma HLS PIPELINE II = 1
-            int64_t part = 0;
+            mac_t part = 0;
             for (int u = 0; u < LANES; ++u) {
 #pragma HLS UNROLL
                 const int i = ib + u;
-                if (i < N_IN) part += (int64_t)W0[j][i] * xq[i];
+                if (i < N_IN) part += sw<8>(W0[j][i]) * xq[i];
             }
             acc += part;
         }
         I0[j] = acc;  // << H_F0 is applied in alif_tick
     }
-    // ---- 3. T ticks
-    static int32_t M[2][N_H], A[2][N_H];
-    uint8_t cnt[2][N_H];
-    uint16_t spk[N_H];
-    for (int l = 0; l < 2; ++l)
-        for (int j = 0; j < N_H; ++j) { M[l][j] = 0; A[l][j] = 0; cnt[l][j] = 0; }
-    int64_t O[N_OUT] = {0, 0, 0, 0}, S[N_OUT] = {0, 0, 0, 0};
-    const int T = hdr[H_T], Lb = hdr[H_LEAK_BITS], mb = hdr[H_MEM_BITS], ob = hdr[H_OUT_BITS];
-    const int64_t BQ = hdr[H_BQ];
+    // ---- 3. T ticks (F4: no state-reset pass; alif_tick reads M, A, cnt as 0 at t == 0)
+    static mem_t M[2][N_H];
+    static adapt_t A[2][N_H];
+    cnt_t cnt[2][N_H];
+    idx_t spk[N_H];
+    mem_t O[N_OUT] = {0, 0, 0, 0};
+    sum_t S[N_OUT] = {0, 0, 0, 0};
+    uint32_t tot[2] = {0, 0}, chk[2] = {0, 0}, dchk[2] = {0, 0};
+    const int T = hdr[H_T];
+    const sh_t Lb = hdr[H_LEAK_BITS], mb = hdr[H_MEM_BITS], ob = hdr[H_OUT_BITS];
+    const sh_t F0 = hdr[H_F0], F1 = hdr[H_F1], F2 = hdr[H_F2];
+    const uw<16> BQ = hdr[H_BQ];
     for (int t = 0; t < T; ++t) {
-        int n0 = alif_tick(0, t, I0, hdr[H_F0], M[0], A[0], cnt[0], spk);
+#pragma HLS LOOP_TRIPCOUNT min = 1 max = 8 avg = 5
+        const int n0 = alif_tick(0, t, I0, F0, M[0], A[0], cnt[0], spk, chk[0]);
+        tot[0] += (uint32_t)n0;
         for (int j = 0; j < N_H; ++j) {
 #pragma HLS PIPELINE II = 1
 #pragma HLS UNROLL factor = 16
@@ -238,15 +324,16 @@ void step(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, bool adap
         }
         for (int s = 0; s < n0; ++s) {
 #pragma HLS LOOP_TRIPCOUNT min = 0 max = 512 avg = 30
-            const int pre = spk[s];
+            const idx_t pre = spk[s];
             for (int j = 0; j < N_H; ++j) {
 #pragma HLS PIPELINE II = 1
 #pragma HLS UNROLL factor = 16
                 I1[j] += W1T[pre][j];
             }
         }
-        int n1 = alif_tick(1, t, I1, hdr[H_F1], M[1], A[1], cnt[1], spk);
-        int64_t co[N_OUT] = {0, 0, 0, 0};
+        const int n1 = alif_tick(1, t, I1, F1, M[1], A[1], cnt[1], spk, chk[1]);
+        tot[1] += (uint32_t)n1;
+        co_t co[N_OUT] = {0, 0, 0, 0};
         for (int s = 0; s < n1; ++s) {
 #pragma HLS LOOP_TRIPCOUNT min = 0 max = 512 avg = 16
             for (int o = 0; o < N_OUT; ++o) co[o] += W2T[spk[s]][o];
@@ -254,8 +341,8 @@ void step(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, bool adap
         for (int o = 0; o < N_OUT; ++o) {
 #pragma HLS PIPELINE off
             // F3: not pipelined -- two saturation counters (n_sat) per output made a 1-cycle recurrence
-            O[o] = sat_bits(rsr(BQ * O[o], Lb) + (co[o] << hdr[H_F2]), mb);
-            S[o] = sat_bits(S[o] + O[o], ob);
+            O[o] = sat_bits<32>(rsr<33>(BQ * O[o], Lb) + shl<32>(co[o], F2), mb);
+            S[o] = sat_bits<40>(S[o] + O[o], ob);
         }
     }
     int action = 0;
@@ -263,23 +350,17 @@ void step(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, bool adap
 #pragma HLS PIPELINE off
         if (S[o] > S[action]) action = o;
     }
-    if (adapt) ta_update(cnt);
+    if (adapt) ta_update(cnt, dchk);
 
     // ---- 4. output
     uint32_t outw[OUT_WORDS];
     for (int w = 0; w < 16; ++w)
         outw[w] = ev[4 * w] | (ev[4 * w + 1] << 8) | (ev[4 * w + 2] << 16) | ((uint32_t)ev[4 * w + 3] << 24);
     for (int o = 0; o < N_OUT; ++o) {
-        outw[16 + 2 * o] = (uint32_t)((uint64_t)S[o] & 0xFFFFFFFFu);
-        outw[16 + 2 * o + 1] = (uint32_t)(((uint64_t)S[o] >> 32) & 0xFFFFFFFFu);
+        const uint64_t s64 = (uint64_t)i64(S[o]);
+        outw[16 + 2 * o] = (uint32_t)(s64 & 0xFFFFFFFFu);
+        outw[16 + 2 * o + 1] = (uint32_t)((s64 >> 32) & 0xFFFFFFFFu);
     }
-    uint32_t tot[2] = {0, 0}, chk[2] = {0, 0}, dchk[2] = {0, 0};
-    for (int l = 0; l < 2; ++l)
-        for (int j = 0; j < N_H; ++j) {
-            tot[l] += cnt[l][j];
-            chk[l] += (uint32_t)(j + 1) * cnt[l][j];
-            if (adapt) dchk[l] += (uint32_t)(j + 1) * (uint32_t)D[l][j];
-        }
     outw[24] = (uint32_t)action;
     outw[25] = tot[0]; outw[26] = tot[1];
     outw[27] = chk[0]; outw[28] = chk[1];
@@ -292,7 +373,10 @@ void step(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, bool adap
     }
 }
 
-// ================================================================ e-prop engine (EPropInt)
+// ================================================================ legacy e-prop engine (EPropInt, F1/F3 widths)
+inline int64_t rsr(int64_t x, int k) { return rsr64(x, k); }
+inline int64_t clip64(int64_t x, int64_t lo, int64_t hi) { return x < lo ? lo : (x > hi ? hi : x); }
+
 void ep_load(hls::stream<axis_word>& s) {
     for (int i = 0; i < EP_HDR_WORDS; ++i) ehdr[i] = (int32_t)read_u32(s);
     for (int i = 0; i < ehdr[E_LUTN]; ++i) LUT[i] = (int32_t)read_u32(s);
@@ -302,6 +386,12 @@ void ep_load(hls::stream<axis_word>& s) {
     for (int j = 0; j < N_H; ++j) K0M[j] = (int32_t)read_u32(s);
     for (int t = 0; t < T_MAX; ++t) CQ[t] = (int32_t)read_u32(s);
     for (int t = 0; t < T_MAX; ++t) GQ[t] = (int32_t)read_u32(s);
+#ifndef __SYNTHESIS__
+    // REC_V is saturated to int24: exact for psi() iff every VQ >= 2047 and LUTN <= 1024 (recv_t)
+    SNN_DOMAIN(ehdr[E_LUTN] >= 1 && ehdr[E_LUTN] <= LUT_MAX, "LUTN 1..1024");
+    for (int l = 0; l < 2; ++l)
+        for (int j = 0; j < N_H; ++j) SNN_DOMAIN(VQ[l][j] >= 2047, "VQ >= 2047");
+#endif
     const int G = ehdr[E_G];
     for (int j = 0; j < N_H; ++j)
         for (int i = 0; i < N_IN; ++i) W0_sh[j][i] = W0_anc[j][i] = (int32_t)W0[j][i] << G;
@@ -321,9 +411,9 @@ inline int8_t ep_apply(int32_t& wsh, int32_t anc, int64_t dw, int64_t wb) {
     const int G = ehdr[E_G];
     int64_t w = (int64_t)wsh + dw;
     w = w + rsr(((int64_t)anc - w) * ehdr[E_ANC], ehdr[E_ANCF]);
-    w = clip(w, -wb, wb);
+    w = clip64(w, -wb, wb);
     wsh = (int32_t)w;
-    return (int8_t)clip(rsr(w, G), -ehdr[E_QMAX], ehdr[E_QMAX]);
+    return (int8_t)clip64(rsr(w, G), -ehdr[E_QMAX], ehdr[E_QMAX]);
 }
 
 void ep_learn(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out) {
@@ -339,7 +429,8 @@ void ep_learn(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out) {
         P[j] = h[j] = zbar[j] = ebar[j] = 0;
     }
     for (int t = 0; t < T; ++t) {
-        for (int i = 0; i < N_H; ++i) q[i] = rsr(rsr(psi(1, i, REC_V[1][t][i]) * L1[i], Fs) * S1M[i], ehdr[E_S1SH] - 16);
+        for (int i = 0; i < N_H; ++i)
+            q[i] = rsr(rsr(psi(1, i, i64(REC_V[1][t][i])) * L1[i], Fs) * S1M[i], ehdr[E_S1SH] - 16);
         for (int j = 0; j < N_H; ++j) {
             // L0_j = sum_i W1[i][j] q_i = row j of W1T (pre-major) . q  -- same layout as the forward
             int64_t acc = 0;
@@ -348,7 +439,7 @@ void ep_learn(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out) {
                 acc += (int64_t)W1T[j][i] * q[i];
             }
             const int64_t L0 = rsr(acc, 16);
-            const int64_t p0 = psi(0, j, REC_V[0][t][j]);
+            const int64_t p0 = psi(0, j, i64(REC_V[0][t][j]));
             const int64_t e = rsr(p0 * (GQ[t] - rsr((int64_t)ehdr[E_BAS] * h[j], Fs)), Fs);
             P[j] += rsr(rsr(L0 * CQ[t], Fs) * e, Fs);
             h[j] = rsr(p0 * GQ[t], Fs) + rsr((ehdr[E_RQS] - rsr(p0 * ehdr[E_BAS], Fs)) * h[j], Fs);
@@ -362,7 +453,7 @@ void ep_learn(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out) {
         const int64_t post0 = rsr(P[j] * K0M[j], Fs + ehdr[E_K0SH] - G - Fp);
         for (int i = 0; i < N_IN; ++i) {
 #pragma HLS PIPELINE II = 1
-            const int64_t dw = rsr(post0 * REC_X[i], Fp);
+            const int64_t dw = rsr(post0 * i64(REC_X[i]), Fp);
             W0[j][i] = ep_apply(W0_sh[j][i], W0_anc[j][i], dw, ehdr[E_WB0]);
             chk0 += (uint32_t)(j * N_IN + i + 1) * (uint32_t)W0_sh[j][i];
         }

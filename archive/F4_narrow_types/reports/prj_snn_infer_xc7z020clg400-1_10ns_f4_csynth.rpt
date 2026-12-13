@@ -1,0 +1,368 @@
+
+
+================================================================
+== Synthesis Summary Report of 'snn_infer'
+================================================================
++ General Information: 
+    * Date:           Sun Dec 13 13:48:18 2026
+    * Version:        2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:        prj_snn_infer_xc7z020clg400-1_10ns_f4
+    * Solution:       sol (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
+* Performance & Resource Estimates: 
++-------------------------------------------------------------------------------+------+---------------------+----------+---------+--------+----------+---------+-----------+------+-----------+----------+-------------+-------------+-----+
+|                                    Modules                                    | Issue|                     | Iteration|         |  Trip  |          |       Latency       |      |           |          |             |             |     |
+|                                    & Loops                                    | Type |    Violation Type   |  Latency | Interval|  Count | Pipelined| (cycles)|    (ns)   | Slack|   BRAM    |    DSP   |      FF     |     LUT     | URAM|
++-------------------------------------------------------------------------------+------+---------------------+----------+---------+--------+----------+---------+-----------+------+-----------+----------+-------------+-------------+-----+
+|+ snn_infer                                                                    |     -|                    -|         -|   322128|       -|        no|   322127|  3.221e+06|  0.04|  183 (65%)|  22 (10%)|  13223 (12%)|  20330 (38%)|    -|
+| + snn_infer_Pipeline_VITIS_LOOP_74_1_VITIS_LOOP_75_2                          |     -|                    -|         -|     1028|       -|       yes|     1028|  1.028e+04|  0.79|          -|         -|     50 (~0%)|    140 (~0%)|    -|
+|  o VITIS_LOOP_74_1_VITIS_LOOP_75_2                                            |     -|                    -|         4|        1|    1024|       yes|     1026|  1.026e+04|  7.30|          -|         -|            -|            -|    -|
+| + p_anonymous_namespace_step                                                  |     -|                    -|         -|   152953|       -|        no|   152953|  1.530e+06|  0.04|     7 (2%)|  22 (10%)|  11669 (10%)|  16095 (30%)|    -|
+|  + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_243_1                       |     -|                    -|         -|       13|       -|       yes|       13|    130.000|  2.39|          -|         -|     14 (~0%)|    117 (~0%)|    -|
+|   o VITIS_LOOP_243_1                                                          |     -|                    -|         2|        1|      11|       yes|       11|    110.000|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_step_Pipeline_6                                      |     -|                    -|         -|        4|       -|       yes|        4|     40.000|  2.56|          -|         -|      4 (~0%)|     58 (~0%)|    -|
+|   o Loop 1                                                                    |     -|                    -|         1|        1|       2|       yes|        2|     20.000|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_249_3                       |     -|                    -|         -|       18|       -|       yes|       18|    180.000|  2.34|          -|         -|     13 (~0%)|     76 (~0%)|    -|
+|   o VITIS_LOOP_249_3                                                          |     -|                    -|         2|        1|      16|       yes|       16|    160.000|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_259_4                       |     -|                    -|         -|       69|       -|       yes|       69|    690.000|  0.41|          -|         -|    587 (~0%)|     667 (1%)|    -|
+|   o VITIS_LOOP_259_4                                                          |    II|  Resource Limitation|         6|        2|      32|       yes|       67|    670.000|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_280_5                       |     -|                    -|         -|       67|       -|       yes|       67|    670.000|  0.81|          -|         -|     35 (~0%)|    130 (~0%)|    -|
+|   o VITIS_LOOP_280_5                                                          |     -|                    -|         3|        1|      64|       yes|       65|    650.000|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_290_7_VITIS_LOOP_292_8      |     -|                    -|         -|     3601|       -|       yes|     3601|  3.601e+04|  0.26|          -|   12 (5%)|    1158 (1%)|    1094 (2%)|    -|
+|   o VITIS_LOOP_290_7_VITIS_LOOP_292_8                                         |     -|                    -|        17|        1|    3584|       yes|     3599|  3.599e+04|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10                       |     -|                    -|         -|   148049|       -|        no|   148049|  1.480e+06|  0.04|     5 (1%)|    6 (2%)|    6506 (6%)|   8435 (15%)|    -|
+|   o VITIS_LOOP_316_10                                                         |     -|                    -|     18506|        -|       8|        no|   148048|  1.480e+06|  7.30|          -|         -|            -|            -|    -|
+|    + p_anonymous_namespace_alif_tick_ap_int_23_s                              |     -|                    -|         -|      526|       -|        no|      526|  5.260e+03|  0.04|    2 (~0%)|   2 (~0%)|    1981 (1%)|    2053 (3%)|    -|
+|     + p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1     |     -|                    -|         -|      520|       -|       yes|      520|  5.200e+03|  0.04|    2 (~0%)|   2 (~0%)|    1637 (1%)|    1551 (2%)|    -|
+|      o VITIS_LOOP_204_1                                                       |     -|                    -|         8|        1|     512|       yes|      518|  5.180e+03|  7.30|          -|         -|            -|            -|    -|
+|    + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_320_11                    |     -|                    -|         -|       34|       -|       yes|       34|    340.000|  2.39|          -|         -|     12 (~0%)|     40 (~0%)|    -|
+|     o VITIS_LOOP_320_11                                                       |     -|                    -|         1|        1|      32|       yes|       32|    320.000|  7.30|          -|         -|            -|            -|    -|
+|    + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_325_12_VITIS_LOOP_328_13  |     -|                    -|         -|    16389|       -|       yes|    16389|  1.639e+05|  0.52|          -|         -|    305 (~0%)|     604 (1%)|    -|
+|     o VITIS_LOOP_325_12_VITIS_LOOP_328_13                                     |     -|                    -|         5|        1|   16384|       yes|    16387|  1.639e+05|  7.30|          -|         -|            -|            -|    -|
+|    + p_anonymous_namespace_alif_tick_ap_int_18_s                              |     -|                    -|         -|      526|       -|        no|      526|  5.260e+03|  0.04|    2 (~0%)|   2 (~0%)|    2103 (1%)|    2182 (4%)|    -|
+|     + p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1     |     -|                    -|         -|      520|       -|       yes|      520|  5.200e+03|  0.04|    2 (~0%)|   2 (~0%)|    1759 (1%)|    1680 (3%)|    -|
+|      o VITIS_LOOP_204_1                                                       |     -|                    -|         8|        1|     512|       yes|      518|  5.180e+03|  7.30|          -|         -|            -|            -|    -|
+|    + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_337_14                    |     -|                    -|         -|     1027|       -|       yes|     1027|  1.027e+04|  0.32|          -|         -|    118 (~0%)|    302 (~0%)|    -|
+|     o VITIS_LOOP_337_14                                                       |     -|                    -|         4|        2|     512|       yes|     1025|  1.025e+04|  7.30|          -|         -|            -|            -|    -|
+|    o VITIS_LOOP_341_16                                                        |     -|                    -|         7|        -|       4|        no|       28|    280.000|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_step_Outline_VITIS_LOOP_349_17                       |     -|                    -|         -|        4|       -|        no|        4|     40.000|  0.31|          -|         -|     37 (~0%)|    169 (~0%)|    -|
+|   o VITIS_LOOP_349_17                                                         |     -|                    -|         1|        -|       3|        no|        3|     30.000|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_ta_update                                            |     -|                    -|         -|     1046|       -|        no|     1046|  1.046e+04|  0.06|          -|    4 (1%)|    1904 (1%)|    2493 (4%)|    -|
+|   + p_anonymous_namespace_ta_update_Pipeline_VITIS_LOOP_91_1_VITIS_LOOP_92_2  |     -|                    -|         -|     1039|       -|       yes|     1039|  1.039e+04|  0.06|          -|    4 (1%)|    1625 (1%)|    2179 (4%)|    -|
+|    o VITIS_LOOP_91_1_VITIS_LOOP_92_2                                          |     -|                    -|        15|        1|    1024|       yes|     1037|  1.037e+04|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_357_18                      |     -|                    -|         -|       18|       -|       yes|       18|    180.000|  2.34|          -|         -|     13 (~0%)|     65 (~0%)|    -|
+|   o VITIS_LOOP_357_18                                                         |     -|                    -|         2|        1|      16|       yes|       16|    160.000|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_359_19                      |     -|                    -|         -|       10|       -|       yes|       10|    100.000|  1.56|          -|         -|     17 (~0%)|    113 (~0%)|    -|
+|   o VITIS_LOOP_359_19                                                         |     -|                    -|         2|        2|       4|       yes|        8|     80.000|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_368_20                      |     -|                    -|         -|       33|       -|       yes|       33|    330.000|  2.34|          -|         -|      9 (~0%)|     88 (~0%)|    -|
+|   o VITIS_LOOP_368_20                                                         |     -|                    -|         2|        1|      31|       yes|       31|    310.000|  7.30|          -|         -|            -|            -|    -|
+| + p_anonymous_namespace_load                                                  |     -|                    -|         -|   322125|       -|        no|   322125|  3.221e+06|  0.68|          -|         -|    1218 (1%)|    2424 (4%)|    -|
+|  + p_anonymous_namespace_load_Pipeline_VITIS_LOOP_135_1                       |     -|                    -|         -|       34|       -|       yes|       34|    340.000|  2.30|          -|         -|     15 (~0%)|     77 (~0%)|    -|
+|   o VITIS_LOOP_135_1                                                          |     -|                    -|         2|        1|      32|       yes|       32|    320.000|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_load_Pipeline_VITIS_LOOP_141_2_VITIS_LOOP_142_3      |     -|                    -|         -|     1027|       -|       yes|     1027|  1.027e+04|  1.56|          -|         -|     38 (~0%)|    151 (~0%)|    -|
+|   o VITIS_LOOP_141_2_VITIS_LOOP_142_3                                         |     -|                    -|         3|        1|    1024|       yes|     1025|  1.025e+04|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_load_Pipeline_VITIS_LOOP_147_4_VITIS_LOOP_148_5      |     -|                    -|         -|     1027|       -|       yes|     1027|  1.027e+04|  1.56|          -|         -|     38 (~0%)|    151 (~0%)|    -|
+|   o VITIS_LOOP_147_4_VITIS_LOOP_148_5                                         |     -|                    -|         3|        1|    1024|       yes|     1025|  1.025e+04|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_load_Pipeline_VITIS_LOOP_153_6_VITIS_LOOP_154_7      |     -|                    -|         -|     1027|       -|       yes|     1027|  1.027e+04|  1.56|          -|         -|     38 (~0%)|    151 (~0%)|    -|
+|   o VITIS_LOOP_153_6_VITIS_LOOP_154_7                                         |     -|                    -|         3|        1|    1024|       yes|     1025|  1.025e+04|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_load_Pipeline_VITIS_LOOP_159_8_VITIS_LOOP_160_9      |     -|                    -|         -|     1027|       -|       yes|     1027|  1.027e+04|  1.56|          -|         -|     38 (~0%)|    151 (~0%)|    -|
+|   o VITIS_LOOP_159_8_VITIS_LOOP_160_9                                         |     -|                    -|         3|        1|    1024|       yes|     1025|  1.025e+04|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_1_VITIS_LOOP_75_2        |     -|                    -|         -|     1028|       -|       yes|     1028|  1.028e+04|  0.79|          -|         -|     50 (~0%)|    140 (~0%)|    -|
+|   o VITIS_LOOP_74_1_VITIS_LOOP_75_2                                           |     -|                    -|         4|        1|    1024|       yes|     1026|  1.026e+04|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_load_Pipeline_VITIS_LOOP_169_10_VITIS_LOOP_170_11    |     -|                    -|         -|    53765|       -|       yes|    53765|  5.376e+05|  0.96|          -|         -|    289 (~0%)|    468 (~0%)|    -|
+|   o VITIS_LOOP_169_10_VITIS_LOOP_170_11                                       |     -|                    -|         5|        1|   53760|       yes|    53763|  5.376e+05|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_load_Pipeline_VITIS_LOOP_175_12_VITIS_LOOP_176_13    |     -|                    -|         -|   262149|       -|       yes|   262149|  2.621e+06|  1.08|          -|         -|    418 (~0%)|    527 (~0%)|    -|
+|   o VITIS_LOOP_175_12_VITIS_LOOP_176_13                                       |     -|                    -|         5|        1|  262144|       yes|   262147|  2.621e+06|  7.30|          -|         -|            -|            -|    -|
+|  + p_anonymous_namespace_load_Pipeline_VITIS_LOOP_181_14_VITIS_LOOP_182_15    |     -|                    -|         -|     2053|       -|       yes|     2053|  2.053e+04|  0.68|          -|         -|    269 (~0%)|    440 (~0%)|    -|
+|   o VITIS_LOOP_181_14_VITIS_LOOP_182_15                                       |     -|                    -|         5|        1|    2048|       yes|     2051|  2.051e+04|  7.30|          -|         -|            -|            -|    -|
++-------------------------------------------------------------------------------+------+---------------------+----------+---------+--------+----------+---------+-----------+------+-----------+----------+-------------+-------------+-----+
+    II Violation Information: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-880.html
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+--------+----------+
+| Interface  | Data Width | Address Width | Offset | Register |
++------------+------------+---------------+--------+----------+
+| s_axi_CTRL | 32         | 6             | 16     | 0        |
++------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface  | Register    | Offset | Width | Access | Description                      | Bit Fields                                                           |
++------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_CTRL | CTRL        | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_CTRL | GIER        | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_CTRL | IP_IER      | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_CTRL | IP_ISR      | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_CTRL | cmd         | 0x10   | 32    | W      | Data signal of cmd               |                                                                      |
+| s_axi_CTRL | flags       | 0x18   | 32    | W      | Data signal of flags             |                                                                      |
+| s_axi_CTRL | status      | 0x20   | 32    | R      | Data signal of status            |                                                                      |
+| s_axi_CTRL | status_ctrl | 0x24   | 32    | R      | Control signal of status         | 0=status_ap_vld                                                      |
++------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AXIS
++-----------+-----------+---------------+-------+--------+--------+
+| Interface | Direction | Register Mode | TDATA | TREADY | TVALID |
++-----------+-----------+---------------+-------+--------+--------+
+| s_in      | in        | both          | 64    | 1      | 1      |
+| s_out     | out       | both          | 64    | 1      | 1      |
++-----------+-----------+---------------+-------+--------+--------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+-----------------------+
+| Argument | Direction | Datatype              |
++----------+-----------+-----------------------+
+| s_in     | in        | stream<axis_word, 0>& |
+| s_out    | out       | stream<axis_word, 0>& |
+| cmd      | in        | unsigned int          |
+| flags    | in        | unsigned int          |
+| status   | out       | unsigned int*         |
++----------+-----------+-----------------------+
+
+* SW-to-HW Mapping
++----------+--------------+-----------+---------------------------------------+
+| Argument | HW Interface | HW Type   | HW Info                               |
++----------+--------------+-----------+---------------------------------------+
+| s_in     | s_in         | interface |                                       |
+| s_out    | s_out        | interface |                                       |
+| cmd      | s_axi_CTRL   | register  | name=cmd offset=0x10 range=32         |
+| flags    | s_axi_CTRL   | register  | name=flags offset=0x18 range=32       |
+| status   | s_axi_CTRL   | register  | name=status offset=0x20 range=32      |
+| status   | s_axi_CTRL   | register  | name=status_ctrl offset=0x24 range=32 |
++----------+--------------+-----------+---------------------------------------+
+
+
+================================================================
+== Bind Op Report
+(Bind Op Report omitted in this archive copy; see the HLS project directory)
+================================================================
+== Storage Report
+================================================================
++-----------------------------------------------------------------------------------+---------------+-----------+------+------+--------+--------+---------------------------------------------------------------------------+--------+---------+------------------+
+| Name                                                                              | Usage         | Type      | BRAM | URAM | CE_REG | Pragma | Variable                                                                  | Impl   | Latency | Bitwidth, Depth, |
+|                                                                                   |               |           |      |      |        |        |                                                                           |        |         | Banks            |
++-----------------------------------------------------------------------------------+---------------+-----------+------+------+--------+--------+---------------------------------------------------------------------------+--------+---------+------------------+
+| + snn_infer                                                                       |               |           | 183  | 0    |        |        |                                                                           |        |         |                  |
+|   CTRL_s_axi_U                                                                    | interface     | s_axilite |      |      |        |        |                                                                           |        |         |                  |
+|   p_anonymous_namespace_RSTAR_U                                                   | ram_1p        |           | 2    |      | N      |        | p_anonymous_namespace_RSTAR                                               | auto   | 1       | 20, 1024, 1      |
+|   p_anonymous_namespace_R_U                                                       | ram_s2p       |           | 2    |      | N      |        | p_anonymous_namespace_R                                                   | auto   | 1       | 20, 1024, 1      |
+|   p_anonymous_namespace_D_U                                                       | ram_s2p       |           | 2    |      | N      |        | p_anonymous_namespace_D                                                   | auto   | 1       | 24, 1024, 1      |
+|   p_anonymous_namespace_DTH_U                                                     | ram_1p        |           | 2    |      | N      |        | p_anonymous_namespace_DTH                                                 | auto   | 1       | 21, 1024, 1      |
+|   p_anonymous_namespace_hdr_U                                                     | ram_2p        |           | 2    |      | N      |        | p_anonymous_namespace_hdr                                                 | auto   | 1       | 32, 32, 1        |
+|   p_anonymous_namespace_TH0_U                                                     | ram_1p        |           | 2    |      | N      |        | p_anonymous_namespace_TH0                                                 | auto   | 1       | 20, 1024, 1      |
+|   p_anonymous_namespace_KA_U                                                      | ram_1p        |           | 2    |      | N      |        | p_anonymous_namespace_KA                                                  | auto   | 1       | 20, 1024, 1      |
+|   p_anonymous_namespace_INV_U                                                     | ram_1p        |           | 1    |      | N      |        | p_anonymous_namespace_INV                                                 | auto   | 1       | 17, 1024, 1      |
+|   p_ZN12_GLOBAL_N_12W0E_0_U                                                       | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_0                                                   | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_1_U                                                       | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_1                                                   | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_2_U                                                       | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_2                                                   | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_3_U                                                       | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_3                                                   | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_4_U                                                       | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_4                                                   | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_5_U                                                       | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_5                                                   | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_6_U                                                       | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_6                                                   | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_7_U                                                       | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_7                                                   | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_8_U                                                       | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_8                                                   | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_9_U                                                       | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_9                                                   | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_10_U                                                      | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_10                                                  | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_11_U                                                      | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_11                                                  | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_12_U                                                      | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_12                                                  | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_13_U                                                      | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_13                                                  | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_14_U                                                      | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_14                                                  | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_12W0E_15_U                                                      | ram_2p        |           | 2    |      | N      | pragma | p_ZN12_GLOBAL_N_12W0E_15                                                  | bram   | 1       | 8, 3584, 1       |
+|   p_ZN12_GLOBAL_N_13W1TE_0_U                                                      | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_0                                                  | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_1_U                                                      | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_1                                                  | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_2_U                                                      | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_2                                                  | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_3_U                                                      | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_3                                                  | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_4_U                                                      | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_4                                                  | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_5_U                                                      | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_5                                                  | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_6_U                                                      | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_6                                                  | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_7_U                                                      | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_7                                                  | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_8_U                                                      | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_8                                                  | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_9_U                                                      | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_9                                                  | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_10_U                                                     | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_10                                                 | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_11_U                                                     | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_11                                                 | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_12_U                                                     | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_12                                                 | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_13_U                                                     | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_13                                                 | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_14_U                                                     | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_14                                                 | bram   | 1       | 8, 16384, 1      |
+|   p_ZN12_GLOBAL_N_13W1TE_15_U                                                     | ram_2p        |           | 8    |      | N      | pragma | p_ZN12_GLOBAL_N_13W1TE_15                                                 | bram   | 1       | 8, 16384, 1      |
+|   W2T_U                                                                           | ram_2p        |           | 1    |      | N      |        | W2T                                                                       | auto   | 1       | 8, 2048, 1       |
+|  + p_anonymous_namespace_step                                                     |               |           | 7    | 0    |        |        |                                                                           |        |         |                  |
+|    xq_U                                                                           | ram_1p array  |           |      |      | N      |        | xq                                                                        | auto   | 1       | 8, 7, 1          |
+|    xq_1_U                                                                         | ram_1p array  |           |      |      | N      |        | xq_1                                                                      | auto   | 1       | 8, 7, 1          |
+|    xq_2_U                                                                         | ram_1p array  |           |      |      | N      |        | xq_2                                                                      | auto   | 1       | 8, 7, 1          |
+|    xq_3_U                                                                         | ram_1p array  |           |      |      | N      |        | xq_3                                                                      | auto   | 1       | 8, 7, 1          |
+|    xq_4_U                                                                         | ram_1p array  |           |      |      | N      |        | xq_4                                                                      | auto   | 1       | 8, 7, 1          |
+|    xq_5_U                                                                         | ram_1p array  |           |      |      | N      |        | xq_5                                                                      | auto   | 1       | 8, 7, 1          |
+|    xq_6_U                                                                         | ram_1p array  |           |      |      | N      |        | xq_6                                                                      | auto   | 1       | 8, 7, 1          |
+|    xq_7_U                                                                         | ram_1p array  |           |      |      | N      |        | xq_7                                                                      | auto   | 1       | 8, 7, 1          |
+|    xq_8_U                                                                         | ram_1p array  |           |      |      | N      |        | xq_8                                                                      | auto   | 1       | 8, 7, 1          |
+|    xq_9_U                                                                         | ram_1p array  |           |      |      | N      |        | xq_9                                                                      | auto   | 1       | 8, 7, 1          |
+|    xq_10_U                                                                        | ram_1p array  |           |      |      | N      |        | xq_10                                                                     | auto   | 1       | 8, 7, 1          |
+|    xq_11_U                                                                        | ram_1p array  |           |      |      | N      |        | xq_11                                                                     | auto   | 1       | 8, 7, 1          |
+|    xq_12_U                                                                        | ram_1p array  |           |      |      | N      |        | xq_12                                                                     | auto   | 1       | 8, 7, 1          |
+|    xq_13_U                                                                        | ram_1p array  |           |      |      | N      |        | xq_13                                                                     | auto   | 1       | 8, 7, 1          |
+|    xq_14_U                                                                        | ram_1p array  |           |      |      | N      |        | xq_14                                                                     | auto   | 1       | 8, 7, 1          |
+|    xq_15_U                                                                        | ram_1p array  |           |      |      | N      |        | xq_15                                                                     | auto   | 1       | 8, 7, 1          |
+|    near_U                                                                         | ram_t2p array |           |      |      | N      |        | near                                                                      | auto   | 1       | 16, 32, 1        |
+|    ev_U                                                                           | ram_t2p array |           |      |      | N      |        | ev                                                                        | auto   | 1       | 8, 32, 1         |
+|    ev_1_U                                                                         | ram_t2p array |           |      |      | N      |        | ev_1                                                                      | auto   | 1       | 8, 32, 1         |
+|    I0_U                                                                           | ram_1p array  |           | 1    |      | N      |        | I0                                                                        | auto   | 1       | 23, 512, 1       |
+|    cnt_U                                                                          | ram_2p array  |           | 1    |      | N      |        | cnt                                                                       | auto   | 1       | 4, 1024, 1       |
+|    outw_U                                                                         | ram_t2p array |           |      |      | N      |        | outw                                                                      | auto   | 1       | 32, 31, 1        |
+|   + p_anonymous_namespace_step_Pipeline_VITIS_LOOP_259_4                          |               |           | 0    | 0    |        |        |                                                                           |        |         |                  |
+|     p_anonymous_namespace_sd_acc_U                                                | ram_s2p       |           |      |      | N      |        | p_anonymous_namespace_sd_acc                                              | auto   | 1       | 18, 32, 1        |
+|     p_anonymous_namespace_near_prev_U                                             | ram_1p        |           |      |      | N      |        | p_anonymous_namespace_near_prev                                           | auto   | 1       | 16, 32, 1        |
+|   + p_anonymous_namespace_step_Outline_VITIS_LOOP_316_10                          |               |           | 5    | 0    |        |        |                                                                           |        |         |                  |
+|     mul_32s_16ns_48_2_1_U277                                                      | ram_1p array  |           | 1    |      | N      |        | spk                                                                       | auto   | 1       | 9, 512, 1        |
+|     I1_15_U                                                                       | ram_2p array  |           |      |      | N      | yes    | I1_15                                                                     | lutram | 1       | 18, 32, 1        |
+|     I1_14_U                                                                       | ram_2p array  |           |      |      | N      | yes    | I1_14                                                                     | lutram | 1       | 18, 32, 1        |
+|     I1_13_U                                                                       | ram_2p array  |           |      |      | N      | yes    | I1_13                                                                     | lutram | 1       | 18, 32, 1        |
+|     I1_12_U                                                                       | ram_2p array  |           |      |      | N      | yes    | I1_12                                                                     | lutram | 1       | 18, 32, 1        |
+|     I1_11_U                                                                       | ram_2p array  |           |      |      | N      | yes    | I1_11                                                                     | lutram | 1       | 18, 32, 1        |
+|     I1_10_U                                                                       | ram_2p array  |           |      |      | N      | yes    | I1_10                                                                     | lutram | 1       | 18, 32, 1        |
+|     I1_9_U                                                                        | ram_2p array  |           |      |      | N      | yes    | I1_9                                                                      | lutram | 1       | 18, 32, 1        |
+|     I1_8_U                                                                        | ram_2p array  |           |      |      | N      | yes    | I1_8                                                                      | lutram | 1       | 18, 32, 1        |
+|     I1_7_U                                                                        | ram_2p array  |           |      |      | N      | yes    | I1_7                                                                      | lutram | 1       | 18, 32, 1        |
+|     I1_6_U                                                                        | ram_2p array  |           |      |      | N      | yes    | I1_6                                                                      | lutram | 1       | 18, 32, 1        |
+|     I1_5_U                                                                        | ram_2p array  |           |      |      | N      | yes    | I1_5                                                                      | lutram | 1       | 18, 32, 1        |
+|     I1_4_U                                                                        | ram_2p array  |           |      |      | N      | yes    | I1_4                                                                      | lutram | 1       | 18, 32, 1        |
+|     I1_3_U                                                                        | ram_2p array  |           |      |      | N      | yes    | I1_3                                                                      | lutram | 1       | 18, 32, 1        |
+|     I1_2_U                                                                        | ram_2p array  |           |      |      | N      | yes    | I1_2                                                                      | lutram | 1       | 18, 32, 1        |
+|     I1_1_U                                                                        | ram_2p array  |           |      |      | N      | yes    | I1_1                                                                      | lutram | 1       | 18, 32, 1        |
+|     I1_U                                                                          | ram_2p array  |           |      |      | N      | yes    | I1                                                                        | lutram | 1       | 18, 32, 1        |
+|    + p_anonymous_namespace_alif_tick_ap_int_23_s                                  |               |           | 2    | 0    |        |        |                                                                           |        |         |                  |
+|     + p_anonymous_namespace_alif_tick_ap_int_23_Pipeline_VITIS_LOOP_204_1         |               |           | 2    | 0    |        |        |                                                                           |        |         |                  |
+|       p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_M_U   | ram_s2p       |           | 1    |      | N      |        | p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_M   | auto   | 1       | 32, 512, 1       |
+|       p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_A_U   | ram_s2p       |           | 1    |      | N      |        | p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_A   | auto   | 1       | 16, 512, 1       |
+|    + p_anonymous_namespace_alif_tick_ap_int_18_s                                  |               |           | 2    | 0    |        |        |                                                                           |        |         |                  |
+|     + p_anonymous_namespace_alif_tick_ap_int_18_Pipeline_VITIS_LOOP_204_1         |               |           | 2    | 0    |        |        |                                                                           |        |         |                  |
+|       p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_M_1_U | ram_s2p       |           | 1    |      | N      |        | p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_M_1 | auto   | 1       | 32, 512, 1       |
+|       p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_A_2_U | ram_s2p       |           | 1    |      | N      |        | p_anonymous_namespace_step_stream_axis_word_0_stream_axis_word_0_bool_A_2 | auto   | 1       | 16, 512, 1       |
++-----------------------------------------------------------------------------------+---------------+-----------+------+------+--------+--------+---------------------------------------------------------------------------+--------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Ignored Pragmas
++-----------------+-------------------------------------------+--------------------------------+-----------------+
+| Type            | Options                                   | Location                       | Messages        |
++-----------------+-------------------------------------------+--------------------------------+-----------------+
+| UNROLL          |                                           | in step (snn_core.cpp:296)     | Not implemented |
+| ARRAY_PARTITION | variable = W1T cyclic factor = 16 dim = 2 | in snn_core (snn_core.cpp:486) | Not implemented |
+| ARRAY_PARTITION | variable = W0 cyclic factor = 16 dim = 2  | in snn_core (snn_core.cpp:488) | Not implemented |
++-----------------+-------------------------------------------+--------------------------------+-----------------+
+
+* Inferred Pragmas
++-----------------+----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------+
+| Type            | Options                          | Location                                                                                                                               | Inferred From                               |
++-----------------+----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------+
+| LOOP_FLATTEN    |                                  | loop VITIS_LOOP_142_3 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:142:27) in (anonymous namespace)::load (snn_core.cpp:142)   | pipeline snn_core.cpp:142 (Inferred Pragma) |
+| LOOP_FLATTEN    |                                  | loop VITIS_LOOP_148_5 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:148:27) in (anonymous namespace)::load (snn_core.cpp:148)   | pipeline snn_core.cpp:148 (Inferred Pragma) |
+| LOOP_FLATTEN    |                                  | loop VITIS_LOOP_154_7 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:154:27) in (anonymous namespace)::load (snn_core.cpp:154)   | pipeline snn_core.cpp:154 (Inferred Pragma) |
+| LOOP_FLATTEN    |                                  | loop VITIS_LOOP_160_9 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:160:27) in (anonymous namespace)::load (snn_core.cpp:160)   | pipeline snn_core.cpp:160 (Inferred Pragma) |
+| LOOP_FLATTEN    |                                  | loop VITIS_LOOP_75_2 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:75:26) in snn_infer (snn_core.cpp:75)                        | pipeline snn_core.cpp:76                    |
+| LOOP_FLATTEN    |                                  | loop VITIS_LOOP_92_2 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:92:26) in (anonymous namespace)::ta_update (snn_core.cpp:92) | pipeline snn_core.cpp:93                    |
+| LOOP_FLATTEN    |                                  | loop VITIS_LOOP_292_8 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:292:27) in (anonymous namespace)::step (snn_core.cpp:292)   | pipeline snn_core.cpp:293                   |
+| LOOP_FLATTEN    |                                  | loop VITIS_LOOP_328_13 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:328:32) in (anonymous namespace)::step (snn_core.cpp:328)  | pipeline snn_core.cpp:329                   |
+| ARRAY_PARTITION | dim=1 type=complete variable=O   | variable O in (anonymous namespace)::step (snn_core.cpp:309)                                                                           | syn.array_partition.complete_threshold=4    |
+| ARRAY_PARTITION | dim=1 type=complete variable=S   | variable S in (anonymous namespace)::step (snn_core.cpp:310)                                                                           | syn.array_partition.complete_threshold=4    |
+| ARRAY_PARTITION | dim=1 type=complete variable=tot | variable tot in (anonymous namespace)::step (snn_core.cpp:311)                                                                         | syn.array_partition.complete_threshold=4    |
+| ARRAY_PARTITION | dim=1 type=complete variable=co  | variable co in (anonymous namespace)::step (snn_core.cpp:336)                                                                          | syn.array_partition.complete_threshold=4    |
+| PIPELINE        |                                  | loop VITIS_LOOP_243_1 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:243:23) in (anonymous namespace)::step (snn_core.cpp:243)   | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_249_3 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:249:23) in (anonymous namespace)::step (snn_core.cpp:249)   | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_280_5 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:280:23) in (anonymous namespace)::step (snn_core.cpp:280)   | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_337_14 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:337:28) in (anonymous namespace)::step (snn_core.cpp:337)  | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_357_18 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:357:24) in (anonymous namespace)::step (snn_core.cpp:357)  | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_359_19 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:359:24) in (anonymous namespace)::step (snn_core.cpp:359)  | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_368_20 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:368:24) in (anonymous namespace)::step (snn_core.cpp:368)  | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_135_1 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:135:23) in (anonymous namespace)::load (snn_core.cpp:135)   | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_142_3 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:142:27) in (anonymous namespace)::load (snn_core.cpp:142)   | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_148_5 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:148:27) in (anonymous namespace)::load (snn_core.cpp:148)   | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_154_7 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:154:27) in (anonymous namespace)::load (snn_core.cpp:154)   | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_160_9 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:160:27) in (anonymous namespace)::load (snn_core.cpp:160)   | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_170_11 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:170:28) in (anonymous namespace)::load (snn_core.cpp:170)  | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_176_13 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:176:28) in (anonymous namespace)::load (snn_core.cpp:176)  | syn.compile.pipeline_loops=64               |
+| PIPELINE        |                                  | loop VITIS_LOOP_182_15 (C:/Users/hapos/Desktop/thesis/fpga/hls/snn_core.cpp:182:28) in (anonymous namespace)::load (snn_core.cpp:182)  | syn.compile.pipeline_loops=64               |
++-----------------+----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------+
+
+* Implemented Pragmas
++-----------------+-----------------------------------------------------------------+----------------------------------------------------------------------------+
+| Type            | Options                                                         | Location                                                                   |
++-----------------+-----------------------------------------------------------------+----------------------------------------------------------------------------+
+| ARRAY_PARTITION | dim=1 type=cyclic factor=16 variable=xq                         | in (anonymous namespace)::step (snn_core.cpp:242)                          |
+| ARRAY_PARTITION | dim=1 type=cyclic factor=16 variable=I1                         | in (anonymous namespace)::step (snn_core.cpp:286)                          |
+| LOOP_TRIPCOUNT  | max=8 min=1 avg=5                                               | in (anonymous namespace)step_outline_vitis_loop_316_10 (snn_core.cpp:317)  |
+| UNROLL          | factor=16                                                       | in (anonymous namespace)::step (snn_core.cpp:322)                          |
+| LOOP_TRIPCOUNT  | max=512 min=0 avg=30                                            | in (anonymous namespace)::step (snn_core.cpp:326)                          |
+| UNROLL          | factor=16                                                       | in (anonymous namespace)::step (snn_core.cpp:330)                          |
+| LOOP_TRIPCOUNT  | max=512 min=0 avg=16                                            | in (anonymous namespace)step_pipeline_vitis_loop_337_14 (snn_core.cpp:338) |
+| ARRAY_PARTITION | dim=2 type=cyclic factor=16 variable=(anonymous namespace)::W1T | in snn_infer (snn_infer.cpp:24)                                            |
+| ARRAY_PARTITION | dim=2 type=cyclic factor=16 variable=(anonymous namespace)::W0  | in snn_infer (snn_infer.cpp:27)                                            |
++-----------------+-----------------------------------------------------------------+----------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------------+-------------------------------------------+---------------------------------+
+| Type            | Options                                   | Location                        |
++-----------------+-------------------------------------------+---------------------------------+
+| PIPELINE        | II = 1                                    | in ta_reset (snn_core.cpp:76)   |
+| PIPELINE        | II = 1                                    | in ta_update (snn_core.cpp:93)  |
+| PIPELINE        | II = 1                                    | in alif_tick (snn_core.cpp:205) |
+| ARRAY_PARTITION | variable = xq cyclic factor = 16          | in step (snn_core.cpp:242)      |
+| PIPELINE        | II = 1                                    | in step (snn_core.cpp:260)      |
+| ARRAY_PARTITION | variable = I1 cyclic factor = 16          | in step (snn_core.cpp:286)      |
+| BIND_STORAGE    | variable = I1 type = ram_2p impl = lutram | in step (snn_core.cpp:287)      |
+| PIPELINE        | II = 1                                    | in step (snn_core.cpp:293)      |
+| LOOP_TRIPCOUNT  | min = 1 max = 8 avg = 5                   | in step (snn_core.cpp:317)      |
+| PIPELINE        | II = 1                                    | in step (snn_core.cpp:321)      |
+| UNROLL          | factor = 16                               | in step (snn_core.cpp:322)      |
+| LOOP_TRIPCOUNT  | min = 0 max = 512 avg = 30                | in step (snn_core.cpp:326)      |
+| PIPELINE        | II = 1                                    | in step (snn_core.cpp:329)      |
+| UNROLL          | factor = 16                               | in step (snn_core.cpp:330)      |
+| LOOP_TRIPCOUNT  | min = 0 max = 512 avg = 16                | in step (snn_core.cpp:338)      |
+| PIPELINE        | off                                       | in step (snn_core.cpp:342)      |
+| PIPELINE        | off                                       | in step (snn_core.cpp:350)      |
+| PIPELINE        | II = 1                                    | in ep_learn (snn_core.cpp:438)  |
+| PIPELINE        | II = 1                                    | in ep_learn (snn_core.cpp:455)  |
+| PIPELINE        | II = 1                                    | in ep_learn (snn_core.cpp:465)  |
+| INTERFACE       | axis port = s_in                          | in snn_core (snn_core.cpp:480)  |
+| INTERFACE       | axis port = s_out                         | in snn_core (snn_core.cpp:481)  |
+| INTERFACE       | s_axilite port = cmd bundle = CTRL        | in snn_core (snn_core.cpp:482)  |
+| INTERFACE       | s_axilite port = flags bundle = CTRL      | in snn_core (snn_core.cpp:483)  |
+| INTERFACE       | s_axilite port = status bundle = CTRL     | in snn_core (snn_core.cpp:484)  |
+| INTERFACE       | s_axilite port = return bundle = CTRL     | in snn_core (snn_core.cpp:485)  |
+| BIND_STORAGE    | variable = W1T type = ram_2p impl = bram  | in snn_core (snn_core.cpp:487)  |
+| BIND_STORAGE    | variable = W0 type = ram_2p impl = bram   | in snn_core (snn_core.cpp:489)  |
+| INTERFACE       | axis port = s_in                          | in snn_infer (snn_infer.cpp:12) |
+| INTERFACE       | axis port = s_out                         | in snn_infer (snn_infer.cpp:13) |
+| INTERFACE       | s_axilite port = cmd bundle = CTRL        | in snn_infer (snn_infer.cpp:14) |
+| INTERFACE       | s_axilite port = flags bundle = CTRL      | in snn_infer (snn_infer.cpp:15) |
+| INTERFACE       | s_axilite port = status bundle = CTRL     | in snn_infer (snn_infer.cpp:16) |
+| INTERFACE       | s_axilite port = return bundle = CTRL     | in snn_infer (snn_infer.cpp:17) |
+| ARRAY_PARTITION | variable = W1T cyclic factor = 16 dim = 2 | in snn_infer (snn_infer.cpp:24) |
+| BIND_STORAGE    | variable = W1T type = ram_2p impl = bram  | in snn_infer (snn_infer.cpp:25) |
+| ARRAY_PARTITION | variable = W0 cyclic factor = 16 dim = 2  | in snn_infer (snn_infer.cpp:27) |
+| BIND_STORAGE    | variable = W0 type = ram_2p impl = bram   | in snn_infer (snn_infer.cpp:28) |
++-----------------+-------------------------------------------+---------------------------------+
+
+

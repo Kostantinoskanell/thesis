@@ -1,0 +1,24 @@
+
+
+Implementation tool: Xilinx Vivado v.2026.1
+Project:             prj_snn_infer_xc7z020clg400-1_10ns_f4impl
+Solution:            sol
+Device target:       xc7z020-clg400-1
+Report date:         Sun Dec 13 14:42:00 +0200 2026
+
+#=== Post-Implementation Resource usage ===
+SLICE:         2809
+LUT:           7148
+FF:            7257
+DSP:             25
+BRAM:           188
+URAM:             0
+LATCH:            0
+SRL:             54
+CLB:              0
+
+#=== Final timing ===
+CP required:                     10.000
+CP achieved post-synthesis:      8.552
+CP achieved post-implementation: 9.891
+Timing met

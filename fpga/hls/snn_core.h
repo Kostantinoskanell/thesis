@@ -24,8 +24,9 @@
 //   flags bit 0 = ThreshAdapt on (update after every CMD_STEP)
 //   status      = number of saturation events since CMD_LOAD (diagnostic)
 //
-// Register / memory widths for synthesis (ap_int<N>), from the golden model's bounds with the
-// int8 preset (mem_bits 32, out_bits 40, leak_bits 16, Fa 12):
+// Register / memory widths (ap_int<N>), from the golden model's bounds with the int8 preset (mem_bits 32,
+// out_bits 40, leak_bits 16, Fa 12). F4: applied to the C++ types -- snn_types.h is the authoritative table
+// (with its header domain); the list below is the F1 summary:
 //   weights int8; direct input uint8; nearness uint16; sigma-delta accumulator int18;
 //   layer-0 held current int24; membranes int32 (saturating); adaptation uint15 (a <= 5, Fa 12);
 //   thresholds int32; leak product int48; readout membrane int32; readout sum int40;
@@ -34,6 +35,7 @@
 #include <cstdint>
 
 #include "hls_shim.h"
+#include "snn_types.h"
 
 namespace snn {
 constexpr int N_IN = 105;

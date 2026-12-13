@@ -14,7 +14,9 @@
 #   HLS_STEPS  comma list of csim,csynth,cosim,export (default csim,csynth)
 #              export = export_design -flow impl (Vivado synth + place & route of the IP, out-of-context)
 #   HLS_TAG    optional suffix of the project directory (variants)
-#   HLS_DEFS   extra -D defines for the design + testbench (e.g. -DSNN_W1T_URAM: W1T in UltraRAM, K26/KV260)
+#   HLS_DEFS   extra -D defines for the design + testbench (e.g. -DSNN_W1T_URAM: W1T in UltraRAM, K26/KV260;
+#              -DSNN_DIAG: PE_LEARN weight checksums computed by the IP, F3 behaviour;
+#              -DSNN_BRAM_OREG: W0 read through the BRAM output register, for 200 MHz on ZU3EG / K26)
 #   TB_MAX_FRAMES  (read by the testbenches) limit every pass / set to the first N frames, for cosim subsets
 #   HLS_TV     test-vector directory/directories, relative to fpga/hls (default tv / tv_f2/*)
 #
@@ -63,7 +65,8 @@ set_part $part
 create_clock -period $clk -name default
 
 set argv_tv [join [lmap d $tv { file normalize [file join $here $d] }] " "]
-if {"csim"   in $steps} { csim_design -argv $argv_tv }
+# F4: -O (optimised C-sim build): the ap_int datapath is ~20x slower than int64 at -O0
+if {"csim"   in $steps} { csim_design -O -argv $argv_tv }
 if {"csynth" in $steps} { csynth_design }
 if {"cosim"  in $steps} { cosim_design -argv $argv_tv -rtl verilog -trace_level none }
 if {"export" in $steps} { export_design -format ip_catalog -flow impl }

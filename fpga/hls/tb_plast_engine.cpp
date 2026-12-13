@@ -5,6 +5,10 @@
 // next STEP, so one wrong bit anywhere propagates to later words.
 // Usage: tb_plast_engine <set_dir> [<set_dir> ...]   (exit code 0 = bit-exact)
 // Env TB_MAX_FRAMES=N limits each set to its first N decisions (C/RTL co-simulation subsets).
+// F4: unless built with -DSNN_DIAG, the IP returns 0 in the two diagnostic words chk_W0 / chk_W2; in C-sim the
+// testbench then compares the golden words with snn_system_diag_checksums() (recomputed from the shared
+// memories after the LEARN); in C/RTL co-simulation (__RTL_SIMULATION__) the RTL's memories are not visible,
+// so those two words are not compared (counted and reported). All other words are compared in every build.
 #include <cstdio>
 #include <cstdlib>
 #include <string>
@@ -65,7 +69,7 @@ static int run_set(const std::string& dir) {
         std::fprintf(stderr, "vector sizes\n");
         return 2;
     }
-    int bad = 0, bad_frames = 0, first_bad = -1, actions = 0;
+    int bad = 0, bad_frames = 0, first_bad = -1, actions = 0, diag_tb = 0, diag_skip = 0;
     uint64_t changed_w0 = 0, changed_w2 = 0;
     for (int n = 0; n < n_frames; ++n) {
         const uint8_t* fr = &F[4 + 4 * (size_t)n * FW];
@@ -84,10 +88,31 @@ static int run_set(const std::string& dir) {
         snn_system(s_in, s_out, UNIT_CORE, CMD_STEP, 0u, &status);          // forward, TA off in the core
         for (int k = 0; k < 4; ++k) put(s_in, u32(&L[16 * (size_t)n + 4 * k]), k == 3);
         snn_system(s_in, s_out, UNIT_PE, pe::PE_LEARN, pe_flags, &status);  // TA + e-prop (SR)
+#if !defined(SNN_DIAG) && !defined(__RTL_SIMULATION__)
+        uint32_t tb_chk[2];
+        const bool tb_chk_valid = snn_system_diag_checksums(&tb_chk[0], &tb_chk[1]);
+#endif
         int fb = 0;
         for (int w = 0; w < EW; ++w) {
             axis_word o = s_out.read();
             const uint32_t exp = u32(&X[4 * ((size_t)n * EW + w)]);
+#ifndef SNN_DIAG
+            if (w == OUT_WORDS + 2 || w == OUT_WORDS + 3) {  // diagnostic weight checksums
+                if ((uint32_t)o.data != 0u) { std::fprintf(stderr, "diagnostic word %d not 0\n", w); ++bad; }
+#ifndef __RTL_SIMULATION__
+                if (tb_chk_valid) {
+                    o.data = tb_chk[w - OUT_WORDS - 2];  // compare the testbench recomputation instead
+                    ++diag_tb;
+                } else {
+                    o.data = exp;  // co-simulation post-check: the C model did not run, memories not observable
+                    ++diag_skip;
+                }
+#else
+                o.data = exp;  // not observable in co-simulation
+                ++diag_skip;
+#endif
+            }
+#endif
             const bool last_expected = (w == OUT_WORDS - 1) || (w == EW - 1);
             if ((bool)o.last != last_expected) { std::fprintf(stderr, "TLAST misplaced (word %d)\n", w); ++bad; }
             if ((uint32_t)o.data != exp) {
@@ -109,6 +134,12 @@ static int run_set(const std::string& dir) {
                 "decisions (first %d), actions equal %d/%d, W0 changes %llu, W2 changes %llu, LEARNs %u\n",
                 dir.c_str(), n_frames, n_file, EW, pe_flags, bad, bad_frames, first_bad, actions, n_frames,
                 (unsigned long long)changed_w0, (unsigned long long)changed_w2, status);
+#ifdef SNN_DIAG
+    std::printf("[%s] build SNN_DIAG: chk_W0 / chk_W2 computed by the IP and compared\n", dir.c_str());
+#else
+    std::printf("[%s] diagnostic words chk_W0 / chk_W2: %d compared via testbench recomputation from the memories, "
+                "%d not compared (co-simulation)\n", dir.c_str(), diag_tb, diag_skip);
+#endif
     return bad;
 }
 
@@ -117,5 +148,8 @@ int main(int argc, char** argv) {
     int total = 0;
     for (int a = 1; a < argc; ++a) total += run_set(argv[a]);
     std::printf(total ? "F2 C-SIM FAIL\n" : "F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)\n");
+#ifdef SNN_RANGE
+    total += snnt::range_report(stdout);
+#endif
     return total ? 1 : 0;
 }
