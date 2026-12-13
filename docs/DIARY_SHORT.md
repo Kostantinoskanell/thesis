@@ -72,6 +72,10 @@ the audited archives (after the 2026-12-08 audit and X1/X2). Video companion (no
     yaw), so the pre-registered no-harm test fails.
   - Safety trigger: AUROC 0.77 / 0.69, below the 0.85 target; safe mode cuts collisions on unfixable
     faults by 5–10 pts at almost no success cost.
+- **13 Dec**, F3 first real FPGA synthesis (Vitis HLS 2026.1, no board): SNN v2 inference fits a Zynq-7020
+  at 100 MHz after place-and-route, 173 µs per decision, still bit-exact. The on-chip learning engine (F2)
+  does not fit the 7020 (DSP 169 %, LUT 222 %); it fits a KV260 at ≈186 MHz. Hand estimates were 3–10× low
+  on DSP/LUT.
 
 ## Review 10 Dec — what to improve next
 1. **[DONE → X3, see above: the pathways carry the gain.]** **Navigation needs its own X2.** ReS-RMA-v2 also acts through hand-designed paths: LiDAR
