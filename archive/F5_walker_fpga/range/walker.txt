@@ -1,0 +1,37 @@
+[tv_walker/s0/] 2800 frames (7 episodes) x 26 words: 0 mismatching words, 0 mismatching frames, action words equal 2800/2800, saturations 0
+[tv_walker/s1/] 2800 frames (7 episodes) x 26 words: 0 mismatching words, 0 mismatching frames, action words equal 2800/2800, saturations 0
+[tv_walker/s2/] 2800 frames (7 episodes) x 26 words: 0 mismatching words, 0 mismatching frames, action words equal 2800/2800, saturations 0
+[tv_walker/stress/] 7000 frames (3 episodes) x 26 words: 0 mismatching words, 0 mismatching frames, action words equal 7000/7000, saturations 1466
+C-SIM PASS (walker, 15400 frames, bit-exact with the Python integer golden model)
+RANGE,c_t,1,17,-18174,16032,16,1,1920,0
+RANGE,k_t,0,24,185087,11813909,24,0,1920,0
+RANGE,ae_t,0,15,0,16384,15,0,5120,0
+RANGE,bias_t,1,17,-406,219,10,7,2016,0
+RANGE,bd_t,1,32,-494399200,1441012864,32,0,48,0
+RANGE,obs_t,1,16,-32766,32766,16,0,739200,0
+RANGE,lidx_t,0,11,0,1279,11,0,2351436,0
+RANGE,venc_t,0,20,0,1048575,20,0,14840254,0
+RANGE,md_t,0,24,10516407,11450526,24,0,15400,0
+RANGE,dacc_t,1,14,-518,340,11,3,1237575,0
+RANGE,(anon) int18,1,18,-47550,50894,17,1,61353600,0
+RANGE,dabs_t,0,17,0,50894,16,1,14784000,0
+RANGE,(anon) uint41,0,41,0,308440399750,39,2,14784000,0
+RANGE,(anon) int42,1,42,0,147076,19,23,14784000,0
+RANGE,vencp_t,0,21,0,1048673,21,0,14784000,0
+RANGE,(anon) int22,1,22,-16220,1032453,21,1,14784000,0
+RANGE,nidx_t,0,9,0,479,9,0,904675,0
+RANGE,acc_t,1,17,-760,462,11,6,106083088,0
+RANGE,th_t,0,17,513,1034,11,6,123200,0
+RANGE,cur_t,1,18,-9539,5834,15,3,15535296,0
+RANGE,volt_t,1,18,-31619,5834,16,2,15535296,0
+RANGE,(anon) int23,1,23,-6080,3696,14,9,15523200,0
+RANGE,curp_t,1,25,-9539,5834,15,10,15523200,0
+RANGE,(anon) int19,1,19,-131072,131072,19,0,108043462,0
+RANGE,voltp_t,1,20,-31619,5834,16,4,30427462,0
+RANGE,(anon) int20,1,20,-63238,2068,17,3,29808524,0
+RANGE,dprod_t,1,39,-4199142986,4476141684,34,5,184800,0
+RANGE,(anon) int40,1,40,-4005,4269,14,26,184800,0
+RANGE,(anon) int17,1,17,-32768,32768,17,0,554400,0
+RANGE,(anon) int16,1,16,-4005,4269,14,2,184800,0
+RANGE,act_t,1,16,-4005,4269,14,2,184800,0
+RANGE-SUMMARY 31 signals, 0 overflowing assignments

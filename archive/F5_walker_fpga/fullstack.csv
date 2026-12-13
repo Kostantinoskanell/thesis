@@ -1,0 +1,7 @@
+part,stack,LUT,FF,DSP,BRAM36,URAM,LUT_pct,DSP_pct,BRAM36_pct,URAM_pct,fits,sources
+7020,snn_infer,18562.0,18580.0,30.0,139.0,0,34.9,13.6,99.3,,True,navigator inference: F4 post-route (6.1); walker: F5 post-route; L-ReS-RMA adapter: F5 post-route
+7020,snn_system,36880.0,30436.0,137.0,174.0,0,69.3,62.3,124.3,,False,navigator inference + F2 learning: F4 post-route (6.2); walker: F5 post-route; L-ReS-RMA adapter: F5 post-route
+ZU3EG,snn_infer,47542,24233,27,129.5,0,67.4,7.5,60.0,,True,navigator inference: F4 HLS (4); walker: F5 HLS (_f5); L-ReS-RMA adapter: F5 HLS (_f5)
+ZU3EG,snn_system,87785,48244,131,164.0,0,124.4,36.4,75.9,,False,navigator inference + F2 learning: F4 HLS (4); walker: F5 HLS (_f5); L-ReS-RMA adapter: F5 HLS (_f5)
+K26,snn_infer,46752,22800,31,38.5,15,39.9,2.5,26.7,23.4,True,"navigator inference: F4 HLS, W1T in URAM (4); walker: F5 HLS (_f5uram); L-ReS-RMA adapter: F5 HLS (_f5)"
+K26,snn_system,51953,27326,143,74.0,15,44.4,11.5,51.4,23.4,True,"navigator inference + F2 learning: F4 post-route, W1T in URAM + SNN_BRAM_OREG (6.3); walker: F5 HLS (_f5uram); L-ReS-RMA adapter: F5 HLS (_f5)"

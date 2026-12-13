@@ -1,0 +1,317 @@
+
+
+================================================================
+== Vitis HLS Report for 'loco_adapter'
+================================================================
+* Date:           Sun Dec 13 21:41:15 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        prj_loco_adapter_xczu3eg-sbva484-1-i_5ns_f5
+* Solution:       sol (Vivado IP Flow Target)
+* Product family: zynquplus
+* Target device:  xczu3eg-sbva484-1-i
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  5.00 ns|  4.113 ns|     1.35 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+-----------+-----+-------+---------+
+    |  Latency (cycles) |  Latency (absolute)  |   Interval  | Pipeline|
+    |   min   |   max   |    min   |    max    | min |  max  |   Type  |
+    +---------+---------+----------+-----------+-----+-------+---------+
+    |        1|    15142|  5.000 ns|  75.710 us|    2|  15143|       no|
+    +---------+---------+----------+-----------+-----+-------+---------+
+
+    + Detail: 
+        * Instance: 
+        +---------------------------------------+----------------------------+---------+---------+-----------+-----------+-------+-------+---------+
+        |                                       |                            |  Latency (cycles) |   Latency (absolute)  |    Interval   | Pipeline|
+        |                Instance               |           Module           |   min   |   max   |    min    |    max    |  min  |  max  |   Type  |
+        +---------------------------------------+----------------------------+---------+---------+-----------+-----------+-------+-------+---------+
+        |grp_p_anonymous_namespace_step_fu_185  |p_anonymous_namespace_step  |    14917|    15140|  74.585 us|  75.700 us|  14917|  15140|       no|
+        |grp_p_anonymous_namespace_load_fu_303  |p_anonymous_namespace_load  |     3747|     3747|  18.735 us|  18.735 us|   3747|   3747|       no|
+        +---------------------------------------+----------------------------+---------+---------+-----------+-----------+-------+-------+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|      2|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        0|    3|    6828|  13105|    0|
+|Memory           |       16|    -|     139|    153|    0|
+|Multiplexer      |        -|    -|       0|   1182|    -|
+|Register         |        -|    -|     686|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |       16|    3|    7653|  14442|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      432|  360|  141120|  70560|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        3|   ~0|       5|     20|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +---------------------------------------+----------------------------+---------+----+------+-------+-----+
+    |                Instance               |           Module           | BRAM_18K| DSP|  FF  |  LUT  | URAM|
+    +---------------------------------------+----------------------------+---------+----+------+-------+-----+
+    |CTRL_s_axi_U                           |CTRL_s_axi                  |        0|   0|   150|    232|    0|
+    |grp_p_anonymous_namespace_load_fu_303  |p_anonymous_namespace_load  |        0|   0|   683|   1312|    0|
+    |grp_p_anonymous_namespace_step_fu_185  |p_anonymous_namespace_step  |        0|   3|  5995|  11561|    0|
+    +---------------------------------------+----------------------------+---------+----+------+-------+-----+
+    |Total                                  |                            |        0|   3|  6828|  13105|    0|
+    +---------------------------------------+----------------------------+---------+----+------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +------------------------------+----------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |            Memory            |                    Module                    | BRAM_18K| FF | LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +------------------------------+----------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |p_ZN12_GLOBAL_N_12WEE_0_U     |p_ZN12_GLOBAL_N_12WEE_0_RAM_1P_LUTRAM_1R1W    |        0|   8|  18|    0|   144|    8|     1|         1152|
+    |p_ZN12_GLOBAL_N_12WEE_1_U     |p_ZN12_GLOBAL_N_12WEE_0_RAM_1P_LUTRAM_1R1W    |        0|   8|  18|    0|   144|    8|     1|         1152|
+    |p_ZN12_GLOBAL_N_12WEE_2_U     |p_ZN12_GLOBAL_N_12WEE_0_RAM_1P_LUTRAM_1R1W    |        0|   8|  18|    0|   144|    8|     1|         1152|
+    |p_ZN12_GLOBAL_N_12WEE_3_U     |p_ZN12_GLOBAL_N_12WEE_0_RAM_1P_LUTRAM_1R1W    |        0|   8|  18|    0|   144|    8|     1|         1152|
+    |p_ZN12_GLOBAL_N_12WIE_0_U     |p_ZN12_GLOBAL_N_12WIE_0_RAM_1P_BRAM_1R1W      |        1|   0|   0|    0|   768|    8|     1|         6144|
+    |p_ZN12_GLOBAL_N_12WIE_1_U     |p_ZN12_GLOBAL_N_12WIE_0_RAM_1P_BRAM_1R1W      |        1|   0|   0|    0|   768|    8|     1|         6144|
+    |p_ZN12_GLOBAL_N_12WIE_2_U     |p_ZN12_GLOBAL_N_12WIE_0_RAM_1P_BRAM_1R1W      |        1|   0|   0|    0|   768|    8|     1|         6144|
+    |p_ZN12_GLOBAL_N_12WIE_3_U     |p_ZN12_GLOBAL_N_12WIE_0_RAM_1P_BRAM_1R1W      |        1|   0|   0|    0|   768|    8|     1|         6144|
+    |p_ZN12_GLOBAL_N_12WRE_0_U     |p_ZN12_GLOBAL_N_12WRE_0_RAM_1P_BRAM_1R1W      |        2|   0|   0|    0|  2304|    8|     1|        18432|
+    |p_ZN12_GLOBAL_N_12WRE_1_U     |p_ZN12_GLOBAL_N_12WRE_0_RAM_1P_BRAM_1R1W      |        2|   0|   0|    0|  2304|    8|     1|        18432|
+    |p_ZN12_GLOBAL_N_12WRE_2_U     |p_ZN12_GLOBAL_N_12WRE_0_RAM_1P_BRAM_1R1W      |        2|   0|   0|    0|  2304|    8|     1|        18432|
+    |p_ZN12_GLOBAL_N_12WRE_3_U     |p_ZN12_GLOBAL_N_12WRE_0_RAM_1P_BRAM_1R1W      |        2|   0|   0|    0|  2304|    8|     1|        18432|
+    |p_anonymous_namespace_AD_U    |p_anonymous_namespace_AD_RAM_1P_LUTRAM_1R1W   |        0|  23|  35|    0|    96|   23|     1|         2208|
+    |p_anonymous_namespace_BETA_U  |p_anonymous_namespace_BETA_RAM_AUTO_1R1W      |        1|   0|   0|    0|    96|   17|     1|         1632|
+    |p_anonymous_namespace_RHO_U   |p_anonymous_namespace_BETA_RAM_AUTO_1R1W      |        1|   0|   0|    0|    96|   17|     1|         1632|
+    |p_anonymous_namespace_BA_U    |p_anonymous_namespace_BETA_RAM_AUTO_1R1W      |        1|   0|   0|    0|    96|   17|     1|         1632|
+    |p_anonymous_namespace_VTH_U   |p_anonymous_namespace_BETA_RAM_AUTO_1R1W      |        1|   0|   0|    0|    96|   17|     1|         1632|
+    |p_anonymous_namespace_BE_U    |p_anonymous_namespace_BE_RAM_AUTO_1R1W        |        0|  17|   2|    0|     6|   17|     1|          102|
+    |p_anonymous_namespace_MBE_U   |p_anonymous_namespace_BE_RAM_AUTO_1R1W        |        0|  17|   2|    0|     6|   17|     1|          102|
+    |p_anonymous_namespace_MEM_U   |p_anonymous_namespace_MEM_RAM_1P_LUTRAM_1R1W  |        0|  24|  36|    0|    96|   24|     1|         2304|
+    |p_anonymous_namespace_OUTE_U  |p_anonymous_namespace_OUTE_RAM_AUTO_1R1W      |        0|  24|   3|    0|     6|   24|     1|          144|
+    |p_anonymous_namespace_SPK_U   |p_anonymous_namespace_SPK_RAM_1P_LUTRAM_1R1W  |        0|   2|   3|    0|    96|    2|     1|          192|
+    +------------------------------+----------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |Total                         |                                              |       16| 139| 153|    0| 13554|  271|    22|       114492|
+    +------------------------------+----------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------------------------------------+----------+----+---+----+------------+------------+
+    |                    Variable Name                   | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------------------------------------+----------+----+---+----+------------+------------+
+    |grp_p_anonymous_namespace_step_fu_185_s_out_TREADY  |       and|   0|  0|   2|           1|           1|
+    +----------------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                               |          |   0|  0|   2|           1|           1|
+    +----------------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------------------+----+-----------+-----+-----------+
+    |                 Name                | LUT| Input Size| Bits| Total Bits|
+    +-------------------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                            |  26|          5|    1|          5|
+    |p_ZN12_GLOBAL_N_12WEE_0_address0     |  14|          3|    8|         24|
+    |p_ZN12_GLOBAL_N_12WEE_0_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WEE_0_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WEE_1_address0     |  14|          3|    8|         24|
+    |p_ZN12_GLOBAL_N_12WEE_1_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WEE_1_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WEE_2_address0     |  14|          3|    8|         24|
+    |p_ZN12_GLOBAL_N_12WEE_2_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WEE_2_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WEE_3_address0     |  14|          3|    8|         24|
+    |p_ZN12_GLOBAL_N_12WEE_3_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WEE_3_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WIE_0_address0     |  14|          3|   10|         30|
+    |p_ZN12_GLOBAL_N_12WIE_0_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WIE_0_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WIE_1_address0     |  14|          3|   10|         30|
+    |p_ZN12_GLOBAL_N_12WIE_1_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WIE_1_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WIE_2_address0     |  14|          3|   10|         30|
+    |p_ZN12_GLOBAL_N_12WIE_2_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WIE_2_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WIE_3_address0     |  14|          3|   10|         30|
+    |p_ZN12_GLOBAL_N_12WIE_3_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WIE_3_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WRE_0_address0     |  14|          3|   12|         36|
+    |p_ZN12_GLOBAL_N_12WRE_0_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WRE_0_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WRE_1_address0     |  14|          3|   12|         36|
+    |p_ZN12_GLOBAL_N_12WRE_1_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WRE_1_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WRE_2_address0     |  14|          3|   12|         36|
+    |p_ZN12_GLOBAL_N_12WRE_2_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WRE_2_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_12WRE_3_address0     |  14|          3|   12|         36|
+    |p_ZN12_GLOBAL_N_12WRE_3_ce0          |  14|          3|    1|          3|
+    |p_ZN12_GLOBAL_N_12WRE_3_we0          |   9|          2|    1|          2|
+    |p_ZN12_GLOBAL_N_14E_RQE_0            |   9|          2|   18|         36|
+    |p_ZN12_GLOBAL_N_14E_RQE_1            |   9|          2|   18|         36|
+    |p_ZN12_GLOBAL_N_14E_RQE_2            |   9|          2|   18|         36|
+    |p_ZN12_GLOBAL_N_14E_RQE_3            |   9|          2|   18|         36|
+    |p_ZN12_GLOBAL_N_15E_ACTE_0           |   9|          2|   20|         40|
+    |p_ZN12_GLOBAL_N_15E_ACTE_1           |   9|          2|   20|         40|
+    |p_ZN12_GLOBAL_N_15E_ACTE_2           |   9|          2|   20|         40|
+    |p_ZN12_GLOBAL_N_15E_ACTE_3           |   9|          2|   20|         40|
+    |p_ZN12_GLOBAL_N_15E_SAGE_0           |   9|          2|   19|         38|
+    |p_ZN12_GLOBAL_N_15E_SAGE_1           |   9|          2|   19|         38|
+    |p_ZN12_GLOBAL_N_15E_SAGE_2           |   9|          2|   19|         38|
+    |p_ZN12_GLOBAL_N_15E_SAGE_3           |   9|          2|   19|         38|
+    |p_ZN12_GLOBAL_N_15E_URDE_0           |   9|          2|   23|         46|
+    |p_ZN12_GLOBAL_N_15E_URDE_1           |   9|          2|   23|         46|
+    |p_ZN12_GLOBAL_N_15E_URDE_2           |   9|          2|   23|         46|
+    |p_ZN12_GLOBAL_N_15E_URDE_3           |   9|          2|   23|         46|
+    |p_ZN12_GLOBAL_N_15E_URNE_0           |   9|          2|   23|         46|
+    |p_ZN12_GLOBAL_N_15E_URNE_1           |   9|          2|   23|         46|
+    |p_ZN12_GLOBAL_N_15E_URNE_2           |   9|          2|   23|         46|
+    |p_ZN12_GLOBAL_N_15E_URNE_3           |   9|          2|   23|         46|
+    |p_anonymous_namespace_AD_address0    |  14|          3|    7|         21|
+    |p_anonymous_namespace_AD_ce0         |  14|          3|    1|          3|
+    |p_anonymous_namespace_AD_d0          |  14|          3|   23|         69|
+    |p_anonymous_namespace_AD_we0         |  14|          3|    1|          3|
+    |p_anonymous_namespace_BA_address0    |  14|          3|    7|         21|
+    |p_anonymous_namespace_BA_ce0         |  14|          3|    1|          3|
+    |p_anonymous_namespace_BA_we0         |   9|          2|    1|          2|
+    |p_anonymous_namespace_BETA_address0  |  14|          3|    7|         21|
+    |p_anonymous_namespace_BETA_ce0       |  14|          3|    1|          3|
+    |p_anonymous_namespace_BETA_we0       |   9|          2|    1|          2|
+    |p_anonymous_namespace_BE_address0    |  14|          3|    3|          9|
+    |p_anonymous_namespace_BE_ce0         |  14|          3|    1|          3|
+    |p_anonymous_namespace_BE_we0         |   9|          2|    1|          2|
+    |p_anonymous_namespace_E_C            |   9|          2|   20|         40|
+    |p_anonymous_namespace_E_CW           |   9|          2|   19|         38|
+    |p_anonymous_namespace_E_SLIP         |   9|          2|   18|         36|
+    |p_anonymous_namespace_E_V            |   9|          2|   22|         44|
+    |p_anonymous_namespace_E_VW           |   9|          2|   19|         38|
+    |p_anonymous_namespace_E_W            |   9|          2|   22|         44|
+    |p_anonymous_namespace_MBE_address0   |  14|          3|    3|          9|
+    |p_anonymous_namespace_MBE_ce0        |  14|          3|    1|          3|
+    |p_anonymous_namespace_MBE_we0        |   9|          2|    1|          2|
+    |p_anonymous_namespace_MEM_address0   |  14|          3|    7|         21|
+    |p_anonymous_namespace_MEM_ce0        |  14|          3|    1|          3|
+    |p_anonymous_namespace_MEM_d0         |  14|          3|   24|         72|
+    |p_anonymous_namespace_MEM_we0        |  14|          3|    1|          3|
+    |p_anonymous_namespace_OUTE_address0  |  14|          3|    3|          9|
+    |p_anonymous_namespace_OUTE_ce0       |  14|          3|    1|          3|
+    |p_anonymous_namespace_OUTE_d0        |  14|          3|   24|         72|
+    |p_anonymous_namespace_OUTE_we0       |  14|          3|    1|          3|
+    |p_anonymous_namespace_RHO_address0   |  14|          3|    7|         21|
+    |p_anonymous_namespace_RHO_ce0        |  14|          3|    1|          3|
+    |p_anonymous_namespace_RHO_we0        |   9|          2|    1|          2|
+    |p_anonymous_namespace_SPK_address0   |  14|          3|    7|         21|
+    |p_anonymous_namespace_SPK_ce0        |  14|          3|    1|          3|
+    |p_anonymous_namespace_SPK_d0         |  14|          3|    2|          6|
+    |p_anonymous_namespace_SPK_we0        |  14|          3|    1|          3|
+    |p_anonymous_namespace_VTH_address0   |  14|          3|    7|         21|
+    |p_anonymous_namespace_VTH_ce0        |  14|          3|    1|          3|
+    |p_anonymous_namespace_VTH_we0        |   9|          2|    1|          2|
+    |p_anonymous_namespace_n_sat          |   9|          2|   32|         64|
+    |s_in_TREADY_int_regslice             |  14|          3|    1|          3|
+    |s_out_TDATA_int_regslice             |   9|          2|   64|        128|
+    +-------------------------------------+----+-----------+-----+-----------+
+    |Total                                |1182|        256|  925|       2131|
+    +-------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------------------------+----+----+-----+-----------+
+    |                        Name                        | FF | LUT| Bits| Const Bits|
+    +----------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                           |   4|   0|    4|          0|
+    |grp_p_anonymous_namespace_load_fu_303_ap_start_reg  |   1|   0|    1|          0|
+    |grp_p_anonymous_namespace_step_fu_185_ap_start_reg  |   1|   0|    1|          0|
+    |p_ZN12_GLOBAL_N_13hdrE_2                            |  17|   0|   17|          0|
+    |p_ZN12_GLOBAL_N_13hdrE_3                            |   6|   0|    6|          0|
+    |p_ZN12_GLOBAL_N_13hdrE_4                            |  17|   0|   17|          0|
+    |p_ZN12_GLOBAL_N_13hdrE_5                            |   6|   0|    6|          0|
+    |p_ZN12_GLOBAL_N_13hdrE_6                            |   6|   0|    6|          0|
+    |p_ZN12_GLOBAL_N_14E_RQE_0                           |  18|   0|   18|          0|
+    |p_ZN12_GLOBAL_N_14E_RQE_1                           |  18|   0|   18|          0|
+    |p_ZN12_GLOBAL_N_14E_RQE_2                           |  18|   0|   18|          0|
+    |p_ZN12_GLOBAL_N_14E_RQE_3                           |  18|   0|   18|          0|
+    |p_ZN12_GLOBAL_N_15E_ACTE_0                          |  20|   0|   20|          0|
+    |p_ZN12_GLOBAL_N_15E_ACTE_1                          |  20|   0|   20|          0|
+    |p_ZN12_GLOBAL_N_15E_ACTE_2                          |  20|   0|   20|          0|
+    |p_ZN12_GLOBAL_N_15E_ACTE_3                          |  20|   0|   20|          0|
+    |p_ZN12_GLOBAL_N_15E_SAGE_0                          |  19|   0|   19|          0|
+    |p_ZN12_GLOBAL_N_15E_SAGE_1                          |  19|   0|   19|          0|
+    |p_ZN12_GLOBAL_N_15E_SAGE_2                          |  19|   0|   19|          0|
+    |p_ZN12_GLOBAL_N_15E_SAGE_3                          |  19|   0|   19|          0|
+    |p_ZN12_GLOBAL_N_15E_URDE_0                          |  23|   0|   23|          0|
+    |p_ZN12_GLOBAL_N_15E_URDE_1                          |  23|   0|   23|          0|
+    |p_ZN12_GLOBAL_N_15E_URDE_2                          |  23|   0|   23|          0|
+    |p_ZN12_GLOBAL_N_15E_URDE_3                          |  23|   0|   23|          0|
+    |p_ZN12_GLOBAL_N_15E_URNE_0                          |  23|   0|   23|          0|
+    |p_ZN12_GLOBAL_N_15E_URNE_1                          |  23|   0|   23|          0|
+    |p_ZN12_GLOBAL_N_15E_URNE_2                          |  23|   0|   23|          0|
+    |p_ZN12_GLOBAL_N_15E_URNE_3                          |  23|   0|   23|          0|
+    |p_anonymous_namespace_E_C                           |  20|   0|   20|          0|
+    |p_anonymous_namespace_E_CW                          |  19|   0|   19|          0|
+    |p_anonymous_namespace_E_SLIP                        |  18|   0|   18|          0|
+    |p_anonymous_namespace_E_V                           |  22|   0|   22|          0|
+    |p_anonymous_namespace_E_VW                          |  19|   0|   19|          0|
+    |p_anonymous_namespace_E_W                           |  22|   0|   22|          0|
+    |p_anonymous_namespace_n_sat                         |  32|   0|   32|          0|
+    |s_out_TDATA_reg                                     |  64|   0|   64|          0|
+    +----------------------------------------------------+----+----+-----+-----------+
+    |Total                                               | 686|   0|  686|          0|
+    +----------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------+-----+-----+------------+--------------+--------------+
+|      RTL Ports     | Dir | Bits|  Protocol  | Source Object|    C Type    |
++--------------------+-----+-----+------------+--------------+--------------+
+|s_axi_CTRL_AWVALID  |   in|    1|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_AWREADY  |  out|    1|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_AWADDR   |   in|    6|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_WVALID   |   in|    1|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_WREADY   |  out|    1|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_WDATA    |   in|   32|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_WSTRB    |   in|    4|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_ARVALID  |   in|    1|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_ARREADY  |  out|    1|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_ARADDR   |   in|    6|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_RVALID   |  out|    1|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_RREADY   |   in|    1|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_RDATA    |  out|   32|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_RRESP    |  out|    2|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_BVALID   |  out|    1|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_BREADY   |   in|    1|       s_axi|          CTRL|       pointer|
+|s_axi_CTRL_BRESP    |  out|    2|       s_axi|          CTRL|       pointer|
+|ap_clk              |   in|    1|  ap_ctrl_hs|  loco_adapter|  return value|
+|ap_rst_n            |   in|    1|  ap_ctrl_hs|  loco_adapter|  return value|
+|interrupt           |  out|    1|  ap_ctrl_hs|  loco_adapter|  return value|
+|s_in_TDATA          |   in|   64|        axis|          s_in|       pointer|
+|s_in_TVALID         |   in|    1|        axis|          s_in|       pointer|
+|s_in_TREADY         |  out|    1|        axis|          s_in|       pointer|
+|s_out_TDATA         |  out|   64|        axis|         s_out|       pointer|
+|s_out_TVALID        |  out|    1|        axis|         s_out|       pointer|
+|s_out_TREADY        |   in|    1|        axis|         s_out|       pointer|
++--------------------+-----+-----+------------+--------------+--------------+
+

@@ -7,6 +7,7 @@
 #              snn_infer  = inference-only forward core (F3; CMD_LOAD / CMD_STEP / CMD_TA_RESET)
 #              snn_system = F2 system: snn_infer + plast_engine (TA + e-prop SR, no shadow weights)
 #              snn_core   = legacy F1 core incl. in-core e-prop with int32 shadow/anchor weights
+#              walker_infer = F5 spiking Go2 walker t2c_sp (CMD_LOAD / CMD_STEP), vectors tv_walker/*
 #   HLS_PART   xc7z020clg400-1 (PYNQ-Z2, Zynq-7020)
 #              xczu3eg-sbva484-1-i (Ultra96-V2, ZU3EG)
 #              xck26-sfvc784-2LV-c (Kria KV260)          (default xc7z020clg400-1)
@@ -51,6 +52,16 @@ if {$top eq "snn_core"} {
     set srcs {snn_system.cpp plast_engine.cpp}
     set tb   {tb_plast_engine.cpp}
     set tv   [envor HLS_TV [join [lsort [glob -nocomplain -directory $here -type d tv_f2/*]] " "]]
+} elseif {$top eq "walker_infer"} {
+    # F5: the spiking walker; testbench tb_walker.cpp over every tv_walker/* directory (scripts/f5_export_vectors.py)
+    set srcs {walker_infer.cpp}
+    set tb   {tb_walker.cpp}
+    set tv   [envor HLS_TV [join [lsort [glob -nocomplain -directory $here -type d tv_walker/*]] " "]]
+} elseif {$top eq "loco_adapter"} {
+    # F5 task 5: the L-ReS-RMA adapter; testbench tb_adapter.cpp over every tv_adapter/* directory (scripts/f5_adapter.py)
+    set srcs {loco_adapter.cpp}
+    set tb   {tb_adapter.cpp}
+    set tv   [envor HLS_TV [join [lsort [glob -nocomplain -directory $here -type d tv_adapter/*]] " "]]
 } else {
     error "unknown HLS_TOP $top"
 }

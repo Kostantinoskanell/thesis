@@ -5,6 +5,10 @@
 #   make tv_f2  -> F2 vectors (closed-loop MuJoCo episode + open-loop stress), scripts/f2_export_vectors.py
 #   make csim_f2 -> forward core + plasticity engine (snn_system) C-sim on tv_f2/* (exit 0 = bit-exact)
 #   make csim_infer -> inference-only top snn_infer (F3) on tv/ frozen + ThreshAdapt (exit 0 = bit-exact)
+#   make tv_walker  -> F5 walker vectors (closed-loop MuJoCo walking), scripts/f5_export_vectors.py
+#   make csim_walker -> spiking walker IP walker_infer (F5) on tv_walker/* (exit 0 = bit-exact)
+#   make csim_adapter / range_adapter -> L-ReS-RMA adapter IP loco_adapter (F5 task 5) on tv_adapter/*
+#   make range_walker -> SNN_RANGE build of the walker testbench (build/range/walker.txt; fails on any overflow)
 # F4 build variants (same sources, snn_types.h):
 #   (default)  narrow ap_int<W> types = the synthesised IP; diagnostic weight checksums recomputed by the
 #              testbench from the DUT memories
@@ -55,6 +59,40 @@ tv_f2:
 csim_f2: build/tb_plast_engine
 	./build/tb_plast_engine $(sort $(dir $(wildcard tv_f2/*/expected.bin)))
 
+# ---- F5 walker
+SRCS_WALKER := walker_infer.cpp walker_infer.h walker_types.h snn_types.h hls_shim.h
+TV_WALKER = $(sort $(dir $(wildcard tv_walker/*/expected.bin)))
+build/tb_walker: $(SRCS_WALKER) tb_walker.cpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) $(DEFS) -o $@ walker_infer.cpp tb_walker.cpp
+
+tv_walker:
+	cd ../.. && $(PY) scripts/f5_export_vectors.py
+
+csim_walker: build/tb_walker
+	./build/tb_walker $(TV_WALKER)
+
+range_walker:
+	mkdir -p build/range
+	$(CXX) $(RFLAGS) -o build/range/tb_walker walker_infer.cpp tb_walker.cpp
+	./build/range/tb_walker $(TV_WALKER) > build/range/walker.txt
+	grep -h "PASS\|FAIL\|RANGE-SUMMARY" build/range/walker.txt
+
+SRCS_ADAPTER := loco_adapter.cpp loco_adapter.h snn_types.h hls_shim.h
+TV_ADAPTER = $(sort $(dir $(wildcard tv_adapter/*/expected.bin)))
+build/tb_adapter: $(SRCS_ADAPTER) tb_adapter.cpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) $(DEFS) -o $@ loco_adapter.cpp tb_adapter.cpp
+
+csim_adapter: build/tb_adapter
+	./build/tb_adapter $(TV_ADAPTER)
+
+range_adapter:
+	mkdir -p build/range
+	$(CXX) $(RFLAGS) -o build/range/tb_adapter loco_adapter.cpp tb_adapter.cpp
+	./build/range/tb_adapter $(TV_ADAPTER) > build/range/adapter.txt
+	grep -h "PASS\|FAIL\|RANGE-SUMMARY" build/range/adapter.txt
+
 # range proof: separate binaries (build/range/), so they never mix with the default build
 RFLAGS := -std=c++17 -O1 -Wall -Wextra -Wno-unknown-pragmas -DSNN_RANGE
 range:
@@ -70,4 +108,4 @@ range:
 clean:
 	rm -rf build
 
-.PHONY: all tv csim csim_infer tv_f2 csim_f2 range clean
+.PHONY: all tv csim csim_infer tv_f2 csim_f2 range clean tv_walker csim_walker range_walker csim_adapter range_adapter

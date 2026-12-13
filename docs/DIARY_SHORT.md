@@ -79,6 +79,10 @@ the audited archives (after the 2026-12-08 audit and X1/X2). Video companion (no
 - **13 Dec**, F4 narrow integer types (still bit-exact, 0 overflows in the range proof): the on-chip learning
   system now **fits a Zynq-7020** after place-and-route at 100 MHz (BRAM 92 %, DSP 60 %, LUT 48 %) and meets
   200 MHz on a KV260. One learning decision ≈1.1 ms; inference shrank to 7.1k LUT / 25 DSP.
+- **13 Dec**, F5 spiking walker + locomotion adapter on FPGA: the integer-only walker still walks (3/216 falls vs
+  float 4/216) and is bit-exact in hardware; it needs only 2 DSP and 34.5 BRAM36 (42 µs/step). The adapter is 3 DSP
+  (not 0) and 10.5 BRAM36. Whole inference stack just fits a 7020 on paper (139/140 BRAM); with learning it needs a
+  ZU3EG or KV260.
 
 ## Review 10 Dec — what to improve next
 1. **[DONE → X3, see above: the pathways carry the gain.]** **Navigation needs its own X2.** ReS-RMA-v2 also acts through hand-designed paths: LiDAR

@@ -1,0 +1,71 @@
+[tv_adapter/s0/] 4800 frames (12 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 4800/4800, saturations 0
+[tv_adapter/s1/] 4800 frames (12 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 4800/4800, saturations 0
+[tv_adapter/s2/] 4759 frames (12 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 4759/4759, saturations 0
+[tv_adapter/ws0/] 2800 frames (7 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 2800/2800, saturations 0
+[tv_adapter/ws1/] 2800 frames (7 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 2800/2800, saturations 0
+[tv_adapter/ws2/] 2800 frames (7 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 2800/2800, saturations 0
+[tv_adapter/wstress/] 7000 frames (3 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 7000/7000, saturations 0
+C-SIM PASS (adapter, 29759 frames, bit-exact with the Python integer golden model)
+RANGE,evw_t,1,19,-44558,41788,17,2,29827,0
+RANGE,ev_t,0,22,0,482682,19,3,29827,0
+RANGE,ec_t,0,20,0,225547,18,2,29827,0
+RANGE,ew_t,0,22,0,641493,20,2,29827,0
+RANGE,ecw_t,0,19,0,146865,18,1,29827,0
+RANGE,eslip_t,0,18,0,196592,18,0,29827,0
+RANGE,m17_t,0,17,3277,96378,17,0,62290,0
+RANGE,erq_t,0,18,0,176888,18,0,119304,0
+RANGE,eact_t,0,20,0,297972,19,1,119304,0
+RANGE,eurn_t,1,23,0,672698,21,2,119304,0
+RANGE,eurd_t,0,23,0,1721935,21,2,119304,0
+RANGE,esag_t,1,19,-55141,55184,17,2,119304,0
+RANGE,mem_t,1,24,-1728934,831021,22,2,5720160,0
+RANGE,ad_t,0,23,0,1441928,21,2,2863296,0
+RANGE,spk_t,1,2,-1,1,2,0,2863296,0
+RANGE,oute_t,1,24,-85038,92531,18,6,178956,0
+RANGE,ob_t,1,16,-32766,32766,16,0,1428432,0
+RANGE,(anon) uint18,0,18,0,98333,17,1,148795,0
+RANGE,(anon) uint17,0,17,0,93437,17,0,1130842,0
+RANGE,(anon) int32,1,32,-575389596,1148153856,32,0,3630598,0
+RANGE,(anon) uint32,0,32,0,2917092905,32,0,476144,0
+RANGE,(anon) uint33,0,33,0,3024442337,32,1,476144,0
+RANGE,(anon) int18,1,18,-80372,96378,18,0,18700505,0
+RANGE,(anon) int36,1,36,-623140129,3024442337,33,3,18123231,0
+RANGE,(anon) int54,1,54,-12569385724620,66068942851765,47,7,17974436,0
+RANGE,(anon) int13,1,13,-2621,2621,13,0,357108,0
+RANGE,(anon) int15,1,15,-12288,12288,15,0,1190360,0
+RANGE,r_t,1,15,-12288,12288,15,0,357828,0
+RANGE,(anon) int14,1,14,-4915,4915,14,0,357108,0
+RANGE,feat_t,1,16,-4915,12288,15,1,952288,0
+RANGE,(anon) int16,1,16,-16381,16368,15,1,1071324,0
+RANGE,(anon) int17,1,17,-65506,65458,17,0,1368914,0
+RANGE,(anon) int19,1,19,-163840,196608,19,0,327349,0
+RANGE,(anon) int21,1,21,-140787,498330,20,1,743975,0
+RANGE,(anon) int23,1,23,-749194,1494969,22,1,565421,0
+RANGE,(anon) int24,1,24,-1728934,3798240,23,1,17736364,0
+RANGE,(anon) int20,1,20,-196608,361328,20,0,684457,0
+RANGE,(anon) uint34,0,34,0,4294967296,33,1,3940653,0
+RANGE,(anon) uint35,0,35,0,4294967296,33,2,6249390,0
+RANGE,(anon) uint2,0,2,1,1,1,1,3035418,0
+RANGE,(anon) int34,1,34,-369002727,515309568,30,4,148795,0
+RANGE,(anon) int22,1,22,-249585,1285952,22,0,416626,0
+RANGE,(anon) int25,1,25,-1579630,1441928,22,3,6189872,0
+RANGE,(anon) int38,1,38,-3289677383,3193691121,33,5,178554,0
+RANGE,(anon) int26,1,26,-1593293,2813418,23,3,3154454,0
+RANGE,(anon) int39,1,39,-4060592113,7373968578,34,5,119036,0
+RANGE,(anon) int35,1,35,-654162285,638255436,31,4,178554,0
+RANGE,(anon) uint24,0,24,5243,1727178,21,3,297590,0
+RANGE,(anon) uint23,0,23,0,672698,20,3,297590,0
+RANGE,(anon) uint36,0,36,0,2755371008,32,4,1677771,0
+RANGE,(anon) uint40,0,40,171802624,56596168704,36,4,297590,0
+RANGE,(anon) uint15,0,15,0,19890,15,0,1677771,0
+RANGE,(anon) uint39,0,39,5243,28298084352,35,4,4463850,0
+RANGE,acci_t,1,28,-2539220,2764786,23,5,94276512,0
+RANGE,accr_t,1,15,-1329,1352,12,3,277115808,0
+RANGE,(anon) int9,1,9,-127,127,8,1,291400128,0
+RANGE,(anon) int45,1,45,-244724945160,249473007330,39,6,2856864,0
+RANGE,(anon) int27,1,27,-233388,237916,19,8,2856864,0
+RANGE,inp_t,1,27,-360183,273523,20,7,2856864,0
+RANGE,(anon) int29,1,29,-1728934,831021,22,7,2856864,0
+RANGE,thr_t,0,24,22938,245771,18,6,2856864,0
+RANGE,acce_t,1,15,-1214,1276,12,3,17319738,0
+RANGE-SUMMARY 62 signals, 0 overflowing assignments

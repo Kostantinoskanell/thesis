@@ -1,0 +1,17 @@
+cond,arm,falls,n,task_fail,xy_err_survivors,e_mae
+none,Frozen,3,96,3,0.1539,
+none,ReS-float,1,96,2,0.158,0.0132
+none,int-Frozen,0,96,1,0.1602,
+none,int-ReS,2,96,3,0.1593,0.0115
+weak_RL_0.6,Frozen,25,96,39,0.2742,
+weak_RL_0.6,ReS-float,13,96,20,0.2245,0.0398
+weak_RL_0.6,int-Frozen,25,96,40,0.2819,
+weak_RL_0.6,int-ReS,14,96,19,0.2193,0.0381
+weak_FR_0.5,Frozen,65,96,65,0.1745,
+weak_FR_0.5,ReS-float,12,96,13,0.184,0.0343
+weak_FR_0.5,int-Frozen,62,96,63,0.1808,
+weak_FR_0.5,int-ReS,15,96,18,0.1872,0.0365
+weak_FL_0.5,Frozen,73,96,77,0.1932,
+weak_FL_0.5,ReS-float,22,96,26,0.2029,0.0356
+weak_FL_0.5,int-Frozen,73,96,78,0.2069,
+weak_FL_0.5,int-ReS,22,96,25,0.2018,0.0353

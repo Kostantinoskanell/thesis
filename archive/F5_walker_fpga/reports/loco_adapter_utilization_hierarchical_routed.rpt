@@ -1,0 +1,71 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sun Dec 13 21:55:39 2026
+| Host         : akk-pc1 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 8 -file ./report/loco_adapter_utilization_hierarchical_routed.rpt
+| Design       : bd_0_wrapper
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                                       Instance                                      |                                         Module                                        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| bd_0_wrapper                                                                        |                                                                                 (top) |       6449 |       6151 |     297 |    1 | 6633 |      4 |     13 |          3 |
+|   bd_0_i                                                                            |                                                                                  bd_0 |       6449 |       6151 |     297 |    1 | 6633 |      4 |     13 |          3 |
+|     hls_inst                                                                        |                                                                       bd_0_hls_inst_0 |       6449 |       6151 |     297 |    1 | 6633 |      4 |     13 |          3 |
+|       inst                                                                          |                                                          bd_0_hls_inst_0_loco_adapter |       6449 |       6151 |     297 |    1 | 6633 |      4 |     13 |          3 |
+|         (inst)                                                                      |                                                          bd_0_hls_inst_0_loco_adapter |          0 |          0 |       0 |    0 |  660 |      0 |      0 |          0 |
+|         CTRL_s_axi_U                                                                |                                               bd_0_hls_inst_0_loco_adapter_CTRL_s_axi |        118 |        118 |       0 |    0 |  150 |      0 |      0 |          0 |
+|         grp_p_anonymous_namespace_load_fu_303                                       |                               bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_load |        655 |        655 |       0 |    0 |  279 |      0 |      0 |          0 |
+|           (grp_p_anonymous_namespace_load_fu_303)                                   |                               bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_load |          2 |          2 |       0 |    0 |   87 |      0 |      0 |          0 |
+|           grp_p_anonymous_namespace_load_Pipeline_LB7_fu_320                        |                  bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_load_Pipeline_LB7 |         59 |         59 |       0 |    0 |   19 |      0 |      0 |          0 |
+|           grp_p_anonymous_namespace_load_Pipeline_RS_L_fu_184                       |                 bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_load_Pipeline_RS_L |        328 |        328 |       0 |    0 |   11 |      0 |      0 |          0 |
+|             flow_control_loop_pipe_sequential_init_U                                |                bd_0_hls_inst_0_loco_adapter_flow_control_loop_pipe_sequential_init_32 |        322 |        322 |       0 |    0 |    4 |      0 |      0 |          0 |
+|         grp_p_anonymous_namespace_step_fu_185                                       |                               bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_step |       5290 |       5244 |      45 |    1 | 5265 |      0 |      5 |          3 |
+|           (grp_p_anonymous_namespace_step_fu_185)                                   |                               bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_step |         52 |         52 |       0 |    0 |  608 |      0 |      0 |          0 |
+|           grp_p_anonymous_namespace_adapt_fu_357                                    |                              bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_adapt |       1290 |       1283 |       6 |    1 | 1308 |      0 |      0 |          1 |
+|             (grp_p_anonymous_namespace_adapt_fu_357)                                |                              bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_adapt |       1067 |       1067 |       0 |    0 | 1152 |      0 |      0 |          0 |
+|             grp_p_anonymous_namespace_adapt_Pipeline_FCI_fu_478                     |                 bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_adapt_Pipeline_FCI |         63 |         62 |       0 |    1 |   55 |      0 |      0 |          1 |
+|               (grp_p_anonymous_namespace_adapt_Pipeline_FCI_fu_478)                 |                 bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_adapt_Pipeline_FCI |         16 |         15 |       0 |    1 |   53 |      0 |      0 |          0 |
+|             grp_p_anonymous_namespace_adapt_Pipeline_FCR_fu_502                     |                 bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_adapt_Pipeline_FCR |         53 |         53 |       0 |    0 |   41 |      0 |      0 |          0 |
+|             grp_p_anonymous_namespace_adapt_Pipeline_ROK_fu_518                     |                 bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_adapt_Pipeline_ROK |         54 |         54 |       0 |    0 |   41 |      0 |      0 |          0 |
+|           grp_p_anonymous_namespace_extract_fu_282                                  |                            bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_extract |       3138 |       3138 |       0 |    0 | 3100 |      0 |      0 |          0 |
+|             (grp_p_anonymous_namespace_extract_fu_282)                              |                            bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_extract |       2080 |       2080 |       0 |    0 | 2535 |      0 |      0 |          0 |
+|             grp_p_anonymous_namespace_extract_Pipeline_FT_fu_958                    |                bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_extract_Pipeline_FT |        250 |        250 |       0 |    0 |   58 |      0 |      0 |          0 |
+|               (grp_p_anonymous_namespace_extract_Pipeline_FT_fu_958)                |                bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_extract_Pipeline_FT |        176 |        176 |       0 |    0 |   56 |      0 |      0 |          0 |
+|               flow_control_loop_pipe_sequential_init_U                              |                bd_0_hls_inst_0_loco_adapter_flow_control_loop_pipe_sequential_init_25 |         74 |         74 |       0 |    0 |    2 |      0 |      0 |          0 |
+|             grp_p_anonymous_namespace_extract_Pipeline_VITIS_LOOP_156_18_fu_937     | bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_extract_Pipeline_VITIS_LOOP_156_18 |        115 |        115 |       0 |    0 |   68 |      0 |      0 |          0 |
+|               (grp_p_anonymous_namespace_extract_Pipeline_VITIS_LOOP_156_18_fu_937) | bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_extract_Pipeline_VITIS_LOOP_156_18 |         59 |         59 |       0 |    0 |   66 |      0 |      0 |          0 |
+|               flow_control_loop_pipe_sequential_init_U                              |                bd_0_hls_inst_0_loco_adapter_flow_control_loop_pipe_sequential_init_23 |         56 |         56 |       0 |    0 |    2 |      0 |      0 |          0 |
+|             grp_p_anonymous_namespace_extract_Pipeline_VITIS_LOOP_156_1_fu_925      |  bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_extract_Pipeline_VITIS_LOOP_156_1 |        114 |        114 |       0 |    0 |   68 |      0 |      0 |          0 |
+|               (grp_p_anonymous_namespace_extract_Pipeline_VITIS_LOOP_156_1_fu_925)  |  bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_extract_Pipeline_VITIS_LOOP_156_1 |         59 |         59 |       0 |    0 |   66 |      0 |      0 |          0 |
+|               flow_control_loop_pipe_sequential_init_U                              |                bd_0_hls_inst_0_loco_adapter_flow_control_loop_pipe_sequential_init_22 |         55 |         55 |       0 |    0 |    2 |      0 |      0 |          0 |
+|             grp_p_anonymous_namespace_isqrt34_fu_883                                |                            bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_isqrt34 |        161 |        161 |       0 |    0 |  161 |      0 |      0 |          0 |
+|             grp_p_anonymous_namespace_udiv_sat_fu_901                               |                           bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_udiv_sat |        342 |        342 |       0 |    0 |  156 |      0 |      0 |          0 |
+|           grp_p_anonymous_namespace_shmul_fu_566                                    |                              bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_shmul |        423 |        423 |       0 |    0 |   87 |      0 |      0 |          2 |
+|             (grp_p_anonymous_namespace_shmul_fu_566)                                |                              bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_shmul |          8 |          8 |       0 |    0 |   53 |      0 |      0 |          0 |
+|             mul_36s_18s_51_5_1_U27                                                  |                                       bd_0_hls_inst_0_loco_adapter_mul_36s_18s_51_5_1 |        415 |        415 |       0 |    0 |   34 |      0 |      0 |          2 |
+|           grp_p_anonymous_namespace_step_Pipeline_FX_fu_347                         |                   bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_step_Pipeline_FX |        162 |        162 |       0 |    0 |   85 |      0 |      0 |          0 |
+|             (grp_p_anonymous_namespace_step_Pipeline_FX_fu_347)                     |                   bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_step_Pipeline_FX |        142 |        142 |       0 |    0 |   83 |      0 |      0 |          0 |
+|           grp_p_anonymous_namespace_step_Pipeline_OUT_E_fu_423                      |                bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_step_Pipeline_OUT_E |         77 |         77 |       0 |    0 |    6 |      0 |      0 |          0 |
+|             (grp_p_anonymous_namespace_step_Pipeline_OUT_E_fu_423)                  |                bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_step_Pipeline_OUT_E |         64 |         64 |       0 |    0 |    4 |      0 |      0 |          0 |
+|         p_anonymous_namespace_AD_U                                                  |              bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_AD_RAM_1P_LUTRAM_1R1W |         69 |         23 |      46 |    0 |   23 |      0 |      0 |          0 |
+|         p_anonymous_namespace_MEM_U                                                 |             bd_0_hls_inst_0_loco_adapter_p_anonymous_namespace_MEM_RAM_1P_LUTRAM_1R1W |         72 |         24 |      48 |    0 |   24 |      0 |      0 |          0 |
+|         regslice_both_s_in_U                                                        |                                            bd_0_hls_inst_0_loco_adapter_regslice_both |         51 |         51 |       0 |    0 |   69 |      0 |      0 |          0 |
+|         regslice_both_s_out_U                                                       |                                         bd_0_hls_inst_0_loco_adapter_regslice_both_13 |         42 |         42 |       0 |    0 |   71 |      0 |      0 |          0 |
++-------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

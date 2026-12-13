@@ -1,0 +1,55 @@
+frames: 709 of 709 in tv
+[frozen] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[ta] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[eprop] 709 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)
+In file included from snn_system.cpp:18:
+snn_infer.cpp: In function ‘void snn_infer(hls::stream<axis_word>&, hls::stream<axis_word>&, uint32_t, uint32_t, uint32_t*)’:
+snn_infer.cpp:10:100: warning: unused parameter ‘flags’ [-Wunused-parameter]
+   10 | void snn_infer(hls::stream<axis_word>& s_in, hls::stream<axis_word>& s_out, uint32_t cmd, uint32_t flags,
+      |                                                                                           ~~~~~~~~~^~~~~
+In file included from /mnt/c/AMDDesignTools/2026.1/Vitis/include/etc/ap_common.h:668,
+                 from /mnt/c/AMDDesignTools/2026.1/Vitis/include/ap_int.h:10,
+                 from snn_types.h:29,
+                 from plast_engine.h:41,
+                 from plast_engine.cpp:13:
+In member function ‘void ap_private<_AP_W, _AP_S, true>::clearUnusedBits() [with int _AP_W = 32; bool _AP_S = true]’,
+    inlined from ‘ap_private<_AP_W, _AP_S, true>::ap_private() [with int _AP_W = 32; bool _AP_S = true]’ at /mnt/c/AMDDesignTools/2026.1/Vitis/include/etc/ap_private.h:1683:20,
+    inlined from ‘ssdm_int_sim<_AP_W, _AP_S>::ssdm_int_sim() [with int _AP_W = 32; bool _AP_S = true]’ at /mnt/c/AMDDesignTools/2026.1/Vitis/include/etc/ap_common.h:663:3,
+    inlined from ‘ap_int_base<_AP_W, _AP_S>::ap_int_base() [with int _AP_W = 32; bool _AP_S = true]’ at /mnt/c/AMDDesignTools/2026.1/Vitis/include/etc/ap_int_base.h:193:24,
+    inlined from ‘ap_int<_AP_W>::ap_int() [with int _AP_W = 32]’ at /mnt/c/AMDDesignTools/2026.1/Vitis/include/ap_int.h:24:24,
+    inlined from ‘void {anonymous}::learn(hls::stream<axis_word>&, hls::stream<axis_word>&, uint32_t, int8_t (*)[105], const int8_t (*)[512], int8_t (*)[4], const snnt::recv_t (*)[8][512], const bool (*)[512], const snnt::xq_t*, snnt::dth_t (*)[512])’ at plast_engine.cpp:209:22:
+/mnt/c/AMDDesignTools/2026.1/Vitis/include/etc/ap_private.h:2244:27: warning: ‘Lout’ is used uninitialized [-Wuninitialized]
+ 2244 |             ? ((((int64_t)VAL) << (excess_bits)) >> (excess_bits))
+      |                           ^~~
+plast_engine.cpp: In function ‘void {anonymous}::learn(hls::stream<axis_word>&, hls::stream<axis_word>&, uint32_t, int8_t (*)[105], const int8_t (*)[512], int8_t (*)[4], const snnt::recv_t (*)[8][512], const bool (*)[512], const snnt::xq_t*, snnt::dth_t (*)[512])’:
+plast_engine.cpp:209:12: note: ‘Lout’ declared here
+  209 |     lout_t Lout[N_OUT];
+      |            ^~~~
+[tv_f2/cl/] 1861 (of 1861) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 1861/1861, W0 changes 956, W2 changes 1564, LEARNs 1861
+[tv_f2/cl/] diagnostic words chk_W0 / chk_W2: 3722 compared via testbench recomputation from the memories, 0 not compared (co-simulation)
+[tv_f2/ol/] 709 (of 709) decisions x 38 words (STEP + PE_LEARN, flags 3): 0 mismatching words, 0 mismatching decisions (first -1), actions equal 709/709, W0 changes 675385, W2 changes 2773, LEARNs 709
+[tv_f2/ol/] diagnostic words chk_W0 / chk_W2: 1418 compared via testbench recomputation from the memories, 0 not compared (co-simulation)
+F2 C-SIM PASS (forward + plasticity engine bit-exact with the golden model)
+frames: 709 of 709 in tv
+[frozen] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[ta] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+C-SIM PASS (bit-exact with the Python golden model)
+[tv_walker/s0/] 2800 frames (7 episodes) x 26 words: 0 mismatching words, 0 mismatching frames, action words equal 2800/2800, saturations 0
+[tv_walker/s1/] 2800 frames (7 episodes) x 26 words: 0 mismatching words, 0 mismatching frames, action words equal 2800/2800, saturations 0
+[tv_walker/s2/] 2800 frames (7 episodes) x 26 words: 0 mismatching words, 0 mismatching frames, action words equal 2800/2800, saturations 0
+[tv_walker/stress/] 7000 frames (3 episodes) x 26 words: 0 mismatching words, 0 mismatching frames, action words equal 7000/7000, saturations 1466
+C-SIM PASS (walker, 15400 frames, bit-exact with the Python integer golden model)
+[tv_adapter/s0/] 4800 frames (12 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 4800/4800, saturations 0
+[tv_adapter/s1/] 4800 frames (12 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 4800/4800, saturations 0
+[tv_adapter/s2/] 4759 frames (12 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 4759/4759, saturations 0
+[tv_adapter/ws0/] 2800 frames (7 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 2800/2800, saturations 0
+[tv_adapter/ws1/] 2800 frames (7 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 2800/2800, saturations 0
+[tv_adapter/ws2/] 2800 frames (7 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 2800/2800, saturations 0
+[tv_adapter/wstress/] 7000 frames (3 episodes) x 12 words: 0 mismatching words, 0 mismatching frames, e_hat words equal 7000/7000, saturations 0
+C-SIM PASS (adapter, 29759 frames, bit-exact with the Python integer golden model)
+C-SIM PASS (walker, 15400 frames, bit-exact with the Python integer golden model)
+RANGE-SUMMARY 31 signals, 0 overflowing assignments
+C-SIM PASS (adapter, 29759 frames, bit-exact with the Python integer golden model)
+RANGE-SUMMARY 62 signals, 0 overflowing assignments
+MAKE_EXIT 0

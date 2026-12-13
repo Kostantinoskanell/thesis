@@ -1,0 +1,12 @@
+float s0: falls 2/72 xy 0.155 (41 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_float_s0.json
+q8 s0: falls 1/72 xy 0.155 (43 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_q8_s0.json
+q8s16 s0: falls 3/72 xy 0.156 (38 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_q8s16_s0.json
+int_M3_FZ8 s0: falls 0/72 xy 0.151 (64 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_int_M3_FZ8_s0.json
+float s1: falls 0/72 xy 0.160 (32 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_float_s1.json
+q8 s1: falls 1/72 xy 0.161 (36 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_q8_s1.json
+q8s16 s1: falls 2/72 xy 0.166 (37 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_q8s16_s1.json
+int_M3_FZ8 s1: falls 1/72 xy 0.160 (66 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_int_M3_FZ8_s1.json
+float s2: falls 2/72 xy 0.165 (33 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_float_s2.json
+q8 s2: falls 3/72 xy 0.153 (35 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_q8_s2.json
+q8s16 s2: falls 1/72 xy 0.150 (38 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_q8s16_s2.json
+int_M3_FZ8 s2: falls 2/72 xy 0.154 (80 s) -> C:\Users\hapos\Desktop\thesis\archive\F5_walker_fpga\results\validate_int_M3_FZ8_s2.json

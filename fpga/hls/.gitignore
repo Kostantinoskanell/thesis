@@ -6,3 +6,5 @@ prj_*/
 *.log
 .Xil/
 .hls.failed
+tv_walker/
+tv_adapter/

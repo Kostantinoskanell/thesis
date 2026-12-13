@@ -68,6 +68,11 @@ milliwatt step on the board" claim unless a rail-level sensor is available.
 
 ## I2 — 0-DSP shift-add bipolar spiking adapter
 
+**Evidence 2026-12-13 (F5, locomotion adapter as built):** 3 DSP, not 0. Recurrent/readout are add/sub/skip, but the
+input layer takes real-valued features (3,072 MACs/step), leaks are not powers of 2, and the extractor has products.
+All-LUT multipliers reach 0 DSP at +1.6k LUT and ≈78 MHz. True 0-DSP needs model changes (power-of-2 leaks,
+spike-coded inputs) and retraining. See `archive/F5_walker_fpga/`.
+
 **Idea.** The ReS-RMA-v2 spikes are ternary {−1, 0, +1}, so synaptic ops are add/sub/skip.
 Constrain leak rates to β = 1 − 2⁻ᵏ (bit-shifts) and readout scales to powers of 2. Result:
 an online adapter with 0 DSP48 after synthesis.
