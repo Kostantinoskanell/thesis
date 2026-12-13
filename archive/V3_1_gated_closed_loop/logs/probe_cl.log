@@ -1,0 +1,123 @@
+('CL-Heur', 'none', 0, 66900, 2) 5s
+('CL-Heur', 'none', 0, 66901, 2) 7s
+('CL-Heur', 'none', 0, 66902, 2) 7s
+('CL-Heur', 'none', 1, 66900, 2) 7s
+('CL-Heur', 'none', 1, 66901, 2) 7s
+('CL-Heur', 'none', 1, 66902, 2) 7s
+('CL-Heur', 'none', 2, 66900, 2) 7s
+('CL-Heur', 'none', 2, 66901, 2) 8s
+('CL-Heur', 'none', 2, 66902, 2) 8s
+('CL-Heur', 'steer_pos', 0, 66900, 2) 8s
+('CL-Heur', 'steer_pos', 0, 66901, 2) 9s
+('CL-Heur', 'steer_pos', 0, 66902, 2) 9s
+('CL-Heur', 'steer_pos', 1, 66900, 2) 9s
+('CL-Heur', 'steer_pos', 1, 66901, 2) 9s
+('CL-Heur', 'steer_pos', 1, 66902, 2) 11s
+('CL-Heur', 'steer_pos', 2, 66900, 2) 11s
+('CL-Heur', 'steer_pos', 2, 66901, 2) 11s
+('CL-Heur', 'steer_pos', 2, 66902, 2) 11s
+('CL-Heur', 'steer_neg', 0, 66900, 2) 11s
+('CL-Heur', 'steer_neg', 0, 66901, 2) 14s
+('CL-Heur', 'steer_neg', 0, 66902, 2) 14s
+('CL-Heur', 'steer_neg', 1, 66900, 2) 14s
+('CL-Heur', 'steer_neg', 1, 66901, 2) 16s
+('CL-Heur', 'steer_neg', 1, 66902, 2) 16s
+('CL-Heur', 'steer_neg', 2, 66900, 2) 16s
+('CL-Heur', 'steer_neg', 2, 66901, 2) 16s
+('CL-Heur', 'steer_neg', 2, 66902, 2) 16s
+('CL-Heur', 'yaw_p60', 0, 66900, 2) 16s
+('CL-Heur', 'yaw_p60', 0, 66901, 2) 16s
+('CL-Heur', 'yaw_p60', 0, 66902, 2) 16s
+('CL-Heur', 'yaw_p60', 1, 66900, 2) 16s
+('CL-Heur', 'yaw_p60', 1, 66901, 2) 16s
+('CL-Heur', 'yaw_p60', 1, 66902, 2) 19s
+('CL-Heur', 'yaw_p60', 2, 66900, 2) 19s
+('CL-Heur', 'yaw_p60', 2, 66901, 2) 19s
+('CL-Heur', 'yaw_p60', 2, 66902, 2) 19s
+('CL-Heur', 'yaw_m45', 0, 66900, 2) 19s
+('CL-Heur', 'yaw_m45', 0, 66901, 2) 19s
+('CL-Heur', 'yaw_m45', 0, 66902, 2) 19s
+('CL-Heur', 'yaw_m45', 1, 66900, 2) 19s
+('CL-Heur', 'yaw_m45', 1, 66901, 2) 19s
+('CL-Heur', 'yaw_m45', 1, 66902, 2) 20s
+('CL-Heur', 'yaw_m45', 2, 66900, 2) 20s
+('CL-Heur', 'yaw_m45', 2, 66901, 2) 20s
+('CL-Heur', 'yaw_m45', 2, 66902, 2) 20s
+('CL-SNN', 'none', 0, 66900, 2) 20s
+('CL-SNN', 'none', 0, 66901, 2) 22s
+('CL-SNN', 'none', 0, 66902, 2) 22s
+('CL-SNN', 'none', 1, 66900, 2) 22s
+('CL-SNN', 'none', 1, 66901, 2) 22s
+('CL-SNN', 'none', 1, 66902, 2) 22s
+('CL-SNN', 'none', 2, 66900, 2) 22s
+('CL-SNN', 'none', 2, 66901, 2) 23s
+('CL-SNN', 'none', 2, 66902, 2) 23s
+('CL-SNN', 'steer_pos', 0, 66900, 2) 23s
+('CL-SNN', 'steer_pos', 0, 66901, 2) 24s
+('CL-SNN', 'steer_pos', 0, 66902, 2) 24s
+('CL-SNN', 'steer_pos', 1, 66900, 2) 24s
+('CL-SNN', 'steer_pos', 1, 66901, 2) 26s
+('CL-SNN', 'steer_pos', 1, 66902, 2) 28s
+('CL-SNN', 'steer_pos', 2, 66900, 2) 28s
+('CL-SNN', 'steer_pos', 2, 66901, 2) 28s
+('CL-SNN', 'steer_pos', 2, 66902, 2) 28s
+('CL-SNN', 'steer_neg', 0, 66900, 2) 28s
+('CL-SNN', 'steer_neg', 0, 66901, 2) 29s
+('CL-SNN', 'steer_neg', 0, 66902, 2) 30s
+('CL-SNN', 'steer_neg', 1, 66900, 2) 30s
+('CL-SNN', 'steer_neg', 1, 66901, 2) 30s
+('CL-SNN', 'steer_neg', 1, 66902, 2) 30s
+('CL-SNN', 'steer_neg', 2, 66900, 2) 30s
+('CL-SNN', 'steer_neg', 2, 66901, 2) 32s
+('CL-SNN', 'steer_neg', 2, 66902, 2) 32s
+('CL-SNN', 'yaw_p60', 0, 66900, 2) 32s
+('CL-SNN', 'yaw_p60', 0, 66901, 2) 32s
+('CL-SNN', 'yaw_p60', 0, 66902, 2) 32s
+('CL-SNN', 'yaw_p60', 1, 66900, 2) 32s
+('CL-SNN', 'yaw_p60', 1, 66901, 2) 33s
+('CL-SNN', 'yaw_p60', 1, 66902, 2) 33s
+('CL-SNN', 'yaw_p60', 2, 66900, 2) 33s
+('CL-SNN', 'yaw_p60', 2, 66901, 2) 34s
+('CL-SNN', 'yaw_p60', 2, 66902, 2) 34s
+('CL-SNN', 'yaw_m45', 0, 66900, 2) 34s
+('CL-SNN', 'yaw_m45', 0, 66901, 2) 36s
+('CL-SNN', 'yaw_m45', 0, 66902, 2) 36s
+('CL-SNN', 'yaw_m45', 1, 66900, 2) 36s
+('CL-SNN', 'yaw_m45', 1, 66901, 2) 36s
+('CL-SNN', 'yaw_m45', 1, 66902, 2) 36s
+('CL-SNN', 'yaw_m45', 2, 66900, 2) 36s
+('CL-SNN', 'yaw_m45', 2, 66901, 2) 36s
+('CL-SNN', 'yaw_m45', 2, 66902, 2) 36s
+
+# Part 2: V3 closed-loop arms (locked V3 configs), per-decision traces (EXPLORATORY)
+
+## CL-Heur none: 9 units; |phi| mean early(t<3) 14.44 late 16.57; |phi|>10 frac late 0.22; |psi_hat - true| late 16.54
+   residual r: mean -0.51, sd 6.50, nonzero 0.04; early mean|r| 2.03; r ~ 1 + wbar + b_hat_w: coef -0.39 -10.83 +36.10, R2 0.110
+   sign-run length of r (decisions, nonzero r): median 5, p90 18; frac decisions with run>=10: 0.01, >=25: 0.00
+## CL-Heur steer_pos: 9 units; |phi| mean early(t<3) 14.44 late 11.06; |phi|>10 frac late 0.29; |psi_hat - true| late 11.01
+   residual r: mean -0.30, sd 4.35, nonzero 0.02; early mean|r| 2.03; r ~ 1 + wbar + b_hat_w: coef -3.23 -4.69 +5.14, R2 0.077
+   sign-run length of r (decisions, nonzero r): median 4, p90 10; frac decisions with run>=10: 0.00, >=25: 0.00
+## CL-Heur steer_neg: 9 units; |phi| mean early(t<3) 14.44 late 16.23; |phi|>10 frac late 0.47; |psi_hat - true| late 16.18
+   residual r: mean -0.13, sd 5.24, nonzero 0.02; early mean|r| 2.03; r ~ 1 + wbar + b_hat_w: coef -1.53 +1.19 -2.34, R2 0.003
+   sign-run length of r (decisions, nonzero r): median 4, p90 11; frac decisions with run>=10: 0.00, >=25: 0.00
+## CL-Heur yaw_p60: 9 units; |phi| mean early(t<3) 14.44 late 65.23; |phi|>10 frac late 0.96; |psi_hat - true| late 15.71
+   residual r: mean +0.77, sd 7.51, nonzero 0.05; early mean|r| 2.03; r ~ 1 + wbar + b_hat_w: coef +0.66 -2.92 +12.34, R2 0.006
+   sign-run length of r (decisions, nonzero r): median 4, p90 10; frac decisions with run>=10: 0.01, >=25: 0.00
+## CL-Heur yaw_m45: 9 units; |phi| mean early(t<3) 14.44 late 40.66; |phi|>10 frac late 0.93; |psi_hat - true| late 16.00
+   residual r: mean -0.84, sd 6.04, nonzero 0.04; early mean|r| 2.03; r ~ 1 + wbar + b_hat_w: coef -0.83 -3.38 +7.83, R2 0.009
+   sign-run length of r (decisions, nonzero r): median 3, p90 9; frac decisions with run>=10: 0.00, >=25: 0.00
+## CL-SNN none: 9 units; |phi| mean early(t<3) 2.06 late 5.40; |phi|>10 frac late 0.08; |psi_hat - true| late 5.60
+   residual r: mean -0.15, sd 2.91, nonzero 0.99; early mean|r| 0.90; r ~ 1 + wbar + b_hat_w: coef -0.18 +1.50 +1.01, R2 0.009
+   sign-run length of r (decisions, nonzero r): median 13, p90 45; frac decisions with run>=10: 0.59, >=25: 0.31
+## CL-SNN steer_pos: 9 units; |phi| mean early(t<3) 2.06 late 8.95; |phi|>10 frac late 0.34; |psi_hat - true| late 9.01
+   residual r: mean -0.03, sd 0.64, nonzero 1.00; early mean|r| 0.90; r ~ 1 + wbar + b_hat_w: coef -0.32 -0.34 +0.49, R2 0.017
+   sign-run length of r (decisions, nonzero r): median 7, p90 42; frac decisions with run>=10: 0.43, >=25: 0.22
+## CL-SNN steer_neg: 9 units; |phi| mean early(t<3) 2.06 late 8.46; |phi|>10 frac late 0.39; |psi_hat - true| late 8.53
+   residual r: mean -0.06, sd 0.55, nonzero 1.00; early mean|r| 0.90; r ~ 1 + wbar + b_hat_w: coef +0.25 -0.12 +0.53, R2 0.010
+   sign-run length of r (decisions, nonzero r): median 5, p90 34; frac decisions with run>=10: 0.35, >=25: 0.16
+## CL-SNN yaw_p60: 9 units; |phi| mean early(t<3) 2.06 late 50.72; |phi|>10 frac late 0.90; |psi_hat - true| late 18.80
+   residual r: mean +2.39, sd 8.57, nonzero 0.99; early mean|r| 0.90; r ~ 1 + wbar + b_hat_w: coef +2.25 +3.01 +10.98, R2 0.027
+   sign-run length of r (decisions, nonzero r): median 24, p90 74; frac decisions with run>=10: 0.71, >=25: 0.49
+## CL-SNN yaw_m45: 9 units; |phi| mean early(t<3) 2.06 late 41.40; |phi|>10 frac late 0.89; |psi_hat - true| late 16.46
+   residual r: mean -1.56, sd 8.32, nonzero 0.99; early mean|r| 0.90; r ~ 1 + wbar + b_hat_w: coef -1.48 -10.82 +44.96, R2 0.074
+   sign-run length of r (decisions, nonzero r): median 25, p90 69; frac decisions with run>=10: 0.74, >=25: 0.50

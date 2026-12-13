@@ -169,7 +169,7 @@ goal after the board is bought and approved. Not a thesis claim.
 
 ## I6 — v3: closed-loop predictive-coding RMA ("ReS-RMA v3")
 
-**Added:** 2026-12-12 · **Status:** done → `archive/V3_closed_loop_rma/` (2026-12-13): closed loop +19.2 on out-of-range yaw for the spiking adapter, equivalent to a closed-loop heuristic; no-harm test failed (−2 to −5 pts). Follow-up: leaky / gated integrator. · **Source:** student ("4 innovations of v3", item 1)
+**Added:** 2026-12-12 · **Status:** done → `archive/V3_closed_loop_rma/` (2026-12-13): closed loop +19.2 on out-of-range yaw for the spiking adapter, equivalent to a closed-loop heuristic; no-harm test failed (−2 to −5 pts). Follow-up V3.1 (2026-12-13, `archive/V3_1_gated_closed_loop/`): leaky gated integrator keeps +15.2 and passes mean-13 non-inferiority; spiking loop still −3.8 on `none`; safety v2 AUROC 0.92 / 0.85. · **Source:** student ("4 innovations of v3", item 1)
 
 **Idea.** Feed the adapter's current estimate ê_{t−1} back into the reafference predictor, so the
 error it sees is the **post-correction** error δ_PC = measured − predicted(a_{t−1}, ê_{t−1}). An

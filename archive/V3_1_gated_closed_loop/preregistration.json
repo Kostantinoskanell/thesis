@@ -1,0 +1,475 @@
+{
+ "experiment": "V3.1: gated closed-loop ReS-RMA (fix V3's no-harm failure, keep the out-of-range gain) + safety trigger v2",
+ "created_local": "2026-12-13 13:35:10",
+ "created_utc": "2026-12-13T11:35:10Z",
+ "parent": "archive/V3_closed_loop_rma (commit 152db7a)",
+ "done_before_this_file": [
+  "exploratory design probe (seeds 66900-66902; design/probe_summary.txt): (1) open-loop warp read-out with ground-truth variants: the extractor's measured trapezoid rotation differs from the true heading increment by sd 0.2 deg/scan, uncorrelated with omega; the D42 chord half-angle sign is wrong (bias -omega DT) but its effect is small; post-onset spurious |psi| on steer is 0.4-0.6 deg in open loop; (2) V3 CL traces: CL-Heur locks onto the start transient (|phi| ~14 deg at t < 3 s); CL-SNN residuals on none/steer are small (sd 0.6-2.9 deg), long-correlated (sign runs 5-45 decisions) and NOT explained by yaw rate or b_hat_w (R^2 <= 0.02) -> psi_hat random-walks; (3) safety-v2 component smoke test (2 gated configs, 8 conditions): the scan-motion lag-bank stale statistic separates lidar_stale_50 (episode max ~1.8) from nominal (~0.1); y must skip the start transient (y not accumulated during the hold-off). The gate set, the grid and the stale detector were designed from this probe.",
+  "unit tests tests/test_rtma_closed_loop_gated.py 9/9 pass (logs/tests.log)",
+  "bit-check (bitcheck/bitcheck_result.txt, ALL OK): the V3.1 runner reproduces the archived V3 / D42 / X3 rows of all six parents on 3 units x 20 conditions; the gated classes with every gate off and V3's locked params reproduce V3's CL-Heur / CL-SNN rows; the v2 monitor with thresholds that fire is read-only (safe=None)"
+ ],
+ "platform": "Windows 11, MuJoCo 3.10.0, torch CPU (the D42 / X3 / V3 platform); <= 10 workers",
+ "arms": {
+  "Frozen, OL-SNN (= ReS-RMA-v2), OL-Heur (= Heuristic-Paths), CL-Heur, CL-SNN (V3 locked choice 307815f5...), Oracle-Paths (e_clip 3.0)": "V3 parents, all RE-RUN on the fresh seeds (no archived row is reused)",
+  "CL-Heur-G": "GatedClosedLoopHeuristicController, V3.1 choice.json params (screen GRID_HEUR); evaluated as MonitoredGatedCLHeur with the stage-2 thresholds and safe=None (read-only monitor)",
+  "CL-SNN-G": "GatedClosedLoopSNNController, choice.json (GRID_SNN); evaluated as MonitoredGatedCLSNN, safe=None",
+  "CL-SNN-G-leak": "ablation: V3 CL-SNN locked params (k_i 0.1, deadband 0.5, psi_max 90) + the chosen CL-SNN-G leak only (deconf off, ev_n 1, holdoff 0)",
+  "CL-SNN-G-dc": "ablation: V3 CL-SNN locked params + the de-confounded warp only (leak 0, ev_n 1, holdoff 0)",
+  "ablation_note": "Three arms only, for CPU (10 workers, shared with FPGA work): V3 CL-SNN (no gate), +leak, +deconf, and all gates (CL-SNN-G). The evidence gate (deadband threshold + sign persistence), the hold-off and the psi_max choice are attributed by elimination (CL-SNN-G vs the two single-gate arms). The heuristic family has no ablation arms."
+ },
+ "gates": {
+  "leak": "psi_hat <- (1 - leak) psi_hat + k_i r * active, every decision",
+  "deconf": "post-correction warp with the corrected chord direction (tx, ty) = d (cos(dth/2 - psi), sin(dth/2 - psi)) and the extractor's measured trapezoid rotation dth = 0.5 (w_prev + w) DT (the extractor already uses measured, not nominal, yaw rate; derivation in rtma_closed_loop_gated.py)",
+  "evidence": "active only if |r| >= deadband for ev_n consecutive decisions with the same sign (deadband is the evidence threshold)",
+  "holdoff": "no integration while t < holdoff_s (episode start; onset of every shift is 3 s)",
+  "anti_windup": "clip +-psi_max (as V3)"
+ },
+ "grid_heur": {
+  "h0": {
+   "k_i": 0.2,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.001,
+   "ev_n": 1,
+   "holdoff_s": 1.0
+  },
+  "h1": {
+   "k_i": 0.2,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.001,
+   "ev_n": 1,
+   "holdoff_s": 2.5
+  },
+  "h2": {
+   "k_i": 0.2,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.001,
+   "ev_n": 3,
+   "holdoff_s": 1.0
+  },
+  "h3": {
+   "k_i": 0.2,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.001,
+   "ev_n": 3,
+   "holdoff_s": 2.5
+  },
+  "h4": {
+   "k_i": 0.2,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.004,
+   "ev_n": 1,
+   "holdoff_s": 1.0
+  },
+  "h5": {
+   "k_i": 0.2,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.004,
+   "ev_n": 1,
+   "holdoff_s": 2.5
+  },
+  "h6": {
+   "k_i": 0.2,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.004,
+   "ev_n": 3,
+   "holdoff_s": 1.0
+  },
+  "h7": {
+   "k_i": 0.2,
+   "deadband_deg": 2.0,
+   "psi_max_deg": 180.0,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.004,
+   "ev_n": 3,
+   "holdoff_s": 2.5
+  }
+ },
+ "grid_snn": {
+  "s0": {
+   "k_i": 0.1,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.002,
+   "deadband_deg": 1.0,
+   "ev_n": 3,
+   "holdoff_s": 2.5,
+   "psi_max_deg": 90.0
+  },
+  "s1": {
+   "k_i": 0.1,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.006,
+   "deadband_deg": 1.0,
+   "ev_n": 3,
+   "holdoff_s": 1.0,
+   "psi_max_deg": 80.0
+  },
+  "s2": {
+   "k_i": 0.1,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.002,
+   "deadband_deg": 2.5,
+   "ev_n": 3,
+   "holdoff_s": 1.0,
+   "psi_max_deg": 90.0
+  },
+  "s3": {
+   "k_i": 0.1,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.006,
+   "deadband_deg": 2.5,
+   "ev_n": 3,
+   "holdoff_s": 2.5,
+   "psi_max_deg": 80.0
+  },
+  "s4": {
+   "k_i": 0.1,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.002,
+   "deadband_deg": 1.0,
+   "ev_n": 10,
+   "holdoff_s": 2.5,
+   "psi_max_deg": 80.0
+  },
+  "s5": {
+   "k_i": 0.1,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.006,
+   "deadband_deg": 1.0,
+   "ev_n": 10,
+   "holdoff_s": 1.0,
+   "psi_max_deg": 90.0
+  },
+  "s6": {
+   "k_i": 0.1,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.002,
+   "deadband_deg": 2.5,
+   "ev_n": 10,
+   "holdoff_s": 1.0,
+   "psi_max_deg": 80.0
+  },
+  "s7": {
+   "k_i": 0.1,
+   "lag_comp": false,
+   "deconf": true,
+   "leak": 0.006,
+   "deadband_deg": 2.5,
+   "ev_n": 10,
+   "holdoff_s": 2.5,
+   "psi_max_deg": 90.0
+  }
+ },
+ "grid_note": "CL-Heur-G: V3 CL-Heur base (k_i 0.2, deadband 2, psi_max 180) + deconf, full 2^3 in leak {0.001, 0.004}, ev_n {1, 3}, holdoff {1.0, 2.5} s. CL-SNN-G: V3 CL-SNN k_i 0.1 + deconf, 2^(5-2) resolution-III fraction in leak {0.002, 0.006} (A), deadband {1.0, 2.5} deg (B), ev_n {3, 10} (C), holdoff {1.0, 2.5} s (D = AB), psi_max {80, 90} deg (E = AC). 8 configs per estimator.",
+ "screen": {
+  "seeds": [
+   66000,
+   66009
+  ],
+  "conds": [
+   "yaw_p60",
+   "yaw_m60",
+   "yaw_p75",
+   "yaw_m45",
+   "yaw_ramp",
+   "yaw_flip_45",
+   "none",
+   "steer_pos",
+   "steer_neg"
+  ],
+  "arms": [
+   "Heuristic-Paths",
+   "ReS-RMA-v2",
+   "CL-Heur-G:h0",
+   "CL-Heur-G:h1",
+   "CL-Heur-G:h2",
+   "CL-Heur-G:h3",
+   "CL-Heur-G:h4",
+   "CL-Heur-G:h5",
+   "CL-Heur-G:h6",
+   "CL-Heur-G:h7",
+   "CL-SNN-G:s0",
+   "CL-SNN-G:s1",
+   "CL-SNN-G:s2",
+   "CL-SNN-G:s3",
+   "CL-SNN-G:s4",
+   "CL-SNN-G:s5",
+   "CL-SNN-G:s6",
+   "CL-SNN-G:s7"
+  ]
+ },
+ "screen_note": "9 conditions (oor6 + none + steer_pos + steer_neg) x 3 nets x 10 seeds x 4 eps per arm",
+ "choice_rule": "scripts/v31_choose.py, per G arm: harm = mean over {none, steer_pos, steer_neg} of (OL parent - config) success; score = oor6 mean - 2 * max(0, harm); highest score, ties within 0.5 pts -> lowest config index. choice.json + sha256 before any evaluation episode.",
+ "blocks": {
+  "d42": {
+   "seeds": [
+    66100,
+    66119
+   ],
+   "arms": [
+    "Frozen",
+    "ReS-RMA-v2",
+    "Heuristic-Paths",
+    "CL-Heur",
+    "CL-SNN",
+    "Oracle-Paths",
+    "CL-Heur-G",
+    "CL-SNN-G",
+    "CL-SNN-G-leak",
+    "CL-SNN-G-dc"
+   ],
+   "conds": [
+    "none",
+    "steer_pos",
+    "steer_neg",
+    "steer_extreme",
+    "lidar_yaw_pos",
+    "lidar_yaw_neg",
+    "lidar_yaw_45",
+    "cmd_latency",
+    "compound_sb_lat",
+    "compound_sb_yaw",
+    "triple_shift",
+    "steer_flip",
+    "yaw_flip",
+    "onset_offset_onset"
+   ]
+  },
+  "oor": {
+   "seeds": [
+    66100,
+    66119
+   ],
+   "arms": [
+    "Frozen",
+    "ReS-RMA-v2",
+    "Heuristic-Paths",
+    "CL-Heur",
+    "CL-SNN",
+    "Oracle-Paths",
+    "CL-Heur-G",
+    "CL-SNN-G",
+    "CL-SNN-G-leak",
+    "CL-SNN-G-dc"
+   ],
+   "conds": [
+    "yaw_p60",
+    "yaw_m60",
+    "yaw_p75",
+    "yaw_m45",
+    "yaw_ramp",
+    "yaw_flip_45"
+   ]
+  }
+ },
+ "eval_arms": [
+  "Frozen",
+  "ReS-RMA-v2",
+  "Heuristic-Paths",
+  "CL-Heur",
+  "CL-SNN",
+  "Oracle-Paths",
+  "CL-Heur-G",
+  "CL-SNN-G",
+  "CL-SNN-G-leak",
+  "CL-SNN-G-dc"
+ ],
+ "conditions": {
+  "d42_suite": [
+   "none",
+   "steer_pos",
+   "steer_neg",
+   "steer_extreme",
+   "lidar_yaw_pos",
+   "lidar_yaw_neg",
+   "lidar_yaw_45",
+   "cmd_latency",
+   "compound_sb_lat",
+   "compound_sb_yaw",
+   "triple_shift",
+   "steer_flip",
+   "yaw_flip",
+   "onset_offset_onset"
+  ],
+  "oor6": [
+   "yaw_p60",
+   "yaw_m60",
+   "yaw_p75",
+   "yaw_m45",
+   "yaw_ramp",
+   "yaw_flip_45"
+  ],
+  "harm_screen": [
+   "none",
+   "steer_pos",
+   "steer_neg"
+  ],
+  "stage2_faults_OOM5": [
+   "yaw_180",
+   "lidar_blackout",
+   "lidar_stale_50",
+   "steer_p150",
+   "steer_m150"
+  ]
+ },
+ "bitcheck": {
+  "units": [
+   [
+    0,
+    63000
+   ],
+   [
+    1,
+    63007
+   ],
+   [
+    2,
+    63014
+   ]
+  ],
+  "arms": [
+   "Frozen",
+   "ReS-RMA-v2",
+   "Heuristic-Paths",
+   "Oracle-Paths",
+   "CL-Heur",
+   "CL-SNN",
+   "CL-Heur-G0",
+   "CL-SNN-G0",
+   "CL-Heur-G:h0",
+   "CL-Heur-G:h0+mon",
+   "CL-SNN-G:s0",
+   "CL-SNN-G:s0+mon"
+  ]
+ },
+ "seeds": {
+  "v31": {
+   "probe (exploratory, before prereg)": "66900-66902",
+   "screen": "66000-66009",
+   "stage-2 calibration": "66000-66004 (screening seeds)",
+   "evaluation": "66100-66119",
+   "bit-check vs V3 (identity only)": "63000, 63007, 63014",
+   "env seed": "100 * seed + ep"
+  },
+  "used_before (checked disjoint)": {
+   "D42 eval/dose": "63000-63100",
+   "X1": "63000-63019, 63300-63359",
+   "X3": "63000-63019, 63100-63109, 64000-64004, 64900-64901",
+   "V3 screen / stage-4 calib": "65000-65009",
+   "V3 probe": "65900-65901",
+   "V3 eval": "63000-63019",
+   "RTMA (D34)": "61000-61019, 62000",
+   "S4/S5/E-series": "60000-60029",
+   "BL/E2b/E4/LC": "86000-88999 (+77000-77019, 80000-85999, 89000-89999, 90000-96699)",
+   "X2": "71000-75039, 77000-77019",
+   "LRTMA": "71000, 72000",
+   "RTMA training episodes": ">= 11,000,000 (env seeds)"
+  }
+ },
+ "hypotheses": {
+  "H1": "CL-SNN-G - OL-SNN on oor6 > 0 (keeps the gain). Supported = two-sided sign-flip p < 0.05 AND 95 % CI lower bound > 0. Reported with the share of the V3 gain retained: (CL-SNN-G - OL-SNN) / (CL-SNN - OL-SNN) on the fresh seeds (bootstrap CI), and relative to V3's archived +19.2.",
+  "H2": "non-inferiority on the D42 mean of 13 shifts: G - OL parent, margin -3 pts (90 % CI lower bound > -3), for BOTH CL-Heur-G (vs OL-Heur) and CL-SNN-G (vs OL-SNN). H2 holds only if both pass.",
+  "H3": "none: G - Frozen, TOST +-3 (90 % CI inside +-3) for both G arms. Pre-registered as UNDERPOWERED: with 60 units the V3 sd of unit differences on none (~17 pts) gives MDE80 ~6 pts and a 90 % CI half-width ~3.6 pts, so TOST +-3 can fail even at a true difference of 0. Reported with MDE80 and the smallest symmetric margin the 90 % CI supports.",
+  "H4": "CL-SNN-G - CL-Heur-G on oor6: TOST +-5 (expected equivalent); a significant difference is reported.",
+  "secondary": [
+   "H1b: CL-Heur-G - OL-Heur on oor6 > 0 (same rule as H1)",
+   "per-condition families (Holm over 20 conditions each): G - OL parent, G - V3 CL arm, G - Frozen, V3 CL - OL (replication)",
+   "G - V3 CL on oor6, mean13, none (does gating cost out-of-range gain / remove harm)",
+   "gate ablation: CL-SNN, CL-SNN-G-leak, CL-SNN-G-dc, CL-SNN-G vs OL-SNN and vs CL-SNN on oor6, mean13, none, steer2 (mean of steer_pos/neg)",
+   "Pathway-A duty on none; applied yaw on steer conditions (mean |phi| post onset, |phi_final| > 10 deg); overshoot (max sign(true)(phi - true), > 10 deg) and clip rate on oor6; time-to-compensate (|phi - true| < 5 deg); adapter firing after compensation (post-correction and open-loop adapter rates after t_comp); gate duty; evidence-blocked fraction"
+  ],
+  "verdict_rules": "per-condition: improves / harms = Holm p < 0.05 and 95 % CI excludes 0; equivalent = 90 % CI inside +-5; else n.s. Everything not listed above is exploratory."
+ },
+ "statistics": "unit = (net, seed), 60 per cell, unit success = mean of 4 episodes; paired differences; 95/90 % CI = hierarchical bootstrap (nets, then seeds within net; 10,000 reps, rng 20261213); p = two-sided sign-flip permutation (20,000); implemented in scripts/v31_analysis.py (hashed; self-tested on remapped V3 rows, which it reproduces: +19.2, -2.9, -2.0, -5.0, +1.3).",
+ "stage2_safety_v2_plan": {
+  "statistic": "per decision: y = EMA0.96 |post-correction residual| (deg; not accumulated during the integrator hold-off); f = EMA0.96 1[warp failed while moving]; s = EMA0.96 |b_hat_w|; st = EMA0.96 of the scan-motion lag-bank contrast m = clip(500 (e_now - min_alt e_alt), -5, 5) (alternatives: motion 12/25/37/50/62/75 decisions ago, no motion; exactly repeated scan while moving = 5); satres = 1[|psi_hat| >= psi_max] * 1[y >= 0.5 th_y]. Z = max(y/th_y, f/th_f, s/th_s, st/th_st, 2 satres). Trigger: Z > 1 for 25 decisions (1 s). Episode score = max_t Z_t. (src/nmc/controllers/rtma_safety_v2.py)",
+  "thresholds_rule": "per G arm and component: 99th percentile of the per-episode maximum over the calibration episodes (G arms with the locked choice, monitor th=None, 20 in-manifold conditions, seeds 66000-66004), floored at y 1.0, f 0.02, s 0.1, st 0.5; written into preregistration_stage2.json (+ sha256) BEFORE the main evaluation, because the main evaluation's G arms carry the read-only monitor",
+  "safe_modes": "both start with V3's 2 s half-speed phase; 'stop' = then brake (V3); 'evade' = then hold with a dodge reflex (nearest return < 1.2 m closing > 3 cm over 5 decisions -> 10 decisions turning away from it, or forward if it is behind)",
+  "faults_OOM5": [
+   "yaw_180",
+   "lidar_blackout",
+   "lidar_stale_50",
+   "steer_p150",
+   "steer_m150"
+  ],
+  "in_manifold_negatives": "the 20 main-evaluation conditions (D42 14 + oor6), all 60 eval units",
+  "runs": "G arms on OOM5 (monitor, safe=None); CL-{Heur,SNN}-G-{Stop,Evade} on OOM5 (all units) and on the D42 14 (units whose main-evaluation G rows contain a trigger are re-run; untriggered units are identical by construction and their rows are derived from the main evaluation; a deterministic sample of 1/12 of the untriggered units is re-run to verify identity); Frozen on OOM5",
+  "hypotheses": {
+   "H5a": "AUROC (episode score, OOM5 vs 20 in-manifold conditions) per G arm: CI lower bound >= 0.85 (hierarchical bootstrap over nets then seeds, 2,000 reps)",
+   "H5b": "safe mode cuts collisions on OOM5: Safe - G collision rate, 4 contrasts (2 arms x 2 modes), Holm 4; supported = Holm p < 0.05 and 95 % CI upper < 0",
+   "H5c": "success cost on the D42 suite (mean of 14 incl. none): Safe - G, non-inferior at -3 (90 % CI)",
+   "H5d": "the fixed-flag check: on yaw_180, CL-Heur-G-Stop - CL-Heur-G success, 95 % CI lower bound > -10 pts (V3's flag cost -49 pts)",
+   "H5e": "evade vs stop: collision rate on OOM5, Evade - Stop per arm (two-sided; secondary)",
+   "controls": "AUROC of the V3 rule on the same episodes (max(y/th_y, f/th_f, s/th_s, 2 sat_any), no stale term, unconditional saturation flag); per-fault detection rates, false alarms on in-manifold episodes (overall and per condition), detection delay"
+  }
+ },
+ "gifs": "(1) yaw_p60, panels OL-SNN / CL-SNN (V3) / CL-SNN-G: the first eval episode in the order (net 0..2, seed, ep) whose 3 outcomes are not all identical (SELECTED: divergent, not typical, labelled); (2) panels CL-SNN (V3) / CL-SNN-G (+ OL-SNN) on the first eval episode in the order (none, steer_pos, steer_neg; net; seed; ep) where V3 CL-SNN's max |applied yaw| > 10 deg and CL-SNN-G's < 5 deg (SELECTED by that rule; if none exists, reported and the CL-Heur pair is used); (3) psi traces: net 0, seed 66100, ep 0 (not selected) on none, steer_pos, yaw_p60, yaw_flip_45 for CL-Heur, CL-Heur-G, CL-SNN, CL-SNN-G; every replayed panel must reproduce its logged row (reached, collision, steps).",
+ "hashed_files": {
+  "src/nmc/controllers/rtma.py": "73b130f13cde722422e1495bc26928989b4707db158694c80e2d20ea720f3d55",
+  "src/nmc/controllers/rtma_heuristic.py": "0a363da11814b301993ccc3f07ee7a365801a892b73d50bac08bf956731b05d1",
+  "src/nmc/controllers/snn_v2.py": "e1fd476004c3712fb9153866cd6ce6bb6b4db6ee52e0d68c14a88dbae628a24f",
+  "src/nmc/controllers/thresh_integral.py": "463679a77be7e52de7c7e63bf02fbc25ede036db2f889cf01a83ea2dea28253a",
+  "src/nmc/envs/go2_nav_env.py": "eb581dd4de70c6582570695d55f6ce3b574449d309c2c7e5a3afac4c5675da2d",
+  "src/nmc/encoding/lidar_events.py": "efe5b4db613563069201ad1d74ab3721bb3cf33c1cb12882daa59196df5d3e61",
+  "scripts/rtma_v2_eval.py": "51c4561d5330a349788e7d80d8eddf861ac8c7b04f980201018cfc73d325aa0d",
+  "scripts/p2_shifts.py": "d41fbdac41cfd1b72b1ef24d74bf2b1c34ac2c5c6c733736af417a41c03e9deb",
+  "scripts/r4_shift_gifs.py": "3a661f2de6499c5f529f5b21d485c9d1860fa2ce937ccc2ace8a31b37b38d156",
+  "src/nmc/controllers/rtma_closed_loop.py": "5d5b387cefec42d5a6a9712bbfa4b967bddb13b4093f566819fe2a56cc1cdc35",
+  "src/nmc/controllers/rtma_safety.py": "a246052121264ad9457949d8448483648765be4e27239ecf2feb945ca1260ad0",
+  "scripts/v3_runner.py": "ca226b734a7c752277b6eb0bee18fe2c8a71a86898733cd35362c839c4bba42c",
+  "scripts/v3_safety.py": "ba983a43333d15a3837cadc089d94a0b233332f63d557fcb2507553e9780f35c",
+  "archive/V3_closed_loop_rma/choice.json": "307815f58a7e1793233b79ed8c4ceb04557af3a108246f51184be2cec684d7a7",
+  "archive/V3_closed_loop_rma/preregistration.json": "d5be43206b6ebe5cb4b1990bf85a6a19cdc4881490852ac01400c1d1c212bbb3",
+  "archive/X3_nav_heuristic_control/choice.json": "d7f70516f713bce52f97ea69d69847fdbe414f09e4db909d791b2207c1a8783a",
+  "src/nmc/controllers/rtma_closed_loop_gated.py": "bb2a633b2390d1612ec057ef4ef68f9a98b035a3474f527c8f283ddf2090d88f",
+  "src/nmc/controllers/rtma_safety_v2.py": "a07a07fb7680696947a670e4aaa1c83f6abc997493d3457bd358ced9e4fad349",
+  "scripts/v31_runner.py": "bf4da63b787c8a24cb60306210a210d5fe04b7c3c3863ccc3073b9e1d747c984",
+  "scripts/v31_choose.py": "70944474e61e960fc1125c4b405fa6e53d88cee297345b17d9fbd5f002131654",
+  "scripts/v31_analysis.py": "c587caffe8e3f5422cf7e42b7b9bd7433872c36f8e6f7f308fb47220d100cc0c",
+  "scripts/v31_prereg.py": "3d9190b7fe503f162fc244fcb96b3582ce3f80077d40d0f4af3d61a3d4d1d37f",
+  "scripts/v31_probe.py": "47584e15b28557d8beb32f192af8e47d8ad213c4f55cee65f4e063ffc1e69415",
+  "tests/test_rtma_closed_loop_gated.py": "9a8cd311b1e65ac6e55aeb8ef3a82cfd02e81d482b90714fabdb77f3dbfabb2f",
+  "archive/V3_1_gated_closed_loop/bitcheck/bitcheck_result.txt": "f364cebaa43a4d63cdcb7652b03153d638e9da401c5c3eac8748fba2ca0d1146",
+  "archive/V3_1_gated_closed_loop/design/probe_summary.txt": "957df4318140ca8a4a9d36135eb478b3020f1aa4a74db782e07e86e8838f427c",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed0_loading.npz": "e6a7fe7752fb01ee92b70510a148dece434ca9c520b748a7b090615d6e457257",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed1_loading.npz": "426196c0fb046cf90076b93615b7d3055d872a244ecf963c3e0d93d48ca7cc70",
+  "archive/S5_integral_threshold/loadings/snn_v2_seed2_loading.npz": "567c4e3760eeabf5cc4adca8ff54575b37de643214dce03372557467ef307516",
+  "assets/rtma/s1_jrtma_net0.pt": "1eaa60c34308c88db313903e6793ee8d795b999e02a11cbbc96b457420ba3740",
+  "assets/rtma/s1_jrtma_net1.pt": "22763aabfa7a1e0040283b1bfc08b06aa6d7f4b680c7bd5f9771a50243de6594",
+  "assets/rtma/s1_jrtma_net2.pt": "1579defe3f10f17bdb7eae0bd4448ea51e2869ddbc41b6ba12893e4df8ad7d6c",
+  "assets/rtma/s2_res_rma_v2_net0.pt": "f9098b9cd65ed28be10f970b1848d15025f226ec84deda9fc545acf8fcfce0c8",
+  "assets/rtma/s2_res_rma_v2_net1.pt": "9bf11270869f218341b4c9af394c090114b7f89b22f2c6944eeaec764e4441f8",
+  "assets/rtma/s2_res_rma_v2_net2.pt": "675dd47bc79bd2adf7c3ac082ccfe7f79825204f38093652df3f6449b3c21063",
+  "assets/snn_v2/snn_v2_seed0.pt": "a7dad956c5811eff0c9c6326ac61f7a27e7367f6e4069927d75422c348b20267",
+  "assets/snn_v2/snn_v2_seed1.pt": "4fb0731958aff16425a988a398c26380cc4b42ff161b125e28723792a0ae9c49",
+  "assets/snn_v2/snn_v2_seed2.pt": "6d42273c9c572be7e5ae81fb21f36aac19161d8f54670e14845208541539b8bb"
+ }
+}

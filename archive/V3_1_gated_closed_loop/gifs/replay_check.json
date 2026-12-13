@@ -1,0 +1,764 @@
+{
+ "rule": "re-drives episodes 0..ep of its unit (controller state carried exactly as in the runner) and must\nreproduce (reached, collision, steps) of each of them; replay_check.json records the comparison.\n  GIF 1  yaw_p60, OL-SNN / CL-SNN (V3) / CL-SNN-G: first eval episode in the order (net 0..2, seed, ep) whose 3\n         outcomes are not all identical. SELECTED (divergent), not typical.\n  GIF 2  OL-SNN / CL-SNN (V3) / CL-SNN-G on the first eval episode in the order (none, steer_pos, steer_neg; net; seed;\n         ep) where V3 CL-SNN's max |applied yaw| > 10 deg and CL-SNN-G's < 5 deg (SELECTED by rule). If none exists:\n         the same rule on CL-Heur / CL-Heur-G.\n  psi traces: net 0, seed 66100, ep 0 (not selected) on none, steer_pos, yaw_p60, yaw_flip_45 for CL-Heur,\n         CL-Heur-G, CL-SNN, CL-SNN-G (+ OL arms dotted).",
+ "gifs": [
+  {
+   "name": "v31_yaw_p60_net0_seed66100_ep1",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 66100,
+   "ep": 1,
+   "panels": {
+    "ReS-RMA-v2": {
+     "replay": [
+      [
+       1,
+       0,
+       245
+      ],
+      [
+       0,
+       1,
+       183
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       0,
+       245
+      ],
+      [
+       0,
+       1,
+       183
+      ]
+     ],
+     "match": true,
+     "final": "static collision",
+     "t_end": 7.32,
+     "max_abs_phi": 31.68
+    },
+    "CL-SNN": {
+     "replay": [
+      [
+       1,
+       0,
+       248
+      ],
+      [
+       1,
+       0,
+       343
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       0,
+       248
+      ],
+      [
+       1,
+       0,
+       343
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 13.72,
+     "max_abs_phi": 90.0
+    },
+    "CL-SNN-G": {
+     "replay": [
+      [
+       1,
+       0,
+       217
+      ],
+      [
+       1,
+       0,
+       323
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       0,
+       217
+      ],
+      [
+       1,
+       0,
+       323
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 12.92,
+     "max_abs_phi": 80.0
+    }
+   },
+   "gif": "gifs/v31_yaw_p60_net0_seed66100_ep1.gif",
+   "gif_kb": 364.2,
+   "all_match": true
+  },
+  {
+   "name": "v31_none_drift_CL-SNN-G_net0_seed66100_ep1",
+   "cond": "none",
+   "net": 0,
+   "seed": 66100,
+   "ep": 1,
+   "panels": {
+    "ReS-RMA-v2": {
+     "replay": [
+      [
+       1,
+       0,
+       232
+      ],
+      [
+       1,
+       0,
+       312
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       0,
+       232
+      ],
+      [
+       1,
+       0,
+       312
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 12.48,
+     "max_abs_phi": 2.97
+    },
+    "CL-SNN": {
+     "replay": [
+      [
+       1,
+       0,
+       228
+      ],
+      [
+       1,
+       0,
+       336
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       0,
+       228
+      ],
+      [
+       1,
+       0,
+       336
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 13.44,
+     "max_abs_phi": 16.32
+    },
+    "CL-SNN-G": {
+     "replay": [
+      [
+       1,
+       0,
+       232
+      ],
+      [
+       1,
+       0,
+       326
+      ]
+     ],
+     "csv": [
+      [
+       1,
+       0,
+       232
+      ],
+      [
+       1,
+       0,
+       326
+      ]
+     ],
+     "match": true,
+     "final": "goal",
+     "t_end": 13.04,
+     "max_abs_phi": 3.38
+    }
+   },
+   "gif": "gifs/v31_none_drift_CL-SNN-G_net0_seed66100_ep1.gif",
+   "gif_kb": 379.4,
+   "all_match": true
+  }
+ ],
+ "replays": [
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "none",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     218
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     218
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "none",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     218
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     218
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur-G",
+   "cond": "none",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     218
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     218
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "none",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     232
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     232
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "none",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     228
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     228
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN-G",
+   "cond": "none",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     232
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     232
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "steer_pos",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     358
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     358
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "steer_pos",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     358
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     358
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur-G",
+   "cond": "steer_pos",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     0,
+     1,
+     358
+    ]
+   ],
+   "csv": [
+    [
+     0,
+     1,
+     358
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "steer_pos",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     312
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     312
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "steer_pos",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     296
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     296
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN-G",
+   "cond": "steer_pos",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     318
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     318
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     244
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     244
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     231
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     231
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur-G",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     234
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     234
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     245
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     245
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     248
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     248
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN-G",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     217
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     217
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "Heuristic-Paths",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     230
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     230
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     215
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     215
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-Heur-G",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     219
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     219
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     234
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     234
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     225
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     225
+    ]
+   ],
+   "match": true
+  },
+  {
+   "fig": "psi_traces",
+   "arm": "CL-SNN-G",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 66100,
+   "ep": 0,
+   "replay": [
+    [
+     1,
+     0,
+     231
+    ]
+   ],
+   "csv": [
+    [
+     1,
+     0,
+     231
+    ]
+   ],
+   "match": true
+  }
+ ],
+ "all_match": true
+}

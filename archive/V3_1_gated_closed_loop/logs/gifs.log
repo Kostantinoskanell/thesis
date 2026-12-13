@@ -1,0 +1,11 @@
+v31_yaw_p60_net0_seed66100_ep1 ReS-RMA-v2: match True (static collision, t=7.3)
+v31_yaw_p60_net0_seed66100_ep1 CL-SNN: match True (goal, t=13.7)
+v31_yaw_p60_net0_seed66100_ep1 CL-SNN-G: match True (goal, t=12.9)
+v31_yaw_p60_net0_seed66100_ep1.gif: 51 frames, dpi 80, 570 KB
+v31_yaw_p60_net0_seed66100_ep1.gif: 40 frames, dpi 70, 364 KB
+v31_none_drift_CL-SNN-G_net0_seed66100_ep1 ReS-RMA-v2: match True (goal, t=12.5)
+v31_none_drift_CL-SNN-G_net0_seed66100_ep1 CL-SNN: match True (goal, t=13.4)
+v31_none_drift_CL-SNN-G_net0_seed66100_ep1 CL-SNN-G: match True (goal, t=13.0)
+v31_none_drift_CL-SNN-G_net0_seed66100_ep1.gif: 51 frames, dpi 80, 599 KB
+v31_none_drift_CL-SNN-G_net0_seed66100_ep1.gif: 39 frames, dpi 70, 379 KB
+all replays match: True

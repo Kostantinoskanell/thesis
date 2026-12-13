@@ -1,0 +1,34 @@
+{
+ "note": "value-level re-check of v31_safety.py analyze's derived-rows verification (its str cast compared '0' with '0.0' for sat_any/satres_any)",
+ "verification": {
+  "CL-Heur-G-Stop": {
+   "rows_compared": 260,
+   "identical": 260,
+   "differing_columns": {},
+   "triggered_units": 61,
+   "untriggered_units": 779
+  },
+  "CL-Heur-G-Evade": {
+   "rows_compared": 260,
+   "identical": 260,
+   "differing_columns": {},
+   "triggered_units": 61,
+   "untriggered_units": 779
+  },
+  "CL-SNN-G-Stop": {
+   "rows_compared": 272,
+   "identical": 272,
+   "differing_columns": {},
+   "triggered_units": 32,
+   "untriggered_units": 808
+  },
+  "CL-SNN-G-Evade": {
+   "rows_compared": 272,
+   "identical": 272,
+   "differing_columns": {},
+   "triggered_units": 32,
+   "untriggered_units": 808
+  }
+ },
+ "derived_rows_ok": true
+}

@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\hapos\miniconda3\envs\nmc\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\hapos\Desktop\thesis
+plugins: platformdirs-4.12.2
+collecting ... collected 9 items
+
+tests/test_rtma_closed_loop_gated.py::test_gates_off_bit_identical_to_v3[Heur] PASSED [ 11%]
+tests/test_rtma_closed_loop_gated.py::test_gates_off_bit_identical_to_v3[SNN] PASSED [ 22%]
+tests/test_rtma_closed_loop_gated.py::test_deconf_equals_v3_without_turning_and_chord_sign PASSED [ 33%]
+tests/test_rtma_closed_loop_gated.py::test_leak_evidence_holdoff_clip PASSED [ 44%]
+tests/test_rtma_closed_loop_gated.py::test_stale_lag_bank PASSED         [ 55%]
+tests/test_rtma_closed_loop_gated.py::test_saturation_needs_residual PASSED [ 66%]
+tests/test_rtma_closed_loop_gated.py::test_monitor_read_only[Heur] PASSED [ 77%]
+tests/test_rtma_closed_loop_gated.py::test_monitor_read_only[SNN] PASSED [ 88%]
+tests/test_rtma_closed_loop_gated.py::test_evade_turns_away PASSED       [100%]
+
+============================= 9 passed in 15.07s ==============================

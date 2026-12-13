@@ -1,0 +1,91 @@
+[2026-12-13 02:51:23] V3.1 bitcheck: 720 units, 720 to do, workers=10, MuJoCo 3.10.0 -> bitcheck_rows.csv
+  [02:51:34] 10/720 none CL-SNN-G0 net0 s63000 succ 0.75 | 0.2 min, eta 12 min
+  [02:51:39] 20/720 none CL-SNN-G0 net1 s63007 succ 0.50 | 0.3 min, eta 9 min
+  [02:51:44] 30/720 none CL-SNN-G:s0+mon net1 s63007 succ 0.75 | 0.3 min, eta 8 min
+  [02:51:54] 40/720 steer_pos CL-Heur net0 s63000 succ 0.25 | 0.5 min, eta 8 min
+  [02:52:01] 50/720 steer_pos Frozen net1 s63007 succ 0.50 | 0.6 min, eta 8 min
+  [02:52:13] 60/720 steer_pos Heuristic-Paths net2 s63014 succ 0.75 | 0.8 min, eta 9 min
+  [02:52:22] 70/720 steer_pos CL-SNN-G0 net2 s63014 succ 1.00 | 1.0 min, eta 9 min
+  [02:52:32] 80/720 steer_neg Frozen net1 s63007 succ 0.25 | 1.1 min, eta 9 min
+  [02:52:40] 90/720 steer_neg CL-SNN net1 s63007 succ 0.25 | 1.3 min, eta 9 min
+  [02:52:49] 100/720 steer_neg CL-SNN-G:s0 net1 s63007 succ 0.50 | 1.4 min, eta 9 min
+  [02:53:00] 110/720 steer_extreme Heuristic-Paths net0 s63000 succ 0.25 | 1.6 min, eta 9 min
+  [02:53:13] 120/720 steer_extreme Heuristic-Paths net1 s63007 succ 0.00 | 1.8 min, eta 9 min
+  [02:53:24] 130/720 steer_extreme CL-Heur-G:h0+mon net1 s63007 succ 0.00 | 2.0 min, eta 9 min
+  [02:53:38] 140/720 steer_extreme CL-SNN-G:s0+mon net1 s63007 succ 0.00 | 2.2 min, eta 9 min
+  [02:53:46] 150/720 lidar_yaw_pos CL-SNN-G0 net0 s63000 succ 0.50 | 2.4 min, eta 9 min
+  [02:53:51] 160/720 steer_extreme CL-SNN-G:s0+mon net2 s63014 succ 0.00 | 2.4 min, eta 9 min
+  [02:53:58] 170/720 lidar_yaw_pos Oracle-Paths net2 s63014 succ 0.75 | 2.6 min, eta 8 min
+  [02:54:04] 180/720 lidar_yaw_pos CL-SNN-G0 net2 s63014 succ 0.75 | 2.7 min, eta 8 min
+  [02:54:10] 190/720 lidar_yaw_neg CL-SNN-G0 net0 s63000 succ 0.50 | 2.8 min, eta 8 min
+  [02:54:16] 200/720 lidar_yaw_neg CL-SNN net1 s63007 succ 0.00 | 2.9 min, eta 7 min
+  [02:54:24] 210/720 lidar_yaw_neg CL-SNN-G:s0+mon net1 s63007 succ 1.00 | 3.0 min, eta 7 min
+  [02:54:28] 220/720 lidar_yaw_45 Oracle-Paths net0 s63000 succ 0.75 | 3.1 min, eta 7 min
+  [02:54:35] 230/720 lidar_yaw_45 Heuristic-Paths net1 s63007 succ 0.25 | 3.2 min, eta 7 min
+  [02:54:43] 240/720 lidar_yaw_45 Oracle-Paths net2 s63014 succ 0.75 | 3.3 min, eta 7 min
+  [02:54:50] 250/720 lidar_yaw_45 CL-Heur-G:h0+mon net2 s63014 succ 0.75 | 3.4 min, eta 6 min
+  [02:54:57] 260/720 cmd_latency CL-Heur-G:h0 net0 s63000 succ 0.25 | 3.5 min, eta 6 min
+  [02:55:03] 270/720 cmd_latency CL-SNN net1 s63007 succ 0.50 | 3.7 min, eta 6 min
+  [02:55:11] 280/720 cmd_latency CL-Heur net2 s63014 succ 0.25 | 3.8 min, eta 6 min
+  [02:55:20] 290/720 compound_sb_lat Oracle-Paths net0 s63000 succ 0.25 | 3.9 min, eta 6 min
+  [02:55:29] 300/720 compound_sb_lat Frozen net1 s63007 succ 0.25 | 4.1 min, eta 6 min
+  [02:55:38] 310/720 compound_sb_lat CL-SNN-G:s0 net1 s63007 succ 0.25 | 4.2 min, eta 6 min
+  [02:55:48] 320/720 compound_sb_lat CL-SNN net2 s63014 succ 0.75 | 4.4 min, eta 5 min
+  [02:55:58] 330/720 compound_sb_yaw CL-Heur-G:h0 net0 s63000 succ 0.50 | 4.6 min, eta 5 min
+  [02:56:04] 340/720 compound_sb_yaw Oracle-Paths net1 s63007 succ 0.25 | 4.7 min, eta 5 min
+  [02:56:14] 350/720 compound_sb_yaw Heuristic-Paths net2 s63014 succ 1.00 | 4.8 min, eta 5 min
+  [02:56:24] 360/720 triple_shift ReS-RMA-v2 net0 s63000 succ 0.50 | 5.0 min, eta 5 min
+  [02:56:32] 370/720 triple_shift CL-Heur-G:h0 net0 s63000 succ 0.75 | 5.1 min, eta 5 min
+  [02:56:40] 380/720 triple_shift CL-SNN-G0 net1 s63007 succ 0.25 | 5.3 min, eta 5 min
+  [02:56:48] 390/720 triple_shift CL-Heur-G0 net2 s63014 succ 0.50 | 5.4 min, eta 5 min
+  [02:56:59] 400/720 steer_flip ReS-RMA-v2 net0 s63000 succ 0.75 | 5.6 min, eta 4 min
+  [02:57:07] 410/720 steer_flip CL-SNN-G:s0 net0 s63000 succ 0.50 | 5.7 min, eta 4 min
+  [02:57:18] 420/720 steer_flip Oracle-Paths net2 s63014 succ 0.75 | 5.9 min, eta 4 min
+  [02:57:26] 430/720 yaw_flip ReS-RMA-v2 net0 s63000 succ 0.50 | 6.0 min, eta 4 min
+  [02:57:32] 440/720 yaw_flip CL-SNN-G0 net0 s63000 succ 0.50 | 6.1 min, eta 4 min
+  [02:57:37] 450/720 yaw_flip CL-Heur-G0 net1 s63007 succ 0.25 | 6.2 min, eta 4 min
+  [02:57:43] 460/720 yaw_flip CL-SNN-G:s0+mon net1 s63007 succ 0.50 | 6.3 min, eta 4 min
+  [02:57:49] 470/720 onset_offset_onset ReS-RMA-v2 net0 s63000 succ 0.50 | 6.4 min, eta 3 min
+  [02:57:55] 480/720 onset_offset_onset ReS-RMA-v2 net1 s63007 succ 0.25 | 6.5 min, eta 3 min
+  [02:58:01] 490/720 onset_offset_onset CL-Heur-G:h0+mon net1 s63007 succ 0.25 | 6.6 min, eta 3 min
+  [02:58:08] 500/720 onset_offset_onset CL-SNN net2 s63014 succ 0.75 | 6.7 min, eta 3 min
+  [02:58:15] 510/720 yaw_p60 CL-Heur-G0 net0 s63000 succ 0.50 | 6.8 min, eta 3 min
+  [02:58:19] 520/720 yaw_p60 Oracle-Paths net1 s63007 succ 0.25 | 6.9 min, eta 3 min
+  [02:58:25] 530/720 yaw_p60 Heuristic-Paths net2 s63014 succ 0.75 | 7.0 min, eta 3 min
+  [02:58:30] 540/720 yaw_m60 Heuristic-Paths net0 s63000 succ 0.25 | 7.1 min, eta 2 min
+  [02:58:34] 550/720 yaw_m60 Frozen net1 s63007 succ 0.00 | 7.2 min, eta 2 min
+  [02:58:39] 560/720 yaw_m60 CL-SNN net1 s63007 succ 0.25 | 7.3 min, eta 2 min
+  [02:58:45] 570/720 yaw_m60 CL-Heur-G0 net2 s63014 succ 1.00 | 7.4 min, eta 2 min
+  [02:58:51] 580/720 yaw_p75 CL-Heur net0 s63000 succ 0.25 | 7.4 min, eta 2 min
+  [02:58:57] 590/720 yaw_p75 CL-Heur-G:h0+mon net0 s63000 succ 0.50 | 7.6 min, eta 2 min
+  [02:59:04] 600/720 yaw_p75 ReS-RMA-v2 net2 s63014 succ 0.25 | 7.7 min, eta 2 min
+  [02:59:09] 610/720 yaw_p75 CL-SNN net2 s63014 succ 1.00 | 7.7 min, eta 1 min
+  [02:59:14] 620/720 yaw_m45 CL-Heur-G:h0 net0 s63000 succ 0.50 | 7.8 min, eta 1 min
+  [02:59:20] 630/720 yaw_m45 CL-Heur-G0 net1 s63007 succ 0.25 | 7.9 min, eta 1 min
+  [02:59:26] 640/720 yaw_m45 CL-Heur net2 s63014 succ 1.00 | 8.0 min, eta 1 min
+  [02:59:32] 650/720 yaw_ramp Oracle-Paths net0 s63000 succ 0.50 | 8.1 min, eta 1 min
+  [02:59:38] 660/720 yaw_ramp ReS-RMA-v2 net1 s63007 succ 0.50 | 8.2 min, eta 1 min
+  [02:59:43] 670/720 yaw_ramp Frozen net2 s63014 succ 0.75 | 8.3 min, eta 1 min
+  [02:59:49] 680/720 yaw_ramp CL-SNN net2 s63014 succ 0.75 | 8.4 min, eta 0 min
+  [02:59:55] 690/720 yaw_flip_45 Frozen net1 s63007 succ 0.00 | 8.5 min, eta 0 min
+  [02:59:59] 700/720 yaw_flip_45 CL-Heur net1 s63007 succ 0.50 | 8.6 min, eta 0 min
+  [03:00:05] 710/720 yaw_flip_45 Oracle-Paths net2 s63014 succ 0.75 | 8.7 min, eta 0 min
+  [03:00:09] 720/720 yaw_flip_45 CL-SNN-G:s0+mon net2 s63014 succ 0.75 | 8.7 min, eta 0 min
+[2026-12-13 03:00:10] bitcheck done (8.8 min)
+Frozen oor6 vs V3 eval_oor                                    : 72/72 rows identical (need 72) on 29 columns
+ReS-RMA-v2 oor6 vs V3 eval_oor                                : 72/72 rows identical (need 72) on 29 columns
+Heuristic-Paths oor6 vs V3 eval_oor                           : 72/72 rows identical (need 72) on 29 columns
+Oracle-Paths oor6 vs V3 eval_oor                              : 72/72 rows identical (need 72) on 29 columns
+Frozen D42-14 vs D42 rows                                     : 168/168 rows identical (need 168) on 10 columns
+ReS-RMA-v2 D42-14 vs D42 rows                                 : 168/168 rows identical (need 168) on 10 columns
+Heuristic-Paths D42-14 vs X3 rows                             : 168/168 rows identical (need 168) on 15 columns
+Oracle-Paths D42-14 vs X3 rows                                : 168/168 rows identical (need 168) on 15 columns
+CL-Heur 20 conds vs V3 eval_d42/oor                           : 240/240 rows identical (need 240) on 29 columns
+CL-Heur-G0 (gates off) 20 conds vs V3 CL-Heur                 : 240/240 rows identical (need 240) on 29 columns
+CL-SNN 20 conds vs V3 eval_d42/oor                            : 240/240 rows identical (need 240) on 29 columns
+CL-SNN-G0 (gates off) 20 conds vs V3 CL-SNN                   : 240/240 rows identical (need 240) on 29 columns
+CL-Heur-G:h0+mon (dummy thresholds, read-only) vs CL-Heur-G:h0: 240/240 rows identical (need 240) on 38 columns
+CL-SNN-G:s0+mon (dummy thresholds, read-only) vs CL-SNN-G:s0  : 240/240 rows identical (need 240) on 38 columns
+monitor dummy-threshold triggers fired in 397/480 +mon episodes (the read-only check is non-trivial only if > 0)
+units [(0, 63000), (1, 63007), (2, 63014)] x 20 conditions x 4 eps; MuJoCo 3.10.0 torch 2.13.0+cpu numpy 2.4.6 Windows-10-10.0.26300-SP0
+ALL OK: True

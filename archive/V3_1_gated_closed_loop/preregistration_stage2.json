@@ -1,0 +1,70 @@
+{
+ "experiment": "V3.1 stage 2: safety trigger v2 (addendum)",
+ "created_local": "2026-12-13 15:11:17",
+ "written_before": "any main-evaluation or stage-2 evaluation episode (seeds 66100-66119); calibration used seeds 66000-66004 only",
+ "thresholds_rule": "99.0th percentile of the per-episode maxima on the calibration episodes, floored {'y': 1.0, 'f': 0.02, 's': 0.1, 'st': 0.5}",
+ "thresholds": {
+  "CL-Heur-G": {
+   "y": 27.4557,
+   "f": 0.02,
+   "s": 0.899108,
+   "st": 0.866976
+  },
+  "CL-SNN-G": {
+   "y": 21.555391,
+   "f": 0.02,
+   "s": 0.909208,
+   "st": 1.019599
+  }
+ },
+ "q99_raw": {
+  "CL-Heur-G": {
+   "y": 27.4557,
+   "f": 0.0,
+   "s": 0.899108,
+   "st": 0.866976
+  },
+  "CL-SNN-G": {
+   "y": 21.555391,
+   "f": 0.0,
+   "s": 0.909208,
+   "st": 1.019599
+  }
+ },
+ "n_calibration_episodes": {
+  "CL-Heur-G": 1200,
+  "CL-SNN-G": 1200
+ },
+ "plan": {
+  "statistic": "per decision: y = EMA0.96 |post-correction residual| (deg; not accumulated during the integrator hold-off); f = EMA0.96 1[warp failed while moving]; s = EMA0.96 |b_hat_w|; st = EMA0.96 of the scan-motion lag-bank contrast m = clip(500 (e_now - min_alt e_alt), -5, 5) (alternatives: motion 12/25/37/50/62/75 decisions ago, no motion; exactly repeated scan while moving = 5); satres = 1[|psi_hat| >= psi_max] * 1[y >= 0.5 th_y]. Z = max(y/th_y, f/th_f, s/th_s, st/th_st, 2 satres). Trigger: Z > 1 for 25 decisions (1 s). Episode score = max_t Z_t. (src/nmc/controllers/rtma_safety_v2.py)",
+  "thresholds_rule": "per G arm and component: 99th percentile of the per-episode maximum over the calibration episodes (G arms with the locked choice, monitor th=None, 20 in-manifold conditions, seeds 66000-66004), floored at y 1.0, f 0.02, s 0.1, st 0.5; written into preregistration_stage2.json (+ sha256) BEFORE the main evaluation, because the main evaluation's G arms carry the read-only monitor",
+  "safe_modes": "both start with V3's 2 s half-speed phase; 'stop' = then brake (V3); 'evade' = then hold with a dodge reflex (nearest return < 1.2 m closing > 3 cm over 5 decisions -> 10 decisions turning away from it, or forward if it is behind)",
+  "faults_OOM5": [
+   "yaw_180",
+   "lidar_blackout",
+   "lidar_stale_50",
+   "steer_p150",
+   "steer_m150"
+  ],
+  "in_manifold_negatives": "the 20 main-evaluation conditions (D42 14 + oor6), all 60 eval units",
+  "runs": "G arms on OOM5 (monitor, safe=None); CL-{Heur,SNN}-G-{Stop,Evade} on OOM5 (all units) and on the D42 14 (units whose main-evaluation G rows contain a trigger are re-run; untriggered units are identical by construction and their rows are derived from the main evaluation; a deterministic sample of 1/12 of the untriggered units is re-run to verify identity); Frozen on OOM5",
+  "hypotheses": {
+   "H5a": "AUROC (episode score, OOM5 vs 20 in-manifold conditions) per G arm: CI lower bound >= 0.85 (hierarchical bootstrap over nets then seeds, 2,000 reps)",
+   "H5b": "safe mode cuts collisions on OOM5: Safe - G collision rate, 4 contrasts (2 arms x 2 modes), Holm 4; supported = Holm p < 0.05 and 95 % CI upper < 0",
+   "H5c": "success cost on the D42 suite (mean of 14 incl. none): Safe - G, non-inferior at -3 (90 % CI)",
+   "H5d": "the fixed-flag check: on yaw_180, CL-Heur-G-Stop - CL-Heur-G success, 95 % CI lower bound > -10 pts (V3's flag cost -49 pts)",
+   "H5e": "evade vs stop: collision rate on OOM5, Evade - Stop per arm (two-sided; secondary)",
+   "controls": "AUROC of the V3 rule on the same episodes (max(y/th_y, f/th_f, s/th_s, 2 sat_any), no stale term, unconditional saturation flag); per-fault detection rates, false alarms on in-manifold episodes (overall and per condition), detection delay"
+  }
+ },
+ "verify_every": 12,
+ "hashed_files": {
+  "src/nmc/controllers/rtma_safety_v2.py": "a07a07fb7680696947a670e4aaa1c83f6abc997493d3457bd358ced9e4fad349",
+  "src/nmc/controllers/rtma_closed_loop_gated.py": "bb2a633b2390d1612ec057ef4ef68f9a98b035a3474f527c8f283ddf2090d88f",
+  "scripts/v31_safety.py": "a8049cb3bbe554ea18496653d70f9f657972fbc771209f4bd424351899f40534",
+  "scripts/v31_runner.py": "bf4da63b787c8a24cb60306210a210d5fe04b7c3c3863ccc3073b9e1d747c984",
+  "archive/V3_1_gated_closed_loop/results/safety_calib.csv": "88018463027d87344bb8b91c63e319a401848286d97c9565c65fa052c7eab2b8",
+  "archive/V3_1_gated_closed_loop/preregistration.json": "1e47f4dcbd0c085cb9459d8f5161d7b0c875cf8c9763ed6bfca1fe94a97f50e6",
+  "archive/V3_1_gated_closed_loop/choice.json": "a98f34fb754d3c2c7861689192de985ccd7c8b478d210db4ee0864fe2a275d7c"
+ }
+}

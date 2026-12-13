@@ -15,3 +15,12 @@ archive/V3_closed_loop_rma/choice.json -text
 archive/V3_closed_loop_rma/bitcheck/bitcheck_result.txt -text
 archive/V3_closed_loop_rma/design/probe_summary.txt -text
 src/nmc/controllers/rtma_safety.py -text
+src/nmc/controllers/rtma_closed_loop_gated.py -text
+src/nmc/controllers/rtma_safety_v2.py -text
+scripts/v31_*.py -text
+tests/test_rtma_closed_loop_gated.py -text
+archive/V3_1_gated_closed_loop/preregistration*.json -text
+archive/V3_1_gated_closed_loop/choice.json -text
+archive/V3_1_gated_closed_loop/bitcheck/bitcheck_result.txt -text
+archive/V3_1_gated_closed_loop/design/probe_summary.txt -text
+archive/V3_1_gated_closed_loop/results/safety_calib.csv -text

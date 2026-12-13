@@ -83,6 +83,11 @@ the audited archives (after the 2026-12-08 audit and X1/X2). Video companion (no
   float 4/216) and is bit-exact in hardware; it needs only 2 DSP and 34.5 BRAM36 (42 µs/step). The adapter is 3 DSP
   (not 0) and 10.5 BRAM36. Whole inference stack just fits a 7020 on paper (139/140 BRAM); with learning it needs a
   ZU3EG or KV260.
+- **13 Dec**, V3.1 gated closed loop + safety v2 (pre-registered, all fresh seeds): a leaky integrator keeps the
+  out-of-range yaw gain (+15.2 for the spiking loop) and removes the cost on the regular shifts. The heuristic loop
+  is now harmless on the no-shift case; the spiking loop still loses ≈4 pts there. Spiking ≈ heuristic again.
+  Safety v2 detects unfixable faults with AUROC 0.92 (heuristic) / 0.85 (spiking) at ≈2 % false alarms and cuts
+  their collisions by 11–12 pts; stopping beats evading.
 
 ## Review 10 Dec — what to improve next
 1. **[DONE → X3, see above: the pathways carry the gain.]** **Navigation needs its own X2.** ReS-RMA-v2 also acts through hand-designed paths: LiDAR

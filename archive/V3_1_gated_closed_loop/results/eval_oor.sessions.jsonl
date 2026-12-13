@@ -1,0 +1,1 @@
+{"start": "2026-12-13 19:36:01", "label": "eval oor", "pid": 20616, "workers": 10, "units_total": 3600, "units_todo": 3600, "versions": {"mujoco": "3.10.0", "torch": "2.13.0+cpu", "numpy": "2.4.6", "python": "3.11.15", "host": "akk-pc1", "os": "Windows-10-10.0.26300-SP0", "omp_num_threads": "1"}, "runner_sha256": "bf4da63b787c8a24cb60306210a210d5fe04b7c3c3863ccc3073b9e1d747c984"}

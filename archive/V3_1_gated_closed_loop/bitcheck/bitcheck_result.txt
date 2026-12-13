@@ -1,0 +1,17 @@
+Frozen oor6 vs V3 eval_oor                                    : 72/72 rows identical (need 72) on 29 columns
+ReS-RMA-v2 oor6 vs V3 eval_oor                                : 72/72 rows identical (need 72) on 29 columns
+Heuristic-Paths oor6 vs V3 eval_oor                           : 72/72 rows identical (need 72) on 29 columns
+Oracle-Paths oor6 vs V3 eval_oor                              : 72/72 rows identical (need 72) on 29 columns
+Frozen D42-14 vs D42 rows                                     : 168/168 rows identical (need 168) on 10 columns
+ReS-RMA-v2 D42-14 vs D42 rows                                 : 168/168 rows identical (need 168) on 10 columns
+Heuristic-Paths D42-14 vs X3 rows                             : 168/168 rows identical (need 168) on 15 columns
+Oracle-Paths D42-14 vs X3 rows                                : 168/168 rows identical (need 168) on 15 columns
+CL-Heur 20 conds vs V3 eval_d42/oor                           : 240/240 rows identical (need 240) on 29 columns
+CL-Heur-G0 (gates off) 20 conds vs V3 CL-Heur                 : 240/240 rows identical (need 240) on 29 columns
+CL-SNN 20 conds vs V3 eval_d42/oor                            : 240/240 rows identical (need 240) on 29 columns
+CL-SNN-G0 (gates off) 20 conds vs V3 CL-SNN                   : 240/240 rows identical (need 240) on 29 columns
+CL-Heur-G:h0+mon (dummy thresholds, read-only) vs CL-Heur-G:h0: 240/240 rows identical (need 240) on 38 columns
+CL-SNN-G:s0+mon (dummy thresholds, read-only) vs CL-SNN-G:s0  : 240/240 rows identical (need 240) on 38 columns
+monitor dummy-threshold triggers fired in 397/480 +mon episodes (the read-only check is non-trivial only if > 0)
+units [(0, 63000), (1, 63007), (2, 63014)] x 20 conditions x 4 eps; MuJoCo 3.10.0 torch 2.13.0+cpu numpy 2.4.6 Windows-10-10.0.26300-SP0
+ALL OK: True

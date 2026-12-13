@@ -1,0 +1,19 @@
+CL-Heur-G: parent Heuristic-Paths oor6 65.4 none/steer mean 72.5
+  h0 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'lag_comp': False, 'deconf': True, 'leak': 0.001, 'ev_n': 1, 'holdoff_s': 1.0}: score 66.7 oor6 69.4 harm +1.4 none 82.5 steer2 65.4
+  h1 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'lag_comp': False, 'deconf': True, 'leak': 0.001, 'ev_n': 1, 'holdoff_s': 2.5}: score 70.0 oor6 70.0 harm -0.0 none 83.3 steer2 67.1  <- chosen
+  h2 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'lag_comp': False, 'deconf': True, 'leak': 0.001, 'ev_n': 3, 'holdoff_s': 1.0}: score 63.3 oor6 66.7 harm +1.7 none 81.7 steer2 65.4
+  h3 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'lag_comp': False, 'deconf': True, 'leak': 0.001, 'ev_n': 3, 'holdoff_s': 2.5}: score 67.4 oor6 67.4 harm -0.6 none 83.3 steer2 67.9
+  h4 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'lag_comp': False, 'deconf': True, 'leak': 0.004, 'ev_n': 1, 'holdoff_s': 1.0}: score 62.9 oor6 67.9 harm +2.5 none 82.5 steer2 63.8
+  h5 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'lag_comp': False, 'deconf': True, 'leak': 0.004, 'ev_n': 1, 'holdoff_s': 2.5}: score 66.0 oor6 68.8 harm +1.4 none 84.2 steer2 64.6
+  h6 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'lag_comp': False, 'deconf': True, 'leak': 0.004, 'ev_n': 3, 'holdoff_s': 1.0}: score 63.6 oor6 66.4 harm +1.4 none 82.5 steer2 65.4
+  h7 {'k_i': 0.2, 'deadband_deg': 2.0, 'psi_max_deg': 180.0, 'lag_comp': False, 'deconf': True, 'leak': 0.004, 'ev_n': 3, 'holdoff_s': 2.5}: score 66.8 oor6 66.8 harm -0.6 none 83.3 steer2 67.9
+CL-SNN-G: parent ReS-RMA-v2 oor6 52.2 none/steer mean 75.0
+  s0 {'k_i': 0.1, 'lag_comp': False, 'deconf': True, 'leak': 0.002, 'deadband_deg': 1.0, 'ev_n': 3, 'holdoff_s': 2.5, 'psi_max_deg': 90.0}: score 64.9 oor6 67.1 harm +1.1 none 80.0 steer2 70.8
+  s1 {'k_i': 0.1, 'lag_comp': False, 'deconf': True, 'leak': 0.006, 'deadband_deg': 1.0, 'ev_n': 3, 'holdoff_s': 1.0, 'psi_max_deg': 80.0}: score 66.8 oor6 70.1 harm +1.7 none 81.7 steer2 69.2  <- chosen
+  s2 {'k_i': 0.1, 'lag_comp': False, 'deconf': True, 'leak': 0.002, 'deadband_deg': 2.5, 'ev_n': 3, 'holdoff_s': 1.0, 'psi_max_deg': 90.0}: score 63.5 oor6 67.9 harm +2.2 none 79.2 steer2 69.6
+  s3 {'k_i': 0.1, 'lag_comp': False, 'deconf': True, 'leak': 0.006, 'deadband_deg': 2.5, 'ev_n': 3, 'holdoff_s': 2.5, 'psi_max_deg': 80.0}: score 63.3 oor6 68.9 harm +2.8 none 80.0 steer2 68.3
+  s4 {'k_i': 0.1, 'lag_comp': False, 'deconf': True, 'leak': 0.002, 'deadband_deg': 1.0, 'ev_n': 10, 'holdoff_s': 2.5, 'psi_max_deg': 80.0}: score 62.2 oor6 68.9 harm +3.3 none 80.0 steer2 67.5
+  s5 {'k_i': 0.1, 'lag_comp': False, 'deconf': True, 'leak': 0.006, 'deadband_deg': 1.0, 'ev_n': 10, 'holdoff_s': 1.0, 'psi_max_deg': 90.0}: score 63.1 oor6 66.4 harm +1.7 none 82.5 steer2 68.8
+  s6 {'k_i': 0.1, 'lag_comp': False, 'deconf': True, 'leak': 0.002, 'deadband_deg': 2.5, 'ev_n': 10, 'holdoff_s': 1.0, 'psi_max_deg': 80.0}: score 61.0 oor6 67.6 harm +3.3 none 78.3 steer2 68.3
+  s7 {'k_i': 0.1, 'lag_comp': False, 'deconf': True, 'leak': 0.006, 'deadband_deg': 2.5, 'ev_n': 10, 'holdoff_s': 2.5, 'psi_max_deg': 90.0}: score 59.4 oor6 65.6 harm +3.1 none 80.0 steer2 67.9
+sha256 a98f34fb754d3c2c7861689192de985ccd7c8b478d210db4ee0864fe2a275d7c
