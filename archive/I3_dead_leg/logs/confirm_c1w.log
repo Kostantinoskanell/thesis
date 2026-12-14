@@ -1,0 +1,14 @@
+12 jobs, 0 done, 12 to run, workers 4
+[1/12 74s] Cross-c1w@RL_0.35 RL_0.35 w1 success_up 45.3 fell 6.2 (69.5s)
+[2/12 74s] Cross-c1w@RL_0.35 RL_0.35 w2 success_up 48.4 fell 9.4 (69.8s)
+[3/12 79s] Cross-c1w@RL_0.35 RL_0.35 w0 success_up 50.8 fell 6.2 (74.4s)
+[4/12 87s] Cross-c1w@RL_0.2 RL_0.2 w0 success_up 55.5 fell 0.0 (82.1s)
+[5/12 155s] Cross-c1w@RL_0.2 RL_0.2 w2 success_up 50.0 fell 0.0 (80.5s)
+[6/12 156s] Cross-c1w@RL_0.2 RL_0.2 w1 success_up 46.1 fell 0.0 (82.4s)
+[7/12 163s] Cross-c1w@RL_0.1 RL_0.1 w0 success_up 48.4 fell 2.3 (83.9s)
+[8/12 168s] Cross-c1w@RL_0.1 RL_0.1 w1 success_up 48.4 fell 3.9 (81.6s)
+[9/12 243s] Cross-c1w@RL_0 RL_0 w0 success_up 49.2 fell 1.6 (86.1s)
+[10/12 247s] Cross-c1w@RL_0.1 RL_0.1 w2 success_up 50.0 fell 0.8 (91.6s)
+[11/12 247s] Cross-c1w@RL_0 RL_0 w1 success_up 48.4 fell 5.5 (83.8s)
+[12/12 253s] Cross-c1w@RL_0 RL_0 w2 success_up 49.2 fell 2.3 (84.9s)
+done

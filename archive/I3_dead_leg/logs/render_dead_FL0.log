@@ -1,0 +1,4 @@
+Frozen match {'fell': 1, 'fall_step': 363, 'steps': 364, 'task_fail': 1, 'success_up': 0, 'xy_err': 0.60801, 'h_mean': 0.1893, 'belly_frac': 0.8068, 'fwd_dist': 0.159}
+Heuristic-A match {'fell': 1, 'fall_step': 73, 'steps': 74, 'task_fail': 1, 'success_up': 0, 'xy_err': 9.99, 'h_mean': 0.2141, 'belly_frac': 0.027, 'fwd_dist': 0.167}
+Cross-c1@FL_0 match {'fell': 0, 'fall_step': -1, 'steps': 1000, 'task_fail': 1, 'success_up': 0, 'xy_err': 0.61016, 'h_mean': 0.2285, 'belly_frac': 0.0, 'fwd_dist': -0.327}
+wrote archive\I3_dead_leg\gifs\dead_FL0_fwd0.6_compare.gif 1765 KB

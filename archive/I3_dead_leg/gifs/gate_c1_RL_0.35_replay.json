@@ -1,0 +1,110 @@
+{
+ "fault": "RL_0.35",
+ "walker": 0,
+ "block": 0,
+ "seed": 78100,
+ "cmd": "fwd0.3",
+ "pick": "gate",
+ "arms": {
+  "Frozen": {
+   "replayed": {
+    "fell": 1,
+    "fall_step": 252,
+    "steps": 253,
+    "task_fail": 1,
+    "success_up": 0,
+    "xy_err": 0.33211,
+    "h_mean": 0.2825,
+    "belly_frac": 0.0,
+    "fwd_dist": 0.147
+   },
+   "logged": {
+    "fell": 1,
+    "fall_step": 252,
+    "steps": 253,
+    "task_fail": 1,
+    "success_up": 0,
+    "xy_err": 0.33211,
+    "h_mean": 0.2825,
+    "belly_frac": 0.0,
+    "fwd_dist": 0.147
+   },
+   "match": true
+  },
+  "Heuristic-A": {
+   "replayed": {
+    "fell": 1,
+    "fall_step": 214,
+    "steps": 215,
+    "task_fail": 1,
+    "success_up": 0,
+    "xy_err": 0.34771,
+    "h_mean": 0.27,
+    "belly_frac": 0.0,
+    "fwd_dist": 0.121
+   },
+   "logged": {
+    "fell": 1,
+    "fall_step": 214,
+    "steps": 215,
+    "task_fail": 1,
+    "success_up": 0,
+    "xy_err": 0.34771,
+    "h_mean": 0.27,
+    "belly_frac": 0.0,
+    "fwd_dist": 0.121
+   },
+   "match": true
+  },
+  "Oracle-A": {
+   "replayed": {
+    "fell": 1,
+    "fall_step": 360,
+    "steps": 361,
+    "task_fail": 1,
+    "success_up": 0,
+    "xy_err": 0.33994,
+    "h_mean": 0.2667,
+    "belly_frac": 0.0,
+    "fwd_dist": 0.116
+   },
+   "logged": {
+    "fell": 1,
+    "fall_step": 360,
+    "steps": 361,
+    "task_fail": 1,
+    "success_up": 0,
+    "xy_err": 0.33994,
+    "h_mean": 0.2667,
+    "belly_frac": 0.0,
+    "fwd_dist": 0.116
+   },
+   "match": true
+  },
+  "Cross-c1@RL_0.35": {
+   "replayed": {
+    "fell": 0,
+    "fall_step": -1,
+    "steps": 1000,
+    "task_fail": 0,
+    "success_up": 1,
+    "xy_err": 0.27755,
+    "h_mean": 0.2763,
+    "belly_frac": 0.0,
+    "fwd_dist": 0.783
+   },
+   "logged": {
+    "fell": 0,
+    "fall_step": -1,
+    "steps": 1000,
+    "task_fail": 0,
+    "success_up": 1,
+    "xy_err": 0.27755,
+    "h_mean": 0.2763,
+    "belly_frac": 0.0,
+    "fwd_dist": 0.783
+   },
+   "match": true
+  }
+ }
+}

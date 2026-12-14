@@ -27,7 +27,7 @@ a matched heuristic/hand-crafted control.
 |---|---|---|---|---|---|
 | I1 | Clock-gate the adapter when healthy | 2026-12-12 | reviewed | 2 (merge with I2) | days (FPGA) |
 | I2 | 0-DSP shift-add bipolar spiking adapter | 2026-12-12 | reviewed | 2 | a few days (retrain + FPGA) |
-| I3 | Cross-leg weight redistribution (3-legged limp) | 2026-12-12 | reviewed | 3 (gated by a 1-day feasibility test) | several days, GPU |
+| I3 | Cross-leg weight redistribution (3-legged limp) | 2026-12-12 | parked (feasibility FAIL, archive/I3_dead_leg) | – | several days, GPU |
 | I4 | Reafference residual as an on-chip safety/anomaly trigger | 2026-12-12 | done → archive/V3_closed_loop_rma (stage 4) | **1** | 1–2 days, CPU |
 | I5 | FPGA driving the real lab Go2 (Sport Mode) with physical switches | 2026-12-12 | parked | 4 (needs board + supervisor OK) | 1–2 weeks |
 | I6 | v3: closed-loop predictive-coding RMA (post-correction error, integrate to zero) | 2026-12-12 | done → archive/V3_closed_loop_rma | **1 (with I4)** | 2–4 days, CPU |
@@ -96,6 +96,8 @@ three (constrained SNN, unconstrained SNN, heuristic in HLS).
 chapter.
 
 ## I3 — Cross-leg weight redistribution (true 3-legged limp)
+
+**Status 2026-12-14: parked.** The 1-day feasibility gate failed (`archive/I3_dead_leg/`): at g ≤ 0.35 no privileged controller walks; cross-leg posture prevents falls but only stands in place. Reopen only with a walker trained from scratch with randomised leg faults (GPU).
 
 **Idea.** Where the weak leg is saturated (weak_RL_0.35, a dead leg, ice + weak leg), boosting that
 leg cannot work. A tiny spiking residual uses the 96-neuron reafference state and outputs stance and

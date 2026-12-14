@@ -1,0 +1,49 @@
+RL_0.35 gen 1: best 0.652 mean 0.323 succ_up(max) 0.073 sigma 0.445 best_ever 0.652
+RL_0.2 gen 1: best 0.588 mean 0.213 succ_up(max) 0.062 sigma 0.443 best_ever 0.588
+RL_0.1 gen 1: best 0.585 mean 0.391 succ_up(max) 0.062 sigma 0.477 best_ever 0.585
+RL_0 gen 1: best 0.578 mean 0.419 succ_up(max) 0.062 sigma 0.435 best_ever 0.578
+resumed: gens done [1, 1, 1, 1]
+RL_0.35 gen 2: best 0.612 mean 0.531 succ_up(max) 0.062 sigma 0.390 best_ever 0.652
+RL_0.2 gen 2: best 0.578 mean 0.397 succ_up(max) 0.094 sigma 0.422 best_ever 0.588
+RL_0.1 gen 2: best 0.583 mean 0.366 succ_up(max) 0.062 sigma 0.476 best_ever 0.585
+RL_0 gen 2: best 0.566 mean 0.471 succ_up(max) 0.062 sigma 0.433 best_ever 0.578
+RL_0.35 gen 3: best 0.634 mean 0.574 succ_up(max) 0.094 sigma 0.363 best_ever 0.652
+RL_0.2 gen 3: best 0.580 mean 0.407 succ_up(max) 0.062 sigma 0.446 best_ever 0.588
+RL_0.1 gen 3: best 0.584 mean 0.429 succ_up(max) 0.062 sigma 0.474 best_ever 0.585
+RL_0 gen 3: best 0.578 mean 0.458 succ_up(max) 0.062 sigma 0.419 best_ever 0.578
+# 2026-12-14 01:22:36 budget cut: --gens 20 -> 10 (walk score flat at 6-9 % over gens 1-3; compute moved to the c3 residual)
+resumed: gens done [3, 3, 3, 3]
+resumed: gens done [3, 3, 3, 3]
+RL_0.35 gen 4: best 0.634 mean 0.580 succ_up(max) 0.104 sigma 0.359 best_ever 0.652
+RL_0.2 gen 4: best 0.580 mean 0.543 succ_up(max) 0.062 sigma 0.472 best_ever 0.588
+RL_0.1 gen 4: best 0.587 mean 0.276 succ_up(max) 0.062 sigma 0.443 best_ever 0.587
+RL_0 gen 4: best 0.583 mean 0.544 succ_up(max) 0.062 sigma 0.444 best_ever 0.583
+RL_0.35 gen 5: best 0.631 mean 0.563 succ_up(max) 0.104 sigma 0.324 best_ever 0.652
+RL_0.2 gen 5: best 0.589 mean 0.464 succ_up(max) 0.062 sigma 0.505 best_ever 0.589
+RL_0.1 gen 5: best 0.589 mean 0.503 succ_up(max) 0.062 sigma 0.424 best_ever 0.589
+RL_0 gen 5: best 0.584 mean 0.552 succ_up(max) 0.062 sigma 0.472 best_ever 0.584
+RL_0.35 gen 6: best 0.631 mean 0.596 succ_up(max) 0.094 sigma 0.291 best_ever 0.652
+RL_0.2 gen 6: best 0.584 mean 0.515 succ_up(max) 0.062 sigma 0.519 best_ever 0.589
+RL_0.1 gen 6: best 0.589 mean 0.431 succ_up(max) 0.062 sigma 0.388 best_ever 0.589
+RL_0 gen 6: best 0.585 mean 0.497 succ_up(max) 0.062 sigma 0.513 best_ever 0.585
+RL_0.35 gen 7: best 0.620 mean 0.475 succ_up(max) 0.083 sigma 0.272 best_ever 0.652
+RL_0.2 gen 7: best 0.587 mean 0.539 succ_up(max) 0.062 sigma 0.489 best_ever 0.589
+RL_0.1 gen 7: best 0.589 mean 0.513 succ_up(max) 0.062 sigma 0.363 best_ever 0.589
+RL_0 gen 7: best 0.582 mean 0.534 succ_up(max) 0.062 sigma 0.548 best_ever 0.585
+RL_0.35 gen 8: best 0.638 mean 0.613 succ_up(max) 0.104 sigma 0.257 best_ever 0.652
+RL_0.2 gen 8: best 0.585 mean 0.500 succ_up(max) 0.062 sigma 0.463 best_ever 0.589
+RL_0.1 gen 8: best 0.590 mean 0.551 succ_up(max) 0.062 sigma 0.351 best_ever 0.590
+RL_0 gen 8: best 0.572 mean 0.360 succ_up(max) 0.062 sigma 0.545 best_ever 0.585
+RL_0.35 gen 9: best 0.638 mean 0.579 succ_up(max) 0.073 sigma 0.262 best_ever 0.652
+RL_0.2 gen 9: best 0.581 mean 0.520 succ_up(max) 0.062 sigma 0.508 best_ever 0.589
+RL_0.1 gen 9: best 0.589 mean 0.566 succ_up(max) 0.062 sigma 0.342 best_ever 0.590
+RL_0 gen 9: best 0.586 mean 0.385 succ_up(max) 0.062 sigma 0.530 best_ever 0.586
+RL_0.35 gen 10: best 0.644 mean 0.604 succ_up(max) 0.073 sigma 0.256 best_ever 0.652
+RL_0.2 gen 10: best 0.583 mean 0.465 succ_up(max) 0.062 sigma 0.517 best_ever 0.589
+RL_0.1 gen 10: best 0.591 mean 0.569 succ_up(max) 0.062 sigma 0.321 best_ever 0.591
+RL_0 gen 10: best 0.587 mean 0.516 succ_up(max) 0.062 sigma 0.539 best_ever 0.587
+selection: 28 candidates on 78000-78003 x 1000 steps
+chosen RL_0.35: cand 2 score(walk) 0.078 fit 0.651 params {'lat': -0.08296799999999999, 'fa': -0.077925, 'sh_contra': 0.06432299999999999, 'sh_ipsi': -0.049776, 'sh_diag': 0.013074, 'width': 0.226842, 'weak': 0.35299600000000003, 'wz_bias': -0.317775, 'vscale': 1.2}
+chosen RL_0.2: cand 6 score(walk) 0.062 fit 0.595 params {'lat': -0.123471, 'fa': -0.173505, 'sh_contra': 0.15173699999999998, 'sh_ipsi': 0.08728199999999998, 'sh_diag': 0.022002, 'width': 0.204177, 'weak': 0.139604, 'wz_bias': 0.011325, 'vscale': 1.170079}
+chosen RL_0.1: cand 1 score(walk) 0.062 fit 0.591 params {'lat': -0.07022843199676297, 'fa': 0.059664924735136626, 'sh_contra': 0.5581810151672908, 'sh_ipsi': -0.29569645732493616, 'sh_diag': -0.6343326505610749, 'width': 0.027258624129269847, 'weak': -0.3470799396420329, 'wz_bias': 0.15491050402329842, 'vscale': 0.23793704866088905}
+chosen RL_0: cand 0 score(walk) 0.062 fit 0.587 params {'lat': 0.6837336936650452, 'fa': 0.30575744316351855, 'sh_contra': -0.850636252339135, 'sh_ipsi': -0.6634021419024535, 'sh_diag': -0.8588901140390829, 'width': 0.5940762105510733, 'weak': 0.8820210443161136, 'wz_bias': 1.2738101683899763, 'vscale': 0.9582338863990622}

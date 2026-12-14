@@ -1,0 +1,48 @@
+{
+ "ranges": [
+  [
+   78000,
+   79999
+  ],
+  [
+   16000000,
+   16999999
+  ]
+ ],
+ "files_scanned_with_seed_columns": 203,
+ "distinct_seed_values": 31410,
+ "hits": {},
+ "literal_78xxx_79xxx_in_docs_scripts": {
+  "archive\\X2_pathwayA_controls\\README.md": [
+   "79999"
+  ],
+  "archive\\LC2_closed_loop_dagger\\preregistration.json": [
+   "79896"
+  ],
+  "archive\\LC3_speed_tracking\\preregistration.json": [
+   "79857",
+   "79896"
+  ],
+  "archive\\LRTMA_locomotion\\preregistration.json": [
+   "79052"
+  ],
+  "archive\\P4_dr_ceiling\\nets_manifest.json": [
+   "78200",
+   "78961",
+   "79375",
+   "79641"
+  ],
+  "archive\\RTMA_spiking_adaptation\\preregistration.json": [
+   "79785"
+  ],
+  "archive\\RTMA_v2_heavy\\preregistration.json": [
+   "78397"
+  ],
+  "archive\\X2_pathwayA_controls\\preregistration.json": [
+   "79999"
+  ],
+  "scripts\\x2_prereg.py": [
+   "79999"
+  ]
+ }
+}

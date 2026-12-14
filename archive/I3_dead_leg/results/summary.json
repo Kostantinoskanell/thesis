@@ -1,0 +1,1826 @@
+{
+ "cells": {
+  "Cross-c1|FL_0": {
+   "n": 384,
+   "success_up": 45.05208333333333,
+   "success": 45.3125,
+   "fell": 10.15625,
+   "task_fail": 54.6875,
+   "walk_success": 5.46875,
+   "success_up_ci": [
+    38.802083333333336,
+    49.739583333333336
+   ],
+   "success_up_per_walker": [
+    45.3125,
+    42.96875,
+    46.875
+   ],
+   "fwd_success_up": 20.833333333333336,
+   "fwd_dist_m": -0.2145520833333333,
+   "fwd_vx": -0.002878125,
+   "fwd_cot_survivors": 1.7376,
+   "h_mean": 0.2332109375,
+   "belly_frac": 0.0324296875,
+   "sat_fault": null,
+   "sat_healthy": 0.004409635416666666,
+   "moving_success_up": 42.22222222222222
+  },
+  "Cross-c1|FL_0.35": {
+   "n": 384,
+   "success_up": 53.125,
+   "success": 53.125,
+   "fell": 5.208333333333334,
+   "task_fail": 46.875,
+   "walk_success": 8.333333333333332,
+   "success_up_ci": [
+    50.0,
+    56.25
+   ],
+   "success_up_per_walker": [
+    50.0,
+    56.25,
+    53.125
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": 2.1990520833333336,
+   "fwd_vx": 0.10977916666666666,
+   "fwd_cot_survivors": 2.7239500000000003,
+   "h_mean": 0.26063984375,
+   "belly_frac": 0.012887239583333335,
+   "sat_fault": 0.24554427083333338,
+   "sat_healthy": 0.016353385416666668,
+   "moving_success_up": 50.0
+  },
+  "Cross-c1|RL_0": {
+   "n": 384,
+   "success_up": 38.54166666666667,
+   "success": 49.21875,
+   "fell": 0.78125,
+   "task_fail": 50.78125,
+   "walk_success": 5.46875,
+   "success_up_ci": [
+    31.510416666666668,
+    44.270833333333336
+   ],
+   "success_up_per_walker": [
+    39.84375,
+    36.71875,
+    39.0625
+   ],
+   "fwd_success_up": 17.708333333333336,
+   "fwd_dist_m": -0.0316875,
+   "fwd_vx": -0.0009614583333333337,
+   "fwd_cot_survivors": 2.1904500000000002,
+   "h_mean": 0.22409817708333332,
+   "belly_frac": 0.15791744791666665,
+   "sat_fault": null,
+   "sat_healthy": 0.0033434895833333333,
+   "moving_success_up": 35.27777777777778
+  },
+  "Cross-c1|RL_0.1": {
+   "n": 384,
+   "success_up": 49.73958333333333,
+   "success": 49.73958333333333,
+   "fell": 0.26041666666666663,
+   "task_fail": 50.260416666666664,
+   "walk_success": 6.25,
+   "success_up_ci": [
+    48.958333333333336,
+    50.0
+   ],
+   "success_up_per_walker": [
+    50.0,
+    50.0,
+    49.21875
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": -0.18638541666666666,
+   "fwd_vx": -0.0013697916666666667,
+   "fwd_cot_survivors": 1.92545,
+   "h_mean": 0.23063515624999997,
+   "belly_frac": 0.0,
+   "sat_fault": 0.4003861979166667,
+   "sat_healthy": 0.00098671875,
+   "moving_success_up": 46.38888888888889
+  },
+  "Cross-c1|RL_0.2": {
+   "n": 384,
+   "success_up": 50.520833333333336,
+   "success": 50.520833333333336,
+   "fell": 0.0,
+   "task_fail": 49.47916666666667,
+   "walk_success": 6.25,
+   "success_up_ci": [
+    46.354166666666664,
+    55.208333333333336
+   ],
+   "success_up_per_walker": [
+    55.46875,
+    46.09375,
+    50.0
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": -0.0380625,
+   "fwd_vx": 0.0008229166666666667,
+   "fwd_cot_survivors": 1.6350500000000001,
+   "h_mean": 0.22618255208333335,
+   "belly_frac": 0.0,
+   "sat_fault": 0.43000651041666665,
+   "sat_healthy": 0.0017864583333333333,
+   "moving_success_up": 47.22222222222222
+  },
+  "Cross-c1|RL_0.35": {
+   "n": 384,
+   "success_up": 55.46875,
+   "success": 55.46875,
+   "fell": 6.770833333333333,
+   "task_fail": 44.53125,
+   "walk_success": 6.770833333333333,
+   "success_up_ci": [
+    51.822916666666664,
+    59.114583333333336
+   ],
+   "success_up_per_walker": [
+    59.375,
+    51.5625,
+    55.46875
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": 1.9043125000000003,
+   "fwd_vx": 0.09490833333333333,
+   "fwd_cot_survivors": 1.9677,
+   "h_mean": 0.26070442708333336,
+   "belly_frac": 0.003301041666666666,
+   "sat_fault": 0.2789765625,
+   "sat_healthy": 0.008015104166666667,
+   "moving_success_up": 52.5
+  },
+  "Cross-c1-posture|RL_0": {
+   "n": 384,
+   "success_up": 31.510416666666668,
+   "success": 43.22916666666667,
+   "fell": 10.9375,
+   "task_fail": 56.770833333333336,
+   "walk_success": 4.166666666666666,
+   "success_up_ci": [
+    25.0,
+    38.28125
+   ],
+   "success_up_per_walker": [
+    34.375,
+    29.6875,
+    30.46875
+   ],
+   "fwd_success_up": 16.666666666666664,
+   "fwd_dist_m": 0.001312499999999985,
+   "fwd_vx": 1.7708333333333263e-05,
+   "fwd_cot_survivors": 2.13165,
+   "h_mean": 0.23119583333333335,
+   "belly_frac": 0.1756729166666667,
+   "sat_fault": null,
+   "sat_healthy": 0.0034466145833333336,
+   "moving_success_up": 29.166666666666668
+  },
+  "Cross-c1-posture|RL_0.1": {
+   "n": 384,
+   "success_up": 45.83333333333333,
+   "success": 47.39583333333333,
+   "fell": 3.90625,
+   "task_fail": 52.604166666666664,
+   "walk_success": 6.25,
+   "success_up_ci": [
+    40.35807291666667,
+    50.0
+   ],
+   "success_up_per_walker": [
+    50.0,
+    39.84375,
+    47.65625
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": -0.16808333333333336,
+   "fwd_vx": -0.0006718750000000001,
+   "fwd_cot_survivors": 1.799,
+   "h_mean": 0.22958020833333329,
+   "belly_frac": 0.0,
+   "sat_fault": 0.3772796875,
+   "sat_healthy": 0.0011104166666666667,
+   "moving_success_up": 42.22222222222222
+  },
+  "Cross-c1-posture|RL_0.2": {
+   "n": 384,
+   "success_up": 50.260416666666664,
+   "success": 50.260416666666664,
+   "fell": 0.0,
+   "task_fail": 49.73958333333333,
+   "walk_success": 6.25,
+   "success_up_ci": [
+    45.572916666666664,
+    55.208333333333336
+   ],
+   "success_up_per_walker": [
+    55.46875,
+    45.3125,
+    50.0
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": -0.06691666666666667,
+   "fwd_vx": -0.00021041666666666667,
+   "fwd_cot_survivors": 1.58495,
+   "h_mean": 0.2259385416666667,
+   "belly_frac": 0.0,
+   "sat_fault": 0.4263403645833333,
+   "sat_healthy": 0.0017369791666666668,
+   "moving_success_up": 46.94444444444444
+  },
+  "Cross-c1-posture|RL_0.35": {
+   "n": 384,
+   "success_up": 53.90625,
+   "success": 53.90625,
+   "fell": 1.8229166666666667,
+   "task_fail": 46.09375,
+   "walk_success": 7.03125,
+   "success_up_ci": [
+    51.302083333333336,
+    56.770833333333336
+   ],
+   "success_up_per_walker": [
+    57.03125,
+    53.125,
+    51.5625
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": 1.186375,
+   "fwd_vx": 0.05873854166666667,
+   "fwd_cot_survivors": 1.8786,
+   "h_mean": 0.25740677083333335,
+   "belly_frac": 0.0009174479166666667,
+   "sat_fault": 0.3073166666666667,
+   "sat_healthy": 0.007178906250000001,
+   "moving_success_up": 50.83333333333333
+  },
+  "Cross-c1w|RL_0": {
+   "n": 384,
+   "success_up": 48.95833333333333,
+   "success": 48.95833333333333,
+   "fell": 3.125,
+   "task_fail": 51.041666666666664,
+   "walk_success": 6.25,
+   "success_up_ci": [
+    47.395833333333336,
+    50.0
+   ],
+   "success_up_per_walker": [
+    49.21875,
+    48.4375,
+    49.21875
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": -0.21295833333333333,
+   "fwd_vx": -0.004534375,
+   "fwd_cot_survivors": 1.9806,
+   "h_mean": 0.2416296875,
+   "belly_frac": 0.0,
+   "sat_fault": null,
+   "sat_healthy": 0.005898958333333333,
+   "moving_success_up": 45.55555555555556
+  },
+  "Cross-c1w|RL_0.1": {
+   "n": 384,
+   "success_up": 48.95833333333333,
+   "success": 48.95833333333333,
+   "fell": 2.34375,
+   "task_fail": 51.041666666666664,
+   "walk_success": 6.25,
+   "success_up_ci": [
+    47.395833333333336,
+    50.0
+   ],
+   "success_up_per_walker": [
+    48.4375,
+    48.4375,
+    50.0
+   ],
+   "fwd_success_up": 23.958333333333336,
+   "fwd_dist_m": -0.15751041666666668,
+   "fwd_vx": 0.0002364583333333334,
+   "fwd_cot_survivors": 1.7701,
+   "h_mean": 0.24076484374999998,
+   "belly_frac": 0.0,
+   "sat_fault": 0.21241171875,
+   "sat_healthy": 0.0018304687499999998,
+   "moving_success_up": 45.55555555555556
+  },
+  "Cross-c1w|RL_0.2": {
+   "n": 384,
+   "success_up": 50.520833333333336,
+   "success": 50.520833333333336,
+   "fell": 0.0,
+   "task_fail": 49.47916666666667,
+   "walk_success": 6.25,
+   "success_up_ci": [
+    46.354166666666664,
+    55.208333333333336
+   ],
+   "success_up_per_walker": [
+    55.46875,
+    46.09375,
+    50.0
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": -0.0380625,
+   "fwd_vx": 0.0008229166666666667,
+   "fwd_cot_survivors": 1.6350500000000001,
+   "h_mean": 0.22618255208333335,
+   "belly_frac": 0.0,
+   "sat_fault": 0.43000651041666665,
+   "sat_healthy": 0.0017864583333333335,
+   "moving_success_up": 47.22222222222222
+  },
+  "Cross-c1w|RL_0.35": {
+   "n": 384,
+   "success_up": 48.17708333333333,
+   "success": 48.17708333333333,
+   "fell": 7.291666666666667,
+   "task_fail": 51.822916666666664,
+   "walk_success": 7.8125,
+   "success_up_ci": [
+    45.052083333333336,
+    51.041666666666664
+   ],
+   "success_up_per_walker": [
+    50.78125,
+    45.3125,
+    48.4375
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": 2.6143437499999997,
+   "fwd_vx": 0.130621875,
+   "fwd_cot_survivors": 2.2398,
+   "h_mean": 0.26663307291666666,
+   "belly_frac": 0.00015859375000000002,
+   "sat_fault": 0.29046484375,
+   "sat_healthy": 0.008649739583333333,
+   "moving_success_up": 44.72222222222222
+  },
+  "Cross-c2-cmd|RL_0": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.0,
+   "fell": 99.21875,
+   "task_fail": 100.0,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.0041041666666666666,
+   "fwd_vx": 0.0099375,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.2374130208333333,
+   "belly_frac": 0.0,
+   "sat_fault": null,
+   "sat_healthy": 0.0059124999999999985,
+   "moving_success_up": 0.0
+  },
+  "Cross-c2-cmd|RL_0.1": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.0,
+   "fell": 100.0,
+   "task_fail": 100.0,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": -0.04409375000000001,
+   "fwd_vx": 0.034778125,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.24377994791666668,
+   "belly_frac": 0.0,
+   "sat_fault": 0.4251854166666667,
+   "sat_healthy": 0.002702083333333333,
+   "moving_success_up": 0.0
+  },
+  "Cross-c2-cmd|RL_0.2": {
+   "n": 384,
+   "success_up": 5.989583333333334,
+   "success": 5.989583333333334,
+   "fell": 93.75,
+   "task_fail": 94.01041666666666,
+   "walk_success": 0.26041666666666663,
+   "success_up_ci": [
+    3.90625,
+    8.072916666666666
+   ],
+   "success_up_per_walker": [
+    6.25,
+    7.8125,
+    3.90625
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.12928125000000001,
+   "fwd_vx": 0.014504166666666665,
+   "fwd_cot_survivors": 1.5003,
+   "h_mean": 0.25549505208333334,
+   "belly_frac": 0.0,
+   "sat_fault": 0.42803958333333325,
+   "sat_healthy": 0.0066031250000000005,
+   "moving_success_up": 6.388888888888888
+  },
+  "Cross-c2-cmd|RL_0.35": {
+   "n": 384,
+   "success_up": 8.854166666666668,
+   "success": 8.854166666666668,
+   "fell": 80.72916666666666,
+   "task_fail": 91.14583333333334,
+   "walk_success": 0.78125,
+   "success_up_ci": [
+    7.291666666666667,
+    10.416666666666666
+   ],
+   "success_up_per_walker": [
+    8.59375,
+    9.375,
+    8.59375
+   ],
+   "fwd_success_up": 4.166666666666666,
+   "fwd_dist_m": 3.341041666666667,
+   "fwd_vx": 0.19333229166666666,
+   "fwd_cot_survivors": 2.0761,
+   "h_mean": 0.2719783854166667,
+   "belly_frac": 0.0003213541666666667,
+   "sat_fault": 0.30035052083333336,
+   "sat_healthy": 0.007441927083333334,
+   "moving_success_up": 8.88888888888889
+  },
+  "Frozen|FL_0": {
+   "n": 384,
+   "success_up": 0.5208333333333333,
+   "success": 3.6458333333333335,
+   "fell": 95.83333333333334,
+   "task_fail": 96.35416666666666,
+   "walk_success": 0.26041666666666663,
+   "success_up_ci": [
+    0.0,
+    1.8229166666666667
+   ],
+   "success_up_per_walker": [
+    0.0,
+    1.5625,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.17456250000000004,
+   "fwd_vx": -0.0087,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.2083002604166667,
+   "belly_frac": 0.1387736979166667,
+   "sat_fault": null,
+   "sat_healthy": 0.0069578125000000005,
+   "moving_success_up": 0.2777777777777778
+  },
+  "Frozen|FL_0.1": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.78125,
+   "fell": 97.13541666666666,
+   "task_fail": 99.21875,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.21839583333333334,
+   "fwd_vx": -0.010644791666666667,
+   "fwd_cot_survivors": 2.7585,
+   "h_mean": 0.21935572916666665,
+   "belly_frac": 0.058902083333333334,
+   "sat_fault": 0.4522229166666667,
+   "sat_healthy": 0.008391145833333334,
+   "moving_success_up": 0.0
+  },
+  "Frozen|FL_0.2": {
+   "n": 384,
+   "success_up": 0.26041666666666663,
+   "success": 1.3020833333333335,
+   "fell": 96.35416666666666,
+   "task_fail": 98.69791666666666,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    1.0416666666666667
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.78125,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.2783541666666667,
+   "fwd_vx": -0.010846875,
+   "fwd_cot_survivors": 2.6345,
+   "h_mean": 0.22618359375,
+   "belly_frac": 0.04157916666666667,
+   "sat_fault": 0.3555877604166667,
+   "sat_healthy": 0.009551041666666666,
+   "moving_success_up": 0.2777777777777778
+  },
+  "Frozen|FL_0.35": {
+   "n": 384,
+   "success_up": 5.46875,
+   "success": 7.03125,
+   "fell": 88.54166666666666,
+   "task_fail": 92.96875,
+   "walk_success": 5.46875,
+   "success_up_ci": [
+    2.6041666666666665,
+    8.072916666666666
+   ],
+   "success_up_per_walker": [
+    2.34375,
+    7.8125,
+    6.25
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.4517708333333334,
+   "fwd_vx": -0.024478125,
+   "fwd_cot_survivors": 1.7167,
+   "h_mean": 0.24406171875000002,
+   "belly_frac": 0.03515677083333333,
+   "sat_fault": 0.2093247395833333,
+   "sat_healthy": 0.010832031249999999,
+   "moving_success_up": 1.1111111111111112
+  },
+  "Frozen|FL_0.6": {
+   "n": 384,
+   "success_up": 58.59375,
+   "success": 58.59375,
+   "fell": 39.58333333333333,
+   "task_fail": 41.40625,
+   "walk_success": 33.59375,
+   "success_up_ci": [
+    51.822916666666664,
+    66.66666666666667
+   ],
+   "success_up_per_walker": [
+    52.34375,
+    67.1875,
+    56.25
+   ],
+   "fwd_success_up": 31.25,
+   "fwd_dist_m": 5.208020833333333,
+   "fwd_vx": 0.3546697916666666,
+   "fwd_cot_survivors": 1.86565,
+   "h_mean": 0.28667135416666667,
+   "belly_frac": 0.010771354166666669,
+   "sat_fault": 0.04896614583333333,
+   "sat_healthy": 0.005799739583333334,
+   "moving_success_up": 55.833333333333336
+  },
+  "Frozen|RL_0": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.0,
+   "fell": 100.0,
+   "task_fail": 100.0,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.06838541666666667,
+   "fwd_vx": 0.0022604166666666675,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.25186171875,
+   "belly_frac": 0.00223203125,
+   "sat_fault": null,
+   "sat_healthy": 0.007128125,
+   "moving_success_up": 0.0
+  },
+  "Frozen|RL_0+ice0.15": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.0,
+   "fell": 100.0,
+   "task_fail": 100.0,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.08551041666666666,
+   "fwd_vx": 0.009402083333333333,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.25290416666666665,
+   "belly_frac": 0.008866927083333333,
+   "sat_fault": null,
+   "sat_healthy": 0.02786015625,
+   "moving_success_up": 0.0
+  },
+  "Frozen|RL_0.1": {
+   "n": 384,
+   "success_up": 0.5208333333333333,
+   "success": 0.5208333333333333,
+   "fell": 99.21875,
+   "task_fail": 99.47916666666666,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    1.8229166666666667
+   ],
+   "success_up_per_walker": [
+    1.5625,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.08292708333333333,
+   "fwd_vx": 0.013130208333333332,
+   "fwd_cot_survivors": 0.8404,
+   "h_mean": 0.2528182291666667,
+   "belly_frac": 0.0,
+   "sat_fault": 0.24436770833333332,
+   "sat_healthy": 0.008358072916666667,
+   "moving_success_up": 0.5555555555555556
+  },
+  "Frozen|RL_0.2": {
+   "n": 384,
+   "success_up": 7.03125,
+   "success": 7.03125,
+   "fell": 92.96875,
+   "task_fail": 92.96875,
+   "walk_success": 1.3020833333333335,
+   "success_up_ci": [
+    1.8229166666666667,
+    11.197916666666666
+   ],
+   "success_up_per_walker": [
+    10.9375,
+    1.5625,
+    8.59375
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.1176875,
+   "fwd_vx": 0.0114875,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.25580130208333335,
+   "belly_frac": 0.0,
+   "sat_fault": 0.20659348958333332,
+   "sat_healthy": 0.008506510416666667,
+   "moving_success_up": 7.5
+  },
+  "Frozen|RL_0.35": {
+   "n": 384,
+   "success_up": 13.28125,
+   "success": 13.28125,
+   "fell": 82.55208333333334,
+   "task_fail": 86.71875,
+   "walk_success": 3.6458333333333335,
+   "success_up_ci": [
+    7.291666666666667,
+    18.489583333333332
+   ],
+   "success_up_per_walker": [
+    14.0625,
+    7.03125,
+    18.75
+   ],
+   "fwd_success_up": 4.166666666666666,
+   "fwd_dist_m": 0.8514270833333333,
+   "fwd_vx": 0.059820833333333344,
+   "fwd_cot_survivors": 1.6263,
+   "h_mean": 0.2658015625,
+   "belly_frac": 0.0,
+   "sat_fault": 0.15809401041666668,
+   "sat_healthy": 0.00808046875,
+   "moving_success_up": 14.166666666666666
+  },
+  "Frozen|RL_0.35+ice0.15": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.26041666666666663,
+   "fell": 99.73958333333334,
+   "task_fail": 99.73958333333334,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.3865833333333333,
+   "fwd_vx": 0.05240104166666667,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.26174322916666665,
+   "belly_frac": 0.010092187499999999,
+   "sat_fault": 0.14830755208333332,
+   "sat_healthy": 0.03216067708333333,
+   "moving_success_up": 0.0
+  },
+  "Frozen|RL_0.6": {
+   "n": 384,
+   "success_up": 60.416666666666664,
+   "success": 60.416666666666664,
+   "fell": 25.78125,
+   "task_fail": 39.58333333333333,
+   "walk_success": 19.270833333333336,
+   "success_up_ci": [
+    55.72265625000001,
+    65.36458333333333
+   ],
+   "success_up_per_walker": [
+    60.15625,
+    65.625,
+    55.46875
+   ],
+   "fwd_success_up": 50.0,
+   "fwd_dist_m": 6.213333333333334,
+   "fwd_vx": 0.32007187499999995,
+   "fwd_cot_survivors": 1.8885,
+   "h_mean": 0.2863421875,
+   "belly_frac": 4.375e-05,
+   "sat_fault": 0.06475390625,
+   "sat_healthy": 0.007054427083333333,
+   "moving_success_up": 57.77777777777777
+  },
+  "Frozen|none": {
+   "n": 384,
+   "success_up": 98.17708333333334,
+   "success": 98.17708333333334,
+   "fell": 1.5625,
+   "task_fail": 1.8229166666666667,
+   "walk_success": 75.52083333333334,
+   "success_up_ci": [
+    95.83333333333333,
+    100.0
+   ],
+   "success_up_per_walker": [
+    96.09375,
+    100.0,
+    98.4375
+   ],
+   "fwd_success_up": 92.70833333333334,
+   "fwd_dist_m": 8.866,
+   "fwd_vx": 0.4637604166666667,
+   "fwd_cot_survivors": 1.9151,
+   "h_mean": 0.30192708333333335,
+   "belly_frac": 0.0006859374999999999,
+   "sat_fault": null,
+   "sat_healthy": 0.0037479166666666668,
+   "moving_success_up": 98.05555555555556
+  },
+  "Heuristic-A|FL_0": {
+   "n": 384,
+   "success_up": 1.5625,
+   "success": 2.864583333333333,
+   "fell": 96.61458333333334,
+   "task_fail": 97.13541666666666,
+   "walk_success": 0.26041666666666663,
+   "success_up_ci": [
+    0.0,
+    3.3854166666666665
+   ],
+   "success_up_per_walker": [
+    0.0,
+    3.125,
+    1.5625
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.1666770833333333,
+   "fwd_vx": -0.00985,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.21583098958333333,
+   "belly_frac": 0.09390026041666666,
+   "sat_fault": null,
+   "sat_healthy": 0.006455208333333333,
+   "moving_success_up": 1.3888888888888888
+  },
+  "Heuristic-A|FL_0.1": {
+   "n": 384,
+   "success_up": 0.26041666666666663,
+   "success": 1.0416666666666665,
+   "fell": 97.39583333333334,
+   "task_fail": 98.95833333333334,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    1.0416666666666667
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.78125,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.22022916666666667,
+   "fwd_vx": -0.004978125,
+   "fwd_cot_survivors": 2.65325,
+   "h_mean": 0.22658541666666665,
+   "belly_frac": 0.050765104166666665,
+   "sat_fault": 0.6716578125,
+   "sat_healthy": 0.008237760416666668,
+   "moving_success_up": 0.2777777777777778
+  },
+  "Heuristic-A|FL_0.2": {
+   "n": 384,
+   "success_up": 2.604166666666667,
+   "success": 4.166666666666666,
+   "fell": 94.01041666666666,
+   "task_fail": 95.83333333333334,
+   "walk_success": 0.26041666666666663,
+   "success_up_ci": [
+    0.0,
+    6.510416666666667
+   ],
+   "success_up_per_walker": [
+    1.5625,
+    6.25,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.31379166666666664,
+   "fwd_vx": -0.006846875,
+   "fwd_cot_survivors": 2.4528,
+   "h_mean": 0.22989348958333333,
+   "belly_frac": 0.04964479166666667,
+   "sat_fault": 0.5576783854166667,
+   "sat_healthy": 0.0096890625,
+   "moving_success_up": 2.5
+  },
+  "Heuristic-A|FL_0.35": {
+   "n": 384,
+   "success_up": 32.03125,
+   "success": 32.29166666666667,
+   "fell": 53.385416666666664,
+   "task_fail": 67.70833333333334,
+   "walk_success": 8.59375,
+   "success_up_ci": [
+    24.21875,
+    41.145833333333336
+   ],
+   "success_up_per_walker": [
+    41.40625,
+    24.21875,
+    30.46875
+   ],
+   "fwd_success_up": 22.916666666666664,
+   "fwd_dist_m": 2.14125,
+   "fwd_vx": 0.13217395833333334,
+   "fwd_cot_survivors": 2.293,
+   "h_mean": 0.2695171875,
+   "belly_frac": 0.01706276041666667,
+   "sat_fault": 0.41003385416666677,
+   "sat_healthy": 0.010454427083333334,
+   "moving_success_up": 27.500000000000004
+  },
+  "Heuristic-A|FL_0.6": {
+   "n": 384,
+   "success_up": 89.0625,
+   "success": 89.0625,
+   "fell": 7.03125,
+   "task_fail": 10.9375,
+   "walk_success": 56.770833333333336,
+   "success_up_ci": [
+    86.19791666666667,
+    91.40625
+   ],
+   "success_up_per_walker": [
+    90.625,
+    87.5,
+    89.0625
+   ],
+   "fwd_success_up": 63.541666666666664,
+   "fwd_dist_m": 6.893187500000001,
+   "fwd_vx": 0.39319791666666676,
+   "fwd_cot_survivors": 2.04365,
+   "h_mean": 0.29742526041666667,
+   "belly_frac": 0.005795833333333333,
+   "sat_fault": 0.13243489583333334,
+   "sat_healthy": 0.004052864583333334,
+   "moving_success_up": 88.33333333333333
+  },
+  "Heuristic-A|RL_0": {
+   "n": 384,
+   "success_up": 0.5208333333333333,
+   "success": 0.5208333333333333,
+   "fell": 99.47916666666666,
+   "task_fail": 99.47916666666666,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    1.8229166666666667
+   ],
+   "success_up_per_walker": [
+    1.5625,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.05492708333333333,
+   "fwd_vx": 0.007367708333333334,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.24650130208333332,
+   "belly_frac": 0.0,
+   "sat_fault": null,
+   "sat_healthy": 0.005392187499999999,
+   "moving_success_up": 0.5555555555555556
+  },
+  "Heuristic-A|RL_0+ice0.15": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.0,
+   "fell": 100.0,
+   "task_fail": 100.0,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.07069791666666668,
+   "fwd_vx": 0.008390625,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.24885520833333333,
+   "belly_frac": 0.0040687499999999995,
+   "sat_fault": null,
+   "sat_healthy": 0.03000260416666667,
+   "moving_success_up": 0.0
+  },
+  "Heuristic-A|RL_0.1": {
+   "n": 384,
+   "success_up": 0.5208333333333333,
+   "success": 0.5208333333333333,
+   "fell": 99.47916666666666,
+   "task_fail": 99.47916666666666,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    1.8229166666666667
+   ],
+   "success_up_per_walker": [
+    0.0,
+    1.5625,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.07485416666666667,
+   "fwd_vx": 0.017909375,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.25092317708333334,
+   "belly_frac": 0.0,
+   "sat_fault": 0.46050390625,
+   "sat_healthy": 0.006949739583333334,
+   "moving_success_up": 0.5555555555555556
+  },
+  "Heuristic-A|RL_0.2": {
+   "n": 384,
+   "success_up": 5.729166666666666,
+   "success": 5.729166666666666,
+   "fell": 93.22916666666666,
+   "task_fail": 94.27083333333334,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    1.0416666666666667,
+    10.416666666666666
+   ],
+   "success_up_per_walker": [
+    10.9375,
+    5.46875,
+    0.78125
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.12570833333333334,
+   "fwd_vx": 0.01593541666666667,
+   "fwd_cot_survivors": 0.72685,
+   "h_mean": 0.25490442708333333,
+   "belly_frac": 0.0,
+   "sat_fault": 0.39585156250000003,
+   "sat_healthy": 0.006052083333333334,
+   "moving_success_up": 6.111111111111111
+  },
+  "Heuristic-A|RL_0.35": {
+   "n": 384,
+   "success_up": 14.84375,
+   "success": 14.84375,
+   "fell": 71.35416666666666,
+   "task_fail": 85.15625,
+   "walk_success": 6.25,
+   "success_up_ci": [
+    12.239583333333334,
+    17.447916666666668
+   ],
+   "success_up_per_walker": [
+    17.1875,
+    14.0625,
+    13.28125
+   ],
+   "fwd_success_up": 5.208333333333334,
+   "fwd_dist_m": 1.9341979166666665,
+   "fwd_vx": 0.11190833333333333,
+   "fwd_cot_survivors": 1.94465,
+   "h_mean": 0.2733302083333333,
+   "belly_frac": 0.00042526041666666667,
+   "sat_fault": 0.3096098958333333,
+   "sat_healthy": 0.004496875,
+   "moving_success_up": 9.166666666666666
+  },
+  "Heuristic-A|RL_0.35+ice0.15": {
+   "n": 384,
+   "success_up": 0.5208333333333333,
+   "success": 0.5208333333333333,
+   "fell": 96.61458333333334,
+   "task_fail": 99.47916666666666,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    1.8229166666666667
+   ],
+   "success_up_per_walker": [
+    0.0,
+    1.5625,
+    0.0
+   ],
+   "fwd_success_up": 2.083333333333333,
+   "fwd_dist_m": 0.48395833333333343,
+   "fwd_vx": 0.042823958333333335,
+   "fwd_cot_survivors": 2.8331,
+   "h_mean": 0.2622114583333333,
+   "belly_frac": 0.00539296875,
+   "sat_fault": 0.2942723958333333,
+   "sat_healthy": 0.02960078125,
+   "moving_success_up": 0.5555555555555556
+  },
+  "Heuristic-A|RL_0.6": {
+   "n": 384,
+   "success_up": 83.59375,
+   "success": 83.59375,
+   "fell": 11.458333333333332,
+   "task_fail": 16.40625,
+   "walk_success": 40.10416666666667,
+   "success_up_ci": [
+    77.08333333333333,
+    89.32291666666667
+   ],
+   "success_up_per_walker": [
+    85.15625,
+    89.0625,
+    76.5625
+   ],
+   "fwd_success_up": 70.83333333333334,
+   "fwd_dist_m": 7.415208333333333,
+   "fwd_vx": 0.39853333333333335,
+   "fwd_cot_survivors": 1.9418000000000002,
+   "h_mean": 0.2953015625,
+   "belly_frac": 0.0012460937499999998,
+   "sat_fault": 0.12013307291666668,
+   "sat_healthy": 0.004336197916666666,
+   "moving_success_up": 82.5
+  },
+  "Heuristic-A|none": {
+   "n": 384,
+   "success_up": 96.61458333333334,
+   "success": 96.61458333333334,
+   "fell": 2.864583333333333,
+   "task_fail": 3.3854166666666665,
+   "walk_success": 74.47916666666666,
+   "success_up_ci": [
+    94.53125,
+    98.69791666666667
+   ],
+   "success_up_per_walker": [
+    96.09375,
+    98.4375,
+    95.3125
+   ],
+   "fwd_success_up": 87.5,
+   "fwd_dist_m": 8.715072916666667,
+   "fwd_vx": 0.467721875,
+   "fwd_cot_survivors": 1.9249,
+   "h_mean": 0.30181744791666665,
+   "belly_frac": 0.0021010416666666664,
+   "sat_fault": null,
+   "sat_healthy": 0.004036979166666666,
+   "moving_success_up": 96.38888888888889
+  },
+  "Oracle-A|FL_0": {
+   "n": 384,
+   "success_up": 0.26041666666666663,
+   "success": 2.604166666666667,
+   "fell": 97.13541666666666,
+   "task_fail": 97.39583333333334,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    1.0416666666666667
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.78125,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.15794791666666666,
+   "fwd_vx": -0.005624999999999999,
+   "fwd_cot_survivors": 1.874,
+   "h_mean": 0.21561692708333333,
+   "belly_frac": 0.11746822916666666,
+   "sat_fault": null,
+   "sat_healthy": 0.0050890625,
+   "moving_success_up": 0.2777777777777778
+  },
+  "Oracle-A|FL_0.1": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.0,
+   "fell": 96.61458333333334,
+   "task_fail": 100.0,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.21740625000000002,
+   "fwd_vx": -0.01410625,
+   "fwd_cot_survivors": 2.88965,
+   "h_mean": 0.22627994791666664,
+   "belly_frac": 0.05567734375,
+   "sat_fault": 0.7077726562500001,
+   "sat_healthy": 0.006282552083333333,
+   "moving_success_up": 0.0
+  },
+  "Oracle-A|FL_0.2": {
+   "n": 384,
+   "success_up": 1.5625,
+   "success": 3.125,
+   "fell": 91.66666666666666,
+   "task_fail": 96.875,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    4.427083333333333
+   ],
+   "success_up_per_walker": [
+    0.0,
+    4.6875,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.3173333333333333,
+   "fwd_vx": -0.009115625,
+   "fwd_cot_survivors": 2.3401,
+   "h_mean": 0.22997578124999998,
+   "belly_frac": 0.04773671875,
+   "sat_fault": 0.5664765625,
+   "sat_healthy": 0.008391927083333332,
+   "moving_success_up": 1.6666666666666667
+  },
+  "Oracle-A|FL_0.35": {
+   "n": 384,
+   "success_up": 25.78125,
+   "success": 25.78125,
+   "fell": 63.541666666666664,
+   "task_fail": 74.21875,
+   "walk_success": 8.59375,
+   "success_up_ci": [
+    19.53125,
+    33.333333333333336
+   ],
+   "success_up_per_walker": [
+    33.59375,
+    24.21875,
+    19.53125
+   ],
+   "fwd_success_up": 19.791666666666664,
+   "fwd_dist_m": 1.8852708333333335,
+   "fwd_vx": 0.16774999999999998,
+   "fwd_cot_survivors": 2.4208499999999997,
+   "h_mean": 0.2681130208333333,
+   "belly_frac": 0.016952083333333333,
+   "sat_fault": 0.3781111979166667,
+   "sat_healthy": 0.010480208333333333,
+   "moving_success_up": 20.833333333333336
+  },
+  "Oracle-A|FL_0.6": {
+   "n": 384,
+   "success_up": 91.92708333333334,
+   "success": 91.92708333333334,
+   "fell": 5.729166666666666,
+   "task_fail": 8.072916666666668,
+   "walk_success": 66.14583333333334,
+   "success_up_ci": [
+    89.32291666666667,
+    93.75
+   ],
+   "success_up_per_walker": [
+    92.96875,
+    92.96875,
+    89.84375
+   ],
+   "fwd_success_up": 68.75,
+   "fwd_dist_m": 7.840562500000001,
+   "fwd_vx": 0.43165312499999997,
+   "fwd_cot_survivors": 1.9101,
+   "h_mean": 0.2983049479166667,
+   "belly_frac": 0.003396354166666667,
+   "sat_fault": 0.10454791666666667,
+   "sat_healthy": 0.00413515625,
+   "moving_success_up": 91.38888888888889
+  },
+  "Oracle-A|RL_0": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.0,
+   "fell": 100.0,
+   "task_fail": 100.0,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.03827083333333333,
+   "fwd_vx": 0.012741666666666667,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.2476018229166667,
+   "belly_frac": 0.0,
+   "sat_fault": null,
+   "sat_healthy": 0.005654687500000001,
+   "moving_success_up": 0.0
+  },
+  "Oracle-A|RL_0+ice0.15": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.0,
+   "fell": 100.0,
+   "task_fail": 100.0,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.014968750000000003,
+   "fwd_vx": 0.013358333333333333,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.24467526041666665,
+   "belly_frac": 0.005447916666666666,
+   "sat_fault": null,
+   "sat_healthy": 0.018331770833333334,
+   "moving_success_up": 0.0
+  },
+  "Oracle-A|RL_0.1": {
+   "n": 384,
+   "success_up": 0.0,
+   "success": 0.0,
+   "fell": 100.0,
+   "task_fail": 100.0,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    0.0
+   ],
+   "success_up_per_walker": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.09089583333333333,
+   "fwd_vx": 0.015577083333333333,
+   "fwd_cot_survivors": null,
+   "h_mean": 0.2519533854166667,
+   "belly_frac": 0.0,
+   "sat_fault": 0.48197994791666665,
+   "sat_healthy": 0.006275260416666667,
+   "moving_success_up": 0.0
+  },
+  "Oracle-A|RL_0.2": {
+   "n": 384,
+   "success_up": 2.864583333333333,
+   "success": 2.864583333333333,
+   "fell": 96.875,
+   "task_fail": 97.13541666666666,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.0,
+    5.46875
+   ],
+   "success_up_per_walker": [
+    3.90625,
+    4.6875,
+    0.0
+   ],
+   "fwd_success_up": 0.0,
+   "fwd_dist_m": 0.1386770833333333,
+   "fwd_vx": 0.017978125,
+   "fwd_cot_survivors": 1.5962,
+   "h_mean": 0.2539052083333333,
+   "belly_frac": 0.0,
+   "sat_fault": 0.4242119791666667,
+   "sat_healthy": 0.006326302083333333,
+   "moving_success_up": 3.0555555555555554
+  },
+  "Oracle-A|RL_0.35": {
+   "n": 384,
+   "success_up": 14.322916666666666,
+   "success": 14.322916666666666,
+   "fell": 72.91666666666666,
+   "task_fail": 85.67708333333334,
+   "walk_success": 6.510416666666667,
+   "success_up_ci": [
+    10.416666666666666,
+    17.96875
+   ],
+   "success_up_per_walker": [
+    17.1875,
+    15.625,
+    10.15625
+   ],
+   "fwd_success_up": 5.208333333333334,
+   "fwd_dist_m": 2.1545729166666665,
+   "fwd_vx": 0.12932604166666667,
+   "fwd_cot_survivors": 2.0106,
+   "h_mean": 0.27236640625,
+   "belly_frac": 0.0,
+   "sat_fault": 0.29450078125,
+   "sat_healthy": 0.005290104166666667,
+   "moving_success_up": 8.61111111111111
+  },
+  "Oracle-A|RL_0.35+ice0.15": {
+   "n": 384,
+   "success_up": 1.5625,
+   "success": 1.8229166666666667,
+   "fell": 84.89583333333334,
+   "task_fail": 98.17708333333334,
+   "walk_success": 0.0,
+   "success_up_ci": [
+    0.5208333333333334,
+    2.8645833333333335
+   ],
+   "success_up_per_walker": [
+    2.34375,
+    1.5625,
+    0.78125
+   ],
+   "fwd_success_up": 4.166666666666666,
+   "fwd_dist_m": 0.15398958333333332,
+   "fwd_vx": 0.012634375000000002,
+   "fwd_cot_survivors": 2.4204,
+   "h_mean": 0.2613341145833333,
+   "belly_frac": 0.0054802083333333335,
+   "sat_fault": 0.24032890625000003,
+   "sat_healthy": 0.014876562500000001,
+   "moving_success_up": 1.6666666666666667
+  },
+  "Oracle-A|RL_0.6": {
+   "n": 384,
+   "success_up": 84.63541666666666,
+   "success": 84.63541666666666,
+   "fell": 12.239583333333332,
+   "task_fail": 15.364583333333334,
+   "walk_success": 52.604166666666664,
+   "success_up_ci": [
+    80.72916666666667,
+    88.80208333333333
+   ],
+   "success_up_per_walker": [
+    83.59375,
+    89.0625,
+    81.25
+   ],
+   "fwd_success_up": 80.20833333333334,
+   "fwd_dist_m": 8.099583333333333,
+   "fwd_vx": 0.4273885416666667,
+   "fwd_cot_survivors": 1.9264,
+   "h_mean": 0.2959700520833333,
+   "belly_frac": 0.0012856770833333333,
+   "sat_fault": 0.10209062499999999,
+   "sat_healthy": 0.0049296875,
+   "moving_success_up": 83.61111111111111
+  },
+  "Oracle-A|none": {
+   "n": 384,
+   "success_up": 98.17708333333334,
+   "success": 98.17708333333334,
+   "fell": 1.5625,
+   "task_fail": 1.8229166666666667,
+   "walk_success": 75.52083333333334,
+   "success_up_ci": [
+    95.83333333333333,
+    100.0
+   ],
+   "success_up_per_walker": [
+    96.09375,
+    100.0,
+    98.4375
+   ],
+   "fwd_success_up": 92.70833333333334,
+   "fwd_dist_m": 8.866,
+   "fwd_vx": 0.4637604166666667,
+   "fwd_cot_survivors": 1.9151,
+   "h_mean": 0.30192708333333335,
+   "belly_frac": 0.0006859374999999999,
+   "sat_fault": null,
+   "sat_healthy": 0.0037479166666666668,
+   "moving_success_up": 98.05555555555556
+  },
+  "Resid-c3|RL_0": {
+   "n": 384,
+   "success_up": 38.54166666666667,
+   "success": 49.21875,
+   "fell": 0.78125,
+   "task_fail": 50.78125,
+   "walk_success": 5.46875,
+   "success_up_ci": [
+    31.510416666666668,
+    44.270833333333336
+   ],
+   "success_up_per_walker": [
+    39.84375,
+    36.71875,
+    39.0625
+   ],
+   "fwd_success_up": 17.708333333333336,
+   "fwd_dist_m": -0.0316875,
+   "fwd_vx": -0.0009614583333333337,
+   "fwd_cot_survivors": 2.1904500000000002,
+   "h_mean": 0.22409817708333332,
+   "belly_frac": 0.15791744791666665,
+   "sat_fault": null,
+   "sat_healthy": 0.0033434895833333333,
+   "moving_success_up": 35.27777777777778
+  },
+  "Resid-c3|RL_0.1": {
+   "n": 384,
+   "success_up": 49.73958333333333,
+   "success": 49.73958333333333,
+   "fell": 0.26041666666666663,
+   "task_fail": 50.260416666666664,
+   "walk_success": 6.25,
+   "success_up_ci": [
+    48.958333333333336,
+    50.0
+   ],
+   "success_up_per_walker": [
+    50.0,
+    50.0,
+    49.21875
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": -0.18638541666666666,
+   "fwd_vx": -0.0013697916666666667,
+   "fwd_cot_survivors": 1.92545,
+   "h_mean": 0.23063515624999997,
+   "belly_frac": 0.0,
+   "sat_fault": 0.4003861979166667,
+   "sat_healthy": 0.00098671875,
+   "moving_success_up": 46.38888888888889
+  },
+  "Resid-c3|RL_0.2": {
+   "n": 384,
+   "success_up": 50.520833333333336,
+   "success": 50.520833333333336,
+   "fell": 0.0,
+   "task_fail": 49.47916666666667,
+   "walk_success": 6.25,
+   "success_up_ci": [
+    46.354166666666664,
+    55.208333333333336
+   ],
+   "success_up_per_walker": [
+    55.46875,
+    46.09375,
+    50.0
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": -0.0380625,
+   "fwd_vx": 0.0008229166666666667,
+   "fwd_cot_survivors": 1.6350500000000001,
+   "h_mean": 0.2261825520833333,
+   "belly_frac": 0.0,
+   "sat_fault": 0.43000651041666665,
+   "sat_healthy": 0.0017864583333333333,
+   "moving_success_up": 47.22222222222222
+  },
+  "Resid-c3|RL_0.35": {
+   "n": 384,
+   "success_up": 55.46875,
+   "success": 55.46875,
+   "fell": 6.770833333333333,
+   "task_fail": 44.53125,
+   "walk_success": 6.770833333333333,
+   "success_up_ci": [
+    51.822916666666664,
+    59.114583333333336
+   ],
+   "success_up_per_walker": [
+    59.375,
+    51.5625,
+    55.46875
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": 1.9043125000000003,
+   "fwd_vx": 0.09490833333333333,
+   "fwd_cot_survivors": 1.9677,
+   "h_mean": 0.26070442708333336,
+   "belly_frac": 0.003301041666666666,
+   "sat_fault": 0.2789765625,
+   "sat_healthy": 0.008015104166666667,
+   "moving_success_up": 52.5
+  },
+  "Retrain-c4|RL_0": {
+   "n": 384,
+   "success_up": 33.59375,
+   "success": 33.59375,
+   "fell": 35.41666666666667,
+   "task_fail": 66.40625,
+   "walk_success": 2.864583333333333,
+   "success_up_ci": [
+    25.78125,
+    42.1875
+   ],
+   "success_up_per_walker": [
+    31.25,
+    40.625,
+    28.90625
+   ],
+   "fwd_success_up": 16.666666666666664,
+   "fwd_dist_m": 0.06989583333333334,
+   "fwd_vx": -0.0007333333333333332,
+   "fwd_cot_survivors": 0.6393,
+   "h_mean": 0.27531692708333333,
+   "belly_frac": 0.0,
+   "sat_fault": null,
+   "sat_healthy": 0.0007098958333333333,
+   "moving_success_up": 32.77777777777778
+  },
+  "Retrain-c4|RL_0+ice0.15": {
+   "n": 384,
+   "success_up": 19.270833333333336,
+   "success": 19.270833333333336,
+   "fell": 59.114583333333336,
+   "task_fail": 80.72916666666666,
+   "walk_success": 3.6458333333333335,
+   "success_up_ci": [
+    13.020833333333334,
+    25.520833333333332
+   ],
+   "success_up_per_walker": [
+    14.84375,
+    19.53125,
+    23.4375
+   ],
+   "fwd_success_up": 11.458333333333332,
+   "fwd_dist_m": -0.07928125000000001,
+   "fwd_vx": -0.009328125,
+   "fwd_cot_survivors": 1.7378,
+   "h_mean": 0.2671380208333333,
+   "belly_frac": 0.00586875,
+   "sat_fault": null,
+   "sat_healthy": 0.01457109375,
+   "moving_success_up": 16.666666666666664
+  },
+  "Retrain-c4|RL_0.1": {
+   "n": 384,
+   "success_up": 42.70833333333333,
+   "success": 42.70833333333333,
+   "fell": 16.145833333333336,
+   "task_fail": 57.291666666666664,
+   "walk_success": 5.729166666666666,
+   "success_up_ci": [
+    36.71875,
+    47.395833333333336
+   ],
+   "success_up_per_walker": [
+    46.09375,
+    39.84375,
+    42.1875
+   ],
+   "fwd_success_up": 20.833333333333336,
+   "fwd_dist_m": 0.08387499999999999,
+   "fwd_vx": 0.003978125,
+   "fwd_cot_survivors": 0.6764,
+   "h_mean": 0.2794638020833334,
+   "belly_frac": 0.0,
+   "sat_fault": 0.06641718749999999,
+   "sat_healthy": 0.0010494791666666667,
+   "moving_success_up": 39.44444444444444
+  },
+  "Retrain-c4|RL_0.2": {
+   "n": 384,
+   "success_up": 44.53125,
+   "success": 44.53125,
+   "fell": 13.802083333333334,
+   "task_fail": 55.46875,
+   "walk_success": 5.729166666666666,
+   "success_up_ci": [
+    40.364583333333336,
+    47.916666666666664
+   ],
+   "success_up_per_walker": [
+    44.53125,
+    42.1875,
+    46.875
+   ],
+   "fwd_success_up": 20.833333333333336,
+   "fwd_dist_m": 0.08788541666666667,
+   "fwd_vx": 0.002496875,
+   "fwd_cot_survivors": 0.7116,
+   "h_mean": 0.28266640625,
+   "belly_frac": 0.0,
+   "sat_fault": 0.05432630208333333,
+   "sat_healthy": 0.0011096354166666668,
+   "moving_success_up": 41.388888888888886
+  },
+  "Retrain-c4|RL_0.35": {
+   "n": 384,
+   "success_up": 44.01041666666667,
+   "success": 44.01041666666667,
+   "fell": 13.541666666666666,
+   "task_fail": 55.989583333333336,
+   "walk_success": 5.729166666666666,
+   "success_up_ci": [
+    39.84375,
+    47.65625
+   ],
+   "success_up_per_walker": [
+    44.53125,
+    41.40625,
+    46.09375
+   ],
+   "fwd_success_up": 20.833333333333336,
+   "fwd_dist_m": 0.08819791666666665,
+   "fwd_vx": -0.00012083333333333332,
+   "fwd_cot_survivors": 0.7050000000000001,
+   "h_mean": 0.28563619791666667,
+   "belly_frac": 0.0,
+   "sat_fault": 0.03183515625,
+   "sat_healthy": 0.0007559895833333333,
+   "moving_success_up": 40.833333333333336
+  },
+  "Retrain-c4|none": {
+   "n": 384,
+   "success_up": 46.61458333333333,
+   "success": 46.61458333333333,
+   "fell": 5.989583333333334,
+   "task_fail": 53.385416666666664,
+   "walk_success": 5.989583333333334,
+   "success_up_ci": [
+    44.010416666666664,
+    48.958333333333336
+   ],
+   "success_up_per_walker": [
+    46.09375,
+    46.875,
+    46.875
+   ],
+   "fwd_success_up": 25.0,
+   "fwd_dist_m": 0.11117708333333333,
+   "fwd_vx": 0.0006520833333333334,
+   "fwd_cot_survivors": 0.9353,
+   "h_mean": 0.29137395833333335,
+   "belly_frac": 0.0,
+   "sat_fault": null,
+   "sat_healthy": 0.0006734375,
+   "moving_success_up": 43.333333333333336
+  }
+ },
+ "criterion": {
+  "RL_0.35": {
+   "arm": "Cross-c1",
+   "success_up": 55.46875,
+   "ci": [
+    51.822916666666664,
+    59.114583333333336
+   ],
+   "per_walker": [
+    59.375,
+    51.5625,
+    55.46875
+   ],
+   "cond1": true,
+   "cond2": true,
+   "cond3_baselines_below_20": true,
+   "passes_1_3": true
+  },
+  "RL_0.2": {
+   "arm": "Cross-c1",
+   "success_up": 50.520833333333336,
+   "ci": [
+    46.354166666666664,
+    55.208333333333336
+   ],
+   "per_walker": [
+    55.46875,
+    46.09375,
+    50.0
+   ],
+   "cond1": true,
+   "cond2": true,
+   "cond3_baselines_below_20": true,
+   "passes_1_3": true
+  },
+  "RL_0.1": {
+   "arm": "Cross-c1",
+   "success_up": 49.73958333333333,
+   "ci": [
+    48.958333333333336,
+    50.0
+   ],
+   "per_walker": [
+    50.0,
+    50.0,
+    49.21875
+   ],
+   "cond1": false,
+   "cond2": true,
+   "cond3_baselines_below_20": true,
+   "passes_1_3": false
+  },
+  "RL_0": {
+   "arm": "Cross-c1w",
+   "success_up": 48.95833333333333,
+   "ci": [
+    47.395833333333336,
+    50.0
+   ],
+   "per_walker": [
+    49.21875,
+    48.4375,
+    49.21875
+   ],
+   "cond1": false,
+   "cond2": true,
+   "cond3_baselines_below_20": true,
+   "passes_1_3": false
+  }
+ },
+ "verdict_conditions_1_3": "PASS-saturated (pending video gate)",
+ "passing_faults": [
+  "RL_0.35",
+  "RL_0.2"
+ ],
+ "video_gate": {
+  "RL_0.35": "FAIL (no visible progress)",
+  "RL_0.2": "FAIL (no visible progress)"
+ },
+ "final_verdict": "FAIL (conditions 1-3 met at RL_0.35, RL_0.2 but voided by the video gate)"
+}

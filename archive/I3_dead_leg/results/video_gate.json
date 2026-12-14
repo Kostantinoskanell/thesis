@@ -1,0 +1,13 @@
+{
+ "rule": "STAGE1_CRITERION.md item 4: first episode (walker 0->2, block 0->7) on fwd0.6 with success_up = 1 for the passing controller, else fwd0.3; replay-checked; the pass is void if the video shows crawling, trunk dragging or no visible progress.",
+ "inspected": "2026-12-14 ~01:15-02:30 EET, by the agent, from the GIF strips (8 frames over 20 s) and the logged fwd_dist / vx",
+ "RL_0.35": {"arm": "Cross-c1@RL_0.35", "gif": "gifs/gate_c1_RL_0.35.gif", "pick": "walker 0, block 0 (seed 78100), fwd0.3 (no fwd0.6 episode has success_up = 1)",
+             "replay_match": true, "fwd_dist_m": 0.783, "commanded_m": 6.0, "h_mean": 0.276,
+             "observation": "upright (trunk 0.27-0.30 m) for the full 20 s and stepping, but the trunk path in the inset stays near the start: 0.78 m in 20 s against 6 m commanded (about 0.04 m/s). It counts as a 'success' only because 0.3 - 0.04 < 0.35 m/s.",
+             "gate": "FAIL (no visible progress)"},
+ "RL_0.2": {"arm": "Cross-c1@RL_0.2", "gif": "gifs/gate_c1_RL_0.2.gif", "pick": "walker 0, block 0 (seed 78100), fwd0.3 (no fwd0.6 episode has success_up = 1)",
+            "replay_match": true, "fwd_dist_m": -0.107, "commanded_m": 6.0, "h_mean": 0.214,
+            "observation": "upright but low (0.21-0.22 m; the rear is lowered on the weak side), standing in place; it moves 0.1 m backwards over 20 s.",
+            "gate": "FAIL (no visible progress)"},
+ "verdict": "Conditions 1-3 hold at RL 0.35 and 0.2 for Cross-c1, but the video gate voids both passes. No other privileged controller meets conditions 1-3 at any g <= 0.35. Stage-1 verdict: FAIL."
+}

@@ -1,0 +1,2 @@
+{"Retrain-c4@RL_0": {"kind": "frozen", "path": "archive/I3_dead_leg/results/c4/c4_RL0.0_s{k}.pt",
+  "_faults": ["RL_0", "RL_0.1", "RL_0.2", "RL_0.35", "none", "RL_0+ice0.15"]}}

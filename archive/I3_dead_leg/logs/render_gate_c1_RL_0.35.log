@@ -1,0 +1,6 @@
+gate pick (Cross-c1@RL_0.35): (0, 0, 'fwd0.3')
+Frozen match {'fell': 1, 'fall_step': 252, 'steps': 253, 'task_fail': 1, 'success_up': 0, 'xy_err': 0.33211, 'h_mean': 0.2825, 'belly_frac': 0.0, 'fwd_dist': 0.147}
+Heuristic-A match {'fell': 1, 'fall_step': 214, 'steps': 215, 'task_fail': 1, 'success_up': 0, 'xy_err': 0.34771, 'h_mean': 0.27, 'belly_frac': 0.0, 'fwd_dist': 0.121}
+Oracle-A match {'fell': 1, 'fall_step': 360, 'steps': 361, 'task_fail': 1, 'success_up': 0, 'xy_err': 0.33994, 'h_mean': 0.2667, 'belly_frac': 0.0, 'fwd_dist': 0.116}
+Cross-c1@RL_0.35 match {'fell': 0, 'fall_step': -1, 'steps': 1000, 'task_fail': 0, 'success_up': 1, 'xy_err': 0.27755, 'h_mean': 0.2763, 'belly_frac': 0.0, 'fwd_dist': 0.783}
+wrote archive\I3_dead_leg\gifs\gate_c1_RL_0.35.gif 2185 KB

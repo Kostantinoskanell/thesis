@@ -1,0 +1,146 @@
+{
+ "Cross-c1-posture@RL_0.35": {
+  "kind": "cross",
+  "pathA": "oracle",
+  "params": {
+   "lat": 0.051954,
+   "fa": -0.094683,
+   "sh_contra": 0.12239999999999998,
+   "sh_ipsi": 0.025088999999999997,
+   "sh_diag": 0.09331199999999999,
+   "width": 0.22811099999999998,
+   "weak": 0.482968,
+   "wz_bias": 0.0,
+   "vscale": 1.0
+  },
+  "_faults": [
+   "RL_0.35"
+  ]
+ },
+ "Cross-c2-cmd@RL_0.35": {
+  "kind": "cross",
+  "pathA": "oracle",
+  "params": {
+   "lat": 0.0,
+   "fa": 0.0,
+   "sh_contra": 0.0,
+   "sh_ipsi": 0.0,
+   "sh_diag": 0.0,
+   "width": 0.0,
+   "weak": 0.0,
+   "wz_bias": -0.667815,
+   "vscale": 1.2
+  },
+  "_faults": [
+   "RL_0.35"
+  ]
+ },
+ "Cross-c1-posture@RL_0.2": {
+  "kind": "cross",
+  "pathA": "oracle",
+  "params": {
+   "lat": -0.123471,
+   "fa": -0.173505,
+   "sh_contra": 0.15173699999999998,
+   "sh_ipsi": 0.08728199999999998,
+   "sh_diag": 0.022002,
+   "width": 0.204177,
+   "weak": 0.139604,
+   "wz_bias": 0.0,
+   "vscale": 1.0
+  },
+  "_faults": [
+   "RL_0.2"
+  ]
+ },
+ "Cross-c2-cmd@RL_0.2": {
+  "kind": "cross",
+  "pathA": "oracle",
+  "params": {
+   "lat": 0.0,
+   "fa": 0.0,
+   "sh_contra": 0.0,
+   "sh_ipsi": 0.0,
+   "sh_diag": 0.0,
+   "width": 0.0,
+   "weak": 0.0,
+   "wz_bias": 0.011325,
+   "vscale": 1.170079
+  },
+  "_faults": [
+   "RL_0.2"
+  ]
+ },
+ "Cross-c1-posture@RL_0.1": {
+  "kind": "cross",
+  "pathA": "oracle",
+  "params": {
+   "lat": -0.12533445478781244,
+   "fa": -0.0039614677189744206,
+   "sh_contra": 0.5296410912668533,
+   "sh_ipsi": -0.1313200385582176,
+   "sh_diag": -0.5328999233623387,
+   "width": 0.051769174745613496,
+   "weak": 0.12363281470250809,
+   "wz_bias": 0.0,
+   "vscale": 1.0
+  },
+  "_faults": [
+   "RL_0.1"
+  ]
+ },
+ "Cross-c2-cmd@RL_0.1": {
+  "kind": "cross",
+  "pathA": "oracle",
+  "params": {
+   "lat": 0.0,
+   "fa": 0.0,
+   "sh_contra": 0.0,
+   "sh_ipsi": 0.0,
+   "sh_diag": 0.0,
+   "width": 0.0,
+   "weak": 0.0,
+   "wz_bias": 0.04372185779798106,
+   "vscale": 0.2
+  },
+  "_faults": [
+   "RL_0.1"
+  ]
+ },
+ "Cross-c1-posture@RL_0": {
+  "kind": "cross",
+  "pathA": "oracle",
+  "params": {
+   "lat": 0.4433591082160425,
+   "fa": 0.05294883650140549,
+   "sh_contra": -0.5720088224733777,
+   "sh_ipsi": -0.4410062836228219,
+   "sh_diag": -0.15448212749020504,
+   "width": 0.5000953768908464,
+   "weak": 0.7221067511416109,
+   "wz_bias": 0.0,
+   "vscale": 1.0
+  },
+  "_faults": [
+   "RL_0"
+  ]
+ },
+ "Cross-c2-cmd@RL_0": {
+  "kind": "cross",
+  "pathA": "oracle",
+  "params": {
+   "lat": 0.0,
+   "fa": 0.0,
+   "sh_contra": 0.0,
+   "sh_ipsi": 0.0,
+   "sh_diag": 0.0,
+   "width": 0.0,
+   "weak": 0.0,
+   "wz_bias": 0.9186388035945957,
+   "vscale": 1.2
+  },
+  "_faults": [
+   "RL_0"
+  ]
+ }
+}

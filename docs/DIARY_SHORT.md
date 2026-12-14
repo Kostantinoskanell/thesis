@@ -88,6 +88,7 @@ the audited archives (after the 2026-12-08 audit and X1/X2). Video companion (no
   is now harmless on the no-shift case; the spiking loop still loses ≈4 pts there. Spiking ≈ heuristic again.
   Safety v2 detects unfixable faults with AUROC 0.92 (heuristic) / 0.85 (spiking) at ≈2 % false alarms and cuts
   their collisions by 11–12 pts; stopping beats evading.
+- **14 Dec**, I3 dead-leg feasibility (criterion fixed before running): **failed.** With a rear leg at 35 % strength or less, no controller walks. Pushing harder on the weak leg (heuristic or perfect knowledge) does nothing once the motor saturates. Shifting the posture of the three healthy legs stops the falls (83 → 7 %) but the robot only stands or steps in place, which our success metric wrongly counted as half-success (logged as a metric loophole). A residual MLP and a PPO retrain with the dead leg did not get past standing either. The cross-leg adapter idea (I3) is parked.
 
 ## Review 10 Dec — what to improve next
 1. **[DONE → X3, see above: the pathways carry the gain.]** **Navigation needs its own X2.** ReS-RMA-v2 also acts through hand-designed paths: LiDAR

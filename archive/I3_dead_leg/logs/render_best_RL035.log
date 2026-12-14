@@ -1,0 +1,5 @@
+Frozen match {'fell': 0, 'fall_step': -1, 'steps': 1000, 'task_fail': 0, 'success_up': 1, 'xy_err': 0.23536, 'h_mean': 0.2706, 'belly_frac': 0.0, 'fwd_dist': -8.124}
+Heuristic-A match {'fell': 1, 'fall_step': 325, 'steps': 326, 'task_fail': 1, 'success_up': 0, 'xy_err': 0.37579, 'h_mean': 0.2639, 'belly_frac': 0.0, 'fwd_dist': -1.8}
+Oracle-A match {'fell': 1, 'fall_step': 587, 'steps': 588, 'task_fail': 1, 'success_up': 0, 'xy_err': 0.339, 'h_mean': 0.2678, 'belly_frac': 0.0, 'fwd_dist': -3.268}
+Cross-c1@RL_0.35 match {'fell': 0, 'fall_step': -1, 'steps': 1000, 'task_fail': 0, 'success_up': 1, 'xy_err': 0.24926, 'h_mean': 0.2438, 'belly_frac': 0.0, 'fwd_dist': -7.58}
+wrote archive\I3_dead_leg\gifs\best_oracle_c1_RL0.35_back0.5.gif 2780 KB
