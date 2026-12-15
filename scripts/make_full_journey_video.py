@@ -1,10 +1,17 @@
-"""Full (~6 min, 720p) thesis-journey video: every visual topic in the archive, with captions.
+"""Full (~12 min, 1080p, H.264, 25 fps) thesis-journey video: every visual topic in the archive, with captions.
 
 Companion of `make_short_journey_video.py` (which it imports for GIF loading only and does not change).
 
+* Layout is written in 1280x720 *logical* coordinates and drawn K = 1.5 times larger (1920x1080) through
+  the `SDraw` proxy, so text and boxes are crisp at 1080p; clips are fitted at full physical resolution.
 * Every GIF plays WHOLE: an integer number of complete loops, at least MIN_READ_S on screen, never
   cut mid-clip. In two-panel scenes each panel plays an integer number of complete loops and then holds
   its last frame until the longer panel has finished (logged per scene).
+* MP4 clips (`kind="video"`, the LC5 favourites in media/hq_clips/) play exactly once, start to end, at their
+  own 25 fps (= the output rate, so frame for frame).
+* 15 Dec update: four new chapters (FPGA F3-F5; V3.1 closed loop + I3 dead leg; T1/T1C terrain walker;
+  LC5 full stack with the favourite clips) and a next-steps card (I8-I11). The three animations in
+  docs/meeting_hatzilygeroudis/visuals/ were audited and NOT used (wrong numbers, see media/VIDEO_UPDATE_PROGRESS.md).
 * Every scene has a title, a plain-language line ("what to look at") and one key number. Numbers come
   only from the archive READMEs, ROADMAP.md and docs/DIARY_SHORT.md (audited values win). Selected,
   single-episode, exploratory and analytic items carry a badge saying so.
@@ -38,7 +45,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_short_journey_video as short  # noqa: E402  (load_frames, fit, SCENES)
 
-W, H, FPS = 1280, 720, 15
+W, H, FPS = 1280, 720, 25   # W, H = logical layout size
+K = 1.5                      # logical -> physical scale
+PW, PH = int(W * K), int(H * K)  # 1920 x 1080 output
 MIN_READ_S = short.MIN_READ_S  # 7 s: minimum on-screen time per clip, reached with whole loops
 BG = (16, 20, 28)
 PANEL = (28, 34, 46)
@@ -54,6 +63,13 @@ FONT_DIR = Path("C:/Windows/Fonts")
 _FONTS: dict = {}
 
 
+class SFont:
+    """A font addressed by its logical size; `.f` is the real font at K x that size."""
+
+    def __init__(self, f):
+        self.f = f
+
+
 def F(size: int, bold: bool = False):
     key = (size, bold)
     if key not in _FONTS:
@@ -63,14 +79,58 @@ def F(size: int, bold: bool = False):
         for n in names:
             for cand in (FONT_DIR / n, n):
                 try:
-                    f = ImageFont.truetype(str(cand), size)
+                    f = ImageFont.truetype(str(cand), int(round(size * K)))
                     break
                 except OSError:
                     continue
             if f:
                 break
-        _FONTS[key] = f or ImageFont.load_default()
+        _FONTS[key] = SFont(f or ImageFont.load_default())
     return _FONTS[key]
+
+
+class SDraw:
+    """ImageDraw proxy: takes logical (1280x720) coordinates and draws K times larger."""
+
+    def __init__(self, im):
+        self.d = ImageDraw.Draw(im)
+
+    @staticmethod
+    def _p(xy):
+        xy = list(xy)
+        if xy and isinstance(xy[0], (tuple, list)):
+            return [(x * K, y * K) for x, y in xy]
+        return [v * K for v in xy]
+
+    @staticmethod
+    def _w(width):
+        return max(1, int(round(width * K)))
+
+    def text(self, xy, s, font, fill):
+        self.d.text((xy[0] * K, xy[1] * K), s, font=font.f, fill=fill)
+
+    def textlength(self, s, font):
+        return self.d.textlength(s, font=font.f) / K
+
+    def rectangle(self, xy, fill=None, outline=None, width=1):
+        self.d.rectangle(self._p(xy), fill=fill, outline=outline, width=self._w(width))
+
+    def rounded_rectangle(self, xy, radius=0, fill=None, outline=None, width=1):
+        self.d.rounded_rectangle(self._p(xy), radius=radius * K, fill=fill, outline=outline, width=self._w(width))
+
+    def line(self, xy, fill=None, width=1):
+        self.d.line(self._p(xy), fill=fill, width=self._w(width))
+
+    def polygon(self, xy, fill=None):
+        self.d.polygon(self._p(xy), fill=fill)
+
+    def ellipse(self, xy, fill=None, outline=None, width=1):
+        self.d.ellipse(self._p(xy), fill=fill, outline=outline, width=self._w(width))
+
+
+def new_canvas(w, h):
+    """Physical image for a logical w x h area."""
+    return Image.new("RGB", (int(round(w * K)), int(round(h * K))), BG)
 
 
 def upper(text):
@@ -109,6 +169,12 @@ BADGES = {
     "selected_clips": {"en": "SELECTED CLIPS", "el": "ΕΠΙΛΕΓΜΕΝΑ ΚΛΙΠ"},
     "diary": {"en": "SOURCE: DIARY", "el": "ΠΗΓΗ: ΗΜΕΡΟΛΟΓΙΟ"},
     "seeds3": {"en": "3 TRAINING SEEDS", "el": "3 SEEDS ΕΚΠΑΙΔΕΥΣΗΣ"},
+    "rule": {"en": "FIXED-RULE EPISODE", "el": "ΕΠΕΙΣΟΔΙΟ ΜΕ ΠΡΟΚΑΘΟΡΙΣΜΕΝΟ ΚΑΝΟΝΑ"},
+    "tool": {"en": "TOOL REPORTS · NO BOARD", "el": "ΑΝΑΦΟΡΕΣ ΕΡΓΑΛΕΙΩΝ · ΧΩΡΙΣ ΠΛΑΚΕΤΑ"},
+    "videogate": {"en": "PRE-SET VIDEO GATE", "el": "ΠΡΟΚΑΘΟΡΙΣΜΕΝΟΣ ΕΛΕΓΧΟΣ ΒΙΝΤΕΟ"},
+    "favourite": {"en": "SELECTED · FAVOURITE CLIP", "el": "ΕΠΙΛΕΓΜΕΝΟ · ΑΓΑΠΗΜΕΝΟ ΚΛΙΠ"},
+    "descriptive": {"en": "DESCRIPTIVE", "el": "ΠΕΡΙΓΡΑΦΙΚΟ"},
+    "replay": {"en": "SAME EPISODE · OLD WALKER", "el": "ΙΔΙΟ ΕΠΕΙΣΟΔΙΟ · ΠΑΛΙΟΣ ΒΗΜΑΤΙΣΤΗΣ"},
 }
 
 CHAPTERS = [
@@ -143,6 +209,22 @@ CHAPTERS = [
      "dates": {"en": "December 2026", "el": "Δεκέμβριος 2026"},
      "sub": {"en": "Freeze the weights, estimate the shift, then test what really does the work (X2, X3)",
              "el": "Πάγωμα βαρών, εκτίμηση της μετατόπισης, και μετά έλεγχος του τι πραγματικά δουλεύει (X2, X3)"}},
+    {"title": {"en": "FPGA: real synthesis, and the walker on chip", "el": "FPGA: πραγματική σύνθεση, και ο βηματιστής σε υλικό"},
+     "dates": {"en": "12 – 13 December 2026", "el": "12 – 13 Δεκεμβρίου 2026"},
+     "sub": {"en": "Vitis HLS + Vivado place-and-route, narrow integer types, a bit-exact walker IP. No board yet.",
+             "el": "Vitis HLS + χωροθέτηση/δρομολόγηση Vivado, στενοί ακέραιοι τύποι, IP βηματιστή ακριβές ως το bit. Χωρίς πλακέτα ακόμη."}},
+    {"title": {"en": "Closing the loop, and a dead leg", "el": "Κλείσιμο του βρόχου, και ένα νεκρό πόδι"},
+     "dates": {"en": "13 – 14 December 2026", "el": "13 – 14 Δεκεμβρίου 2026"},
+     "sub": {"en": "A gated closed-loop estimator with a safety monitor (V3.1); can anything walk on a dead leg (I3)?",
+             "el": "Εκτιμητής κλειστού βρόχου με πύλες και επιτηρητή ασφαλείας (V3.1)· μπορεί κάτι να περπατήσει με νεκρό πόδι (I3);"}},
+    {"title": {"en": "A spiking walker on stairs and rough ground", "el": "Βηματιστής με αιχμές σε σκάλες και ανώμαλο έδαφος"},
+     "dates": {"en": "December 2026 (final evaluation 15 Dec)", "el": "Δεκέμβριος 2026 (τελική αξιολόγηση 15 Δεκ.)"},
+     "sub": {"en": "Isaac Lab teacher, a DAgger-distilled spiking student S*, checked in a second simulator (T1, T1C)",
+             "el": "Δάσκαλος στο Isaac Lab, μαθητής με αιχμές S* μέσω DAgger, έλεγχος σε δεύτερο προσομοιωτή (T1, T1C)"}},
+    {"title": {"en": "Full stack with the terrain walker", "el": "Πλήρης στοίβα με τον βηματιστή εδάφους"},
+     "dates": {"en": "15 December 2026", "el": "15 Δεκεμβρίου 2026"},
+     "sub": {"en": "SNN v2 navigator + spiking walker S* in MuJoCo, among static and moving obstacles (L-C5)",
+             "el": "Πλοηγός SNN v2 + βηματιστής με αιχμές S* στο MuJoCo, ανάμεσα σε σταθερά και κινούμενα εμπόδια (L-C5)"}},
 ]
 
 
@@ -168,8 +250,8 @@ SCENES = [
       what={"en": "Milestones in order. August and October have no diary entries.",
             "el": "Τα ορόσημα με τη σειρά. Ο Αύγουστος και ο Οκτώβριος δεν έχουν εγγραφές στο ημερολόγιο."},
       badge="diary",
-      num={"en": "Source: docs/DIARY_SHORT.md (numbers after the 8 Dec audit and X1–X3).",
-           "el": "Πηγή: docs/DIARY_SHORT.md (αριθμοί μετά τον έλεγχο της 8ης Δεκ. και τα X1–X3)."}),
+      num={"en": "Sources: docs/DIARY_SHORT.md (after the 8 Dec audit) and the archive READMEs for 12–15 Dec.",
+           "el": "Πηγές: docs/DIARY_SHORT.md (μετά τον έλεγχο της 8ης Δεκ.) και τα README του αρχείου για 12–15 Δεκ."}),
     S("diagram", ch=None, secs=10, draw="pipeline", date={"en": "the system", "el": "το σύστημα"},
       title={"en": "How the robot is controlled", "el": "Πώς ελέγχεται το ρομπότ"},
       what={"en": "The navigator decides where to go 25 times a second; the walker turns each command into leg motion.",
@@ -395,8 +477,8 @@ SCENES = [
       what={"en": "ARM host talks to MuJoCo; the int8 SNN core (~14k cycles per decision) and the plasticity engine share one BRAM.",
             "el": "Ο επεξεργαστής ARM μιλά με το MuJoCo· ο πυρήνας SNN int8 (~14k κύκλοι/απόφαση) και η μηχανή πλαστικότητας μοιράζονται μία BRAM."},
       badge="csim",
-      num={"en": "int8 SNN v2 = float in closed loop (−0.4 pts); HLS engine bit-exact over 12,781 decisions. Synthesis not yet run.",
-           "el": "int8 SNN v2 = float σε κλειστό βρόχο (−0,4 μον.)· μηχανή HLS ακριβής ως το bit σε 12.781 αποφάσεις. Δεν έγινε ακόμη σύνθεση."}),
+      num={"en": "int8 SNN v2 = float in closed loop (−0.4 pts); HLS engine bit-exact over 12,781 decisions. Synthesis followed on 12–13 Dec (ch. 9).",
+           "el": "int8 SNN v2 = float σε κλειστό βρόχο (−0,4 μον.)· μηχανή HLS ακριβής ως το bit σε 12.781 αποφάσεις. Η σύνθεση ακολούθησε στις 12–13 Δεκ. (κεφ. 9)."}),
 
     # ---------------------------------------------------------------- ch 8
     S("chapter", ch=7),
@@ -432,25 +514,225 @@ SCENES = [
       num={"en": "Difference +1.0 [−2.4, +4.3] pts; oracle through the pathways alone +19.0; learned z alone, pathways off, +2.1.",
            "el": "Διαφορά +1,0 [−2,4, +4,3] μον.· oracle μόνο μέσω μονοπατιών +19,0· μόνο το μαθημένο z, χωρίς μονοπάτια, +2,1."}),
 
-    # ---------------------------------------------------------------- outro
+    # ---------------------------------------------------------------- ch 9: FPGA (F3, F4, F5)
+    S("chapter", ch=8),
+    S("img", ch=8, src="archive/F4_narrow_types/fig_utilisation.png", secs=12,
+      zoom=[(0.00, (0, 0, 1, 1)), (0.30, (0, 0, 1, 1)), (0.55, (0.0, 0.05, 0.36, 1.0)), (1.00, (0.0, 0.05, 0.36, 1.0))],
+      white=True, date={"en": "12 – 13 Dec 2026", "el": "12 – 13 Δεκ 2026"},
+      title={"en": "F3 + F4: real synthesis numbers", "el": "F3 + F4: πραγματικοί αριθμοί σύνθεσης"},
+      what={"en": "HLS estimates per board, % of the chip. Hatched: F3 (wide C types). Solid: F4 (narrow ap_int types, still bit-exact).",
+            "el": "Εκτιμήσεις HLS ανά πλακέτα, % του chip. Γραμμοσκιασμένα: F3 (πλατιοί τύποι C). Συμπαγή: F4 (στενοί τύποι ap_int, πάλι ακριβείς ως το bit)."},
+      badge="tool",
+      num={"en": "Zynq-7020 post-route: navigator 94 BRAM36, 25 DSP, 7.1k LUT, 151 µs/step; with on-chip learning 92 % BRAM, 100 MHz met.",
+           "el": "Zynq-7020 μετά τη δρομολόγηση: πλοηγός 94 BRAM36, 25 DSP, 7,1k LUT, 151 µs/βήμα· με μάθηση στο chip 92 % BRAM, 100 MHz εντάξει."}),
+    S("gif", ch=8, src="archive/F5_walker_fpga/f5_walk_switch_s0_seed95150.gif", date={"en": "13 Dec 2026", "el": "13 Δεκ 2026"},
+      title={"en": "F5: the spiking walker as an FPGA block", "el": "F5: ο βηματιστής με αιχμές ως μπλοκ FPGA"},
+      what={"en": "Left: float walker. Right: the integer walker that the IP walker_infer computes. Same seed, a held-out schedule of commands. Neither falls.",
+            "el": "Αριστερά: βηματιστής float. Δεξιά: ο ακέραιος βηματιστής που υπολογίζει το IP walker_infer. Ίδιος σπόρος, άγνωστο πρόγραμμα εντολών. Κανείς δεν πέφτει."},
+      badge="rule",
+      num={"en": "Falls 3/216 (integer) vs 4/216 (float), equivalent; bit-exact on 15,400 frames; 4,965 LUT, 2 DSP, ≈42 µs per 20 ms step.",
+           "el": "Πτώσεις 3/216 (ακέραιος) έναντι 4/216 (float), ισοδύναμα· ακριβές ως το bit σε 15.400 καρέ· 4.965 LUT, 2 DSP, ≈42 µs ανά βήμα 20 ms."}),
+    S("gif", ch=8, src="archive/F5_walker_fpga/f5_adapter_weakRL_fwd06_s0_seed95400.gif", date={"en": "13 Dec 2026", "el": "13 Δεκ 2026"},
+      title={"en": "F5: the adapter on chip too", "el": "F5: και ο προσαρμογέας σε υλικό"},
+      what={"en": "Rear-left leg at 60 % strength. Left: integer walker alone drifts off its heading. Right: with the integer L-ReS-RMA adapter it keeps it.",
+            "el": "Πίσω αριστερό πόδι στο 60 %. Αριστερά: ο ακέραιος βηματιστής μόνος ξεφεύγει από την πορεία. Δεξιά: με τον ακέραιο προσαρμογέα L-ReS-RMA την κρατά."},
+      badge="rule",
+      num={"en": "Front-right leg at 50 %: integer adapter cuts falls 62/96 → 15/96 (float: 65 → 12). 3 DSP, 6,449 LUT, bit-exact.",
+           "el": "Μπροστινό δεξί στο 50 %: ο ακέραιος προσαρμογέας μειώνει τις πτώσεις 62/96 → 15/96 (float: 65 → 12). 3 DSP, 6.449 LUT, ακριβές ως το bit."}),
+    S("img", ch=8, src="archive/F5_walker_fpga/fig_utilisation.png", secs=12,
+      zoom=[(0.00, (0, 0, 1, 0.94)), (1.00, (0, 0, 1, 0.94))],
+      white=True, date={"en": "13 Dec 2026", "el": "13 Δεκ 2026"},
+      title={"en": "Does the whole spiking stack fit?", "el": "Χωράει όλη η στοίβα με αιχμές;"},
+      what={"en": "Navigator + walker + adapter (+ the F2 learning engine) per chip. Dashed line = 100 % of the chip.",
+            "el": "Πλοηγός + βηματιστής + προσαρμογέας (+ η μηχανή μάθησης F2) ανά chip. Διακεκομμένη γραμμή = 100 % του chip."},
+      badge="tool",
+      num={"en": "7020: inference 139/140 BRAM36 on paper (no room for DMA); with learning 124 %, no. KV260: both fit (walker/adapter rows HLS only).",
+           "el": "7020: συμπερασμός 139/140 BRAM36 στα χαρτιά (χωρίς χώρο για DMA)· με μάθηση 124 %, όχι. KV260: χωρούν και τα δύο (βηματιστής/προσαρμογέας μόνο HLS)."}),
+
+    # ---------------------------------------------------------------- ch 10: V3.1 + I3
+    S("chapter", ch=9),
+    S("gif", ch=9, src="archive/V3_1_gated_closed_loop/gifs/v31_yaw_p60_net0_seed66100_ep1.gif",
+      date={"en": "13 Dec 2026", "el": "13 Δεκ 2026"},
+      title={"en": "V3.1: closing the estimator loop", "el": "V3.1: κλείσιμο του βρόχου του εκτιμητή"},
+      what={"en": "LiDAR mount turned +60°, beyond the trained range. Open-loop estimator: hits a static obstacle at 7.3 s. Both closed loops (V3, gated V3.1) reach the goal.",
+            "el": "Το LiDAR στρίβει +60°, έξω από το εύρος εκπαίδευσης. Εκτιμητής ανοιχτού βρόχου: χτυπά σταθερό εμπόδιο στα 7,3 s. Και οι δύο κλειστοί βρόχοι (V3, V3.1 με πύλες) φτάνουν."},
+      badge="selected_div",
+      num={"en": "Out-of-range yaw: gated spiking loop +15.2 pts [+11.1, +19.5] over open loop. Without any shift it still loses 3.8 pts vs Frozen.",
+           "el": "Στροφές εκτός εύρους: ο βρόχος με αιχμές και πύλες +15,2 μον. [+11,1, +19,5] έναντι ανοιχτού. Χωρίς μετατόπιση χάνει ακόμη 3,8 μον. έναντι του παγωμένου."}),
+    S("img", ch=9, src="archive/V3_1_gated_closed_loop/gifs/v31_yaw_p60_net0_seed66100_ep1_strip.png", secs=12,
+      zoom=[(0.00, (0, 0, 1, 1)), (0.25, (0, 0, 1, 1)), (0.50, (0.0, 0.73, 1.0, 1.0)), (1.00, (0.0, 0.73, 1.0, 1.0))],
+      white=True, date={"en": "13 Dec 2026", "el": "13 Δεκ 2026"},
+      title={"en": "What the closed loop really does", "el": "Τι κάνει πραγματικά ο κλειστός βρόχος"},
+      what={"en": "Same episode. Bottom: correction applied vs the true 60° (dashed). Open loop stalls near 30°; the closed loops overshoot to 80–90° and swing back.",
+            "el": "Ίδιο επεισόδιο. Κάτω: η διόρθωση που εφαρμόζεται έναντι των πραγματικών 60° (διακεκομμένη). Ο ανοιχτός μένει κοντά στις 30°· οι κλειστοί ξεπερνούν τις 80–90° και επιστρέφουν."},
+      badge="selected_div",
+      num={"en": "Safety monitor v2 (stops on faults it cannot fix): AUROC 0.920 heuristic, 0.852 spiking (misses its pre-set 0.85 bar).",
+           "el": "Επιτηρητής ασφαλείας v2 (σταματά σε βλάβες που δεν διορθώνονται): AUROC 0,920 ευρετική, 0,852 με αιχμές (χάνει τον προκαθορισμένο στόχο 0,85)."}),
+    S("gif", ch=9, src="archive/I3_dead_leg/gifs/gate_c1_RL_0.35.gif", grid=(4, 2, 2),
+      date={"en": "13 – 14 Dec 2026", "el": "13 – 14 Δεκ 2026"},
+      title={"en": "I3: a dead leg. Standing is not walking", "el": "I3: νεκρό πόδι. Το να στέκεσαι δεν είναι περπάτημα"},
+      what={"en": "Rear-left leg at 35 % (red), walk 0.3 m/s. Frozen, heuristic and oracle fall. The cross-leg posture shift (bottom right) stands, steps, and covers 0.78 m in 20 s.",
+            "el": "Πίσω αριστερό πόδι στο 35 % (κόκκινο), εντολή 0,3 m/s. Παγωμένο, ευρετική και oracle πέφτουν. Η αλλαγή στάσης (κάτω δεξιά) στέκεται, βηματίζει, και κάνει 0,78 m σε 20 s."},
+      badge="videogate",
+      num={"en": "The metric said 55.5 % 'success'; the pre-set video gate voided it. Nothing walked at ≤ 35 % strength (walk success 3–8 %).",
+           "el": "Η μετρική έδειχνε 55,5 % «επιτυχία»· ο προκαθορισμένος έλεγχος βίντεο την ακύρωσε. Τίποτα δεν περπάτησε με ≤ 35 % δύναμη (3–8 %)."}),
+    S("gif", ch=9, src="archive/I3_dead_leg/gifs/dead_RL0_fwd0.6_compare.gif", grid=(4, 2, 2),
+      date={"en": "14 Dec 2026", "el": "14 Δεκ 2026"},
+      title={"en": "Failure: RL fine-tuning learned to stand still", "el": "Αποτυχία: η εκπαίδευση RL έμαθε να μένει ακίνητη"},
+      what={"en": "Rear-left leg dead, forward 0.6 m/s. Frozen falls at 1.5 s, heuristic at 1.3 s. Posture shift stands. PPO-fine-tuned walker (bottom right) stands, leg dangling.",
+            "el": "Νεκρό πίσω αριστερό πόδι, εμπρός 0,6 m/s. Το παγωμένο πέφτει στα 1,5 s, η ευρετική στα 1,3 s. Η αλλαγή στάσης στέκεται. Ο βηματιστής με PPO (κάτω δεξιά) στέκεται."},
+      badge="rule",
+      num={"en": "PPO found the stand-still loophole: fine-tuned walkers do not move even when healthy (46.6 % vs 98.2 % success).",
+           "el": "Το PPO βρήκε το «παράθυρο» της ακινησίας: οι βηματιστές δεν κινούνται ούτε όταν είναι υγιείς (46,6 % έναντι 98,2 % επιτυχίας)."}),
+
+    # ---------------------------------------------------------------- ch 11: T1 / T1C terrain walker
+    S("chapter", ch=10),
+    S("gif", ch=10, src="archive/T1_terrain_walker/t1s/final_gifs/sbs_teacher_vs_Sstar_stairs_up_10.gif",
+      date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "Stairs: the spiking walker S* climbs 10 cm steps", "el": "Σκάλες: ο βηματιστής με αιχμές S* ανεβαίνει σκαλιά 10 cm"},
+      what={"en": "Isaac Lab episode replayed in MuJoCo. Left: MLP teacher. Right: spiking student S*, same episode. Both climb tread by tread (S* 7.2 s, teacher 6.8 s).",
+            "el": "Επεισόδιο Isaac Lab σε αναπαραγωγή στο MuJoCo. Αριστερά: δάσκαλος MLP. Δεξιά: μαθητής με αιχμές S*. Ανεβαίνουν σκαλί-σκαλί (S* 7,2 s, δάσκαλος 6,8 s)."},
+      badge="rule",
+      num={"en": "10 cm stairs: 96/96 episodes. Rough ground to 8 cm, slopes to 40°, 15 cm boxes and obstacles: about as well as the teacher.",
+           "el": "Σκάλες 10 cm: 96/96 επεισόδια. Ανώμαλο έδαφος ως 8 cm, κλίσεις ως 40°, κουτιά και εμπόδια 15 cm: περίπου όσο καλά με τον δάσκαλο."}),
+    S("gif", ch=10, src="archive/T1_terrain_walker/t1s/final_gifs/sbs_teacher_vs_Sstar_stairs_down_20.gif",
+      date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "Stairs down 20 cm", "el": "Κατάβαση σκάλας 20 cm"},
+      what={"en": "Left: teacher. Right: S*. Both walk down step by step; S* crosses at 7.5 s, the teacher at 8.2 s.",
+            "el": "Αριστερά: δάσκαλος. Δεξιά: S*. Κατεβαίνουν σκαλί-σκαλί· το S* περνά στα 7,5 s, ο δάσκαλος στα 8,2 s."},
+      badge="rule",
+      num={"en": "25 cm stairs down: 82 % (teacher 83 %). Energy 329 nJ per step vs 2,052 nJ for the teacher MLP (analytic, int8).",
+           "el": "Κατάβαση 25 cm: 82 % (δάσκαλος 83 %). Ενέργεια 329 nJ ανά βήμα έναντι 2.052 nJ του δασκάλου MLP (αναλυτικά, int8)."}),
+    S("pair", ch=10, src=["archive/T1_terrain_walker/t1s/final_gifs/fail_S_star_gap_30.gif",
+                          "archive/T1_terrain_walker/t1s/final_gifs/fail_blind_s1_stairs_down_25.gif"],
+      labels=[{"en": "GAP 30 cm · S* drops into the gap", "el": "ΚΕΝΟ 30 cm · το S* πέφτει μέσα"},
+              {"en": "STAIRS DOWN 25 cm · blind SNN pitches over", "el": "ΚΑΤΑΒΑΣΗ 25 cm · τυφλό SNN ανατρέπεται"}],
+      label_col=[BAD, BAD], date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "Failures: gaps, high stairs, a blind walker", "el": "Αποτυχίες: κενά, ψηλά σκαλιά, ένας τυφλός βηματιστής"},
+      what={"en": "Left: front legs drop into a 30 cm gap (the teacher fails here too). Right: a spiking walker without the height scan walks off the edge (3.4 s).",
+            "el": "Αριστερά: τα μπροστινά πόδια πέφτουν σε κενό 30 cm (και ο δάσκαλος αποτυγχάνει). Δεξιά: βηματιστής χωρίς σάρωση ύψους πέφτει από την άκρη (3,4 s)."},
+      badge="failure",
+      num={"en": "Stairs up 20–25 cm: 0 % for every arm, teacher included. 15 cm: S* 39 %, teacher 24 %. A blind walker cannot see the drop.",
+           "el": "Ανάβαση 20–25 cm: 0 % για όλους, και για τον δάσκαλο. 15 cm: S* 39 %, δάσκαλος 24 %. Ένας τυφλός βηματιστής δεν βλέπει το σκαλί."}),
+    S("gif", ch=10, src="archive/T1_terrain_walker/t1s/final_gifs/sim2sim_Sstar_isaac_vs_mujoco_stairs_up_10.gif",
+      date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "Same walker, second simulator", "el": "Ίδιος βηματιστής, δεύτερος προσομοιωτής"},
+      what={"en": "S* on 10 cm stairs. Left: Isaac Lab (where it was trained). Right: MuJoCo, no retuning. It climbs in both.",
+            "el": "Το S* σε σκάλες 10 cm. Αριστερά: Isaac Lab (όπου εκπαιδεύτηκε). Δεξιά: MuJoCo, χωρίς ρυθμίσεις. Ανεβαίνει και στα δύο."},
+      badge="rule",
+      num={"en": "Transfers on flat, rough, slopes, 10 cm stairs, stairs down, boxes. Not on 15 cm stairs: 0/10 in MuJoCo vs 39 % in Isaac.",
+           "el": "Μεταφέρεται σε επίπεδο, ανώμαλο, κλίσεις, σκάλες 10 cm, κατάβαση, κουτιά. Όχι στα 15 cm: 0/10 στο MuJoCo έναντι 39 % στο Isaac."}),
+    S("pair", ch=10, src=["archive/T1C_walker_checks/clips/c1_7101_teacher_flat__yawp10.gif",
+                          "archive/T1C_walker_checks/clips/c1_7101_S_star_flat__yawp10.gif"],
+      labels=[{"en": "MLP teacher · turns at 1.03 rad/s", "el": "δάσκαλος MLP · στρίβει με 1,03 rad/s"},
+              {"en": "S* · turns at 0.87 rad/s", "el": "S* · στρίβει με 0,87 rad/s"}],
+      label_col=[FG, NUM], date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "T1C check: yaw is S*'s weak spot", "el": "Έλεγχος T1C: η στροφή είναι το αδύνατο σημείο του S*"},
+      what={"en": "Command: turn in place at 1.0 rad/s. Both shuffle with low steps (inherited from the teacher); S* turns slower. No falls.",
+            "el": "Εντολή: στροφή επί τόπου με 1,0 rad/s. Και οι δύο σέρνουν τα πόδια (το κληρονόμησε από τον δάσκαλο)· το S* στρίβει πιο αργά. Καμία πτώση."},
+      badge="prereg",
+      num={"en": "Tracking bar FAILED (5/26 cells): yaw wobble ≈0.06 rad/s with no turn commanded, 2× the teacher. 2 falls in 2,080 episodes.",
+           "el": "Ο στόχος παρακολούθησης ΑΠΕΤΥΧΕ (5/26 κελιά): ταλάντωση στροφής ≈0,06 rad/s χωρίς εντολή, 2× του δασκάλου. 2 πτώσεις σε 2.080 επεισόδια."}),
     S("card", ch=None, secs=10,
+      title={"en": "T1: what did not work", "el": "T1: τι δεν δούλεψε"},
+      lines=[{"en": "The credit goes to the architecture change + DAgger, not to reinforcement learning.",
+              "el": "Η επιτυχία οφείλεται στην αλλαγή αρχιτεκτονικής + DAgger, όχι στην ενισχυτική μάθηση."},
+             {"en": "First spiking students (the flat-walker recipe): crouched, fell at the first step, twice.",
+              "el": "Οι πρώτοι μαθητές με αιχμές (η συνταγή του επίπεδου βηματιστή): σκυμμένοι, έπεσαν στο πρώτο σκαλί, δύο φορές."},
+             {"en": "PPO fine-tuning made S* worse: 15 cm stairs 39 % → 10 %, 40° slope 100 % → 69 %.",
+              "el": "Η εκπαίδευση PPO χειροτέρεψε το S*: σκάλες 15 cm 39 % → 10 %, κλίση 40° 100 % → 69 %."},
+             {"en": "Spiking RMA: the latent collapsed, no estimator was learned (−0.8 pts vs no adapter).",
+              "el": "Spiking RMA: η λανθάνουσα μεταβλητή κατέρρευσε, δεν μάθηκε εκτιμητής (−0,8 μον. έναντι χωρίς προσαρμογέα)."},
+             {"en": "int8: equal to float except on 15 cm stairs (−2 / −3 episodes, misses the 5-pt bar).",
+              "el": "int8: ίδιο με το float εκτός από τις σκάλες 15 cm (−2 / −3 επεισόδια, χάνει τον στόχο των 5 μον.)."}]),
+
+    # ---------------------------------------------------------------- ch 12: LC5 full stack + favourites
+    S("chapter", ch=11),
+    S("video", ch=11, src="media/hq_clips/fav1_dodge_sstar_s170010.mp4", date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "Both layers spiking: the navigator dodges a crossing mover", "el": "Και τα δύο επίπεδα με αιχμές: ο πλοηγός αποφεύγει ένα κινούμενο εμπόδιο"},
+      what={"en": "SNN v2 picks forward/turn commands 25×/s; the spiking walker S* turns them into steps. At ~4 s a mover (orange ring) crosses: the navigator turns away and arcs to the goal.",
+            "el": "Το SNN v2 διαλέγει εντολές εμπρός/στροφής 25 φορές/s· ο βηματιστής S* τις κάνει βήματα. Στα ~4 s ένα εμπόδιο (πορτοκαλί) περνά: ο πλοηγός στρίβει και κάνει κύκλο ως τον στόχο."},
+      badge="favourite",
+      num={"en": "Goal at 18.92 s. Over 3,000 episodes: 80.8 % success, 0.1 % falls, level with the MLP teacher walker (−1.0 [−2.7, +0.6] pts).",
+           "el": "Στόχος στα 18,92 s. Σε 3.000 επεισόδια: 80,8 % επιτυχία, 0,1 % πτώσεις, όσο ο βηματιστής-δάσκαλος MLP (−1,0 [−2,7, +0,6] μον.)."}),
+    S("video", ch=11, src="media/hq_clips/fav2_pass_sstar_s170039.mp4", date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "Slipping past a mover", "el": "Περνώντας δίπλα από ένα κινούμενο εμπόδιο"},
+      what={"en": "A mover drifts into the corridor to the goal. The navigator holds its line to the goal; S* is fast enough to squeeze past with a small left jog (~7.9 s), almost brushing it: timing, not a clear dodge.",
+            "el": "Ένα εμπόδιο μπαίνει στον διάδρομο προς τον στόχο. Ο πλοηγός κρατά την πορεία του· το S* είναι αρκετά γρήγορο και περνά με ένα μικρό βήμα αριστερά (~7,9 s), σχεδόν ακουμπώντας το: χρονισμός, όχι καθαρή αποφυγή."},
+      badge="favourite",
+      num={"en": "Goal at 8.44 s. S* walks faster than the flat L9-recipe walker (0.48 vs 0.37 m/s), so it gets through gaps before they close.",
+           "el": "Στόχος στα 8,44 s. Το S* περπατά ταχύτερα από τον επίπεδο βηματιστή L9 (0,48 έναντι 0,37 m/s), άρα περνά τα κενά πριν κλείσουν."}),
+    S("video", ch=11, src="media/hq_clips/fav2b_hit_l9_s170039.mp4", date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "Same episode, old walker: hit by the mover", "el": "Ίδιο επεισόδιο, παλιός βηματιστής: χτυπιέται από το εμπόδιο"},
+      what={"en": "Same navigator and seed, with the flat-ground L9-recipe spiking walker underneath. It is slower, arrives when the mover fills the gap, and is hit.",
+            "el": "Ίδιος πλοηγός και σπόρος, με τον βηματιστή με αιχμές L9 (επίπεδο έδαφος) από κάτω. Είναι πιο αργός, φτάνει όταν το εμπόδιο κλείνει το κενό, και χτυπιέται."},
+      badge="replay",
+      num={"en": "Hit at 7.68 s. Moving-obstacle collisions: S* 14.5 % vs L9 19.7 %. The navigator's own mover weakness (imitation gap) is unchanged.",
+           "el": "Σύγκρουση στα 7,68 s. Συγκρούσεις με κινούμενα: S* 14,5 % έναντι 19,7 % του L9. Η αδυναμία του ίδιου του πλοηγού (κενό μίμησης) μένει."}),
+    S("img", ch=11, src="archive/LC5_terrain_walker_stack/figures/fig_outcomes.png", secs=10,
+      white=True, date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "L-C5 in numbers", "el": "Το L-C5 σε αριθμούς"},
+      what={"en": "Success, collisions and falls for 3,000 paired episodes per stack, same SNN v2 navigator, different walkers underneath.",
+            "el": "Επιτυχία, συγκρούσεις και πτώσεις σε 3.000 ζευγαρωμένα επεισόδια ανά στοίβα, ίδιος πλοηγός SNN v2, διαφορετικοί βηματιστές από κάτω."},
+      badge="prereg",
+      num={"en": "+19.9 pts over the L9-recipe walker, a weak baseline (16.9 % falls). Price: 81.9 µJ/m vs 67.8, still 0.48× the teacher stack.",
+           "el": "+19,9 μον. έναντι του βηματιστή L9, αδύναμη βάση σύγκρισης (16,9 % πτώσεις). Κόστος: 81,9 µJ/m έναντι 67,8, ακόμη 0,48× της στοίβας-δασκάλου."}),
+    S("pair", ch=11, src=["archive/LC5_terrain_walker_stack/gifs/ice_c_sstar_ice_n0_s170000.gif",
+                          "archive/LC5_terrain_walker_stack/gifs/ice_sameseed_b_l9_ice_n0_s170000.gif"],
+      labels=[{"en": "S* · feet slide out, falls at 1.68 s", "el": "S* · γλιστρούν τα πόδια, πέφτει στα 1,68 s"},
+              {"en": "L9 walker · skates ~2.5 m, falls at 11.76 s", "el": "βηματιστής L9 · γλιστρά ~2,5 m, πέφτει στα 11,76 s"}],
+      label_col=[BAD, BAD], date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "Failure: ice (μ 0.15) breaks both walkers", "el": "Αποτυχία: ο πάγος (μ 0,15) ρίχνει και τους δύο βηματιστές"},
+      what={"en": "Same seed on ice. S* falls in its first in-place turn; the L9 walker skates further, then falls in a left turn.",
+            "el": "Ίδιος σπόρος σε πάγο. Το S* πέφτει στην πρώτη στροφή επί τόπου· ο L9 γλιστρά πιο μακριά και πέφτει σε αριστερή στροφή."},
+      badge="failure",
+      num={"en": "Success S* 11.3 % vs L9 2.0 %; falls 82.7 % vs 89.0 %. S* never trained below μ 0.3.",
+           "el": "Επιτυχία S* 11,3 % έναντι 2,0 % του L9· πτώσεις 82,7 % έναντι 89,0 %. Το S* δεν εκπαιδεύτηκε ποτέ κάτω από μ 0,3."}),
+    S("pair", ch=11, src=["archive/LC5_terrain_walker_stack/gifs/weak_c_sstar_weak_n0_s170000.gif",
+                          "archive/LC5_terrain_walker_stack/gifs/weak_sameseed_b_l9_weak_n0_s170000.gif"],
+      labels=[{"en": "S* · no visible limp, goal at 10.56 s", "el": "S* · χωρίς ορατό κούτσαμα, στόχος στα 10,56 s"},
+              {"en": "L9 walker · limps, zig-zags, 17.88 s", "el": "βηματιστής L9 · κουτσαίνει, ζιγκ-ζαγκ, 17,88 s"}],
+      label_col=[GOOD, NUM], date={"en": "15 Dec 2026", "el": "15 Δεκ 2026"},
+      title={"en": "Weak rear-left leg (×0.6)", "el": "Αδύναμο πίσω αριστερό πόδι (×0,6)"},
+      what={"en": "Same seed, rear-left leg gains and torque limit × 0.6. S* walks as in the nominal run; the L9 walker limps and arrives 7 s later.",
+            "el": "Ίδιος σπόρος, κέρδη και όριο ροπής του πίσω αριστερού × 0,6. Το S* περπατά σαν κανονικά· ο L9 κουτσαίνει και φτάνει 7 s αργότερα."},
+      badge="descriptive",
+      num={"en": "S* 80.7 % vs L9 22.0 % success. Not adaptation: S*'s actuator model has torque headroom, so the same fault bites less.",
+           "el": "Επιτυχία S* 80,7 % έναντι 22,0 % του L9. Δεν είναι προσαρμογή: το μοντέλο κινητήρων του S* έχει περιθώριο ροπής, άρα η βλάβη επηρεάζει λιγότερο."}),
+
+    # ---------------------------------------------------------------- outro
+    S("card", ch=None, secs=12,
+      title={"en": "Next steps (in progress)", "el": "Επόμενα βήματα (σε εξέλιξη)"},
+      lines=[{"en": "From the 15 Dec literature scan (docs/references/leads_2026-12-15.md):",
+              "el": "Από τη βιβλιογραφική σάρωση της 15ης Δεκ. (docs/references/leads_2026-12-15.md):"},
+             {"en": "I8 · Movers: can an MPC teacher that only sees the LiDAR scan still avoid them?",
+              "el": "I8 · Κινούμενα εμπόδια: τα αποφεύγει ένας δάσκαλος MPC που βλέπει μόνο τη σάρωση LiDAR;"},
+             {"en": "I11 · A spiking range forecaster vs persistence / Kalman baselines (0.5–2 s ahead)",
+              "el": "I11 · Πρόβλεψη αποστάσεων με αιχμές έναντι σταθερής τιμής / Kalman (0,5–2 s μπροστά)"},
+             {"en": "I9 · S*'s yaw wobble: classical fixes (output filter, yaw PI loop) vs a learned readout",
+              "el": "I9 · Η ταλάντωση στροφής του S*: κλασικές λύσεις (φίλτρο, βρόχος PI) έναντι μαθημένης εξόδου"},
+             {"en": "I10 · Activity-based FPGA power: does the 3.1× sparsity saving survive the hardware flow?",
+              "el": "I10 · Ισχύς FPGA με πραγματική δραστηριότητα: αντέχει η εξοικονόμηση 3,1× της αραιότητας;"}]),
+    S("card", ch=None, secs=12,
       title={"en": "Where it stands", "el": "Πού βρισκόμαστε"},
-      lines=[{"en": "Sparse spiking control is cheap: navigator 881 nJ per decision, walker 26.3 nJ per step (analytic).",
-              "el": "Ο αραιός έλεγχος με αιχμές είναι φθηνός: πλοηγός 881 nJ/απόφαση, βηματιστής 26,3 nJ/βήμα (αναλυτικά)."},
-             {"en": "Online synaptic plasticity does not help a strong net; most adaptation gains",
-              "el": "Η online συναπτική πλαστικότητα δεν βοηθά ένα ισχυρό δίκτυο· τα περισσότερα κέρδη προσαρμογής"},
-             {"en": "come from hand-designed compensators, shown by the X2 and X3 controls.",
-              "el": "προέρχονται από χειροποίητους αντισταθμιστές, όπως έδειξαν οι έλεγχοι X2 και X3."},
-             {"en": "Open: moving obstacles (imitation gap), the −5.9-pt full-stack gap, FPGA synthesis.",
-              "el": "Ανοιχτά: κινούμενα εμπόδια (κενό μίμησης), η διαφορά −5,9 μον. της στοίβας, σύνθεση FPGA."}]),
-    S("card", ch=None, secs=7,
-      title={"en": "Not in the archive", "el": "Δεν υπάρχουν στο αρχείο"},
-      lines=[{"en": "No slope, stairs or rough-terrain runs were ever simulated, so none are shown.",
-              "el": "Δεν προσομοιώθηκαν ποτέ κλίσεις, σκάλες ή ανώμαλο έδαφος, άρα δεν εμφανίζονται."},
-             {"en": "Terrain in this thesis = ice (μ 0.08 – 0.28) and sand (μ 1.2 – 1.6) only.",
-              "el": "Το έδαφος σε αυτή τη διπλωματική = μόνο πάγος (μ 0,08 – 0,28) και άμμος (μ 1,2 – 1,6)."},
-             {"en": "Payload, torque-loss and further clips exist but were left out for length: docs/VIDEO_COVERAGE.md.",
-              "el": "Φορτίο, απώλεια ροπής κ.ά. υπάρχουν αλλά παραλείφθηκαν λόγω διάρκειας: docs/VIDEO_COVERAGE.md."}]),
+      lines=[{"en": "Both layers spiking: SNN v2 + S* reach 80.8 %, level with the MLP teacher walker (−1.0 pts).",
+              "el": "Και τα δύο επίπεδα με αιχμές: SNN v2 + S* φτάνουν 80,8 %, όσο ο βηματιστής-δάσκαλος MLP (−1,0 μον.)."},
+             {"en": "Cheap in compute: navigator 881 nJ/decision, terrain walker 329 nJ/step (analytic, int8).",
+              "el": "Φθηνό σε υπολογισμό: πλοηγός 881 nJ/απόφαση, βηματιστής εδάφους 329 nJ/βήμα (αναλυτικά, int8)."},
+             {"en": "Online plasticity does not help a strong net; adaptation gains come mostly from designed compensators.",
+              "el": "Η online πλαστικότητα δεν βοηθά ισχυρό δίκτυο· η προσαρμογή οφείλεται κυρίως σε σχεδιασμένους αντισταθμιστές."},
+             {"en": "FPGA: navigator, walker and adapter synthesise bit-exact; a 7020 has no BRAM left for the whole stack.",
+              "el": "FPGA: πλοηγός, βηματιστής και προσαρμογέας συντίθενται ακριβώς ως το bit· στο 7020 δεν περισσεύει BRAM για όλα."},
+             {"en": "Open: moving obstacles (imitation gap), yaw tracking, ice, real-hardware power.",
+              "el": "Ανοιχτά: κινούμενα εμπόδια (κενό μίμησης), παρακολούθηση στροφής, πάγος, ισχύς σε πραγματικό υλικό."}]),
+    S("card", ch=None, secs=8,
+      title={"en": "Not shown, not done", "el": "Τι δεν φαίνεται, τι δεν έγινε"},
+      lines=[{"en": "No board and no real robot yet: FPGA numbers are tool reports, power is a vectorless estimate.",
+              "el": "Ακόμη ούτε πλακέτα ούτε πραγματικό ρομπότ: οι αριθμοί FPGA είναι αναφορές εργαλείων, η ισχύς εκτίμηση."},
+             {"en": "Sand was never run for the walker. Terrain = Isaac Lab tiles, replayed / re-checked in MuJoCo.",
+              "el": "Η άμμος δεν δοκιμάστηκε ποτέ για τον βηματιστή. Έδαφος = πλακίδια Isaac Lab, με έλεγχο στο MuJoCo."},
+             {"en": "Payload, torque loss and many more clips exist but were left out: docs/VIDEO_COVERAGE.md.",
+              "el": "Φορτίο, απώλεια ροπής και πολλά ακόμη κλιπ υπάρχουν αλλά παραλείφθηκαν: docs/VIDEO_COVERAGE.md."}]),
 ]
 
 
@@ -458,6 +740,7 @@ SCENES = [
 # Drawing helpers
 # --------------------------------------------------------------------------------------------
 def wrap(d, text, font, maxw):
+    text = text.replace(" %", "\u00a0%").replace(" nJ", "\u00a0nJ")  # never break before a unit
     words, lines, cur = text.split(" "), [], ""
     for w in words:
         t = (cur + " " + w).strip()
@@ -471,11 +754,16 @@ def wrap(d, text, font, maxw):
     return lines
 
 
+OVERFLOW: list = []  # texts that did not fit in max_lines even at min_size (checked in --plan / --check)
+
+
 def fit_lines(d, text, maxw, size, bold=False, max_lines=2, min_size=15):
     while True:
         f = F(size, bold)
         lines = wrap(d, text, f, maxw)
         if len(lines) <= max_lines or size <= min_size:
+            if len(lines) > max_lines or any(d.textlength(ln, font=f) > maxw + 0.5 for ln in lines):
+                OVERFLOW.append(text)
             return lines, f, size
         size -= 1
 
@@ -532,12 +820,15 @@ TIMELINE = [  # (date, label) from docs/DIARY_SHORT.md
     (date(2026, 12, 3), {"en": "Full spiking stack, HLS engine, full audit", "el": "Πλήρης στοίβα, μηχανή HLS, πλήρης έλεγχος"}),
     (date(2026, 12, 4), {"en": "Track 3: spiking RMA, +15.5 pts over 13 shifts", "el": "Track 3: spiking RMA, +15,5 μον. σε 13 μετατοπίσεις"}),
     (date(2026, 12, 10), {"en": "X2 / X3: hand-designed pathways carry the gain", "el": "X2 / X3: τα χειροποίητα μονοπάτια φέρνουν το κέρδος"}),
+    (date(2026, 12, 12), {"en": "FPGA: navigator, walker, adapter synthesised, bit-exact", "el": "FPGA: πλοηγός, βηματιστής, προσαρμογέας, ακριβή ως το bit"}),
+    (date(2026, 12, 13), {"en": "V3.1 closed loop +15.2 pts; I3: nothing walks on a dead leg", "el": "V3.1 κλειστός βρόχος +15,2 μον.· I3: νεκρό πόδι, καμία βάδιση"}),
+    (date(2026, 12, 15), {"en": "Spiking walker on stairs (96/96); full stack 80.8 %", "el": "Βηματιστής με αιχμές σε σκάλες (96/96)· στοίβα 80,8 %"}),
 ]
 
 
 def draw_timeline(t, secs, w, h, lang):
-    im = Image.new("RGB", (w, h), BG)
-    d = ImageDraw.Draw(im)
+    im = new_canvas(w, h)
+    d = SDraw(im)
     x0, x1, ay = 50, w - 50, h // 2
     start, span = date(2026, 7, 1), (date(2026, 12, 31) - date(2026, 7, 1)).days
     X = lambda dt: x0 + (dt - start).days / span * (x1 - x0)  # noqa: E731
@@ -606,8 +897,8 @@ PIPE_BOXES = [
 
 
 def draw_pipeline(t, secs, w, h, lang):
-    im = Image.new("RGB", (w, h), BG)
-    d = ImageDraw.Draw(im)
+    im = new_canvas(w, h)
+    d = SDraw(im)
     bw, bh, gap = 330, 140, (w - 3 * 330) // 4
     xs = [gap + i * (bw + gap) for i in range(3)]
     y_top, y_bot = 30, h - 30 - bh
@@ -674,8 +965,8 @@ def draw_rma(t, secs, w, h, lang):
 
 
 def _rma_diagram(t, w, h, lang):
-    im = Image.new("RGB", (w, h), BG)
-    d = ImageDraw.Draw(im)
+    im = new_canvas(w, h)
+    d = SDraw(im)
     stage = int(t / 1.1)
     bh = 170
     left = (0, h / 2 - bh / 2, 220, h / 2 + bh / 2)
@@ -708,8 +999,8 @@ def _rma_diagram(t, w, h, lang):
 
 
 def _rma_bars(t, w, h, lang):
-    im = Image.new("RGB", (w, h), BG)
-    d = ImageDraw.Draw(im)
+    im = new_canvas(w, h)
+    d = SDraw(im)
     ctext(d, w / 2, 4, {"en": "Navigation (X3): Δ success vs frozen, mean of 13 shifts (pts)",
                         "el": "Πλοήγηση (X3): Δ επιτυχίας έναντι παγωμένου, μέσος όρος 13 μετατοπίσεων (μον.)"}[lang],
           F(22, True), FG)
@@ -760,8 +1051,8 @@ ENERGY = [
 
 
 def draw_energy(t, secs, w, h, lang):
-    im = Image.new("RGB", (w, h), BG)
-    d = ImageDraw.Draw(im)
+    im = new_canvas(w, h)
+    d = SDraw(im)
     widths = [0.44, 0.26, 0.30]
     x = 10
     for p, (title, bars) in enumerate(ENERGY):
@@ -814,6 +1105,15 @@ def gif_total(path):
     return frames, durs, sum(durs) / 1000.0
 
 
+def video_info(path):
+    """(n_frames, seconds, fps, (w, h)) of an mp4."""
+    rd = imageio_ffmpeg.read_frames(str(ROOT / path))
+    meta = next(rd)
+    rd.close()
+    n, secs = imageio_ffmpeg.count_frames_and_secs(str(ROOT / path))
+    return n, secs, meta["fps"], tuple(meta["size"])
+
+
 def plan_scene(sc):
     """Fill sc['secs'] and sc['panels'] (per-panel loops / hold) according to the whole-clip rule."""
     if sc["kind"] in ("card", "diagram", "img"):
@@ -823,6 +1123,12 @@ def plan_scene(sc):
     if sc["kind"] == "chapter":
         sc["secs"] = CARD_SECS
         sc["panels"] = []
+        return sc
+    if sc["kind"] == "video":
+        n, secs, vfps, size = video_info(sc["src"])
+        sc["secs"] = n / vfps  # played once, whole
+        sc["panels"] = [{"path": sc["src"], "T": n / vfps, "frames": n, "loops": 1, "play": n / vfps,
+                         "hold": 0.0, "fps": vfps, "size": size}]
         return sc
     srcs = sc["src"] if isinstance(sc["src"], list) else [sc["src"]]
     infos = []
@@ -856,12 +1162,17 @@ def regrid(img, spec):
     return out
 
 
+def P(v):
+    """Logical -> physical pixel."""
+    return int(round(v * K))
+
+
 class Frame:
-    """Static canvas (header + footer) for one scene, plus the content box."""
+    """Static canvas (header + footer) for one scene, plus the content box (logical coordinates)."""
 
     def __init__(self, sc, lang, chapter_idx):
-        self.c = Image.new("RGB", (W, H), BG)
-        d = ImageDraw.Draw(self.c)
+        self.c = Image.new("RGB", (PW, PH), BG)
+        d = SDraw(self.c)
         if sc["kind"] in ("card", "chapter"):
             self.box = None
             self._card(d, sc, lang)
@@ -870,10 +1181,12 @@ class Frame:
             tag = f"{chapter_idx + 1} · {upper(L(CHAPTERS[chapter_idx]['title'], lang))}"
         else:
             tag = {"en": "OVERVIEW", "el": "ΕΠΙΣΚΟΠΗΣΗ"}[lang]
-        d.text((40, 12), tag, font=F(17, True), fill=ACC)
         dt = L(sc.get("date", ""), lang)
+        dtw = d.textlength(dt, font=F(18, True)) if dt else 0
+        tg, tgf, _ = fit_lines(d, tag, W - 100 - dtw, 17, True, max_lines=1, min_size=13)
+        d.text((40, 12), tg[0], font=tgf, fill=ACC)
         if dt:
-            d.text((W - 40 - d.textlength(dt, font=F(18, True)), 12), dt, font=F(18, True), fill=NUM)
+            d.text((W - 40 - dtw, 12), dt, font=F(18, True), fill=NUM)
         tl, tf, _ = fit_lines(d, L(sc["title"], lang), W - 80, 34, True, max_lines=1, min_size=24)
         d.text((40, 36), tl[0], font=tf, fill=FG)
         # footer
@@ -899,14 +1212,16 @@ class Frame:
         for ln in num_lines:
             d.text((nx, y), ln, font=nf, fill=NUM)
             y += ns + 7
-        self.box = (40, 86, W - 40, H - foot_h - 14)
+        top = 86 if sc["kind"] != "video" else 80
+        side = 40 if sc["kind"] != "video" else 16
+        self.box = (side, top, W - side, H - foot_h - 12)
 
     def _card(self, d, sc, lang):
         if sc["kind"] == "chapter":
             ch = CHAPTERS[sc["ch"]]
             lab = f"{L(UI['chapter'], lang)} {sc['ch'] + 1} / {len(CHAPTERS)}"
             ctext(d, W / 2, 190, lab, F(26, True), ACC)
-            tl, tf, _ = fit_lines(d, L(ch["title"], lang), W - 120, 54, True, max_lines=1, min_size=34)
+            tl, tf, _ = fit_lines(d, L(ch["title"], lang), W - 120, 54, True, max_lines=1, min_size=30)
             ctext(d, W / 2, 240, tl[0], tf, FG)
             ctext(d, W / 2, 330, L(ch["dates"], lang), F(26, True), NUM)
             lines, f, s = fit_lines(d, L(ch["sub"], lang), W - 200, 26, max_lines=2)
@@ -917,16 +1232,17 @@ class Frame:
             return
         tl, tf, _ = fit_lines(d, L(sc["title"], lang), W - 120, 50, True, max_lines=1, min_size=34)
         lines = [L(x, lang) for x in sc["lines"]]
-        y = 330 - 22 * len(lines)
+        gap = 44 if len(lines) <= 4 else 40
+        y = 330 - gap // 2 * len(lines)
         ctext(d, W / 2, y - 80, tl[0], tf, FG)
         for i, ln in enumerate(lines):
-            ll, f, s = fit_lines(d, ln, W - 120, 25, max_lines=1, min_size=18)
-            ctext(d, W / 2, y, ll[0], f, ACC if i == 0 else (DIM if i < len(lines) else DIM))
-            y += 44
+            ll, f, s = fit_lines(d, ln, W - 100, 25, max_lines=1, min_size=17)
+            ctext(d, W / 2, y, ll[0], f, ACC if i == 0 else DIM)
+            y += gap
 
 
 def scene_frames(sc, lang):
-    """Yield (frame ndarray) for one planned scene."""
+    """Yield (frame ndarray, PH x PW x 3) for one planned scene."""
     chapter_idx = sc.get("ch")
     fr = Frame(sc, lang, chapter_idx)
     n_out = nframes(sc["secs"])
@@ -937,17 +1253,19 @@ def scene_frames(sc, lang):
         return
     x0, y0, x1, y1 = fr.box
     bw, bh = x1 - x0, y1 - y0
+    X0, Y0, BW, BH = P(x0), P(y0), P(bw), P(bh)  # physical content box
     k = sc["kind"]
     if k == "diagram":
         fn = DIAGRAMS[sc["draw"]]
         for i in range(n_out):
             c = fr.c.copy()
-            c.paste(fn(i / FPS, sc["secs"], bw, bh, lang), (x0, y0))
+            c.paste(fn(i / FPS, sc["secs"], bw, bh, lang), (X0, Y0))
             yield np.asarray(c)
         return
     if k == "img":
         src = Image.open(ROOT / sc["src"]).convert("RGB")
         keys = sc.get("zoom") or [(0, (0, 0, 1, 1)), (1, (0, 0, 1, 1))]
+        last = None
         for i in range(n_out):
             u = i / max(1, n_out - 1)
             j = max(q for q in range(len(keys)) if keys[q][0] <= u + 1e-9)
@@ -955,45 +1273,77 @@ def scene_frames(sc, lang):
             ua, ra = keys[j]
             ub, rb = keys[j2]
             s = 0 if j2 == j or ub == ua else ease((u - ua) / (ub - ua))
-            r = [ra[m] + (rb[m] - ra[m]) * s for m in range(4)]
-            crop = src.crop((int(r[0] * src.width), int(r[1] * src.height),
-                             int(r[2] * src.width), int(r[3] * src.height)))
-            g = short.fit(crop, bw, bh)
-            c = fr.c.copy()
-            c.paste(g, (x0 + (bw - g.width) // 2, y0 + (bh - g.height) // 2))
-            yield np.asarray(c)
+            r = tuple(round(ra[m] + (rb[m] - ra[m]) * s, 4) for m in range(4))
+            if last is None or last[0] != r:
+                crop = src.crop((int(r[0] * src.width), int(r[1] * src.height),
+                                 int(r[2] * src.width), int(r[3] * src.height)))
+                g = short.fit(crop, BW, BH)
+                c = fr.c.copy()
+                c.paste(g, (X0 + (BW - g.width) // 2, Y0 + (BH - g.height) // 2))
+                last = (r, np.asarray(c))
+            yield last[1]
         return
-    # gif / pair
+    if k == "video":
+        p = sc["panels"][0]
+        vw, vh = p["size"]
+        rd = imageio_ffmpeg.read_frames(str(ROOT / p["path"]))
+        next(rd)
+        cur_idx, cur = -1, None
+        try:
+            for i in range(n_out):
+                want = min(int(i / FPS * p["fps"] + 1e-6), p["frames"] - 1)
+                while cur_idx < want:
+                    cur = next(rd)
+                    cur_idx += 1
+                    img = None
+                if img is None:
+                    img = Image.frombuffer("RGB", (vw, vh), cur, "raw", "RGB", 0, 1)
+                    g = short.fit(img, BW, BH)
+                    c = fr.c.copy()
+                    c.paste(g, (X0 + (BW - g.width) // 2, Y0 + (BH - g.height) // 2))
+                    arr = np.asarray(c)
+                yield arr
+        finally:
+            rd.close()
+        return
+    # gif / pair: frames are fitted on demand (memory), the last fitted frame is cached per panel
     panels = sc["panels"]
     npan = len(panels)
     label_h = 30 if npan > 1 else 0
     gapx = 24
     pw = (bw - gapx * (npan - 1)) // npan
-    d = ImageDraw.Draw(fr.c)
+    PWP, PLH, PGAP = P(pw), P(label_h), P(gapx)
+    d = SDraw(fr.c)
     data = []
     for pi, p in enumerate(panels):
         frames, durs = short.load_frames(ROOT / p["path"])
-        if sc.get("grid"):
-            frames = [regrid(f, sc["grid"]) for f in frames]
-        fitted = [short.fit(f, pw, bh - label_h) for f in frames]
         px = x0 + pi * (pw + gapx)
         if npan > 1:
             lab = L(sc["labels"][pi], lang)
             col = sc.get("label_col", [FG] * npan)[pi]
-            ll, lf, _ = fit_lines(d, lab, pw, 21, True, max_lines=1, min_size=15)
+            ll, lf, _ = fit_lines(d, lab, pw, 21, True, max_lines=1, min_size=14)
             ctext(d, px + pw / 2, y0, ll[0], lf, col)
-        data.append((fitted, np.cumsum(durs) / 1000.0, px))
+        data.append({"frames": frames, "t_cum": np.cumsum(durs) / 1000.0, "PX": X0 + pi * (PWP + PGAP),
+                     "cache": (-1, None)})
+    grid = sc.get("grid")
     for i in range(n_out):
         t = i / FPS
         c = fr.c.copy()
-        for (fitted, t_cum, px), p in zip(data, panels):
+        for dd, p in zip(data, panels):
+            t_cum = dd["t_cum"]
             T = t_cum[-1]
             if t < p["play"] - 1e-9:
                 idx = int(np.searchsorted(t_cum, t % T, side="right"))
             else:
-                idx = len(fitted) - 1  # finished its whole loops: hold the last frame
-            g = fitted[min(idx, len(fitted) - 1)]
-            c.paste(g, (px + (pw - g.width) // 2, y0 + label_h + (bh - label_h - g.height) // 2))
+                idx = len(dd["frames"]) - 1  # finished its whole loops: hold the last frame
+            idx = min(idx, len(dd["frames"]) - 1)
+            if dd["cache"][0] != idx:
+                f = dd["frames"][idx]
+                if grid:
+                    f = regrid(f, grid)
+                dd["cache"] = (idx, short.fit(f, PWP, BH - PLH))
+            g = dd["cache"][1]
+            c.paste(g, (dd["PX"] + (PWP - g.width) // 2, Y0 + PLH + (BH - PLH - g.height) // 2))
         yield np.asarray(c)
 
 
@@ -1001,29 +1351,32 @@ def chapter_of(sc):
     return sc.get("ch")
 
 
-def render(lang, out: Path, scenes, log):
+def render(lang, out: Path, scenes, log, threads=8):
     out.parent.mkdir(parents=True, exist_ok=True)
     total_frames = sum(nframes(sc["secs"]) for sc in scenes)
     # chapter tick positions on the global progress bar
     ticks, acc = [], 0
     for sc in scenes:
         if sc["kind"] == "chapter":
-            ticks.append(int(acc / total_frames * W))
+            ticks.append(int(acc / total_frames * PW))
         acc += nframes(sc["secs"])
     cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow",
-           "-crf", "26", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)]
+           "-s", f"{PW}x{PH}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium",
+           "-crf", "22", "-tune", "animation", "-threads", str(threads), "-pix_fmt", "yuv420p",
+           "-movflags", "+faststart", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     k = 0
-    for sc in scenes:
+    bar = P(5)
+    for si, sc in enumerate(scenes):
         for fr in scene_frames(sc, lang):
             a = np.array(fr, copy=True)
-            a[H - 5:H, :] = (40, 46, 58)
-            a[H - 5:H, :int((k + 1) / total_frames * W)] = ACC
+            a[PH - bar:PH, :] = (40, 46, 58)
+            a[PH - bar:PH, :int((k + 1) / total_frames * PW)] = ACC
             for tx in ticks:
-                a[H - 9:H, max(0, tx - 1):tx + 1] = NUM
+                a[PH - P(9):PH, max(0, tx - 1):tx + 2] = NUM
             p.stdin.write(a.tobytes())
             k += 1
+        print(f"  [{lang}] scene {si + 1}/{len(scenes)} done ({k}/{total_frames} frames)", flush=True)
     p.stdin.close()
     p.wait()
     msg = f"wrote {out} ({k / FPS:.1f} s, {out.stat().st_size / 1e6:.1f} MB)"
@@ -1039,7 +1392,8 @@ def plan_log(scenes):
             "CHAPTER: " + L(CHAPTERS[sc["ch"]]["title"], "en")
         rows.append(f"{i:02d}  t={t:6.1f}s  dur={sc['secs']:5.1f}s  {sc['kind']:7s}  {title}")
         for p in sc["panels"]:
-            rows.append(f"      gif {p['path']}: T={p['T']:.2f}s x {p['loops']} whole loop(s) = "
+            kind = "mp4" if sc["kind"] == "video" else "gif"
+            rows.append(f"      {kind} {p['path']}: T={p['T']:.2f}s x {p['loops']} whole loop(s) = "
                         f"{p['play']:.2f}s played, hold last frame {p['hold']:.2f}s")
             assert p["loops"] >= 1 and abs(p["play"] - p["loops"] * p["T"]) < 1e-6
             assert p["hold"] >= -1e-9
@@ -1057,6 +1411,14 @@ def plan_log(scenes):
 TOPIC_RULES = [  # (substring in path, topic) — first match wins
     ("docs/explainer", "diagram / explainer"), ("docs/assets", "diagram / explainer"),
     ("F2_plasticity_engine/fig_datapath", "FPGA / diagram"),
+    ("F3_hls_synthesis", "FPGA / synthesis (F3-F5)"), ("F4_narrow_types", "FPGA / synthesis (F3-F5)"),
+    ("F5_walker_fpga", "FPGA / synthesis (F3-F5)"),
+    ("V3_1_gated", "closed-loop RMA + safety (V3, V3.1)"), ("V3_closed_loop", "closed-loop RMA + safety (V3, V3.1)"),
+    ("I3_dead_leg", "dead leg (I3, locomotion)"),
+    ("T1C_walker_checks", "terrain walker checks (T1C)"),
+    ("T1_terrain_walker", "terrain walker: stairs / slopes / rough / gaps (T1)"),
+    ("LC5_terrain_walker_stack", "full stack with terrain walker (L-C5)"), ("media/hq_clips", "full stack with terrain walker (L-C5)"),
+    ("docs/meeting_hatzilygeroudis", "meeting animations (other session; audited, not used)"),
     ("M4b_terrain_walk_compare", "terrain: ice / sand (navigation)"),
     ("E2b_body_shifts/gifs/terrain", "terrain: ice (navigation, body shift)"),
     ("LRTMA_locomotion/gifs/gif_05_ice", "terrain: ice (locomotion)"),
@@ -1120,6 +1482,17 @@ def topics_of(rel):
     return out or ["other"]
 
 
+def short_rows():
+    """Scene list of the short video (same whole-loop rule; durations computed, not read from the mp4)."""
+    rows, t = [], 0.0
+    for i, sc in enumerate(short.SCENES):
+        n = short.scene_len(sc[0], sc[1], sc[5])
+        rows.append(f"| {i} | {t:.1f} s | {n / short.FPS:.2f} s | {sc[0]} | {sc[3]} | {sc[1] or 'text card'} |")
+        t += n / short.FPS
+    return ["", f"## Scene list of the short video (`media/thesis_journey_short.mp4`, 1920x1080, H.264, {short.FPS} fps, {t:.1f} s)",
+            "", "| # | start | duration | kind | scene | source |", "|---|---|---|---|---|---|"] + rows
+
+
 def write_coverage(scenes, paths):
     used = {}
     for sc in scenes:
@@ -1128,30 +1501,85 @@ def write_coverage(scenes, paths):
             used[s] = sc
     short_used = {sc[1] for sc in short.SCENES if sc[1]}
     gifs = sorted([p.relative_to(ROOT).as_posix() for p in ROOT.glob("archive/**/*.gif")] +
-                  [p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/explainer/*.gif")])
+                  [p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/explainer/*.gif")] +
+                  [p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/meeting_hatzilygeroudis/visuals/*.gif")])
+    mp4s = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("media/hq_clips/*.mp4"))
     pngs_all = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("archive/**/*.png"))
     pngs = [p for p in pngs_all if "/frames/" not in p and not p.endswith("_strip.png") and "/gifs/" not in p]
     pngs += sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/explainer/*.png"))
     pngs += ["docs/assets/img/architecture.svg"]
     by_topic: dict = {}
     any_topic: dict = {}
-    for kind, lst in (("GIF", gifs), ("PNG", pngs)):
+    for kind, lst in (("GIF", gifs), ("MP4", mp4s), ("PNG", pngs)):
         for rel in lst:
             tps = topics_of(rel)
             by_topic.setdefault(tps[0], []).append((kind, rel, tps[1:]))
             for tp in tps:
                 any_topic.setdefault(tp, []).append(rel)
+    # scene list with sources and durations (both languages have identical timing)
+    scene_rows, t = [], 0.0
+    for i, sc in enumerate(scenes):
+        if sc["kind"] == "chapter":
+            title = f"**Chapter {sc['ch'] + 1}: {L(CHAPTERS[sc['ch']]['title'], 'en')}**"
+        else:
+            title = L(sc.get("title", ""), "en")
+        srcs = sc.get("src")
+        srcs = [srcs] if isinstance(srcs, str) else (srcs or [])
+        if sc["kind"] == "diagram":
+            src_txt = f"new diagram `{sc['draw']}`"
+        elif srcs:
+            src_txt = "<br>".join(f"`{x}`" for x in srcs)
+        else:
+            src_txt = "text card"
+        how = ""
+        if sc["panels"]:
+            how = "; ".join(f"{q['loops']}× {q['T']:.2f} s" + (f" + hold {q['hold']:.2f} s" if q["hold"] > 1e-6 else "")
+                            for q in sc["panels"])
+        elif sc["kind"] == "img":
+            how = "still, pan/zoom"
+        scene_rows.append(f"| {i:02d} | {int(t // 60)}:{t % 60:04.1f} | {sc['secs']:.1f} s | {sc['kind']} | {title} | {src_txt} | {how} |")
+        t += sc["secs"]
+    n_tot = sum(nframes(sc["secs"]) for sc in scenes)
     lines = [
         "# Video coverage: every visual in the archive vs the journey videos",
         "",
-        "Generated by `scripts/make_full_journey_video.py` (rerun it to refresh). Videos (not in git, `media/`):",
-        "`media/thesis_journey_full.mp4` (English), `media/thesis_journey_full_el.mp4` (Greek), and the older",
-        "`media/thesis_journey_short.mp4` (`scripts/make_short_journey_video.py`).",
+        f"Generated by `scripts/make_full_journey_video.py` on {date.today().isoformat()} (rerun it to refresh). Videos (not in git, `media/`):",
+        "`media/thesis_journey_full.mp4` (English), `media/thesis_journey_full_el.mp4` (Greek), both "
+        f"{PW}x{PH}, H.264, {FPS} fps, {n_tot / FPS:.1f} s ({n_tot / FPS / 60:.1f} min), and the short "
+        "`media/thesis_journey_short.mp4` (`scripts/make_short_journey_video.py`). The 12 Dec versions are kept in "
+        "`media/archive_2026-12-12/`.",
         "",
-        "* **in full video?** = used in the new full video; **in short?** = used in the short video.",
-        f"* Inventory: {len(gifs)} GIFs (all of `archive/**` + `docs/explainer`) and {len(pngs)} key figures.",
+        "## Scene list of the full video (start time, duration, source)",
+        "",
+        "Every GIF plays an integer number of whole loops (column 'whole loops'); in two-panel scenes the shorter panel",
+        "holds its last frame. MP4 clips play once, start to end, frame for frame (25 fps).",
+        "",
+        "| # | start | duration | kind | scene | source | whole loops |",
+        "|---|---|---|---|---|---|---|",
+    ] + scene_rows + short_rows() + [
+        "",
+        "## Animations from the other session (docs/meeting_hatzilygeroudis/visuals): audited 15 Dec, NOT used",
+        "",
+        "All three were checked frame by frame (the `_p25/_p55/_p88` stills and the generator's strings) against the",
+        "archive READMEs. Each shows at least one number that the READMEs do not support, so none is in the video",
+        "(the files were not edited):",
+        "",
+        "* `anim_snn_architecture.gif`: \"63% energy saved by 187->64 scan compression\" (T1 README §4.3: compression is",
+        "  63 % *of the saving* vs the MLP student, 126 of 199 nJ, i.e. about 24 % of its 528 nJ); \"sparse ~12%\" on both",
+        "  SNN v2 ALIF layers (P2_snn_v2 README: L1 6.1–6.6 %, L2 2.6–3.3 % per neuron-tick); \"12.6k\" ReS-RMA weights",
+        "  (in no README; the v1 ReS-RMA has 6,336 parameters).",
+        "* `anim_fpga_architecture.gif`: \"173 us\" on the F4 navigator core (173 µs is the F3 latency; F4 is 151 µs median,",
+        "  165 µs max per frozen STEP); the KV260 panel is titled \"post-route\" but the walker / adapter K26 rows are HLS",
+        "  only (F5 §7); \"FITS (139/140)\" omits F5's caveat that the 1-BRAM margin is not usable with an AXI-DMA.",
+        "* `anim_closed_loop_v31.gif`: \"Open-loop v2 (saturates ~34 deg)\" (V3 README: 36–39°); the traces are synthetic",
+        "  but not labelled as such (the real trace, V3.1 `fig_psi_traces` / GIF strip, oscillates 40–80°); \"Unfixable",
+        "  freeze\" is not one of the tested OOM5 faults; \"GATE: CLOSED (zero drift)\" overstates the leak.",
+        "",
+        "* **in full video?** = used in the full video; **in short?** = used in the short video.",
+        f"* Inventory: {len(gifs)} GIFs (all of `archive/**`, `docs/explainer`, the meeting animations), {len(mp4s)} MP4 clips"
+        f" (`media/hq_clips`) and {len(pngs)} key figures.",
         f"  Excluded from the PNG list: {len(pngs_all) - len(pngs) + 0} GIF stills, `_strip.png` companions and",
-        "  `frames/` sequences (each belongs to a GIF listed here), and `docs/meeting_hatzilygeroudis/`.",
+        "  `frames/` sequences (each belongs to a GIF listed here).",
         "* Topic = first matching rule in `TOPIC_RULES` (primary); other matching topics are listed as 'also'.",
         "",
         "## Coverage summary (a file counts for every topic it matches)",
@@ -1163,25 +1591,21 @@ def write_coverage(scenes, paths):
         f"{sum(f in short_used for f in fs)} |" for tp, fs in sorted(any_topic.items())
     ] + [
         "",
-        "New diagrams (not counted above) cover: system architecture (pipeline), adaptation pathways (rma), energy per decision (energy), project timeline.",
-        "",
         "## New explanatory animations made for the full video (no archive file)",
         "",
         "| diagram | what it shows | numbers from |",
         "|---|---|---|",
-        "| timeline | project milestones, Jul – Dec 2026 (Aug / Oct: no diary entries) | docs/DIARY_SHORT.md |",
+        "| timeline | project milestones, Jul – Dec 2026 (Aug / Oct: no diary entries), up to 15 Dec | docs/DIARY_SHORT.md, F3–F5, V3.1, I3, T1, LC5 READMEs |",
         "| pipeline | LiDAR → sigma-delta events → SNN v2 → 4 commands (25 Hz) → spiking walker (50 Hz) → Go2 / MuJoCo (250 Hz) | P2_snn_v2, L9, LC_full_stack READMEs |",
         "| rma | estimator → Pathway A (LiDAR un-rotation), Pathway B (threshold trim), threshold manifold → frozen SNN v2; X3 bars +19.0 / +15.5 / +14.6 / +2.1; X2 77 % / 64 % / 65 % | X3, X2 READMEs |",
         "| energy | navigator nJ/decision (2376 / 1204 / 881 / 709–762), walker nJ/step (127.4 / 26.3), full stack µJ/m (170.2 / 59.2) | P2_snn_v2, L9, LC_full_stack READMEs |",
         "",
-        "## Topics that do NOT exist in the archive",
+        "## Topics that do not exist (or were left out)",
         "",
-        "* **Slopes, stairs, rough / uneven terrain: never simulated.** No GIF, PNG or CSV exists, so nothing is shown",
-        "  and no chart was synthesised. The final card of the video says so.",
-        "* **Ice and sand do exist** (no stand-in chart was needed): navigation on ice μ 0.08 / 0.28 and sand μ 1.6",
-        "  (`archive/M4b_terrain_walk_compare/`), navigation on ice μ 0.2 (`archive/E2b_body_shifts/gifs/terrain_*`),",
-        "  walker on ice μ 0.15 (`archive/LRTMA_locomotion/gifs/gif_05_ice015_and_int8.gif`). Sand was never run for",
-        "  the walker or in E2b (E2b README §7: 'the terrain shift is ice only').",
+        "* **Stairs, slopes, rough ground, boxes, gaps now exist** (T1, Isaac Lab, re-checked in MuJoCo; 15 Dec) and are in",
+        "  chapter 11. The 12 Dec video's card 'no stairs were ever simulated' was correct then and has been replaced.",
+        "* **Sand was never run for the walker** (E2b README §7: 'the terrain shift is ice only'; LC5 ran ice μ 0.15 only).",
+        "* **No board / no real robot:** every FPGA number is a Vitis/Vivado report; power is vectorless.",
         "* `docs/assets/img/architecture.svg` (system architecture) is an SVG and could not be rasterised here",
         "  (no SVG renderer installed); the new `pipeline` animation covers the same content.",
         "* Caveats on archive GIFs: `M4b_terrain_walk_compare/mlp_sand.gif` and `snn_frozen_sand.gif` record episode 0",
@@ -1216,6 +1640,8 @@ def main():
     ap.add_argument("--plan", action="store_true", help="plan + coverage only, no rendering")
     ap.add_argument("--no-coverage", action="store_true")
     ap.add_argument("--preview", default=None, help="write still frames of every scene to this folder, no video")
+    ap.add_argument("--only", default=None, help="preview: comma-separated scene indices")
+    ap.add_argument("--threads", type=int, default=8, help="x264 threads")
     args = ap.parse_args()
     scenes = [plan_scene(dict(sc)) for sc in SCENES]
     log = plan_log(scenes)
@@ -1224,21 +1650,33 @@ def main():
     if not args.no_coverage:
         write_coverage(scenes, [ROOT / "media/video_coverage.md", ROOT / "docs/VIDEO_COVERAGE.md"])
     if args.plan:
+        for lang in ("en", "el"):
+            for sc in scenes:
+                Frame(sc, lang, sc.get("ch"))
+        print(f"text overflow check: {len(OVERFLOW)} problem(s)")
+        for t_ in OVERFLOW:
+            print("  OVERFLOW:", t_)
         return
     if args.preview:
         pdir = Path(args.preview)
         pdir.mkdir(parents=True, exist_ok=True)
         for lang in (["en", "el"] if args.lang == "both" else [args.lang]):
+            only = {int(x) for x in args.only.split(",")} if args.only else None
             for i, sc in enumerate(scenes):
+                if only is not None and i not in only:
+                    continue
                 n = nframes(sc["secs"])
-                want = {int(n * f) for f in ((0.3, 0.95) if sc["kind"] in ("diagram", "img") else (0.5,))}
+                want = {int(n * f) for f in ((0.3, 0.95) if sc["kind"] in ("diagram", "img", "video") else (0.5,))}
                 for k, fr in enumerate(scene_frames(sc, lang)):
                     if k in want:
                         Image.fromarray(fr).save(pdir / f"{lang}_{i:02d}_{k:04d}.png")
+        print(f"text overflow check: {len(OVERFLOW)} problem(s)")
+        for t_ in OVERFLOW:
+            print("  OVERFLOW:", t_)
         return
     langs = ["en", "el"] if args.lang == "both" else [args.lang]
     for lang in langs:
-        render(lang, ROOT / (args.out_en if lang == "en" else args.out_el), scenes, log)
+        render(lang, ROOT / (args.out_en if lang == "en" else args.out_el), scenes, log, threads=args.threads)
     (ROOT / "media/thesis_journey_full_scenes.txt").write_text("\n".join(log) + "\n", encoding="utf-8")
 
 

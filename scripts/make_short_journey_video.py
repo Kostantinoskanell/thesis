@@ -1,8 +1,12 @@
-"""Short (~2.5 min, 720p) thesis-journey video built from archived GIFs/figures.
+"""Short (~3.5 min, 1080p, H.264, 25 fps) thesis-journey video built from archived GIFs/figures/clips.
 
 Numbers in the captions are the audited ones (docs/THESIS_DIARY.md after the 2026-12-08
-audit, X1/X2 READMEs). Output is an mp4 that must NOT be committed (repo rule: no mp4);
-default location media/ is git-ignored.
+audit, X1/X2 READMEs; 15 Dec update: F5, T1, LC5 READMEs). Output is an mp4 that must NOT be
+committed (repo rule: no mp4); default location media/ is git-ignored.
+
+15 Dec update: 1080p (layout in 1280x720 logical units, scaled by K = 1.5), the LC5 favourite clips
+(media/hq_clips/*.mp4, each played once, whole), the T1 stairs side-by-side, and one FPGA card (F5 fit)
+replacing the 3 Dec "synthesis is next" card. Frames are generated lazily (memory at 1080p).
 
 Usage:  python scripts/make_short_journey_video.py [--out media/thesis_journey_short.mp4]
 """
@@ -17,14 +21,20 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageSequence
 
 ROOT = Path(__file__).resolve().parents[1]
-W, H, FPS = 1280, 720, 15
+K = 1.5
+W, H, FPS = 1920, 1080, 25
 MIN_READ_S = 7.0  # minimum on-screen time per clip (whole loops are added to reach it)
 BG = (16, 20, 28)
 FG = (235, 238, 245)
 ACC = (110, 190, 255)
 DIM = (150, 160, 175)
 
-# (kind, path or None, date, title, caption lines, seconds)
+
+def s(v):
+    return int(round(v * K))
+
+
+# (kind, path or None, date, title, caption lines, seconds[, crop fraction of image height])
 SCENES = [
     ("card", None, "", "Neuromorphic control for a Go2 quadruped",
      ["Spiking navigator + spiking walker, online adaptation, memristive devices, FPGA",
@@ -73,14 +83,30 @@ SCENES = [
      "Locomotion adapters, checked honestly",
      ["Weak-leg failures cut ~19 pts, but a one-line heuristic gets 77% of the oracle gain",
       "and a fixed stiffness boost 64%: credit goes to the hand-designed compensator."], 9),
-    ("img", "archive/F2_plasticity_engine/fig_datapath.png", "Nov - Dec 2026", "Towards the FPGA",
-     ["int8 SNN v2 = float in closed loop (-0.4 pts, equivalent).",
-      "HLS plasticity engine bit-exact over 12,781 decisions in C-sim; synthesis is next."], 7),
+    ("img", "archive/F5_walker_fpga/fig_utilisation.png", "12 - 13 Dec 2026", "FPGA: the whole spiking stack synthesised",
+     ["Navigator, walker and adapter are bit-exact HLS blocks; Vivado post-route on a Zynq-7020, no board yet.",
+      "Inference stack 139/140 BRAM36 (no room left for DMA); with on-chip learning only the KV260 fits."], 9, 0.94),
+    ("gif", "archive/T1_terrain_walker/t1s/final_gifs/sbs_teacher_vs_Sstar_stairs_up_10.gif", "15 Dec 2026",
+     "A spiking walker on stairs",
+     ["MLP teacher (left) and the DAgger-distilled spiking student S* (right) climb 10 cm stairs: 96/96.",
+      "Fails on 20 cm+ stairs (teacher too) and gaps; PPO fine-tuning made it worse."], 7),
+    ("video", "media/hq_clips/fav1_dodge_sstar_s170010.mp4", "15 Dec 2026",
+     "Both layers spiking: dodging a crossing mover",
+     ["SNN v2 navigator picks forward/turn commands 25x/s; the spiking walker S* turns them into steps.",
+      "A mover crosses at ~4 s: the navigator turns away and arcs to the goal. Full stack: 80.8% success."], 0),
+    ("video", "media/hq_clips/fav2_pass_sstar_s170039.mp4", "15 Dec 2026",
+     "Slipping past a mover",
+     ["A mover drifts into the corridor; S* is fast enough to squeeze past with a small jog (~7.9 s).",
+      "Timing more than a dodge (selected clip)."], 0),
+    ("video", "media/hq_clips/fav2b_hit_l9_s170039.mp4", "15 Dec 2026",
+     "Same episode, old flat-ground walker: hit",
+     ["The slower L9-recipe walker arrives when the mover fills the gap: hit at 7.68 s.",
+      "Moving collisions: S* 14.5% vs L9 19.7%; the navigator's own mover gap remains."], 0),
     ("card", None, "", "Where it stands",
-     ["Sparse spiking control is cheap: navigator 881 nJ/decision, walker 26 nJ/step.",
-      "Online synaptic plasticity does not help a strong net; adaptation comes from",
-      "low-dimensional neuron modulation + designed compensation, audited with controls.",
-      "Next: FPGA synthesis, fair CNN / heuristic baselines, moving-obstacle gap."], 8),
+     ["Both layers spiking: SNN v2 + spiking terrain walker reach 80.8%, level with the MLP teacher walker.",
+      "Cheap in compute (analytic): navigator 881 nJ/decision, terrain walker 329 nJ/step.",
+      "Online synaptic plasticity does not help a strong net; adaptation comes mostly from designed compensation.",
+      "Next (in progress): LiDAR-only MPC teacher, spiking range forecaster, yaw wobble, FPGA activity power."], 9),
 ]
 
 
@@ -89,13 +115,14 @@ def font(size, bold=False):
             ["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf"]
     for n in names:
         try:
-            return ImageFont.truetype(n, size)
+            return ImageFont.truetype(n, s(size))
         except OSError:
             continue
     return ImageFont.load_default()
 
 
 F_TITLE, F_CAP, F_DATE, F_BIG = font(38, True), font(26), font(22, True), font(52, True)
+F_CAP_S = font(22)
 
 
 def load_frames(path: Path):
@@ -110,81 +137,161 @@ def load_frames(path: Path):
 
 
 def fit(img: Image.Image, box_w, box_h):
-    s = min(box_w / img.width, box_h / img.height)
-    return img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.LANCZOS)
+    sc = min(box_w / img.width, box_h / img.height)
+    return img.resize((max(1, int(img.width * sc)), max(1, int(img.height * sc))), Image.LANCZOS)
+
+
+def cap_font(d, lines):
+    """Caption font: 26 (logical) unless a line would overflow, then 22."""
+    if all(d.textlength(ln, font=F_CAP) <= W - s(80) for ln in lines):
+        return F_CAP
+    if not all(d.textlength(ln, font=F_CAP_S) <= W - s(80) for ln in lines):
+        print("WARNING caption overflow:", lines)
+    return F_CAP_S
 
 
 def base(date, title, lines):
     c = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(c)
     if date:
-        d.text((40, 24), date, font=F_DATE, fill=ACC)
-    d.text((40, 52), title, font=F_TITLE, fill=FG)
-    y = H - 30 - 36 * len(lines)
+        d.text((s(40), s(24)), date, font=F_DATE, fill=ACC)
+    d.text((s(40), s(52)), title, font=F_TITLE, fill=FG)
+    if d.textlength(title, font=F_TITLE) > W - s(80):
+        print("WARNING title overflow:", title)
+    fc = cap_font(d, lines)
+    y = H - s(30) - s(36) * len(lines)
     for ln in lines:
-        d.text((40, y), ln, font=F_CAP, fill=FG)
-        y += 36
-    return c, (40, 112, W - 40, H - 46 - 36 * len(lines))
+        d.text((s(40), y), ln, font=fc, fill=FG)
+        y += s(36)
+    return c, (s(40), s(112), W - s(40), H - s(46) - s(36) * len(lines))
 
 
 def card(title, lines):
     c = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(c)
     tw = d.textlength(title, font=F_BIG)
-    d.text(((W - tw) / 2, 230), title, font=F_BIG, fill=FG)
-    y = 330
+    d.text(((W - tw) / 2, s(230) - s(20) * max(0, len(lines) - 2)), title, font=F_BIG, fill=FG)
+    fc = cap_font(d, lines)
+    y0 = s(330) - s(20) * max(0, len(lines) - 2)
+    y = y0
     for ln in lines:
-        lw = d.textlength(ln, font=F_CAP)
-        d.text(((W - lw) / 2, y), ln, font=F_CAP, fill=DIM if y > 330 else ACC)
-        y += 40
+        lw = d.textlength(ln, font=fc)
+        d.text(((W - lw) / 2, y), ln, font=fc, fill=DIM if y > y0 else ACC)
+        y += s(40)
     return c
 
 
-def scene_frames(kind, path, date, title, lines, secs):
+def video_meta(path):
+    rd = imageio_ffmpeg.read_frames(str(path))
+    meta = next(rd)
+    rd.close()
+    n, _ = imageio_ffmpeg.count_frames_and_secs(str(path))
+    return n, meta["fps"], tuple(meta["size"])
+
+
+def scene_len(kind, path, secs):
+    """Number of output frames of a scene (whole loops for GIFs, one whole play for MP4s)."""
+    if kind == "card":
+        return int(secs * FPS)
+    if kind == "video":
+        n, vfps, _ = video_meta(ROOT / path)
+        return int(np.ceil(n / vfps * FPS - 1e-6))
+    frames, durs = load_frames(ROOT / path)
+    total = sum(durs) / 1000.0
+    if len(frames) > 1:
+        loops = max(1, int(np.ceil(MIN_READ_S / total)))
+        return int(np.ceil(loops * total * FPS - 1e-6))
+    return int(secs * FPS)
+
+
+def scene_frames(kind, path, date, title, lines, secs, crop=None):
+    """Yield frames lazily. Play every clip whole: an integer number of complete loops (GIF) or
+    exactly once (MP4), at least once and long enough (>= MIN_READ_S) to read the caption."""
+    n_out = scene_len(kind, path, secs)
     if kind == "card":
         fr = np.asarray(card(title, lines))
-        return [fr] * int(secs * FPS)
-    frames, durs = load_frames(ROOT / path)
+        for _ in range(n_out):
+            yield fr
+        return
     canvas, (x0, y0, x1, y1) = base(date, title, lines)
-    fitted = [fit(f, x1 - x0, y1 - y0) for f in frames]
+    bw, bh = x1 - x0, y1 - y0
+    if kind == "video":
+        n, vfps, (vw, vh) = video_meta(ROOT / path)
+        rd = imageio_ffmpeg.read_frames(str(ROOT / path))
+        next(rd)
+        cur_idx, arr = -1, None
+        try:
+            for k in range(n_out):
+                want = min(int(k / FPS * vfps + 1e-6), n - 1)
+                fresh = False
+                while cur_idx < want:
+                    buf = next(rd)
+                    cur_idx += 1
+                    fresh = True
+                if fresh:
+                    g = fit(Image.frombuffer("RGB", (vw, vh), buf, "raw", "RGB", 0, 1), bw, bh)
+                    c = canvas.copy()
+                    c.paste(g, (x0 + (bw - g.width) // 2, y0 + (bh - g.height) // 2))
+                    arr = np.asarray(c)
+                yield arr
+        finally:
+            rd.close()
+        return
+    frames, durs = load_frames(ROOT / path)
+    if crop:  # drop a footnote strip at the bottom of a figure (keeps the plot itself whole)
+        frames = [f.crop((0, 0, f.width, int(f.height * crop))) for f in frames]
     t_cum = np.cumsum(durs) / 1000.0
     total = t_cum[-1]
-    if len(frames) > 1:
-        # Play every clip whole: an integer number of complete loops, at least once, and long
-        # enough (>= MIN_READ_S) to read the caption. Never cut a clip mid-play.
-        loops = max(1, int(np.ceil(MIN_READ_S / total)))
-        n_out = int(round(loops * total * FPS))
-    else:
-        n_out = int(secs * FPS)
-    out = []
+    cache = (-1, None)
     for k in range(n_out):
         t = (k / FPS) % total
-        i = int(np.searchsorted(t_cum, t, side="right"))
-        g = fitted[min(i, len(fitted) - 1)]
-        c = canvas.copy()
-        c.paste(g, (x0 + (x1 - x0 - g.width) // 2, y0 + (y1 - y0 - g.height) // 2))
-        out.append(np.asarray(c))
-    return out
+        i = min(int(np.searchsorted(t_cum, t, side="right")), len(frames) - 1)
+        if cache[0] != i:
+            g = fit(frames[i], bw, bh)
+            c = canvas.copy()
+            c.paste(g, (x0 + (bw - g.width) // 2, y0 + (bh - g.height) // 2))
+            cache = (i, np.asarray(c))
+        yield cache[1]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="media/thesis_journey_short.mp4")
+    ap.add_argument("--preview", default=None, help="write one still per scene to this folder, no video")
+    ap.add_argument("--threads", type=int, default=8)
     args = ap.parse_args()
+    if args.preview:
+        pdir = Path(args.preview)
+        pdir.mkdir(parents=True, exist_ok=True)
+        for si, sc in enumerate(SCENES):
+            n = scene_len(sc[0], sc[1], sc[5])
+            for k, fr in enumerate(scene_frames(*sc)):
+                if k == n // 2:
+                    Image.fromarray(fr).save(pdir / f"short_{si:02d}.png")
+            print(f"scene {si:02d} {sc[3]}: {n / FPS:.2f} s")
+        return
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow",
-           "-crf", "26", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)]
+           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium",
+           "-crf", "22", "-tune", "animation", "-threads", str(args.threads), "-pix_fmt", "yuv420p",
+           "-movflags", "+faststart", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    total = 0
+    total, rows, t0 = 0, [], 0.0
     for sc in SCENES:
+        n = 0
         for fr in scene_frames(*sc):
             p.stdin.write(fr.tobytes())
-            total += 1
+            n += 1
+        rows.append(f"{t0:6.1f}s  {n / FPS:5.2f}s  {sc[0]:5s}  {sc[3]}  [{sc[1] or 'text card'}]")
+        t0 += n / FPS
+        total += n
     p.stdin.close()
     p.wait()
+    print("\n".join(rows))
     print(f"wrote {out} ({total / FPS:.1f} s, {out.stat().st_size / 1e6:.1f} MB)")
+    (ROOT / "media/thesis_journey_short_scenes.txt").write_text("\n".join(rows) + f"\nTOTAL {total / FPS:.1f} s\n",
+                                                                encoding="utf-8")
 
 
 if __name__ == "__main__":
