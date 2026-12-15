@@ -23,3 +23,13 @@ moving-cylinder hits are S_star's main failure: 14.5 % of nominal episodes (READ
 **Honest reading.** The navigator does react to movers (s170010), but part of S_star's edge over L9 on movers
 (−5.2 pts moving-collision rate) is simply that it walks faster and gets through gaps before they close (s170039).
 The navigator's own moving-obstacle weakness (M12, imitation gap vs the MPC teacher) is unchanged by the walker.
+
+## High-quality versions (user favourites, 15 Dec)
+The user picked s170010 (dodge) and s170039 (pass) as favourite clips. `scripts/lc5_render_hq.py` re-runs the same
+episodes (outcomes identical: reached 18.92 s / 8.44 s; L9 hit at 7.68 s) at 1280x720 chase + 720x720 map, 25 fps,
+with the navigator command, moving cylinders ringed with a 3-s heading arrow, and a live nearest-mover distance.
+- MP4 (git-ignored, local only): `media/hq_clips/fav1_dodge_sstar_s170010.mp4`, `fav2_pass_sstar_s170039.mp4`,
+  `fav2b_hit_l9_s170039.mp4`.
+- Strips (committed): `hq/*_strip.png`. Smaller GIFs in `hq/` are kept local (16 MB each).
+- "nearest mover 0.00 m" means the gap went below the rough 0.35 m robot half-length used for the readout; no
+  contact was logged (the episode's collision check is MuJoCo contact).
