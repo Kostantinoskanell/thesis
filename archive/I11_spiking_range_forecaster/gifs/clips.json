@@ -1,0 +1,34 @@
+[
+ {
+  "gif": "i11_crossing_0_none.gif",
+  "cond": "none",
+  "net": 0,
+  "env_seed": 6710000,
+  "t0": 152,
+  "window": [
+   122,
+   196
+  ],
+  "clip_mover_ray_rmse_mean": {
+   "snn": 1.0618069591490846,
+   "kalman": 1.3502116581719172,
+   "persistence": 1.360832704133109
+  }
+ },
+ {
+  "gif": "i11_crossing_1_crowd.gif",
+  "cond": "crowd",
+  "net": 0,
+  "env_seed": 6710001,
+  "t0": 40,
+  "window": [
+   16,
+   84
+  ],
+  "clip_mover_ray_rmse_mean": {
+   "snn": 2.195404749024998,
+   "kalman": 2.317096897824244,
+   "persistence": 2.330743227831342
+  }
+ }
+]

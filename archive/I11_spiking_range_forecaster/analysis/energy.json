@@ -1,0 +1,60 @@
+{
+ "protocol": "E1-v2 45 nm (Horowitz), int8 weights, int32 accumulate, int16 state; headline = state in registers (as T1S / L9 / F5); per forecast = one decision, all 96 outputs",
+ "snn": {
+  "rates_mean_per_tick": [
+   0.3301013412826366,
+   0.10687678974247711
+  ],
+  "rates_per_seed": [
+   [
+    0.3317008244452087,
+    0.10976832740535233
+   ],
+   [
+    0.3309750458831884,
+    0.10786099182700297
+   ],
+   [
+    0.3276281535195127,
+    0.10300104999507605
+   ]
+  ],
+  "regs": {
+   "e_nj": 510.78368185296813,
+   "compute_pj": 22181.925097402,
+   "memory_pj": 488601.7567555661,
+   "synops": 48520.250974019975,
+   "macs": 50688,
+   "weights": 140800,
+   "rates": [
+    0.3301013412826366,
+    0.10687678974247711
+   ]
+  },
+  "sram": {
+   "e_nj": 529.023681852968,
+   "compute_pj": 22181.925097402,
+   "memory_pj": 506841.7567555661,
+   "synops": 48520.250974019975,
+   "macs": 50688,
+   "weights": 140800,
+   "rates": [
+    0.3301013412826366,
+    0.10687678974247711
+   ]
+  },
+  "dense_same_net_regs (rate 1.0)": 1171.9393720742974
+ },
+ "mlp_int8": {
+  "regs_nj": 742.7197810609166,
+  "sram_nj": 742.7197810609166
+ },
+ "estimates_int16": {
+  "note": "op-count estimates, not measured; per ray and lag a rigid warp ~8 MUL + 40 ADD/compare",
+  "features_5_lags_nj": 1.368,
+  "persistence_nj": 0.0,
+  "cv_1_lag_nj": 0.35840000000000005,
+  "kalman_nj": 0.8720000000000001,
+  "blob_nj (<= 4 tracks)": 0.8592000000000001
+ }
+}

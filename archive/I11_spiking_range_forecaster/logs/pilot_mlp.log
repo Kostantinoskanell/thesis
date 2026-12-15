@@ -1,0 +1,8 @@
+mlp_s0_pilot: 92437 train frames, 91 batches/epoch, params 141408
+C:\Users\hapos\Desktop\thesis\scripts\i11_train.py:161: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:823.)
+  tot += float(loss)
+{"epoch": 0, "loss": 0.13782856842646232, "all_0.5s": 0.6267781257629395, "mover_0.5s": 1.4096267223358154, "all_1s": 1.014153242111206, "mover_1s": 2.0117945671081543, "all_2s": 1.5505633354187012, "mover_2s": 2.545403003692627, "t": 4.6}
+{"epoch": 1, "loss": 0.11175261257768987, "all_0.5s": 0.630786120891571, "mover_0.5s": 1.3697916269302368, "all_1s": 1.0204013586044312, "mover_1s": 1.9235200881958008, "all_2s": 1.544632077217102, "mover_2s": 2.433114767074585, "t": 9.2}
+{"epoch": 2, "loss": 0.10592992562841583, "all_0.5s": 0.6324238181114197, "mover_0.5s": 1.3628554344177246, "all_1s": 1.0215600728988647, "mover_1s": 1.9112052917480469, "all_2s": 1.5476998090744019, "mover_2s": 2.4351131916046143, "t": 12.3}
+done mlp_s0_pilot (1.9112052917480469, 2)

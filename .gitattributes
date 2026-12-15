@@ -39,3 +39,22 @@ scripts/t1c_*.py -text
 src/nmc/fpga/dsnn_int.py -text
 archive/LC5_terrain_walker_stack/PLAN.md -text
 archive/T1C_walker_checks/PLAN.md -text
+
+# I10 plan hashed byte-exact
+archive/I10_activity_power/PLAN.md -text
+
+# I8 plan + hashed code byte-exact
+archive/I8_observable_velocity_mpc/PLAN.md -text
+archive/I8_observable_velocity_mpc/tracker_params.json -text
+scripts/i8_*.py -text
+src/nmc/controllers/scan_tracker.py -text
+src/nmc/controllers/observable_mpc.py -text
+archive/I9_yaw_wobble/PLAN.md -text
+scripts/i9_*.py -text
+scripts/i9_queue.sh -text
+
+# I11 plan + hashed code byte-exact
+archive/I11_spiking_range_forecaster/PLAN.md -text
+scripts/i11_*.py -text
+src/nmc/forecast/*.py -text
+archive/I10_activity_power/PLAN_A1.md -text

@@ -1,0 +1,18 @@
+persistence {"0.5s": {"params": {}, "mover_rmse": 1.7150464661968172, "all_rmse": 0.7165691986585461}, "1s": {"params": {}, "mover_rmse": 2.307221923022899, "all_rmse": 1.0374119332440312}, "2s": {"params": {}, "mover_rmse": 2.8667807910365206, "all_rmse": 1.4397661833977675}}
+cv point 1 20:17:32
+cv point 2 20:20:49
+cv point 3 20:22:52
+cv point 4 20:24:37
+cv point 6 20:26:23
+cv point 8 20:28:09
+cv point 12 20:29:55
+cv point 16 20:31:42
+cv loom 1 20:33:37
+cv loom 2 20:35:28
+cv loom 3 20:37:18
+cv loom 4 20:39:07
+cv loom 6 20:40:51
+cv loom 8 20:42:31
+cv loom 12 20:44:11
+cv loom 16 20:45:52
+cv {"0.5s": {"params": {"warp": "loom", "lag": 1, "jump": 0.3, "nb": 0, "gain": 0.75, "hcap": 0.25}, "mover_rmse": 1.7025993630023106, "all_rmse": 0.7408298009633559}, "1s": {"params": {"warp": "point", "lag": 12, "jump": 0.3, "nb": 0, "gain": 1.0, "hcap": 1.0}, "mover_rmse": 2.2968552057331006, "all_rmse": 1.0435710499742132}, "2s": {"params": {"warp": "point", "lag": 8, "jump": 0.3, "nb": 1, "gain": 0.75, "hcap": 1.0}, "mover_rmse": 2.86316746496434, "all_rmse": 1.4440298852360285}}

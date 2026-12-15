@@ -1,0 +1,21 @@
+{
+ "n_csv": 4955,
+ "n_jsonl": 705,
+ "n_npz_with_seeds": 29,
+ "hits": [],
+ "n_hits": 0,
+ "literal_hits": [
+  "archive\\F5_walker_fpga\\results\\adapter_int-ReS_weak_RL_0.6_s0.json",
+  "archive\\I3_dead_leg\\results\\tune_cross_w\\selection.json"
+ ],
+ "ranges": {
+  "unit": [
+   67000,
+   67199
+  ],
+  "env": [
+   6700000,
+   6719999
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "written": "2026-12-16T01:08:36",
+ "note": "frozen before any test-split forecast was computed (PLAN 4.6)",
+ "sha256": {
+  "data/i11/models/snn_s0.pt": "0fbfbfd9bd91df596f816f94fe1366023e286ee5a08a18dcc7b231ffbef7947b",
+  "data/i11/models/snn_s1.pt": "fe1eb7c2b306d71ce1bcb6e47448f5d477e3004bc1767be97973563ea641488c",
+  "data/i11/models/snn_s2.pt": "3c2cc170afaf0292698239f82157ac62c4e3e764139a10fedd5f55a098877e98",
+  "data/i11/models/mlp_s0.pt": "cc2701b353f7d06daa75a1912076e25fd34e729b40fd87dfe295e9ac544f5303",
+  "data/i11/models/mlp_s1.pt": "65ff81bbfae8ba129fc04bf54b7bdf48c569dcf965d01511ad6fa270be255029",
+  "data/i11/models/mlp_s2.pt": "c6c98aec73af90bf460bc61afc839d858e323cb07b5022596e1b1ce602ab30cf",
+  "archive/I11_spiking_range_forecaster/results/tune_persistence.json": "9b76f61aa357d3befe6873426e80bb9a3508aab2638a7c67bda2c9ec5ec32641",
+  "archive/I11_spiking_range_forecaster/results/tune_cv.json": "f72967dd94a207ab22175662d7af3138a8031ab4a641d6a50b2a549b56b9fc2a",
+  "archive/I11_spiking_range_forecaster/results/tune_kalman.json": "be4256b318ab61aa35ecc2ed8c024d935c97632f91141a52d133af82095747be",
+  "archive/I11_spiking_range_forecaster/results/tune_blob.json": "668e9591a0983eabd2428367a01a1ba144693ef71b29567312d1d789954229ce",
+  "archive/I11_spiking_range_forecaster/results/best_heuristic.json": "9237e869c95867e1dbb016b08bcd92984f65cd9a7830af7badb87b7dbe437e09"
+ },
+ "val_selection": {
+  "snn_s0": [
+   25,
+   1.9061477184295654
+  ],
+  "snn_s1": [
+   22,
+   1.8961409330368042
+  ],
+  "snn_s2": [
+   23,
+   1.8980547189712524
+  ],
+  "mlp_s0": [
+   5,
+   1.829196810722351
+  ],
+  "mlp_s1": [
+   5,
+   1.8450827598571777
+  ],
+  "mlp_s2": [
+   7,
+   1.8541680574417114
+  ]
+ }
+}

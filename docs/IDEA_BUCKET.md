@@ -32,10 +32,10 @@ a matched heuristic/hand-crafted control.
 | I5 | FPGA driving the real lab Go2 (Sport Mode) with physical switches | 2026-12-12 | parked | 4 (needs board + supervisor OK) | 1–2 weeks |
 | I6 | v3: closed-loop predictive-coding RMA (post-correction error, integrate to zero) | 2026-12-12 | done → archive/V3_closed_loop_rma | **1 (with I4)** | 2–4 days, CPU |
 | I7 | v3: climbing-fiber error-gated plasticity (CF-Re-SMA) | 2026-12-12 | reviewed | 3 (only after I6) | 2–3 days, CPU |
-| I8 | Realizable-teacher diagnostic: observable-velocity MPC for moving obstacles | 2026-12-15 | proposed, not reviewed | – | 1–2 days, CPU |
-| I9 | Diagnose S_star yaw wobble vs classical fixes (EMA, yaw PI) | 2026-12-15 | proposed, not reviewed | – | hours (analysis) + ~1 day GPU |
+| I8 | Realizable-teacher diagnostic: observable-velocity MPC for moving obstacles | 2026-12-15 | running → archive/I8_observable_velocity_mpc (plan locked 16 Dec 00:10) | 1 | 1–2 days, CPU |
+| I9 | Diagnose S_star yaw wobble vs classical fixes (EMA, yaw PI) | 2026-12-15 | run by user request: Steps 1-2 done (cause found), Step 3 running | `archive/I9_yaw_wobble/` | hours (analysis) + ~1 day GPU |
 | I10 | Activity-annotated (SAIF) FPGA power: spiking vs dense twin, gated vs clock-driven | 2026-12-15 | proposed, not reviewed | – | 2–3 days, CPU (Vivado) |
-| I11 | Learned spiking future-range forecaster vs persistence/Kalman | 2026-12-15 | proposed, not reviewed | – | ~2–3 days, CPU + <1 h GPU |
+| I11 | Learned spiking future-range forecaster vs persistence/Kalman | 2026-12-15 | done → archive/I11_spiking_range_forecaster (offline bar NOT met: −10.4 % vs disc tracker, bar 15 %; closed loop not run) | – | ~6 h CPU |
 
 ---
 
@@ -255,7 +255,7 @@ better".
 
 ## I8 — Realizable-teacher diagnostic for moving obstacles ("observable-velocity MPC")
 
-**Added:** 2026-12-15 · **Status:** proposed, not reviewed · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L1)
+**Added:** 2026-12-15 · **Status:** running → `archive/I8_observable_velocity_mpc/` (PLAN locked 2026-12-16 00:10, eval seeds 113000–113039) · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L1)
 
 **Idea.** Run the T1 MPC teacher with obstacle velocities estimated **only from the student's own 32-ray LiDAR
 history**: ego-motion-compensated closing speed as in `looming_reflex.py`, plus a constant-velocity / Kalman tracker.
@@ -308,6 +308,11 @@ report the fix as classical; claim (c) only if it beats both at equal energy.
 **Cost.** Hours for the tables from `c1_raw.csv` (before Thursday). About 1 h GPU for per-step evaluation logs. (a)
 and (b) take hours; (c) about 1 day GPU.
 
+**Status 2026-12-16 (run on user request; `archive/I9_yaw_wobble/README.md`).** Steps 1-2 done: the wobble is white,
+per-step threshold jitter of the T = 2 no-carry net, concentrated on the hip-abduction outputs (teacher hip outputs
+alone remove it); not sign-correlated drift, not the scan encoder, not command scaling. Step 3 (pre-registered EMA /
+yaw PI / learned readout carry) I9_STEP3_STATUS.
+
 **Verdict.** Not reviewed. Suggested: step 1 before the meeting; the rest after. It turns a pre-registered FAIL into
 an explained finding.
 
@@ -342,7 +347,21 @@ the main reviewer objection to analytic SNN energy.
 
 ## I11 — Learned (spiking) future-range forecaster vs persistence / Kalman baselines
 
-**Added:** 2026-12-15 · **Status:** proposed, not reviewed · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L2)
+**Added:** 2026-12-15 · **Status:** done → `archive/I11_spiking_range_forecaster/` (run 15–16 Dec on user request; PLAN locked 2026-12-15 20:17) · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L2)
+
+**Result 2026-12-16 (offline, test = 2,400 episodes on 200 fresh maps).** The pre-set bar is **not met**.
+* Primary: the SNN's RMSE on mover-bearing rays at 1 s is **10.4 % [9.7, 11.2]** below the best heuristic.
+  * The best heuristic, chosen on validation, is a disc-model blob tracker (FutureRay-style Cartesian Kalman).
+  * Bar: ≥ 15 % with CI > 0.
+* Against the three named per-ray heuristics the SNN is 19 % better. Tuned on this metric, they all collapse to
+  near-persistence.
+* The remaining edge over the tracker is mostly squared-error hedging:
+  * MAE is 2.6 % worse than the tracker;
+  * near-hazard recall is 0.33 vs 0.62;
+  * all-ray RMSE is 9 % worse than persistence.
+* The same-size MLP does slightly better than the SNN (+2.9 % RMSE for the SNN). Energy: SNN 511 nJ, int8 MLP
+  743 nJ, heuristics ≈ 1 nJ (estimate).
+* Closed loop not run (it was gated on H1).
 
 **Idea.** Offline, train a small SNN with the S_star recipe (direct input, membrane readout, no carried state, int8)
 to forecast per-ray LiDAR range at t + 0.5 / 1 / 2 s from k past scans and the robot's own commands. Compare it with
@@ -367,6 +386,9 @@ small movers fall on 1–2 edge rays, where hand rules lose them. R3's toy edge 
 
 **Verdict.** Not reviewed. Suggested: gate on I8. This is the first spiking-vs-heuristic test in the thesis with a
 mechanistic reason to expect the learned model to win.
+**Verdict after the run (2026-12-16).** Learned > per-ray rules, but a hand-written disc tracker captures most of
+the gain. Spiking ≈ / < MLP. Do not continue to the closed loop. If revisited, use a detection-style metric (hazard
+F1 / MAE) as the primary, not RMSE.
 
 ---
 
