@@ -247,6 +247,8 @@ before falling (clip: 11.8 s). S_star's 11 % is "survives slightly more often", 
 | clip | outcome | verdict |
 |---|---|---|
 | [success](gifs/success_c_sstar_n0_s170000.gif) (S_star n0 170000) | reached 9.76 s | Steady trot. It follows the navigator's turn, then an S-curve to the goal, with no stumble or drift. |
+| [mover pass](mover_scan/mover_c_sstar_n0_s170039.gif) / [same seed, L9](mover_scan/mover_b_l9_n0_s170039.gif) | reached 8.44 s / L9 hit 7.68 s | Added 15 Dec (post hoc): the success clip above has no mover nearby. Here a mover drifts into the goal corridor; S_star slips past with a small jog, L9 arrives later and is hit. Mostly timing. |
+| [mover dodge](mover_scan/mover_c_sstar_n0_s170010.gif) | reached 18.92 s | A mover crosses in front at ~4 s; the navigator turns away and arcs around. Selection and stats: `mover_scan/INDEX.md`. |
 | [failure](gifs/failure_c_sstar_n0_s170013.gif) (S_star n0 170013) | moving collision 3.20 s | Navigation failure, not a gait failure. The navigator threads between a static and a moving cylinder, and the mover hits the upright robot. |
 | [same seed, L9](gifs/failure_sameseed_b_l9_n0_s170013.gif) | moving collision 4.24 s | Same squeeze, same mover, reached later because L9 is slower. |
 | [ice](gifs/ice_c_sstar_ice_n0_s170000.gif) (S_star) | fall 1.68 s | Feet slide out in the first in-place left turn; it rolls onto its side before walking anywhere. |
