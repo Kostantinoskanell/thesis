@@ -32,6 +32,10 @@ a matched heuristic/hand-crafted control.
 | I5 | FPGA driving the real lab Go2 (Sport Mode) with physical switches | 2026-12-12 | parked | 4 (needs board + supervisor OK) | 1–2 weeks |
 | I6 | v3: closed-loop predictive-coding RMA (post-correction error, integrate to zero) | 2026-12-12 | done → archive/V3_closed_loop_rma | **1 (with I4)** | 2–4 days, CPU |
 | I7 | v3: climbing-fiber error-gated plasticity (CF-Re-SMA) | 2026-12-12 | reviewed | 3 (only after I6) | 2–3 days, CPU |
+| I8 | Realizable-teacher diagnostic: observable-velocity MPC for moving obstacles | 2026-12-15 | proposed, not reviewed | – | 1–2 days, CPU |
+| I9 | Diagnose S_star yaw wobble vs classical fixes (EMA, yaw PI) | 2026-12-15 | proposed, not reviewed | – | hours (analysis) + ~1 day GPU |
+| I10 | Activity-annotated (SAIF) FPGA power: spiking vs dense twin, gated vs clock-driven | 2026-12-15 | proposed, not reviewed | – | 2–3 days, CPU (Vivado) |
+| I11 | Learned spiking future-range forecaster vs persistence/Kalman | 2026-12-15 | proposed, not reviewed | – | ~2–3 days, CPU + <1 h GPU |
 
 ---
 
@@ -248,6 +252,121 @@ so the plastic net must beat it); I6 frozen-weight v3; shuffled-error control; w
 **Verdict:** **run only after I6**, and only if I6 leaves a gap (e.g. reversals, gains beyond the
 integrator's reach). The best angle is "fewer writes at equal accuracy, device-friendly", not "learns
 better".
+
+## I8 — Realizable-teacher diagnostic for moving obstacles ("observable-velocity MPC")
+
+**Added:** 2026-12-15 · **Status:** proposed, not reviewed · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L1)
+
+**Idea.** Run the T1 MPC teacher with obstacle velocities estimated **only from the student's own 32-ray LiDAR
+history**: ego-motion-compensated closing speed as in `looming_reflex.py`, plus a constant-velocity / Kalman tracker.
+The true simulator velocities are not used. If this observable-velocity MPC removes about as many moving collisions
+as the privileged MPC, the information is in the scan and the gap is student fitting. If it does about as well as the
+position-only MPC, the gap is unrealizable for any scan-only student, and M12 should close. Papers: Kim et al.
+2505.09546 (already cited), RAIL (Mammadov et al., NeurIPS 2026, arXiv 2611.12251), FutureRay (arXiv 2609.32158).
+
+**Claim check.**
+* AV (`archive/AV_avoidability/`): the privileged MPC removes 95.7 / 78.1 / 90.2 % of Frozen's moving collisions
+  (none / fast / crowd); velocity information carries 83–96 % of it; the looming reflex gives −2 pts.
+* M12f/M12g: the student agrees with T1 on 45 % at TTC < 2 s; 13 % of the labels are inconsistent.
+* No AV arm estimated velocities from the scan.
+* Unverified: whether a hand tracker can follow 0.4 m discs that cover 1–2 rays at 11.25° spacing.
+
+**Needed controls.** Privileged MPC and position-only MPC (AV arms, same E4-paired units), looming reflex, Frozen SNN
+v2. Add a "perfect-association" tracker (true identities, measured ranges only) as an upper bound on tracker quality.
+Primary metric: relative moving-collision reduction R vs Frozen. H1: R(observable) ≥ 50 % of R(privileged). This arm
+is itself the heuristic; any spiking claim belongs to I11.
+
+**Cost.** 1–2 days, CPU (MuJoCo). No training. Pre-registration can be written before the 17 Dec meeting.
+
+**Verdict.** Not reviewed. Suggested: do first among the navigation leads. It decides whether to continue or close
+the longest-open problem with one number.
+
+## I9 — Diagnose S_star's yaw wobble (spiking-specific) against classical fixes
+
+**Added:** 2026-12-15 · **Status:** proposed, not reviewed · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L3)
+
+**Idea.** The C1 yaw FAIL is specific to the spiking student: p_mlp_ref, trained on the same data, passes 24/26
+cells and S_star 5/26. The main failure is a ≈3.5°/s yaw oscillation when no turn is commanded. Hypothesis: T = 2
+stateless spiking layers quantise the small differential hip actions that set yaw, and the errors are
+sign-correlated across steps. That is the error-amplification mechanism of CRPI (Xu et al., ICML 2026, already
+cited). Test this with per-step action logs, then compare classical fixes with a learned one.
+
+**Claim check.**
+* T1C README: S_star's no-turn |yaw-rate error| is 0.058–0.064 rad/s, vs 0.02–0.04 for the teacher and p_mlp_ref.
+* In-place turns: +0.38 / +0.90 for +0.5 / +1.0.
+* The teacher does not turn at all at −0.5 rad/s (debug-log `2026-12-15_t1c-teacher-yaw-dead-zone.md`).
+* `c1_raw.csv` holds per-episode aggregates only, so the per-step autocorrelation needs new evaluation rollouts
+  (no training).
+* Unverified: whether the cause is output quantisation, the 64-LIF scan encoder, or the scaling of the yaw-command
+  input.
+
+**Needed controls.** (a) A heuristic output EMA (action low-pass). (b) A heuristic yaw-rate PI outer loop on the
+command, using the IMU gyro. (c) A learned readout-only carry: α initialised at 0, trained by DAgger on the student's
+own rollouts. Metric: C1's bar (yaw error ≤ 1.5× teacher, falls ≤ 5 %) plus a TOST on falls. If (a) or (b) passes,
+report the fix as classical; claim (c) only if it beats both at equal energy.
+
+**Cost.** Hours for the tables from `c1_raw.csv` (before Thursday). About 1 h GPU for per-step evaluation logs. (a)
+and (b) take hours; (c) about 1 day GPU.
+
+**Verdict.** Not reviewed. Suggested: step 1 before the meeting; the rest after. It turns a pre-registered FAIL into
+an explained finding.
+
+## I10 — Activity-annotated FPGA power: does S_star's 3.1× sparsity saving survive the hardware flow?
+
+**Added:** 2026-12-15 · **Status:** proposed, not reviewed · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L4)
+
+**Idea.** For F5's bit-exact integer walker, generate SAIF activity from cosim on real S_star input vectors and run
+Vivado `report_power` with it, instead of vectorless, for three designs:
+* (i) the current clock-driven design;
+* (ii) a zero-skip / MAC-gated first hidden layer;
+* (iii) the dense int8 twin with the same layout (C4's analytic 1,015 nJ comparator).
+
+Report PL dynamic power only. Literature: Marostica et al., ISVLSI 2025 (arXiv 2506.13268), compares event- and
+clock-driven neurons on an FPGA. hls4ml SNN (already cited) notes that clock-driven designs save nothing on sparse
+inputs unless the MACs are gated. FeNN-DMA (arXiv 2511.00732) notes that the KV260 has one power monitor for the whole
+SoC.
+
+**Claim check.**
+* T1C/C4: sparsity cuts S_star's own dense cost 3.1× (analytic, E1-v2, 45 nm).
+* F4/F5 power numbers are vectorless estimates.
+* No energy claim in the thesis has yet been checked with an activity-annotated hardware flow.
+
+**Needed controls.** The dense non-spiking twin on the identical HLS/Vivado flow and part. Pre-set bar: dense-twin /
+S_star PL dynamic-power ratio ≥ 2× for the gated variant. If both variants give < 1.3×, restate the energy claim as
+"ASIC-analytic only".
+
+**Cost.** 2–3 days, CPU (cosim + Vivado). No board.
+
+**Verdict.** Not reviewed. Suggested: merge with I1/I2 as the hardware-energy chapter's core measurement. It answers
+the main reviewer objection to analytic SNN energy.
+
+## I11 — Learned (spiking) future-range forecaster vs persistence / Kalman baselines
+
+**Added:** 2026-12-15 · **Status:** proposed, not reviewed · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L2)
+
+**Idea.** Offline, train a small SNN with the S_star recipe (direct input, membrane readout, no carried state, int8)
+to forecast per-ray LiDAR range at t + 0.5 / 1 / 2 s from k past scans and the robot's own commands. Compare it with
+the baselines used by FutureRay (Zang et al., arXiv 2609.32158; 93.3 % vs 75.0 % persistence vs 80.0 % Kalman):
+range persistence, ego-compensated constant-velocity extrapolation, and a per-ray Kalman rollout. Feed the forecast to
+SNN v2, or to the I8 teacher, in closed loop only if it wins offline. Why learning could beat the heuristic here:
+small movers fall on 1–2 edge rays, where hand rules lose them. R3's toy edge rule hid the mover in 36 of 63 frames.
+
+**Claim check.**
+* M12p: a slow event-trace input plus mover-world DAgger ≡ control ≡ Frozen. Motion information at the input alone
+  did not help.
+* AV: the information is useful to the MPC.
+* R3 §4: edge-masking trade-off (toy).
+* Unverified: whether any forecaster beats the Kalman rollout on our 32-ray scans.
+
+**Needed controls.** Persistence, constant-velocity, per-ray Kalman, and a same-size MLP forecaster; fresh seeds.
+* Offline bar: RMSE on mover-bearing rays at 1 s ≥ 15 % below the best heuristic, bootstrap CI excluding 0.
+* Closed loop (only if the offline bar passes and I8 shows the information is usable): moving-collision rate −25 %
+  relative vs the same pipeline with the Kalman forecast, with TOST ±5 pts on success.
+
+**Cost.** About half a day CPU to log scans; under 1 h GPU to train; 1–2 days CPU closed loop.
+
+**Verdict.** Not reviewed. Suggested: gate on I8. This is the first spiking-vs-heuristic test in the thesis with a
+mechanistic reason to expect the learned model to win.
 
 ---
 
