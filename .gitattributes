@@ -32,3 +32,10 @@ scripts/t1s_*.py -text
 src/nmc/eval/energy_v2.py -text
 archive/T1_terrain_walker/PLAN.md -text
 archive/T1_terrain_walker/preregistration.json -text
+
+# LC5 / T1C plans hashed code byte-exact
+scripts/lc5_*.py -text
+scripts/t1c_*.py -text
+src/nmc/fpga/dsnn_int.py -text
+archive/LC5_terrain_walker_stack/PLAN.md -text
+archive/T1C_walker_checks/PLAN.md -text
