@@ -1,0 +1,110 @@
+{
+ "protocol": "E1-v2 45 nm; int8 weights, int32 acc, int16 state; one weight fetch per MAC / per synaptic event from an SRAM sized to the model; headline regs_nj = neuron state in registers (as T1 / L9 / F5).",
+ "rows": {
+  "teacher (MLP 235-512-256-128-12)": {
+   "regs_nj": 2052.4301834370863,
+   "compute_only_nj": 85.79960000000003,
+   "macs": 285696,
+   "weight_fetches": 286604
+  },
+  "p_mlp_ref (MLP 235-256-128-128-12)": {
+   "regs_nj": 527.9081382879152,
+   "compute_only_nj": 33.3068,
+   "macs": 110848,
+   "weight_fetches": 111372
+  },
+  "mlp_sstar_layout (MLP 187->64 | 112-256-256-256-12, dense)": {
+   "regs_nj": 1014.7946446158514,
+   "compute_only_nj": 52.519600000000004,
+   "macs": 174784,
+   "weight_fetches": 175628
+  },
+  "mlp_ref_scan64 (MLP 187->64 | 112-256-128-128-12, dense)": {
+   "regs_nj": 401.9330523083594,
+   "compute_only_nj": 27.457200000000004,
+   "macs": 91328,
+   "weight_fetches": 91916
+  },
+  "S_star_rate1 (SNN, every neuron spikes every tick)": {
+   "regs_nj": 1810.691271162858,
+   "sram_state_nj": 1838.171271162858,
+   "compute_only_nj": 40.51455,
+   "macs": 24256,
+   "synops": 301056.0,
+   "weight_fetches": 325312.0,
+   "rates": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "S_star (SNN, measured rates, T1 final eval)": {
+   "regs_nj": 328.96331956423626,
+   "sram_state_nj": 356.4433195642363,
+   "compute_only_nj": 13.76695434934896,
+   "macs": 24256,
+   "synops": 33580.04349348958,
+   "weight_fetches": 57836.04349348958,
+   "rates": [
+    0.4526760101318359,
+    0.054377985000610356,
+    0.08418856875101725,
+    0.09514333661397296
+   ]
+  },
+  "S_star_same5cells (float, C3 run)": {
+   "regs_nj": 327.3374790265377,
+   "sram_state_nj": 354.81747902653774,
+   "compute_only_nj": 13.737605287500001,
+   "macs": 24256,
+   "synops": 33286.552875,
+   "weight_fetches": 57542.552875,
+   "rates": [
+    0.448503955078125,
+    0.05408079833984375,
+    0.08337977294921875,
+    0.09321993408203125
+   ]
+  },
+  "ptq_int8 (integer model, C3 run)": {
+   "regs_nj": 326.5826359939743,
+   "sram_state_nj": 354.0626359939743,
+   "compute_only_nj": 13.723979145000001,
+   "macs": 24256,
+   "synops": 33150.29145,
+   "weight_fetches": 57406.29145,
+   "rates": [
+    0.4492490234375,
+    0.05347958984375,
+    0.082743212890625,
+    0.0934739990234375
+   ]
+  },
+  "qat_int8 (integer model, C3 run)": {
+   "regs_nj": 328.96859627240167,
+   "sram_state_nj": 356.4485962724017,
+   "compute_only_nj": 13.767049602500002,
+   "macs": 24256,
+   "synops": 33580.996025,
+   "weight_fetches": 57836.996025,
+   "rates": [
+    0.450071728515625,
+    0.05314759521484375,
+    0.08600025634765625,
+    0.09678685302734374
+   ]
+  }
+ },
+ "decomposition_vs_p_mlp_ref": {
+  "p_mlp_ref_nj": 527.9081382879152,
+  "scan_compression_only (mlp_ref_scan64)": 401.9330523083594,
+  "S_star_layout_dense (mlp_sstar_layout)": 1014.7946446158514,
+  "S_star_nj": 328.96331956423626,
+  "saving_from_scan_compression_at_ref_widths_nj": 125.97508597955584,
+  "cost_of_wider_hidden_layers_nj": 612.8615923074921,
+  "saving_from_spiking_vs_own_dense_twin_nj": 685.8313250516152,
+  "S_star_over_own_dense_twin": 0.3241673784046867,
+  "S_star_over_p_mlp_ref": 0.623145005172895
+ }
+}

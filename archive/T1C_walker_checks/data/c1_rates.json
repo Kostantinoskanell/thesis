@@ -1,0 +1,22 @@
+{
+ "c1_7101|S_star": {
+  "kind": "p_dsnn+scan64+nc",
+  "path": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/S_star_g1none_it150.pt",
+  "rates": [
+   0.4302524676983173,
+   0.05582416428786058,
+   0.0856941641000601,
+   0.08442484882061298
+  ]
+ },
+ "c1_7101|teacher": {
+  "kind": "teacher",
+  "path": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/teacher/teacher_final.pt",
+  "rates": null
+ },
+ "c1_7101|p_mlp_ref": {
+  "kind": "p_mlp",
+  "path": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/p_mlp_ref.pt",
+  "rates": null
+ }
+}

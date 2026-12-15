@@ -19,8 +19,10 @@ A **spiking** Go2 walker (`S_star`) now walks on terrain in simulation:
   - 20 cm and 25 cm stairs up: 0 %, same as the teacher;
   - gaps of 20 cm and more: falls into them.
 * **Energy:** about **329 nJ per 50 Hz step** (E1-v2, 45 nm, int8), vs 2,052 nJ for the teacher MLP and 528 nJ for a
-  same-input MLP student. The saving comes mostly from the small dense input layer (scan encoder 187→64), not from
-  spike sparsity.
+  same-input MLP student. **[Corrected 15 Dec by T1C/C4, see `archive/T1C_walker_checks/`:]** the saving has two
+  parts. Against the MLP student, the scan compression (187→64) gives about 63 % and spiking sparsity about 37 %.
+  An MLP with S_star's exact layout would cost 1,015 nJ, so sparsity cuts S_star's own dense cost 3.1×, and that is
+  what makes the 3×256 spiking body affordable.
 * **MuJoCo sim-to-sim:** the result holds on flat, rough, slopes, 10 cm stairs up, stairs down and boxes. It does
   **not** hold on 15 cm stairs up: 0/10 in MuJoCo vs 39 % in Isaac.
 * **What did not work:**
@@ -183,7 +185,9 @@ Reading:
 * Most of S_star's cost is the dense input stage, which is computed once per step and held over T = 2. That cost is
   small only because the scan is compressed by a 64-neuron encoder.
 * The blind SNN has a 240×256 dense input and costs as much as the MLP student (532 vs 528 nJ).
-* **So the energy result is an architecture effect, not a spiking-sparsity effect.**
+* ~~So the energy result is an architecture effect, not a spiking-sparsity effect.~~ **Corrected (T1C/C4, 15 Dec):** it
+  is both. Against p_mlp_ref, compression gives 126 of 199 nJ (63 %) and sparsity 73 nJ (37 %). S_star's dense twin
+  costs 1,015 nJ vs 329 nJ measured (3.1×).
 * The accounting is deterministic, with no CI. Rates vary little across seeds.
 
 ### 4.4 MuJoCo sim-to-sim (exploratory, H5; `t1s/sim2sim_final.md`)

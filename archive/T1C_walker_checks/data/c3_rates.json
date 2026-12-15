@@ -1,0 +1,163 @@
+{
+ "c3_7102|S_star": {
+  "kind": "p_dsnn+scan64+nc",
+  "path": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/S_star_g1none_it150.pt",
+  "rates": [
+   0.448503955078125,
+   0.05408079833984375,
+   0.08337977294921875,
+   0.09321993408203125
+  ]
+ },
+ "c3_7102|ptq_int8": {
+  "kind": "int8",
+  "path": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/S_star_g1none_it150.pt",
+  "rates": [
+   0.4492490234375,
+   0.05347958984375,
+   0.082743212890625,
+   0.0934739990234375
+  ],
+  "int_range": {
+   "max_abs": {
+    "enc_cur": 87096364,
+    "enc_volt": 121364817,
+    "enc_in": 63290436,
+    "h0_cur": 1406997,
+    "h0_volt": 2499641,
+    "h0_acc": 1505,
+    "h1_cur": 490672,
+    "h1_volt": 829248,
+    "h1_acc": 1932,
+    "h2_cur": 456834,
+    "h2_volt": 701011,
+    "h2_acc": 1593,
+    "out_u": 803633,
+    "act": 41308,
+    "ip": 1004908
+   },
+   "signed_bits": {
+    "enc_cur": 28,
+    "enc_volt": 28,
+    "enc_in": 27,
+    "h0_cur": 22,
+    "h0_volt": 23,
+    "h0_acc": 12,
+    "h1_cur": 20,
+    "h1_volt": 21,
+    "h1_acc": 12,
+    "h2_cur": 20,
+    "h2_volt": 21,
+    "h2_acc": 12,
+    "out_u": 21,
+    "act": 17,
+    "ip": 21
+   },
+   "saturations": 0
+  }
+ },
+ "c3_7102|qat_int8": {
+  "kind": "int8",
+  "path": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1c/qat/qat_final.pt",
+  "rates": [
+   0.450071728515625,
+   0.05314759521484375,
+   0.08600025634765625,
+   0.09678685302734374
+  ],
+  "int_range": {
+   "max_abs": {
+    "enc_cur": 87080930,
+    "enc_volt": 134064302,
+    "enc_in": 68853900,
+    "h0_cur": 1330488,
+    "h0_volt": 2334009,
+    "h0_acc": 1537,
+    "h1_cur": 489675,
+    "h1_volt": 881706,
+    "h1_acc": 1875,
+    "h2_cur": 476492,
+    "h2_volt": 693255,
+    "h2_acc": 1522,
+    "out_u": 779470,
+    "act": 40358,
+    "ip": 1000669
+   },
+   "signed_bits": {
+    "enc_cur": 28,
+    "enc_volt": 28,
+    "enc_in": 28,
+    "h0_cur": 22,
+    "h0_volt": 23,
+    "h0_acc": 12,
+    "h1_cur": 20,
+    "h1_volt": 21,
+    "h1_acc": 12,
+    "h2_cur": 20,
+    "h2_volt": 21,
+    "h2_acc": 12,
+    "out_u": 21,
+    "act": 17,
+    "ip": 21
+   },
+   "saturations": 0
+  }
+ },
+ "c3_7102|qat_float": {
+  "kind": "p_dsnn+scan64+nc",
+  "path": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1c/qat/qat_final.pt",
+  "rates": [
+   0.448694921875,
+   0.0532417724609375,
+   0.08641968994140625,
+   0.0985935791015625
+  ]
+ },
+ "c3_7102|qat_run1_it50_int8": {
+  "kind": "int8",
+  "path": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1c/qat_run1_lr1e-4/qat_it50.pt",
+  "rates": [
+   0.448401904296875,
+   0.06107108154296875,
+   0.102177392578125,
+   0.107200830078125
+  ],
+  "int_range": {
+   "max_abs": {
+    "enc_cur": 83299120,
+    "enc_volt": 109677525,
+    "enc_in": 58408170,
+    "h0_cur": 1356257,
+    "h0_volt": 2325249,
+    "h0_acc": 1475,
+    "h1_cur": 535767,
+    "h1_volt": 926628,
+    "h1_acc": 2040,
+    "h2_cur": 468131,
+    "h2_volt": 690596,
+    "h2_acc": 1483,
+    "out_u": 748957,
+    "act": 39534,
+    "ip": 993801
+   },
+   "signed_bits": {
+    "enc_cur": 28,
+    "enc_volt": 28,
+    "enc_in": 27,
+    "h0_cur": 22,
+    "h0_volt": 23,
+    "h0_acc": 12,
+    "h1_cur": 21,
+    "h1_volt": 21,
+    "h1_acc": 12,
+    "h2_cur": 20,
+    "h2_volt": 21,
+    "h2_acc": 12,
+    "out_u": 21,
+    "act": 17,
+    "ip": 21
+   },
+   "saturations": 0
+  }
+ }
+}

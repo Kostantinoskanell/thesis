@@ -1,0 +1,42 @@
+{
+ "ptq_int8": {
+  "diff": -0.0625,
+  "ci": [
+   -0.3125,
+   0.1875
+  ],
+  "both": 5,
+  "only_float": 10,
+  "only_arm": 8
+ },
+ "qat_int8": {
+  "diff": -0.09375,
+  "ci": [
+   -0.25,
+   0.0625
+  ],
+  "both": 10,
+  "only_float": 5,
+  "only_arm": 2
+ },
+ "qat_float": {
+  "diff": -0.1875,
+  "ci": [
+   -0.4375,
+   0.0625
+  ],
+  "both": 4,
+  "only_float": 11,
+  "only_arm": 5
+ },
+ "qat_run1_it50_int8": {
+  "diff": 0.0625,
+  "ci": [
+   -0.1875,
+   0.3125
+  ],
+  "both": 7,
+  "only_float": 8,
+  "only_arm": 10
+ }
+}
