@@ -1,0 +1,33 @@
+{
+ "n_ticks_50hz": 999,
+ "t_end": 19.98,
+ "t_cross": -1.0,
+ "success": false,
+ "fall": false,
+ "forward_m": 1.503,
+ "commanded_m": 11.988,
+ "mean_speed": 0.075,
+ "base_h_median": 0.383,
+ "base_h_p10": 0.348,
+ "duty": [
+  0.98,
+  0.96,
+  0.97,
+  0.95
+ ],
+ "stride_hz": [
+  0.21,
+  0.32,
+  0.32,
+  0.47
+ ],
+ "diag_agree": 0.96,
+ "lateral_agree": 0.93,
+ "same_side_agree": 0.93,
+ "stance_slip_ms": 0.003,
+ "min_clear_swing_cm": 15.4,
+ "cell": "stairs_up_10",
+ "pick": "minprog",
+ "env": 5,
+ "traj": "g2_s3a_lr1e-6.npz"
+}

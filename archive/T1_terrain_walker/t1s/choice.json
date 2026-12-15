@@ -1,0 +1,63 @@
+{
+ "arms": {
+  "teacher": {
+   "kind": "teacher",
+   "path": "assets/t1_terrain/teacher/teacher_final.pt",
+   "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/teacher/teacher_final.pt",
+   "role": "teacher"
+  },
+  "S_star": {
+   "kind": "p_dsnn+scan64+nc",
+   "path": "assets/t1_terrain/t1s_final/S_star_g1none_it150.pt",
+   "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/S_star_g1none_it150.pt",
+   "role": "S_star"
+  },
+  "s3a": {
+   "kind": "p_dsnn+scan64+nc",
+   "path": "assets/t1_terrain/t1s_final/s3a_it600.pt",
+   "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/s3a_it600.pt",
+   "role": "descriptive (PLAN 8.3d rule winner)"
+  },
+  "blind_s1": {
+   "kind": "b_dsnn+nc",
+   "path": "assets/t1_terrain/t1s_final/blind_s1.pt",
+   "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/blind_s1.pt",
+   "role": "blind_spiking"
+  },
+  "s4_rma_snn": {
+   "kind": "rma",
+   "path": "assets/t1_terrain/t1s_final/s4_b-rma-snn.pt",
+   "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/s4_b-rma-snn.pt",
+   "role": "H4 arm (spiking adapter)"
+  },
+  "s4_rma_gru": {
+   "kind": "rma",
+   "path": "assets/t1_terrain/t1s_final/s4_b-rma-gru.pt",
+   "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/s4_b-rma-gru.pt",
+   "role": "H4 arm (GRU adapter control)"
+  },
+  "s4_plain": {
+   "kind": "b_dsnn+nc",
+   "path": "assets/t1_terrain/t1s_final/s4_b-plain.pt",
+   "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/s4_b-plain.pt",
+   "role": "H4 arm (no adapter)"
+  },
+  "p_mlp_ref": {
+   "kind": "p_mlp",
+   "path": "assets/t1_terrain/t1s_final/p_mlp_ref.pt",
+   "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/p_mlp_ref.pt",
+   "role": "reference row (paused MLP student, evaluation only, seed 0 it 600)"
+  }
+ },
+ "selection_log": "PLAN 8.3e: S_star = highest 5-cell screening mean among screened T1-S perceptive spiking actors (G1 none it 150, 0.912); s3a = 8.3d rule winner (descriptive); blind = S1 b_dsnn+nc; S4 arms per 8.4/8.4a (latent collapsed, H4 expected null); p_mlp_ref = paused MLP student as the single reference row (user override: not trained further).",
+ "checkpoint_files": [
+  "assets/t1_terrain/teacher/teacher_final.pt",
+  "assets/t1_terrain/t1s_final/S_star_g1none_it150.pt",
+  "assets/t1_terrain/t1s_final/s3a_it600.pt",
+  "assets/t1_terrain/t1s_final/blind_s1.pt",
+  "assets/t1_terrain/t1s_final/s4_b-rma-snn.pt",
+  "assets/t1_terrain/t1s_final/s4_b-rma-gru.pt",
+  "assets/t1_terrain/t1s_final/s4_b-plain.pt",
+  "assets/t1_terrain/t1s_final/p_mlp_ref.pt"
+ ]
+}

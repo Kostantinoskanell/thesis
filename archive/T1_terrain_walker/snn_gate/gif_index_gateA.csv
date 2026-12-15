@@ -1,0 +1,33 @@
+gif,arm,cell,pick,rule,forward_m,commanded_m,t_cross,mean_speed,base_h_median,diag_agree,lateral_agree,stance_slip_ms,success,fall
+gateA_p_snn_flat_first.gif,p_snn,flat,first,first recorded episode,3.727,4.944,8.24,0.394,0.322,0.74,0.66,0.041,True,False
+gateA_p_snn_flat_minprog.gif,p_snn,flat,minprog,lowest forward progress among recorded,3.634,4.236,7.06,0.46,0.322,0.77,0.65,0.044,True,False
+gateA_p_snn_rough_04_first.gif,p_snn,rough_04,first,first recorded episode,3.733,4.632,7.72,0.421,0.321,0.8,0.67,0.043,True,False
+gateA_p_snn_rough_04_minprog.gif,p_snn,rough_04,minprog,lowest forward progress among recorded,2.59,3.18,-1.0,0.489,0.298,0.64,0.58,0.068,False,True
+gateA_p_snn_slope_up_20_first.gif,p_snn,slope_up_20,first,first recorded episode,3.661,4.476,7.46,0.436,0.32,0.73,0.56,0.047,True,False
+gateA_p_snn_slope_up_20_minprog.gif,p_snn,slope_up_20,minprog,lowest forward progress among recorded,3.697,4.584,7.64,0.425,0.326,0.77,0.62,0.044,True,False
+gateA_p_snn_stairs_up_10_first.gif,p_snn,stairs_up_10,first,first recorded episode,3.687,5.616,9.36,0.347,0.311,0.78,0.49,0.046,True,False
+gateA_p_snn_stairs_up_10_minprog.gif,p_snn,stairs_up_10,minprog,lowest forward progress among recorded,2.069,7.416,-1.0,0.167,0.323,0.81,0.52,0.043,False,True
+gateA_p_mlp_flat_first.gif,p_mlp,flat,first,first recorded episode,3.871,3.48,5.8,0.56,0.337,0.74,0.62,0.049,True,False
+gateA_p_mlp_flat_minprog.gif,p_mlp,flat,minprog,lowest forward progress among recorded,3.877,3.516,5.86,0.555,0.337,0.74,0.61,0.049,True,False
+gateA_p_mlp_rough_04_first.gif,p_mlp,rough_04,first,first recorded episode,3.864,3.276,5.46,0.595,0.337,0.81,0.63,0.047,True,False
+gateA_p_mlp_rough_04_minprog.gif,p_mlp,rough_04,minprog,lowest forward progress among recorded,3.818,3.564,5.94,0.547,0.339,0.8,0.65,0.046,True,False
+gateA_p_mlp_slope_up_20_first.gif,p_mlp,slope_up_20,first,first recorded episode,3.847,3.276,5.46,0.595,0.346,0.79,0.63,0.05,True,False
+gateA_p_mlp_slope_up_20_minprog.gif,p_mlp,slope_up_20,minprog,lowest forward progress among recorded,3.842,3.576,5.96,0.545,0.345,0.82,0.67,0.049,True,False
+gateA_p_mlp_stairs_up_10_first.gif,p_mlp,stairs_up_10,first,first recorded episode,3.671,3.66,6.1,0.533,0.307,0.87,0.39,0.048,True,False
+gateA_p_mlp_stairs_up_10_minprog.gif,p_mlp,stairs_up_10,minprog,lowest forward progress among recorded,3.832,5.796,9.66,0.336,0.288,0.82,0.51,0.045,True,False
+gateA_b_snn_flat_first.gif,b_snn,flat,first,first recorded episode,3.878,3.84,6.4,0.508,0.331,0.83,0.65,0.051,True,False
+gateA_b_snn_flat_minprog.gif,b_snn,flat,minprog,lowest forward progress among recorded,3.878,3.84,6.4,0.508,0.331,0.83,0.65,0.051,True,False
+gateA_b_snn_rough_04_first.gif,b_snn,rough_04,first,first recorded episode,3.831,3.312,5.52,0.589,0.337,0.78,0.61,0.05,True,False
+gateA_b_snn_rough_04_minprog.gif,b_snn,rough_04,minprog,lowest forward progress among recorded,3.775,3.624,6.04,0.538,0.325,0.83,0.64,0.052,True,False
+gateA_b_snn_slope_up_20_first.gif,b_snn,slope_up_20,first,first recorded episode,3.743,3.516,5.86,0.555,0.32,0.78,0.66,0.056,True,False
+gateA_b_snn_slope_up_20_minprog.gif,b_snn,slope_up_20,minprog,lowest forward progress among recorded,3.72,4.272,7.12,0.456,0.319,0.77,0.66,0.047,True,False
+gateA_b_snn_stairs_up_10_first.gif,b_snn,stairs_up_10,first,first recorded episode,2.3,6.636,-1.0,0.208,0.287,0.65,0.49,0.052,False,True
+gateA_b_snn_stairs_up_10_minprog.gif,b_snn,stairs_up_10,minprog,lowest forward progress among recorded,1.464,3.84,-1.0,0.229,0.293,0.66,0.57,0.059,False,True
+gateA_b_mlp_flat_first.gif,b_mlp,flat,first,first recorded episode,3.885,3.348,5.58,0.582,0.339,0.81,0.58,0.05,True,False
+gateA_b_mlp_flat_minprog.gif,b_mlp,flat,minprog,lowest forward progress among recorded,3.88,3.384,5.64,0.576,0.339,0.81,0.57,0.05,True,False
+gateA_b_mlp_rough_04_first.gif,b_mlp,rough_04,first,first recorded episode,3.908,3.18,5.3,0.613,0.339,0.83,0.54,0.048,True,False
+gateA_b_mlp_rough_04_minprog.gif,b_mlp,rough_04,minprog,lowest forward progress among recorded,3.896,3.456,5.76,0.564,0.34,0.83,0.55,0.048,True,False
+gateA_b_mlp_slope_up_20_first.gif,b_mlp,slope_up_20,first,first recorded episode,3.798,3.312,5.52,0.589,0.322,0.74,0.66,0.049,True,False
+gateA_b_mlp_slope_up_20_minprog.gif,b_mlp,slope_up_20,minprog,lowest forward progress among recorded,3.805,3.636,6.06,0.536,0.326,0.75,0.66,0.049,True,False
+gateA_b_mlp_stairs_up_10_first.gif,b_mlp,stairs_up_10,first,first recorded episode,3.638,7.644,12.74,0.255,0.286,0.82,0.62,0.028,True,False
+gateA_b_mlp_stairs_up_10_minprog.gif,b_mlp,stairs_up_10,minprog,lowest forward progress among recorded,1.783,11.988,-1.0,0.089,0.242,0.94,0.89,0.0,False,False

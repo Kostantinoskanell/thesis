@@ -24,3 +24,11 @@ archive/V3_1_gated_closed_loop/choice.json -text
 archive/V3_1_gated_closed_loop/bitcheck/bitcheck_result.txt -text
 archive/V3_1_gated_closed_loop/design/probe_summary.txt -text
 archive/V3_1_gated_closed_loop/results/safety_calib.csv -text
+
+# T1 pre-registration hashed these files byte-exact; keep them byte-exact on every OS.
+src/nmc/locomotion/terrain_*.py -text
+scripts/t1_*.py -text
+scripts/t1s_*.py -text
+src/nmc/eval/energy_v2.py -text
+archive/T1_terrain_walker/PLAN.md -text
+archive/T1_terrain_walker/preregistration.json -text

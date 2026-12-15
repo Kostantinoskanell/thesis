@@ -1,0 +1,33 @@
+{
+ "steps": 105,
+ "t_end": 2.1,
+ "t_cross": -1.0,
+ "success": false,
+ "fall": true,
+ "forward_m": 0.496,
+ "commanded_m": 1.26,
+ "mean_speed": 0.236,
+ "base_h_median": 0.293,
+ "base_h_p10": 0.202,
+ "duty": [
+  0.8,
+  0.8,
+  0.43,
+  0.59
+ ],
+ "stride_hz": [
+  0.63,
+  0.0,
+  0.63,
+  0.63
+ ],
+ "diag_agree": 0.72,
+ "lateral_agree": 0.8,
+ "same_side_agree": 0.7,
+ "stance_slip_ms": 0.074,
+ "min_clear_swing_cm": 39.9,
+ "cell": "flat",
+ "pick": "first",
+ "env": 0,
+ "traj": "pilotBC_popsan_h256.npz"
+}

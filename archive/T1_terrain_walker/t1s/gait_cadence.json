@@ -1,0 +1,8273 @@
+{
+ "summary": {
+  "s1_b|flat": {
+   "n": 16,
+   "success": 1.0,
+   "stride_hz": 1.5,
+   "stride_len_m": 0.314,
+   "swing_s": 0.1,
+   "apex_over_top_cm": null,
+   "min_gap_edge_cm": null,
+   "up_swings": 0,
+   "up_swings_gap_lt1cm": 0,
+   "body_events_per_episode": {
+    "head": 0.0,
+    "trunk": 0.0,
+    "hip": 0.0,
+    "thigh": 0.0,
+    "shin": 0.0
+   },
+   "episodes_with_head_or_trunk_hit": 0
+  },
+  "s1_b|stairs_up_10": {
+   "n": 16,
+   "success": 1.0,
+   "stride_hz": 1.54,
+   "stride_len_m": 0.182,
+   "swing_s": 0.16,
+   "apex_over_top_cm": 5.3,
+   "min_gap_edge_cm": 4.2,
+   "up_swings": 432,
+   "up_swings_gap_lt1cm": 0,
+   "body_events_per_episode": {
+    "head": 3.31,
+    "trunk": 0.0,
+    "hip": 0.0,
+    "thigh": 0.88,
+    "shin": 2.44
+   },
+   "episodes_with_head_or_trunk_hit": 15
+  },
+  "s1_b|stairs_up_15": {
+   "n": 16,
+   "success": 0.0,
+   "stride_hz": 1.25,
+   "stride_len_m": 0.025,
+   "swing_s": 0.18,
+   "apex_over_top_cm": 2.3,
+   "min_gap_edge_cm": 5.8,
+   "up_swings": 222,
+   "up_swings_gap_lt1cm": 0,
+   "body_events_per_episode": {
+    "head": 12.38,
+    "trunk": 0.06,
+    "hip": 7.88,
+    "thigh": 1.0,
+    "shin": 5.06
+   },
+   "episodes_with_head_or_trunk_hit": 16
+  },
+  "g1_none|flat": {
+   "n": 16,
+   "success": 1.0,
+   "stride_hz": 1.32,
+   "stride_len_m": 0.31,
+   "swing_s": 0.115,
+   "apex_over_top_cm": null,
+   "min_gap_edge_cm": null,
+   "up_swings": 0,
+   "up_swings_gap_lt1cm": 0,
+   "body_events_per_episode": {
+    "head": 0.0,
+    "trunk": 0.0,
+    "hip": 0.0,
+    "thigh": 0.0,
+    "shin": 0.0
+   },
+   "episodes_with_head_or_trunk_hit": 0
+  },
+  "g1_none|stairs_up_10": {
+   "n": 16,
+   "success": 1.0,
+   "stride_hz": 1.68,
+   "stride_len_m": 0.254,
+   "swing_s": 0.16,
+   "apex_over_top_cm": 7.4,
+   "min_gap_edge_cm": 4.6,
+   "up_swings": 413,
+   "up_swings_gap_lt1cm": 0,
+   "body_events_per_episode": {
+    "head": 0.25,
+    "trunk": 0.0,
+    "hip": 0.0,
+    "thigh": 0.38,
+    "shin": 1.06
+   },
+   "episodes_with_head_or_trunk_hit": 3
+  },
+  "g1_none|stairs_up_15": {
+   "n": 16,
+   "success": 0.56,
+   "stride_hz": 1.0,
+   "stride_len_m": 0.219,
+   "swing_s": 0.16,
+   "apex_over_top_cm": 7.8,
+   "min_gap_edge_cm": 6.3,
+   "up_swings": 262,
+   "up_swings_gap_lt1cm": 0,
+   "body_events_per_episode": {
+    "head": 0.44,
+    "trunk": 0.0,
+    "hip": 0.0,
+    "thigh": 0.5,
+    "shin": 1.94
+   },
+   "episodes_with_head_or_trunk_hit": 6
+  },
+  "teacher|flat": {
+   "n": 2,
+   "success": 1.0,
+   "stride_hz": 1.6,
+   "stride_len_m": 0.331,
+   "swing_s": 0.12,
+   "apex_over_top_cm": null,
+   "min_gap_edge_cm": null,
+   "up_swings": 0,
+   "up_swings_gap_lt1cm": 0,
+   "body_events_per_episode": {
+    "head": 0.0,
+    "trunk": 0.0,
+    "hip": 0.0,
+    "thigh": 0.0,
+    "shin": 0.0
+   },
+   "episodes_with_head_or_trunk_hit": 0
+  },
+  "teacher|stairs_up_10": {
+   "n": 2,
+   "success": 1.0,
+   "stride_hz": 1.85,
+   "stride_len_m": 0.277,
+   "swing_s": 0.15,
+   "apex_over_top_cm": 4.7,
+   "min_gap_edge_cm": 3.4,
+   "up_swings": 48,
+   "up_swings_gap_lt1cm": 0,
+   "body_events_per_episode": {
+    "head": 0.0,
+    "trunk": 0.0,
+    "hip": 0.0,
+    "thigh": 2.0,
+    "shin": 10.0
+   },
+   "episodes_with_head_or_trunk_hit": 0
+  },
+  "teacher|stairs_up_15": {
+   "n": 2,
+   "success": 0.5,
+   "stride_hz": 0.76,
+   "stride_len_m": 0.257,
+   "swing_s": 0.15,
+   "apex_over_top_cm": 7.6,
+   "min_gap_edge_cm": 7.0,
+   "up_swings": 28,
+   "up_swings_gap_lt1cm": 0,
+   "body_events_per_episode": {
+    "head": 1.0,
+    "trunk": 0.0,
+    "hip": 0.0,
+    "thigh": 1.5,
+    "shin": 10.0
+   },
+   "episodes_with_head_or_trunk_hit": 1
+  }
+ },
+ "episodes": {
+  "s1_b|flat": [
+   {
+    "cell": "flat",
+    "env": 0,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.78,
+    "window_s": 4.78,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.11,
+    "stride_hz": 1.41,
+    "stride_hz_per_foot": [
+     0.63,
+     1.46,
+     1.67,
+     1.88
+    ],
+    "stride_len_m": 0.314,
+    "swing_s": 0.1,
+    "stance_s": 0.42,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": "first"
+   },
+   {
+    "cell": "flat",
+    "env": 1,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.12,
+    "window_s": 4.1,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.42,
+    "stride_hz": 1.59,
+    "stride_hz_per_foot": [
+     1.22,
+     1.46,
+     1.71,
+     1.95
+    ],
+    "stride_len_m": 0.311,
+    "swing_s": 0.1,
+    "stance_s": 0.38,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 2,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.06,
+    "window_s": 4.04,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.5,
+    "stride_hz": 1.55,
+    "stride_hz_per_foot": [
+     0.99,
+     1.49,
+     1.73,
+     1.98
+    ],
+    "stride_len_m": 0.325,
+    "swing_s": 0.1,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 3,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.72,
+    "window_s": 4.7,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.13,
+    "stride_hz": 1.54,
+    "stride_hz_per_foot": [
+     0.64,
+     1.7,
+     1.91,
+     1.91
+    ],
+    "stride_len_m": 0.307,
+    "swing_s": 0.1,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 4,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.64,
+    "window_s": 4.62,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.18,
+    "stride_hz": 1.35,
+    "stride_hz_per_foot": [
+     0.43,
+     1.52,
+     1.73,
+     1.73
+    ],
+    "stride_len_m": 0.336,
+    "swing_s": 0.12,
+    "stance_s": 0.42,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 5,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.58,
+    "window_s": 4.56,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.0,
+    "stride_hz": 1.48,
+    "stride_hz_per_foot": [
+     0.66,
+     1.75,
+     1.54,
+     1.97
+    ],
+    "stride_len_m": 0.312,
+    "swing_s": 0.12,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 6,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.16,
+    "window_s": 4.14,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.38,
+    "stride_hz": 1.63,
+    "stride_hz_per_foot": [
+     0.97,
+     1.69,
+     1.93,
+     1.93
+    ],
+    "stride_len_m": 0.328,
+    "swing_s": 0.12,
+    "stance_s": 0.42,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 7,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.54,
+    "window_s": 4.52,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.2,
+    "stride_hz": 1.44,
+    "stride_hz_per_foot": [
+     0.44,
+     1.55,
+     1.77,
+     1.99
+    ],
+    "stride_len_m": 0.312,
+    "swing_s": 0.1,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 8,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.44,
+    "window_s": 4.44,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.21,
+    "stride_hz": 1.58,
+    "stride_hz_per_foot": [
+     0.68,
+     1.8,
+     1.8,
+     2.03
+    ],
+    "stride_len_m": 0.313,
+    "swing_s": 0.1,
+    "stance_s": 0.39,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 9,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.06,
+    "window_s": 4.04,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.49,
+    "stride_hz": 1.36,
+    "stride_hz_per_foot": [
+     0.5,
+     1.24,
+     1.98,
+     1.73
+    ],
+    "stride_len_m": 0.322,
+    "swing_s": 0.1,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 10,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.82,
+    "window_s": 4.82,
+    "n_ticks_50hz": 999,
+    "progress_m": 11.9,
+    "stride_hz": 1.45,
+    "stride_hz_per_foot": [
+     0.62,
+     1.45,
+     1.87,
+     1.87
+    ],
+    "stride_len_m": 0.315,
+    "swing_s": 0.12,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": "+minprog"
+   },
+   {
+    "cell": "flat",
+    "env": 11,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.18,
+    "window_s": 4.16,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.39,
+    "stride_hz": 1.68,
+    "stride_hz_per_foot": [
+     1.2,
+     1.68,
+     1.92,
+     1.92
+    ],
+    "stride_len_m": 0.312,
+    "swing_s": 0.1,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 12,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.42,
+    "window_s": 4.42,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.27,
+    "stride_hz": 1.19,
+    "stride_hz_per_foot": [
+     0.23,
+     0.9,
+     1.81,
+     1.81
+    ],
+    "stride_len_m": 0.313,
+    "swing_s": 0.12,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 13,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.72,
+    "window_s": 4.7,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.07,
+    "stride_hz": 1.44,
+    "stride_hz_per_foot": [
+     0.64,
+     1.49,
+     1.91,
+     1.7
+    ],
+    "stride_len_m": 0.303,
+    "swing_s": 0.1,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 14,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.5,
+    "window_s": 4.5,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.18,
+    "stride_hz": 1.61,
+    "stride_hz_per_foot": [
+     0.89,
+     1.56,
+     2.0,
+     2.0
+    ],
+    "stride_len_m": 0.328,
+    "swing_s": 0.12,
+    "stance_s": 0.41,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 15,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.34,
+    "window_s": 4.34,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.33,
+    "stride_hz": 1.67,
+    "stride_hz_per_foot": [
+     0.92,
+     1.84,
+     1.84,
+     2.07
+    ],
+    "stride_len_m": 0.32,
+    "swing_s": 0.1,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   }
+  ],
+  "s1_b|stairs_up_10": [
+   {
+    "cell": "stairs_up_10",
+    "env": 0,
+    "success": true,
+    "fall": false,
+    "t_cross": 9.96,
+    "window_s": 8.96,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.12,
+    "stride_hz": 1.51,
+    "stride_hz_per_foot": [
+     1.23,
+     1.45,
+     1.9,
+     1.45
+    ],
+    "stride_len_m": 0.188,
+    "swing_s": 0.16,
+    "stance_s": 0.36,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 5.169,
+    "min_gap_edge_cm": 4.078,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 4,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 2,
+     "shin": 3
+    },
+    "body_contact_events_in_window": 9,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.72,
+      "dur_s": 0.08,
+      "x": 1.47,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.08,
+      "dur_s": 0.08,
+      "x": 1.52,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.32,
+      "dur_s": 0.28,
+      "x": 2.37,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.44,
+      "dur_s": 0.04,
+      "x": 3.02,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 6.72,
+      "dur_s": 0.02,
+      "x": 2.4,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 9.42,
+      "dur_s": 0.04,
+      "x": 3.01,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.52,
+      "dur_s": 0.08,
+      "x": 2.07,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 6.72,
+      "dur_s": 0.02,
+      "x": 2.4,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 9.42,
+      "dur_s": 0.04,
+      "x": 3.01,
+      "in_window": true
+     }
+    ],
+    "pick": "first"
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 1,
+    "success": true,
+    "fall": false,
+    "t_cross": 13.62,
+    "window_s": 12.6,
+    "n_ticks_50hz": 999,
+    "progress_m": 6.88,
+    "stride_hz": 1.11,
+    "stride_hz_per_foot": [
+     1.11,
+     0.95,
+     1.43,
+     0.95
+    ],
+    "stride_len_m": 0.176,
+    "swing_s": 0.14,
+    "stance_s": 0.44,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 4.434,
+    "min_gap_edge_cm": 4.451,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 3,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 2,
+     "shin": 3
+    },
+    "body_contact_events_in_window": 8,
+    "events": [
+     {
+      "cls": "head",
+      "t": 1.92,
+      "dur_s": 0.06,
+      "x": 1.22,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.4,
+      "dur_s": 0.04,
+      "x": 1.77,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.46,
+      "dur_s": 0.04,
+      "x": 1.77,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 9.3,
+      "dur_s": 0.04,
+      "x": 3.01,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 9.38,
+      "dur_s": 0.08,
+      "x": 3.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.2,
+      "dur_s": 0.02,
+      "x": 1.48,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.68,
+      "dur_s": 0.02,
+      "x": 2.39,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 9.3,
+      "dur_s": 0.16,
+      "x": 3.01,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 2,
+    "success": true,
+    "fall": false,
+    "t_cross": 10.12,
+    "window_s": 9.1,
+    "n_ticks_50hz": 999,
+    "progress_m": 8.08,
+    "stride_hz": 1.68,
+    "stride_hz_per_foot": [
+     0.99,
+     1.54,
+     2.2,
+     1.98
+    ],
+    "stride_len_m": 0.131,
+    "swing_s": 0.14,
+    "stance_s": 0.32,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 4.117,
+    "min_gap_edge_cm": 3.757,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 5,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 3,
+     "shin": 2
+    },
+    "body_contact_events_in_window": 10,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.98,
+      "dur_s": 0.12,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.42,
+      "dur_s": 0.28,
+      "x": 1.77,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.5,
+      "dur_s": 0.06,
+      "x": 2.07,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.82,
+      "dur_s": 0.06,
+      "x": 2.37,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.12,
+      "dur_s": 0.08,
+      "x": 2.67,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 5.64,
+      "dur_s": 0.06,
+      "x": 2.08,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 6.86,
+      "dur_s": 0.04,
+      "x": 2.38,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 9.56,
+      "dur_s": 0.04,
+      "x": 3.02,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.64,
+      "dur_s": 0.06,
+      "x": 2.08,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 9.56,
+      "dur_s": 0.04,
+      "x": 3.02,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 3,
+    "success": true,
+    "fall": false,
+    "t_cross": 11.2,
+    "window_s": 10.18,
+    "n_ticks_50hz": 999,
+    "progress_m": 8.67,
+    "stride_hz": 1.23,
+    "stride_hz_per_foot": [
+     1.08,
+     0.88,
+     1.28,
+     1.67
+    ],
+    "stride_len_m": 0.176,
+    "swing_s": 0.16,
+    "stance_s": 0.39,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 5.198,
+    "min_gap_edge_cm": 4.906,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 5,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 3
+    },
+    "body_contact_events_in_window": 8,
+    "events": [
+     {
+      "cls": "head",
+      "t": 1.88,
+      "dur_s": 0.02,
+      "x": 1.23,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 2.54,
+      "dur_s": 0.16,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 2.78,
+      "dur_s": 0.1,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.78,
+      "dur_s": 0.36,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.7,
+      "dur_s": 0.18,
+      "x": 2.92,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.86,
+      "dur_s": 0.02,
+      "x": 1.47,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 6.08,
+      "dur_s": 0.04,
+      "x": 2.07,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.98,
+      "dur_s": 0.02,
+      "x": 2.37,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 4,
+    "success": true,
+    "fall": false,
+    "t_cross": 9.3,
+    "window_s": 8.3,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.59,
+    "stride_hz": 1.42,
+    "stride_hz_per_foot": [
+     1.08,
+     1.33,
+     1.93,
+     1.33
+    ],
+    "stride_len_m": 0.186,
+    "swing_s": 0.16,
+    "stance_s": 0.44,
+    "n_up_swings": 25,
+    "apex_over_top_cm": 5.605,
+    "min_gap_edge_cm": 4.088,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 3,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.82,
+      "dur_s": 0.36,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 3.2,
+      "dur_s": 0.02,
+      "x": 1.47,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.2,
+      "dur_s": 0.02,
+      "x": 1.47,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 5,
+    "success": true,
+    "fall": false,
+    "t_cross": 10.88,
+    "window_s": 9.88,
+    "n_ticks_50hz": 999,
+    "progress_m": 8.7,
+    "stride_hz": 1.64,
+    "stride_hz_per_foot": [
+     1.92,
+     1.21,
+     1.32,
+     2.13
+    ],
+    "stride_len_m": 0.118,
+    "swing_s": 0.12,
+    "stance_s": 0.36,
+    "n_up_swings": 28,
+    "apex_over_top_cm": 2.192,
+    "min_gap_edge_cm": 4.385,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 6,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 2
+    },
+    "body_contact_events_in_window": 8,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.72,
+      "dur_s": 0.1,
+      "x": 1.79,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.84,
+      "dur_s": 0.04,
+      "x": 2.16,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.56,
+      "dur_s": 0.08,
+      "x": 2.34,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.98,
+      "dur_s": 0.2,
+      "x": 2.42,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.42,
+      "dur_s": 0.08,
+      "x": 2.51,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.94,
+      "dur_s": 0.2,
+      "x": 2.65,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.76,
+      "dur_s": 0.02,
+      "x": 1.8,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.44,
+      "dur_s": 0.2,
+      "x": 2.06,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 6,
+    "success": true,
+    "fall": false,
+    "t_cross": 9.26,
+    "window_s": 8.26,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.73,
+    "stride_hz": 1.66,
+    "stride_hz_per_foot": [
+     1.45,
+     1.33,
+     1.69,
+     2.18
+    ],
+    "stride_len_m": 0.202,
+    "swing_s": 0.16,
+    "stance_s": 0.38,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 5.473,
+    "min_gap_edge_cm": 4.686,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 4,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 5,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.1,
+      "dur_s": 0.12,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.54,
+      "dur_s": 0.02,
+      "x": 1.77,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.64,
+      "dur_s": 0.02,
+      "x": 1.79,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.26,
+      "dur_s": 0.18,
+      "x": 2.0,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.72,
+      "dur_s": 0.02,
+      "x": 2.08,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 7,
+    "success": true,
+    "fall": false,
+    "t_cross": 9.78,
+    "window_s": 8.76,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.4,
+    "stride_hz": 1.83,
+    "stride_hz_per_foot": [
+     1.6,
+     1.71,
+     2.17,
+     1.83
+    ],
+    "stride_len_m": 0.162,
+    "swing_s": 0.14,
+    "stance_s": 0.35,
+    "n_up_swings": 28,
+    "apex_over_top_cm": 5.047,
+    "min_gap_edge_cm": 4.513,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 5,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 2
+    },
+    "body_contact_events_in_window": 7,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.36,
+      "dur_s": 0.02,
+      "x": 1.2,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 3.1,
+      "dur_s": 0.12,
+      "x": 1.47,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.84,
+      "dur_s": 0.22,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.34,
+      "dur_s": 0.16,
+      "x": 1.79,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.7,
+      "dur_s": 0.02,
+      "x": 2.73,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 6.34,
+      "dur_s": 0.16,
+      "x": 2.07,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.58,
+      "dur_s": 0.02,
+      "x": 2.39,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 8,
+    "success": true,
+    "fall": false,
+    "t_cross": 10.34,
+    "window_s": 9.34,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.15,
+    "stride_hz": 1.5,
+    "stride_hz_per_foot": [
+     1.28,
+     1.07,
+     1.93,
+     1.71
+    ],
+    "stride_len_m": 0.185,
+    "swing_s": 0.16,
+    "stance_s": 0.38,
+    "n_up_swings": 29,
+    "apex_over_top_cm": 5.854,
+    "min_gap_edge_cm": 4.501,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 3,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 4
+    },
+    "body_contact_events_in_window": 8,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.86,
+      "dur_s": 0.18,
+      "x": 1.78,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.1,
+      "dur_s": 0.06,
+      "x": 1.81,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.7,
+      "dur_s": 0.12,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 4.1,
+      "dur_s": 0.02,
+      "x": 1.81,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.1,
+      "dur_s": 0.02,
+      "x": 1.81,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 6.42,
+      "dur_s": 1.26,
+      "x": 2.38,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.88,
+      "dur_s": 0.02,
+      "x": 2.38,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.92,
+      "dur_s": 0.02,
+      "x": 2.39,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 9,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.32,
+    "window_s": 7.3,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.29,
+    "stride_hz": 1.75,
+    "stride_hz_per_foot": [
+     1.64,
+     1.78,
+     1.78,
+     1.78
+    ],
+    "stride_len_m": 0.234,
+    "swing_s": 0.16,
+    "stance_s": 0.38,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 5.477,
+    "min_gap_edge_cm": 4.275,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 2,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 4,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.36,
+      "dur_s": 0.2,
+      "x": 1.18,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.62,
+      "dur_s": 0.04,
+      "x": 1.77,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 3.88,
+      "dur_s": 0.02,
+      "x": 1.5,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.88,
+      "dur_s": 0.02,
+      "x": 1.5,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 10,
+    "success": true,
+    "fall": false,
+    "t_cross": 9.24,
+    "window_s": 8.22,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.85,
+    "stride_hz": 1.43,
+    "stride_hz_per_foot": [
+     0.97,
+     1.58,
+     1.58,
+     1.58
+    ],
+    "stride_len_m": 0.225,
+    "swing_s": 0.16,
+    "stance_s": 0.38,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 7.217,
+    "min_gap_edge_cm": 4.623,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 2,
+     "shin": 2
+    },
+    "body_contact_events_in_window": 5,
+    "events": [
+     {
+      "cls": "head",
+      "t": 5.06,
+      "dur_s": 0.04,
+      "x": 2.07,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 3.5,
+      "dur_s": 0.04,
+      "x": 1.49,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 7.56,
+      "dur_s": 0.06,
+      "x": 2.67,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.48,
+      "dur_s": 0.06,
+      "x": 1.49,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.56,
+      "dur_s": 0.08,
+      "x": 2.67,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 11,
+    "success": true,
+    "fall": false,
+    "t_cross": 9.14,
+    "window_s": 8.14,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.64,
+    "stride_hz": 1.6,
+    "stride_hz_per_foot": [
+     0.98,
+     1.84,
+     1.72,
+     1.84
+    ],
+    "stride_len_m": 0.177,
+    "swing_s": 0.14,
+    "stance_s": 0.38,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 3.925,
+    "min_gap_edge_cm": 4.059,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 4,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 3
+    },
+    "body_contact_events_in_window": 8,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.66,
+      "dur_s": 0.04,
+      "x": 1.23,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 3.34,
+      "dur_s": 0.06,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 3.44,
+      "dur_s": 0.12,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.44,
+      "dur_s": 0.14,
+      "x": 3.01,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 5.92,
+      "dur_s": 0.06,
+      "x": 2.08,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.22,
+      "dur_s": 0.4,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.74,
+      "dur_s": 0.02,
+      "x": 2.07,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.86,
+      "dur_s": 0.14,
+      "x": 2.07,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 12,
+    "success": true,
+    "fall": false,
+    "t_cross": 9.06,
+    "window_s": 8.06,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.94,
+    "stride_hz": 1.52,
+    "stride_hz_per_foot": [
+     1.24,
+     1.49,
+     1.74,
+     1.61
+    ],
+    "stride_len_m": 0.18,
+    "swing_s": 0.14,
+    "stance_s": 0.4,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 6.73,
+    "min_gap_edge_cm": 3.407,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 2,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.18,
+      "dur_s": 0.04,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.36,
+      "dur_s": 0.22,
+      "x": 2.06,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 13,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.9,
+    "window_s": 7.88,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.72,
+    "stride_hz": 1.49,
+    "stride_hz_per_foot": [
+     1.27,
+     1.4,
+     1.65,
+     1.65
+    ],
+    "stride_len_m": 0.237,
+    "swing_s": 0.16,
+    "stance_s": 0.46,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 4.957,
+    "min_gap_edge_cm": 3.338,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 2,
+    "events": [
+     {
+      "cls": "thigh",
+      "t": 4.92,
+      "dur_s": 0.02,
+      "x": 2.1,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.76,
+      "dur_s": 0.26,
+      "x": 2.06,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 14,
+    "success": true,
+    "fall": false,
+    "t_cross": 7.8,
+    "window_s": 6.8,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.7,
+    "stride_hz": 1.58,
+    "stride_hz_per_foot": [
+     1.32,
+     1.76,
+     1.62,
+     1.62
+    ],
+    "stride_len_m": 0.214,
+    "swing_s": 0.18,
+    "stance_s": 0.4,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 7.518,
+    "min_gap_edge_cm": 3.96,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 2
+    },
+    "body_contact_events_in_window": 3,
+    "events": [
+     {
+      "cls": "head",
+      "t": 7.08,
+      "dur_s": 0.1,
+      "x": 2.97,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.62,
+      "dur_s": 0.04,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.04,
+      "dur_s": 0.38,
+      "x": 2.03,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 15,
+    "success": true,
+    "fall": false,
+    "t_cross": 13.92,
+    "window_s": 12.92,
+    "n_ticks_50hz": 999,
+    "progress_m": 6.88,
+    "stride_hz": 1.7,
+    "stride_hz_per_foot": [
+     1.16,
+     1.63,
+     2.09,
+     1.93
+    ],
+    "stride_len_m": 0.101,
+    "swing_s": 0.12,
+    "stance_s": 0.32,
+    "n_up_swings": 29,
+    "apex_over_top_cm": 6.34,
+    "min_gap_edge_cm": 3.825,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 8,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 8
+    },
+    "body_contact_events_in_window": 16,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.4,
+      "dur_s": 0.08,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.52,
+      "dur_s": 0.02,
+      "x": 1.78,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.64,
+      "dur_s": 0.02,
+      "x": 1.79,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.7,
+      "dur_s": 0.04,
+      "x": 1.79,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.76,
+      "dur_s": 0.04,
+      "x": 1.8,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.44,
+      "dur_s": 0.06,
+      "x": 2.08,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.28,
+      "dur_s": 0.1,
+      "x": 2.66,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.28,
+      "dur_s": 0.08,
+      "x": 2.99,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.36,
+      "dur_s": 0.16,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.18,
+      "dur_s": 0.08,
+      "x": 2.38,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.54,
+      "dur_s": 0.42,
+      "x": 2.41,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 8.78,
+      "dur_s": 0.16,
+      "x": 2.39,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 9.02,
+      "dur_s": 0.86,
+      "x": 2.41,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 10.18,
+      "dur_s": 0.1,
+      "x": 2.4,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 10.5,
+      "dur_s": 0.22,
+      "x": 2.4,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 10.74,
+      "dur_s": 0.2,
+      "x": 2.4,
+      "in_window": true
+     }
+    ],
+    "pick": "+minprog"
+   }
+  ],
+  "s1_b|stairs_up_15": [
+   {
+    "cell": "stairs_up_15",
+    "env": 0,
+    "success": false,
+    "fall": true,
+    "t_cross": -1.0,
+    "window_s": 11.8,
+    "n_ticks_50hz": 640,
+    "progress_m": 1.47,
+    "stride_hz": 0.93,
+    "stride_hz_per_foot": [
+     0.85,
+     0.59,
+     1.27,
+     1.02
+    ],
+    "stride_len_m": 0.003,
+    "swing_s": 0.2,
+    "stance_s": 0.43,
+    "n_up_swings": 4,
+    "apex_over_top_cm": 0.422,
+    "min_gap_edge_cm": 5.397,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 6,
+     "trunk": 1,
+     "hip": 4,
+     "thigh": 2,
+     "shin": 3
+    },
+    "body_contact_events_in_window": 16,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.38,
+      "dur_s": 0.44,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.46,
+      "dur_s": 0.26,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.78,
+      "dur_s": 0.1,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.2,
+      "dur_s": 0.24,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.92,
+      "dur_s": 0.14,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.82,
+      "dur_s": 0.3,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "trunk",
+      "t": 12.78,
+      "dur_s": 0.02,
+      "x": 1.01,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 4.48,
+      "dur_s": 0.2,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 6.26,
+      "dur_s": 0.1,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 7.94,
+      "dur_s": 0.02,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 12.78,
+      "dur_s": 0.02,
+      "x": 1.01,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 11.94,
+      "dur_s": 0.72,
+      "x": 1.18,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 12.7,
+      "dur_s": 0.1,
+      "x": 1.02,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 10.36,
+      "dur_s": 0.08,
+      "x": 1.4,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 11.96,
+      "dur_s": 0.68,
+      "x": 1.17,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 12.7,
+      "dur_s": 0.1,
+      "x": 1.02,
+      "in_window": true
+     }
+    ],
+    "pick": "first"
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 1,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.97,
+    "stride_hz": 1.38,
+    "stride_hz_per_foot": [
+     0.79,
+     1.53,
+     1.84,
+     1.37
+    ],
+    "stride_len_m": 0.051,
+    "swing_s": 0.18,
+    "stance_s": 0.36,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 1.385,
+    "min_gap_edge_cm": 6.427,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 13,
+     "trunk": 0,
+     "hip": 5,
+     "thigh": 3,
+     "shin": 14
+    },
+    "body_contact_events_in_window": 35,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.06,
+      "dur_s": 0.12,
+      "x": 1.17,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 2.28,
+      "dur_s": 0.04,
+      "x": 1.17,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 3.4,
+      "dur_s": 0.04,
+      "x": 1.21,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.88,
+      "dur_s": 0.34,
+      "x": 1.72,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.26,
+      "dur_s": 0.38,
+      "x": 1.78,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.14,
+      "dur_s": 0.12,
+      "x": 2.31,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.42,
+      "dur_s": 0.38,
+      "x": 2.34,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 10.94,
+      "dur_s": 0.36,
+      "x": 2.34,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.8,
+      "dur_s": 0.46,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.02,
+      "dur_s": 0.1,
+      "x": 2.33,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 17.24,
+      "dur_s": 0.04,
+      "x": 2.38,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 18.14,
+      "dur_s": 0.22,
+      "x": 2.66,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.66,
+      "dur_s": 0.3,
+      "x": 2.97,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 9.44,
+      "dur_s": 0.14,
+      "x": 2.34,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 11.02,
+      "dur_s": 0.24,
+      "x": 2.35,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 11.8,
+      "dur_s": 0.16,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 12.06,
+      "dur_s": 0.1,
+      "x": 2.27,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.68,
+      "dur_s": 0.24,
+      "x": 2.97,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 2.36,
+      "dur_s": 0.04,
+      "x": 1.17,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 5.2,
+      "dur_s": 0.04,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 8.08,
+      "dur_s": 0.04,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.36,
+      "dur_s": 0.04,
+      "x": 1.17,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.08,
+      "dur_s": 0.02,
+      "x": 1.41,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.2,
+      "dur_s": 0.04,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 6.98,
+      "dur_s": 0.54,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 8.08,
+      "dur_s": 0.12,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 10.3,
+      "dur_s": 0.38,
+      "x": 2.37,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 11.74,
+      "dur_s": 0.04,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 15.34,
+      "dur_s": 0.1,
+      "x": 2.32,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 15.46,
+      "dur_s": 0.04,
+      "x": 2.33,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 15.8,
+      "dur_s": 0.06,
+      "x": 2.33,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 15.94,
+      "dur_s": 0.12,
+      "x": 2.33,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.14,
+      "dur_s": 0.22,
+      "x": 2.35,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.78,
+      "dur_s": 0.14,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 18.3,
+      "dur_s": 0.08,
+      "x": 2.66,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 2,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.36,
+    "stride_hz": 1.34,
+    "stride_hz_per_foot": [
+     1.21,
+     1.05,
+     1.63,
+     1.48
+    ],
+    "stride_len_m": 0.05,
+    "swing_s": 0.18,
+    "stance_s": 0.38,
+    "n_up_swings": 20,
+    "apex_over_top_cm": 0.536,
+    "min_gap_edge_cm": 5.511,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 17,
+     "trunk": 0,
+     "hip": 11,
+     "thigh": 0,
+     "shin": 4
+    },
+    "body_contact_events_in_window": 32,
+    "events": [
+     {
+      "cls": "head",
+      "t": 4.02,
+      "dur_s": 0.2,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.74,
+      "dur_s": 0.64,
+      "x": 1.71,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.02,
+      "dur_s": 0.3,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.54,
+      "dur_s": 0.56,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.6,
+      "dur_s": 0.32,
+      "x": 1.72,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.62,
+      "dur_s": 0.1,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.78,
+      "dur_s": 0.16,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 10.8,
+      "dur_s": 0.96,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.32,
+      "dur_s": 0.22,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 14.02,
+      "dur_s": 0.12,
+      "x": 2.02,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.68,
+      "dur_s": 0.34,
+      "x": 2.33,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 16.08,
+      "dur_s": 0.24,
+      "x": 2.33,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 16.38,
+      "dur_s": 0.16,
+      "x": 2.28,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 17.08,
+      "dur_s": 0.54,
+      "x": 2.35,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 18.28,
+      "dur_s": 0.28,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.4,
+      "dur_s": 0.46,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.88,
+      "dur_s": 0.06,
+      "x": 2.17,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 7.58,
+      "dur_s": 0.12,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 7.74,
+      "dur_s": 0.06,
+      "x": 1.7,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 8.6,
+      "dur_s": 0.28,
+      "x": 1.72,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 9.8,
+      "dur_s": 0.02,
+      "x": 1.72,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 9.92,
+      "dur_s": 0.02,
+      "x": 1.66,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 13.38,
+      "dur_s": 0.12,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 16.22,
+      "dur_s": 0.22,
+      "x": 2.33,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 17.26,
+      "dur_s": 0.32,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 18.28,
+      "dur_s": 0.12,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.46,
+      "dur_s": 0.16,
+      "x": 2.35,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.66,
+      "dur_s": 0.14,
+      "x": 2.29,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 13.36,
+      "dur_s": 0.02,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 13.74,
+      "dur_s": 0.08,
+      "x": 2.02,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 14.42,
+      "dur_s": 0.1,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 15.6,
+      "dur_s": 0.04,
+      "x": 2.35,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 3,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.46,
+    "stride_hz": 0.96,
+    "stride_hz_per_foot": [
+     0.84,
+     0.84,
+     1.16,
+     1.0
+    ],
+    "stride_len_m": -0.0,
+    "swing_s": 0.18,
+    "stance_s": 0.36,
+    "n_up_swings": 7,
+    "apex_over_top_cm": 3.974,
+    "min_gap_edge_cm": 4.859,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 9,
+     "trunk": 0,
+     "hip": 9,
+     "thigh": 1,
+     "shin": 2
+    },
+    "body_contact_events_in_window": 21,
+    "events": [
+     {
+      "cls": "head",
+      "t": 8.36,
+      "dur_s": 0.32,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.36,
+      "dur_s": 0.2,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.64,
+      "dur_s": 0.5,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 10.72,
+      "dur_s": 0.4,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.7,
+      "dur_s": 0.6,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 14.48,
+      "dur_s": 0.3,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.62,
+      "dur_s": 0.24,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 16.66,
+      "dur_s": 0.14,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.42,
+      "dur_s": 0.2,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 9.38,
+      "dur_s": 0.14,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 9.66,
+      "dur_s": 0.26,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 10.74,
+      "dur_s": 0.28,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 12.7,
+      "dur_s": 0.22,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 12.96,
+      "dur_s": 0.26,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.52,
+      "dur_s": 0.1,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 15.68,
+      "dur_s": 0.18,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 16.66,
+      "dur_s": 0.22,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.44,
+      "dur_s": 0.08,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 16.82,
+      "dur_s": 0.02,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.08,
+      "dur_s": 0.06,
+      "x": 1.4,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.2,
+      "dur_s": 0.5,
+      "x": 1.4,
+      "in_window": true
+     }
+    ],
+    "pick": "+minprog"
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 4,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.36,
+    "stride_hz": 1.42,
+    "stride_hz_per_foot": [
+     1.26,
+     1.21,
+     1.58,
+     1.63
+    ],
+    "stride_len_m": 0.035,
+    "swing_s": 0.17,
+    "stance_s": 0.34,
+    "n_up_swings": 19,
+    "apex_over_top_cm": 3.737,
+    "min_gap_edge_cm": 5.76,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 12,
+     "trunk": 0,
+     "hip": 10,
+     "thigh": 0,
+     "shin": 2
+    },
+    "body_contact_events_in_window": 24,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.6,
+      "dur_s": 0.1,
+      "x": 1.37,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 3.72,
+      "dur_s": 0.04,
+      "x": 1.37,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.34,
+      "dur_s": 0.2,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.78,
+      "dur_s": 0.46,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.7,
+      "dur_s": 0.8,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.12,
+      "dur_s": 0.86,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 14.56,
+      "dur_s": 0.2,
+      "x": 1.98,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 14.86,
+      "dur_s": 0.22,
+      "x": 1.94,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.46,
+      "dur_s": 0.76,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 17.56,
+      "dur_s": 0.3,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 18.6,
+      "dur_s": 0.3,
+      "x": 2.35,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.46,
+      "dur_s": 0.44,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 12.32,
+      "dur_s": 0.16,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.58,
+      "dur_s": 0.08,
+      "x": 1.98,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.86,
+      "dur_s": 0.22,
+      "x": 1.94,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 15.46,
+      "dur_s": 0.1,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 15.72,
+      "dur_s": 0.12,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 16.04,
+      "dur_s": 0.26,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 17.6,
+      "dur_s": 0.2,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 18.64,
+      "dur_s": 0.08,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.82,
+      "dur_s": 0.02,
+      "x": 2.33,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.86,
+      "dur_s": 0.02,
+      "x": 2.32,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 9.5,
+      "dur_s": 0.04,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 15.6,
+      "dur_s": 0.1,
+      "x": 2.04,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 5,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.02,
+    "stride_hz": 1.19,
+    "stride_hz_per_foot": [
+     1.05,
+     1.0,
+     1.48,
+     1.21
+    ],
+    "stride_len_m": 0.034,
+    "swing_s": 0.18,
+    "stance_s": 0.44,
+    "n_up_swings": 12,
+    "apex_over_top_cm": 2.238,
+    "min_gap_edge_cm": 4.497,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 13,
+     "trunk": 0,
+     "hip": 7,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 20,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.94,
+      "dur_s": 0.2,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.68,
+      "dur_s": 0.14,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.44,
+      "dur_s": 0.42,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.98,
+      "dur_s": 0.48,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.08,
+      "dur_s": 0.08,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.18,
+      "dur_s": 0.56,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.32,
+      "dur_s": 0.38,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.98,
+      "dur_s": 0.58,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.26,
+      "dur_s": 0.44,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.12,
+      "dur_s": 0.34,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.16,
+      "dur_s": 0.28,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.46,
+      "dur_s": 0.24,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.44,
+      "dur_s": 1.44,
+      "x": 1.68,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 3.94,
+      "dur_s": 0.22,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 7.1,
+      "dur_s": 0.18,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 8.46,
+      "dur_s": 0.12,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 10.32,
+      "dur_s": 0.16,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 11.48,
+      "dur_s": 0.06,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 12.2,
+      "dur_s": 0.06,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 13.62,
+      "dur_s": 0.04,
+      "x": 1.75,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 6,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.06,
+    "stride_hz": 1.16,
+    "stride_hz_per_foot": [
+     0.84,
+     1.16,
+     1.58,
+     1.05
+    ],
+    "stride_len_m": 0.037,
+    "swing_s": 0.17,
+    "stance_s": 0.4,
+    "n_up_swings": 13,
+    "apex_over_top_cm": 3.161,
+    "min_gap_edge_cm": 7.776,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 15,
+     "trunk": 0,
+     "hip": 5,
+     "thigh": 0,
+     "shin": 5
+    },
+    "body_contact_events_in_window": 25,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.22,
+      "dur_s": 0.4,
+      "x": 1.15,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.34,
+      "dur_s": 0.18,
+      "x": 1.4,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.58,
+      "dur_s": 0.18,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.86,
+      "dur_s": 0.02,
+      "x": 1.38,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.14,
+      "dur_s": 0.72,
+      "x": 1.71,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.02,
+      "dur_s": 0.08,
+      "x": 1.64,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.5,
+      "dur_s": 0.36,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.48,
+      "dur_s": 0.96,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.0,
+      "dur_s": 0.44,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.5,
+      "dur_s": 0.12,
+      "x": 1.56,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.96,
+      "dur_s": 0.02,
+      "x": 1.51,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.48,
+      "dur_s": 0.1,
+      "x": 1.69,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.88,
+      "dur_s": 0.18,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 14.8,
+      "dur_s": 0.28,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.88,
+      "dur_s": 0.18,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 4.72,
+      "dur_s": 0.18,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 8.72,
+      "dur_s": 0.04,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 10.2,
+      "dur_s": 0.06,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 11.12,
+      "dur_s": 0.34,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.84,
+      "dur_s": 0.08,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.58,
+      "dur_s": 0.04,
+      "x": 1.16,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 12.82,
+      "dur_s": 0.06,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 14.74,
+      "dur_s": 0.04,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 14.92,
+      "dur_s": 0.04,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 15.62,
+      "dur_s": 0.22,
+      "x": 2.02,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 7,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.06,
+    "stride_hz": 1.36,
+    "stride_hz_per_foot": [
+     0.84,
+     1.53,
+     1.79,
+     1.26
+    ],
+    "stride_len_m": 0.013,
+    "swing_s": 0.22,
+    "stance_s": 0.35,
+    "n_up_swings": 12,
+    "apex_over_top_cm": 2.809,
+    "min_gap_edge_cm": 5.993,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 15,
+     "trunk": 0,
+     "hip": 10,
+     "thigh": 2,
+     "shin": 6
+    },
+    "body_contact_events_in_window": 33,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.0,
+      "dur_s": 0.08,
+      "x": 1.21,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 3.7,
+      "dur_s": 0.08,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.62,
+      "dur_s": 0.56,
+      "x": 1.72,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.68,
+      "dur_s": 0.52,
+      "x": 1.7,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.46,
+      "dur_s": 0.14,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.16,
+      "dur_s": 0.34,
+      "x": 2.02,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.08,
+      "dur_s": 0.2,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.68,
+      "dur_s": 0.46,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.6,
+      "dur_s": 0.28,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 14.68,
+      "dur_s": 0.34,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.12,
+      "dur_s": 0.38,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 16.56,
+      "dur_s": 0.54,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 17.82,
+      "dur_s": 0.26,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 18.22,
+      "dur_s": 0.22,
+      "x": 2.01,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.06,
+      "dur_s": 0.48,
+      "x": 2.02,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 7.92,
+      "dur_s": 0.22,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 11.18,
+      "dur_s": 0.12,
+      "x": 2.02,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 12.06,
+      "dur_s": 0.26,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 13.62,
+      "dur_s": 0.2,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.68,
+      "dur_s": 0.36,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 15.12,
+      "dur_s": 0.24,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 16.82,
+      "dur_s": 0.12,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 18.28,
+      "dur_s": 0.22,
+      "x": 2.01,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.08,
+      "dur_s": 0.18,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.34,
+      "dur_s": 0.06,
+      "x": 1.92,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 6.34,
+      "dur_s": 0.08,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 12.08,
+      "dur_s": 0.26,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 6.34,
+      "dur_s": 0.1,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 13.68,
+      "dur_s": 0.04,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 14.58,
+      "dur_s": 0.6,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.48,
+      "dur_s": 0.06,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.6,
+      "dur_s": 0.22,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.9,
+      "dur_s": 0.04,
+      "x": 2.05,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 8,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.07,
+    "stride_hz": 1.55,
+    "stride_hz_per_foot": [
+     1.05,
+     1.53,
+     2.27,
+     1.37
+    ],
+    "stride_len_m": 0.017,
+    "swing_s": 0.14,
+    "stance_s": 0.33,
+    "n_up_swings": 15,
+    "apex_over_top_cm": 0.666,
+    "min_gap_edge_cm": 5.976,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 15,
+     "trunk": 0,
+     "hip": 12,
+     "thigh": 1,
+     "shin": 11
+    },
+    "body_contact_events_in_window": 39,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.44,
+      "dur_s": 0.64,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.38,
+      "dur_s": 0.56,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.76,
+      "dur_s": 0.28,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.62,
+      "dur_s": 0.28,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.1,
+      "dur_s": 0.46,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.54,
+      "dur_s": 0.1,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.34,
+      "dur_s": 0.12,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.5,
+      "dur_s": 0.36,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 14.74,
+      "dur_s": 0.28,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.12,
+      "dur_s": 0.44,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 16.28,
+      "dur_s": 0.26,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 17.1,
+      "dur_s": 0.24,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 17.5,
+      "dur_s": 0.3,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 18.4,
+      "dur_s": 0.5,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.52,
+      "dur_s": 0.1,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 3.82,
+      "dur_s": 0.22,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 4.68,
+      "dur_s": 0.22,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 5.84,
+      "dur_s": 0.04,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 7.12,
+      "dur_s": 0.26,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.8,
+      "dur_s": 0.04,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.88,
+      "dur_s": 0.12,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 15.14,
+      "dur_s": 0.36,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 16.3,
+      "dur_s": 0.06,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 17.5,
+      "dur_s": 0.12,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 18.42,
+      "dur_s": 0.12,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 18.58,
+      "dur_s": 0.04,
+      "x": 1.99,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 18.68,
+      "dur_s": 0.16,
+      "x": 1.93,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 2.2,
+      "dur_s": 0.12,
+      "x": 1.16,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.2,
+      "dur_s": 0.18,
+      "x": 1.16,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 14.98,
+      "dur_s": 0.16,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.2,
+      "dur_s": 0.06,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.38,
+      "dur_s": 0.04,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.76,
+      "dur_s": 0.3,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.08,
+      "dur_s": 0.02,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.34,
+      "dur_s": 0.18,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.6,
+      "dur_s": 0.04,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 18.22,
+      "dur_s": 0.14,
+      "x": 2.02,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 19.48,
+      "dur_s": 0.06,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 19.62,
+      "dur_s": 0.18,
+      "x": 2.06,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 9,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.49,
+    "stride_hz": 1.09,
+    "stride_hz_per_foot": [
+     0.84,
+     0.95,
+     1.48,
+     1.11
+    ],
+    "stride_len_m": 0.011,
+    "swing_s": 0.16,
+    "stance_s": 0.42,
+    "n_up_swings": 8,
+    "apex_over_top_cm": 2.475,
+    "min_gap_edge_cm": 5.573,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 4,
+     "trunk": 0,
+     "hip": 3,
+     "thigh": 1,
+     "shin": 7
+    },
+    "body_contact_events_in_window": 15,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.58,
+      "dur_s": 0.3,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.04,
+      "dur_s": 0.6,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.38,
+      "dur_s": 0.36,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.64,
+      "dur_s": 0.48,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 4.06,
+      "dur_s": 0.52,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 5.38,
+      "dur_s": 0.3,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 6.84,
+      "dur_s": 0.08,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 17.0,
+      "dur_s": 0.18,
+      "x": 1.32,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 15.64,
+      "dur_s": 0.06,
+      "x": 1.33,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.06,
+      "dur_s": 0.1,
+      "x": 1.32,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.56,
+      "dur_s": 0.32,
+      "x": 1.38,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.96,
+      "dur_s": 1.14,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 19.12,
+      "dur_s": 0.06,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 19.2,
+      "dur_s": 0.4,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 19.62,
+      "dur_s": 0.36,
+      "x": 1.45,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 10,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.03,
+    "stride_hz": 1.09,
+    "stride_hz_per_foot": [
+     0.79,
+     1.05,
+     1.32,
+     1.21
+    ],
+    "stride_len_m": 0.035,
+    "swing_s": 0.18,
+    "stance_s": 0.36,
+    "n_up_swings": 18,
+    "apex_over_top_cm": 3.266,
+    "min_gap_edge_cm": 6.689,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 7,
+     "trunk": 0,
+     "hip": 5,
+     "thigh": 2,
+     "shin": 4
+    },
+    "body_contact_events_in_window": 18,
+    "events": [
+     {
+      "cls": "head",
+      "t": 5.86,
+      "dur_s": 0.08,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.02,
+      "dur_s": 0.32,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.12,
+      "dur_s": 0.1,
+      "x": 1.39,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.62,
+      "dur_s": 1.42,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.3,
+      "dur_s": 0.22,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 17.64,
+      "dur_s": 1.04,
+      "x": 1.71,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.76,
+      "dur_s": 0.22,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 13.64,
+      "dur_s": 0.46,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.36,
+      "dur_s": 0.12,
+      "x": 1.4,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.52,
+      "dur_s": 0.18,
+      "x": 1.4,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.8,
+      "dur_s": 0.14,
+      "x": 1.41,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.78,
+      "dur_s": 0.1,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 5.78,
+      "dur_s": 0.16,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 15.9,
+      "dur_s": 0.02,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.76,
+      "dur_s": 0.18,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.04,
+      "dur_s": 0.04,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.26,
+      "dur_s": 0.06,
+      "x": 1.4,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.9,
+      "dur_s": 0.06,
+      "x": 1.76,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 11,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.64,
+    "stride_hz": 1.28,
+    "stride_hz_per_foot": [
+     0.95,
+     1.16,
+     1.69,
+     1.32
+    ],
+    "stride_len_m": 0.053,
+    "swing_s": 0.18,
+    "stance_s": 0.32,
+    "n_up_swings": 23,
+    "apex_over_top_cm": 2.314,
+    "min_gap_edge_cm": 5.852,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 16,
+     "trunk": 0,
+     "hip": 9,
+     "thigh": 1,
+     "shin": 8
+    },
+    "body_contact_events_in_window": 34,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.22,
+      "dur_s": 0.16,
+      "x": 1.16,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.08,
+      "dur_s": 0.44,
+      "x": 1.4,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.42,
+      "dur_s": 0.32,
+      "x": 1.51,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.4,
+      "dur_s": 0.42,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.98,
+      "dur_s": 0.16,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.52,
+      "dur_s": 0.28,
+      "x": 1.67,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.4,
+      "dur_s": 0.5,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 10.48,
+      "dur_s": 1.12,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.0,
+      "dur_s": 0.22,
+      "x": 2.01,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.58,
+      "dur_s": 0.16,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.9,
+      "dur_s": 0.52,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 14.96,
+      "dur_s": 0.32,
+      "x": 2.0,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.3,
+      "dur_s": 0.02,
+      "x": 1.97,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.86,
+      "dur_s": 0.1,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 18.4,
+      "dur_s": 0.08,
+      "x": 2.36,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.52,
+      "dur_s": 0.46,
+      "x": 2.64,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 8.04,
+      "dur_s": 0.06,
+      "x": 1.72,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 8.52,
+      "dur_s": 0.28,
+      "x": 1.67,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 9.72,
+      "dur_s": 0.06,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 10.9,
+      "dur_s": 0.22,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 11.44,
+      "dur_s": 0.14,
+      "x": 1.72,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 13.62,
+      "dur_s": 0.02,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 13.9,
+      "dur_s": 0.3,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 15.0,
+      "dur_s": 0.26,
+      "x": 2.01,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.86,
+      "dur_s": 0.12,
+      "x": 2.63,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 5.5,
+      "dur_s": 0.08,
+      "x": 1.47,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.5,
+      "dur_s": 0.08,
+      "x": 1.47,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 13.48,
+      "dur_s": 0.22,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 13.72,
+      "dur_s": 0.2,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 15.64,
+      "dur_s": 0.18,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 15.96,
+      "dur_s": 0.04,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.54,
+      "dur_s": 0.2,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.94,
+      "dur_s": 0.34,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 18.46,
+      "dur_s": 0.04,
+      "x": 2.36,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 12,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.46,
+    "stride_hz": 1.22,
+    "stride_hz_per_foot": [
+     0.84,
+     1.26,
+     1.69,
+     1.11
+    ],
+    "stride_len_m": 0.004,
+    "swing_s": 0.2,
+    "stance_s": 0.44,
+    "n_up_swings": 5,
+    "apex_over_top_cm": 4.861,
+    "min_gap_edge_cm": 5.051,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 18,
+     "trunk": 0,
+     "hip": 12,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 30,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.68,
+      "dur_s": 0.08,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.76,
+      "dur_s": 0.26,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.36,
+      "dur_s": 0.28,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.84,
+      "dur_s": 0.32,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.58,
+      "dur_s": 0.1,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.82,
+      "dur_s": 0.34,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.16,
+      "dur_s": 0.18,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.62,
+      "dur_s": 0.26,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 10.28,
+      "dur_s": 0.2,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 10.58,
+      "dur_s": 0.26,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.02,
+      "dur_s": 0.24,
+      "x": 1.38,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.8,
+      "dur_s": 0.34,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.86,
+      "dur_s": 0.1,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.22,
+      "dur_s": 0.26,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 14.12,
+      "dur_s": 0.28,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.26,
+      "dur_s": 0.38,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 15.92,
+      "dur_s": 0.18,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 16.34,
+      "dur_s": 0.24,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 4.78,
+      "dur_s": 0.06,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 4.86,
+      "dur_s": 0.08,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 5.38,
+      "dur_s": 0.12,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 6.86,
+      "dur_s": 0.26,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 7.84,
+      "dur_s": 0.2,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 9.64,
+      "dur_s": 0.08,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 10.62,
+      "dur_s": 0.16,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 11.84,
+      "dur_s": 0.08,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 13.28,
+      "dur_s": 0.02,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 14.12,
+      "dur_s": 0.12,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 15.3,
+      "dur_s": 0.08,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 16.4,
+      "dur_s": 0.18,
+      "x": 1.45,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 13,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.06,
+    "stride_hz": 1.29,
+    "stride_hz_per_foot": [
+     0.9,
+     1.21,
+     1.95,
+     1.11
+    ],
+    "stride_len_m": 0.028,
+    "swing_s": 0.18,
+    "stance_s": 0.39,
+    "n_up_swings": 11,
+    "apex_over_top_cm": 0.691,
+    "min_gap_edge_cm": 5.795,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 18,
+     "trunk": 0,
+     "hip": 11,
+     "thigh": 0,
+     "shin": 4
+    },
+    "body_contact_events_in_window": 33,
+    "events": [
+     {
+      "cls": "head",
+      "t": 4.04,
+      "dur_s": 0.26,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.6,
+      "dur_s": 0.16,
+      "x": 1.71,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.9,
+      "dur_s": 0.54,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.9,
+      "dur_s": 0.14,
+      "x": 1.71,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.16,
+      "dur_s": 0.48,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 8.34,
+      "dur_s": 0.44,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 9.26,
+      "dur_s": 0.92,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.0,
+      "dur_s": 0.28,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.74,
+      "dur_s": 0.32,
+      "x": 1.72,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.7,
+      "dur_s": 0.5,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.4,
+      "dur_s": 0.28,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 16.2,
+      "dur_s": 0.06,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 16.28,
+      "dur_s": 0.16,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 16.46,
+      "dur_s": 0.38,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 17.54,
+      "dur_s": 0.26,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 18.52,
+      "dur_s": 0.38,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 18.94,
+      "dur_s": 0.02,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.82,
+      "dur_s": 0.16,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 5.96,
+      "dur_s": 0.14,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 6.92,
+      "dur_s": 0.12,
+      "x": 1.71,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 7.18,
+      "dur_s": 0.28,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 8.52,
+      "dur_s": 0.08,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 9.52,
+      "dur_s": 0.12,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 9.8,
+      "dur_s": 0.3,
+      "x": 1.72,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 11.0,
+      "dur_s": 0.26,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 11.74,
+      "dur_s": 0.22,
+      "x": 1.72,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 12.96,
+      "dur_s": 0.04,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 13.6,
+      "dur_s": 0.02,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 16.56,
+      "dur_s": 0.12,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.26,
+      "dur_s": 0.04,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 13.86,
+      "dur_s": 0.04,
+      "x": 1.67,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 19.68,
+      "dur_s": 0.06,
+      "x": 2.02,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 19.82,
+      "dur_s": 0.08,
+      "x": 2.06,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 14,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 2.07,
+    "stride_hz": 1.28,
+    "stride_hz_per_foot": [
+     1.0,
+     1.16,
+     1.69,
+     1.26
+    ],
+    "stride_len_m": 0.022,
+    "swing_s": 0.18,
+    "stance_s": 0.38,
+    "n_up_swings": 15,
+    "apex_over_top_cm": 2.375,
+    "min_gap_edge_cm": 6.903,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 9,
+     "trunk": 0,
+     "hip": 6,
+     "thigh": 0,
+     "shin": 5
+    },
+    "body_contact_events_in_window": 20,
+    "events": [
+     {
+      "cls": "head",
+      "t": 1.84,
+      "dur_s": 0.26,
+      "x": 1.16,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 3.36,
+      "dur_s": 0.3,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.26,
+      "dur_s": 0.26,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.64,
+      "dur_s": 0.32,
+      "x": 1.39,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 6.12,
+      "dur_s": 0.36,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.08,
+      "dur_s": 0.46,
+      "x": 1.41,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 11.34,
+      "dur_s": 0.38,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.66,
+      "dur_s": 0.16,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 16.52,
+      "dur_s": 0.26,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 3.38,
+      "dur_s": 0.08,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 4.28,
+      "dur_s": 0.06,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 4.7,
+      "dur_s": 0.18,
+      "x": 1.4,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 6.18,
+      "dur_s": 0.1,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 11.4,
+      "dur_s": 0.16,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 12.68,
+      "dur_s": 0.02,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.66,
+      "dur_s": 0.04,
+      "x": 1.45,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 10.34,
+      "dur_s": 1.14,
+      "x": 2.03,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.48,
+      "dur_s": 0.06,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 16.6,
+      "dur_s": 0.46,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 17.14,
+      "dur_s": 1.8,
+      "x": 2.05,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 15,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.77,
+    "stride_hz": 1.48,
+    "stride_hz_per_foot": [
+     1.32,
+     1.32,
+     1.63,
+     1.63
+    ],
+    "stride_len_m": 0.008,
+    "swing_s": 0.16,
+    "stance_s": 0.35,
+    "n_up_swings": 14,
+    "apex_over_top_cm": 1.161,
+    "min_gap_edge_cm": 4.747,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 11,
+     "trunk": 0,
+     "hip": 7,
+     "thigh": 3,
+     "shin": 6
+    },
+    "body_contact_events_in_window": 27,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.94,
+      "dur_s": 0.32,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.7,
+      "dur_s": 0.3,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 5.44,
+      "dur_s": 0.12,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 10.66,
+      "dur_s": 0.42,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 12.94,
+      "dur_s": 0.28,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.44,
+      "dur_s": 0.4,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 13.98,
+      "dur_s": 0.68,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 18.3,
+      "dur_s": 0.2,
+      "x": 1.71,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 18.64,
+      "dur_s": 0.3,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.3,
+      "dur_s": 0.4,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 19.9,
+      "dur_s": 0.08,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 3.98,
+      "dur_s": 0.04,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 4.7,
+      "dur_s": 0.26,
+      "x": 1.46,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 5.44,
+      "dur_s": 0.24,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 8.86,
+      "dur_s": 0.16,
+      "x": 1.35,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 10.64,
+      "dur_s": 0.1,
+      "x": 1.43,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 18.68,
+      "dur_s": 0.26,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "hip",
+      "t": 19.92,
+      "dur_s": 0.06,
+      "x": 1.73,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 8.76,
+      "dur_s": 0.3,
+      "x": 1.36,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 9.44,
+      "dur_s": 0.08,
+      "x": 1.14,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 10.66,
+      "dur_s": 0.04,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 8.32,
+      "dur_s": 0.42,
+      "x": 1.36,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 8.76,
+      "dur_s": 0.02,
+      "x": 1.36,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 8.88,
+      "dur_s": 0.14,
+      "x": 1.34,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 9.06,
+      "dur_s": 0.06,
+      "x": 1.31,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 9.38,
+      "dur_s": 0.14,
+      "x": 1.16,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 14.16,
+      "dur_s": 0.02,
+      "x": 1.77,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   }
+  ],
+  "g1_none|flat": [
+   {
+    "cell": "flat",
+    "env": 0,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.64,
+    "window_s": 4.62,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.1,
+    "stride_hz": 1.24,
+    "stride_hz_per_foot": [
+     0.65,
+     0.43,
+     1.95,
+     1.95
+    ],
+    "stride_len_m": 0.306,
+    "swing_s": 0.12,
+    "stance_s": 0.36,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": "first"
+   },
+   {
+    "cell": "flat",
+    "env": 1,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.22,
+    "window_s": 4.2,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.4,
+    "stride_hz": 1.19,
+    "stride_hz_per_foot": [
+     0.48,
+     0.48,
+     1.9,
+     1.9
+    ],
+    "stride_len_m": 0.306,
+    "swing_s": 0.12,
+    "stance_s": 0.39,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 2,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.16,
+    "window_s": 4.14,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.33,
+    "stride_hz": 1.27,
+    "stride_hz_per_foot": [
+     0.48,
+     0.48,
+     1.93,
+     2.17
+    ],
+    "stride_len_m": 0.307,
+    "swing_s": 0.12,
+    "stance_s": 0.36,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 3,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.76,
+    "window_s": 4.76,
+    "n_ticks_50hz": 999,
+    "progress_m": 11.92,
+    "stride_hz": 1.37,
+    "stride_hz_per_foot": [
+     0.63,
+     0.84,
+     2.1,
+     1.89
+    ],
+    "stride_len_m": 0.297,
+    "swing_s": 0.1,
+    "stance_s": 0.39,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": "+minprog"
+   },
+   {
+    "cell": "flat",
+    "env": 4,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.7,
+    "window_s": 4.68,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.02,
+    "stride_hz": 1.28,
+    "stride_hz_per_foot": [
+     0.43,
+     0.85,
+     1.92,
+     1.92
+    ],
+    "stride_len_m": 0.315,
+    "swing_s": 0.11,
+    "stance_s": 0.39,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 5,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.7,
+    "window_s": 4.68,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.09,
+    "stride_hz": 1.23,
+    "stride_hz_per_foot": [
+     0.43,
+     0.64,
+     1.92,
+     1.92
+    ],
+    "stride_len_m": 0.298,
+    "swing_s": 0.1,
+    "stance_s": 0.38,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 6,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.24,
+    "window_s": 4.22,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.3,
+    "stride_hz": 1.42,
+    "stride_hz_per_foot": [
+     0.47,
+     1.18,
+     2.13,
+     1.9
+    ],
+    "stride_len_m": 0.324,
+    "swing_s": 0.12,
+    "stance_s": 0.37,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 7,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.44,
+    "window_s": 4.44,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.01,
+    "stride_hz": 1.52,
+    "stride_hz_per_foot": [
+     0.23,
+     1.58,
+     2.25,
+     2.03
+    ],
+    "stride_len_m": 0.307,
+    "swing_s": 0.1,
+    "stance_s": 0.42,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 8,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.48,
+    "window_s": 4.48,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.14,
+    "stride_hz": 1.28,
+    "stride_hz_per_foot": [
+     0.45,
+     1.34,
+     1.79,
+     1.56
+    ],
+    "stride_len_m": 0.331,
+    "swing_s": 0.1,
+    "stance_s": 0.41,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 9,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.12,
+    "window_s": 4.1,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.44,
+    "stride_hz": 1.16,
+    "stride_hz_per_foot": [
+     0.49,
+     0.73,
+     1.22,
+     2.2
+    ],
+    "stride_len_m": 0.306,
+    "swing_s": 0.1,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 10,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.86,
+    "window_s": 4.86,
+    "n_ticks_50hz": 999,
+    "progress_m": 11.96,
+    "stride_hz": 1.34,
+    "stride_hz_per_foot": [
+     0.62,
+     0.82,
+     1.85,
+     2.06
+    ],
+    "stride_len_m": 0.319,
+    "swing_s": 0.12,
+    "stance_s": 0.42,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 11,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.22,
+    "window_s": 4.2,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.34,
+    "stride_hz": 1.37,
+    "stride_hz_per_foot": [
+     0.24,
+     1.19,
+     1.9,
+     2.14
+    ],
+    "stride_len_m": 0.295,
+    "swing_s": 0.12,
+    "stance_s": 0.38,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 12,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.38,
+    "window_s": 4.38,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.27,
+    "stride_hz": 1.48,
+    "stride_hz_per_foot": [
+     0.46,
+     1.37,
+     2.05,
+     2.05
+    ],
+    "stride_len_m": 0.313,
+    "swing_s": 0.1,
+    "stance_s": 0.39,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 13,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.68,
+    "window_s": 4.66,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.01,
+    "stride_hz": 1.45,
+    "stride_hz_per_foot": [
+     0.64,
+     1.29,
+     1.72,
+     2.15
+    ],
+    "stride_len_m": 0.323,
+    "swing_s": 0.12,
+    "stance_s": 0.42,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 14,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.48,
+    "window_s": 4.48,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.08,
+    "stride_hz": 1.28,
+    "stride_hz_per_foot": [
+     0.0,
+     1.12,
+     2.01,
+     2.01
+    ],
+    "stride_len_m": 0.322,
+    "swing_s": 0.12,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "flat",
+    "env": 15,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.42,
+    "window_s": 4.42,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.27,
+    "stride_hz": 1.24,
+    "stride_hz_per_foot": [
+     0.45,
+     1.13,
+     1.58,
+     1.81
+    ],
+    "stride_len_m": 0.347,
+    "swing_s": 0.11,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   }
+  ],
+  "g1_none|stairs_up_10": [
+   {
+    "cell": "stairs_up_10",
+    "env": 0,
+    "success": true,
+    "fall": false,
+    "t_cross": 7.5,
+    "window_s": 6.5,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.85,
+    "stride_hz": 1.65,
+    "stride_hz_per_foot": [
+     1.69,
+     1.54,
+     1.69,
+     1.69
+    ],
+    "stride_len_m": 0.262,
+    "swing_s": 0.16,
+    "stance_s": 0.39,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 8.194,
+    "min_gap_edge_cm": 3.803,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": "first"
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 1,
+    "success": true,
+    "fall": false,
+    "t_cross": 6.08,
+    "window_s": 5.06,
+    "n_ticks_50hz": 999,
+    "progress_m": 11.64,
+    "stride_hz": 1.88,
+    "stride_hz_per_foot": [
+     1.98,
+     1.78,
+     1.98,
+     1.78
+    ],
+    "stride_len_m": 0.273,
+    "swing_s": 0.14,
+    "stance_s": 0.36,
+    "n_up_swings": 25,
+    "apex_over_top_cm": 8.164,
+    "min_gap_edge_cm": 4.87,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 1,
+    "events": [
+     {
+      "cls": "shin",
+      "t": 4.04,
+      "dur_s": 0.06,
+      "x": 2.39,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 2,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.84,
+    "window_s": 4.84,
+    "n_ticks_50hz": 999,
+    "progress_m": 11.85,
+    "stride_hz": 1.6,
+    "stride_hz_per_foot": [
+     1.65,
+     1.65,
+     1.45,
+     1.65
+    ],
+    "stride_len_m": 0.328,
+    "swing_s": 0.18,
+    "stance_s": 0.34,
+    "n_up_swings": 23,
+    "apex_over_top_cm": 6.211,
+    "min_gap_edge_cm": 4.918,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 3,
+    "success": true,
+    "fall": false,
+    "t_cross": 6.58,
+    "window_s": 5.56,
+    "n_ticks_50hz": 999,
+    "progress_m": 11.04,
+    "stride_hz": 1.75,
+    "stride_hz_per_foot": [
+     1.98,
+     1.44,
+     1.44,
+     2.16
+    ],
+    "stride_len_m": 0.249,
+    "swing_s": 0.16,
+    "stance_s": 0.38,
+    "n_up_swings": 25,
+    "apex_over_top_cm": 7.948,
+    "min_gap_edge_cm": 4.396,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 4,
+    "success": true,
+    "fall": false,
+    "t_cross": 6.74,
+    "window_s": 5.72,
+    "n_ticks_50hz": 999,
+    "progress_m": 11.0,
+    "stride_hz": 1.79,
+    "stride_hz_per_foot": [
+     1.92,
+     1.57,
+     1.57,
+     2.1
+    ],
+    "stride_len_m": 0.27,
+    "swing_s": 0.18,
+    "stance_s": 0.36,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 7.74,
+    "min_gap_edge_cm": 4.904,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 2,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 3,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.14,
+      "dur_s": 0.38,
+      "x": 1.78,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 3.54,
+      "dur_s": 0.02,
+      "x": 1.77,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.4,
+      "dur_s": 0.02,
+      "x": 1.76,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 5,
+    "success": true,
+    "fall": false,
+    "t_cross": 10.34,
+    "window_s": 9.34,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.17,
+    "stride_hz": 1.55,
+    "stride_hz_per_foot": [
+     1.5,
+     1.61,
+     1.5,
+     1.61
+    ],
+    "stride_len_m": 0.166,
+    "swing_s": 0.16,
+    "stance_s": 0.38,
+    "n_up_swings": 28,
+    "apex_over_top_cm": 7.522,
+    "min_gap_edge_cm": 3.991,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 1,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.0,
+      "dur_s": 0.04,
+      "x": 1.24,
+      "in_window": true
+     }
+    ],
+    "pick": "+minprog"
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 6,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.26,
+    "window_s": 7.26,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.33,
+    "stride_hz": 1.55,
+    "stride_hz_per_foot": [
+     1.24,
+     1.65,
+     1.52,
+     1.79
+    ],
+    "stride_len_m": 0.243,
+    "swing_s": 0.14,
+    "stance_s": 0.36,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 6.208,
+    "min_gap_edge_cm": 5.535,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 7,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.92,
+    "window_s": 7.92,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.97,
+    "stride_hz": 1.7,
+    "stride_hz_per_foot": [
+     1.77,
+     1.39,
+     2.02,
+     1.64
+    ],
+    "stride_len_m": 0.202,
+    "swing_s": 0.14,
+    "stance_s": 0.37,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 6.605,
+    "min_gap_edge_cm": 4.288,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 2,
+     "shin": 6
+    },
+    "body_contact_events_in_window": 8,
+    "events": [
+     {
+      "cls": "thigh",
+      "t": 3.64,
+      "dur_s": 0.02,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 7.02,
+      "dur_s": 0.06,
+      "x": 2.39,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.64,
+      "dur_s": 0.04,
+      "x": 1.76,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.3,
+      "dur_s": 0.04,
+      "x": 2.04,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.52,
+      "dur_s": 0.04,
+      "x": 2.41,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.62,
+      "dur_s": 0.1,
+      "x": 2.44,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 6.26,
+      "dur_s": 0.62,
+      "x": 2.43,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.02,
+      "dur_s": 0.06,
+      "x": 2.39,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 8,
+    "success": true,
+    "fall": false,
+    "t_cross": 6.94,
+    "window_s": 5.94,
+    "n_ticks_50hz": 999,
+    "progress_m": 11.21,
+    "stride_hz": 1.68,
+    "stride_hz_per_foot": [
+     1.52,
+     1.52,
+     2.02,
+     1.68
+    ],
+    "stride_len_m": 0.295,
+    "swing_s": 0.15,
+    "stance_s": 0.42,
+    "n_up_swings": 25,
+    "apex_over_top_cm": 7.659,
+    "min_gap_edge_cm": 4.323,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 9,
+    "success": true,
+    "fall": false,
+    "t_cross": 7.86,
+    "window_s": 6.86,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.43,
+    "stride_hz": 1.64,
+    "stride_hz_per_foot": [
+     1.6,
+     1.31,
+     1.75,
+     1.9
+    ],
+    "stride_len_m": 0.277,
+    "swing_s": 0.14,
+    "stance_s": 0.39,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 5.47,
+    "min_gap_edge_cm": 4.58,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 10,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.78,
+    "window_s": 7.76,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.95,
+    "stride_hz": 1.74,
+    "stride_hz_per_foot": [
+     1.42,
+     1.8,
+     1.93,
+     1.8
+    ],
+    "stride_len_m": 0.23,
+    "swing_s": 0.14,
+    "stance_s": 0.38,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 7.236,
+    "min_gap_edge_cm": 4.7,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 2
+    },
+    "body_contact_events_in_window": 3,
+    "events": [
+     {
+      "cls": "thigh",
+      "t": 2.94,
+      "dur_s": 0.04,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.92,
+      "dur_s": 0.08,
+      "x": 1.41,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.98,
+      "dur_s": 0.06,
+      "x": 1.95,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 11,
+    "success": true,
+    "fall": false,
+    "t_cross": 7.68,
+    "window_s": 6.66,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.74,
+    "stride_hz": 1.65,
+    "stride_hz_per_foot": [
+     1.5,
+     1.8,
+     1.8,
+     1.5
+    ],
+    "stride_len_m": 0.227,
+    "swing_s": 0.17,
+    "stance_s": 0.37,
+    "n_up_swings": 24,
+    "apex_over_top_cm": 7.071,
+    "min_gap_edge_cm": 5.196,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 1,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.52,
+      "dur_s": 0.02,
+      "x": 1.2,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 12,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.54,
+    "window_s": 7.52,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.84,
+    "stride_hz": 1.63,
+    "stride_hz_per_foot": [
+     1.46,
+     1.99,
+     1.73,
+     1.33
+    ],
+    "stride_len_m": 0.218,
+    "swing_s": 0.16,
+    "stance_s": 0.38,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 7.571,
+    "min_gap_edge_cm": 4.568,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 1,
+    "events": [
+     {
+      "cls": "shin",
+      "t": 6.48,
+      "dur_s": 0.04,
+      "x": 2.39,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 13,
+    "success": true,
+    "fall": false,
+    "t_cross": 7.26,
+    "window_s": 6.26,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.91,
+    "stride_hz": 1.72,
+    "stride_hz_per_foot": [
+     1.44,
+     1.76,
+     1.92,
+     1.76
+    ],
+    "stride_len_m": 0.237,
+    "swing_s": 0.18,
+    "stance_s": 0.42,
+    "n_up_swings": 25,
+    "apex_over_top_cm": 7.072,
+    "min_gap_edge_cm": 4.216,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 3,
+     "shin": 4
+    },
+    "body_contact_events_in_window": 7,
+    "events": [
+     {
+      "cls": "thigh",
+      "t": 2.1,
+      "dur_s": 0.04,
+      "x": 1.16,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 3.44,
+      "dur_s": 0.04,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 4.0,
+      "dur_s": 0.04,
+      "x": 1.97,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.1,
+      "dur_s": 0.04,
+      "x": 1.16,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.44,
+      "dur_s": 0.04,
+      "x": 1.74,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.0,
+      "dur_s": 0.02,
+      "x": 1.97,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.04,
+      "dur_s": 0.02,
+      "x": 1.98,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 14,
+    "success": true,
+    "fall": false,
+    "t_cross": 6.92,
+    "window_s": 5.92,
+    "n_ticks_50hz": 999,
+    "progress_m": 11.15,
+    "stride_hz": 1.73,
+    "stride_hz_per_foot": [
+     1.52,
+     1.69,
+     2.03,
+     1.69
+    ],
+    "stride_len_m": 0.259,
+    "swing_s": 0.16,
+    "stance_s": 0.4,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 7.184,
+    "min_gap_edge_cm": 4.632,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 1,
+    "events": [
+     {
+      "cls": "shin",
+      "t": 6.2,
+      "dur_s": 0.04,
+      "x": 2.89,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 15,
+    "success": true,
+    "fall": false,
+    "t_cross": 7.4,
+    "window_s": 6.4,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.93,
+    "stride_hz": 1.64,
+    "stride_hz_per_foot": [
+     1.25,
+     1.72,
+     1.88,
+     1.72
+    ],
+    "stride_len_m": 0.28,
+    "swing_s": 0.15,
+    "stance_s": 0.39,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 8.101,
+    "min_gap_edge_cm": 4.603,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 1,
+    "events": [
+     {
+      "cls": "shin",
+      "t": 6.04,
+      "dur_s": 0.02,
+      "x": 2.61,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   }
+  ],
+  "g1_none|stairs_up_15": [
+   {
+    "cell": "stairs_up_15",
+    "env": 0,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.43,
+    "stride_hz": 0.17,
+    "stride_hz_per_foot": [
+     0.05,
+     0.21,
+     0.21,
+     0.21
+    ],
+    "stride_len_m": 0.14,
+    "swing_s": 0.14,
+    "stance_s": 0.32,
+    "n_up_swings": 2,
+    "apex_over_top_cm": 11.782,
+    "min_gap_edge_cm": 6.36,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 2,
+    "events": [
+     {
+      "cls": "thigh",
+      "t": 2.26,
+      "dur_s": 0.02,
+      "x": 1.17,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.26,
+      "dur_s": 0.04,
+      "x": 1.17,
+      "in_window": true
+     }
+    ],
+    "pick": "first"
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 1,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.43,
+    "stride_hz": 0.14,
+    "stride_hz_per_foot": [
+     0.16,
+     0.16,
+     0.16,
+     0.11
+    ],
+    "stride_len_m": 0.271,
+    "swing_s": 0.16,
+    "stance_s": 0.32,
+    "n_up_swings": 2,
+    "apex_over_top_cm": 11.369,
+    "min_gap_edge_cm": 6.162,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": "+minprog"
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 2,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.43,
+    "stride_hz": 0.17,
+    "stride_hz_per_foot": [
+     0.16,
+     0.11,
+     0.16,
+     0.26
+    ],
+    "stride_len_m": 0.238,
+    "swing_s": 0.12,
+    "stance_s": 0.31,
+    "n_up_swings": 2,
+    "apex_over_top_cm": 3.759,
+    "min_gap_edge_cm": 2.567,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 3,
+    "success": true,
+    "fall": false,
+    "t_cross": 7.92,
+    "window_s": 6.92,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.37,
+    "stride_hz": 1.55,
+    "stride_hz_per_foot": [
+     1.59,
+     1.59,
+     1.45,
+     1.59
+    ],
+    "stride_len_m": 0.249,
+    "swing_s": 0.18,
+    "stance_s": 0.4,
+    "n_up_swings": 27,
+    "apex_over_top_cm": 9.84,
+    "min_gap_edge_cm": 6.267,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 4
+    },
+    "body_contact_events_in_window": 4,
+    "events": [
+     {
+      "cls": "shin",
+      "t": 2.68,
+      "dur_s": 0.02,
+      "x": 1.39,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.48,
+      "dur_s": 0.02,
+      "x": 1.65,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.44,
+      "dur_s": 0.02,
+      "x": 2.02,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.64,
+      "dur_s": 0.02,
+      "x": 2.51,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 4,
+    "success": true,
+    "fall": false,
+    "t_cross": 7.9,
+    "window_s": 6.9,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.75,
+    "stride_hz": 1.67,
+    "stride_hz_per_foot": [
+     1.45,
+     1.59,
+     1.59,
+     2.03
+    ],
+    "stride_len_m": 0.222,
+    "swing_s": 0.16,
+    "stance_s": 0.38,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 7.435,
+    "min_gap_edge_cm": 5.514,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 2
+    },
+    "body_contact_events_in_window": 2,
+    "events": [
+     {
+      "cls": "shin",
+      "t": 3.14,
+      "dur_s": 0.04,
+      "x": 1.41,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 6.28,
+      "dur_s": 0.06,
+      "x": 2.58,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 5,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.46,
+    "window_s": 7.46,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.3,
+    "stride_hz": 1.71,
+    "stride_hz_per_foot": [
+     1.74,
+     1.21,
+     1.47,
+     2.41
+    ],
+    "stride_len_m": 0.233,
+    "swing_s": 0.16,
+    "stance_s": 0.4,
+    "n_up_swings": 28,
+    "apex_over_top_cm": 7.929,
+    "min_gap_edge_cm": 6.794,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 4
+    },
+    "body_contact_events_in_window": 5,
+    "events": [
+     {
+      "cls": "thigh",
+      "t": 7.96,
+      "dur_s": 0.04,
+      "x": 3.02,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.1,
+      "dur_s": 0.04,
+      "x": 1.62,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.72,
+      "dur_s": 0.02,
+      "x": 1.91,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.52,
+      "dur_s": 0.02,
+      "x": 2.81,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.96,
+      "dur_s": 0.06,
+      "x": 3.02,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 6,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.26,
+    "window_s": 7.26,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.91,
+    "stride_hz": 1.55,
+    "stride_hz_per_foot": [
+     1.52,
+     1.52,
+     1.65,
+     1.52
+    ],
+    "stride_len_m": 0.219,
+    "swing_s": 0.18,
+    "stance_s": 0.36,
+    "n_up_swings": 25,
+    "apex_over_top_cm": 4.957,
+    "min_gap_edge_cm": 5.257,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 3
+    },
+    "body_contact_events_in_window": 5,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.74,
+      "dur_s": 0.12,
+      "x": 1.42,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 7.54,
+      "dur_s": 0.04,
+      "x": 2.95,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.1,
+      "dur_s": 0.1,
+      "x": 2.0,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.9,
+      "dur_s": 0.08,
+      "x": 2.34,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.54,
+      "dur_s": 0.06,
+      "x": 2.95,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 7,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.44,
+    "stride_hz": 0.26,
+    "stride_hz_per_foot": [
+     0.21,
+     0.26,
+     0.21,
+     0.37
+    ],
+    "stride_len_m": 0.225,
+    "swing_s": 0.11,
+    "stance_s": 0.31,
+    "n_up_swings": 2,
+    "apex_over_top_cm": 7.853,
+    "min_gap_edge_cm": 6.234,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 8,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.16,
+    "window_s": 7.14,
+    "n_ticks_50hz": 999,
+    "progress_m": 6.38,
+    "stride_hz": 1.61,
+    "stride_hz_per_foot": [
+     1.54,
+     1.68,
+     1.68,
+     1.54
+    ],
+    "stride_len_m": 0.219,
+    "swing_s": 0.2,
+    "stance_s": 0.37,
+    "n_up_swings": 25,
+    "apex_over_top_cm": 8.084,
+    "min_gap_edge_cm": 5.577,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 1,
+    "events": [
+     {
+      "cls": "head",
+      "t": 7.06,
+      "dur_s": 0.1,
+      "x": 2.89,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 14.16,
+      "dur_s": 0.02,
+      "x": 3.29,
+      "in_window": false
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 9,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.53,
+    "stride_hz": 0.32,
+    "stride_hz_per_foot": [
+     0.32,
+     0.21,
+     0.47,
+     0.26
+    ],
+    "stride_len_m": 0.047,
+    "swing_s": 0.17,
+    "stance_s": 0.4,
+    "n_up_swings": 5,
+    "apex_over_top_cm": 5.296,
+    "min_gap_edge_cm": 6.901,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 10,
+    "success": true,
+    "fall": false,
+    "t_cross": 9.76,
+    "window_s": 8.76,
+    "n_ticks_50hz": 999,
+    "progress_m": 5.28,
+    "stride_hz": 1.57,
+    "stride_hz_per_foot": [
+     1.94,
+     1.26,
+     1.37,
+     1.71
+    ],
+    "stride_len_m": 0.162,
+    "swing_s": 0.16,
+    "stance_s": 0.36,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 7.194,
+    "min_gap_edge_cm": 5.65,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 2,
+     "shin": 5
+    },
+    "body_contact_events_in_window": 5,
+    "events": [
+     {
+      "cls": "head",
+      "t": 4.3,
+      "dur_s": 0.08,
+      "x": 1.94,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 8.06,
+      "dur_s": 0.08,
+      "x": 2.65,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 10.32,
+      "dur_s": 0.04,
+      "x": 3.28,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 2.76,
+      "dur_s": 0.02,
+      "x": 1.33,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.24,
+      "dur_s": 0.02,
+      "x": 1.56,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 8.04,
+      "dur_s": 0.1,
+      "x": 2.66,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 10.3,
+      "dur_s": 0.08,
+      "x": 3.28,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 16.7,
+      "dur_s": 0.04,
+      "x": 3.34,
+      "in_window": false
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 11,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.82,
+    "window_s": 7.8,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.54,
+    "stride_hz": 1.7,
+    "stride_hz_per_foot": [
+     1.54,
+     1.79,
+     1.92,
+     1.54
+    ],
+    "stride_len_m": 0.212,
+    "swing_s": 0.18,
+    "stance_s": 0.38,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 10.362,
+    "min_gap_edge_cm": 6.589,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 5
+    },
+    "body_contact_events_in_window": 7,
+    "events": [
+     {
+      "cls": "head",
+      "t": 3.22,
+      "dur_s": 0.02,
+      "x": 1.33,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 6.74,
+      "dur_s": 0.08,
+      "x": 2.31,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.66,
+      "dur_s": 0.04,
+      "x": 1.41,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.34,
+      "dur_s": 0.02,
+      "x": 1.68,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.04,
+      "dur_s": 0.06,
+      "x": 1.97,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.72,
+      "dur_s": 0.06,
+      "x": 2.06,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 6.74,
+      "dur_s": 0.1,
+      "x": 2.31,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 12,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.68,
+    "window_s": 7.68,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.09,
+    "stride_hz": 1.33,
+    "stride_hz_per_foot": [
+     1.3,
+     1.04,
+     1.3,
+     1.69
+    ],
+    "stride_len_m": 0.248,
+    "swing_s": 0.18,
+    "stance_s": 0.44,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 9.138,
+    "min_gap_edge_cm": 6.731,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 3
+    },
+    "body_contact_events_in_window": 3,
+    "events": [
+     {
+      "cls": "shin",
+      "t": 1.74,
+      "dur_s": 0.02,
+      "x": 1.14,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.38,
+      "dur_s": 0.02,
+      "x": 1.63,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 6.06,
+      "dur_s": 0.1,
+      "x": 2.34,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 13,
+    "success": true,
+    "fall": false,
+    "t_cross": 10.88,
+    "window_s": 9.88,
+    "n_ticks_50hz": 999,
+    "progress_m": 8.78,
+    "stride_hz": 1.54,
+    "stride_hz_per_foot": [
+     1.42,
+     1.21,
+     1.62,
+     1.92
+    ],
+    "stride_len_m": 0.201,
+    "swing_s": 0.16,
+    "stance_s": 0.37,
+    "n_up_swings": 29,
+    "apex_over_top_cm": 7.531,
+    "min_gap_edge_cm": 5.253,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 2,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 2
+    },
+    "body_contact_events_in_window": 5,
+    "events": [
+     {
+      "cls": "head",
+      "t": 4.04,
+      "dur_s": 0.1,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 4.24,
+      "dur_s": 0.36,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 7.74,
+      "dur_s": 0.04,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.66,
+      "dur_s": 0.02,
+      "x": 2.08,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.76,
+      "dur_s": 0.08,
+      "x": 2.05,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 14,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.81,
+    "stride_hz": 0.45,
+    "stride_hz_per_foot": [
+     0.42,
+     0.37,
+     0.63,
+     0.37
+    ],
+    "stride_len_m": 0.088,
+    "swing_s": 0.14,
+    "stance_s": 0.43,
+    "n_up_swings": 9,
+    "apex_over_top_cm": 4.094,
+    "min_gap_edge_cm": 7.281,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 1,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 1,
+    "events": [
+     {
+      "cls": "head",
+      "t": 6.52,
+      "dur_s": 0.02,
+      "x": 1.75,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 15,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.44,
+    "stride_hz": 0.21,
+    "stride_hz_per_foot": [
+     0.16,
+     0.21,
+     0.21,
+     0.26
+    ],
+    "stride_len_m": 0.18,
+    "swing_s": 0.14,
+    "stance_s": 0.3,
+    "n_up_swings": 2,
+    "apex_over_top_cm": 7.847,
+    "min_gap_edge_cm": 6.344,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 2,
+    "events": [
+     {
+      "cls": "thigh",
+      "t": 2.18,
+      "dur_s": 0.08,
+      "x": 1.15,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.18,
+      "dur_s": 0.08,
+      "x": 1.15,
+      "in_window": true
+     }
+    ],
+    "pick": ""
+   }
+  ],
+  "teacher|flat": [
+   {
+    "cell": "flat",
+    "env": 0,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.6,
+    "window_s": 4.58,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.31,
+    "stride_hz": 1.64,
+    "stride_hz_per_foot": [
+     1.09,
+     1.75,
+     1.75,
+     1.97
+    ],
+    "stride_len_m": 0.331,
+    "swing_s": 0.12,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": "first+minprog"
+   },
+   {
+    "cell": "flat",
+    "env": 4,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.5,
+    "window_s": 4.5,
+    "n_ticks_50hz": 999,
+    "progress_m": 12.37,
+    "stride_hz": 1.56,
+    "stride_hz_per_foot": [
+     0.67,
+     1.78,
+     1.78,
+     2.0
+    ],
+    "stride_len_m": 0.33,
+    "swing_s": 0.12,
+    "stance_s": 0.4,
+    "n_up_swings": 0,
+    "apex_over_top_cm": null,
+    "min_gap_edge_cm": null,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 0
+    },
+    "body_contact_events_in_window": 0,
+    "events": [],
+    "pick": ""
+   }
+  ],
+  "teacher|stairs_up_10": [
+   {
+    "cell": "stairs_up_10",
+    "env": 0,
+    "success": true,
+    "fall": false,
+    "t_cross": 5.74,
+    "window_s": 4.72,
+    "n_ticks_50hz": 999,
+    "progress_m": 11.28,
+    "stride_hz": 1.96,
+    "stride_hz_per_foot": [
+     2.33,
+     1.91,
+     1.91,
+     1.69
+    ],
+    "stride_len_m": 0.296,
+    "swing_s": 0.14,
+    "stance_s": 0.37,
+    "n_up_swings": 24,
+    "apex_over_top_cm": 3.595,
+    "min_gap_edge_cm": 3.789,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 3,
+     "shin": 11
+    },
+    "body_contact_events_in_window": 2,
+    "events": [
+     {
+      "cls": "thigh",
+      "t": 9.16,
+      "dur_s": 0.08,
+      "x": 5.34,
+      "in_window": false
+     },
+     {
+      "cls": "thigh",
+      "t": 10.92,
+      "dur_s": 0.06,
+      "x": 6.25,
+      "in_window": false
+     },
+     {
+      "cls": "thigh",
+      "t": 11.52,
+      "dur_s": 0.06,
+      "x": 6.53,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 1.88,
+      "dur_s": 0.06,
+      "x": 1.15,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.08,
+      "dur_s": 0.02,
+      "x": 2.34,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 8.86,
+      "dur_s": 0.12,
+      "x": 5.18,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 9.1,
+      "dur_s": 0.06,
+      "x": 5.31,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 9.18,
+      "dur_s": 0.06,
+      "x": 5.35,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 9.96,
+      "dur_s": 0.18,
+      "x": 5.72,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 10.22,
+      "dur_s": 0.1,
+      "x": 5.86,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 10.92,
+      "dur_s": 0.04,
+      "x": 6.25,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 11.38,
+      "dur_s": 0.24,
+      "x": 6.47,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 12.0,
+      "dur_s": 0.08,
+      "x": 6.8,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 12.1,
+      "dur_s": 0.04,
+      "x": 6.85,
+      "in_window": false
+     }
+    ],
+    "pick": "first"
+   },
+   {
+    "cell": "stairs_up_10",
+    "env": 4,
+    "success": true,
+    "fall": false,
+    "t_cross": 7.04,
+    "window_s": 6.02,
+    "n_ticks_50hz": 999,
+    "progress_m": 10.13,
+    "stride_hz": 1.74,
+    "stride_hz_per_foot": [
+     1.33,
+     1.66,
+     1.99,
+     1.99
+    ],
+    "stride_len_m": 0.258,
+    "swing_s": 0.16,
+    "stance_s": 0.38,
+    "n_up_swings": 24,
+    "apex_over_top_cm": 5.806,
+    "min_gap_edge_cm": 2.997,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 1,
+     "shin": 9
+    },
+    "body_contact_events_in_window": 2,
+    "events": [
+     {
+      "cls": "thigh",
+      "t": 10.48,
+      "dur_s": 0.06,
+      "x": 5.23,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 1.92,
+      "dur_s": 0.04,
+      "x": 1.13,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.54,
+      "dur_s": 0.82,
+      "x": 1.48,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 7.16,
+      "dur_s": 0.08,
+      "x": 3.31,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 10.32,
+      "dur_s": 0.16,
+      "x": 5.15,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 10.5,
+      "dur_s": 0.02,
+      "x": 5.25,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 11.1,
+      "dur_s": 0.1,
+      "x": 5.58,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 11.88,
+      "dur_s": 0.02,
+      "x": 5.99,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 13.1,
+      "dur_s": 0.14,
+      "x": 6.62,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 13.88,
+      "dur_s": 0.08,
+      "x": 7.06,
+      "in_window": false
+     }
+    ],
+    "pick": "+minprog"
+   }
+  ],
+  "teacher|stairs_up_15": [
+   {
+    "cell": "stairs_up_15",
+    "env": 0,
+    "success": false,
+    "fall": false,
+    "t_cross": -1.0,
+    "window_s": 18.98,
+    "n_ticks_50hz": 999,
+    "progress_m": 1.42,
+    "stride_hz": 0.14,
+    "stride_hz_per_foot": [
+     0.16,
+     0.16,
+     0.16,
+     0.11
+    ],
+    "stride_len_m": 0.267,
+    "swing_s": 0.12,
+    "stance_s": 0.34,
+    "n_up_swings": 2,
+    "apex_over_top_cm": 6.49,
+    "min_gap_edge_cm": 9.671,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 0,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 0,
+     "shin": 1
+    },
+    "body_contact_events_in_window": 1,
+    "events": [
+     {
+      "cls": "shin",
+      "t": 2.38,
+      "dur_s": 17.6,
+      "x": 1.38,
+      "in_window": true
+     }
+    ],
+    "pick": "first+minprog"
+   },
+   {
+    "cell": "stairs_up_15",
+    "env": 4,
+    "success": true,
+    "fall": false,
+    "t_cross": 8.26,
+    "window_s": 7.26,
+    "n_ticks_50hz": 999,
+    "progress_m": 9.39,
+    "stride_hz": 1.38,
+    "stride_hz_per_foot": [
+     1.52,
+     1.24,
+     1.24,
+     1.52
+    ],
+    "stride_len_m": 0.246,
+    "swing_s": 0.18,
+    "stance_s": 0.45,
+    "n_up_swings": 26,
+    "apex_over_top_cm": 8.737,
+    "min_gap_edge_cm": 4.349,
+    "up_swings_gap_lt1cm": 0,
+    "body_contact_events": {
+     "head": 2,
+     "trunk": 0,
+     "hip": 0,
+     "thigh": 3,
+     "shin": 19
+    },
+    "body_contact_events_in_window": 11,
+    "events": [
+     {
+      "cls": "head",
+      "t": 2.0,
+      "dur_s": 0.02,
+      "x": 1.16,
+      "in_window": true
+     },
+     {
+      "cls": "head",
+      "t": 7.42,
+      "dur_s": 0.12,
+      "x": 2.91,
+      "in_window": true
+     },
+     {
+      "cls": "thigh",
+      "t": 11.96,
+      "dur_s": 0.06,
+      "x": 5.37,
+      "in_window": false
+     },
+     {
+      "cls": "thigh",
+      "t": 14.12,
+      "dur_s": 0.02,
+      "x": 6.34,
+      "in_window": false
+     },
+     {
+      "cls": "thigh",
+      "t": 15.24,
+      "dur_s": 0.08,
+      "x": 6.87,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 1.9,
+      "dur_s": 0.12,
+      "x": 1.12,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 2.86,
+      "dur_s": 0.66,
+      "x": 1.44,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.8,
+      "dur_s": 0.02,
+      "x": 1.59,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 3.84,
+      "dur_s": 0.02,
+      "x": 1.6,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.14,
+      "dur_s": 0.1,
+      "x": 1.75,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.5,
+      "dur_s": 0.02,
+      "x": 1.92,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 4.74,
+      "dur_s": 0.18,
+      "x": 2.05,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.24,
+      "dur_s": 0.04,
+      "x": 2.18,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 5.78,
+      "dur_s": 0.26,
+      "x": 2.33,
+      "in_window": true
+     },
+     {
+      "cls": "shin",
+      "t": 11.8,
+      "dur_s": 0.26,
+      "x": 5.3,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 13.08,
+      "dur_s": 0.08,
+      "x": 5.86,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 13.22,
+      "dur_s": 0.06,
+      "x": 5.93,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 13.32,
+      "dur_s": 0.06,
+      "x": 5.98,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 13.88,
+      "dur_s": 0.02,
+      "x": 6.23,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 13.98,
+      "dur_s": 0.08,
+      "x": 6.28,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 14.34,
+      "dur_s": 0.1,
+      "x": 6.42,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 14.46,
+      "dur_s": 0.06,
+      "x": 6.48,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 15.2,
+      "dur_s": 0.02,
+      "x": 6.85,
+      "in_window": false
+     },
+     {
+      "cls": "shin",
+      "t": 15.24,
+      "dur_s": 0.08,
+      "x": 6.87,
+      "in_window": false
+     }
+    ],
+    "pick": ""
+   }
+  ]
+ },
+ "touch_tol_m": 0.015,
+ "up_step_m": 0.03
+}

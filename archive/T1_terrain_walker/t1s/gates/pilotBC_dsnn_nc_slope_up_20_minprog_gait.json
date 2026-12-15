@@ -1,0 +1,33 @@
+{
+ "steps": 93,
+ "t_end": 1.86,
+ "t_cross": -1.0,
+ "success": false,
+ "fall": true,
+ "forward_m": 0.588,
+ "commanded_m": 1.116,
+ "mean_speed": 0.316,
+ "base_h_median": 0.25,
+ "base_h_p10": 0.135,
+ "duty": [
+  0.5,
+  0.64,
+  0.06,
+  0.33
+ ],
+ "stride_hz": [
+  0.0,
+  0.0,
+  0.71,
+  1.43
+ ],
+ "diag_agree": 0.42,
+ "lateral_agree": 0.74,
+ "same_side_agree": 0.54,
+ "stance_slip_ms": 0.23,
+ "min_clear_swing_cm": 40.3,
+ "cell": "slope_up_20",
+ "pick": "minprog",
+ "env": 15,
+ "traj": "pilotBC_dsnn_nc.npz"
+}

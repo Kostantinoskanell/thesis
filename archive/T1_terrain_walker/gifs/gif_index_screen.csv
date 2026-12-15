@@ -1,0 +1,11 @@
+gif,arm,family,cell,rule,success_rate,episode_outcome
+screen_teacher_boxes_05_pass.gif,teacher,boxes,boxes_05,hardest level with success>=0.8,1.0,cross
+screen_teacher_flat_pass.gif,teacher,flat,flat,hardest level with success>=0.8,1.0,cross
+screen_teacher_gap_30_fail.gif,teacher,gap,gap_30,hardest level with a failure; first failed recorded ep,0.0,fail
+screen_teacher_obstacles_15_pass.gif,teacher,obstacles,obstacles_15,hardest level with success>=0.8,0.9375,cross
+screen_teacher_rough_08_pass.gif,teacher,rough,rough_08,hardest level with success>=0.8,1.0,cross
+screen_teacher_slope_down_40_pass.gif,teacher,slope_down,slope_down_40,hardest level with success>=0.8,1.0,cross
+screen_teacher_slope_up_40_pass.gif,teacher,slope_up,slope_up_40,hardest level with success>=0.8,0.9375,cross
+screen_teacher_stairs_down_25_pass.gif,teacher,stairs_down,stairs_down_25,hardest level with success>=0.8,0.9375,cross
+screen_teacher_stairs_up_10_pass.gif,teacher,stairs_up,stairs_up_10,hardest level with success>=0.8,1.0,cross
+screen_teacher_stairs_up_25_fail.gif,teacher,stairs_up,stairs_up_25,hardest level with a failure; first failed recorded ep,0.0,fail

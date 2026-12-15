@@ -66,3 +66,11 @@ archive/DA2_accumulate_write/amend3/screening/weightlog/
 
 # AMD/Xilinx installer files (never commit)
 /FPGAs_AdaptiveSoCs_*
+
+# T1 intermediate gate media (kept locally; indices/md/csv are committed)
+archive/T1_terrain_walker/t1s/gates/*.gif
+archive/T1_terrain_walker/t1s/gates/*.png
+archive/T1_terrain_walker/snn_gate/clips/
+archive/T1_terrain_walker/paused_students/*.gif
+archive/T1_terrain_walker/paused_students/*.png
+archive/T1_terrain_walker/t1s/final_clips/*.gif

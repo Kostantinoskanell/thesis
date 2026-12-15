@@ -119,3 +119,39 @@ the conference site; "venue UNVERIFIED" means preprint only._
 - **Fu, Cheng & Pathak (2022)**, Deep whole-body control (Regularized Online Adaptation, ROA), CoRL 2022, arXiv 2210.10044. Teacher and adapter are trained jointly, which closes the RMA realizability gap.
 - **Nahrendra, Yu & Myung (2023)**, DreamWaQ, ICRA 2023, arXiv 2301.10602. Asymmetric actor-critic with a context estimator (proprioceptive).
 - **Long, Wang, Li, Gao, Cao & Pang (2024)**, Hybrid Internal Model, ICLR 2024, arXiv 2312.11460. Disturbance estimation from the robot's response via contrastive learning.
+
+## T1-S sweep (2026-12-14): making the spiking terrain walker work (see `archive/T1_terrain_walker/PLAN.md` §8)
+Each entry was checked on 2026-12-14 against arXiv / PMLR. "Our use" says what T1-S takes from it and where it departs.
+- **Jiang, Zhang, Sun, Cao, Ma & Xu (2023/2024)**, Fully Spiking Neural Network for Legged Robots, arXiv 2310.05022 (v3 Sep 2024; venue UNVERIFIED).
+  - What it does: a PopSAN actor (population encoder, current-based two-decay LIF with hard reset, rectangular surrogate) is trained **from scratch with PPO** next to a deep (ANN) critic in Isaac Gym, on A1 / Cassie / MIT Humanoid.
+  - Terrains include pyramid stairs, slopes, discrete obstacles and stepping stones.
+  - It uses multi-stage temporal shrinking with auxiliary losses, and RMA / AMP variants.
+  - **No success rates per terrain, stair heights, hidden sizes or T are reported.** The SNN converges more slowly than the ANN to a comparable reward.
+  - *Our use:* the evidence that a PPO-trained spiking actor with an ANN critic can walk on stairs, and the from-scratch comparison arm. The paper does not show that DAgger alone suffices; our gates A/B show it does not.
+- **Tang, Kumar, Yoo & Michmizos (2020)**, PopSAN, CoRL 2020, PMLR 155:2016–2029, arXiv 2010.09635.
+  - Population-coded spiking actor plus a deep critic. Loihi inference 140× less energy than a TX2 deep actor at equal performance (MuJoCo gym tasks).
+  - *Our use:* the base actor (as in L9). T1-S replaces its deterministic rate encoder and spike-count decoder (see the next two entries).
+- **Rathi & Roy (2020/2023)**, DIET-SNN, IEEE TNNLS 34(6):3174–3182, arXiv 2008.03658.
+  - **Direct input encoding:** the first layer takes analog inputs as input current, so there is no separate spike encoder. Leak and threshold are trained per layer. Low-T (5) ImageNet accuracy.
+  - *Our use:* the direct-current input candidate, and learnable leak / threshold.
+- **Chen, Peng, Huang & Tian (2024)**, ILC-SAN, arXiv 2401.05444.
+  - Fully spiking actor with **membrane-voltage coding** of actions: non-spiking output neurons, whose membrane potential is the action.
+  - Intra-layer self / lateral connections in the output populations.
+  - Reaches mainstream DRL performance on MuJoCo gym.
+  - *Our use:* the membrane-potential (leaky-integrator) readout candidate instead of spike counts.
+- **Shenfeld, Hong, Tamar & Agrawal (2023)**, TGRL, ICML 2023, PMLR 202:31077–31093, arXiv 2307.03186.
+  - RL reward objective plus a teacher-imitation term. Its coefficient is adapted by comparing the main policy against an auxiliary reward-only policy: imitation weight goes up when following the teacher pays, down otherwise.
+  - *Our use:* the closed-loop stage is PPO (asymmetric privileged critic) plus an MSE term toward the teacher's action on **student-visited** states.
+  - The coefficient is balanced TGRL-style.
+  - Deviation: the balance signal is the student's own return / fall statistics, not a separately trained auxiliary policy, which would double GPU cost on one 8 GB GPU. This is stated wherever results are reported.
+- **Fu, Cheng & Pathak (2022)**, Deep Whole-Body Control, CoRL 2022 (oral), PMLR 205:138–149, arXiv 2210.10044.
+  - **Regularized Online Adaptation (ROA):** the adaptation module (history → latent) is trained *jointly* with the base policy.
+  - A regulariser pulls the privileged-encoder latent toward the adaptation estimate, and the estimate toward the latent, which closes RMA's two-phase realizability gap.
+  - *Our use:* spiking RMA in T1-S is ROA-style. The adaptation module is ReS-RMA-like (bipolar ALIF over proprio / reafference history).
+- **Seo et al. (2025)**, FastTD3, arXiv 2505.22642.
+  - Massively parallel off-policy TD3: large batches, distributional critic. Beats PPO on wall-clock for humanoid and rough-terrain tasks in Isaac Lab / MuJoCo Playground on one GPU.
+  - Follow-up: Seo et al., arXiv 2512.01996 (FastSAC, 15-minute humanoid sim-to-real).
+  - *Our use:* optional exploratory off-policy arm with the SNN actor, only if GPU budget remains. Never on the critical path.
+- **Kumar, Fu, Pathak & Malik (2021)**, RMA, RSS 2021, arXiv 2107.04034. Already in the T1 sweep. *Our use:* the two-phase baseline that ROA replaces.
+- **Rudin, He, Aurand & Hutter (2025)**, arXiv 2505.11164. Already in the T1 sweep: DAgger-merged experts stay below the experts on hard terrain until RL fine-tuning. *Our use:* independent support for "DAgger alone is not enough on hard terrain", consistent with our gates A/B.
+- Checked and not adopted: Hunter, Shuvo & Roy (2026), SANSAC, arXiv 2608.22729 (ICLR 2026 workshop). A spiking actor in SAC; the abstract names no tasks, so there is no legged / terrain evidence. Our search found no newer, better-supported SNN legged-locomotion method than Jiang et al. 2023.

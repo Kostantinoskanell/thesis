@@ -1,0 +1,493 @@
+{
+ "gate": {
+  "upright_flat": true,
+  "train_level_ge5": true,
+  "train_level": 6.031266,
+  "stairs_up_10_ge80": true,
+  "stairs_up_10": 1.0,
+  "PASS": true,
+  "note": "feet stepping on flat must also be confirmed in the flat GIF"
+ },
+ "cells": {
+  "flat": {
+   "family": "flat",
+   "level": 0.0,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.050575,
+   "height": 0.33569375,
+   "cot": 0.157775,
+   "max_prog": 3.2554375
+  },
+  "rough_02": {
+   "family": "rough",
+   "level": 0.02,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.05310625000000001,
+   "height": 0.33628749999999996,
+   "cot": 0.16390625,
+   "max_prog": 3.256125
+  },
+  "rough_04": {
+   "family": "rough",
+   "level": 0.04,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.05545625,
+   "height": 0.33704375,
+   "cot": 0.16335624999999998,
+   "max_prog": 3.254375
+  },
+  "rough_06": {
+   "family": "rough",
+   "level": 0.06,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.06274375,
+   "height": 0.33692500000000003,
+   "cot": 0.19424999999999998,
+   "max_prog": 3.2550625
+  },
+  "rough_08": {
+   "family": "rough",
+   "level": 0.08,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.06998125,
+   "height": 0.33387500000000003,
+   "cot": 0.24968125,
+   "max_prog": 3.2566875
+  },
+  "slope_up_10": {
+   "family": "slope_up",
+   "level": 0.1,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.06049375,
+   "height": 0.336175,
+   "cot": 0.20024375,
+   "max_prog": 3.2560625
+  },
+  "slope_down_10": {
+   "family": "slope_down",
+   "level": 0.1,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.049856250000000005,
+   "height": 0.335675,
+   "cot": 0.1257875,
+   "max_prog": 3.25525
+  },
+  "slope_up_20": {
+   "family": "slope_up",
+   "level": 0.2,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.05548125,
+   "height": 0.3332375,
+   "cot": 0.273725,
+   "max_prog": 3.2551875
+  },
+  "slope_down_20": {
+   "family": "slope_down",
+   "level": 0.2,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.051443749999999996,
+   "height": 0.33904375,
+   "cot": 0.1053375,
+   "max_prog": 3.2560624999999996
+  },
+  "slope_up_30": {
+   "family": "slope_up",
+   "level": 0.3,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.07221875,
+   "height": 0.32313749999999997,
+   "cot": 0.38634999999999997,
+   "max_prog": 3.2544999999999997
+  },
+  "slope_down_30": {
+   "family": "slope_down",
+   "level": 0.3,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.0600375,
+   "height": 0.34424375,
+   "cot": 0.09990625,
+   "max_prog": 3.256625
+  },
+  "slope_up_40": {
+   "family": "slope_up",
+   "level": 0.4,
+   "n": 16,
+   "success": 0.9375,
+   "ci": [
+    0.7167073163197013,
+    0.9888809426916687
+   ],
+   "falls": 0,
+   "vel_err": 0.15295,
+   "height": 0.31249375,
+   "cot": 0.56146875,
+   "max_prog": 3.1858125
+  },
+  "slope_down_40": {
+   "family": "slope_down",
+   "level": 0.4,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.07446250000000001,
+   "height": 0.34685625000000003,
+   "cot": 0.0967375,
+   "max_prog": 3.255
+  },
+  "stairs_up_05": {
+   "family": "stairs_up",
+   "level": 0.05,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.06034375,
+   "height": 0.338075,
+   "cot": 0.3366625,
+   "max_prog": 3.2563750000000002
+  },
+  "stairs_down_05": {
+   "family": "stairs_down",
+   "level": 0.05,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.05219375,
+   "height": 0.33063125,
+   "cot": 0.1389,
+   "max_prog": 3.255375
+  },
+  "stairs_up_10": {
+   "family": "stairs_up",
+   "level": 0.1,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.14355,
+   "height": 0.31213124999999997,
+   "cot": 0.79359375,
+   "max_prog": 3.2544375
+  },
+  "stairs_down_10": {
+   "family": "stairs_down",
+   "level": 0.1,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.08009375,
+   "height": 0.33524375,
+   "cot": 0.15834375,
+   "max_prog": 3.2549375
+  },
+  "stairs_up_15": {
+   "family": "stairs_up",
+   "level": 0.15,
+   "n": 16,
+   "success": 0.1875,
+   "ci": [
+    0.06591478773586765,
+    0.4300935986845823
+   ],
+   "falls": 0,
+   "vel_err": 0.53384375,
+   "height": 0.27553125,
+   "cot": 1.46028,
+   "max_prog": 1.82475
+  },
+  "stairs_down_15": {
+   "family": "stairs_down",
+   "level": 0.15,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.11685625,
+   "height": 0.336875,
+   "cot": 0.202625,
+   "max_prog": 3.2539375
+  },
+  "stairs_up_20": {
+   "family": "stairs_up",
+   "level": 0.2,
+   "n": 16,
+   "success": 0.0,
+   "ci": [
+    0.0,
+    0.19361341827271994
+   ],
+   "falls": 0,
+   "vel_err": 0.58753125,
+   "height": 0.26944375,
+   "cot": null,
+   "max_prog": 1.32075
+  },
+  "stairs_down_20": {
+   "family": "stairs_down",
+   "level": 0.2,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.153875,
+   "height": 0.3438875,
+   "cot": 0.20060624999999999,
+   "max_prog": 3.2543749999999996
+  },
+  "stairs_up_25": {
+   "family": "stairs_up",
+   "level": 0.25,
+   "n": 16,
+   "success": 0.0,
+   "ci": [
+    0.0,
+    0.19361341827271994
+   ],
+   "falls": 0,
+   "vel_err": 0.5928625000000001,
+   "height": 0.26629375,
+   "cot": null,
+   "max_prog": 1.1740625000000002
+  },
+  "stairs_down_25": {
+   "family": "stairs_down",
+   "level": 0.25,
+   "n": 16,
+   "success": 0.9375,
+   "ci": [
+    0.7167073163197013,
+    0.9888809426916687
+   ],
+   "falls": 1,
+   "vel_err": 0.2308,
+   "height": 0.35287499999999994,
+   "cot": 0.37929999999999997,
+   "max_prog": 3.1764375
+  },
+  "boxes_05": {
+   "family": "boxes",
+   "level": 0.05,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.0557125,
+   "height": 0.33263125000000004,
+   "cot": 0.19331875,
+   "max_prog": 3.2553124999999996
+  },
+  "boxes_10": {
+   "family": "boxes",
+   "level": 0.1,
+   "n": 16,
+   "success": 0.5625,
+   "ci": [
+    0.33178195606776517,
+    0.7690163666481448
+   ],
+   "falls": 0,
+   "vel_err": 0.30985,
+   "height": 0.30575625,
+   "cot": 0.7130714285714287,
+   "max_prog": 2.9074375
+  },
+  "boxes_15": {
+   "family": "boxes",
+   "level": 0.15,
+   "n": 16,
+   "success": 0.4375,
+   "ci": [
+    0.2309836333518552,
+    0.6682180439322347
+   ],
+   "falls": 2,
+   "vel_err": 0.35875625,
+   "height": 0.31358125,
+   "cot": 1.0109533333333334,
+   "max_prog": 2.7919375
+  },
+  "gap_10": {
+   "family": "gap",
+   "level": 0.1,
+   "n": 16,
+   "success": 0.75,
+   "ci": [
+    0.5050123107060135,
+    0.8981809801576265
+   ],
+   "falls": 1,
+   "vel_err": 0.25584375,
+   "height": 0.30098125,
+   "cot": 0.9357599999999999,
+   "max_prog": 2.9160625
+  },
+  "gap_20": {
+   "family": "gap",
+   "level": 0.2,
+   "n": 16,
+   "success": 0.125,
+   "ci": [
+    0.034976749337057134,
+    0.3602333143674828
+   ],
+   "falls": 12,
+   "vel_err": 0.53134375,
+   "height": 0.2551,
+   "cot": 6.6036692307692295,
+   "max_prog": 2.00275
+  },
+  "gap_30": {
+   "family": "gap",
+   "level": 0.3,
+   "n": 16,
+   "success": 0.0,
+   "ci": [
+    0.0,
+    0.19361341827271994
+   ],
+   "falls": 10,
+   "vel_err": 0.523325,
+   "height": 0.32260625,
+   "cot": 6.02846,
+   "max_prog": 1.4045625
+  },
+  "obstacles_05": {
+   "family": "obstacles",
+   "level": 0.05,
+   "n": 16,
+   "success": 1.0,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "falls": 0,
+   "vel_err": 0.05413125,
+   "height": 0.33758125000000005,
+   "cot": 0.16550625000000002,
+   "max_prog": 3.2569999999999997
+  },
+  "obstacles_10": {
+   "family": "obstacles",
+   "level": 0.1,
+   "n": 16,
+   "success": 0.9375,
+   "ci": [
+    0.7167073163197013,
+    0.9888809426916687
+   ],
+   "falls": 0,
+   "vel_err": 0.11358125,
+   "height": 0.33233749999999995,
+   "cot": 0.27803750000000005,
+   "max_prog": 3.2385625000000005
+  },
+  "obstacles_15": {
+   "family": "obstacles",
+   "level": 0.15,
+   "n": 16,
+   "success": 0.9375,
+   "ci": [
+    0.7167073163197013,
+    0.9888809426916687
+   ],
+   "falls": 0,
+   "vel_err": 0.10780625,
+   "height": 0.3338375,
+   "cot": 0.20650666666666667,
+   "max_prog": 3.1475
+  }
+ }
+}

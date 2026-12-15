@@ -1,0 +1,33 @@
+{
+ "n_ticks_50hz": 317,
+ "t_end": 6.34,
+ "t_cross": 5.34,
+ "success": true,
+ "fall": false,
+ "forward_m": 3.885,
+ "commanded_m": 3.204,
+ "mean_speed": 0.609,
+ "base_h_median": 0.336,
+ "base_h_p10": 0.332,
+ "duty": [
+  0.96,
+  0.82,
+  0.68,
+  0.76
+ ],
+ "stride_hz": [
+  1.12,
+  1.87,
+  1.87,
+  1.87
+ ],
+ "diag_agree": 0.82,
+ "lateral_agree": 0.61,
+ "same_side_agree": 0.61,
+ "stance_slip_ms": 0.05,
+ "min_clear_swing_cm": 4.4,
+ "cell": "flat",
+ "pick": "first",
+ "env": 0,
+ "traj": "t1s_final_5001_teacher.npz"
+}

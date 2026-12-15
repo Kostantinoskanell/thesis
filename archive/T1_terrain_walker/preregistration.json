@@ -1,0 +1,138 @@
+{
+ "experiment": "T1-S: make the SPIKING Go2 walker walk on rough ground, slopes and stairs (user override, PLAN \u00a78)",
+ "created_local": "2026-12-15 02:03:32",
+ "created_utc": "2026-12-15T00:03:32Z",
+ "plan": "archive/T1_terrain_walker/PLAN.md \u00a78-\u00a78.4 (+ amendments 8.3a, 8.3b)",
+ "supersedes": "the withdrawn MLP-student hypotheses of PLAN \u00a77.4 (never locked)",
+ "choice": {
+  "arms": {
+   "teacher": {
+    "kind": "teacher",
+    "path": "assets/t1_terrain/teacher/teacher_final.pt",
+    "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/teacher/teacher_final.pt",
+    "role": "teacher"
+   },
+   "S_star": {
+    "kind": "p_dsnn+scan64+nc",
+    "path": "assets/t1_terrain/t1s_final/S_star_g1none_it150.pt",
+    "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/S_star_g1none_it150.pt",
+    "role": "S_star"
+   },
+   "s3a": {
+    "kind": "p_dsnn+scan64+nc",
+    "path": "assets/t1_terrain/t1s_final/s3a_it600.pt",
+    "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/s3a_it600.pt",
+    "role": "descriptive (PLAN 8.3d rule winner)"
+   },
+   "blind_s1": {
+    "kind": "b_dsnn+nc",
+    "path": "assets/t1_terrain/t1s_final/blind_s1.pt",
+    "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/blind_s1.pt",
+    "role": "blind_spiking"
+   },
+   "s4_rma_snn": {
+    "kind": "rma",
+    "path": "assets/t1_terrain/t1s_final/s4_b-rma-snn.pt",
+    "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/s4_b-rma-snn.pt",
+    "role": "H4 arm (spiking adapter)"
+   },
+   "s4_rma_gru": {
+    "kind": "rma",
+    "path": "assets/t1_terrain/t1s_final/s4_b-rma-gru.pt",
+    "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/s4_b-rma-gru.pt",
+    "role": "H4 arm (GRU adapter control)"
+   },
+   "s4_plain": {
+    "kind": "b_dsnn+nc",
+    "path": "assets/t1_terrain/t1s_final/s4_b-plain.pt",
+    "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/s4_b-plain.pt",
+    "role": "H4 arm (no adapter)"
+   },
+   "p_mlp_ref": {
+    "kind": "p_mlp",
+    "path": "assets/t1_terrain/t1s_final/p_mlp_ref.pt",
+    "path_wsl": "/mnt/c/Users/hapos/Desktop/thesis/assets/t1_terrain/t1s_final/p_mlp_ref.pt",
+    "role": "reference row (paused MLP student, evaluation only, seed 0 it 600)"
+   }
+  },
+  "selection_log": "PLAN 8.3e: S_star = highest 5-cell screening mean among screened T1-S perceptive spiking actors (G1 none it 150, 0.912); s3a = 8.3d rule winner (descriptive); blind = S1 b_dsnn+nc; S4 arms per 8.4/8.4a (latent collapsed, H4 expected null); p_mlp_ref = paused MLP student as the single reference row (user override: not trained further).",
+  "checkpoint_files": [
+   "assets/t1_terrain/teacher/teacher_final.pt",
+   "assets/t1_terrain/t1s_final/S_star_g1none_it150.pt",
+   "assets/t1_terrain/t1s_final/s3a_it600.pt",
+   "assets/t1_terrain/t1s_final/blind_s1.pt",
+   "assets/t1_terrain/t1s_final/s4_b-rma-snn.pt",
+   "assets/t1_terrain/t1s_final/s4_b-rma-gru.pt",
+   "assets/t1_terrain/t1s_final/s4_b-plain.pt",
+   "assets/t1_terrain/t1s_final/p_mlp_ref.pt"
+  ]
+ },
+ "training_seeds": "ONE training seed (0) per spiking arm (budget); uncertainty below is over evaluation episodes / terrain seeds only, NOT over training seeds. Stated as a limitation.",
+ "final_eval": {
+  "simulator": "Isaac Lab, scripts/t1_eval.py (tag t1s_final), all 32 cells of terrain_isaac_cfg.eval_cells()",
+  "terrain_seeds": [
+   5001,
+   5002,
+   5003
+  ],
+  "spawn_seeds": [
+   6001,
+   6002,
+   6003
+  ],
+  "episodes_per_cell_per_terrain_seed": 32,
+  "screening_vs_final": "all selection used terrain 1234 / spawn 100 (and training); final seeds are new",
+  "video": "per arm x cell: first recorded episode + lowest-progress recorded episode of terrain seed 5001, MuJoCo kinematic replay, verdict written before computing the statistics below"
+ },
+ "metrics": {
+  "success": "no fall and x progress >= 3.25 m within 20 s at command (0.6, 0, 0)",
+  "fall": "base contact or tilt > 60 deg before crossing",
+  "vel_err / height / cot": "as t1_eval.py",
+  "energy": "E1-v2 45 nm int8, nJ per 50 Hz step, from closed-loop final-eval spike rates (t1s_energy.py); teacher and the paused p_mlp as dense int8 MLP reference rows"
+ },
+ "statistics": "bootstrap over (terrain seed, then episode) within cell, 10,000 reps; one-sided 95 % bounds = 5th / 95th percentile; Holm over H4 family",
+ "hypotheses": {
+  "H1_success_bar (primary; user's T1-S success criterion)": {
+   "arm": "S_star (the spiking walker chosen in choice.json)",
+   "H1a": "stairs_up_10 success: 5th percentile >= 0.80",
+   "H1b": "pooled fall rate over ['rough_02', 'rough_04', 'rough_06'] 95th percentile <= 0.20",
+   "H1c": "pooled fall rate over ['slope_up_10', 'slope_up_20', 'slope_up_30', 'slope_down_10', 'slope_down_20', 'slope_down_30'] 95th percentile <= 0.20",
+   "H1d": "video verdicts of the stairs_up_10, rough_04, slope_up_20 clips show real climbing / crossing (not stalling, sliding or a metric loophole)",
+   "verdict": "PASS only if H1a-H1d all hold; otherwise report which part fails"
+  },
+  "H2_descriptive": "per family: highest level with success point estimate >= 0.5, for every arm (the 'how high can it climb' table); the same for the teacher as reference",
+  "H3_descriptive": "energy per step: spiking arms vs teacher and vs the p_mlp reference row. No energy advantage is claimed unless the spiking value is below the MLP row (deterministic accounting, so no CI; the rates' episode variation is reported)",
+  "H4_rma (only if the S4 arms are in choice.json)": {
+   "H4a": "b-rma-snn minus b-plain pooled success over ['stairs_up_05', 'stairs_up_10', 'stairs_up_15', 'stairs_down_05', 'stairs_down_10', 'stairs_down_15', 'rough_02', 'rough_04', 'rough_06', 'slope_up_10', 'slope_up_20', 'slope_up_30', 'slope_down_10', 'slope_down_20', 'slope_down_30']: CONFIRMED if 5th percentile > 0 (Holm with H4b)",
+   "H4b": "same, b-rma-snn minus b-rma-gru, two-sided 90 % CI; descriptive unless it excludes 0"
+  },
+  "H5_exploratory": "perceptive spiking (S_star if perceptive) minus blind spiking on stairs_up/down >= 15 cm and boxes; MuJoCo sim-to-sim success on the MuJoCo terrains (t1_sim2sim.py) for the teacher, S_star and the blind spiking arm; OOD cells (gaps, obstacles, 25 cm stairs)"
+ },
+ "hashes": {
+  "src/nmc/locomotion/terrain_isaac_cfg.py": "63ec077a86dd1cfe79a721c687056710e26cbaa8221627aa08c1f4e37828ebe1",
+  "src/nmc/locomotion/terrain_register.py": "7b6f3e0239d5daf7b4b2db68a407682ce15c3a63bbbcb8bb9db3ef886253e554",
+  "src/nmc/locomotion/terrain_students.py": "efcd89e44a77d91dcb678c1d9b8b16ad94e0a9c533bf9ffcf54d098981301ddb",
+  "src/nmc/locomotion/terrain_snn2.py": "1a7dfda9eca3368b05716623e99eea8360e3cb5afcfaf5030912520cee90544f",
+  "src/nmc/locomotion/terrain_rma.py": "6da04acf7947bb8c31c180b4f085a713a051113b3834248e12fc1f585623be71",
+  "src/nmc/locomotion/terrain_qat.py": "d2f9903808c11a3efabaf89c04a6fe396a2df8738ef1843a81014866d980b14e",
+  "src/nmc/locomotion/terrain_mujoco.py": "56c778d7f25afafef8116b4f790488b49bc0d811bc36b9bb1dca7523b2542d62",
+  "scripts/t1_isaac_common.py": "1905ee70169c59e047249ff6b82425ceefd9a36b897858566b0d1e2a7cce2763",
+  "scripts/t1_eval.py": "42477512c7d9f134c28bb9fe2b63c28b3aba0ce1bba902f36cd1f9d86a2979c6",
+  "scripts/t1_dagger.py": "613eb41481924dbf69e09c597ab8220bbe57a28911f948a115b493180c99435d",
+  "scripts/t1s_tgrl.py": "21ba4f0abcd83a07d5ff8579ff6793571634b946d09e4ad6af199b95fa23a3e6",
+  "scripts/t1_stats.py": "e1d7b548a3ac477b85322ca65d5d0de4fb8ba91ba97a9945d4fdd1c1e01555df",
+  "scripts/t1s_energy.py": "d3df1337170f40858c0db0ce033663ecdfe74e6bbc15a8071b7ec425efc2e25c",
+  "scripts/t1s_prereg.py": "ab72e55a495ae53567bc1846dbd287c589b13840eab1c02b546c89fd8fe03446",
+  "scripts/t1_sim2sim.py": "1f1494eee4e58b191a9579031edada1e0dc2de8abe286f62da6776a38a81c78f",
+  "src/nmc/eval/energy_v2.py": "6f8b3ee103614acfd19a401126b36d12667b76a2f8212b213a69b3387b4ae7ca",
+  "archive/T1_terrain_walker/PLAN.md": "8038c57fe5b9f228fa3cdb00250ba26239c3d7630c3d4477ae87b9d365b9988a",
+  "assets/t1_terrain/teacher/teacher_final.pt": "abce0a62cc80e934a922617250dbd1817dcb790eb1899730efa0eeaf6a3be248",
+  "assets/t1_terrain/t1s_final/S_star_g1none_it150.pt": "502068122389dccc577ab5f925068910d28a7155e6b51450212bcfd874952750",
+  "assets/t1_terrain/t1s_final/s3a_it600.pt": "0a359faa73a4e550f56b2d06b1d335089ad914e7b6704422c510695372afd06b",
+  "assets/t1_terrain/t1s_final/blind_s1.pt": "8f641ef7476f73632720f2b5ae84aa93067b97621627efc49dc0ba151d96e805",
+  "assets/t1_terrain/t1s_final/s4_b-rma-snn.pt": "e28c347eef7d9a6c3a61c0ba408598fc89ab84a28b8590edf423f59add602cda",
+  "assets/t1_terrain/t1s_final/s4_b-rma-gru.pt": "29d308aacd89a9b7f955eea61b399148610614c943108e90a02ad42c2aaf533c",
+  "assets/t1_terrain/t1s_final/s4_b-plain.pt": "1ea4e5ccf0c4b401e8c9366ef4d3ded0b5700b67329be3523bd91d6799edb46a",
+  "assets/t1_terrain/t1s_final/p_mlp_ref.pt": "7ecdd25a8f98f14d1482757f190a399729822bfa4c452e93b2a053785ed25868"
+ }
+}

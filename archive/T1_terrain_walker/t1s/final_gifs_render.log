@@ -1,0 +1,42 @@
+[t1_render] teacher stairs_up_10 env#0: success=True fall=False frames=69
+[t1_render] S_star-SNN stairs_up_10 env#0: success=True fall=False frames=72
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/sbs_teacher_vs_Sstar_stairs_up_10.gif (72 frames) + strip
+[t1_render] teacher stairs_up_15 env#0: success=False fall=False frames=200
+[t1_render] S_star-SNN stairs_up_15 env#0: success=False fall=False frames=200
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/sbs_teacher_vs_Sstar_stairs_up_15.gif (200 frames) + strip
+[t1_render] teacher stairs_down_20 env#0: success=True fall=False frames=82
+[t1_render] S_star-SNN stairs_down_20 env#0: success=True fall=False frames=76
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/sbs_teacher_vs_Sstar_stairs_down_20.gif (82 frames) + strip
+[t1_render] teacher rough_08 env#0: success=True fall=False frames=66
+[t1_render] S_star-SNN rough_08 env#0: success=True fall=False frames=69
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/sbs_teacher_vs_Sstar_rough_08.gif (69 frames) + strip
+[t1_render] teacher boxes_15 env#0: success=False fall=False frames=200
+[t1_render] S_star-SNN boxes_15 env#0: success=False fall=False frames=200
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/sbs_teacher_vs_Sstar_boxes_15.gif (200 frames) + strip
+[t1_render] teacher stairs_up_20 env#0: success=False fall=False frames=200
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/fail_teacher_stairs_up_20.gif (200 frames) + strip
+[t1_render] S_star stairs_up_20 env#0: success=False fall=False frames=200
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/fail_S_star_stairs_up_20.gif (200 frames) + strip
+[t1_render] S_star gap_30 env#0: success=False fall=True frames=66
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/fail_S_star_gap_30.gif (66 frames) + strip
+[t1_render] s3a stairs_down_25 env#0: success=False fall=True frames=43
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/fail_s3a_stairs_down_25.gif (43 frames) + strip
+[t1_render] blind_s1 stairs_up_15 env#0: success=False fall=False frames=200
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/fail_blind_s1_stairs_up_15.gif (200 frames) + strip
+[t1_render] blind_s1 stairs_down_25 env#0: success=False fall=True frames=35
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/fail_blind_s1_stairs_down_25.gif (35 frames) + strip
+[t1_render] s4_rma_snn stairs_down_25 env#0: success=False fall=True frames=59
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/fail_s4_rma_snn_stairs_down_25.gif (59 frames) + strip
+[t1_render] s4_rma_gru stairs_down_25 env#0: success=False fall=True frames=44
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/fail_s4_rma_gru_stairs_down_25.gif (44 frames) + strip
+[t1_render] s4_plain stairs_down_25 env#0: success=False fall=True frames=200
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/fail_s4_plain_stairs_down_25.gif (200 frames) + strip
+[t1_render] p_mlp_ref stairs_up_20 env#0: success=False fall=False frames=200
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/fail_p_mlp_ref_stairs_up_20.gif (200 frames) + strip
+[t1_render] S_star Isaac stairs_up_10 env#0: success=True fall=False frames=72
+[t1_render] S_star MuJoCo stairs_up_10 env#0: success=True fall=False frames=83
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/sim2sim_Sstar_isaac_vs_mujoco_stairs_up_10.gif (83 frames) + strip
+[t1_render] S_star Isaac stairs_up_15 env#0: success=False fall=False frames=200
+[t1_render] S_star MuJoCo stairs_up_15 env#0: success=False fall=False frames=200
+[t1_render] wrote archive/T1_terrain_walker/t1s/final_gifs/sim2sim_Sstar_isaac_vs_mujoco_stairs_up_15.gif (200 frames) + strip
+T1S_FINAL_GIFS_DONE

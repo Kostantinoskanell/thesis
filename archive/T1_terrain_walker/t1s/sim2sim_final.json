@@ -1,0 +1,332 @@
+{
+ "teacher|flat": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "S_star|flat": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "blind_s1|flat": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "teacher|rough_04": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "S_star|rough_04": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "blind_s1|rough_04": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "teacher|rough_08": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.9895833333333334,
+  "isaac_fall": 0.0
+ },
+ "S_star|rough_08": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.9791666666666666,
+  "isaac_fall": 0.020833333333333332
+ },
+ "blind_s1|rough_08": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.9791666666666666,
+  "isaac_fall": 0.010416666666666666
+ },
+ "teacher|slope_up_20": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "S_star|slope_up_20": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "blind_s1|slope_up_20": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "teacher|slope_down_20": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "S_star|slope_down_20": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "blind_s1|slope_down_20": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "teacher|stairs_up_10": {
+  "n": 10,
+  "success": 0.9,
+  "ci": [
+   0.5958436145024278,
+   0.9821242504842788
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.9583333333333334,
+  "isaac_fall": 0.0
+ },
+ "S_star|stairs_up_10": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "blind_s1|stairs_up_10": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.9375,
+  "isaac_fall": 0.010416666666666666
+ },
+ "teacher|stairs_up_15": {
+  "n": 10,
+  "success": 0.4,
+  "ci": [
+   0.16817758120350967,
+   0.6873304525498135
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.23958333333333334,
+  "isaac_fall": 0.0
+ },
+ "S_star|stairs_up_15": {
+  "n": 10,
+  "success": 0.0,
+  "ci": [
+   -2.7755575615628914e-17,
+   0.2775401687666166
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.3854166666666667,
+  "isaac_fall": 0.0
+ },
+ "blind_s1|stairs_up_15": {
+  "n": 10,
+  "success": 0.1,
+  "ci": [
+   0.01787574951572113,
+   0.4041563854975721
+  ],
+  "falls": 0.2,
+  "isaac_success": 0.0,
+  "isaac_fall": 0.13541666666666666
+ },
+ "teacher|stairs_down_10": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "S_star|stairs_down_10": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.9895833333333334,
+  "isaac_fall": 0.010416666666666666
+ },
+ "blind_s1|stairs_down_10": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 1.0,
+  "isaac_fall": 0.0
+ },
+ "teacher|stairs_down_20": {
+  "n": 10,
+  "success": 0.9,
+  "ci": [
+   0.5958436145024278,
+   0.9821242504842788
+  ],
+  "falls": 0.1,
+  "isaac_success": 0.9791666666666666,
+  "isaac_fall": 0.020833333333333332
+ },
+ "S_star|stairs_down_20": {
+  "n": 10,
+  "success": 0.8,
+  "ci": [
+   0.49015684672072335,
+   0.9433190520193067
+  ],
+  "falls": 0.2,
+  "isaac_success": 0.9583333333333334,
+  "isaac_fall": 0.041666666666666664
+ },
+ "blind_s1|stairs_down_20": {
+  "n": 10,
+  "success": 0.5,
+  "ci": [
+   0.23658959361548731,
+   0.7634104063845126
+  ],
+  "falls": 0.5,
+  "isaac_success": 0.2604166666666667,
+  "isaac_fall": 0.7395833333333334
+ },
+ "teacher|boxes_10": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.96875,
+  "isaac_fall": 0.0
+ },
+ "S_star|boxes_10": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.9791666666666666,
+  "isaac_fall": 0.0
+ },
+ "blind_s1|boxes_10": {
+  "n": 10,
+  "success": 1.0,
+  "ci": [
+   0.7224598312333834,
+   1.0
+  ],
+  "falls": 0.0,
+  "isaac_success": 0.9791666666666666,
+  "isaac_fall": 0.020833333333333332
+ }
+}
