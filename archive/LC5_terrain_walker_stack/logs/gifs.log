@@ -1,0 +1,7 @@
+success c_sstar 0 170000 MATCH {'reached': 1, 'collision': 0, 'kind': '', 'fell': 0, 'decisions': 244, 't': 9.76}
+failure c_sstar 0 170013 MATCH {'reached': 0, 'collision': 1, 'kind': 'dynamic', 'fell': 0, 'decisions': 80, 't': 3.2}
+failure_sameseed b_l9 0 170013 MATCH {'reached': 0, 'collision': 1, 'kind': 'dynamic', 'fell': 0, 'decisions': 106, 't': 4.24}
+ice c_sstar_ice 0 170000 MATCH {'reached': 0, 'collision': 0, 'kind': '', 'fell': 1, 'decisions': 42, 't': 1.68}
+ice_sameseed b_l9_ice 0 170000 MATCH {'reached': 0, 'collision': 0, 'kind': '', 'fell': 1, 'decisions': 294, 't': 11.76}
+weak c_sstar_weak 0 170000 MATCH {'reached': 1, 'collision': 0, 'kind': '', 'fell': 0, 'decisions': 264, 't': 10.56}
+weak_sameseed b_l9_weak 0 170000 MATCH {'reached': 1, 'collision': 0, 'kind': '', 'fell': 0, 'decisions': 447, 't': 17.88}
