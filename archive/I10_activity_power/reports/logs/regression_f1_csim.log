@@ -1,0 +1,5 @@
+frames: 709 of 709 in tv
+[frozen] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[ta] 709 frames x 31 words: 0 mismatching words, 0 mismatching frames, actions equal 709/709, saturations 0
+[eprop] 709 frames x 33 words (STEP + LEARN, shadow-weight checksums): 0 mismatching words, 0 mismatching frames
+C-SIM PASS (bit-exact with the Python golden model)

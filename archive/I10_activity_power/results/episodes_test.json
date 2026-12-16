@@ -1,0 +1,50 @@
+{
+ "flat|0": {
+  "seed": 101000,
+  "steps": 300,
+  "fall": false,
+  "prog": 3.5431098228594387
+ },
+ "flat|1": {
+  "seed": 101001,
+  "steps": 300,
+  "fall": false,
+  "prog": 3.4648617574190967
+ },
+ "rough_04|0": {
+  "seed": 101010,
+  "steps": 300,
+  "fall": false,
+  "prog": 3.180055143586226
+ },
+ "rough_04|1": {
+  "seed": 101011,
+  "steps": 300,
+  "fall": false,
+  "prog": 3.496426655855435
+ },
+ "slope_up_20|0": {
+  "seed": 101020,
+  "steps": 300,
+  "fall": false,
+  "prog": 3.4601839226860296
+ },
+ "slope_up_20|1": {
+  "seed": 101021,
+  "steps": 300,
+  "fall": false,
+  "prog": 3.1287101782335602
+ },
+ "stairs_up_10|0": {
+  "seed": 101030,
+  "steps": 300,
+  "fall": false,
+  "prog": 3.204635102579669
+ },
+ "stairs_up_10|1": {
+  "seed": 101031,
+  "steps": 300,
+  "fall": false,
+  "prog": 2.4050452404314853
+ }
+}

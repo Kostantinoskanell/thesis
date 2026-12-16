@@ -1,0 +1,517 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date             : Wed Dec 16 03:18:15 2026
+| Host             : akk-pc1 running 64-bit major release  (build 9200)
+| Command          : report_power -file C:/Users/hapos/i10_build/power/D2b_vectorless.rpt
+| Design           : sstar_core
+| Device           : xc7z020clg400-1
+| Design State     : routed
+| Grade            : commercial
+| Process          : typical
+| Characterization : Production
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+--------------+
+| Total On-Chip Power (mW) | 256.457      |
+| Design Power Budget (mW) | Unspecified* |
+| Power Budget Margin (mW) | NA           |
+| Dynamic (mW)             | 147.687      |
+| Device Static (mW)       | 108.770      |
+| Effective TJA (C/W)      | 11.5         |
+| Max Ambient (C)          | 82.0         |
+| Junction Temperature (C) | 28.0         |
+| Confidence Level         | Medium       |
+| Setting File             | ---          |
+| Simulation Activity File | ---          |
+| Design Nets Matched      | NA           |
++--------------------------+--------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++--------------------------+------------+----------+-----------+-----------------+
+| On-Chip                  | Power (mW) | Used     | Available | Utilization (%) |
++--------------------------+------------+----------+-----------+-----------------+
+| Clocks                   |    19.233  |        3 |       --- |             --- |
+| Slice Logic              |    25.890  |    10193 |       --- |             --- |
+|   LUT as Logic           |    21.157  |     4457 |     53200 |            8.38 |
+|   CARRY4                 |     2.330  |      413 |     13300 |            3.11 |
+|   Register               |     1.286  |     3765 |    106400 |            3.54 |
+|   LUT as Distributed RAM |     1.094  |      224 |     17400 |            1.29 |
+|   F7/F8 Muxes            |     0.015  |       19 |     53200 |            0.04 |
+|   LUT as Shift Register  |     0.008  |       18 |     17400 |            0.10 |
+|   Others                 |     0.000  |      367 |       --- |             --- |
+| Signals                  |    38.459  |     9354 |       --- |             --- |
+| Block RAM                |    45.765  |       67 |       140 |           47.86 |
+| DSPs                     |    18.340  |       20 |       220 |            9.09 |
+| Static Power             |   108.770  |          |           |                 |
+| Total                    |   256.457  |          |           |                 |
++--------------------------+------------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint    |       1.000 |     0.154 |       0.144 |      0.009 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.011 |       0.000 |      0.011 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.006 |       0.003 |      0.003 |       NA    | Unspecified | NA         |
+| MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccpint   |       1.000 |     0.017 |       0.000 |      0.017 |       NA    | Unspecified | NA         |
+| Vccpaux   |       1.800 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
+| Vccpll    |       1.800 |     0.003 |       0.000 |      0.003 |       NA    | Unspecified | NA         |
+| Vcco_ddr  |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco_mio0 |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco_mio1 |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                        | Action                                                                                                     |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                               |                                                                                                            |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |                                                                                                            |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                                                            |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                   |                                                                                                            |
+|                             |            |                                                |                                                                                                            |
+| Overall confidence level    | Medium     |                                                |                                                                                                            |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+------------------------+
+| Ambient Temp (C)      | 25.0                   |
+| ThetaJA (C/W)         | 11.5                   |
+| Airflow (LFM)         | 250                    |
+| Heat Sink             | none                   |
+| ThetaSA (C/W)         | 0.0                    |
+| Board Selection       | medium (10"x10")       |
+| # of Board Layers     | 8to11 (8 to 11 Layers) |
+| Board Temperature (C) | 25.0                   |
++-----------------------+------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++--------+--------+-----------------+
+| Clock  | Domain | Constraint (ns) |
++--------+--------+-----------------+
+| ap_clk | ap_clk |            10.0 |
++--------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++-------------------------------------------------------------------------------------------------+------------+
+| Name                                                                                            | Power (mW) |
++-------------------------------------------------------------------------------------------------+------------+
+| sstar_core                                                                                      |   147.687  |
+|   grp_p_anonymous_namespace_load_fu_104                                                         |     4.823  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_50_1_fu_130                              |     0.062  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.027  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_120_fu_304                            |     0.222  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.038  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_121_fu_312                            |     0.252  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.043  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_122_fu_320                            |     0.265  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.043  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_123_fu_328                            |     0.277  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.041  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_124_fu_336                            |     0.186  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.036  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_1_fu_296                              |     0.233  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.044  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_110_fu_216                            |     0.156  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.038  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_111_fu_224                            |     0.160  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.044  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_112_fu_232                            |     0.163  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.041  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_113_fu_240                            |     0.153  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.038  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_114_fu_248                            |     0.168  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.044  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_115_fu_256                            |     0.168  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.044  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_116_fu_264                            |     0.162  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.043  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_117_fu_272                            |     0.106  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.028  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_118_fu_280                            |     0.117  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.031  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_119_fu_288                            |     0.106  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.034  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_11_fu_144                             |     0.128  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.031  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_12_fu_152                             |     0.130  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.033  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_13_fu_160                             |     0.125  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.033  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_14_fu_168                             |     0.163  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.044  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_15_fu_176                             |     0.164  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.038  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_16_fu_184                             |     0.162  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.039  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_17_fu_192                             |     0.166  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.046  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_18_fu_200                             |     0.163  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.041  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_19_fu_208                             |     0.162  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.038  |
+|     grp_p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_1_fu_136                              |     0.131  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.032  |
+|   grp_p_anonymous_namespace_step_fu_162                                                         |   106.908  |
+|     BB1_U                                                                                       |     0.797  |
+|     BB2_U                                                                                       |     1.160  |
+|     C0_U                                                                                        |     0.092  |
+|     C1_U                                                                                        |     0.095  |
+|     C2_U                                                                                        |     0.560  |
+|     IE_U                                                                                        |     1.073  |
+|     IP_U                                                                                        |     0.696  |
+|     S0_U                                                                                        |     0.157  |
+|       ram_reg_0_127_0_0                                                                         |     0.051  |
+|       ram_reg_128_255_0_0                                                                       |     0.053  |
+|     S1_U                                                                                        |     0.136  |
+|       ram_reg_0_127_0_0                                                                         |     0.053  |
+|       ram_reg_128_255_0_0                                                                       |     0.051  |
+|     S2_U                                                                                        |     0.137  |
+|       ram_reg_0_127_0_0                                                                         |     0.051  |
+|       ram_reg_128_255_0_0                                                                       |     0.054  |
+|     Se_U                                                                                        |     0.404  |
+|       ram_reg_0_63_0_0                                                                          |     0.028  |
+|     V0_U                                                                                        |     0.098  |
+|     V1_U                                                                                        |     0.095  |
+|     V2_U                                                                                        |     0.550  |
+|     X_U                                                                                         |     0.672  |
+|     accE_1_U                                                                                    |     0.796  |
+|       ram_reg_0_15_0_0                                                                          |     0.013  |
+|       ram_reg_0_15_10_10                                                                        |     0.021  |
+|       ram_reg_0_15_11_11                                                                        |     0.019  |
+|       ram_reg_0_15_12_12                                                                        |     0.020  |
+|       ram_reg_0_15_13_13                                                                        |     0.020  |
+|       ram_reg_0_15_14_14                                                                        |     0.020  |
+|       ram_reg_0_15_15_15                                                                        |     0.021  |
+|       ram_reg_0_15_16_16                                                                        |     0.020  |
+|       ram_reg_0_15_17_17                                                                        |     0.019  |
+|       ram_reg_0_15_18_18                                                                        |     0.021  |
+|       ram_reg_0_15_19_19                                                                        |     0.020  |
+|       ram_reg_0_15_1_1                                                                          |     0.016  |
+|       ram_reg_0_15_20_20                                                                        |     0.019  |
+|       ram_reg_0_15_21_21                                                                        |     0.019  |
+|       ram_reg_0_15_22_22                                                                        |     0.019  |
+|       ram_reg_0_15_23_23                                                                        |     0.020  |
+|       ram_reg_0_15_24_24                                                                        |     0.020  |
+|       ram_reg_0_15_25_25                                                                        |     0.020  |
+|       ram_reg_0_15_26_26                                                                        |     0.021  |
+|       ram_reg_0_15_27_27                                                                        |     0.020  |
+|       ram_reg_0_15_28_28                                                                        |     0.019  |
+|       ram_reg_0_15_29_29                                                                        |     0.019  |
+|       ram_reg_0_15_2_2                                                                          |     0.019  |
+|       ram_reg_0_15_30_30                                                                        |     0.046  |
+|       ram_reg_0_15_3_3                                                                          |     0.019  |
+|       ram_reg_0_15_4_4                                                                          |     0.020  |
+|       ram_reg_0_15_5_5                                                                          |     0.020  |
+|       ram_reg_0_15_6_6                                                                          |     0.019  |
+|       ram_reg_0_15_7_7                                                                          |     0.020  |
+|       ram_reg_0_15_8_8                                                                          |     0.020  |
+|       ram_reg_0_15_9_9                                                                          |     0.020  |
+|     accE_2_U                                                                                    |     0.795  |
+|       ram_reg_0_15_0_0                                                                          |     0.013  |
+|       ram_reg_0_15_10_10                                                                        |     0.019  |
+|       ram_reg_0_15_11_11                                                                        |     0.020  |
+|       ram_reg_0_15_12_12                                                                        |     0.019  |
+|       ram_reg_0_15_13_13                                                                        |     0.018  |
+|       ram_reg_0_15_14_14                                                                        |     0.019  |
+|       ram_reg_0_15_15_15                                                                        |     0.020  |
+|       ram_reg_0_15_16_16                                                                        |     0.019  |
+|       ram_reg_0_15_17_17                                                                        |     0.018  |
+|       ram_reg_0_15_18_18                                                                        |     0.019  |
+|       ram_reg_0_15_19_19                                                                        |     0.019  |
+|       ram_reg_0_15_1_1                                                                          |     0.017  |
+|       ram_reg_0_15_20_20                                                                        |     0.020  |
+|       ram_reg_0_15_21_21                                                                        |     0.020  |
+|       ram_reg_0_15_22_22                                                                        |     0.020  |
+|       ram_reg_0_15_23_23                                                                        |     0.020  |
+|       ram_reg_0_15_24_24                                                                        |     0.020  |
+|       ram_reg_0_15_25_25                                                                        |     0.019  |
+|       ram_reg_0_15_26_26                                                                        |     0.023  |
+|       ram_reg_0_15_27_27                                                                        |     0.022  |
+|       ram_reg_0_15_28_28                                                                        |     0.019  |
+|       ram_reg_0_15_29_29                                                                        |     0.019  |
+|       ram_reg_0_15_2_2                                                                          |     0.019  |
+|       ram_reg_0_15_30_30                                                                        |     0.050  |
+|       ram_reg_0_15_3_3                                                                          |     0.019  |
+|       ram_reg_0_15_4_4                                                                          |     0.018  |
+|       ram_reg_0_15_5_5                                                                          |     0.019  |
+|       ram_reg_0_15_6_6                                                                          |     0.020  |
+|       ram_reg_0_15_7_7                                                                          |     0.019  |
+|       ram_reg_0_15_8_8                                                                          |     0.020  |
+|       ram_reg_0_15_9_9                                                                          |     0.020  |
+|     accE_3_U                                                                                    |     0.811  |
+|       ram_reg_0_15_0_0                                                                          |     0.014  |
+|       ram_reg_0_15_10_10                                                                        |     0.021  |
+|       ram_reg_0_15_11_11                                                                        |     0.020  |
+|       ram_reg_0_15_12_12                                                                        |     0.021  |
+|       ram_reg_0_15_13_13                                                                        |     0.020  |
+|       ram_reg_0_15_14_14                                                                        |     0.019  |
+|       ram_reg_0_15_15_15                                                                        |     0.020  |
+|       ram_reg_0_15_16_16                                                                        |     0.020  |
+|       ram_reg_0_15_17_17                                                                        |     0.020  |
+|       ram_reg_0_15_18_18                                                                        |     0.019  |
+|       ram_reg_0_15_19_19                                                                        |     0.022  |
+|       ram_reg_0_15_1_1                                                                          |     0.017  |
+|       ram_reg_0_15_20_20                                                                        |     0.020  |
+|       ram_reg_0_15_21_21                                                                        |     0.019  |
+|       ram_reg_0_15_22_22                                                                        |     0.019  |
+|       ram_reg_0_15_23_23                                                                        |     0.020  |
+|       ram_reg_0_15_24_24                                                                        |     0.020  |
+|       ram_reg_0_15_25_25                                                                        |     0.019  |
+|       ram_reg_0_15_26_26                                                                        |     0.019  |
+|       ram_reg_0_15_27_27                                                                        |     0.021  |
+|       ram_reg_0_15_28_28                                                                        |     0.021  |
+|       ram_reg_0_15_29_29                                                                        |     0.019  |
+|       ram_reg_0_15_2_2                                                                          |     0.017  |
+|       ram_reg_0_15_30_30                                                                        |     0.050  |
+|       ram_reg_0_15_3_3                                                                          |     0.019  |
+|       ram_reg_0_15_4_4                                                                          |     0.020  |
+|       ram_reg_0_15_5_5                                                                          |     0.020  |
+|       ram_reg_0_15_6_6                                                                          |     0.021  |
+|       ram_reg_0_15_7_7                                                                          |     0.021  |
+|       ram_reg_0_15_8_8                                                                          |     0.021  |
+|       ram_reg_0_15_9_9                                                                          |     0.019  |
+|     accE_U                                                                                      |     0.803  |
+|       ram_reg_0_15_0_0                                                                          |     0.013  |
+|       ram_reg_0_15_10_10                                                                        |     0.020  |
+|       ram_reg_0_15_11_11                                                                        |     0.019  |
+|       ram_reg_0_15_12_12                                                                        |     0.020  |
+|       ram_reg_0_15_13_13                                                                        |     0.021  |
+|       ram_reg_0_15_14_14                                                                        |     0.020  |
+|       ram_reg_0_15_15_15                                                                        |     0.020  |
+|       ram_reg_0_15_16_16                                                                        |     0.020  |
+|       ram_reg_0_15_17_17                                                                        |     0.021  |
+|       ram_reg_0_15_18_18                                                                        |     0.019  |
+|       ram_reg_0_15_19_19                                                                        |     0.019  |
+|       ram_reg_0_15_1_1                                                                          |     0.015  |
+|       ram_reg_0_15_20_20                                                                        |     0.020  |
+|       ram_reg_0_15_21_21                                                                        |     0.022  |
+|       ram_reg_0_15_22_22                                                                        |     0.020  |
+|       ram_reg_0_15_23_23                                                                        |     0.020  |
+|       ram_reg_0_15_24_24                                                                        |     0.020  |
+|       ram_reg_0_15_25_25                                                                        |     0.020  |
+|       ram_reg_0_15_26_26                                                                        |     0.020  |
+|       ram_reg_0_15_27_27                                                                        |     0.019  |
+|       ram_reg_0_15_28_28                                                                        |     0.020  |
+|       ram_reg_0_15_29_29                                                                        |     0.020  |
+|       ram_reg_0_15_2_2                                                                          |     0.017  |
+|       ram_reg_0_15_30_30                                                                        |     0.047  |
+|       ram_reg_0_15_3_3                                                                          |     0.020  |
+|       ram_reg_0_15_4_4                                                                          |     0.020  |
+|       ram_reg_0_15_5_5                                                                          |     0.020  |
+|       ram_reg_0_15_6_6                                                                          |     0.019  |
+|       ram_reg_0_15_7_7                                                                          |     0.020  |
+|       ram_reg_0_15_8_8                                                                          |     0.019  |
+|       ram_reg_0_15_9_9                                                                          |     0.018  |
+|     accP_1_U                                                                                    |     1.054  |
+|     accP_2_U                                                                                    |     1.025  |
+|     accP_3_U                                                                                    |     1.040  |
+|     accP_U                                                                                      |     1.074  |
+|     acc_1_U                                                                                     |     0.703  |
+|     acc_2_U                                                                                     |     0.698  |
+|     acc_3_U                                                                                     |     0.696  |
+|     acc_U                                                                                       |     0.713  |
+|     chk_U                                                                                       |     0.652  |
+|     grp_input_stage_fu_500                                                                      |    13.193  |
+|       grp_input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7_fu_74                          |     5.900  |
+|       grp_input_stage_Pipeline_VITIS_LOOP_91_1_fu_38                                            |     0.310  |
+|       grp_input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4_fu_58                            |     6.942  |
+|     grp_p_anonymous_namespace_lif_tick_256_true_s_fu_632                                        |    20.941  |
+|       grp_p_anonymous_namespace_lif_tick_256_true_Pipeline_VITIS_LOOP_186_1_fu_66               |    20.899  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_112_3_VITIS_LOOP_113_4_fu_621            |     1.395  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.057  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_138_1_fu_567                             |     0.189  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.145  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_155_2_VITIS_LOOP_156_3_fu_670            |     2.933  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.222  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_186_1_fu_541                             |    15.286  |
+|       Ce_U                                                                                      |     2.114  |
+|       Ve_U                                                                                      |     2.154  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.100  |
+|       mul_32s_17s_49_2_1_U148                                                                   |     0.732  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_231_1_fu_517                             |     0.903  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.085  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_235_2_fu_528                             |     4.634  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.106  |
+|       mul_29s_24s_53_2_1_U132                                                                   |     2.080  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_241_3_fu_490                             |     0.290  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.139  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_272_5_fu_689                             |    11.020  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.276  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_280_6_fu_583                             |     3.185  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.981  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_282_7_fu_601                             |     3.910  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     1.109  |
+|       mul_32s_25s_56_2_1_U301                                                                   |     0.939  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_288_8_fu_722                             |     0.733  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.229  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_289_9_fu_732                             |     0.124  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.036  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_65_1_fu_483                              |     0.185  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.038  |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_91_1_fu_559                              |     0.143  |
+|       flow_control_loop_pipe_sequential_init_U                                                  |     0.088  |
+|     grp_p_anonymous_namespace_syn_acc_256_64_s_fu_658                                           |     3.402  |
+|       grp_p_anonymous_namespace_syn_acc_256_64_Pipeline_VITIS_LOOP_112_3_VITIS_LOOP_113_4_fu_38 |     3.276  |
+|       grp_p_anonymous_namespace_syn_acc_256_64_Pipeline_VITIS_LOOP_91_1_fu_26                   |     0.099  |
+|     mul_32s_17s_49_2_1_U327                                                                     |     2.168  |
+|   p_anonymous_namespace_B0_U                                                                    |     0.799  |
+|   p_anonymous_namespace_B1_U                                                                    |     0.823  |
+|   p_anonymous_namespace_B2_U                                                                    |     0.827  |
+|   p_anonymous_namespace_BE_U                                                                    |     0.923  |
+|   p_anonymous_namespace_BO_U                                                                    |     0.325  |
+|     ram_reg_0_15_0_0                                                                            |     0.005  |
+|     ram_reg_0_15_10_10                                                                          |     0.005  |
+|     ram_reg_0_15_11_11                                                                          |     0.005  |
+|     ram_reg_0_15_12_12                                                                          |     0.005  |
+|     ram_reg_0_15_13_13                                                                          |     0.005  |
+|     ram_reg_0_15_14_14                                                                          |     0.005  |
+|     ram_reg_0_15_15_15                                                                          |     0.005  |
+|     ram_reg_0_15_16_16                                                                          |     0.005  |
+|     ram_reg_0_15_17_17                                                                          |     0.005  |
+|     ram_reg_0_15_18_18                                                                          |     0.005  |
+|     ram_reg_0_15_19_19                                                                          |     0.005  |
+|     ram_reg_0_15_1_1                                                                            |     0.005  |
+|     ram_reg_0_15_20_20                                                                          |     0.005  |
+|     ram_reg_0_15_21_21                                                                          |     0.005  |
+|     ram_reg_0_15_22_22                                                                          |     0.005  |
+|     ram_reg_0_15_23_23                                                                          |     0.005  |
+|     ram_reg_0_15_24_24                                                                          |     0.005  |
+|     ram_reg_0_15_25_25                                                                          |     0.005  |
+|     ram_reg_0_15_26_26                                                                          |     0.005  |
+|     ram_reg_0_15_27_27                                                                          |     0.005  |
+|     ram_reg_0_15_28_28                                                                          |     0.005  |
+|     ram_reg_0_15_29_29                                                                          |     0.005  |
+|     ram_reg_0_15_2_2                                                                            |     0.005  |
+|     ram_reg_0_15_30_30                                                                          |     0.005  |
+|     ram_reg_0_15_31_31                                                                          |     0.005  |
+|     ram_reg_0_15_3_3                                                                            |     0.005  |
+|     ram_reg_0_15_4_4                                                                            |     0.005  |
+|     ram_reg_0_15_5_5                                                                            |     0.005  |
+|     ram_reg_0_15_6_6                                                                            |     0.005  |
+|     ram_reg_0_15_7_7                                                                            |     0.005  |
+|     ram_reg_0_15_8_8                                                                            |     0.005  |
+|     ram_reg_0_15_9_9                                                                            |     0.005  |
+|   p_anonymous_namespace_DC0_U                                                                   |     0.151  |
+|   p_anonymous_namespace_DC1_U                                                                   |     0.155  |
+|   p_anonymous_namespace_DC2_U                                                                   |     0.239  |
+|   p_anonymous_namespace_DCe_U                                                                   |     0.393  |
+|   p_anonymous_namespace_DO_U                                                                    |     0.169  |
+|     ram_reg_0_15_0_0                                                                            |     0.005  |
+|     ram_reg_0_15_10_10                                                                          |     0.005  |
+|     ram_reg_0_15_11_11                                                                          |     0.005  |
+|     ram_reg_0_15_12_12                                                                          |     0.005  |
+|     ram_reg_0_15_13_13                                                                          |     0.005  |
+|     ram_reg_0_15_14_14                                                                          |     0.005  |
+|     ram_reg_0_15_15_15                                                                          |     0.005  |
+|     ram_reg_0_15_16_16                                                                          |     0.005  |
+|     ram_reg_0_15_1_1                                                                            |     0.005  |
+|     ram_reg_0_15_2_2                                                                            |     0.005  |
+|     ram_reg_0_15_3_3                                                                            |     0.005  |
+|     ram_reg_0_15_4_4                                                                            |     0.005  |
+|     ram_reg_0_15_5_5                                                                            |     0.005  |
+|     ram_reg_0_15_6_6                                                                            |     0.005  |
+|     ram_reg_0_15_7_7                                                                            |     0.005  |
+|     ram_reg_0_15_8_8                                                                            |     0.005  |
+|     ram_reg_0_15_9_9                                                                            |     0.005  |
+|   p_anonymous_namespace_DV0_U                                                                   |     0.150  |
+|   p_anonymous_namespace_DV1_U                                                                   |     0.150  |
+|   p_anonymous_namespace_DV2_U                                                                   |     0.239  |
+|   p_anonymous_namespace_DVe_U                                                                   |     0.405  |
+|   p_anonymous_namespace_MD_U                                                                    |     0.132  |
+|     ram_reg_0_15_0_0                                                                            |     0.005  |
+|     ram_reg_0_15_10_10                                                                          |     0.005  |
+|     ram_reg_0_15_11_11                                                                          |     0.005  |
+|     ram_reg_0_15_12_12                                                                          |     0.005  |
+|     ram_reg_0_15_13_13                                                                          |     0.005  |
+|     ram_reg_0_15_14_14                                                                          |     0.005  |
+|     ram_reg_0_15_15_15                                                                          |     0.005  |
+|     ram_reg_0_15_16_16                                                                          |     0.005  |
+|     ram_reg_0_15_17_17                                                                          |     0.005  |
+|     ram_reg_0_15_18_18                                                                          |     0.005  |
+|     ram_reg_0_15_19_19                                                                          |     0.005  |
+|     ram_reg_0_15_1_1                                                                            |     0.005  |
+|     ram_reg_0_15_20_20                                                                          |     0.005  |
+|     ram_reg_0_15_21_21                                                                          |     0.005  |
+|     ram_reg_0_15_22_22                                                                          |     0.005  |
+|     ram_reg_0_15_23_23                                                                          |     0.005  |
+|     ram_reg_0_15_24_24                                                                          |     0.007  |
+|     ram_reg_0_15_2_2                                                                            |     0.005  |
+|     ram_reg_0_15_3_3                                                                            |     0.005  |
+|     ram_reg_0_15_4_4                                                                            |     0.005  |
+|     ram_reg_0_15_5_5                                                                            |     0.005  |
+|     ram_reg_0_15_6_6                                                                            |     0.005  |
+|     ram_reg_0_15_7_7                                                                            |     0.005  |
+|     ram_reg_0_15_8_8                                                                            |     0.005  |
+|     ram_reg_0_15_9_9                                                                            |     0.005  |
+|   p_anonymous_namespace_RP_U                                                                    |     0.789  |
+|   p_anonymous_namespace_TH0_U                                                                   |     0.311  |
+|   p_anonymous_namespace_TH1_U                                                                   |     0.308  |
+|   p_anonymous_namespace_TH2_U                                                                   |     0.481  |
+|   p_anonymous_namespace_THe_U                                                                   |     0.796  |
+|   p_anonymous_namespace_W0_U                                                                    |     2.874  |
+|   p_anonymous_namespace_W1_U                                                                    |     7.773  |
+|   p_anonymous_namespace_W2_U                                                                    |     7.842  |
+|   p_anonymous_namespace_WE_U                                                                    |     3.091  |
+|   p_anonymous_namespace_WO_U                                                                    |     1.254  |
+|   p_anonymous_namespace_WP_U                                                                    |     2.911  |
+|   regslice_both_s_in_U                                                                          |     0.993  |
+|   regslice_both_s_out_U                                                                         |     0.428  |
++-------------------------------------------------------------------------------------------------+------------+
+
+

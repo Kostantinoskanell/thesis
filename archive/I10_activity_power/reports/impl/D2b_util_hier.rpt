@@ -1,0 +1,65 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Tue Dec 15 20:09:47 2026
+| Host         : akk-pc1 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/Users/hapos/i10_build/impl/D2b/util_hier.rpt
+| Design       : sstar_core
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                                               Instance                                              |                                           Module                                           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| sstar_core                                                                                          |                                                                                      (top) |       4699 |       4457 |     224 |   18 | 3765 |     50 |     34 |         20 |
+|   (sstar_core)                                                                                      |                                                                                      (top) |          1 |          1 |       0 |    0 |   40 |      0 |      0 |          0 |
+|   (grp_p_anonymous_namespace_load_fu_104)                                                           |                                                      sstar_core_p_anonymous_namespace_load |          7 |          7 |       0 |    0 |   81 |      0 |      0 |          0 |
+|   grp_p_anonymous_namespace_step_fu_162                                                             |                                                      sstar_core_p_anonymous_namespace_step |       3994 |       3826 |     150 |   18 | 2922 |      5 |     17 |         20 |
+|     (grp_p_anonymous_namespace_step_fu_162)                                                         |                                                      sstar_core_p_anonymous_namespace_step |         12 |         12 |       0 |    0 |  983 |      0 |      0 |          0 |
+|     grp_input_stage_fu_500                                                                          |                                                                     sstar_core_input_stage |        258 |        256 |       0 |    2 |  140 |      0 |      0 |          8 |
+|       grp_input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4_fu_58                                |                            sstar_core_input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4 |        118 |        117 |       0 |    1 |   56 |      0 |      0 |          4 |
+|         (grp_input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4_fu_58)                            |                            sstar_core_input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4 |         37 |         36 |       0 |    1 |   54 |      0 |      0 |          0 |
+|       grp_input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7_fu_74                              |                          sstar_core_input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7 |        117 |        116 |       0 |    1 |   66 |      0 |      0 |          4 |
+|         (grp_input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7_fu_74)                          |                          sstar_core_input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7 |         37 |         36 |       0 |    1 |   64 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_lif_tick_256_true_s_fu_632                                            |                                       sstar_core_p_anonymous_namespace_lif_tick_256_true_s |        739 |        738 |       0 |    1 |  412 |      0 |      0 |          4 |
+|       grp_p_anonymous_namespace_lif_tick_256_true_Pipeline_VITIS_LOOP_186_1_fu_66                   |               sstar_core_p_anonymous_namespace_lif_tick_256_true_Pipeline_VITIS_LOOP_186_1 |        729 |        728 |       0 |    1 |  408 |      0 |      0 |          4 |
+|         (grp_p_anonymous_namespace_lif_tick_256_true_Pipeline_VITIS_LOOP_186_1_fu_66)               |               sstar_core_p_anonymous_namespace_lif_tick_256_true_Pipeline_VITIS_LOOP_186_1 |        660 |        659 |       0 |    1 |  406 |      0 |      0 |          2 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_112_3_VITIS_LOOP_113_4_fu_621                |           sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_112_3_VITIS_LOOP_113_4 |         84 |         83 |       0 |    1 |  128 |      0 |      0 |          0 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_112_3_VITIS_LOOP_113_4_fu_621)            |           sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_112_3_VITIS_LOOP_113_4 |         65 |         64 |       0 |    1 |  126 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_155_2_VITIS_LOOP_156_3_fu_670                |           sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_155_2_VITIS_LOOP_156_3 |        366 |        366 |       0 |    0 |   46 |      0 |      0 |          0 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_155_2_VITIS_LOOP_156_3_fu_670)            |           sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_155_2_VITIS_LOOP_156_3 |        323 |        323 |       0 |    0 |   44 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_186_1_fu_541                                 |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_186_1 |        444 |        443 |       0 |    1 |  337 |      0 |      2 |          2 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_186_1_fu_541)                             |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_186_1 |        363 |        362 |       0 |    1 |  335 |      0 |      0 |          1 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_231_1_fu_517                                 |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_231_1 |         54 |         54 |       0 |    0 |   57 |      0 |      0 |          0 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_231_1_fu_517)                             |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_231_1 |         38 |         38 |       0 |    0 |   55 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_235_2_fu_528                                 |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_235_2 |         94 |         93 |       0 |    1 |  126 |      0 |      0 |          2 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_235_2_fu_528)                             |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_235_2 |         72 |         71 |       0 |    1 |  124 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_272_5_fu_689                                 |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_272_5 |        737 |        727 |       0 |   10 |  197 |      0 |      0 |          0 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_272_5_fu_689)                             |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_272_5 |        655 |        645 |       0 |   10 |  195 |      0 |      0 |          0 |
+|       flow_control_loop_pipe_sequential_init_U                                                      |                                       sstar_core_flow_control_loop_pipe_sequential_init_39 |         82 |         82 |       0 |    0 |    2 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_280_6_fu_583                                 |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_280_6 |        267 |        267 |       0 |    0 |  103 |      0 |      0 |          0 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_280_6_fu_583)                             |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_280_6 |        128 |        128 |       0 |    0 |  101 |      0 |      0 |          0 |
+|       flow_control_loop_pipe_sequential_init_U                                                      |                                       sstar_core_flow_control_loop_pipe_sequential_init_38 |        139 |        139 |       0 |    0 |    2 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_282_7_fu_601                                 |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_282_7 |        147 |        146 |       0 |    1 |   11 |      0 |      0 |          2 |
+|       flow_control_loop_pipe_sequential_init_U                                                      |                                       sstar_core_flow_control_loop_pipe_sequential_init_37 |        142 |        142 |       0 |    0 |    2 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_288_8_fu_722                                 |                            sstar_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_288_8 |         76 |         76 |       0 |    0 |   38 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_syn_acc_256_64_s_fu_658                                               |                                          sstar_core_p_anonymous_namespace_syn_acc_256_64_s |        210 |        209 |       0 |    1 |  149 |      0 |      0 |          0 |
+|       grp_p_anonymous_namespace_syn_acc_256_64_Pipeline_VITIS_LOOP_112_3_VITIS_LOOP_113_4_fu_38     | sstar_core_p_anonymous_namespace_syn_acc_256_64_Pipeline_VITIS_LOOP_112_3_VITIS_LOOP_113_4 |        192 |        191 |       0 |    1 |  134 |      0 |      0 |          0 |
+|         (grp_p_anonymous_namespace_syn_acc_256_64_Pipeline_VITIS_LOOP_112_3_VITIS_LOOP_113_4_fu_38) | sstar_core_p_anonymous_namespace_syn_acc_256_64_Pipeline_VITIS_LOOP_112_3_VITIS_LOOP_113_4 |        167 |        166 |       0 |    1 |  132 |      0 |      0 |          0 |
+|   regslice_both_s_in_U                                                                              |                                                                   sstar_core_regslice_both |         56 |         56 |       0 |    0 |   70 |      0 |      0 |          0 |
+|   regslice_both_s_out_U                                                                             |                                                                sstar_core_regslice_both_13 |         40 |         40 |       0 |    0 |   69 |      0 |      0 |          0 |
++-----------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

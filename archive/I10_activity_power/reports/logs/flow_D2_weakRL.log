@@ -1,0 +1,108 @@
+[12-16 02:00:31] run in C:/Users/hapos/i10_build/sim/D2_weakRL: C:/AMDDesignTools/2026.1/Vivado/bin\xvlog.bat C:/Users/hapos/i10_build/impl/D2/netlist_funcsim.v C:/AMDDesignTools/2026.1/Vivado/data/verilog/src/glbl.v
+[12-16 02:00:35] run in C:/Users/hapos/i10_build/sim/D2_weakRL: C:/AMDDesignTools/2026.1/Vivado/bin\xvlog.bat -sv C:/Users/hapos/Desktop/thesis/fpga/hls/i10/tb_i10.sv tb_top.sv
+[12-16 02:00:37] run in C:/Users/hapos/i10_build/sim/D2_weakRL: C:/AMDDesignTools/2026.1/Vivado/bin\xelab.bat -L unisims_ver -L secureip -O3 --relax -debug typical -s snap tb_top glbl
+[12-16 02:01:21] run in C:/Users/hapos/i10_build/sim/D2_weakRL: C:/AMDDesignTools/2026.1/Vivado/bin\xsim.bat snap -tclbatch saif.tcl -log xsim_run.log
+[12-16 02:37:27] run in C:/Users/hapos/i10_build/power: C:/AMDDesignTools/2026.1/Vivado/bin\vivado.bat -mode batch -nojournal -log C:/Users/hapos/i10_build/power/D2_weakRL_vivado.log -source C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_power.tcl -tclargs
+[12-16 02:38:25] {
+ "design": "D2_weakRL",
+ "top": "sstar_core",
+ "prj": "prj_sstar_core_m1",
+ "part": "xc7z020clg400-1",
+ "clk_ns": 10,
+ "impl": "D2",
+ "tv": "window_weakRL",
+ "util": {
+  "Slice LUTs": 4622.0,
+  "LUT as Logic": 4367.0,
+  "LUT as Memory": 255.0,
+  "Slice Registers": 3846.0,
+  "Block RAM Tile": 68.5,
+  "RAMB36/FIFO": 50.0,
+  "RAMB18": 37.0,
+  "DSPs": 20.0
+ },
+ "timing": {
+  "wns_ns": 1.022,
+  "met": true
+ },
+ "power_vectorless": {
+  "Total On-Chip Power (W)": 0.28216800000000003,
+  "Dynamic (W)": 0.172858,
+  "Device Static (W)": 0.10931,
+  "confidence": "Medium",
+  "components": {
+   "Clocks": 0.019942,
+   "Slice Logic": 0.026557,
+   "Signals": 0.040228,
+   "Block RAM": 0.068013,
+   "DSPs": 0.018118,
+   "LUT as Logic": 0.021554,
+   "Register": 0.001332,
+   "LUT as Distributed RAM": 0.0011,
+   "CARRY4": 0.0024950000000000003,
+   "F7/F8 Muxes": 1.7000000000000003e-05,
+   "Static Power": 0.10931,
+   "Others": 0.0,
+   "LUT as Shift Register": 5.800000000000001e-05
+  },
+  "Design Nets Matched": "NA",
+  "Clock nodes activity": "High",
+  "I/O nodes activity": "High",
+  "Internal nodes activity": "Medium"
+ },
+ "power_win": {
+  "Total On-Chip Power (W)": 0.157911,
+  "Dynamic (W)": 0.050646000000000004,
+  "Device Static (W)": 0.107265,
+  "confidence": "High",
+  "components": {
+   "Clocks": 0.017396000000000002,
+   "Slice Logic": 0.003118,
+   "Signals": 0.005699,
+   "Block RAM": 0.022364000000000002,
+   "DSPs": 0.00207,
+   "LUT as Logic": 0.002183,
+   "Register": 0.00017999999999999998,
+   "LUT as Distributed RAM": 0.00039200000000000004,
+   "CARRY4": 0.00035099999999999997,
+   "F7/F8 Muxes": 3e-06,
+   "Static Power": 0.107265,
+   "Others": 0.0,
+   "LUT as Shift Register": 8e-06
+  },
+  "Design Nets Matched": "84% (11504/13763)",
+  "Clock nodes activity": "High",
+  "I/O nodes activity": "High",
+  "Internal nodes activity": "High"
+ },
+ "power_idle": {
+  "Total On-Chip Power (W)": 0.123455,
+  "Dynamic (W)": 0.016741,
+  "Device Static (W)": 0.106714,
+  "confidence": "High",
+  "components": {
+   "Clocks": 0.016725999999999998,
+   "Slice Logic": 1.3e-05,
+   "Signals": 2e-06,
+   "Block RAM": 0.0,
+   "DSPs": 0.0,
+   "LUT as Logic": 1.3e-05,
+   "Register": 0.0,
+   "LUT as Distributed RAM": 0.0,
+   "CARRY4": 0.0,
+   "F7/F8 Muxes": 0.0,
+   "Static Power": 0.106714,
+   "Others": 0.0,
+   "LUT as Shift Register": 0.0
+  },
+  "Design Nets Matched": "84% (11504/13763)",
+  "Clock nodes activity": "High",
+  "I/O nodes activity": "High",
+  "Internal nodes activity": "High"
+ },
+ "E_step_J": 8.440105254000001e-06,
+ "E_step_uJ": 8.440105254,
+ "E_period_nogate_uJ": 340.47023434499994
+}
+[12-16 02:38:25] {"ok": true, "frames": 64, "window_cycles": 1066616, "mean_latency": 16664.9, "min_latency": 15956, "max_latency": 17857, "mismatching_words": 0, "mismatching_frames": 0, "load_cycles": 47388}
+[12-16 02:38:25] D2_weakRL done in 2274 s

@@ -34,7 +34,7 @@ a matched heuristic/hand-crafted control.
 | I7 | v3: climbing-fiber error-gated plasticity (CF-Re-SMA) | 2026-12-12 | reviewed | 3 (only after I6) | 2–3 days, CPU |
 | I8 | Realizable-teacher diagnostic: observable-velocity MPC for moving obstacles | 2026-12-15 | running → archive/I8_observable_velocity_mpc (plan locked 16 Dec 00:10) | 1 | 1–2 days, CPU |
 | I9 | Diagnose S_star yaw wobble vs classical fixes (EMA, yaw PI) | 2026-12-15 | run by user request, done 2026-12-16: cause = per-step spike jitter on hip-abduction outputs; EMA / PI / carry do not fix the wobble (PI fixes under-turn, 8/26 C1) | `archive/I9_yaw_wobble/` | hours (analysis) + ~1 day GPU |
-| I10 | Activity-annotated (SAIF) FPGA power: spiking vs dense twin, gated vs clock-driven | 2026-12-15 | proposed, not reviewed | – | 2–3 days, CPU (Vivado) |
+| I10 | Activity-annotated (SAIF) FPGA power: spiking vs dense twin, gated vs clock-driven | 2026-12-15 | done → archive/I10_activity_power (SURVIVES: 4.50x) | – | 2–3 days, CPU (Vivado) |
 | I11 | Learned spiking future-range forecaster vs persistence/Kalman | 2026-12-15 | done → archive/I11_spiking_range_forecaster (offline bar NOT met: −10.4 % vs disc tracker, bar 15 %; closed loop not run) | – | ~6 h CPU |
 
 ---
@@ -67,6 +67,15 @@ the gate can sleep under compensated faults too, and the comparator is the same 
 absolute saving is still sub-µW compute plus clock-tree power. The predictor itself (warp, rotation)
 must also be shift-add, or it carries the DSPs.
 
+**I10 evidence 2026-12-16 (`archive/I10_activity_power/`, Vivado SAIF estimate, xc7z020 @ 100 MHz, walker cores
+not the adapter).** (a) A running but idle core burns 16.4-16.7 mW of PL dynamic power, almost all of it clock net,
+the same for every design. Over a 20 ms (50 Hz) period this adds ~330 uJ, against 9-52 uJ per active step, so it
+shrinks the spiking/dense ratio from 4.50x to 1.06x. Clock-gating *between steps* therefore matters more than
+anything inside the step. (b) Healthy vs faulted walking traces (ice mu 0.15, weak RL leg x0.6) change the event-driven
+core's energy per step by only +1.6% to +2.8% (8.31 -> 8.44 / 8.54 uJ). Spike activity barely moves under these faults,
+so gating "on healthy" saves next to nothing; only full sleep between steps saves energy. The F4 navigator/adapter
+healthy-vs-faulted SAIF run was not done (its IP has an AXI-Lite control port; see I10 PLAN_A1).
+
 **Verdict:** worth doing as a **Vivado power-estimate study**, merged with I2. Drop the "measured
 milliwatt step on the board" claim unless a rail-level sensor is available.
 
@@ -94,6 +103,11 @@ an online adapter with 0 DSP48 after synthesis.
 **Needed controls:** retrain the constrained adapter and re-evaluate it on the D42 suite against the
 unconstrained adapter and the X3 heuristic, with an equivalence test. Run Vivado synthesis for all
 three (constrained SNN, unconstrained SNN, heuristic in HLS).
+
+**I10 note 2026-12-16.** In SAIF power for the walker cores, DSPs are a small share: 0.4-2.1 mW of 51-62 mW for
+the spiking cores (BRAM 22-36 mW and the clock net ~17 mW dominate), against 9.8 mW of 89.5 mW in the dense twin. Going
+to 0 DSP would therefore save little power. Its value is resources and portability (DSP count), not energy. Gating
+weight reads that are not shortened in time (I10 D2b, predicated) saved only 1.6%; skipping cycles (D2) saved 5.8x.
 
 **Verdict:** **good hardware co-design contribution.** Claim: "the adapter adds X LUT / 0 DSP / Y BRAM
 (synthesised) and keeps accuracy equivalent to the heuristic." Combine with I1 into one hardware
@@ -326,7 +340,13 @@ an explained finding.
 
 ## I10 — Activity-annotated FPGA power: does S_star's 3.1× sparsity saving survive the hardware flow?
 
-**Added:** 2026-12-15 · **Status:** proposed, not reviewed · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L4)
+**Added:** 2026-12-15 · **Status:** done → `archive/I10_activity_power/` (run 15–16 Dec on user request; PLAN locked 2026-12-15 19:40, PLAN_A1 locked 2026-12-16 00:20) · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L4)
+
+**Result 2026-12-16 (xc7z020clg400-1 @ 100 MHz, post-route OOC, post-route netlist SAIF, 84–85% nets matched, High confidence, 0 mismatching words across 64 frames).** The pre-set bar (**`R_gated ≥ 2.0×`**) **SURVIVES**:
+* **Primary (`R_gated = E(D3)/E(D2)`):** Dense `int8` twin `D3` (`89.5 mW`, `44,958 cyc`, **`40.22 µJ`**) / event-driven `S_star` `D2` (`51.3 mW`, `17,442 cyc`, **`8.94 µJ`**) = **`4.50×`** (agrees with 45 nm analytic `3.04×` at `1.48×`, upper edge of `[0.67, 1.5]`).
+* **Clock-driven & predicated controls:** `D1` clock-driven (`52.02 µJ`, `R_clk = 0.77×`) and `D2b` predicated without cycle skip (`51.20 µJ`, `0.79×`) both lose to `D3` — cycle skipping (`E(D1)/E(D2) = 5.82×`), not mere read predication (`−1.6%`), produces the win.
+* **50 Hz period caveat (`I1`):** Without clock gating between steps, `~16.7 mW` idle clock dynamic power flattens 20 ms period energy to `361.5 vs 340.8 µJ` (`1.06×`), so inter-step clock gating (`BUFGCE`) is mandatory to realize the 4.50× saving.
+* **Fault traces (`PLAN_A1`, descriptive):** `D2` energy stays nearly flat across `flat` (`8.31 µJ`), `weakRL` (`8.44 µJ`), and `ice` (`8.54 µJ`).
 
 **Idea.** For F5's bit-exact integer walker, generate SAIF activity from cosim on real S_star input vectors and run
 Vivado `report_power` with it, instead of vectorless, for three designs:

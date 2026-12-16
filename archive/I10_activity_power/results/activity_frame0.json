@@ -1,0 +1,46 @@
+{
+ "frame": 0,
+ "spikes": [
+  [
+   18,
+   16,
+   16,
+   9
+  ],
+  [
+   40,
+   5,
+   23,
+   19
+  ]
+ ],
+ "dense_nonzero": [
+  28,
+  163,
+  197,
+  173
+ ],
+ "schedule": {
+  "D3 dense twin": {
+   "cycles": 44934,
+   "word_reads": 43696,
+   "useful_lane_ops": 125660,
+   "wasted_lane_ops": 49124,
+   "measured_latency_frame": 44958
+  },
+  "D1 S_star clock-driven": {
+   "cycles": 84183,
+   "word_reads": 81328,
+   "useful_lane_ops": 54800,
+   "wasted_lane_ops": 270512,
+   "measured_latency_frame": 84048
+  },
+  "D2 S_star event-driven": {
+   "cycles": 16555,
+   "word_reads": 13700,
+   "useful_lane_ops": 54800,
+   "wasted_lane_ops": 0,
+   "measured_latency_frame": 16444
+  }
+ }
+}

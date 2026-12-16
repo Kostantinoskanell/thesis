@@ -1,0 +1,119 @@
+[12-15 19:57:06] run in C:/Users/hapos/i10_build/impl/D2: C:/AMDDesignTools/2026.1/Vivado/bin\vivado.bat -mode batch -nojournal -log C:/Users/hapos/i10_build/impl/D2/vivado_impl.log -source C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_impl.tcl -tclargs C:/
+[12-15 20:10:15] run in C:/Users/hapos/i10_build/sim/D2: C:/AMDDesignTools/2026.1/Vivado/bin\xvlog.bat C:/Users/hapos/i10_build/impl/D2/netlist_funcsim.v C:/AMDDesignTools/2026.1/Vivado/data/verilog/src/glbl.v
+[12-15 20:10:25] run in C:/Users/hapos/i10_build/sim/D2: C:/AMDDesignTools/2026.1/Vivado/bin\xvlog.bat -sv C:/Users/hapos/Desktop/thesis/fpga/hls/i10/tb_i10.sv tb_top.sv
+[12-15 20:10:29] run in C:/Users/hapos/i10_build/sim/D2: C:/AMDDesignTools/2026.1/Vivado/bin\xelab.bat -L unisims_ver -L secureip -O3 --relax -s snap tb_top glbl
+[12-15 20:12:02] run in C:/Users/hapos/i10_build/sim/D2: C:/AMDDesignTools/2026.1/Vivado/bin\xsim.bat snap -tclbatch saif.tcl -log xsim_run.log
+[12-15 20:13:23] run in C:/Users/hapos/i10_build/power: C:/AMDDesignTools/2026.1/Vivado/bin\vivado.bat -mode batch -nojournal -log C:/Users/hapos/i10_build/power/D2_win_vivado.log -source C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_power.tcl -tclargs C:
+[12-15 20:14:00] D2 impl exists
+[12-15 20:14:00] run in C:/Users/hapos/i10_build/sim/D2: C:/AMDDesignTools/2026.1/Vivado/bin\xvlog.bat C:/Users/hapos/i10_build/impl/D2/netlist_funcsim.v C:/AMDDesignTools/2026.1/Vivado/data/verilog/src/glbl.v
+[12-15 20:14:06] run in C:/Users/hapos/i10_build/sim/D2: C:/AMDDesignTools/2026.1/Vivado/bin\xvlog.bat -sv C:/Users/hapos/Desktop/thesis/fpga/hls/i10/tb_i10.sv tb_top.sv
+[12-15 20:14:14] run in C:/Users/hapos/i10_build/sim/D2: C:/AMDDesignTools/2026.1/Vivado/bin\xelab.bat -L unisims_ver -L secureip -O3 --relax -debug typical -s snap tb_top glbl
+[12-15 20:15:33] run in C:/Users/hapos/i10_build/sim/D2: C:/AMDDesignTools/2026.1/Vivado/bin\xsim.bat snap -tclbatch saif.tcl -log xsim_run.log
+Traceback (most recent call last):
+  File "C:\Users\hapos\Desktop\thesis\scripts\i10_flow.py", line 228, in <module>
+    main()
+  File "C:\Users\hapos\Desktop\thesis\scripts\i10_flow.py", line 219, in main
+    sim(a.design, D, a.frames)
+  File "C:\Users\hapos\Desktop\thesis\scripts\i10_flow.py", line 100, in sim
+    raise RuntimeError(f"{d}: netlist simulation failed / not bit-exact / no SAIF, see {out}/xsim_run_failed.log")
+RuntimeError: D2: netlist simulation failed / not bit-exact / no SAIF, see C:/Users/hapos/i10_build/sim/D2/xsim_run_failed.log
+[12-16 00:02:17] run in C:/Users/hapos/i10_build/power: C:/AMDDesignTools/2026.1/Vivado/bin\vivado.bat -mode batch -nojournal -log C:/Users/hapos/i10_build/power/D2_win_vivado.log -source C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_power.tcl -tclargs C:
+[12-16 00:09:43] run in C:/Users/hapos/i10_build/power: C:/AMDDesignTools/2026.1/Vivado/bin\vivado.bat -mode batch -nojournal -log C:/Users/hapos/i10_build/power/D2_idle_vivado.log -source C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_power.tcl -tclargs C
+[12-16 00:10:02] run in C:/Users/hapos/i10_build/power: C:/AMDDesignTools/2026.1/Vivado/bin\vivado.bat -mode batch -nojournal -log C:/Users/hapos/i10_build/power/D2_vivado.log -source C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_power.tcl -tclargs C:/Use
+Traceback (most recent call last):
+  File "C:\Users\hapos\Desktop\thesis\scripts\i10_flow.py", line 232, in <module>
+    main()
+  File "C:\Users\hapos\Desktop\thesis\scripts\i10_flow.py", line 225, in main
+    power(a.design)
+  File "C:\Users\hapos\Desktop\thesis\scripts\i10_flow.py", line 110, in power
+    run([bat("vivado"), "-mode", "batch", "-nojournal", "-log", f"{pre}_vivado.log", "-source", f"{HERE}/i10_power.tcl",
+  File "C:\Users\hapos\Desktop\thesis\scripts\i10_flow.py", line 45, in run
+    raise RuntimeError(f"command failed ({r.returncode}), see {logfile}")
+RuntimeError: command failed (1), see C:/Users/hapos/i10_build/logs/D2_power.out
+[12-16 00:13:24] run in C:/Users/hapos/i10_build/power: C:/AMDDesignTools/2026.1/Vivado/bin\vivado.bat -mode batch -nojournal -log C:/Users/hapos/i10_build/power/D2_vivado.log -source C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_power.tcl -tclargs C:/Use
+[12-16 00:16:02] {
+ "design": "D2",
+ "top": "sstar_core",
+ "prj": "prj_sstar_core_m1",
+ "part": "xc7z020clg400-1",
+ "clk_ns": 10,
+ "util": {
+  "Slice LUTs": 4622.0,
+  "LUT as Logic": 4367.0,
+  "LUT as Memory": 255.0,
+  "Slice Registers": 3846.0,
+  "Block RAM Tile": 68.5,
+  "RAMB36/FIFO": 50.0,
+  "RAMB18": 37.0,
+  "DSPs": 20.0
+ },
+ "timing": {
+  "wns_ns": 1.022,
+  "met": true
+ },
+ "power_vectorless": {
+  "Total On-Chip Power (W)": 0.28216800000000003,
+  "Dynamic (W)": 0.172858,
+  "Device Static (W)": 0.10931,
+  "confidence": "Medium",
+  "components": {
+   "Clocks": 0.019942,
+   "Slice Logic": 0.026557,
+   "Signals": 0.040228,
+   "Block RAM": 0.068013,
+   "DSPs": 0.018118,
+   "LUT as Logic": 0.021554,
+   "Register": 0.001332,
+   "LUT as Distributed RAM": 0.0011,
+   "CARRY4": 0.0024950000000000003,
+   "F7/F8 Muxes": 1.7000000000000003e-05,
+   "Static Power": 0.10931,
+   "Others": 0.0,
+   "LUT as Shift Register": 5.800000000000001e-05
+  },
+  "Design Nets Matched": "NA +--------------------------+--------------+\n* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>\n\n\n1.1 On-Chip Components\n----------------------\n\n+--------------------------+------------+----------+-----------+-----------------+",
+  "Clock nodes activity": "High User specified more than 95% of clocks",
+  "I/O nodes activity": "High User specified more than 95% of inputs",
+  "Internal nodes activity": "Medium User specified less than 25% of internal nodes"
+ },
+ "power_win": {
+  "Total On-Chip Power (W)": 0.158524,
+  "Dynamic (W)": 0.051250000000000004,
+  "Device Static (W)": 0.10727500000000001,
+  "confidence": "High",
+  "components": {
+   "Clocks": 0.01738,
+   "Slice Logic": 0.003074,
+   "Signals": 0.005658000000000001,
+   "Block RAM": 0.023132000000000003,
+   "DSPs": 0.002006,
+   "LUT as Logic": 0.00215,
+   "Register": 0.000181,
+   "LUT as Distributed RAM": 0.000379,
+   "CARRY4": 0.00035099999999999997,
+   "F7/F8 Muxes": 3e-06,
+   "Static Power": 0.10727500000000001,
+   "Others": 0.0,
+   "LUT as Shift Register": 9e-06
+  },
+  "Design Nets Matched": "84%   (11504/13763) +--------------------------+------------------------------------------+\n* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>\n\n\n1.1 On-Chip Components\n----------------------\n\n+--------------------------+------------+----------+-----------+-----------------+",
+  "Clock nodes activity": "High User specified more than 95% of clocks",
+  "I/O nodes activity": "High User specified more than 95% of inputs",
+  "Internal nodes activity": "High User specified more than 25% of internal nodes"
+ },
+ "power_idle": {
+  "Total On-Chip Power (W)": 0.123455,
+  "Dynamic (W)": 0.016741,
+  "Device Static (W)": 0.106714,
+  "confidence": "High",
+  "components": {
+   "Clocks": 0.016725999999999998,
+   "Slice Logic": 1.3e-05,
+   "Signals": 2e-06,
+   "Block RAM": 0.0,
+   "DSPs": 0.0,
+   "LUT as Logic": 1.3e-05,
+   "Register": 0.0,
+   "LUT as Distributed RAM":
+[12-16 00:16:02] {"ok": true, "frames": 64, "window_cycles": 1116386, "mean_latency": 17442.5, "min_latency": 15920, "max_latency": 21141, "mismatching_words": 0, "mismatching_frames": 0, "load_cycles": 47388}
+[12-16 00:16:02] D2 done in 159 s

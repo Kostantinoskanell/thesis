@@ -1,0 +1,1111 @@
+start Tue Dec 15 20:10:36 GTBST 2026
+
+****** vitis-run v2026.1 (64-bit)
+  **** SW Build 6511674 on 2026-06-16-13:14:00
+  **** Start of session at: Tue Dec 15 20:10:43 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2026.1 6493734
+Sourcing Tcl script 'C:/Users/hapos/Desktop/thesis/fpga/hls/i10/run_hls_i10.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset prj_dense_core_m0 
+WARNING: [HLS 200-2182] The 'prj_dense_core_m0' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution 'C:/Users/hapos/i10_build/hls/prj_dense_core_m0'.
+INFO: [HLS 200-1510] Running: set_top dense_core 
+INFO: [HLS 200-1510] Running: add_files C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp -cflags -std=c++14 -IC:/Users/hapos/Desktop/thesis/fpga/hls/i10 -IC:/Users/hapos/Desktop/thesis/fpga/hls/i10/.. -DSNN_USE_VITIS_HEADERS -DI10_DENSE 
+INFO: [HLS 200-10] Adding design file 'C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb C:/Users/hapos/Desktop/thesis/fpga/hls/i10/tb_i10.cpp -cflags -std=c++14 -IC:/Users/hapos/Desktop/thesis/fpga/hls/i10 -IC:/Users/hapos/Desktop/thesis/fpga/hls/i10/.. -DSNN_USE_VITIS_HEADERS -Wno-unknown-pragmas -DI10_DENSE 
+INFO: [HLS 200-10] Adding test bench file 'C:/Users/hapos/Desktop/thesis/fpga/hls/i10/tb_i10.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset sol -flow_target vivado 
+INFO: [HLS 200-10] Creating and opening solution 'C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+WARNING: [HLS 200-2149] The 'flow_target' option is deprecated and will be removed in a future release. For 'vivado' value you may simply remove the option for equivalent behavior.
+WARNING: [HLS 200-484] The 'open_solution -flow_target' command is deprecated and will be removed in a future release.
+INFO: [HLS 200-1510] Running: set_part xc7z020clg400-1 
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1510] Running: create_clock -period 10 -name default 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1510] Running: csim_design -O -argv C:/Users/hapos/i10_build/tv/dense/csim C:/Users/hapos/i10_build/tv/dense/window 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building optimized C Simulation binaries
+   Compiling ../../../../../../Desktop/thesis/fpga/hls/i10/tb_i10.cpp in release mode
+   Compiling ../../../../../../Desktop/thesis/fpga/hls/i10/dense_core.cpp in release mode
+   Generating csim.exe
+In file included from ../../../../../../Desktop/thesis/fpga/hls/i10/tb_i10.cpp:10:
+In file included from C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:11:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\ap_int.h:10:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\etc/ap_common.h:668:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\etc/ap_private.h:68:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\hls_half.h:26:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include/etc/hls_half_fpo.h:19:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\hls_fpo.h:140:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:150:
+C:/AMDDesignTools/2026.1/Vitis/include\gmp.h:58:9: warning: '__GMP_LIBGMP_DLL' macro redefined [-Wmacro-redefined]
+#define __GMP_LIBGMP_DLL  0
+        ^
+C:/AMDDesignTools/2026.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:142:9: note: previous definition is here
+#define __GMP_LIBGMP_DLL 1
+        ^
+1 warning generated.
+In file included from ../../../../../../Desktop/thesis/fpga/hls/i10/dense_core.cpp:11:
+In file included from C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:11:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\ap_int.h:10:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\etc/ap_common.h:668:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\etc/ap_private.h:68:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\hls_half.h:26:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include/etc/hls_half_fpo.h:19:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include\hls_fpo.h:140:
+In file included from C:/AMDDesignTools/2026.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:150:
+C:/AMDDesignTools/2026.1/Vitis/include\gmp.h:58:9: warning: '__GMP_LIBGMP_DLL' macro redefined [-Wmacro-redefined]
+#define __GMP_LIBGMP_DLL  0
+        ^
+C:/AMDDesignTools/2026.1/Vitis/include/floating_point_v7_1_bitacc_cmodel.h:142:9: note: previous definition is here
+#define __GMP_LIBGMP_DLL 1
+        ^
+1 warning generated.
+[C:/Users/hapos/i10_build/tv/dense/csim] 2400 frames x 20 words: 0 mismatching words, 0 mismatching frames, action words equal 2400/2400
+[C:/Users/hapos/i10_build/tv/dense/window] 64 frames x 20 words: 0 mismatching words, 0 mismatching frames, action words equal 64/64
+C-SIM PASS (i10, 2464 frames, bit-exact with the Python integer model)
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 45668
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:04:17; Allocated memory: 0.746 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 4.538 seconds; current allocated memory: 146.621 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file 'C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 21.712 seconds; current allocated memory: 149.953 MB.
+INFO: [HLS 200-1995] There were 9,487 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_167_6' is marked as complete unroll implied by the pipeline pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:167:31)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_82_5' is marked as complete unroll implied by the pipeline pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:82:30)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_74_2' is marked as complete unroll implied by the pipeline pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:74:26)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_115_8' is marked as complete unroll implied by the pipeline pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:115:31)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_104_5' is marked as complete unroll implied by the pipeline pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:104:31)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_93_2' is marked as complete unroll implied by the pipeline pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:93:26)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_167_6' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:167:31) in function '(anonymous namespace)::step' completely with a factor of 4 (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:113:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_82_5' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:82:30) in function '(anonymous namespace)::dense_acc<256, 64>' completely with a factor of 4 (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:71:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_74_2' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:74:26) in function '(anonymous namespace)::dense_acc<256, 64>' completely with a factor of 4 (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:71:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_82_5' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:82:30) in function '(anonymous namespace)::dense_acc<64, 64>' completely with a factor of 4 (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:71:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_74_2' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:74:26) in function '(anonymous namespace)::dense_acc<64, 64>' completely with a factor of 4 (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:71:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_115_8' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:115:31) in function 'i10::input_stage' completely with a factor of 4 (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:90:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_104_5' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:104:31) in function 'i10::input_stage' completely with a factor of 4 (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:90:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_93_2' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:93:26) in function 'i10::input_stage' completely with a factor of 4 (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:90:0)
+INFO: [HLS 200-1995] There were 1,862 instructions in the design after the 'Unroll/Inline' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,616 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-178] Inlining function 'void i10::load_i32<64, ap_int<25> >(hls::stream<ap_uint<32>, 0>&, ap_int<25>*)' into '(anonymous namespace)::load(hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:26:0)
+INFO: [HLS 214-178] Inlining function 'void i10::load_i32<64, ap_int<32> >(hls::stream<ap_uint<32>, 0>&, ap_int<32>*)' into '(anonymous namespace)::load(hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:26:0)
+INFO: [HLS 214-178] Inlining function 'void i10::load_i32<256, ap_int<25> >(hls::stream<ap_uint<32>, 0>&, ap_int<25>*)' into '(anonymous namespace)::load(hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:26:0)
+INFO: [HLS 214-178] Inlining function 'void i10::load_i32<256, ap_int<32> >(hls::stream<ap_uint<32>, 0>&, ap_int<32>*)' into '(anonymous namespace)::load(hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:26:0)
+INFO: [HLS 214-178] Inlining function 'void i10::load_i32<12, ap_int<25> >(hls::stream<ap_uint<32>, 0>&, ap_int<25>*)' into '(anonymous namespace)::load(hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:26:0)
+INFO: [HLS 214-178] Inlining function 'void i10::load_words<2992>(hls::stream<ap_uint<32>, 0>&, ap_uint<32>*)' into '(anonymous namespace)::load(hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:26:0)
+INFO: [HLS 214-178] Inlining function 'void i10::load_words<3072>(hls::stream<ap_uint<32>, 0>&, ap_uint<32>*)' into '(anonymous namespace)::load(hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:26:0)
+INFO: [HLS 214-178] Inlining function 'void i10::load_words<4096>(hls::stream<ap_uint<32>, 0>&, ap_uint<32>*)' into '(anonymous namespace)::load(hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:26:0)
+INFO: [HLS 214-178] Inlining function 'void i10::load_words<16384>(hls::stream<ap_uint<32>, 0>&, ap_uint<32>*)' into '(anonymous namespace)::load(hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:26:0)
+INFO: [HLS 214-178] Inlining function 'void i10::load_words<768>(hls::stream<ap_uint<32>, 0>&, ap_uint<32>*)' into '(anonymous namespace)::load(hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:26:0)
+INFO: [HLS 214-178] Inlining function 'i10::byte_of(ap_uint<32> const&, int)' into 'i10::input_stage(ap_int<16> const*, ap_uint<32> const*, ap_uint<32> const*, ap_int<31>*, ap_int<29>*)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:90:0)
+INFO: [HLS 214-178] Inlining function 'ap_int<64> i10::rsrv<64>(ap_int<64> const&, ap_uint<6>) (.13.30)' into '(anonymous namespace)::relu_q(ap_int<64> const&, ap_uint<6>)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:89:0)
+INFO: [HLS 214-178] Inlining function 'i10::byte_of(ap_uint<32> const&, int)' into 'void (anonymous namespace)::dense_acc<64, 64>(ap_uint<32> const*, ap_uint<7> const*, ap_int<23>*)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:71:0)
+INFO: [HLS 214-178] Inlining function 'i10::byte_of(ap_uint<32> const&, int)' into 'void (anonymous namespace)::dense_acc<256, 64>(ap_uint<32> const*, ap_uint<7> const*, ap_int<23>*)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:71:0)
+INFO: [HLS 214-178] Inlining function '(anonymous namespace)::relu_q(ap_int<64> const&, ap_uint<6>)' into 'void (anonymous namespace)::requant<256>(ap_int<23> const*, ap_int<25> const*, ap_int<32> const*, ap_uint<6>, ap_uint<7>*, unsigned int&, unsigned int&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:98:0)
+INFO: [HLS 214-178] Inlining function 'i10::fl_add(i10::Fl&, unsigned int)' into 'void (anonymous namespace)::requant<256>(ap_int<23> const*, ap_int<25> const*, ap_int<32> const*, ap_uint<6>, ap_uint<7>*, unsigned int&, unsigned int&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:98:0)
+INFO: [HLS 214-178] Inlining function 'i10::fl_val(i10::Fl const&)' into 'void (anonymous namespace)::requant<256>(ap_int<23> const*, ap_int<25> const*, ap_int<32> const*, ap_uint<6>, ap_uint<7>*, unsigned int&, unsigned int&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:98:0)
+INFO: [HLS 214-178] Inlining function 'i10::read_input(hls::stream<ap_uint<32>, 0>&, ap_int<16>*)' into '(anonymous namespace)::step(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:113:0)
+INFO: [HLS 214-178] Inlining function '(anonymous namespace)::relu_q(ap_int<64> const&, ap_uint<6>)' into '(anonymous namespace)::step(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:113:0)
+INFO: [HLS 214-178] Inlining function 'i10::fl_add(i10::Fl&, unsigned int)' into '(anonymous namespace)::step(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:113:0)
+INFO: [HLS 214-178] Inlining function 'i10::fl_val(i10::Fl const&)' into '(anonymous namespace)::step(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:113:0)
+INFO: [HLS 214-178] Inlining function 'void (anonymous namespace)::dense_acc<64, 64>(ap_uint<32> const*, ap_uint<7> const*, ap_int<23>*)' into '(anonymous namespace)::step(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:113:0)
+INFO: [HLS 214-178] Inlining function 'i10::byte_of(ap_uint<32> const&, int)' into '(anonymous namespace)::step(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:113:0)
+INFO: [HLS 214-178] Inlining function 'ap_int<64> i10::rsrv<64>(ap_int<64> const&, ap_uint<6>) (.13.30)' into '(anonymous namespace)::step(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&)' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:113:0)
+INFO: [HLS 200-1995] There were 1,405 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,087 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-248] Applying array_partition to 'accE': Cyclic partitioning with factor 4 on dimension 1. (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:116:12)
+INFO: [HLS 214-248] Applying array_partition to 'accP': Cyclic partitioning with factor 4 on dimension 1. (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:117:12)
+INFO: [HLS 214-248] Applying array_partition to 'acc': Cyclic partitioning with factor 4 on dimension 1. (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:138:12)
+INFO: [HLS 214-248] Applying array_partition to 'acc5': Complete partitioning on dimension 1. (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:159:12)
+INFO: [HLS 200-1995] There were 1,962 instructions in the design after the 'Array/Struct' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,247 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,247 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,247 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,307 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,258 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_161_3> at C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:161:23 due to pipeline_loops threshold
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_178_8> at C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:178:23 due to pipeline_loops threshold
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_179_9> at C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:179:23 due to pipeline_loops threshold
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_28_1> at C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:28:22 due to pipeline_loops threshold
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_56_2> at C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:56:22 due to pipeline_loops threshold
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_57_3> at C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:57:22 due to pipeline_loops threshold
+INFO: [HLS 200-1995] There were 1,237 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-421] Partitioning small array 'nz' due to array size. (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:121:14)
+INFO: [HLS 214-421] Partitioning small array 'chk' due to array size. (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:121:21)
+INFO: [HLS 214-248] Applying array_partition to 'nz': Complete partitioning on dimension 1. (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:121:14)
+INFO: [HLS 214-248] Applying array_partition to 'chk': Complete partitioning on dimension 1. (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:121:21)
+INFO: [HLS 200-1995] There were 1,241 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,229 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,231 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,399 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 4 seconds. CPU system time: 1 seconds. Elapsed time: 19.144 seconds; current allocated memory: 154.203 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.008 seconds; current allocated memory: 154.203 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.398 seconds; current allocated memory: 161.324 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.381 seconds; current allocated memory: 165.641 MB.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:161:32) to (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:161:23) in function '(anonymous namespace)::step'... converting 3 basic blocks.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.468 seconds; current allocated memory: 188.496 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_98_3'(C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:98:22) and 'VITIS_LOOP_99_4'(C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:99:26) in function 'i10::input_stage' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_109_6'(C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:109:23) and 'VITIS_LOOP_110_7'(C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:110:27) in function 'i10::input_stage' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_76_3'(C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:76:22) and 'VITIS_LOOP_77_4'(C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:77:26) in function '(anonymous namespace)::step' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_162_4'(C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:162:23) and 'VITIS_LOOP_163_5'(C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:163:27) in function '(anonymous namespace)::step' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_76_3'(C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:76:22) and 'VITIS_LOOP_77_4'(C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:77:26) in function '(anonymous namespace)::dense_acc<256, 64>' into perfectly nested loops.
+INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_99_4' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:99:26) and outer loop 'VITIS_LOOP_98_3' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:98:22) in function 'i10::input_stage' successfully.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:101:1) in loop 'VITIS_LOOP_99_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_98_3'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:101:1) in loop 'VITIS_LOOP_99_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_98_3'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:101:1) in loop 'VITIS_LOOP_99_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_98_3'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:101:1) in loop 'VITIS_LOOP_99_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_98_3'.
+INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_110_7' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:110:27) and outer loop 'VITIS_LOOP_109_6' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:109:23) in function 'i10::input_stage' successfully.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:112:1) in loop 'VITIS_LOOP_110_7' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_109_6'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:112:1) in loop 'VITIS_LOOP_110_7' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_109_6'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:112:1) in loop 'VITIS_LOOP_110_7' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_109_6'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_common.h:112:1) in loop 'VITIS_LOOP_110_7' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_109_6'.
+INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_77_4' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:77:26) and outer loop 'VITIS_LOOP_76_3' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:76:22) in function '(anonymous namespace)::step' successfully.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:79:1) in loop 'VITIS_LOOP_77_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_76_3'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:79:1) in loop 'VITIS_LOOP_77_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_76_3'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:79:1) in loop 'VITIS_LOOP_77_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_76_3'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:79:1) in loop 'VITIS_LOOP_77_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_76_3'.
+INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_163_5' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:163:27) and outer loop 'VITIS_LOOP_162_4' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:162:23) in function '(anonymous namespace)::step' successfully.
+INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_77_4' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:77:26) and outer loop 'VITIS_LOOP_76_3' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:76:22) in function '(anonymous namespace)::dense_acc<256, 64>' successfully.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:79:1) in loop 'VITIS_LOOP_77_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_76_3'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:79:1) in loop 'VITIS_LOOP_77_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_76_3'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:79:1) in loop 'VITIS_LOOP_77_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_76_3'.
+WARNING: [HLS 200-1946] Dependence pragma (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:79:1) in loop 'VITIS_LOOP_77_4' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_76_3'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accE_3'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accE_2'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accE_1'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accE_0'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accP_3'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accP_2'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accP_1'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accP_0'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.3' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:138).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.2' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:138).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.1' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:138).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc' (C:/Users/hapos/Desktop/thesis/fpga/hls/i10/dense_core.cpp:138).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc_3'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc_2'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc_1'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc_0'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accE_3'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accE_2'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accE_1'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accE_0'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accP_3'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accP_2'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accP_1'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'accP_0'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.3'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.2'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.1'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc_3'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc_2'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc_1'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc_0'.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 3.846 seconds; current allocated memory: 523.535 MB.
+INFO: [HLS 200-2255] Checking Wire Delay Status: Wire Delay Mode is ON
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'dense_core' ...
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_28_1' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_28_1'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_80_1' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_1'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_80_11' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_11'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_80_12' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_12'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_80_13' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_13'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_80_14' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_14'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_80_15' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_15'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_80_16' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_16'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_80_17' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_17'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_80_18' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_18'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_80_19' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_19'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_56_2' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_56_2'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_57_3' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_57_3'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_74_1' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_1'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_74_110' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_110'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_74_111' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_111'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_74_112' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_112'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_74_113' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_113'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_Pipeline_VITIS_LOOP_74_114' to 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_114'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load' to 'p_anonymous_namespace_load'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)step_Pipeline_VITIS_LOOP_65_1' to 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_65_1'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)step_Pipeline_VITIS_LOOP_127_1' to 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_127_1'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)step_Pipeline_VITIS_LOOP_72_1' to 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_72_1'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)step_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4' to 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)step_Pipeline_VITIS_LOOP_144_2' to 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_144_2'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)dense_acc<256, 64>_Pipeline_VITIS_LOOP_72_1' to 'p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_72_1'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)dense_acc<256, 64>_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4' to 'p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)dense_acc<256, 64>' to 'p_anonymous_namespace_dense_acc_256_64_s'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)requant<256>_Pipeline_VITIS_LOOP_101_1' to 'p_anonymous_namespace_requant_256_Pipeline_VITIS_LOOP_101_1'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)requant<256>' to 'p_anonymous_namespace_requant_256_s'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)step_Pipeline_VITIS_LOOP_162_4_VITIS_LOOP_163_5' to 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_162_4_VITIS_LOOP_163_5'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)step_Pipeline_VITIS_LOOP_172_7' to 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_172_7'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)step_Pipeline_VITIS_LOOP_178_8' to 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_178_8'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)step_Pipeline_VITIS_LOOP_179_9' to 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_179_9'.
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)step' to 'p_anonymous_namespace_step'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_28_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_28_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_28_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.401 seconds; current allocated memory: 528.215 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.091 seconds; current allocated memory: 529.312 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.096 seconds; current allocated memory: 529.539 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.063 seconds; current allocated memory: 529.555 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_11' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.087 seconds; current allocated memory: 529.805 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 529.879 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_12' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.097 seconds; current allocated memory: 530.012 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.021 seconds; current allocated memory: 530.062 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 530.156 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.055 seconds; current allocated memory: 530.234 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_14' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 530.348 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.067 seconds; current allocated memory: 530.422 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_15' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.103 seconds; current allocated memory: 530.469 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.074 seconds; current allocated memory: 530.527 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_16' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.096 seconds; current allocated memory: 530.539 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.054 seconds; current allocated memory: 530.539 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_17' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.089 seconds; current allocated memory: 530.781 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.056 seconds; current allocated memory: 530.852 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_18' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 530.949 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.067 seconds; current allocated memory: 531.027 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_19' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.087 seconds; current allocated memory: 531.211 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.048 seconds; current allocated memory: 531.242 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_56_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_56_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_56_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.519 seconds; current allocated memory: 531.383 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.052 seconds; current allocated memory: 531.453 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_57_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_57_3'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_57_3'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.124 seconds; current allocated memory: 531.613 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.064 seconds; current allocated memory: 531.680 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_74_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_74_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.107 seconds; current allocated memory: 531.824 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.078 seconds; current allocated memory: 531.898 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_110' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_74_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_74_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.111 seconds; current allocated memory: 531.934 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.071 seconds; current allocated memory: 532.008 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_111' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_74_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_74_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.412 seconds; current allocated memory: 532.199 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.061 seconds; current allocated memory: 532.266 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_112' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_74_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_74_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.119 seconds; current allocated memory: 532.422 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.069 seconds; current allocated memory: 532.512 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_113' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_74_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_74_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.115 seconds; current allocated memory: 532.703 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.091 seconds; current allocated memory: 532.883 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_114' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_74_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_74_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.111 seconds; current allocated memory: 533.125 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.061 seconds; current allocated memory: 533.199 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.373 seconds; current allocated memory: 533.594 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 533.688 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_65_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_65_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_65_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.423 seconds; current allocated memory: 533.977 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.226 seconds; current allocated memory: 534.055 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'input_stage_Pipeline_VITIS_LOOP_91_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_91_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'VITIS_LOOP_91_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.23 seconds; current allocated memory: 534.473 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 534.559 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln106_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln106_2) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln106_1) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln106) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_98_3_VITIS_LOOP_99_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 7, loop 'VITIS_LOOP_98_3_VITIS_LOOP_99_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.134 seconds; current allocated memory: 534.828 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.8 seconds; current allocated memory: 534.930 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln117_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln117_2) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln117_1) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln117) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_109_6_VITIS_LOOP_110_7'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 7, loop 'VITIS_LOOP_109_6_VITIS_LOOP_110_7'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.206 seconds; current allocated memory: 535.488 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.105 seconds; current allocated memory: 535.582 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'input_stage' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.153 seconds; current allocated memory: 535.781 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.107 seconds; current allocated memory: 535.816 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_127_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_127_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 8, loop 'VITIS_LOOP_127_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.287 seconds; current allocated memory: 536.449 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.131 seconds; current allocated memory: 536.680 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_72_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_72_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'VITIS_LOOP_72_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.023 seconds; current allocated memory: 537.094 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 537.094 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln84_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln84_2) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln84_1) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln84) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_76_3_VITIS_LOOP_77_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 7, loop 'VITIS_LOOP_76_3_VITIS_LOOP_77_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.13 seconds; current allocated memory: 537.367 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.106 seconds; current allocated memory: 537.391 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_144_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_144_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 8, loop 'VITIS_LOOP_144_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.267 seconds; current allocated memory: 538.211 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.108 seconds; current allocated memory: 538.219 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_72_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_72_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'VITIS_LOOP_72_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.144 seconds; current allocated memory: 538.570 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 538.570 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln84_6) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln84_5) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln84_4) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln84) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_76_3_VITIS_LOOP_77_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 7, loop 'VITIS_LOOP_76_3_VITIS_LOOP_77_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.142 seconds; current allocated memory: 538.852 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 539.383 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_dense_acc_256_64_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.127 seconds; current allocated memory: 539.566 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.073 seconds; current allocated memory: 539.602 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_requant_256_Pipeline_VITIS_LOOP_101_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_101_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 7, loop 'VITIS_LOOP_101_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.181 seconds; current allocated memory: 540.191 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.124 seconds; current allocated memory: 540.199 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_requant_256_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.229 seconds; current allocated memory: 540.684 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.142 seconds; current allocated memory: 540.684 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_162_4_VITIS_LOOP_163_5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=acc5_15) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=acc5_14) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=acc5_13) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=acc5_12) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_162_4_VITIS_LOOP_163_5'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 6, loop 'VITIS_LOOP_162_4_VITIS_LOOP_163_5'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.253 seconds; current allocated memory: 541.746 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.235 seconds; current allocated memory: 541.844 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_172_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_172_7'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, loop 'VITIS_LOOP_172_7'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.211 seconds; current allocated memory: 542.199 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.074 seconds; current allocated memory: 542.277 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_178_8' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_178_8'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_178_8'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.127 seconds; current allocated memory: 542.582 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.939 seconds; current allocated memory: 542.652 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_179_9' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_179_9'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_179_9'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.071 seconds; current allocated memory: 542.668 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.081 seconds; current allocated memory: 542.852 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_step' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.175 seconds; current allocated memory: 543.969 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.189 seconds; current allocated memory: 544.219 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_core' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.231 seconds; current allocated memory: 544.434 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.114 seconds; current allocated memory: 544.555 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_28_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_28_1' pipeline 'VITIS_LOOP_28_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_28_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.562 seconds; current allocated memory: 546.109 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_1' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.583 seconds; current allocated memory: 547.516 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_11' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_11' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_11'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.289 seconds; current allocated memory: 548.125 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_12' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_12' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_12'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.329 seconds; current allocated memory: 548.746 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_13' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_13'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.325 seconds; current allocated memory: 549.516 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_14' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_14' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_14'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.324 seconds; current allocated memory: 549.973 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_15' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_15' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_15'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.304 seconds; current allocated memory: 550.609 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_16' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_16' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_16'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.466 seconds; current allocated memory: 551.363 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_17' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_17' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_17'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.401 seconds; current allocated memory: 551.797 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_18' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_18' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_18'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.298 seconds; current allocated memory: 552.258 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_19' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_19' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_80_19'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.312 seconds; current allocated memory: 552.984 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_56_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_56_2' pipeline 'VITIS_LOOP_56_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_56_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.25 seconds; current allocated memory: 553.613 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_57_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_57_3' pipeline 'VITIS_LOOP_57_3' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_57_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.368 seconds; current allocated memory: 554.270 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_1' pipeline 'VITIS_LOOP_74_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.366 seconds; current allocated memory: 554.992 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_110' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_110' pipeline 'VITIS_LOOP_74_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_110'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.292 seconds; current allocated memory: 555.680 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_111' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_111' pipeline 'VITIS_LOOP_74_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_111'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.24 seconds; current allocated memory: 556.281 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_112' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_112' pipeline 'VITIS_LOOP_74_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_112'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.246 seconds; current allocated memory: 556.949 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_113' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_113' pipeline 'VITIS_LOOP_74_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_113'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.227 seconds; current allocated memory: 557.621 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_114' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_114' pipeline 'VITIS_LOOP_74_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_Pipeline_VITIS_LOOP_74_114'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.238 seconds; current allocated memory: 558.164 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load'.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_load_hdr_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_load_lo_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.861 seconds; current allocated memory: 561.379 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_65_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_65_1' pipeline 'VITIS_LOOP_65_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_65_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.417 seconds; current allocated memory: 563.129 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'input_stage_Pipeline_VITIS_LOOP_91_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'input_stage_Pipeline_VITIS_LOOP_91_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.33 seconds; current allocated memory: 563.719 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4' pipeline 'VITIS_LOOP_98_3_VITIS_LOOP_99_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_16s_8s_31s_31_4_1': 4 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.729 seconds; current allocated memory: 565.098 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7' pipeline 'VITIS_LOOP_109_6_VITIS_LOOP_110_7' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_16s_8s_29s_29_4_1': 4 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.454 seconds; current allocated memory: 567.566 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'input_stage' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'input_stage'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.325 seconds; current allocated memory: 569.387 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_127_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_127_1' pipeline 'VITIS_LOOP_127_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_31s_25s_56_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_31_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_127_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.344 seconds; current allocated memory: 571.215 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_72_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_72_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.325 seconds; current allocated memory: 573.066 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4' pipeline 'VITIS_LOOP_76_3_VITIS_LOOP_77_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_7ns_23s_23_4_1': 4 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.298 seconds; current allocated memory: 574.191 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_144_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_144_2' pipeline 'VITIS_LOOP_144_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_25s_23s_48_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_29s_25s_54_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_23_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_29_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_144_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.68 seconds; current allocated memory: 576.684 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_72_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_72_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.385 seconds; current allocated memory: 579.172 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4' pipeline 'VITIS_LOOP_76_3_VITIS_LOOP_77_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_7ns_23s_23_4_1': 4 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.324 seconds; current allocated memory: 579.672 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_dense_acc_256_64_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_dense_acc_256_64_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.38 seconds; current allocated memory: 581.418 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_requant_256_Pipeline_VITIS_LOOP_101_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_requant_256_Pipeline_VITIS_LOOP_101_1' pipeline 'VITIS_LOOP_101_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_25s_23s_48_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_23_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_requant_256_Pipeline_VITIS_LOOP_101_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.298 seconds; current allocated memory: 582.570 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_requant_256_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_requant_256_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.384 seconds; current allocated memory: 584.820 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_162_4_VITIS_LOOP_163_5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_162_4_VITIS_LOOP_163_5' pipeline 'VITIS_LOOP_162_4_VITIS_LOOP_163_5' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_7ns_23s_23_4_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_23_1_1': 4 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_162_4_VITIS_LOOP_163_5'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.4 seconds; current allocated memory: 585.965 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_172_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_172_7' pipeline 'VITIS_LOOP_172_7' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_25s_23s_48_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_25_4_23_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_172_7'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.535 seconds; current allocated memory: 589.234 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_178_8' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_178_8' pipeline 'VITIS_LOOP_178_8' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_178_8'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.36 seconds; current allocated memory: 590.812 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_179_9' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_179_9' pipeline 'VITIS_LOOP_179_9' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_step_Pipeline_VITIS_LOOP_179_9'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.297 seconds; current allocated memory: 591.719 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_step' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_step'.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_step_X_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_step_accE_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_step_accP_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_step_h1_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_step_h2_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_step_acc_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.625 seconds; current allocated memory: 594.422 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_core' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'dense_core/s_in' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'dense_core/s_out' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'dense_core/cmd' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'dense_core' to 'ap_ctrl_hs'.
+WARNING: [RTGEN 206-101] Register 'p_anonymous_namespace_S1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_anonymous_namespace_S2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_anonymous_namespace_S3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_anonymous_namespace_S4' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_anonymous_namespace_SD' is power-on initialization.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_core'.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_Q1_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_B1_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_QA_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_B2_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_MD_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_BD_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_W1_RAM_1P_BRAM_1R1W' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_W2b_RAM_1P_BRAM_1R1W' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_W2a_RAM_1P_BRAM_1R1W' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_W3_RAM_1P_BRAM_1R1W' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'dense_core_p_anonymous_namespace_W5_RAM_1P_BRAM_1R1W' using block RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.987 seconds; current allocated memory: 598.699 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 1 seconds. CPU system time: 3 seconds. Elapsed time: 13.643 seconds; current allocated memory: 602.977 MB.
+INFO: [HLS 200-2225] Wrote inferred directives to file C:/Users/hapos/i10_build/hls/prj_dense_core_m0/sol/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 4 seconds. CPU system time: 6 seconds. Elapsed time: 14.104 seconds; current allocated memory: 602.977 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for dense_core.
+INFO: [VLOG 209-307] Generating Verilog RTL for dense_core.
+INFO: [HLS 200-789] **** Estimated Fmax: 137.01 MHz
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:01:57; Allocated memory: 456.805 MB.
+INFO: [HLS 200-112] Total CPU user time: 27 seconds. Total CPU system time: 25 seconds. Total elapsed time: 412.812 seconds; peak allocated memory: 602.977 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 7m 11s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+exit 0 Tue Dec 15 20:17:56 GTBST 2026

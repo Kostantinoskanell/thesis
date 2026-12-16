@@ -1,0 +1,25 @@
+{
+ "params_words": 47332,
+ "csim_frames": 2400,
+ "window_frames": 64,
+ "window_source": [
+  "flat|0",
+  "rough_04|0",
+  "slope_up_20|0",
+  "stairs_up_10|0"
+ ],
+ "rates_window": [
+  0.45654296875,
+  0.058135986328125,
+  0.086761474609375,
+  0.09539794921875
+ ],
+ "rates_all_test": [
+  0.45823567708333335,
+  0.05612711588541667,
+  0.08244873046875,
+  0.09164794921875
+ ],
+ "act_words_over_int32": 0,
+ "check": "sstar_ref == DSNNInt.step_np on all frames; closed-loop ACT == step_np"
+}

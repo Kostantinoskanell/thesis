@@ -1,0 +1,115 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Tue Dec 15 20:15:37 2026
+# Process ID         : 18540
+# Current directory  : C:/Users/hapos/i10_build/sim/D2
+# Command line       : xsim.exe -log xsim_run.log -mode tcl -source {xsim.dir/snap/xsim_script.tcl}
+# Log file           : C:/Users/hapos/i10_build/sim/D2/xsim_run.log
+# Journal file       : C:/Users/hapos/i10_build/sim/D2\xsim.jou
+# Running On         : akk-pc1
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13700H
+# CPU Frequency      : 2918 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 16849 MB
+# Swap memory        : 22488 MB
+# Total Virtual      : 39338 MB
+# Available Virtual  : 12158 MB
+#-----------------------------------------------------------
+source xsim.dir/snap/xsim_script.tcl
+# xsim {snap} -autoloadwcfg -tclbatch {saif.tcl}
+Time resolution is 1 ps
+source saif.tcl
+## run -all
+I10TB LOAD done: 47388 cycles
+$stop called at time : 474035 ns : File "C:/Users/hapos/Desktop/thesis/fpga/hls/i10/tb_i10.sv" Line 93
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:12 . Memory (MB): peak = 240.434 ; gain = 0.000
+## open_saif win.saif
+get_objects: Time (s): cpu = 00:01:48 ; elapsed = 00:02:27 . Memory (MB): peak = 240.434 ; gain = 0.000
+## log_saif [get_objects -r /tb_top/u/dut/*]
+## run -all
+I10TB frame 0 latency 16444
+I10TB frame 1 latency 16431
+I10TB frame 2 latency 16587
+I10TB frame 3 latency 15920
+I10TB frame 4 latency 16465
+I10TB frame 5 latency 16422
+I10TB frame 6 latency 16629
+I10TB frame 7 latency 16559
+I10TB frame 8 latency 16291
+I10TB frame 9 latency 17004
+I10TB frame 10 latency 16867
+I10TB frame 11 latency 16431
+I10TB frame 12 latency 16556
+I10TB frame 13 latency 16002
+I10TB frame 14 latency 16084
+I10TB frame 15 latency 16118
+I10TB frame 16 latency 17245
+I10TB frame 17 latency 17821
+I10TB frame 18 latency 17693
+I10TB frame 19 latency 17059
+I10TB frame 20 latency 17367
+I10TB frame 21 latency 17144
+I10TB frame 22 latency 16678
+I10TB frame 23 latency 16282
+I10TB frame 24 latency 16794
+I10TB frame 25 latency 16331
+I10TB frame 26 latency 16669
+I10TB frame 27 latency 16273
+I10TB frame 28 latency 16477
+I10TB frame 29 latency 16721
+I10TB frame 30 latency 16197
+I10TB frame 31 latency 16663
+I10TB frame 32 latency 16754
+I10TB frame 33 latency 17348
+I10TB frame 34 latency 18116
+I10TB frame 35 latency 17385
+I10TB frame 36 latency 16599
+I10TB frame 37 latency 16373
+I10TB frame 38 latency 16044
+I10TB frame 39 latency 16382
+I10TB frame 40 latency 16946
+I10TB frame 41 latency 17077
+I10TB frame 42 latency 17141
+I10TB frame 43 latency 17604
+I10TB frame 44 latency 17448
+I10TB frame 45 latency 16900
+I10TB frame 46 latency 17345
+I10TB frame 47 latency 16538
+I10TB frame 48 latency 19898
+I10TB frame 49 latency 19849
+I10TB frame 50 latency 19870
+I10TB frame 51 latency 19623
+I10TB frame 52 latency 19797
+I10TB frame 53 latency 18119
+I10TB frame 54 latency 17732
+I10TB frame 55 latency 17439
+I10TB frame 56 latency 18566
+I10TB frame 57 latency 18957
+I10TB frame 58 latency 19276
+I10TB frame 59 latency 20108
+I10TB frame 60 latency 20486
+I10TB frame 61 latency 21141
+I10TB frame 62 latency 20632
+I10TB frame 63 latency 20605
+I10TB WINDOW frames 64 cycles 1116386 mean_latency 17442.5 min 15920 max 21141 mismatching_words 0 mismatching_frames 0
+ 345640126190214285710163
+$stop called at time : 11637890 ns : File "C:/Users/hapos/Desktop/thesis/fpga/hls/i10/tb_i10.sv" Line 122
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:19:03 . Memory (MB): peak = 240.434 ; gain = 0.000
+## close_saif
+## open_saif idle.saif
+get_objects: Time (s): cpu = 00:00:45 ; elapsed = 00:00:45 . Memory (MB): peak = 240.434 ; gain = 0.000
+## log_saif [get_objects -r /tb_top/u/dut/*]
+## run -all
+I10TB IDLE cycles 20000
+$stop called at time : 11837885 ns : File "C:/Users/hapos/Desktop/thesis/fpga/hls/i10/tb_i10.sv" Line 125
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:08 . Memory (MB): peak = 240.434 ; gain = 0.000
+## close_saif
+## quit
+INFO: xsimkernel Simulation Memory Usage: 95376 KB (Peak: 95376 KB), Simulation CPU Usage: 1204624 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec 15 20:39:16 2026...

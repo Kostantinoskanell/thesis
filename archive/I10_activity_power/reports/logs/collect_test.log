@@ -1,0 +1,9 @@
+flat|0: seed 101000 steps 300 fall False prog 3.54 m
+flat|1: seed 101001 steps 300 fall False prog 3.46 m
+rough_04|0: seed 101010 steps 300 fall False prog 3.18 m
+rough_04|1: seed 101011 steps 300 fall False prog 3.50 m
+slope_up_20|0: seed 101020 steps 300 fall False prog 3.46 m
+slope_up_20|1: seed 101021 steps 300 fall False prog 3.13 m
+stairs_up_10|0: seed 101030 steps 300 fall False prog 3.20 m
+stairs_up_10|1: seed 101031 steps 300 fall False prog 2.41 m
+collect test: 8 episodes, 7 s

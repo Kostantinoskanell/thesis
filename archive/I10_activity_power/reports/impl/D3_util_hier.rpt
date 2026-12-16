@@ -1,0 +1,60 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Wed Dec 16 00:16:21 2026
+| Host         : akk-pc1 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/Users/hapos/i10_build/impl/D3/util_hier.rpt
+| Design       : dense_core
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                                               Instance                                              |                                           Module                                           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| dense_core                                                                                          |                                                                                      (top) |       3536 |       3267 |     242 |   27 | 3301 |     53 |     13 |         30 |
+|   (dense_core)                                                                                      |                                                                                      (top) |          1 |          1 |       0 |    0 |   69 |      0 |      0 |          0 |
+|   grp_p_anonymous_namespace_load_fu_96                                                              |                                                      dense_core_p_anonymous_namespace_load |        408 |        370 |      38 |    0 |  487 |      0 |      0 |          0 |
+|     (grp_p_anonymous_namespace_load_fu_96)                                                          |                                                      dense_core_p_anonymous_namespace_load |          4 |          4 |       0 |    0 |   57 |      0 |      0 |          0 |
+|   grp_p_anonymous_namespace_step_fu_146                                                             |                                                      dense_core_p_anonymous_namespace_step |       2936 |       2778 |     131 |   27 | 2559 |      8 |      4 |         30 |
+|     (grp_p_anonymous_namespace_step_fu_146)                                                         |                                                      dense_core_p_anonymous_namespace_step |         79 |         79 |       0 |    0 |  405 |      0 |      0 |          0 |
+|     grp_input_stage_fu_269                                                                          |                                                                     dense_core_input_stage |        258 |        256 |       0 |    2 |  140 |      0 |      0 |          8 |
+|       grp_input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4_fu_58                                |                            dense_core_input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4 |        117 |        116 |       0 |    1 |   56 |      0 |      0 |          4 |
+|         (grp_input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4_fu_58)                            |                            dense_core_input_stage_Pipeline_VITIS_LOOP_98_3_VITIS_LOOP_99_4 |         36 |         35 |       0 |    1 |   54 |      0 |      0 |          0 |
+|       grp_input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7_fu_74                              |                          dense_core_input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7 |        118 |        117 |       0 |    1 |   66 |      0 |      0 |          4 |
+|         (grp_input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7_fu_74)                          |                          dense_core_input_stage_Pipeline_VITIS_LOOP_109_6_VITIS_LOOP_110_7 |         38 |         37 |       0 |    1 |   64 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_dense_acc_256_64_s_fu_339                                             |                                        dense_core_p_anonymous_namespace_dense_acc_256_64_s |        200 |        199 |       0 |    1 |   86 |      0 |      0 |          4 |
+|       grp_p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4_fu_38     | dense_core_p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4 |        181 |        180 |       0 |    1 |   71 |      0 |      0 |          4 |
+|         (grp_p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4_fu_38) | dense_core_p_anonymous_namespace_dense_acc_256_64_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4 |         61 |         60 |       0 |    1 |   69 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_requant_256_s_fu_351                                                  |                                             dense_core_p_anonymous_namespace_requant_256_s |        496 |        490 |       0 |    6 |  412 |      0 |      0 |          2 |
+|       (grp_p_anonymous_namespace_requant_256_s_fu_351)                                              |                                             dense_core_p_anonymous_namespace_requant_256_s |         34 |         34 |       0 |    0 |   81 |      0 |      0 |          0 |
+|       grp_p_anonymous_namespace_requant_256_Pipeline_VITIS_LOOP_101_1_fu_52                         |                     dense_core_p_anonymous_namespace_requant_256_Pipeline_VITIS_LOOP_101_1 |        462 |        456 |       0 |    6 |  331 |      0 |      0 |          2 |
+|         (grp_p_anonymous_namespace_requant_256_Pipeline_VITIS_LOOP_101_1_fu_52)                     |                     dense_core_p_anonymous_namespace_requant_256_Pipeline_VITIS_LOOP_101_1 |        394 |        388 |       0 |    6 |  329 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_127_1_fu_286                                 |                            dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_127_1 |        429 |        423 |       0 |    6 |  293 |      0 |      0 |          2 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_127_1_fu_286)                             |                            dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_127_1 |        411 |        405 |       0 |    6 |  291 |      0 |      0 |          1 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_144_2_fu_315                                 |                            dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_144_2 |        533 |        527 |       0 |    6 |  431 |      0 |      0 |          4 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_144_2_fu_315)                             |                            dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_144_2 |        435 |        429 |       0 |    6 |  412 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_162_4_VITIS_LOOP_163_5_fu_367                |           dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_162_4_VITIS_LOOP_163_5 |        330 |        326 |       0 |    4 |  318 |      0 |      0 |          4 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_162_4_VITIS_LOOP_163_5_fu_367)            |           dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_162_4_VITIS_LOOP_163_5 |        131 |        127 |       0 |    4 |  316 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_172_7_fu_386                                 |                            dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_172_7 |        272 |        271 |       0 |    1 |  213 |      0 |      0 |          2 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_172_7_fu_386)                             |                            dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_172_7 |        254 |        253 |       0 |    1 |  211 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_179_9_fu_420                                 |                            dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_179_9 |         94 |         94 |       0 |    0 |   29 |      0 |      0 |          0 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_179_9_fu_420)                             |                            dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_179_9 |         57 |         57 |       0 |    0 |   27 |      0 |      0 |          0 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4_fu_304                  |             dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4 |         56 |         55 |       0 |    1 |   67 |      0 |      0 |          4 |
+|       (grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4_fu_304)              |             dense_core_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_76_3_VITIS_LOOP_77_4 |         36 |         35 |       0 |    1 |   65 |      0 |      0 |          0 |
+|   regslice_both_s_in_U                                                                              |                                                                   dense_core_regslice_both |         48 |         48 |       0 |    0 |   69 |      0 |      0 |          0 |
+|   regslice_both_s_out_U                                                                             |                                                                 dense_core_regslice_both_6 |         33 |         33 |       0 |    0 |   69 |      0 |      0 |          0 |
++-----------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

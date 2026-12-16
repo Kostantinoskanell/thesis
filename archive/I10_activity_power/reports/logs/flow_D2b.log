@@ -1,0 +1,109 @@
+[12-15 19:57:06] run in C:/Users/hapos/i10_build/impl/D2b: C:/AMDDesignTools/2026.1/Vivado/bin\vivado.bat -mode batch -nojournal -log C:/Users/hapos/i10_build/impl/D2b/vivado_impl.log -source C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_impl.tcl -tclargs C:
+[12-15 20:10:15] D2b done in 790 s
+[12-16 00:16:30] D2b impl exists
+[12-16 00:16:30] run in C:/Users/hapos/i10_build/sim/D2b: C:/AMDDesignTools/2026.1/Vivado/bin\xvlog.bat C:/Users/hapos/i10_build/impl/D2b/netlist_funcsim.v C:/AMDDesignTools/2026.1/Vivado/data/verilog/src/glbl.v
+[12-16 00:16:38] run in C:/Users/hapos/i10_build/sim/D2b: C:/AMDDesignTools/2026.1/Vivado/bin\xvlog.bat -sv C:/Users/hapos/Desktop/thesis/fpga/hls/i10/tb_i10.sv tb_top.sv
+[12-16 00:16:41] run in C:/Users/hapos/i10_build/sim/D2b: C:/AMDDesignTools/2026.1/Vivado/bin\xelab.bat -L unisims_ver -L secureip -O3 --relax -debug typical -s snap tb_top glbl
+[12-16 00:17:46] run in C:/Users/hapos/i10_build/sim/D2b: C:/AMDDesignTools/2026.1/Vivado/bin\xsim.bat snap -tclbatch saif.tcl -log xsim_run.log
+[12-16 03:17:11] run in C:/Users/hapos/i10_build/power: C:/AMDDesignTools/2026.1/Vivado/bin\vivado.bat -mode batch -nojournal -log C:/Users/hapos/i10_build/power/D2b_vivado.log -source C:/Users/hapos/Desktop/thesis/fpga/hls/i10/i10_power.tcl -tclargs C:/Us
+[12-16 03:18:29] {
+ "design": "D2b",
+ "top": "sstar_core",
+ "prj": "prj_sstar_core_m2",
+ "part": "xc7z020clg400-1",
+ "clk_ns": 10,
+ "util": {
+  "Slice LUTs": 4699.0,
+  "LUT as Logic": 4457.0,
+  "LUT as Memory": 242.0,
+  "Slice Registers": 3765.0,
+  "Block RAM Tile": 67.0,
+  "RAMB36/FIFO": 50.0,
+  "RAMB18": 34.0,
+  "DSPs": 20.0
+ },
+ "timing": {
+  "wns_ns": 0.893,
+  "met": true
+ },
+ "power_vectorless": {
+  "Total On-Chip Power (W)": 0.256457,
+  "Dynamic (W)": 0.147687,
+  "Device Static (W)": 0.10876999999999999,
+  "confidence": "Medium",
+  "components": {
+   "Clocks": 0.019233,
+   "Slice Logic": 0.02589,
+   "Signals": 0.03845900000000001,
+   "Block RAM": 0.045765,
+   "DSPs": 0.01834,
+   "LUT as Logic": 0.021157000000000002,
+   "Register": 0.001286,
+   "LUT as Distributed RAM": 0.0010940000000000001,
+   "CARRY4": 0.00233,
+   "F7/F8 Muxes": 1.5e-05,
+   "Static Power": 0.10876999999999999,
+   "Others": 0.0,
+   "LUT as Shift Register": 8e-06
+  },
+  "Design Nets Matched": "NA",
+  "Clock nodes activity": "High",
+  "I/O nodes activity": "High",
+  "Internal nodes activity": "Medium"
+ },
+ "power_win": {
+  "Total On-Chip Power (W)": 0.168249,
+  "Dynamic (W)": 0.060923000000000005,
+  "Device Static (W)": 0.10732599999999999,
+  "confidence": "High",
+  "components": {
+   "Clocks": 0.01685,
+   "Slice Logic": 0.003164,
+   "Signals": 0.005598,
+   "Block RAM": 0.034895,
+   "DSPs": 0.000416,
+   "LUT as Logic": 0.002419,
+   "Register": 0.000204,
+   "LUT as Distributed RAM": 8.999999999999999e-05,
+   "CARRY4": 0.000447,
+   "F7/F8 Muxes": 4e-06,
+   "Static Power": 0.10732599999999999,
+   "Others": 0.0,
+   "LUT as Shift Register": 1e-06
+  },
+  "Design Nets Matched": "85% (11459/13468)",
+  "Clock nodes activity": "High",
+  "I/O nodes activity": "High",
+  "Internal nodes activity": "High"
+ },
+ "power_idle": {
+  "Total On-Chip Power (W)": 0.123227,
+  "Dynamic (W)": 0.016621,
+  "Device Static (W)": 0.10660700000000001,
+  "confidence": "High",
+  "components": {
+   "Clocks": 0.016602000000000002,
+   "Slice Logic": 1.6e-05,
+   "Signals": 2e-06,
+   "Block RAM": 0.0,
+   "DSPs": 0.0,
+   "LUT as Logic": 1.6e-05,
+   "Register": 0.0,
+   "LUT as Distributed RAM": 0.0,
+   "CARRY4": 0.0,
+   "F7/F8 Muxes": 0.0,
+   "Static Power": 0.10660700000000001,
+   "Others": 0.0,
+   "LUT as Shift Register": 0.0
+  },
+  "Design Nets Matched": "85% (11459/13468)",
+  "Clock nodes activity": "High",
+  "I/O nodes activity": "High",
+  "Internal nodes activity": "High"
+ },
+ "E_step_J": 5.1204563040000006e-05,
+ "E_step_uJ": 51.204563040000004,
+ "E_period_nogate_uJ": 369.65494495999997
+}
+[12-16 03:18:29] {"ok": true, "frames": 64, "window_cycles": 5379136, "mean_latency": 84048.0, "min_latency": 84048, "max_latency": 84048, "mismatching_words": 0, "mismatching_frames": 0, "load_cycles": 47388}
+[12-16 03:18:29] D2b done in 10918 s

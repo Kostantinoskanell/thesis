@@ -1,0 +1,10 @@
+INFO: [SIM 2] *************** CSIM start ***************
+   Compiling ../../../../../../Desktop/thesis/fpga/hls/i10/tb_i10.cpp in release mode
+   Compiling ../../../../../../Desktop/thesis/fpga/hls/i10/sstar_core.cpp in release mode
+   Generating csim.exe
+[C:/Users/hapos/i10_build/tv/sstar/csim] 2400 frames x 25 words: 0 mismatching words, 0 mismatching frames, action words equal 2400/2400
+[C:/Users/hapos/i10_build/tv/sstar/window] 64 frames x 25 words: 0 mismatching words, 0 mismatching frames, action words equal 64/64
+C-SIM PASS (i10, 2464 frames, bit-exact with the Python integer model)
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 47332
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************
