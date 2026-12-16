@@ -1,0 +1,610 @@
+[
+ {
+  "gif": "none_G1_seed113000_ep0",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 349
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 349
+  },
+  "match": true
+ },
+ {
+  "gif": "none_G1_seed113000_ep0",
+  "arm": "MPC-exact",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 427
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 427
+  },
+  "match": true
+ },
+ {
+  "gif": "none_G1_seed113000_ep0",
+  "arm": "MPC-obs",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 453
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 453
+  },
+  "match": true
+ },
+ {
+  "gif": "none_G1_seed113000_ep0",
+  "arm": "MPC-PA",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 429
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 429
+  },
+  "match": true
+ },
+ {
+  "gif": "none_G2_seed113009_ep2",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 406
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 406
+  },
+  "match": true
+ },
+ {
+  "gif": "none_G2_seed113009_ep2",
+  "arm": "MPC-exact",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 444
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 444
+  },
+  "match": true
+ },
+ {
+  "gif": "none_G2_seed113009_ep2",
+  "arm": "MPC-obs",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 401
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 401
+  },
+  "match": true
+ },
+ {
+  "gif": "none_G2_seed113009_ep2",
+  "arm": "MPC-PA",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 432
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 432
+  },
+  "match": true
+ },
+ {
+  "gif": "fast_movers_G1_seed113000_ep0",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 161
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 161
+  },
+  "match": true
+ },
+ {
+  "gif": "fast_movers_G1_seed113000_ep0",
+  "arm": "MPC-exact",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 537
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 537
+  },
+  "match": true
+ },
+ {
+  "gif": "fast_movers_G1_seed113000_ep0",
+  "arm": "MPC-obs",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 166
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 166
+  },
+  "match": true
+ },
+ {
+  "gif": "fast_movers_G1_seed113000_ep0",
+  "arm": "MPC-PA",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 166
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 166
+  },
+  "match": true
+ },
+ {
+  "gif": "fast_movers_G2_seed113000_ep0",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 161
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 161
+  },
+  "match": true
+ },
+ {
+  "gif": "fast_movers_G2_seed113000_ep0",
+  "arm": "MPC-exact",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 537
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 537
+  },
+  "match": true
+ },
+ {
+  "gif": "fast_movers_G2_seed113000_ep0",
+  "arm": "MPC-obs",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 166
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 166
+  },
+  "match": true
+ },
+ {
+  "gif": "fast_movers_G2_seed113000_ep0",
+  "arm": "MPC-PA",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 166
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 166
+  },
+  "match": true
+ },
+ {
+  "gif": "pursuer_G1_seed113000_ep0",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 215
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 215
+  },
+  "match": true
+ },
+ {
+  "gif": "pursuer_G1_seed113000_ep0",
+  "arm": "MPC-T1",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 427
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 427
+  },
+  "match": true
+ },
+ {
+  "gif": "pursuer_G1_seed113000_ep0",
+  "arm": "MPC-obs",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 453
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 453
+  },
+  "match": true
+ },
+ {
+  "gif": "pursuer_G1_seed113000_ep0",
+  "arm": "MPC-PA",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 429
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 429
+  },
+  "match": true
+ },
+ {
+  "gif": "pursuer_G2_seed113000_ep5",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 193
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 193
+  },
+  "match": true
+ },
+ {
+  "gif": "pursuer_G2_seed113000_ep5",
+  "arm": "MPC-T1",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 296
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 296
+  },
+  "match": true
+ },
+ {
+  "gif": "pursuer_G2_seed113000_ep5",
+  "arm": "MPC-obs",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 215
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 215
+  },
+  "match": true
+ },
+ {
+  "gif": "pursuer_G2_seed113000_ep5",
+  "arm": "MPC-PA",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 215
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 215
+  },
+  "match": true
+ },
+ {
+  "gif": "crowd_G1_seed113000_ep0",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 208
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 208
+  },
+  "match": true
+ },
+ {
+  "gif": "crowd_G1_seed113000_ep0",
+  "arm": "MPC-exact",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 427
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 427
+  },
+  "match": true
+ },
+ {
+  "gif": "crowd_G1_seed113000_ep0",
+  "arm": "MPC-obs",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 714
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 714
+  },
+  "match": true
+ },
+ {
+  "gif": "crowd_G1_seed113000_ep0",
+  "arm": "MPC-PA",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 449
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 449
+  },
+  "match": true
+ },
+ {
+  "gif": "crowd_G2_seed113000_ep11",
+  "arm": "Frozen SNNv2",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 223
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 223
+  },
+  "match": true
+ },
+ {
+  "gif": "crowd_G2_seed113000_ep11",
+  "arm": "MPC-exact",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 700
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 700
+  },
+  "match": true
+ },
+ {
+  "gif": "crowd_G2_seed113000_ep11",
+  "arm": "MPC-obs",
+  "replay": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 313
+  },
+  "logged": {
+   "reached": 0,
+   "collision": 1,
+   "collision_kind": "dynamic",
+   "fell": 0,
+   "steps": 313
+  },
+  "match": true
+ },
+ {
+  "gif": "crowd_G2_seed113000_ep11",
+  "arm": "MPC-PA",
+  "replay": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 595
+  },
+  "logged": {
+   "reached": 1,
+   "collision": 0,
+   "collision_kind": "",
+   "fell": 0,
+   "steps": 595
+  },
+  "match": true
+ }
+]

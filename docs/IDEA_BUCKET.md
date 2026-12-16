@@ -32,7 +32,7 @@ a matched heuristic/hand-crafted control.
 | I5 | FPGA driving the real lab Go2 (Sport Mode) with physical switches | 2026-12-12 | parked | 4 (needs board + supervisor OK) | 1–2 weeks |
 | I6 | v3: closed-loop predictive-coding RMA (post-correction error, integrate to zero) | 2026-12-12 | done → archive/V3_closed_loop_rma | **1 (with I4)** | 2–4 days, CPU |
 | I7 | v3: climbing-fiber error-gated plasticity (CF-Re-SMA) | 2026-12-12 | reviewed | 3 (only after I6) | 2–3 days, CPU |
-| I8 | Realizable-teacher diagnostic: observable-velocity MPC for moving obstacles | 2026-12-15 | running → archive/I8_observable_velocity_mpc (plan locked 16 Dec 00:10) | 1 | 1–2 days, CPU |
+| I8 | Realizable-teacher diagnostic: observable-velocity MPC for moving obstacles | 2026-12-15 | done → archive/I8_observable_velocity_mpc (CONTINUE: H1 3/4) | 1 | 1–2 days, CPU |
 | I9 | Diagnose S_star yaw wobble vs classical fixes (EMA, yaw PI) | 2026-12-15 | run by user request, done 2026-12-16: cause = per-step spike jitter on hip-abduction outputs; EMA / PI / carry do not fix the wobble (PI fixes under-turn, 8/26 C1) | `archive/I9_yaw_wobble/` | hours (analysis) + ~1 day GPU |
 | I10 | Activity-annotated (SAIF) FPGA power: spiking vs dense twin, gated vs clock-driven | 2026-12-15 | done → archive/I10_activity_power (SURVIVES: 4.50x) | – | 2–3 days, CPU (Vivado) |
 | I11 | Learned spiking future-range forecaster vs persistence/Kalman | 2026-12-15 | done → archive/I11_spiking_range_forecaster (offline bar NOT met: −10.4 % vs disc tracker, bar 15 %; closed loop not run) | – | ~6 h CPU |
@@ -269,7 +269,12 @@ better".
 
 ## I8 — Realizable-teacher diagnostic for moving obstacles ("observable-velocity MPC")
 
-**Added:** 2026-12-15 · **Status:** running → `archive/I8_observable_velocity_mpc/` (PLAN locked 2026-12-16 00:10, eval seeds 113000–113039) · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L1)
+**Added:** 2026-12-15 · **Status:** done → `archive/I8_observable_velocity_mpc/` (PLAN locked 2026-12-16 00:10, 40 fresh eval seeds 113000–113039, 54,000 episodes) · **Source:** agent (literature scan `docs/references/leads_2026-12-15.md`, lead L1)
+
+**Result 2026-12-16 (40 seeds, 54,000 episodes; 32/32 GIF replay checks PASS).** Pre-set decision rule: **`CONTINUE` — velocity information IS in the 32-ray LiDAR scan**:
+* **Primary (`H1: ρ(MPC-obs) ≥ 0.5`):** Supported in **3 of 4** conditions at Holm `p = 0.0004`: `none` **`0.98 [0.93, 1.02]`** (`98.1%` success, `1.1%` moving hits), `crowd` **`0.77 [0.72, 0.81]`** (`86.8%` success), `pursuer` **`0.86 [0.74, 1.00]`** vs. CV `MPC-T1` (`0.31` vs. pursuit-law `MPC-exact`). `fast_movers` **`0.45 [0.40, 0.50]`** (inconclusive).
+* **Why `fast_movers` lags (Phase 2 `MPC-vis`):** Visibility-limited oracle reaches `ρ = 0.92 [0.90, 0.95]` (`82.9%` success) vs. `MPC-PA 0.48` (`65.0%`), proving Kalman filter lag on the ×5 jump/bounces — not visibility or association — causes the gap.
+* **Controls:** `S2` (`obs − pos`) significant in **4/4** (`−4.3` to `−25.4 pts`, Holm `p ≤ 0.00086`); `S3` (`obs − PA`) TOST equivalent (`±3 pts`) on `none`/`fast`/`pursuer`, hand tracker loses `+5.8 pts` on `crowd` (`MPC-PA ρ = 0.92`).
 
 **Idea.** Run the T1 MPC teacher with obstacle velocities estimated **only from the student's own 32-ray LiDAR
 history**: ego-motion-compensated closing speed as in `looming_reflex.py`, plus a constant-velocity / Kalman tracker.

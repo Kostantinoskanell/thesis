@@ -1,0 +1,49 @@
+{
+ "ranges": [
+  [
+   84000,
+   84999
+  ],
+  [
+   8400000,
+   8499999
+  ]
+ ],
+ "files_scanned_with_seed_columns": 876,
+ "distinct_seed_values": 34578,
+ "hits": {
+  "archive\\LC2_closed_loop_dagger\\results\\collect\\r2_s1.jsonl": [
+   84000,
+   84001,
+   84002,
+   84003,
+   84004,
+   84005,
+   84006,
+   84007,
+   84008,
+   84009,
+   84010,
+   84011,
+   84012,
+   84013,
+   84014,
+   84015,
+   84016,
+   84017,
+   84018,
+   84019
+  ]
+ },
+ "literal_84xxx_in_docs_scripts": {
+  "archive\\LC5_terrain_walker_stack\\PLAN.md": [
+   "84527"
+  ],
+  "archive\\P4_dr_ceiling\\nets_manifest.json": [
+   "84916"
+  ],
+  "archive\\V3_1_gated_closed_loop\\choice.json": [
+   "84859"
+  ]
+ }
+}

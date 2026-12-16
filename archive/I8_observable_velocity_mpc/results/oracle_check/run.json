@@ -1,0 +1,30 @@
+{
+ "experiment": "oracle_check",
+ "launches": [
+  {
+   "time": "2026-12-16T00:02:07+0200",
+   "mujoco": "3.10.0",
+   "python": "3.11.15",
+   "platform": "Windows-10-10.0.26300-SP0",
+   "workers": 6,
+   "sha256": {
+    "scripts/i8_runner.py": "4640c383b6465a1822ad2ce53acf5505b25d962a3ad6c1ce5a03cc466a63b190",
+    "scripts/av_runner.py": "bb19984678aaf80691855b7b58eef209750bd4986b554e4a1a12588e172712dd",
+    "scripts/e4_runner.py": "db22e2b2ff20fdf8f7735c7e5d2cd66896e3d943c19066fcc362b8a06605f584",
+    "src/nmc/controllers/observable_mpc.py": "e48494b58f7b647bc0d2a401e4eb1d423614b58c3b25bed1e1ef11bee69be771",
+    "src/nmc/controllers/scan_tracker.py": "4cf9cb4a5e1ca4b5919f2101e6bd97f77c1194a72021f8bc2fc7910bb9b64503",
+    "src/nmc/controllers/mpc_teacher.py": "584f6a41fdeb139ad9bfe21dd7d6e8483b1192ba98ed8dc057c6f48eaca54e98",
+    "src/nmc/controllers/mpc_variants.py": "3859b31c98e802f7c5a76c5bbd44b5d8a13490e5a401c30f80b56b2546e69784",
+    "src/nmc/controllers/looming_reflex.py": "7933778a4d0a57413d42348dacd1b3f74abb76533a6da8f360ec2d51ee1e547f",
+    "src/nmc/envs/go2_nav_env.py": "eb581dd4de70c6582570695d55f6ce3b574449d309c2c7e5a3afac4c5675da2d"
+   },
+   "plan_sha256": "b30c4a1c0fe6b6c5e754f7c965eba8735fd2fdd6d6f13eadd76cb1fbf2653a4a",
+   "tracker_params": {
+    "q": 0.5,
+    "sig1": 0.35,
+    "n_confirm": 2,
+    "max_coast_s": 0.8
+   }
+  }
+ ]
+}

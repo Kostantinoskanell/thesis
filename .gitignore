@@ -77,3 +77,4 @@ archive/T1_terrain_walker/t1s/final_clips/*.gif
 archive/LC5_terrain_walker_stack/mover_scan/mover_b_l9_n0_s170010.gif
 archive/LC5_terrain_walker_stack/mover_scan/hq/*.gif
 archive/I9_yaw_wobble/clips/*.gif
+archive/I8_observable_velocity_mpc/results/**/*.npy

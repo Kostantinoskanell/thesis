@@ -1,0 +1,161 @@
+{
+ "ranges": [
+  [
+   91000,
+   91999
+  ],
+  [
+   9100000,
+   9199999
+  ],
+  [
+   97000,
+   97999
+  ],
+  [
+   9700000,
+   9799999
+  ],
+  [
+   101000,
+   101999
+  ],
+  [
+   10100000,
+   10199999
+  ],
+  [
+   113000,
+   113999
+  ],
+  [
+   11300000,
+   11399999
+  ]
+ ],
+ "files_scanned_with_seed_columns": 876,
+ "distinct_seed_values": 34578,
+ "hits": {
+  "archive\\LC3_speed_tracking\\results\\calib\\episodes.jsonl": [
+   91000,
+   91001,
+   91002,
+   91003,
+   91004,
+   91005,
+   91006,
+   91007,
+   91008,
+   91009,
+   91010,
+   91011,
+   91012,
+   91013,
+   91014,
+   91015,
+   91016,
+   91017,
+   91018,
+   91019
+  ],
+  "archive\\LC3_speed_tracking\\results\\screen\\episodes.jsonl": [
+   91500,
+   91501,
+   91502,
+   91503,
+   91504,
+   91505,
+   91506,
+   91507,
+   91508,
+   91509,
+   91510,
+   91511,
+   91512,
+   91513,
+   91514,
+   91515,
+   91516,
+   91517,
+   91518,
+   91519
+  ],
+  "archive\\LC4_turn_tracking\\results\\screen\\episodes.jsonl.gz": [
+   97200,
+   97201,
+   97202,
+   97203,
+   97204,
+   97205,
+   97206,
+   97207,
+   97208,
+   97209,
+   97210,
+   97211,
+   97212,
+   97213,
+   97214,
+   97215,
+   97216,
+   97217,
+   97218,
+   97219
+  ],
+  "archive\\LC4_turn_tracking\\results\\step0\\episodes.jsonl": [
+   97000,
+   97001,
+   97002,
+   97003,
+   97004,
+   97005,
+   97006,
+   97007,
+   97008,
+   97009,
+   97010,
+   97011,
+   97012,
+   97013,
+   97014,
+   97015,
+   97016,
+   97017,
+   97018,
+   97019
+  ]
+ },
+ "literal_hits_in_docs_scripts": {
+  "archive\\I10_activity_power\\PLAN.md": [
+   "101000"
+  ],
+  "archive\\LC2_closed_loop_dagger\\preregistration.json": [
+   "91497"
+  ],
+  "archive\\LC4_turn_tracking\\preregistration.json": [
+   "97997"
+  ],
+  "archive\\LRTMA_locomotion\\preregistration.json": [
+   "91153",
+   "91643"
+  ],
+  "archive\\P4_dr_ceiling\\nets_manifest.json": [
+   "101945",
+   "97231"
+  ],
+  "archive\\T1C_walker_checks\\c4_energy.json": [
+   "91328",
+   "91916"
+  ],
+  "scripts\\i10_vectors.py": [
+   "101000"
+  ],
+  "scripts\\lrtma_figures.py": [
+   "97316",
+   "97706"
+  ],
+  "scripts\\rtma_v2_figures.py": [
+   "97706"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+oracle_check: 6 units, 0 done, 6 to run
+  [1/6] MPC-T1 none net-1 seed84900: succ 1.00 mov 0.00 (1.4 min) elapsed 1.4 min, eta 7 min
+  [2/6] MPC-T1 fast_movers net-1 seed84900: succ 1.00 mov 0.00 (1.4 min) elapsed 1.5 min, eta 3 min
+  [3/6] MPC-oracle none net-1 seed84900: succ 1.00 mov 0.00 (1.5 min) elapsed 1.5 min, eta 1 min
+  [4/6] MPC-oracle fast_movers net-1 seed84900: succ 1.00 mov 0.00 (1.5 min) elapsed 1.5 min, eta 1 min
+  [5/6] MPC-T1 crowd net-1 seed84900: succ 1.00 mov 0.00 (1.7 min) elapsed 1.7 min, eta 0 min
+  [6/6] MPC-oracle crowd net-1 seed84900: succ 1.00 mov 0.00 (1.7 min) elapsed 1.7 min, eta 0 min
+done in 2.1 min
+pilot: 16 units, 0 done, 16 to run
+  [1/16] MPC-pos fast_movers net-1 seed84902: succ 0.60 mov 0.40 (2.0 min) elapsed 2.1 min, eta 31 min
+  [2/16] MPC-pos none net-1 seed84902: succ 1.00 mov 0.00 (2.0 min) elapsed 2.1 min, eta 15 min
+  [3/16] MPC-exact none net-1 seed84902: succ 1.00 mov 0.00 (2.0 min) elapsed 2.1 min, eta 9 min
+  [4/16] MPC-exact fast_movers net-1 seed84902: succ 0.80 mov 0.20 (2.1 min) elapsed 2.1 min, eta 6 min
+  [5/16] MPC-PA none net-1 seed84902: succ 1.00 mov 0.00 (2.5 min) elapsed 2.5 min, eta 6 min
+  [6/16] MPC-obs none net-1 seed84902: succ 1.00 mov 0.00 (2.5 min) elapsed 2.5 min, eta 4 min
+  [7/16] MPC-pos pursuer net-1 seed84902: succ 0.90 mov 0.10 (1.3 min) elapsed 3.4 min, eta 4 min
+  [8/16] MPC-exact pursuer net-1 seed84902: succ 1.00 mov 0.00 (1.6 min) elapsed 3.7 min, eta 4 min
+  [9/16] MPC-obs pursuer net-1 seed84902: succ 0.80 mov 0.20 (1.3 min) elapsed 3.8 min, eta 3 min
+  [10/16] MPC-PA pursuer net-1 seed84902: succ 0.80 mov 0.20 (1.3 min) elapsed 3.8 min, eta 2 min
+  [11/16] MPC-PA fast_movers net-1 seed84902: succ 0.70 mov 0.30 (1.8 min) elapsed 3.8 min, eta 2 min
+  [12/16] MPC-obs fast_movers net-1 seed84902: succ 0.70 mov 0.30 (1.8 min) elapsed 3.8 min, eta 1 min
+  [13/16] MPC-exact crowd net-1 seed84902: succ 1.00 mov 0.00 (1.4 min) elapsed 4.9 min, eta 1 min
+  [14/16] MPC-pos crowd net-1 seed84902: succ 0.80 mov 0.20 (1.8 min) elapsed 5.5 min, eta 1 min
+  [15/16] MPC-PA crowd net-1 seed84902: succ 1.00 mov 0.00 (1.8 min) elapsed 5.6 min, eta 0 min
+  [16/16] MPC-obs crowd net-1 seed84902: succ 1.00 mov 0.00 (1.9 min) elapsed 5.7 min, eta 0 min
+done in 5.8 min

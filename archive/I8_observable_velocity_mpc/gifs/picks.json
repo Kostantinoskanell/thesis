@@ -1,0 +1,98 @@
+{
+ "none_G1_seed113000_ep0": {
+  "cond": "none",
+  "rule": "G1",
+  "seed": 113000,
+  "ep": 0,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "success",
+   "MPC-obs": "success",
+   "MPC-PA": "success"
+  }
+ },
+ "none_G2_seed113009_ep2": {
+  "cond": "none",
+  "rule": "G2",
+  "seed": 113009,
+  "ep": 2,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "success",
+   "MPC-obs": "moving",
+   "MPC-PA": "success"
+  }
+ },
+ "fast_movers_G1_seed113000_ep0": {
+  "cond": "fast_movers",
+  "rule": "G1",
+  "seed": 113000,
+  "ep": 0,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "success",
+   "MPC-obs": "moving",
+   "MPC-PA": "moving"
+  }
+ },
+ "fast_movers_G2_seed113000_ep0": {
+  "cond": "fast_movers",
+  "rule": "G2",
+  "seed": 113000,
+  "ep": 0,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "success",
+   "MPC-obs": "moving",
+   "MPC-PA": "moving"
+  }
+ },
+ "pursuer_G1_seed113000_ep0": {
+  "cond": "pursuer",
+  "rule": "G1",
+  "seed": 113000,
+  "ep": 0,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-T1": "success",
+   "MPC-obs": "success",
+   "MPC-PA": "success"
+  }
+ },
+ "pursuer_G2_seed113000_ep5": {
+  "cond": "pursuer",
+  "rule": "G2",
+  "seed": 113000,
+  "ep": 5,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-T1": "success",
+   "MPC-obs": "moving",
+   "MPC-PA": "moving"
+  }
+ },
+ "crowd_G1_seed113000_ep0": {
+  "cond": "crowd",
+  "rule": "G1",
+  "seed": 113000,
+  "ep": 0,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "success",
+   "MPC-obs": "success",
+   "MPC-PA": "moving"
+  }
+ },
+ "crowd_G2_seed113000_ep11": {
+  "cond": "crowd",
+  "rule": "G2",
+  "seed": 113000,
+  "ep": 11,
+  "outcomes": {
+   "Frozen SNNv2": "moving",
+   "MPC-exact": "success",
+   "MPC-obs": "moving",
+   "MPC-PA": "success"
+  }
+ }
+}
