@@ -33,7 +33,7 @@ a matched heuristic/hand-crafted control.
 | I6 | v3: closed-loop predictive-coding RMA (post-correction error, integrate to zero) | 2026-12-12 | done → archive/V3_closed_loop_rma | **1 (with I4)** | 2–4 days, CPU |
 | I7 | v3: climbing-fiber error-gated plasticity (CF-Re-SMA) | 2026-12-12 | reviewed | 3 (only after I6) | 2–3 days, CPU |
 | I8 | Realizable-teacher diagnostic: observable-velocity MPC for moving obstacles | 2026-12-15 | running → archive/I8_observable_velocity_mpc (plan locked 16 Dec 00:10) | 1 | 1–2 days, CPU |
-| I9 | Diagnose S_star yaw wobble vs classical fixes (EMA, yaw PI) | 2026-12-15 | run by user request: Steps 1-2 done (cause found), Step 3 running | `archive/I9_yaw_wobble/` | hours (analysis) + ~1 day GPU |
+| I9 | Diagnose S_star yaw wobble vs classical fixes (EMA, yaw PI) | 2026-12-15 | run by user request, done 2026-12-16: cause = per-step spike jitter on hip-abduction outputs; EMA / PI / carry do not fix the wobble (PI fixes under-turn, 8/26 C1) | `archive/I9_yaw_wobble/` | hours (analysis) + ~1 day GPU |
 | I10 | Activity-annotated (SAIF) FPGA power: spiking vs dense twin, gated vs clock-driven | 2026-12-15 | proposed, not reviewed | – | 2–3 days, CPU (Vivado) |
 | I11 | Learned spiking future-range forecaster vs persistence/Kalman | 2026-12-15 | done → archive/I11_spiking_range_forecaster (offline bar NOT met: −10.4 % vs disc tracker, bar 15 %; closed loop not run) | – | ~6 h CPU |
 
@@ -311,7 +311,15 @@ and (b) take hours; (c) about 1 day GPU.
 **Status 2026-12-16 (run on user request; `archive/I9_yaw_wobble/README.md`).** Steps 1-2 done: the wobble is white,
 per-step threshold jitter of the T = 2 no-carry net, concentrated on the hip-abduction outputs (teacher hip outputs
 alone remove it); not sign-correlated drift, not the scan encoder, not command scaling. Step 3 (pre-registered EMA /
-yaw PI / learned readout carry) I9_STEP3_STATUS.
+yaw PI / learned readout carry) done on the main seeds; **no arm removes the wobble**.
+* EMA: fails (0.064 vs 0.061 rad/s).
+* Yaw PI:
+  - fails the wobble bar (1.60x teacher, bar 1.5x);
+  - but fixes the under-turn (gain 0.99 vs 0.75 at +0.5 rad/s);
+  - best C1 count, 8/26 vs 6/26.
+* Carry: not claimed (6/26).
+* All arms: no regressions, falls equivalent (TOST), 319-325 nJ/step, float and int8.
+* Next lead, untested: higher-precision spiking hip-abduction outputs.
 
 **Verdict.** Not reviewed. Suggested: step 1 before the meeting; the rest after. It turns a pre-registered FAIL into
 an explained finding.
