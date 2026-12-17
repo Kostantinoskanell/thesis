@@ -1,0 +1,54 @@
+{
+  "chosen_rule": "evade_steer",
+  "score": -10.45,
+  "summary": {
+    "baseline": {
+      "succ": 25.0,
+      "dyn_coll": 75.0,
+      "none_succ": 25.0,
+      "ov_pct": 0.0
+    },
+    "evade_steer": {
+      "blob_reflex": {
+        "succ": 37.5,
+        "dyn_coll": 54.2,
+        "none_succ": 50.0,
+        "ov_pct": 19.8
+      },
+      "snn_delay_reflex": {
+        "succ": 22.9,
+        "dyn_coll": 66.7,
+        "none_succ": 25.0,
+        "ov_pct": 10.0
+      }
+    },
+    "evade_closing": {
+      "blob_reflex": {
+        "succ": 18.8,
+        "dyn_coll": 50.0,
+        "none_succ": 16.7,
+        "ov_pct": 18.3
+      },
+      "snn_delay_reflex": {
+        "succ": 25.0,
+        "dyn_coll": 75.0,
+        "none_succ": 25.0,
+        "ov_pct": 6.2
+      }
+    },
+    "brake_only": {
+      "blob_reflex": {
+        "succ": 50.0,
+        "dyn_coll": 47.9,
+        "none_succ": 66.7,
+        "ov_pct": 15.2
+      },
+      "snn_delay_reflex": {
+        "succ": 22.9,
+        "dyn_coll": 77.1,
+        "none_succ": 16.7,
+        "ov_pct": 5.1
+      }
+    }
+  }
+}

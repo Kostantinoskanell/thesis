@@ -1,0 +1,78 @@
+{
+  "frozen_utc": "2026-12-16T18:58:44Z",
+  "plan_sha256": "570ea3f81aac68314bffedaf5ff9b972738f9611d8f83bec2f9f1fb7aa8077ab  archive/I11v2_spiking_delay_forecaster/PLAN.md",
+  "checkpoints": {
+    "cnn_delay_s0.pt": {
+      "sha256": "40be312c6bb0b395924d33af4f72a1dd178b3ee688378cc6ddebf245d108a2bf",
+      "kind": "cnn_delay",
+      "seed": 0,
+      "best_ep": 12,
+      "val_mover_rmse_1s": 1.8182,
+      "haz_thr_1s": 0.75
+    },
+    "cnn_delay_s1.pt": {
+      "sha256": "a006fcb139d32fefdbc84c917c3cfff0bdf5301344762d86c0eddbf8e23419f9",
+      "kind": "cnn_delay",
+      "seed": 1,
+      "best_ep": 10,
+      "val_mover_rmse_1s": 1.8318,
+      "haz_thr_1s": 0.8
+    },
+    "cnn_delay_s2.pt": {
+      "sha256": "6e59d454d63457a4ae05de2745686bb3dd2cba22aa716179cfcad1c4fc8114bb",
+      "kind": "cnn_delay",
+      "seed": 2,
+      "best_ep": 14,
+      "val_mover_rmse_1s": 1.7767,
+      "haz_thr_1s": 0.725
+    },
+    "snn_delay_s0.pt": {
+      "sha256": "abaf5c79d5dc44b4d9be2fae5c42ab62964f6769e0bc6f18130cfa71b062ee01",
+      "kind": "snn_delay",
+      "seed": 0,
+      "best_ep": 16,
+      "val_mover_rmse_1s": 1.8612,
+      "haz_thr_1s": 0.575
+    },
+    "snn_delay_s1.pt": {
+      "sha256": "30b64f95d25075f1d5bf695ee51fa356e59f04db5cf6b6527462ecc65a47e678",
+      "kind": "snn_delay",
+      "seed": 1,
+      "best_ep": 16,
+      "val_mover_rmse_1s": 1.8566,
+      "haz_thr_1s": 0.55
+    },
+    "snn_delay_s2.pt": {
+      "sha256": "f9d86e4f9ea4c9b23073a23370762b4cd3f77e59717596649300a42e99f1a267",
+      "kind": "snn_delay",
+      "seed": 2,
+      "best_ep": 8,
+      "val_mover_rmse_1s": 1.8592,
+      "haz_thr_1s": 0.65
+    },
+    "snn_nodelay_s0.pt": {
+      "sha256": "676b0d3f1d588a8c2a3f392bc883b42b4046efcc73d2ba3a7c070f5aca52dfee",
+      "kind": "snn_nodelay",
+      "seed": 0,
+      "best_ep": 8,
+      "val_mover_rmse_1s": 1.8413,
+      "haz_thr_1s": 0.65
+    },
+    "snn_nodelay_s1.pt": {
+      "sha256": "566fbd570ed65eb201bbb688acacf8ecb8b658f4dbc0a433da973f84c841eefd",
+      "kind": "snn_nodelay",
+      "seed": 1,
+      "best_ep": 16,
+      "val_mover_rmse_1s": 1.8413,
+      "haz_thr_1s": 0.575
+    },
+    "snn_nodelay_s2.pt": {
+      "sha256": "4f31be03b8378f6887f8782a32badc50d39bf7f67f8f0360e06da882245806a8",
+      "kind": "snn_nodelay",
+      "seed": 2,
+      "best_ep": 16,
+      "val_mover_rmse_1s": 1.8437,
+      "haz_thr_1s": 0.55
+    }
+  }
+}

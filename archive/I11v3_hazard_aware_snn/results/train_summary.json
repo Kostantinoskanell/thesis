@@ -1,0 +1,14 @@
+{
+  "SNNv2_NoForecast": {
+    "in_dim": 105,
+    "best_val_agree": 91.48
+  },
+  "SNNv2_Blob_Ctrl": {
+    "in_dim": 137,
+    "best_val_agree": 91.52
+  },
+  "SNNv2_I11v2_Spiking": {
+    "in_dim": 137,
+    "best_val_agree": 91.61
+  }
+}

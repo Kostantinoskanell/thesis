@@ -1,0 +1,275 @@
+{
+  "n_units": 60,
+  "overall": {
+    "Frozen": {
+      "succ_all": 50.67,
+      "succ_ep1": 66.67,
+      "succ_ep2to5": 46.67,
+      "early_ew_ep1": 0.797,
+      "early_ew_ep2to5": 0.704,
+      "mean_ew_ep2to5": 0.767,
+      "write_duty_ep1": 0.0,
+      "write_duty_ep5": 0.0
+    },
+    "CL-Scalar-Reset": {
+      "succ_all": 70.0,
+      "succ_ep1": 56.67,
+      "succ_ep2to5": 73.33,
+      "early_ew_ep1": 0.527,
+      "early_ew_ep2to5": 0.435,
+      "mean_ew_ep2to5": 0.395,
+      "write_duty_ep1": 81.2,
+      "write_duty_ep5": 75.6
+    },
+    "CL-Scalar-Persist": {
+      "succ_all": 67.0,
+      "succ_ep1": 56.67,
+      "succ_ep2to5": 69.58,
+      "early_ew_ep1": 0.527,
+      "early_ew_ep2to5": 0.469,
+      "mean_ew_ep2to5": 0.413,
+      "write_duty_ep1": 81.2,
+      "write_duty_ep5": 77.3
+    },
+    "Tabular-Heur-Persist": {
+      "succ_all": 84.33,
+      "succ_ep1": 90.0,
+      "succ_ep2to5": 82.92,
+      "early_ew_ep1": 0.296,
+      "early_ew_ep2to5": 0.163,
+      "mean_ew_ep2to5": 0.155,
+      "write_duty_ep1": 66.4,
+      "write_duty_ep5": 61.8
+    },
+    "CF-Re-SMA-Lifelong": {
+      "succ_all": 83.67,
+      "succ_ep1": 86.67,
+      "succ_ep2to5": 82.92,
+      "early_ew_ep1": 0.337,
+      "early_ew_ep2to5": 0.171,
+      "mean_ew_ep2to5": 0.159,
+      "write_duty_ep1": 68.7,
+      "write_duty_ep5": 63.8
+    }
+  },
+  "by_ep": {
+    "Frozen": [
+      {
+        "ep": 1,
+        "succ": 66.7,
+        "early_ew": 0.797,
+        "write_duty": 0.0
+      },
+      {
+        "ep": 2,
+        "succ": 41.7,
+        "early_ew": 0.629,
+        "write_duty": 0.0
+      },
+      {
+        "ep": 3,
+        "succ": 45.0,
+        "early_ew": 0.733,
+        "write_duty": 0.0
+      },
+      {
+        "ep": 4,
+        "succ": 50.0,
+        "early_ew": 0.702,
+        "write_duty": 0.0
+      },
+      {
+        "ep": 5,
+        "succ": 50.0,
+        "early_ew": 0.752,
+        "write_duty": 0.0
+      }
+    ],
+    "CL-Scalar-Reset": [
+      {
+        "ep": 1,
+        "succ": 56.7,
+        "early_ew": 0.527,
+        "write_duty": 81.2
+      },
+      {
+        "ep": 2,
+        "succ": 60.0,
+        "early_ew": 0.352,
+        "write_duty": 76.4
+      },
+      {
+        "ep": 3,
+        "succ": 75.0,
+        "early_ew": 0.435,
+        "write_duty": 76.9
+      },
+      {
+        "ep": 4,
+        "succ": 81.7,
+        "early_ew": 0.445,
+        "write_duty": 76.6
+      },
+      {
+        "ep": 5,
+        "succ": 76.7,
+        "early_ew": 0.507,
+        "write_duty": 75.6
+      }
+    ],
+    "CL-Scalar-Persist": [
+      {
+        "ep": 1,
+        "succ": 56.7,
+        "early_ew": 0.527,
+        "write_duty": 81.2
+      },
+      {
+        "ep": 2,
+        "succ": 61.7,
+        "early_ew": 0.399,
+        "write_duty": 76.7
+      },
+      {
+        "ep": 3,
+        "succ": 78.3,
+        "early_ew": 0.476,
+        "write_duty": 77.2
+      },
+      {
+        "ep": 4,
+        "succ": 70.0,
+        "early_ew": 0.459,
+        "write_duty": 77.0
+      },
+      {
+        "ep": 5,
+        "succ": 68.3,
+        "early_ew": 0.543,
+        "write_duty": 77.3
+      }
+    ],
+    "Tabular-Heur-Persist": [
+      {
+        "ep": 1,
+        "succ": 90.0,
+        "early_ew": 0.296,
+        "write_duty": 66.4
+      },
+      {
+        "ep": 2,
+        "succ": 78.3,
+        "early_ew": 0.169,
+        "write_duty": 61.8
+      },
+      {
+        "ep": 3,
+        "succ": 91.7,
+        "early_ew": 0.162,
+        "write_duty": 62.5
+      },
+      {
+        "ep": 4,
+        "succ": 81.7,
+        "early_ew": 0.16,
+        "write_duty": 63.4
+      },
+      {
+        "ep": 5,
+        "succ": 80.0,
+        "early_ew": 0.162,
+        "write_duty": 61.8
+      }
+    ],
+    "CF-Re-SMA-Lifelong": [
+      {
+        "ep": 1,
+        "succ": 86.7,
+        "early_ew": 0.337,
+        "write_duty": 68.7
+      },
+      {
+        "ep": 2,
+        "succ": 75.0,
+        "early_ew": 0.175,
+        "write_duty": 64.7
+      },
+      {
+        "ep": 3,
+        "succ": 93.3,
+        "early_ew": 0.168,
+        "write_duty": 64.1
+      },
+      {
+        "ep": 4,
+        "succ": 80.0,
+        "early_ew": 0.17,
+        "write_duty": 64.2
+      },
+      {
+        "ep": 5,
+        "succ": 83.3,
+        "early_ew": 0.172,
+        "write_duty": 63.8
+      }
+    ]
+  },
+  "paired_ep2to5": {
+    "CF_minus_Frozen_succ": {
+      "pt": 36.25,
+      "ci": [
+        30.0,
+        42.5
+      ]
+    },
+    "CF_minus_Frozen_early_ew": {
+      "pt": -0.53,
+      "ci": [
+        -0.57,
+        -0.49
+      ]
+    },
+    "CF_minus_CL-Scalar-Reset_succ": {
+      "pt": 9.58,
+      "ci": [
+        4.17,
+        15.0
+      ]
+    },
+    "CF_minus_CL-Scalar-Reset_early_ew": {
+      "pt": -0.26,
+      "ci": [
+        -0.29,
+        -0.24
+      ]
+    },
+    "CF_minus_CL-Scalar-Persist_succ": {
+      "pt": 13.33,
+      "ci": [
+        7.08,
+        19.58
+      ]
+    },
+    "CF_minus_CL-Scalar-Persist_early_ew": {
+      "pt": -0.3,
+      "ci": [
+        -0.32,
+        -0.27
+      ]
+    },
+    "CF_minus_Tabular-Heur-Persist_succ": {
+      "pt": 0.0,
+      "ci": [
+        -3.75,
+        3.75
+      ]
+    },
+    "CF_minus_Tabular-Heur-Persist_early_ew": {
+      "pt": 0.01,
+      "ci": [
+        0.0,
+        0.01
+      ]
+    }
+  }
+}

@@ -1,229 +1,136 @@
-# Memristor-Inspired Neuromorphic Control for Robotics
+# Memristor-Inspired Neuromorphic Control for Quadruped Robotics
 
-Undergraduate thesis work (ECE, University of Patras). A hardware-software
-co-design comparing a spiking neural network (SNN) with reward-modulated STDP
-(R-STDP) against DNN/RL baselines, on a real Unitree Go2 quadruped simulated
-with full rigid-body dynamics (MuJoCo / Isaac Lab), under a mid-episode
-distribution shift, plus a planned FPGA co-processor structurally analogous
-to a memristive crossbar.
+Undergraduate diploma thesis (Department of Electrical and Computer Engineering, University of Patras).  
+End-to-end **spiking neural network (SNN)** control and online adaptation on a rigid-body **Unitree Go2** quadruped in MuJoCo / Isaac Lab, paired with **memristive device emulation** and **Vitis HLS / Vivado FPGA synthesis** structurally analogous to a memristive crossbar.
 
-Full proposal: [`proposal/proposal.tex`](proposal/proposal.tex) &middot;
-Full milestone plan: [`ROADMAP.md`](ROADMAP.md) &middot;
-Every design decision and why: [`sota_decisions.md`](docs/references/sota_decisions.md)
-
-## System architecture
-
-<img src="docs/assets/img/architecture.svg" alt="Two-layer control architecture">
-
-Two-layer control, closed loop, under a shift: a navigator decides *where to
-go*, a locomotion policy walks the robot there. R-STDP is tested at both
-insertion points (M-track and L-track) against the same frozen baseline.
-
-## Core mechanisms
-
-<img src="docs/assets/img/concepts.svg" alt="LIF neuron, STDP, R-STDP, memristor analogy">
-
-| Mechanism | One line |
-|---|---|
-| LIF / ALIF neuron | Leaky integrate-and-fire; ALIF adds an adaptive threshold that rises per spike and decays, giving longer temporal memory. |
-| STDP | Hebbian: `+A_+ exp(-dt/tau)` if pre fires before post (LTP), `-A_- exp(dt/tau)` if post before pre (LTD). No notion of task success. |
-| R-STDP | STDP accumulates into an eligibility trace `e_ij`; a reward/TD-error `r(t)` gates consolidation: `dw = eta * r(t) * e_ij`. |
-| Memristor analogy | Conductance `g` in `[g_min, g_max]` &equiv; synaptic weight; the FPGA reproduces this *structure* (state retention, saturation, locality), not the device physics. |
-
-## Results at a glance
-
-| Track | Question | Metric | Result |
-|---|---|---|---|
-| M (navigation) | Energy vs MLP | SynOps / full accounting | 10.4x / 2.4x cheaper |
-| M (navigation) | Shift-robustness source | frozen-LIF vs frozen-ALIF | +10 pts (p=0.05) &mdash; it's the neuron model |
-| M (navigation) | R-STDP recovery vs frozen SNN | sensor dropout, 10 seeds x 30 eps | no significant effect (6 checks) |
-| M (navigation) | R-STDP recovery vs frozen SNN | terrain (sand/ice), 10 seeds | no significant effect either (D18) |
-| M (navigation) | Noise robustness (H4) | success at sigma=0.8 | MLP 38% vs SNN 18% &mdash; refuted |
-| L (locomotion) | Energy vs MLP | best config (T=5, sparsity-regularized) | 1.03x cheaper (final v3 walker, 181.0 nJ; 1.04x was the earlier 178.1 nJ walker) |
-| L (locomotion) | R-STDP on the gait | icy terrain | destabilizes it (honest negative) |
-| L (locomotion) | Walking policy | spiking-network-controlled Go2 | walks, by imitating an MLP teacher (direct PPO training failed) |
-| D (foundation) | Locomotion policy | trained from scratch, PPO | bit-exact sim-to-Windows parity |
+- **Proposal:** [`proposal/proposal.tex`](proposal/proposal.tex) · [`proposal/proposal.pdf`](proposal/proposal.pdf)
+- **Master Roadmap:** [`ROADMAP.md`](ROADMAP.md)
+- **Design Decisions & Audit Log:** [`docs/references/sota_decisions.md`](docs/references/sota_decisions.md)
+- **Supervisor Meeting Kit (Dec 2026):** [`docs/meeting_hatzilygeroudis/MEETING_BRIEF_2026-12.md`](docs/meeting_hatzilygeroudis/MEETING_BRIEF_2026-12.md) · [`docs/meeting_hatzilygeroudis/thesis_full_journey.mp4`](docs/meeting_hatzilygeroudis/thesis_full_journey.mp4) · [`media/thesis_journey_short.mp4`](media/thesis_journey_short.mp4)
+- **Thesis Draft Chapters:** [`docs/thesis/README.md`](docs/thesis/README.md) · **Research Diary:** [`docs/THESIS_DIARY.md`](docs/THESIS_DIARY.md)
 
 ---
 
-## D &mdash; dynamics foundation
+## System Architecture
 
-Go2 stands and walks under full physics before any plasticity science runs;
-no pretrained policy existed, so one was trained from scratch and exported to
-a bit-exact Windows runtime.
+<img src="docs/assets/img/architecture.svg" alt="Two-layer spiking control architecture">
 
-<div class="gif-row">
-<figure><img src="archive/P1_go2_mujoco/stand.gif" alt="Go2 standing under PD control"><figcaption class="cap">D1: standing, PD control</figcaption></figure>
-<figure><img src="archive/D3a_policy_export_windows/walk_windows.gif" alt="Go2 walking under the exported policy"><figcaption class="cap">D2/D3a: walking, exported policy</figcaption></figure>
-<figure><img src="archive/D3a_policy_export_windows/fig_windows_tracking.png" alt="Velocity tracking, Windows export"><figcaption class="cap">velocity-tracking parity, train vs. deploy</figcaption></figure>
-</div>
-
-| Milestone | Result |
-|---|---|
-| D1 | height holds ~0.26 m under PD, no collapse |
-| D2 | PPO-trained, cmd 1.0 &rarr; actual 0.84 &plusmn; 0.07 m/s |
-| D3a | NumPy-vs-JAX parity, max err 2.7e-7 |
-| D3 | dynamic nav env: LiDAR raycast + obstacles + shift, ~20x realtime |
-
-Details: [`D2_go2_rl_go2model`](archive/D2_go2_rl_go2model), [`D3a_policy_export_windows`](archive/D3a_policy_export_windows), [`D3_go2_nav_env`](archive/D3_go2_nav_env)
+Two-layer closed-loop spiking control under full rigid-body physics (MuJoCo Go2, 250 Hz PD torque actuators):
+1. **25 Hz Spiking Navigator (`SNN v2`):** 32-ray LiDAR + sigma-delta ON/OFF events → `105 → ALIF 512 → ALIF 512 → 4` (`T = 5` ticks, `317,952` int8 weights).
+2. **50 Hz Spiking Walker (`L9 PopSAN` flat / `T1 S*` terrain & stairs):** proprioception (+ 187-ray height scan compressed to 64 LIF neurons for `S*`) → 12 joint position targets (`T = 2` ticks).
+3. **Adaptation Layer:** rigorously compared **online synaptic plasticity** (R-STDP, e-prop, meta-ES, homeostatic gates) against **frozen-weight reafferent spiking adapters** (`ReS-RMA-v2`, closed-loop `V3.1` + Safety Monitor v2, and `L-ReS-RMA`).
+4. **Memristor & FPGA Co-Design:** software device emulation of finite-level noisy memristive synapses (`D-A`, `D-A2`, `L9c`) plus bit-exact digital FPGA cores in Vitis HLS / Vivado (`F1`–`F5`) reproducing bounded on-chip weights, saturation, and local updates in BRAM/URAM (not analog device physics).
 
 ---
 
-## M &mdash; navigation layer
+## Results at a Glance (Post-Audit, December 2026)
 
-An SNN/MLP decides *where to go* from LiDAR; the D-track policy walks the
-robot there. Question: does releasing the SNN to R-STDP recover faster than a
-frozen network after a shift?
+All primary claims are pre-registered, paired across seeds/networks, Holm-Bonferroni corrected, and accompanied by TOST equivalence tests (`±5 pts`) for nulls.
 
-<div class="gif-row">
-<figure><img src="archive/D3_go2_nav_env/nav_episode.gif" alt="Go2 navigating with a mid-episode shift"><figcaption class="cap">the task: goal + obstacles + mid-episode shift</figcaption></figure>
-<figure><img src="archive/M1b_expert/episode.gif" alt="Scripted A* expert episode"><figcaption class="cap">privileged A* teacher, original 2D kinematic env (pre-MuJoCo)</figcaption></figure>
-<figure><img src="archive/M4b_terrain_walk_compare/snn_rstdp_sand.gif" alt="R-STDP recovering on sand"><figcaption class="cap">R-STDP on sand: one verified success (aggregate: significantly worse than MLP, see below)</figcaption></figure>
-<figure><img src="archive/M4b_terrain_walk_compare/snn_rstdp_ice_mu028_warm15.gif" alt="R-STDP recovering on ice"><figcaption class="cap">R-STDP on ice, mu=0.28: verified success</figcaption></figure>
-</div>
-
-**Core comparison, sensor dropout (10 seeds x 30 eps each, 95% CI, Holm-corrected):**
-
-| Controller | Success @ dropout=0.30 | Success @ dropout=0.20 (corrected) | Recovery time (eps) |
-|---|---|---|---|
-| Frozen MLP | 30.3% &plusmn; 7.7% | 34.0% &plusmn; 9.5% | 4.2 / 6.4 |
-| Online MLP | 21.0% &plusmn; 12.5% | 24.0% &plusmn; 13.4% | 9.2 / 6.3 |
-| Frozen SNN | 11.0% &plusmn; 2.6% | 21.3% &plusmn; 7.2% | 20.3 / 7.7 |
-| Pure-STDP SNN | 5.0% &plusmn; 3.4% | 8.7% &plusmn; 4.5% | 28.9 / 20.9 |
-| **R-STDP SNN** | 8.7% &plusmn; 3.7% | 19.3% &plusmn; 5.3% | 18.4 / 11.8 |
-| TM-NORM SNN | 1.3% &plusmn; 2.2% | 1.7% &plusmn; 2.2% | 30.0 / 30.0 |
-
-R-STDP vs frozen SNN: not significant at either severity (p=0.14, p=0.70).
-0.30 was M4's original pick and turned out already floored &mdash; see the
-severity sweep below.
-
-**Why: the neuron-model ablation (pre-registered, dropout=0.20, 10 seeds x 10 eps):**
-
-| Variant | Success | vs. previous |
-|---|---|---|
-| Frozen LIF | 7.0% &plusmn; 5.9% | &mdash; |
-| Frozen ALIF | 17.0% &plusmn; 9.0% | +10.0 pts, p=0.051 (neuron model alone) |
-| R-STDP + ALIF | 12.0% &plusmn; 5.6% | -5.0 pts, p=0.30 (plasticity adds nothing) |
-
-**Severity sweep, all six controllers (5 seeds x 10 eps):**
-
-| Controller | drop=0.10 | drop=0.15 | drop=0.20 | drop=0.30 |
-|---|---|---|---|---|
-| Frozen MLP | 50.0% | 34.0% | 22.0% | 22.0% |
-| Online MLP | 44.0% | 32.0% | 16.0% | 30.0% |
-| Frozen SNN | 42.0% | 30.0% | 20.0% | 12.0% |
-| Pure-STDP SNN | 10.0% | 8.0% | 4.0% | 2.0% |
-| R-STDP SNN | 48.0% | 24.0% | 12.0% | 12.0% |
-| TM-NORM SNN | 2.0% | 0.0% | 2.0% | 2.0% |
-
-**Terrain shift -- UPDATE: also does not replicate at rigor (and reverses on sand).**
-
-The n=15/one-seed numbers above (sand: R-STDP 47% "closes the gap"; ice: R-STDP 40% "beats both") were the SAME kind of thin sample that turned out not to replicate for sensor dropout -- and a 10-seed/30-episode/Holm-corrected re-run (at the sand severity the original claim actually used, mu=1.20) confirms it, decisively:
-
-| Terrain | Frozen MLP | Frozen SNN | R-STDP SNN | R-STDP vs Frozen SNN | R-STDP vs Frozen MLP |
-|---|---|---|---|---|---|
-| Ice (mu=0.28) | 44.7% | 29.0% | 34.0% | +5.0 pts, p=0.393 (n.s.) | -10.7 pts, p=0.156 (n.s.) |
-| Sand (mu=1.20) | 55.0% | 42.7% | 40.3% | -2.3 pts, p=0.626 (n.s., numerically worse) | **-14.7 pts, p=0.019 (SIGNIFICANTLY worse)** |
-
-On sand -- the condition M4c's headline claim rested on -- R-STDP is not "closing the gap to the MLP", it is **significantly further from the MLP than the frozen SNN is**. **R-STDP currently has no surviving significant recovery advantage on any shift type tested** (sensor dropout, terrain sand, terrain ice). See `docs/references/sota_decisions.md` D18 for the full account, and the overnight shift-taxonomy sweep (sensor_bias/sensor_range/goal_drift) and e-prop test for the remaining open questions.
-
-**Energy per decision, 45 nm Horowitz model (nJ):**
-
-| Controller | Inference | Neurons | Encoder | Learning | Total | vs. MLP |
-|---|---|---|---|---|---|---|
-| Frozen MLP | 1321.7 | &mdash; | &mdash; | &mdash; | 1321.7 | 1.00x |
-| Frozen SNN | 125.6 | 420.0 | 4.2 | &mdash; | 549.7 | 2.40x cheaper |
-| R-STDP SNN (dense) | 125.1 | 420.0 | 4.2 | 15538.5 | 16087.7 | 0.08x (12x costlier) |
-| R-STDP SNN (event-driven, FPGA target) | 125.1 | 420.0 | 4.2 | 747.3 | 1296.5 | 1.02x cheaper |
-| Online MLP (backprop) | 1321.7 | &mdash; | &mdash; | 7586.7 | 8908.4 | 0.15x costlier |
-
-Literature-standard view (SynOps only): frozen SNN is **10.4x cheaper**. Per
-*successful* navigation, the win disappears: frozen SNN 2276 &mu;J vs. frozen
-MLP 2280 &mu;J &mdash; a dead heat.
-
-**Noise robustness (H4), success rate vs. LiDAR noise sigma:**
-
-| Controller | 0 | 0.1 | 0.2 | 0.3 | 0.5 | 0.8 |
-|---|---|---|---|---|---|---|
-| Frozen MLP | 42% | 52% | 34% | 42% | 34% | **38%** |
-| Frozen SNN | 40% | 50% | 40% | 28% | 18% | **18%** |
-| R-STDP SNN | 42% | 48% | 30% | 28% | 36% | 34% |
-
-H4 hypothesized the SNN degrades more gracefully; the opposite happened &mdash;
-rate coding *samples* the sensor, so noise compounds with sampling noise.
-
-<div class="gif-row">
-<figure><img src="archive/M4b_extras/fig_severity_sweep.png" alt="severity sweep figure"></figure>
-<figure><img src="archive/M6_energy/fig_m6_energy.png" alt="energy breakdown figure"></figure>
-<figure><img src="archive/M6_energy/fig_h4_noise_full.png" alt="noise sweep figure"></figure>
-<figure><img src="archive/M4b_extras/fig_trajectory_overlay.png" alt="trajectory overlay figure"></figure>
-<figure><img src="archive/M4_pilot_go2/fig_pilot_sensor.png" alt="M4 pilot recovery figure"></figure>
-<figure><img src="archive/M0_scaffold/fig_stdp_kernel.png" alt="STDP kernel golden reference"></figure>
-</div>
-
-Full write-ups: [`M5_full_comparison`](archive/M5_full_comparison), [`M4b_extras`](archive/M4b_extras), [`M6_energy`](archive/M6_energy), [`M4b_terrain_walk_compare`](archive/M4b_terrain_walk_compare)
+| Track | Milestone(s) | Key Result (Verified) | Honest Caveat / Limit | Archive |
+| :--- | :--- | :--- | :--- | :--- |
+| **Navigator** | `T1`, `T2`, `P2`, `E1` | **`SNN v2`: 80.9% success** (matches MLP `81.3%`), **`881 nJ/decision`** (`2.70×` below dense int8 MLP, `1.37×` below sparse int8 MLP) | `~17%` above an equally sparse 3-bit QNN twin; main failure mode is moving-obstacle collisions (`AV`, `M12`) | [`P2_snn_v2`](archive/P2_snn_v2), [`E1_energy_v2`](archive/E1_energy_v2) |
+| **Classical Plasticity** | `M5`, `P1`, `P3`, `E2b`, `E4`, `E7`, `BL`, `AU` | On strong `SNN v2`, local synaptic rules (R-STDP, e-prop, meta-ES) yield **0/28 gains** on body shifts and fail on unseen shift families; homeostasis (`D30`/`D34`) is protective, not broadly adaptive | `e-prop` retained a real `+10.1 pt` dropout gain only on older weaker nets (`P1`, survives deadlock control `BL`); negative result is well-controlled | [`P3_adaptation`](archive/P3_adaptation), [`E2b_body_shifts`](archive/E2b_body_shifts), [`E7_heldout_family`](archive/E7_heldout_family) |
+| **Memristor Emulation** | `D-A`, `D-A2`, `L9b`, `L9c`, `R5` | **Accumulate-then-write** rescues 16-level memristive learning to **95%** (cancel window cuts writes **37%**); **device-in-the-loop training** cuts noisy 16-level walker falls **69% → 3.0%** | Software NeuroSim-style device models (no physical RRAM crossbar); adaptive-threshold volatile-memristor encoder (`R5`) not yet run | [`DA2_accumulate_write`](archive/DA2_accumulate_write), [`L9c_device_walker`](archive/L9c_device_walker) |
+| **Reafferent Adaptation** | `RTMA-v2`, `V3.1`, `L-RTMA`, `X1–X3`, `I3` | Open-loop `ReS-RMA-v2`: **`+15.5 pts`** mean over 13 nav shifts (INT8 ≡ float within `±5 pts`). Closed-loop **`V3.1`**: **`+15.2 pts`** on out-of-range `+60°` twists (`oor6`); Safety Monitor v2 (`AUROC 0.92/0.85`) cuts unfixable-fault collisions **`11–12 pts`** | **`X2`/`X3` controls:** hand-designed compensation pathways carry the bulk of the gain; training-free heuristics through the same pathways tie the spiking adapters (`±5 pts` nav, `76.9%` oracle share loco). `V3.1` spiking arm loses `−3.8` on `none`. Dead leg (`I3`) fails to walk. Push reflex (`VSR`, `52.8%` 4-kick) is **exploratory** | [`V3_1_gated_closed_loop`](archive/V3_1_gated_closed_loop), [`X3_nav_heuristic_control`](archive/X3_nav_heuristic_control), [`X2_pathwayA_controls`](archive/X2_pathwayA_controls) |
+| **Flat Spiking Walker** | `L8`, `L9` | `PopSAN` (`T = 2` state carry, `109,688` weights): **`0/420` held-out falls** at **`26.3 nJ/step`** (`4.8×` below int8 MLP student, `43×` below MLP teacher) | Distilled from an MLP teacher; original `L-C` full stack trailed teacher by `−5.9 pts` on dynamic turns | [`L9_mujoco_spiking_walker`](archive/L9_mujoco_spiking_walker), [`LC_full_stack`](archive/LC_full_stack) |
+| **Terrain, Stairs & Full Stack** | `T1`, `T1C`, `LC5` | Perceptive spiking walker **`S*`** (`174,784` weights, `329 nJ/step`): **`96/96` (100%) on 10 cm stairs**, rough ground, `40°` slopes, 15 cm obstacles. **`LC5` full stack (`SNN v2 + S*`, 3,000 paired eps):** **`80.8%` success**, level with MLP teacher (`81.8%`, `−1.0 [−2.7, +0.6]`), `0.1%` falls, **`81.9 µJ/m`** (`0.48×` teacher stack) | `15 cm` stairs up fail in MuJoCo (`39%` Isaac); `S*` has no slip training and fails on `ice μ = 0.15` (`82.7%` falls); `63%` of saving vs. MLP student comes from `187→64` scan compression and `37%` from sparsity | [`T1_terrain_walker`](archive/T1_terrain_walker), [`LC5_terrain_walker_stack`](archive/LC5_terrain_walker_stack) |
+| **FPGA Synthesis** | `F1`–`F5` | Real **Vivado 2026.1** synthesis & post-route: `snn_infer` (`151 µs` cosim median, `94 BRAM / 25 DSP` post-route 7020); `snn_system` with F2 learning fits **Zynq-7020 @ 100 MHz** (`129 BRAM / 132 DSP / 25.5k LUT` post-route) and **Kria KV260 @ 200 MHz** (`63 BRAM + 8 URAM` post-route); `walker_infer` (`34.5 BRAM / 2 DSP`) & `loco_adapter` (`10.5 BRAM / 3 DSP`) **bit-exact** with MuJoCo (`3/216` vs `4/216` falls, TOST ≡) | Inference full stack on Zynq-7020 uses `139/140` BRAM36 (no margin left for AXI-DMA); K26 walker/adapter numbers are HLS estimates (not yet post-route); physical HIL & rail power require a board | [`F4_narrow_types`](archive/F4_narrow_types), [`F5_walker_fpga`](archive/F5_walker_fpga) |
 
 ---
 
-## L &mdash; locomotion layer
+## Visual Highlights
 
-The M-track found R-STDP can't fix a *body/physics* fault (icy terrain) from
-the navigation layer &mdash; it's below the navigator's interface. This track
-puts the spiking network in charge of the gait itself.
-
-<div class="gif-row">
-<figure><img src="archive/L4_gait_check/dagger_walk_forward_v3.gif" alt="Spiking Go2 walking, robust"><figcaption class="cap">final spiking walker, DAgger-robustified</figcaption></figure>
-<figure><img src="archive/L5_energy/sparse_t5_v3_walk.gif" alt="Sparse T5 spiking walker"><figcaption class="cap">sparsified, T=5, energy-positive</figcaption></figure>
-<figure><img src="archive/L4_gait_check/fig_distilled_gait.png" alt="gait diagnostic figure"></figure>
-</div>
-
-| Stage | Result |
-|---|---|
-| Direct PPO training | collapsed into a belly-flop local optimum (looked like a capacity ceiling until rendered) |
-| Distillation + DAgger | walking, robust to sustained commands (final GIF above) |
-| Energy (dense, T=8) | 328.9 nJ, **0.57x (costlier)** than the MLP (186.1 nJ) |
-| + firing-rate penalty | 266.9 nJ, 0.70x (still costlier) |
-| + penalty, T=5 (best) | 178.1-181.0 nJ, **1.04x / 1.03x cheaper** (final v3 walker: 181.0 nJ, 1.03x), still walks |
-| T=4 | 136.8 nJ, 1.36x cheaper, but **breaks walking** |
-| R-STDP on the gait (icy shift) | on the walking (distilled) policy: frozen 0/6 falls, R-STDP episodes progressively collapse &mdash; **destabilizes**, does not recover ([L4 result](archive/L4_gait_check/rstdp_terrain_result.md)). *Erratum 2026-11-27: the earlier "25% &rarr; 53% fall rate" came from the non-walking PPO policy, which D13 marks ill-posed.* |
-
-Full write-ups: [`L4_gait_check`](archive/L4_gait_check), [`L5_energy`](archive/L5_energy)
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="archive/T1_terrain_walker/t1s/final_clips/t1s_final_5001_S_star_stairs_up_10_first.gif" alt="T1 S_star spiking walker climbing 10 cm stairs"><br>
+<sub><b>T1 S* Spiking Walker:</b> climbs 10 cm stairs in 96/96 held-out episodes at 329 nJ/step (<a href="archive/T1_terrain_walker">archive/T1_terrain_walker</a>).</sub>
+</td>
+<td align="center" width="50%">
+<img src="archive/F5_walker_fpga/f5_walk_switch_s0_seed95150.gif" alt="F5 bit-exact integer FPGA walker vs float PyTorch in MuJoCo"><br>
+<sub><b>F5 Bit-Exact FPGA Walker:</b> Vitis HLS integer walker (34.5 BRAM, 2 DSP) vs. float PyTorch in closed-loop MuJoCo (<a href="archive/F5_walker_fpga">archive/F5_walker_fpga</a>).</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+<img src="archive/LC5_terrain_walker_stack/figures/fig_outcomes.png" alt="LC5 full-stack outcomes over 3000 paired episodes"><br>
+<sub><b>LC5 Full Stack (3,000 paired eps/arm):</b> all-spiking SNN v2 + S* reaches 80.8% success, tying the 81.8% MLP teacher walker (<a href="archive/LC5_terrain_walker_stack">archive/LC5_terrain_walker_stack</a>).</sub>
+</td>
+<td align="center" width="50%">
+<img src="archive/F5_walker_fpga/fig_utilisation.png" alt="F4/F5 FPGA resource utilisation across Zynq-7020, ZU3EG, and Kria K26"><br>
+<sub><b>Vivado Resource Utilisation (F4/F5):</b> Zynq-7020 fits nav+learning (92% BRAM) or tight inference; Kria KV260 fits full stack + learning with URAM headroom (<a href="archive/F5_walker_fpga/fullstack.md">fullstack.md</a>).</sub>
+</td>
+</tr>
+</table>
 
 ---
 
-## Repo layout
+## 1. Platform, SNN v2 Navigator & Plasticity Limits
+- **Physics platform (`D1`–`D3`, `T1`):** Rigid-body Unitree Go2 in MuJoCo (`Go2NavEnv`, 32-ray LiDAR, static pillars, moving agents). Upgraded teacher from static A\* (`72%`) to a velocity-aware sampling-MPC teacher (`98%`).
+- **SNN v2 (`R3`, `T2`, `P2`, `E1`):** Sigma-delta ON/OFF LiDAR events + direct input + membrane readout + on-policy DAgger lifted the spiking navigator from `54%` to **`80.9%`** (matching `81.3%` MLP), with sparse ALIF firing (`6.1–6.6%` L1, `2.6–3.3%` L2 per neuron-tick) and **`881 nJ/decision`** under memory-inclusive int8 accounting.
+- **Classical plasticity audit (`M5`, `P1`, `P3`, `E2b`, `E4`, `E7`, `BL`, `AU`, `AV`):** Across sensor, body (`0/28` gains), and moving-world shifts, local synaptic plasticity (`R-STDP`, `e-prop`, meta-ES) failed to close the available adaptation headroom on strong `SNN v2`, and `R-STDP` destabilized locomotion gaits (`L4`, `L-B`). Homeostatic gates (`D30`, `D34`) acted as safe protective layers rather than general adapters. Avoidability testing (`AV`) traced remaining nominal collisions to a moving-obstacle imitation gap (`45%` student–teacher agreement near collisions).
 
+## 2. Memristor-Device Emulation (`D-A`, `D-A2`, `L9b`, `L9c`, `R5`)
+- **Learning under finite conductance levels (`D-A`, `D-A2`):** In NeuroSim-style memristive synapse models, 32-level devices kept `91%` of `e-prop`'s gain while 16-level dropped to `24%`. Adding an **accumulate-then-write** buffer rescued 16-level devices to **`95%`**, and a 50-decision cancel window cut writes by **`37%`** with no detectable accuracy loss.
+- **Inference on noisy 16-level memristors (`L9b`, `L9c`):** Naive 16-level quantization of the flat spiking walker caused `69%` falls; device-aware fine-tuning dropped this to `7%` (`16%` noisy), and device-in-the-loop PPO cut noisy 16-level memristor falls to **`3.0%`**.
+
+## 3. Reafferent Spiking Adaptation & Pre-Registered Controls (`RTMA-v2`, `V3.1`, `L-RTMA`, `X1`–`X3`)
+- **Zero-weight-write adaptation:** Froze 100% of main policy weights and inferred faults from physical reafference mismatch via a 96-neuron bipolar ALIF (`{-1, 0, +1}`) estimator driving compensation pathways (`ReS-RMA-v2` `+15.5 pts` mean over 13 nav shifts; `INT8` equivalent to float within `±5 pts`).
+- **Closing the loop (`V3.1`):** Feeding the adapter's own estimate back into the reafference comparator enabled gated integration past the `36–39°` open-loop ceiling (**`+15.2 pts`** on out-of-range `+60°` twists `oor6` without harming standard shifts), while Safety Monitor v2 (`AUROC 0.920` heuristic / `0.852` SNN) triggered safe stops that cut unfixable-fault collisions by **`11–12 pts`** (`CL-SNN-G` still loses `−3.8 pts` on `none`).
+- **Pre-registered controls (`X1`, `X2`, `X3`, `I3`):**
+  - `X1`: Re-baselined against locked `D34`; `ReS-RMA-v2` keeps clear wins on LiDAR yaw (`+21` to `+33 pts`) and moderate wins on latency (`≈ +12 pts`).
+  - `X2` & `X3`: Training-free hand-crafted heuristics driving the **same** Pathway A/B compensators tie the spiking adapters (`+14.6` vs. `+15.5` in nav, TOST `±5`; `76.9%` of oracle gain in loco, though the loco heuristic harms `ice_0.15` by `+3.3 pts`). Credit therefore belongs primarily to the reafferent framework + compensators, with the spiking core matching the heuristic at low hardware cost.
+  - `I3`: A dead leg (`≤ 35%` torque) cannot walk via torque boosting alone; cross-leg weight shifts prevent falls but leave the robot parked.
+
+## 4. FPGA Synthesis Summary (Vivado / Vitis HLS 2026.1, `F1`–`F5`)
+
+| Target Part | Stack Configuration | BRAM36 (%) | URAM (%) | DSP48 (%) | LUT (%) | Source / Status |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **Zynq-7020** (`140 BRAM, 220 DSP, 53.2k LUT`) | `snn_infer` (Nav only, `F4`) | 94 (67.1%) | 0 | 25 (11.4%) | 7,148 (13.4%) | **Post-route @ 100 MHz** (`151 µs` cosim med) |
+| **Zynq-7020** | `snn_system` (Nav + F2 Learning, `F4`) | 129 (92.1%) | 0 | 132 (60.0%) | 25,466 (47.9%) | **Post-route @ 100 MHz** (`WNS +0.320 ns`, `~1.1 ms`) |
+| **Zynq-7020** | `walker_infer` + `loco_adapter` (`F5`) | 45 (32.1%) | 0 | 5 (2.3%) | 11,414 (21.5%) | **Post-route @ 100 MHz** (bit-exact with MuJoCo) |
+| **Zynq-7020** | Full Inference Stack (`nav + walk + adapt`) | 139 (99.3%) | 0 | 30 (13.6%) | 18,562 (34.9%) | Sum of post-route (**no margin for AXI-DMA**) |
+| **Kria KV260 (`K26`)** (`144 BRAM, 64 URAM, 1,248 DSP, 117.1k LUT`) | `snn_system` (Nav + F2 Learning, `F4`) | 63 (43.8%) | 8 (12.5%) | 138 (11.1%) | 25,000 (21.3%) | **Post-route @ 200 MHz** (`WNS +0.049 ns`) |
+| **Kria KV260 (`K26`)** | Full Stack + F2 Learning (`F4` + `F5`) | 74 (51.4%) | 15 (23.4%) | 143 (11.5%) | 51,953 (44.4%) | `snn_system` post-route + `walker`/`adapter` **HLS** |
+
+Full hardware tables and bit-exact verification logs: [`fpga/README.md`](fpga/README.md), [`archive/F4_narrow_types/README.md`](archive/F4_narrow_types/README.md), [`archive/F5_walker_fpga/fullstack.md`](archive/F5_walker_fpga/fullstack.md).
+
+---
+
+## Repository Layout
+
+```text
+src/nmc/                  Core library: envs, SNN/MLP/PopSAN/S* controllers, plasticity, memristor wrappers, FPGA golden models
+scripts/                  Experiment runners, WSL/Isaac Lab launchers, statistical analysis, figure & video generators
+fpga/hls/                 Bit-exact Vitis HLS C++ IP cores (snn_infer, plast_engine, walker_infer, loco_adapter) & Vivado runs
+tests/                    Unit tests (fixed-point parity, plasticity, memristive rules, RTMA/V3.1 loops)
+assets/                   Trained checkpoints, Unitree Go2 MuJoCo Menagerie XML, and parity vectors
+archive/<milestone>/      Self-contained experiment folders (README, pre-registration, CSV/JSON metrics, figures, GIFs)
+docs/thesis/              12-chapter Markdown thesis draft skeleton (through W2; Dec 4+)
+docs/meeting_hatzilygeroudis/  Supervisor meeting brief, FPGA guide, custom animations, and 1080p journey video
+docs/references/          Literature reviews (55+ papers) and dated sota_decisions.md log
+docs/debug-log/           Dated engineering logs (symptom -> root cause -> fix)
+media/                    Additional 1080p EN/EL full and short journey videos
+proposal/                 Original LaTeX thesis proposal and PDF
 ```
-src/nmc/
-  envs/go2_nav_env.py     MuJoCo Go2 nav env: LiDAR raycast, obstacles, mid-episode shift
-  platform/go2_rl_walker.py   the trained locomotion policy every controller drives
-  controllers/            frozen/online MLP, LIF/ALIF-SNN (+R-STDP), TM-NORM baselines
-  locomotion/             PopSAN spiking actor + R-STDP for the gait itself (L-track)
-  plasticity/stdp.py      online STDP / R-STDP (golden reference for the FPGA)
-  eval/{metrics,energy}.py    SynOps/CI metrics + the 45nm energy model (M6/L5)
-fpga/                     HDL + PyNQ host (not yet started, see ROADMAP M7/M8)
-docs/references/          curated citations + the full dated SOTA-decision log
-docs/debug-log/           dated war-stories: symptom -> cause -> fix -> lesson
-archive/<milestone>/      figures, GIFs, and full write-ups per milestone
-```
-
-Every non-trivial bug: [`docs/debug-log`](docs/debug-log/).
-Every design decision: [`docs/references/sota_decisions.md`](docs/references/sota_decisions.md).
 
 ## Setup
 
 ```powershell
-# nav-layer / M-track (Windows, CPU): conda env `nmc`, Python 3.11
+# Windows CPU / MuJoCo environment (conda `nmc`, Python 3.11)
 conda create -n nmc python=3.11 -y
-conda install -n nmc -c conda-forge pybullet numpy matplotlib -y
-conda run -n nmc python -m pip install snntorch stable-baselines3 gymnasium mujoco
+conda run -n nmc python -m pip install -r requirements.txt
+# Run tests
+$env:PYTHONPATH = "src"
+pytest -q
 ```
 
-Locomotion-track (L) training runs in WSL2 + Isaac Lab (GPU) &mdash; see
-[`docs/debug-log/2026-07-21_isaac-lab-wsl-8gb-bringup.md`](docs/debug-log/2026-07-21_isaac-lab-wsl-8gb-bringup.md).
+GPU locomotion training (`L1`–`L9`, `T1`) runs in WSL2 + Isaac Lab — see [`docs/debug-log/2026-07-21_isaac-lab-wsl-8gb-bringup.md`](docs/debug-log/2026-07-21_isaac-lab-wsl-8gb-bringup.md).  
+FPGA C-simulation and synthesis (`F1`–`F5`) use `g++` (WSL2) and AMD Vitis HLS / Vivado **2026.1** (free licence, no board needed) — see [`fpga/README.md`](fpga/README.md).
 
-## Status
+## Current Status & Next Steps (December 2026)
 
-M0-M6 (navigation) and L0-L5 (locomotion) are done. Next: M7/M8, the FPGA
-co-processor. Full detail: [`ROADMAP.md`](ROADMAP.md).
-
+- **Done:** Full-stack spiking control (`SNN v2` + `L9` / `T1 S*`, `LC5`), classical plasticity & Track 3 audits (`X1`–`X3`, `V3.1`, `I3`), memristor device emulation (`D-A`, `D-A2`, `L9c`), and real Vivado synthesis (`F3`–`F5`).
+- **In Progress (`archive/I8–I11`):** Observable-velocity MPC moving-obstacle diagnostic (`I8`), `S*` yaw-wobble analysis (`I9`), **Vivado SAIF activity-annotated power** of `S*` vs. its dense twin (`I10`), and spiking range forecaster (`I11`).
+- **Next Hardware Milestone (`M7'` / `M8`):** Physical board Hardware-in-the-Loop (Ethernet UDP ⇄ MuJoCo) and real rail/board power logging (Zynq-7020 borrow or AMD Kria KV260 + INA260/INA228).

@@ -1,0 +1,106 @@
+{
+  "Single_S*": {
+    "healthy": {
+      "fall_pct": 0.0,
+      "cross_pct": 100.0,
+      "prog_m": 4.94,
+      "mean_detect_ms": 1695.0
+    },
+    "ice_012": {
+      "fall_pct": 50.0,
+      "cross_pct": 50.0,
+      "prog_m": 3.25,
+      "mean_detect_ms": 1876.0
+    },
+    "weak_RL_020": {
+      "fall_pct": 0.0,
+      "cross_pct": 93.8,
+      "prog_m": 2.98,
+      "mean_detect_ms": 495.0
+    },
+    "dead_RL_000": {
+      "fall_pct": 56.2,
+      "cross_pct": 6.2,
+      "prog_m": 1.57,
+      "mean_detect_ms": 255.0
+    }
+  },
+  "Heuristic_Boost": {
+    "healthy": {
+      "fall_pct": 0.0,
+      "cross_pct": 100.0,
+      "prog_m": 4.94,
+      "mean_detect_ms": 1695.0
+    },
+    "ice_012": {
+      "fall_pct": 50.0,
+      "cross_pct": 50.0,
+      "prog_m": 3.25,
+      "mean_detect_ms": 1876.0
+    },
+    "weak_RL_020": {
+      "fall_pct": 37.5,
+      "cross_pct": 62.5,
+      "prog_m": 2.64,
+      "mean_detect_ms": 849.0
+    },
+    "dead_RL_000": {
+      "fall_pct": 81.2,
+      "cross_pct": 12.5,
+      "prog_m": 1.73,
+      "mean_detect_ms": 274.0
+    }
+  },
+  "Spiking_QD_Reaff": {
+    "healthy": {
+      "fall_pct": 0.0,
+      "cross_pct": 81.2,
+      "prog_m": 4.32,
+      "mean_detect_ms": 1695.0
+    },
+    "ice_012": {
+      "fall_pct": 31.2,
+      "cross_pct": 31.2,
+      "prog_m": 1.99,
+      "mean_detect_ms": 1876.0
+    },
+    "weak_RL_020": {
+      "fall_pct": 0.0,
+      "cross_pct": 6.2,
+      "prog_m": 1.54,
+      "mean_detect_ms": 495.0
+    },
+    "dead_RL_000": {
+      "fall_pct": 0.0,
+      "cross_pct": 0.0,
+      "prog_m": 1.23,
+      "mean_detect_ms": 255.0
+    }
+  },
+  "Oracle_QD": {
+    "healthy": {
+      "fall_pct": 0.0,
+      "cross_pct": 100.0,
+      "prog_m": 4.94,
+      "mean_detect_ms": 1695.0
+    },
+    "ice_012": {
+      "fall_pct": 6.2,
+      "cross_pct": 0.0,
+      "prog_m": 1.01,
+      "mean_detect_ms": 655.0
+    },
+    "weak_RL_020": {
+      "fall_pct": 0.0,
+      "cross_pct": 0.0,
+      "prog_m": 1.32,
+      "mean_detect_ms": 1019.0
+    },
+    "dead_RL_000": {
+      "fall_pct": 0.0,
+      "cross_pct": 0.0,
+      "prog_m": 1.22,
+      "mean_detect_ms": 256.0
+    }
+  }
+}

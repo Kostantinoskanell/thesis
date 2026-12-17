@@ -1,0 +1,9 @@
+INFO: [SIM 2] *************** CSIM start ***************
+   Compiling ../../../../../../Desktop/thesis/fpga/hls/p5_int4/tb_p5_int4.cpp in release mode
+   Compiling ../../../../../../Desktop/thesis/fpga/hls/p5_int4/sstar_int4_core.cpp in release mode
+   Generating csim.exe
+[C:/Users/hapos/p5_int4_build/tv] 500 frames x 25 words: 0 mismatching words, 0 mismatching frames
+C-SIM PASS (p5_int4, 500 frames, BIT-EXACT!)
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 25612
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

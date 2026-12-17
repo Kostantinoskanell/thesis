@@ -1,0 +1,137 @@
+{
+  "n_rows": 4608,
+  "per_cond": {
+    "Frozen": {
+      "none": 80.56,
+      "steer_pos": 59.72,
+      "steer_neg": 61.81,
+      "yaw_p60": 26.39,
+      "yaw_m60": 27.08,
+      "yaw_p75": 18.06,
+      "yaw_flip_45": 37.5,
+      "yaw_ramp": 76.39
+    },
+    "CL-Heur-G": {
+      "none": 75.69,
+      "steer_pos": 65.28,
+      "steer_neg": 56.94,
+      "yaw_p60": 66.67,
+      "yaw_m60": 63.89,
+      "yaw_p75": 61.11,
+      "yaw_flip_45": 66.67,
+      "yaw_ramp": 75.69
+    },
+    "CL-SNN-G": {
+      "none": 75.0,
+      "steer_pos": 67.36,
+      "steer_neg": 63.89,
+      "yaw_p60": 63.89,
+      "yaw_m60": 61.81,
+      "yaw_p75": 56.94,
+      "yaw_flip_45": 63.89,
+      "yaw_ramp": 78.47
+    },
+    "CL-SNN-DZ": {
+      "none": 78.47,
+      "steer_pos": 67.36,
+      "steer_neg": 68.75,
+      "yaw_p60": 32.64,
+      "yaw_m60": 37.5,
+      "yaw_p75": 17.36,
+      "yaw_flip_45": 36.81,
+      "yaw_ramp": 78.47
+    }
+  },
+  "oor5": {
+    "Frozen": 37.08,
+    "CL-Heur-G": 66.81,
+    "CL-SNN-G": 65.0,
+    "CL-SNN-DZ": 40.56
+  },
+  "harm3": {
+    "Frozen": 67.36,
+    "CL-Heur-G": 65.97,
+    "CL-SNN-G": 68.75,
+    "CL-SNN-DZ": 71.53
+  },
+  "duty_none": {
+    "Frozen": 0.0,
+    "CL-Heur-G": 0.5,
+    "CL-SNN-G": 21.48,
+    "CL-SNN-DZ": 2.0
+  },
+  "duty_y60": {
+    "Frozen": 0.0,
+    "CL-Heur-G": 5.12,
+    "CL-SNN-G": 49.99,
+    "CL-SNN-DZ": 9.82
+  },
+  "post_spk_none": {
+    "CL-SNN-DZ": 5.41
+  },
+  "paired": {
+    "DZ_minus_Frozen_none": {
+      "pt": -2.08,
+      "ci": [
+        -5.56,
+        1.39
+      ]
+    },
+    "DZ_minus_Frozen_harm3": {
+      "pt": 4.17,
+      "ci": [
+        -0.0,
+        8.8
+      ]
+    },
+    "DZ_minus_Frozen_oor5": {
+      "pt": 3.47,
+      "ci": [
+        0.56,
+        6.67
+      ]
+    },
+    "DZ_minus_CL-SNN-G_none": {
+      "pt": 3.47,
+      "ci": [
+        -0.69,
+        8.33
+      ]
+    },
+    "DZ_minus_CL-SNN-G_harm3": {
+      "pt": 2.78,
+      "ci": [
+        0.23,
+        5.32
+      ]
+    },
+    "DZ_minus_CL-SNN-G_oor5": {
+      "pt": -24.44,
+      "ci": [
+        -29.44,
+        -19.44
+      ]
+    },
+    "DZ_minus_CL-Heur-G_none": {
+      "pt": 2.78,
+      "ci": [
+        -2.78,
+        9.72
+      ]
+    },
+    "DZ_minus_CL-Heur-G_harm3": {
+      "pt": 5.56,
+      "ci": [
+        0.93,
+        10.65
+      ]
+    },
+    "DZ_minus_CL-Heur-G_oor5": {
+      "pt": -26.25,
+      "ci": [
+        -31.11,
+        -20.97
+      ]
+    }
+  }
+}

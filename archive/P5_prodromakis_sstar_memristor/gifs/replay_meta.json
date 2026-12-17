@@ -1,0 +1,30 @@
+[
+ {
+  "label": "1. Ideal Float S* (0% falls)",
+  "seed": 195300,
+  "fall": 0,
+  "steps": 300,
+  "prog": 2.7203
+ },
+ {
+  "label": "2. Unmodified S* on L16 k1 (88% falls)",
+  "seed": 195300,
+  "fall": 1,
+  "steps": 49,
+  "prog": -0.3664
+ },
+ {
+  "label": "3. Clipped S* (0-retrain) L16 k3",
+  "seed": 195300,
+  "fall": 0,
+  "steps": 300,
+  "prog": 1.718
+ },
+ {
+  "label": "4. Mem-Aware Spiking S* L16 k1 (0% falls)",
+  "seed": 195300,
+  "fall": 0,
+  "steps": 300,
+  "prog": 2.6426
+ }
+]

@@ -1,10 +1,11 @@
 """Build a high-quality 1920x1080 (1080p) full-thesis documentary video (MP4).
 
-Output: docs/meeting_hatzilygeroudis/thesis_full_journey.mp4 (~3 min 35 s, 20 fps, H.264)
+Output: docs/meeting_hatzilygeroudis/thesis_full_journey.mp4 (~4 min 30 s, 20 fps, H.264)
 Tone: Clear, professional, accessible academic narration — no hype phrases, no exclamation marks,
-concrete bottom explanations under every archival video clip and quantitative figure.
-Text corrected 2026-12-08 after the Track 3 audit (D41-D43 amendments in docs/references/sota_decisions.md);
-the .mp4 must be re-rendered to pick up the corrections.
+concrete bottom explanations under every archival video clip, custom animation, and quantitative figure.
+Updated 2026-12-15 with:
+  - Custom 1764x702 animations (SNN architectures & scale, V3.1 closed-loop + safety, FPGA HIL & post-route fit)
+  - All post-audit numbers (MEETING_BRIEF_2026-12.md, X1, X2, V3.1, I3, T1/T1C, LC5, F3-F5)
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "docs/meeting_hatzilygeroudis"
+VIS_DIR = OUT_DIR / "visuals"
 PREV_DIR = OUT_DIR / "journey_previews"
 PREV_DIR.mkdir(parents=True, exist_ok=True)
 OUT_MP4 = OUT_DIR / "thesis_full_journey.mp4"
@@ -41,12 +43,13 @@ TEXT_DIM = (118, 130, 148)
 
 CHAPTERS = [
     "1. Platform",
-    "2. SNN Navigator",
+    "2. SNN Architecture",
     "3. Plasticity Limits",
-    "4. Spiking Walker",
-    "5. Nav Adaptation",
-    "6. Loco & Push",
-    "7. FPGA Plan",
+    "4. Nav Adaptation",
+    "5. Loco & Push",
+    "6. Stairs & LC5",
+    "7. FPGA Synthesis",
+    "8. Next Steps",
 ]
 
 
@@ -62,15 +65,15 @@ def load_font(size: int, bold: bool = False):
 
 
 F_HERO = load_font(54, bold=True)
-F_TITLE = load_font(36, bold=True)
+F_TITLE = load_font(35, bold=True)
 F_SUB = load_font(22, bold=False)
-F_CARD_H = load_font(28, bold=True)
-F_BODY = load_font(24, bold=False)
-F_CAP_TITLE = load_font(24, bold=True)
-F_CAP = load_font(23, bold=False)
-F_NAV = load_font(19, bold=True)
-F_NAV_DIM = load_font(18, bold=False)
-F_SMALL = load_font(20, bold=False)
+F_CARD_H = load_font(26, bold=True)
+F_BODY = load_font(23, bold=False)
+F_CAP_TITLE = load_font(23, bold=True)
+F_CAP = load_font(22, bold=False)
+F_NAV = load_font(18, bold=True)
+F_NAV_DIM = load_font(17, bold=False)
+F_SMALL = load_font(19, bold=False)
 
 
 def wrap_text(dr: ImageDraw.ImageDraw, text: str, font, max_w: int) -> list[str]:
@@ -93,7 +96,7 @@ def wrap_text(dr: ImageDraw.ImageDraw, text: str, font, max_w: int) -> list[str]
 
 
 def draw_wrapped(dr: ImageDraw.ImageDraw, text: str, x: int, y: int, font, fill,
-                 max_w: int, line_gap: int = 8) -> int:
+                 max_w: int, line_gap: int = 7) -> int:
     lines = wrap_text(dr, text, font, max_w)
     bbox = font.getbbox("Ag")
     lh = (bbox[3] - bbox[1]) + line_gap
@@ -123,23 +126,23 @@ def draw_chapter_bar(dr: ImageDraw.ImageDraw, active_idx: int):
         else:
             f, col = F_NAV_DIM, TEXT_DIM
         tw = dr.textlength(name, font=f)
-        dr.text((cx - tw / 2, 15), name, font=f, fill=col)
+        dr.text((cx - tw / 2, 16), name, font=f, fill=col)
 
 
 def make_visual_frame(media_im: Image.Image, chapter_idx: int, header: str, subheader: str,
                       cap_label: str, caption: str, light_stage: bool = False) -> np.ndarray:
     """Standard 1080p documentary layout:
        - Top chapter bar: 0..54
-       - Title header: 54..132
-       - Center visual stage: 140..872
-       - Bottom plain-English explanation box: 886..1060
+       - Title header: 54..136
+       - Center visual stage: 144..874 (inner content area: 1764 x 702)
+       - Bottom plain-English explanation box: 888..1060
     """
     canvas = Image.new("RGB", (W, H), BG)
     dr = ImageDraw.Draw(canvas)
     draw_chapter_bar(dr, chapter_idx)
 
     # Header
-    dr.text((64, 66), header, font=F_TITLE, fill=TEXT_MAIN)
+    dr.text((64, 64), header, font=F_TITLE, fill=TEXT_MAIN)
     dr.text((64, 108), subheader, font=F_SUB, fill=TEXT_SUB)
 
     # Center stage container
@@ -151,9 +154,13 @@ def make_visual_frame(media_im: Image.Image, chapter_idx: int, header: str, subh
     avail_w = (sx1 - sx0) - 2 * pad
     avail_h = (sy1 - sy0) - 2 * pad
     rw, rh = media_im.size
-    scale = min(avail_w / rw, avail_h / rh)
-    nw, nh = int(round(rw * scale)), int(round(rh * scale))
-    resized = media_im.resize((nw, nh), Image.Resampling.LANCZOS)
+    if rw == avail_w and rh == avail_h:
+        resized = media_im
+        nw, nh = rw, rh
+    else:
+        scale = min(avail_w / rw, avail_h / rh)
+        nw, nh = int(round(rw * scale)), int(round(rh * scale))
+        resized = media_im.resize((nw, nh), Image.Resampling.LANCZOS)
     ox = sx0 + (sx1 - sx0 - nw) // 2
     oy = sy0 + (sy1 - sy0 - nh) // 2
     canvas.paste(resized, (ox, oy))
@@ -162,8 +169,8 @@ def make_visual_frame(media_im: Image.Image, chapter_idx: int, header: str, subh
     bx0, by0, bx1, by1 = 64, 888, W - 64, 1060
     dr.rounded_rectangle([bx0, by0, bx1, by1], radius=12, fill=PANEL, outline=BORDER, width=2)
     dr.rectangle([bx0, by0 + 14, bx0 + 6, by1 - 14], fill=ACCENT)
-    dr.text((bx0 + 28, by0 + 16), cap_label, font=F_CAP_TITLE, fill=ACCENT)
-    draw_wrapped(dr, caption, bx0 + 28, by0 + 50, F_CAP, TEXT_MAIN, (bx1 - bx0) - 56, line_gap=7)
+    dr.text((bx0 + 28, by0 + 14), cap_label, font=F_CAP_TITLE, fill=ACCENT)
+    draw_wrapped(dr, caption, bx0 + 28, by0 + 48, F_CAP, TEXT_MAIN, (bx1 - bx0) - 56, line_gap=6)
 
     return np.asarray(canvas, dtype=np.uint8)
 
@@ -173,39 +180,46 @@ def slide_cover() -> np.ndarray:
     dr = ImageDraw.Draw(im)
     dr.rectangle([0, 0, W, 8], fill=ACCENT)
 
-    dr.text((100, 110), "Neuromorphic Control and Online Adaptation", font=F_HERO, fill=TEXT_MAIN)
-    dr.text((100, 178), "for Quadruped Robotics", font=F_HERO, fill=ACCENT)
+    dr.text((100, 104), "Neuromorphic Control and Online Adaptation", font=F_HERO, fill=TEXT_MAIN)
+    dr.text((100, 172), "for Quadruped Robotics", font=F_HERO, fill=ACCENT)
     draw_wrapped(
         dr,
-        "A thesis overview from physics simulation and classical synaptic plasticity "
-        "to reafferent spiking adaptation, push recovery, and FPGA hardware deployment.",
-        100, 268, F_CARD_H, TEXT_SUB, W - 200, line_gap=10,
+        "A thesis overview from rigid-body MuJoCo simulation and spiking neural architectures "
+        "to closed-loop fault adaptation, stair climbing, and real Vivado FPGA synthesis.",
+        100, 260, F_CARD_H, TEXT_SUB, W - 200, line_gap=9,
     )
 
-    # Clean 4-stage timeline graphic
     stages = [
-        ("Stage 1: Platform & SNNs", "Unitree Go2 in MuJoCo.\n25 Hz SNN navigator and\n50 Hz spiking walker.", ACCENT),
-        ("Stage 2: Plasticity Audit", "Tested R-STDP, e-prop,\nand meta-learned rules\nunder sensor & leg faults.", ACCENT_RED),
-        ("Stage 3: Reafferent SNNs", "Frozen main weights plus\nsmall spiking helpers for\nsensors, legs, and kicks.", ACCENT_TEAL),
-        ("Stage 4: FPGA Hardware", "INT8 adapters simulated.\nNext: Vitis HLS synthesis,\nHIL, and power tests.", ACCENT_AMBER),
+        ("Stage 1: Spiking Brains",
+         "Unitree Go2 in MuJoCo.\n25 Hz SNN navigator,\n50 Hz flat PopSAN walker,\nand 50 Hz terrain walker.",
+         ACCENT),
+        ("Stage 2: Plasticity Audit",
+         "Tested R-STDP, e-prop,\nand meta-learned rules.\nIdentified where online\nweight updates stall.",
+         ACCENT_RED),
+        ("Stage 3: Adaptation & Terrain",
+         "Closed-loop ReS-RMA V3.1\nplus safety monitor.\nSpiking walker climbs\n10 cm stairs (80.8% stack).",
+         ACCENT_TEAL),
+        ("Stage 4: Real FPGA Fit",
+         "Post-route Vivado (F3-F5).\nBit-exact walker & adapter.\nNext: physical board HIL\nand real power logging.",
+         ACCENT_AMBER),
     ]
     cw = 408
     gap = 28
     x = 100
     for title, body, col in stages:
-        dr.rounded_rectangle([x, 450, x + cw, 760], radius=14, fill=PANEL, outline=col, width=2)
-        dr.rectangle([x, 450, x + cw, 458], fill=col)
-        dr.text((x + 26, 482), title, font=F_CARD_H, fill=col)
-        draw_wrapped(dr, body, x + 26, 542, F_BODY, TEXT_MAIN, cw - 52, line_gap=10)
+        dr.rounded_rectangle([x, 430, x + cw, 760], radius=14, fill=PANEL, outline=col, width=2)
+        dr.rectangle([x, 430, x + cw, 438], fill=col)
+        dr.text((x + 24, 462), title, font=F_CARD_H, fill=col)
+        draw_wrapped(dr, body, x + 24, 518, F_BODY, TEXT_MAIN, cw - 48, line_gap=9)
         x += cw + gap
 
-    dr.rounded_rectangle([100, 845, W - 100, 965], radius=12, fill=(20, 26, 36), outline=BORDER, width=1)
+    dr.rounded_rectangle([100, 835, W - 100, 972], radius=12, fill=(20, 26, 36), outline=BORDER, width=1)
     draw_wrapped(
         dr,
-        "All results shown in this video come from logged MuJoCo evaluations in the thesis archive "
-        "(more than 400,000 total episodes); most were pre-registered, the push reflex was added post hoc. "
-        "Clips are selected examples.",
-        132, 876, F_BODY, TEXT_SUB, W - 264, line_gap=8,
+        "All results come from logged simulation and Vivado post-route builds in the thesis archive "
+        "(over 500,000 total episodes, audited through December 2026). Pre-registered controls (X1, X2) "
+        "and honest limits are stated alongside every gain; video clips are selected examples.",
+        132, 868, F_BODY, TEXT_SUB, W - 264, line_gap=8,
     )
     return np.asarray(im, dtype=np.uint8)
 
@@ -213,113 +227,111 @@ def slide_cover() -> np.ndarray:
 def slide_reafference_method() -> np.ndarray:
     im = Image.new("RGB", (W, H), BG)
     dr = ImageDraw.Draw(im)
-    draw_chapter_bar(dr, 4)
+    draw_chapter_bar(dr, 3)
 
-    dr.text((80, 82), "The Turning Point: Freezing Main Weights and Adding Reafferent Helpers", font=F_TITLE, fill=TEXT_MAIN)
-    dr.text((80, 128), "Adapting without online weight updates: avoiding the credit-assignment and FPGA write-cost problems",
+    dr.text((80, 78), "The Turning Point: Freezing Main Weights and Adding Reafferent Helpers", font=F_TITLE, fill=TEXT_MAIN)
+    dr.text((80, 124), "Adapting without rewriting policy weights: avoiding credit-assignment limits and FPGA memory writes",
             font=F_SUB, fill=TEXT_SUB)
 
-    # Top flow diagram: 3 connected boxes
     boxes = [
         ("1. Reafference Signal",
          "Compare what the robot commanded against what its sensors measured.\n\n"
-         "Navigation: commanded turn vs. LiDAR rotation and gyro rate.\n"
-         "Locomotion: commanded joint angles vs. measured joint angles.",
+         "Navigation: commanded turn versus LiDAR rotation and gyro rate.\n"
+         "Locomotion: commanded joint angles versus measured joint angles.",
          ACCENT),
         ("2. Small Spiking Inference Core",
          "96 bipolar spiking neurons emitting values in {-1, 0, +1}.\n\n"
          "32 fast neurons track sudden changes (0.04 to 0.25 s).\n"
          "64 slow neurons integrate persistent faults (0.3 to 4.0 s).\n"
-         "Less active at nominal (about 10% firing); 2.3 to 2.8 times more active under a fault.",
+         "Quiet under nominal driving (~10% firing); 2.3 to 2.8 times more active during a fault.",
          ACCENT_TEAL),
         ("3. Safe Modulation on Frozen Brains",
-         "All 535,296 weights in the navigator and walker stay completely frozen.\n\n"
-         "Navigation: hand-designed pathways realign rotated LiDAR and trim firing thresholds.\n"
-         "Locomotion: a hand-designed compensation restores torque on the weak leg and damps slip on ice.\n"
-         "Zero online weight writes needed in hardware.",
+         "Main policy weights (318k nav / 110k walker) stay completely frozen.\n\n"
+         "Navigation: hand-designed pathways un-rotate LiDAR and trim thresholds.\n"
+         "Locomotion: Pathway A restores weak-leg torque and damps slip.\n"
+         "Zero online weight writes needed in FPGA SRAM.",
          ACCENT_AMBER),
     ]
     bw, gap = 560, 40
     x = 80
     for i, (t, b, col) in enumerate(boxes):
-        dr.rounded_rectangle([x, 196, x + bw, 745], radius=14, fill=PANEL, outline=col, width=2)
-        dr.text((x + 28, 224), t, font=F_CARD_H, fill=col)
-        draw_wrapped(dr, b, x + 28, 282, F_BODY, TEXT_MAIN, bw - 56, line_gap=10)
+        dr.rounded_rectangle([x, 192, x + bw, 742], radius=14, fill=PANEL, outline=col, width=2)
+        dr.text((x + 28, 220), t, font=F_CARD_H, fill=col)
+        draw_wrapped(dr, b, x + 28, 276, F_BODY, TEXT_MAIN, bw - 56, line_gap=9)
         if i < 2:
-            ax0, ax1, ay = x + bw + 4, x + bw + gap - 6, 470
+            ax0, ax1, ay = x + bw + 4, x + bw + gap - 6, 466
             dr.line([(ax0, ay), (ax1, ay)], fill=TEXT_SUB, width=4)
             dr.polygon([(ax1 - 10, ay - 9), (ax1 - 10, ay + 9), (ax1 + 2, ay)], fill=TEXT_SUB)
         x += bw + gap
 
-    # Bottom note comparing ReS-RMA and Re-SMA
-    dr.rounded_rectangle([80, 795, W - 80, 1020], radius=12, fill=(22, 29, 41), outline=BORDER, width=2)
-    dr.rectangle([80, 810, 86, 1005], fill=ACCENT_TEAL)
-    dr.text((112, 818), "Two Complementary Spiking Adapters Compared Head-to-Head", font=F_CAP_TITLE, fill=ACCENT_TEAL)
+    dr.rounded_rectangle([80, 790, W - 80, 1020], radius=12, fill=(22, 29, 41), outline=BORDER, width=2)
+    dr.rectangle([80, 804, 86, 1006], fill=ACCENT_TEAL)
+    dr.text((112, 814), "Two Complementary Spiking Adapters Compared Head-to-Head", font=F_CAP_TITLE, fill=ACCENT_TEAL)
     draw_wrapped(
         dr,
         "ReS-RMA (activity-only adaptation): keeps all adapter weights fixed and infers faults purely in neuron membrane states "
         "(0 online weight writes).\n"
         "Re-SMA (compact synaptic plasticity): updates only 704 to 896 readout synapses using a local three-factor rule — "
         "roughly 80 times fewer plastic synapses than updating the full policy network.",
-        112, 858, F_CAP, TEXT_MAIN, W - 224, line_gap=8,
+        112, 854, F_CAP, TEXT_MAIN, W - 224, line_gap=8,
     )
     return np.asarray(im, dtype=np.uint8)
 
 
-def slide_fpga_roadmap() -> np.ndarray:
+def slide_fpga_next_steps() -> np.ndarray:
     im = Image.new("RGB", (W, H), BG)
     dr = ImageDraw.Draw(im)
-    draw_chapter_bar(dr, 6)
+    draw_chapter_bar(dr, 7)
 
-    dr.text((80, 82), "Hardware Readiness and Final Phase: Physical FPGA Implementation", font=F_TITLE, fill=TEXT_MAIN)
-    dr.text((80, 128), "8-bit adapter quantisation is simulated in closed loop; next is synthesis, HIL testing, and power measurement",
+    dr.text((80, 78), "Hardware Verification Complete in Vivado — Next Step: Physical Board HIL", font=F_TITLE, fill=TEXT_MAIN)
+    dr.text((80, 124), "Department of Electrical and Computer Engineering (ECE), University of Patras — LAR Lab Planning",
             font=F_SUB, fill=TEXT_SUB)
 
-    # Left card: What is already verified
-    dr.rounded_rectangle([80, 186, 930, 845], radius=14, fill=PANEL, outline=ACCENT_TEAL, width=2)
-    dr.text((110, 214), "Completed Hardware Preparation (Simulation)", font=F_CARD_H, fill=ACCENT_TEAL)
+    # Left card: What is now proven post-route
+    dr.rounded_rectangle([80, 184, 932, 850], radius=14, fill=PANEL, outline=ACCENT_TEAL, width=2)
+    dr.text((110, 212), "Verified Without a Board (Vivado F3 to F5)", font=F_CARD_H, fill=ACCENT_TEAL)
     left_txt = (
-        "1. Simulated Fixed-Point Adapters (PyTorch fake-quant INT8 weights, Q8.16 states; SNN stays float):\n"
-        "   - Navigation: INT8 minus float -0.77 pts, 90% CI [-2.22, +0.67] over 60 units: within +-5, not +-2.\n"
-        "   - Locomotion: INT8 -20.3 vs float -19.3 pts task failure; 90% CI [-3.02, +0.83]: within +-5, not +-2.\n"
-        "   - Push recovery (exploratory): no INT8-vs-float test; single cells differ by 8 to 12 pts.\n\n"
-        "2. Estimated On-Chip Footprint (analytic, no synthesis yet):\n"
-        "   - Navigation stack (SNN v2 + ReS-RMA-v2): about 88 to 91 BRAM36.\n"
-        "   - Locomotion adapter about +3 BRAM36; VSR about 6 BRAM36 by the same rule.\n"
-        "   - Zero online weight-write memory traffic; bipolar {-1, 0, +1} spikes avoid hardware multipliers.\n\n"
-        "3. Existing HLS C++ Forward Core:\n"
-        "   - Bit-exact C-simulation passes in fpga/hls/; HLS for the Track 3 adapters is not written yet."
+        "1. Real Post-Place-and-Route Synthesis (F4 and F5):\n"
+        "   - Navigator inference (snn_infer): 94 BRAM36, 25 DSP, 7,148 LUT, 173 us/decision at 100 MHz.\n"
+        "   - Navigator + on-chip learning (snn_system): 129 BRAM36 (92%), 132 DSP, 25.5k LUT — fits Zynq-7020.\n"
+        "   - Flat walker (walker_infer): 34.5 BRAM36, 2 DSP, 4,965 LUT; bit-exact with MuJoCo (3/216 vs 4/216 falls).\n"
+        "   - Loco adapter (loco_adapter): 10.5 BRAM36, 3 DSP, 6,449 LUT; bit-exact with Python.\n\n"
+        "2. Full-Stack Chip Capacity (Confirmed Post-Route):\n"
+        "   - Zynq-7020 (140 BRAM): fits inference full stack at 139/140 BRAM (99.3%) OR nav+learning (92%).\n"
+        "   - Kria KV260 (144 BRAM + 64 URAM): fits inference full stack at 27% BRAM + 23% URAM, and fits "
+        "full stack plus on-chip learning at 51% BRAM + 23% URAM at 200 MHz.\n\n"
+        "3. Remaining Algorithms Before Hardware Lock:\n"
+        "   - Add terrain/stairs walker (T1 S*) HLS export and test spiking adaptation on rough ground."
     )
-    draw_wrapped(dr, left_txt, 110, 268, F_SMALL, TEXT_MAIN, 790, line_gap=8)
+    draw_wrapped(dr, left_txt, 110, 264, F_SMALL, TEXT_MAIN, 792, line_gap=7)
 
-    # Right card: Remaining FPGA work & board options
-    dr.rounded_rectangle([970, 186, W - 80, 845], radius=14, fill=PANEL, outline=ACCENT_AMBER, width=2)
-    dr.text((1000, 214), "Remaining Hardware Phase (Milestones M7' and M8)", font=F_CARD_H, fill=ACCENT_AMBER)
+    # Right card: Physical board plan for ECE Patras / LAR
+    dr.rounded_rectangle([968, 184, W - 80, 850], radius=14, fill=PANEL, outline=ACCENT_AMBER, width=2)
+    dr.text((998, 212), "Physical Hardware Plan (Milestones M7' and M8)", font=F_CARD_H, fill=ACCENT_AMBER)
     right_txt = (
         "Why a Physical Board Is Needed Now:\n"
-        "Current energy, latency and resource figures are analytic estimates. Synthesis and "
-        "place-and-route need no board (free licence). The board is needed for Ethernet "
-        "Hardware-in-the-Loop (HIL) with MuJoCo and for power: PL vs the same network as "
-        "event-driven code on the board's ARM (H3a), and the static-power share (H3e).\n\n"
-        "Target FPGA Board Options:\n"
-        "  Option A (Check Lab First — Zynq-7020): PYNQ-Z2, Arty Z7-20, or ZedBoard "
-        "(140 BRAM36, 220 DSP48). Fits the navigation stack or the locomotion stack, not both; pair with an external "
-        "INA260/INA228 I2C current sensor (~18 EUR) for real power logging.\n\n"
-        "  Option B (Best Value New Order — Zynq UltraScale+): AMD Kria KV260 Starter Kit (~260 EUR). "
-        "Provides 144 BRAM36 + 64 UltraRAM and 1,248 DSPs; both layers (about 148 BRAM36 estimated) fit "
-        "only with locomotion weights in UltraRAM. An Ultra96-V2 (ZU3EG, 216 BRAM36) also fits both.\n\n"
-        "  Note: Boards with 50-60 BRAM (Basys 3, Arty A7-35T, Zybo Z7-10) are too small for on-chip weights."
+        "Vivado confirms exact LUT, DSP, BRAM, and timing without hardware, but cannot measure real "
+        "Ethernet HIL latency with MuJoCo or physical wall-plug / rail power (PL fabric vs. the same "
+        "event-driven SNN running on the board's ARM CPU, plus static vs. dynamic power).\n\n"
+        "Recommended Board Path at ECE Patras:\n"
+        "  1. Check Existing University Boards First (Zero-Cost Borrow):\n"
+        "     - Zynq-7020 boards (ZedBoard, PYNQ-Z2, Zybo Z7-20): enough for navigator, learning, or "
+        "tight full-stack inference immediately.\n"
+        "     - Zynq UltraScale+ boards (Kria KV260 / ZCU102 / ZCU104): full stack + learning with wide margin.\n\n"
+        "  2. Best New Purchase (If Ordering for LAR):\n"
+        "     - AMD Kria KV260 Starter Kit (~250 to 270 EUR) plus an INA260/INA228 I2C power sensor (~20 EUR).\n"
+        "     - Fits the entire navigation + walking + learning stack at 200 MHz and leaves room for T1 S*."
     )
-    draw_wrapped(dr, right_txt, 1000, 268, F_SMALL, TEXT_MAIN, 820, line_gap=8)
+    draw_wrapped(dr, right_txt, 998, 264, F_SMALL, TEXT_MAIN, 816, line_gap=7)
 
-    # Bottom clean closing line
-    dr.rounded_rectangle([80, 882, W - 80, 1032], radius=12, fill=(20, 27, 38), outline=BORDER, width=1)
+    # Bottom summary strip
+    dr.rounded_rectangle([80, 886, W - 80, 1034], radius=12, fill=(20, 27, 38), outline=BORDER, width=1)
     draw_wrapped(
         dr,
-        "Summary: frozen spiking policies plus small reafferent spiking adapters and hand-designed correction pathways "
-        "reduce failures under LiDAR rotation, steering bias and leg weakness in simulation; push recovery is exploratory. "
-        "Estimated hardware: one layer per Zynq-7020, both layers on a Zynq UltraScale+ board. Controls X1/X2 and synthesis are next.",
-        112, 910, F_CAP, TEXT_MAIN, W - 224, line_gap=8,
+        "Thesis Summary: we built an all-spiking quadruped control stack (25 Hz navigator + 50 Hz terrain walker matching "
+        "the MLP teacher at 80.8% full-stack success), audited online plasticity limits, added closed-loop fault adaptation "
+        "with a safety stop, and verified post-route Vivado synthesis for both Zynq-7020 and Kria KV260.",
+        112, 914, F_CAP, TEXT_MAIN, W - 224, line_gap=8,
     )
     return np.asarray(im, dtype=np.uint8)
 
@@ -380,7 +392,7 @@ class StreamEncoder:
 
     def add_gif_scene(self, gif_path: Path, chapter_idx: int, header: str, subheader: str,
                       cap_label: str, caption: str, seconds: float, light_stage: bool = False,
-                      hold_end_s: float = 1.6, save_preview: Path | None = None):
+                      hold_end_s: float = 1.4, save_preview: Path | None = None):
         gframes = load_gif_frames(gif_path)
         n_total = max(2, int(round(seconds * FPS)))
         n_hold = min(int(round(hold_end_s * FPS)), n_total // 3)
@@ -417,25 +429,25 @@ class StreamEncoder:
 
 def main():
     enc = StreamEncoder(OUT_MP4)
-
-    print("Rendering 18-scene 1080p full-thesis documentary...", flush=True)
+    total_scenes = 22
+    print(f"Rendering {total_scenes}-scene 1080p full-thesis documentary...", flush=True)
 
     # 1. Cover slide
     enc.add_static(slide_cover(), 8.0, PREV_DIR / "01_cover.png")
-    print("  [01/18] Cover slide", flush=True)
+    print("  [01/22] Cover slide", flush=True)
 
     # 2. Ch 1 — Go2 MuJoCo Physics & RL Walking Foundation (D2)
     enc.add_gif_scene(
         ROOT / "archive/D2_go2_rl_go2model/walk.gif", 0,
         "Building the Rigid-Body Quadruped Platform in MuJoCo",
-        "Milestone D1-D2: Porting the Unitree Go2 model and training a baseline velocity-tracking walker",
+        "Milestones D1 to D2: Porting the Unitree Go2 model and training a baseline velocity-tracking walker",
         "What this clip shows",
-        "Rather than using a simplified kinematic robot, the entire thesis runs on the rigid-body Unitree Go2 model "
-        "in MuJoCo with torque actuators and ground contacts. An initial reinforcement-learning policy (MLP teacher) "
-        "walks upright at 0.30 m and tracks forward, lateral, and turning velocity commands stably.",
-        seconds=10.5, light_stage=False, hold_end_s=1.0, save_preview=PREV_DIR / "02_d2_walk.png",
+        "Rather than using a simplified kinematic robot, the thesis runs on the rigid-body Unitree Go2 model in MuJoCo "
+        "with PD torque actuators and real ground contacts. An initial MLP reinforcement-learning teacher walks upright "
+        "at 0.30 m height and tracks forward, lateral, and yaw velocity commands stably.",
+        seconds=10.0, light_stage=False, hold_end_s=1.0, save_preview=PREV_DIR / "02_d2_walk.png",
     )
-    print("  [02/18] D2 Go2 walk", flush=True)
+    print("  [02/22] D2 Go2 walk", flush=True)
 
     # 3. Ch 1 — Dynamic Arena & Sampling-MPC Teacher (D3, T1)
     enc.add_gif_scene(
@@ -443,45 +455,57 @@ def main():
         "Dynamic Obstacle Arena and Privileged MPC Teacher",
         "Milestones D3 and T1: Raycast LiDAR navigation among static pillars and moving obstacles",
         "What this comparison shows",
-        "We placed the walking Go2 inside a dynamic arena with raycast LiDAR, static obstacles, and moving agents. "
+        "We placed the walking Go2 inside a dynamic arena with 32-ray LiDAR, static pillars, and moving agents. "
         "Because a static A-star planner (72% success) ignores obstacle velocity, we built a sampling-MPC teacher "
-        "that predicts future obstacle motion and wall bounces, raising teacher success to 98%.",
-        seconds=11.5, light_stage=True, hold_end_s=1.5, save_preview=PREV_DIR / "03_t1_mpc.png",
+        "that predicts obstacle motion and wall bounces, raising teacher success to 98%.",
+        seconds=11.0, light_stage=True, hold_end_s=1.4, save_preview=PREV_DIR / "03_t1_mpc.png",
     )
-    print("  [03/18] T1 MPC teacher", flush=True)
+    print("  [03/22] T1 MPC teacher", flush=True)
 
     # 4. Ch 2 — How the ALIF Spiking Neuron Works (M3, T2)
     enc.add_gif_scene(
         ROOT / "docs/explainer/alif_neuron.gif", 1,
-        "Spiking Neural Control with Adaptive-Threshold Neurons (ALIF)",
-        "Milestones M3 and R3: Replacing dense continuous activations with sparse binary spikes",
+        "How an Adaptive Spiking Neuron (ALIF) Works",
+        "Milestones M3 and R3: Replacing dense continuous activations with sparse binary events",
         "What this animation explains",
-        "An Adaptive Leaky Integrate-and-Fire (ALIF) neuron accumulates incoming signals in its membrane voltage "
-        "(blue) and emits a single binary spike only when crossing its threshold (red). After each spike, the "
-        "threshold rises temporarily, preventing bursts and keeping average network firing sparse.",
-        seconds=11.0, light_stage=True, hold_end_s=1.5, save_preview=PREV_DIR / "04_alif.png",
+        "An Adaptive Leaky Integrate-and-Fire (ALIF) neuron integrates incoming signals in its membrane voltage (blue) "
+        "and emits a single binary spike only when crossing its threshold (red). After each spike, the threshold rises "
+        "temporarily, preventing bursts and keeping network activity sparse.",
+        seconds=10.5, light_stage=True, hold_end_s=1.3, save_preview=PREV_DIR / "04_alif.png",
     )
-    print("  [04/18] ALIF neuron", flush=True)
+    print("  [04/22] ALIF neuron", flush=True)
 
-    # 5. Ch 2 — SNN Navigator Accuracy & Fair Energy Accounting (R3, E1)
+    # 5. Ch 2 — NEW Custom Animation: SNN Architectures & Model Scale
+    enc.add_gif_scene(
+        VIS_DIR / "anim_snn_architecture.gif", 1,
+        "Spiking Network Architectures and Parameter Scale Across the Stack",
+        "Comparing the 25 Hz Navigator (SNN v2), 50 Hz Flat Walker (L9 PopSAN), and 50 Hz Terrain Walker (T1 S*)",
+        "What this architecture animation shows",
+        "All three spiking controllers remain compact enough for on-chip SRAM: 318k weights for navigation (5 ticks, "
+        "881 nJ/decision), 110k for flat walking (2 ticks with state carry, 26.3 nJ/step), and 175k for stair climbing "
+        "(2 ticks with 187-to-64 scan compression, 329 nJ/step). Spiking adapters add only 12.6k to 13.6k weights.",
+        seconds=12.5, light_stage=False, hold_end_s=1.8, save_preview=PREV_DIR / "05_anim_snn_arch.png",
+    )
+    print("  [05/22] Custom SNN architecture animation", flush=True)
+
+    # 6. Ch 2 — SNN Navigator Accuracy & Fair Energy Accounting (R3, E1)
     im_e1 = Image.open(ROOT / "archive/E1_energy_v2/fig_energy_v2.png").convert("RGB")
     enc.add_static(
         make_visual_frame(
             im_e1, 1,
-            "SNN Navigator Performance and Hardware Energy Accounting",
-            "Milestones R3 and E1: Distilling the MPC teacher into SNN v2 and measuring memory-inclusive energy",
+            "SNN Navigator Performance and Memory-Inclusive Energy Accounting",
+            "Milestones R3 and E1: Distilling the MPC teacher into SNN v2 and counting both compute and SRAM reads",
             "What this graph explains",
             "Using sigma-delta LiDAR events and on-policy DAgger distillation, SNN v2 reaches 80.9% goal-reaching "
-            "success, matching the 81.3% MLP baseline. When both arithmetic and SRAM memory reads are counted in "
-            "8-bit integer hardware, SNN v2 uses 881 nJ per decision: 2.70 times less than a dense MLP and 1.37 times less "
-            "than a sparse MLP, but about 17% more than its own equally sparse 3-bit quantised twin.",
+            "success, matching the 81.3% MLP baseline. Counting both arithmetic and 8-bit SRAM reads, SNN v2 uses "
+            "881 nJ/decision (2.70x less than a dense MLP and 1.37x less than a sparse MLP, though 17% above an equally sparse 3-bit twin).",
             light_stage=True,
         ),
-        seconds=12.0, save_preview=PREV_DIR / "05_energy_v2.png",
+        seconds=11.5, save_preview=PREV_DIR / "06_energy_v2.png",
     )
-    print("  [05/18] E1 energy accounting", flush=True)
+    print("  [06/22] E1 energy accounting", flush=True)
 
-    # 6. Ch 3 — Testing Classical Online Plasticity (M5, P3, E7, E2b)
+    # 7. Ch 3 — Testing Classical Online Plasticity (M5, P3, E7, E2b)
     im_e2b = Image.open(ROOT / "archive/E2b_body_shifts/fig_forest_e2b.png").convert("RGB")
     enc.add_static(
         make_visual_frame(
@@ -489,172 +513,207 @@ def main():
             "Where Classical Online Plasticity Hit a Wall",
             "Milestones M5, P3, E7, and E2b: Testing R-STDP, e-prop, and meta-learned weight updates under faults",
             "What this forest plot shows",
-            "Across sensor, body (shown here, 0 gains out of 28 comparisons) and moving-world shifts, local weight-update "
-            "rules were at best protective on the strong SNN v2 navigator. Exceptions: e-prop's dropout gain on older, weaker "
-            "nets survived controls, and a threshold integral (D34) helped steering bias without changing weights. A single "
-            "scalar reward cannot tell 55,808 synapses which sensor or joint experienced a fault.",
+            "Across sensor, body (shown here: 0 gains in 28 comparisons), and moving-world shifts, local synaptic weight "
+            "updates were at best protective on the strong SNN v2 navigator. Exceptions were limited to older weaker nets "
+            "or threshold integrals (D34). A single scalar reward cannot tell 55,808 synapses which sensor or leg failed.",
             light_stage=True,
         ),
-        seconds=12.5, save_preview=PREV_DIR / "06_e2b_plasticity_wall.png",
+        seconds=12.0, save_preview=PREV_DIR / "07_e2b_plasticity_wall.png",
     )
-    print("  [06/18] E2b plasticity wall", flush=True)
+    print("  [07/22] E2b plasticity wall", flush=True)
 
-    # 7. Ch 3 — Hardware Cost of Full-Network Plasticity (F2)
+    # 8. Ch 3 — Hardware Cost of Full-Network Plasticity (F2)
     im_f2 = Image.open(ROOT / "archive/F2_plasticity_engine/fig_datapath.png").convert("RGB")
     enc.add_static(
         make_visual_frame(
             im_f2, 2,
-            "The Hardware Bottleneck of Online Synaptic Weight Updates",
-            "Milestone F2: Bit-exact HLS C++ datapath for rank-1 e-prop with stochastic rounding on Zynq-7020",
+            "The Hardware Overhead of Online Synaptic Weight Updates",
+            "Milestone F2 and F4: Bit-exact HLS C++ datapath for rank-1 e-prop with stochastic rounding",
             "What this architecture diagram shows",
-            "Implementing online weight updates for the full SNN in HLS C++ is bit-exact in C-simulation, but the whole "
-            "engine including the forward core is estimated (analytically) at 117 BRAM36 blocks (84% of a Zynq-7020), "
-            "126 DSP slices, and per-lane random rounding hardware. "
-            "This motivated searching for an adaptation method that does not rewrite policy weights online.",
+            "Building online weight updates for the full SNN in HLS C++ works bit-for-bit, and after F4 type narrowing "
+            "it fits on a Zynq-7020 (129 of 140 BRAM36, 132 DSPs). However, updating weights online consumes 35 extra "
+            "BRAMs and 107 extra DSPs over inference alone, motivating frozen-weight adaptation.",
             light_stage=True,
         ),
-        seconds=12.0, save_preview=PREV_DIR / "07_f2_datapath.png",
+        seconds=11.5, save_preview=PREV_DIR / "08_f2_datapath.png",
     )
-    print("  [07/18] F2 FPGA datapath", flush=True)
+    print("  [08/22] F2 FPGA datapath", flush=True)
 
-    # 8. Ch 4 — Extending Spiking Control to 50 Hz Locomotion (L8–L9)
-    im_l9 = Image.open(ROOT / "archive/L9_mujoco_spiking_walker/figures/fig_energy_vs_tracking.png").convert("RGB")
-    enc.add_static(
-        make_visual_frame(
-            im_l9, 3,
-            "Extending Spiking Control Down to 50 Hz Quadruped Locomotion",
-            "Milestones L8 and L9: Distilling a sparse two-step PopSAN spiking walker in MuJoCo",
-            "What this scatter plot shows",
-            "Each dot is a trained walking controller plotted by compute energy (horizontal, log scale) versus "
-            "velocity tracking error (vertical). Our sparse two-step PopSAN walker (pink, left) walks all 140 held-out "
-            "commands with zero falls at 26.3 nJ per step, compared to 127 nJ for a small MLP and 1,143 nJ for the teacher.",
-            light_stage=True,
-        ),
-        seconds=12.0, save_preview=PREV_DIR / "08_l9_energy.png",
-    )
-    print("  [08/18] L9 energy vs tracking", flush=True)
+    # 9. Ch 4 — Core Reafferent Adaptation Method Slide
+    enc.add_static(slide_reafference_method(), 11.5, PREV_DIR / "09_method_slide.png")
+    print("  [09/22] Reafference method slide", flush=True)
 
-    # 9. Ch 4 — Spiking Walker Verification & L-B Weak-Leg Wall
+    # 10. Ch 4 — Navigation Triple Shift Live Clip (RTMA-v2)
     enc.add_gif_scene(
-        ROOT / "archive/L9_mujoco_spiking_walker/figures/ho_fwd0.6.gif", 3,
-        "Nominal Spiking Gait and the Locomotion Plasticity Limit",
-        "Milestones L9 and L-B: Clean walking on nominal hardware, but online rules destabilize weak-leg gaits",
-        "What this clip and experiment L-B showed",
-        "Under normal conditions the distilled two-step spiking walker tracks commands smoothly with zero falls. "
-        "However, when we reduced rear-left leg torque to 60% in experiment L-B (72,000 episodes), two online "
-        "locomotion rules increased failures and R-STDP only matched the frozen walker, so a different mechanism was needed.",
-        seconds=10.5, light_stage=False, hold_end_s=1.2, save_preview=PREV_DIR / "09_l9_walk.png",
-    )
-    print("  [09/18] L9 nominal walk", flush=True)
-
-    # 10. Ch 5 — Our Core Architecture Slide (Reafferent Spiking Adaptation)
-    enc.add_static(slide_reafference_method(), 12.5, PREV_DIR / "10_method_slide.png")
-    print("  [10/18] Reafference method slide", flush=True)
-
-    # 11. Ch 5 — Navigation Triple Shift Live Clip (RTMA-v2)
-    enc.add_gif_scene(
-        ROOT / "archive/RTMA_v2_heavy/gifs/gif_04_triple_shift_chaos.gif", 4,
-        "Navigation Adaptation Under Three Simultaneous Faults (Held-Out Combination)",
-        "RTMA-v2: Steering bias (+0.6 rad/s), rotated LiDAR (+25 deg), and a 15-step command delay applied together at t = 3 s",
+        ROOT / "archive/RTMA_v2_heavy/gifs/gif_04_triple_shift_chaos.gif", 3,
+        "Navigation Adaptation Under Three Simultaneous Faults",
+        "RTMA-v2: Steering bias (+0.6 rad/s), rotated LiDAR (+25 deg), and a 15-step command delay at t = 3 s",
         "What improves in this selected episode",
-        "The frozen navigator and integral threshold trim veer into obstacles once the triple shift begins. "
-        "ReS-RMA-v2 (zero weight writes) infers all three faults in the bottom-left curves, wakes its 96-neuron "
-        "spiking raster only after the shift onset, realigns the LiDAR scan, and guides the robot to the green goal.",
-        seconds=14.0, light_stage=False, hold_end_s=1.8, save_preview=PREV_DIR / "11_nav_triple.png",
+        "The frozen navigator and threshold trim veer into obstacles once the triple shift begins. ReS-RMA-v2 "
+        "(zero weight writes) infers all three faults in the bottom-left curves, wakes its 96-neuron spiking raster "
+        "after fault onset, realigns the LiDAR scan, and guides the robot to the green goal.",
+        seconds=13.0, light_stage=False, hold_end_s=1.5, save_preview=PREV_DIR / "10_nav_triple.png",
     )
-    print("  [11/18] RTMA-v2 triple shift clip", flush=True)
+    print("  [10/22] RTMA-v2 triple shift clip", flush=True)
 
-    # 12. Ch 5 — Navigation 14-Condition Quantitative Results (RTMA-v2)
+    # 11. Ch 4 — Navigation 14-Condition Quantitative Results (RTMA-v2 & X1)
     im_nav = Image.open(ROOT / "archive/RTMA_v2_heavy/figures/fig_v2_success_14conds.png").convert("RGB")
     enc.add_static(
         make_visual_frame(
-            im_nav, 4,
-            "Navigation Adaptation Across 14 Shift Conditions (32,640 Episodes)",
-            "RTMA-v2: Comparing ReS-RMA-v2 (float and INT8), Re-SMA-v2 (704 plastic synapses), and a non-spiking 1D-CNN",
-            "What this bar chart shows",
-            "Across 13 shift conditions, including 45-degree LiDAR rotations beyond the trained range and mid-episode "
-            "reversals, ReS-RMA-v2 improves goal-reaching by an average of 15.5 points over the frozen navigator (exploratory "
-            "summary). Simulated INT8 stays within 5 points of float. Against the non-spiking CNN adapter, none of the 14 "
-            "differences is significant, and that CNN used an older training recipe.",
+            im_nav, 3,
+            "Open-Loop Navigation Adaptation Across 14 Conditions (32,640 Episodes)",
+            "RTMA-v2 and X1 Audit: Comparing ReS-RMA-v2 (float and INT8), Re-SMA-v2, and locked D34 controls",
+            "What this bar chart and the X1 audit show",
+            "Across 13 shift conditions, ReS-RMA-v2 raises goal success by an average of +15.5 pts over frozen, and "
+            "simulated INT8 stays within +-5 pts of float. In the X1 audit against locked D34, ReS-RMA-v2 retains clear "
+            "wins on LiDAR yaw (+21 to +33 pts) and latency (~+12 pts), while tying a non-spiking CNN adapter.",
             light_stage=True,
         ),
-        seconds=13.5, save_preview=PREV_DIR / "12_nav_bars.png",
+        seconds=12.5, save_preview=PREV_DIR / "11_nav_bars.png",
     )
-    print("  [12/18] RTMA-v2 14-cond bars", flush=True)
+    print("  [11/22] RTMA-v2 14-cond bars", flush=True)
 
-    # 13. Ch 6 — Locomotion Held-Out 3-Phase Mid-Stride Injury (L-RTMA)
+    # 12. Ch 4 — NEW Custom Animation: Closed-Loop ReS-RMA V3.1 + Safety Monitor v2
     enc.add_gif_scene(
-        ROOT / "archive/LRTMA_locomotion/gifs/gif_04_mid_stride_injury.gif", 5,
-        "50 Hz Locomotion Under a Held-Out Three-Phase Mid-Stride Injury",
-        "L-RTMA: Healthy walking (0-5 s), rear-left leg weakened to 50% (5-12 s), then swapped to front-right leg (12-20 s)",
-        "What improves in this selected episode",
-        "During the healthy phase, L-ReS-RMA fires at about 11%. When the "
-        "rear-left leg weakens at 5 s, Frozen and L-RSTDP fall. L-ReS-RMA raises its spike rate to track the weak leg "
-        "(gold curve), restores torque, and cleanly switches to the front-right leg (red curve) when the injury swaps at 12 s.",
-        seconds=14.5, light_stage=False, hold_end_s=1.8, save_preview=PREV_DIR / "13_loco_midstride.png",
+        VIS_DIR / "anim_closed_loop_v31.gif", 3,
+        "Closing the Loop: ReS-RMA V3.1 and Unfixable-Fault Safety Monitor",
+        "Feeding the adapter's own estimate back into the comparator to extrapolate past training range and stop safely",
+        "What this animation explains",
+        "Open-loop v2 saturates on out-of-range LiDAR twists (+60 deg). V3.1 computes the post-correction error and "
+        "gates an integrator so the estimate climbs until the error vanishes (+15.2 pts on oor6). When an unfixable "
+        "fault leaves the residual high, Safety Monitor v2 (AUROC 0.92 Heur / 0.85 SNN) triggers a safe stop.",
+        seconds=13.0, light_stage=False, hold_end_s=1.8, save_preview=PREV_DIR / "12_anim_v31.png",
     )
-    print("  [13/18] L-RTMA mid-stride clip", flush=True)
+    print("  [12/22] Custom V3.1 closed-loop animation", flush=True)
 
-    # 14. Ch 6 — Locomotion Quantitative Results (L-RTMA)
-    im_loco = Image.open(ROOT / "archive/LRTMA_locomotion/figures/fig_lrtma_task_failure.png").convert("RGB")
+    # 13. Ch 4 — NEW Real Clip: V3.1 Closed-Loop +60 deg Yaw Recovery
+    enc.add_gif_scene(
+        ROOT / "archive/V3_1_gated_closed_loop/gifs/v31_yaw_p60_net0_seed66100_ep1.gif", 3,
+        "Closed-Loop Recovery on an Out-of-Range +60 Degree LiDAR Twist",
+        "Milestone V3.1: Gated closed-loop adaptation compared with open-loop v2 and safety-stop monitoring",
+        "What improves and what caveat remains",
+        "Under a +60 degree LiDAR rotation beyond the training range, V3.1 integrates the post-fix residual until "
+        "steering realigns (+15.2 pts on oor6 without harming standard shifts), and Safety Monitor v2 cuts unfixable-fault "
+        "collisions by 11 to 12 pts. Honest limit: the spiking variant still loses 3.8 pts on nominal (none) episodes.",
+        seconds=12.0, light_stage=True, hold_end_s=1.5, save_preview=PREV_DIR / "13_v31_yaw60.png",
+    )
+    print("  [13/22] V3.1 +60 deg yaw clip", flush=True)
+
+    # 14. Ch 5 — 50 Hz Flat Spiking Walker (L9 Energy vs Tracking)
+    im_l9 = Image.open(ROOT / "archive/L9_mujoco_spiking_walker/figures/fig_energy_vs_tracking.png").convert("RGB")
     enc.add_static(
         make_visual_frame(
-            im_loco, 5,
-            "Locomotion Failure Reduction Across 10 Physical Conditions (8,640 Episodes)",
-            "L-RTMA: Task failure rate (lower is better) across single-leg, held-out dual-leg, mid-stride, and ice shifts",
-            "What this figure shows",
-            "L-RSTDP is about equal to the frozen walker (+1.2 pts). L-ReS-RMA (simulated INT8) lowers mean task failure "
-            "by 20.3 points across nine shifts (float 19.3, CNN adapter 19.2: a tie), with the largest gains on weak front "
-            "legs (44 to 59 points). These walkers are weaker than the archived one, and a hand-crafted-estimator control is still running.",
+            im_l9, 4,
+            "50 Hz Spiking Locomotion: PopSAN Flat-Ground Walker (L8 to L9)",
+            "Distilling a sparse two-step PopSAN spiking walker with carried membrane state in MuJoCo",
+            "What this scatter plot shows",
+            "Each dot plots compute energy (horizontal, log scale) against velocity tracking error (vertical). "
+            "Our sparse two-step PopSAN walker (pink, left) completes all 420 held-out tests with zero falls at "
+            "26.3 nJ per step, compared to 127 nJ for a compact MLP student and 1,143 nJ for the MLP teacher.",
             light_stage=True,
         ),
-        seconds=13.5, save_preview=PREV_DIR / "14_loco_bars.png",
+        seconds=11.5, save_preview=PREV_DIR / "14_l9_energy.png",
     )
-    print("  [14/18] L-RTMA task failure chart", flush=True)
+    print("  [14/22] L9 energy vs tracking", flush=True)
 
-    # 15. Ch 6 — Full-Stack All-Spiking Integration (Go2NavEnv)
+    # 15. Ch 5 — Locomotion Held-Out 3-Phase Mid-Stride Injury (L-RTMA + X2 Honest Audit)
     enc.add_gif_scene(
-        ROOT / "archive/LRTMA_locomotion/gifs/gif_06_fullstack_actuator_asym.gif", 5,
-        "Full-Stack Integration: Frozen SNN Navigator Over Adaptive Spiking Walker",
-        "Go2NavEnv under dual-leg weakness (FL and RL at 60% torque), the body fault from E2b",
-        "What improves in full-stack navigation",
-        "High-level navigation plasticity could not prevent a weak leg from collapsing (E2b). Placing our adaptive "
-        "walker underneath the frozen SNN navigator: in this selected episode float and simulated-INT8 L-ReS-RMA reach "
-        "the goal. Over all episodes falls drop significantly, but the reach gain here is not significant; on rear-left "
-        "weakness goal-reaching rises from 4.4% to 21-33% (45 paired units).",
-        seconds=13.0, light_stage=True, hold_end_s=1.8, save_preview=PREV_DIR / "15_fullstack.png",
+        ROOT / "archive/LRTMA_locomotion/gifs/gif_04_mid_stride_injury.gif", 4,
+        "50 Hz Locomotion Under a Mid-Stride Leg Injury (L-RTMA and X2 Audit)",
+        "Healthy (0-5 s), rear-left leg weakened to 50% (5-12 s), then swapped to front-right leg (12-20 s)",
+        "What improves and what the X2 control audit revealed",
+        "In this episode L-ReS-RMA tracks the active weak leg and restores torque (-20.3 pts mean failure across 9 "
+        "shifts, INT8). However, our X2 control (96,000 eps) showed a 1-line torque heuristic achieves 76.9% of oracle "
+        "gain on weak legs (harming ice by +3.3 pts), and I3 confirmed a dead leg cannot be rescued by boost alone.",
+        seconds=13.5, light_stage=False, hold_end_s=1.6, save_preview=PREV_DIR / "15_loco_midstride.png",
     )
-    print("  [15/18] Full-stack Go2NavEnv clip", flush=True)
+    print("  [15/22] L-RTMA mid-stride clip + X2 audit", flush=True)
 
-    # 16. Ch 6 — Push Recovery 4-Kick Standing Gauntlet (VSR)
+    # 16. Ch 5 — Push Recovery 4-Kick Standing Gauntlet (VSR, Exploratory)
     enc.add_gif_scene(
-        ROOT / "archive/LRTMA_locomotion/push_recovery/gif_push_02_stand_4kick_gauntlet.gif", 5,
-        "External Push Recovery: Spiking Vestibular Reflex (VSR, exploratory)",
-        "Standing gauntlet: four rotating 182 N horizontal trunk impulses (0.10 s each) from right, front, left, and back",
-        "What this reflex adds",
-        "Initial push testing showed a survival gap against the MLP teacher. We then added (post hoc) a two-step spiking "
-        "reflex that is off 99.6% of the time in calm standing and fires at each impact in this selected episode. Over all "
-        "episodes, 4-kick survival is 18.1% (Frozen), 44.4% (float VSR), 52.8% (INT8 VSR) and 58.3% (teacher).",
-        seconds=14.5, light_stage=False, hold_end_s=1.8, save_preview=PREV_DIR / "16_push_4kick.png",
+        ROOT / "archive/LRTMA_locomotion/push_recovery/gif_push_02_stand_4kick_gauntlet.gif", 4,
+        "External Push Recovery: Spiking Vestibular Reflex (VSR, Exploratory)",
+        "Standing gauntlet: four rotating 182 N horizontal trunk impulses (0.10 s each) from four directions",
+        "What this exploratory reflex adds",
+        "Added post hoc to close the standing push gap, this two-step spiking reflex stays silent 99.6% of the time "
+        "and fires on impact. On the 4-kick gauntlet survival rises from 18.1% (frozen) to 52.8% (INT8 VSR, vs. "
+        "58.3% teacher). Overall push-suite survival is 44% vs. 49% teacher (exploratory; same seeds used to design/test).",
+        seconds=13.0, light_stage=False, hold_end_s=1.5, save_preview=PREV_DIR / "16_push_4kick.png",
     )
-    print("  [16/18] Push 4-kick gauntlet clip", flush=True)
+    print("  [16/22] Push 4-kick gauntlet clip", flush=True)
 
-    # 17. Ch 6 — Double Dissociation: Broken Front Leg + 150 N Kick
+    # 17. Ch 6 — NEW Real Clip: T1 S* Terrain & Stairs Spiking Walker
     enc.add_gif_scene(
-        ROOT / "archive/LRTMA_locomotion/push_recovery/gif_push_03_weak_FR05_kick_synergy.gif", 5,
-        "Combined Faults: Weak Front Leg (50%) Plus 150 N Sideways Kick",
-        "Selected episode comparing slow reafferent torque restoration (L-ReS-RMA) with the fast balance reflex (VSR)",
-        "What this selected episode shows",
-        "Frozen falls from the weak leg before the kick arrives. Slow reafference alone (L-ReS-RMA) stays upright "
-        "until impact, then falls from the sudden impulse. Fast reflex alone (Frozen+VSR) survives the kick, then "
-        "later collapses. Combined (simulated INT8) stays upright here. All episodes: INT8 54.2%, float 45.8%, teacher 54.2%; exploratory.",
-        seconds=14.0, light_stage=False, hold_end_s=1.8, save_preview=PREV_DIR / "17_push_synergy.png",
+        ROOT / "archive/T1_terrain_walker/t1s/final_clips/t1s_final_5001_S_star_stairs_up_10_first.gif", 5,
+        "Terrain and Stair Climbing with a Perceptive Spiking Walker (T1 S*)",
+        "Milestone T1: Compressing 187 height-scan rays into 64 LIF neurons plus 3x256 LIF trunk (329 nJ/step)",
+        "What this clip and the T1 benchmark show",
+        "Across fresh evaluation seeds, the spiking S* walker climbs 10 cm stairs in 96 of 96 episodes (100%), "
+        "handles 8 cm rough ground, 40-degree slopes, 15 cm obstacles, and 25 cm stair descent at 329 nJ/step "
+        "(0.16x teacher energy; 63% saved by scan compression, 37% by sparsity). Honest limit: 15 cm stairs up still fail in MuJoCo.",
+        seconds=12.5, light_stage=False, hold_end_s=1.5, save_preview=PREV_DIR / "17_t1_stairs10.png",
     )
-    print("  [17/18] Push broken-leg double dissociation clip", flush=True)
+    print("  [17/22] T1 S* 10 cm stairs clip", flush=True)
 
-    # 18. Ch 7 — Hardware Readiness & FPGA Next Step
-    enc.add_static(slide_fpga_roadmap(), 13.0, PREV_DIR / "18_fpga_roadmap.png")
-    print("  [18/18] FPGA roadmap slide", flush=True)
+    # 18. Ch 6 — NEW Real Clip: LC5 Full-Stack All-Spiking Navigation Over Terrain Walker
+    enc.add_gif_scene(
+        ROOT / "archive/LC5_terrain_walker_stack/mover_scan/mover_c_sstar_n0_s170010.gif", 5,
+        "Full-Stack Breakthrough: SNN Navigator Over the S* Spiking Walker (LC5)",
+        "Milestone LC5: Navigating moving obstacles in MuJoCo with zero dense neural layers in the control loop",
+        "What this full-stack clip demonstrates",
+        "Coupling the frozen 25 Hz SNN v2 navigator directly to the 50 Hz S* spiking walker closes the earlier "
+        "locomotion-coupling gap. The robot tracks dynamic turns smoothly among moving obstacles with only 0.1% falls "
+        "and 81.9 uJ per meter of stack compute (0.48x the MLP teacher stack).",
+        seconds=12.5, light_stage=False, hold_end_s=1.5, save_preview=PREV_DIR / "18_lc5_mover.png",
+    )
+    print("  [18/22] LC5 full-stack mover clip", flush=True)
+
+    # 19. Ch 6 — NEW Real Chart: LC5 Quantitative Outcomes (3,000 Paired Episodes/Arm)
+    im_lc5 = Image.open(ROOT / "archive/LC5_terrain_walker_stack/figures/fig_outcomes.png").convert("RGB")
+    enc.add_static(
+        make_visual_frame(
+            im_lc5, 5,
+            "LC5 Full-Stack Evaluation: Matching the MLP Teacher (3,000 Paired Episodes)",
+            "Comparing SNN v2 over S* spiking walker against the MLP teacher walker and kinematic unicycle",
+            "What this figure shows",
+            "In 3,000 paired MuJoCo episodes per arm, the all-spiking stack (SNN v2 + S*) reaches 80.8% goal success, "
+            "statistically level with the MLP teacher walker (81.8%, diff -1.0 [-2.7, +0.6]) and well ahead of the "
+            "lrtma flat walker shown here (60.9%, 16.9% falls). Caveat: without slip training, S* still fails on ice (mu=0.15).",
+            light_stage=True,
+        ),
+        seconds=12.5, save_preview=PREV_DIR / "19_lc5_outcomes.png",
+    )
+    print("  [19/22] LC5 outcomes chart", flush=True)
+
+    # 20. Ch 7 — NEW Custom Animation: FPGA HIL Architecture & Real Post-Route Fit (F3-F5)
+    enc.add_gif_scene(
+        VIS_DIR / "anim_fpga_architecture.gif", 6,
+        "FPGA Hardware Architecture and Real Vivado Post-Route Synthesis (F3 to F5)",
+        "Closed-loop Ethernet UDP + AXI-DMA dataflow and verified post-route utilization on Zynq-7020 vs. Kria KV260",
+        "What this hardware animation explains",
+        "All neural math runs on Programmable Logic (PL) in on-chip BRAM/URAM while the ARM CPU handles UDP and DMA. "
+        "After F4 bit-width narrowing and F5 walker/adapter synthesis, the inference full stack fits a Zynq-7020 at "
+        "139/140 BRAM (99.3%), while a Kria KV260 fits the full stack plus on-chip learning at 51% BRAM and 200 MHz.",
+        seconds=13.5, light_stage=False, hold_end_s=2.0, save_preview=PREV_DIR / "20_anim_fpga.png",
+    )
+    print("  [20/22] Custom FPGA architecture animation", flush=True)
+
+    # 21. Ch 7 — NEW Real Clip: F5 Bit-Exact Integer FPGA Walker Running in MuJoCo
+    enc.add_gif_scene(
+        ROOT / "archive/F5_walker_fpga/f5_walk_switch_s0_seed95150.gif", 6,
+        "Bit-Exact Integer FPGA Walker Verified Closed-Loop in MuJoCo (F5)",
+        "Milestone F5: Vitis HLS C++ fixed-point PopSAN walker (34.5 BRAM36, 2 DSP48, 4,965 LUT)",
+        "What this hardware verification clip shows",
+        "The integer HLS C++ walker and locomotion adapter match the Python integer simulator bit-for-bit across "
+        "every timestep. In closed-loop MuJoCo tests, the integer FPGA walker has 3/216 falls versus 4/216 for the "
+        "float walker (TOST equivalent), using just 2 DSP multipliers for the walker and 3 DSPs for the adapter.",
+        seconds=12.0, light_stage=False, hold_end_s=1.5, save_preview=PREV_DIR / "21_f5_fpga_walk.png",
+    )
+    print("  [21/22] F5 bit-exact FPGA walker clip", flush=True)
+
+    # 22. Ch 8 — Next Steps & Physical FPGA Board Plan
+    enc.add_static(slide_fpga_next_steps(), 13.5, PREV_DIR / "22_fpga_next_steps.png")
+    print("  [22/22] FPGA next steps slide", flush=True)
 
     enc.close()
     mb = OUT_MP4.stat().st_size / (1024.0 * 1024.0)

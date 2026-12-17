@@ -1,0 +1,41 @@
+{
+  "net0": {
+    "n_chunks": 481,
+    "before": {
+      "dz_mae_deg": 1.239,
+      "dz_spk_rate": 0.1098,
+      "act_mae_deg": 15.246
+    },
+    "after": {
+      "dz_mae_deg": 0.055,
+      "dz_spk_rate": 0.0375,
+      "act_mae_deg": 14.088
+    }
+  },
+  "net1": {
+    "n_chunks": 466,
+    "before": {
+      "dz_mae_deg": 1.282,
+      "dz_spk_rate": 0.1578,
+      "act_mae_deg": 17.334
+    },
+    "after": {
+      "dz_mae_deg": 0.336,
+      "dz_spk_rate": 0.0606,
+      "act_mae_deg": 14.46
+    }
+  },
+  "net2": {
+    "n_chunks": 489,
+    "before": {
+      "dz_mae_deg": 2.534,
+      "dz_spk_rate": 0.1594,
+      "act_mae_deg": 17.541
+    },
+    "after": {
+      "dz_mae_deg": 0.192,
+      "dz_spk_rate": 0.0937,
+      "act_mae_deg": 15.742
+    }
+  }
+}

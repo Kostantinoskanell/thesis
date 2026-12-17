@@ -31,11 +31,13 @@ a matched heuristic/hand-crafted control.
 | I4 | Reafference residual as an on-chip safety/anomaly trigger | 2026-12-12 | done → archive/V3_closed_loop_rma (stage 4) | **1** | 1–2 days, CPU |
 | I5 | FPGA driving the real lab Go2 (Sport Mode) with physical switches | 2026-12-12 | parked | 4 (needs board + supervisor OK) | 1–2 weeks |
 | I6 | v3: closed-loop predictive-coding RMA (post-correction error, integrate to zero) | 2026-12-12 | done → archive/V3_closed_loop_rma | **1 (with I4)** | 2–4 days, CPU |
-| I7 | v3: climbing-fiber error-gated plasticity (CF-Re-SMA) | 2026-12-12 | reviewed | 3 (only after I6) | 2–3 days, CPU |
+| I7 | v3: climbing-fiber error-gated plasticity (CF-Re-SMA) | 2026-12-12 | done → archive/I7_cf_resma (+7.1 pts vs OL-SNN, 0 harm on none, 45 % write duty; state-only CL-SNN-G still wins by +7.9 pts) | – | ~40 min CPU |
 | I8 | Realizable-teacher diagnostic: observable-velocity MPC for moving obstacles | 2026-12-15 | done → archive/I8_observable_velocity_mpc (CONTINUE: H1 3/4) | 1 | 1–2 days, CPU |
 | I9 | Diagnose S_star yaw wobble vs classical fixes (EMA, yaw PI) | 2026-12-15 | run by user request, done 2026-12-16: cause = per-step spike jitter on hip-abduction outputs; EMA / PI / carry do not fix the wobble (PI fixes under-turn, 8/26 C1) | `archive/I9_yaw_wobble/` | hours (analysis) + ~1 day GPU |
 | I10 | Activity-annotated (SAIF) FPGA power: spiking vs dense twin, gated vs clock-driven | 2026-12-15 | done → archive/I10_activity_power (SURVIVES: 4.50x) | – | 2–3 days, CPU (Vivado) |
 | I11 | Learned spiking future-range forecaster vs persistence/Kalman | 2026-12-15 | done → archive/I11_spiking_range_forecaster (offline bar NOT met: −10.4 % vs disc tracker, bar 15 %; closed loop not run) | – | ~6 h CPU |
+| P5 | Prodromakis multi-state RRAM/memristor study & pure-spiking QAT rescue on T1 S* (+ 4-bit FPGA synth) | 2026-12-16 | done → archive/P5_prodromakis_sstar_memristor (+ fpga_int4: real Vivado post-route −41.6 % BRAM36, 40.0 vs 68.5, WNS +0.649 ns, bit-exact 500 frames) | – | ~1 h GPU + CPU |
+| I11v2 | Event-only + DCLS integer synaptic delays + Circular Conv-ALIF + Spiking Hazard Alarm (+ closed-loop test) | 2026-12-16 | done → archive/I11v2_spiking_delay_forecaster (HazF1 0.709 / rec 76 %, 349 nJ = 10.9× < CNN; closed-loop override hurts baseline −11.9 pts but beats blob +14.6 pts & −15.0 pts dyn coll) | – | ~2 h GPU + CPU |
 
 ---
 
@@ -422,6 +424,54 @@ mechanistic reason to expect the learned model to win.
 **Verdict after the run (2026-12-16).** Learned > per-ray rules, but a hand-written disc tracker captures most of
 the gain. Spiking ≈ / < MLP. Do not continue to the closed loop. If revisited, use a detection-style metric (hazard
 F1 / MAE) as the primary, not RMSE.
+
+---
+
+## P5 — Prodromakis multi-state RRAM / memristor non-idealities & pure-spiking QAT on `T1 S*`
+
+**Added:** 2026-12-16 · **Status:** `done → archive/P5_prodromakis_sstar_memristor/` · **Source:** user (Prodromakis lab, Edinburgh)
+
+**Result (2026-12-16).** Naive single-scale (`Wr = max|W|`) metal-oxide RRAM fails on `T1 S*` (`95.3 %` falls even at 128 states) because `S*` has `20–39×` weight outliers. Per-row TIA scaling (`L128 k0`, 0 % stair falls) or zero-retrain `±4σ` clipping (`L16 k3`, 0 % falls, slower stairs) partially recover it, while **25 s of pure-spiking memristor-aware QAT** (`|W| ≤ 3σ` + `L16` STE + `2.5 %` noise) rescues strict single-scale **`L16 k1` to `0.0 %` falls (`0/16` stairs, `2.82 m` stair progress, `95.3 %` crossing, `339.7 nJ`)** and even 3-bit **`L8 k0`** to `4.7 %` falls (`85.9 %` crossing). Honest limit: `20 %` retention drift causes `100 %` falls.
+
+## I11v2 — Event-Only Synaptic-Delay Circular Conv-ALIF Range & Hazard Forecaster (3-Seed + Closed-Loop)
+
+**Added:** 2026-12-16 · **Status:** `done → archive/I11v2_spiking_delay_forecaster/` (3-seed + `closed_loop/`) · **Source:** user (all 3 purely-spiking upgrades)
+
+**Result (2026-12-17, 3 seeds × 3 families = 9 models, 200 fresh test maps, 10k bootstrap).** Replaces `I11` v1's dense-input MLP-SNN with `6 × 32` binary sigma-delta events (`25×` cheaper input: `19.5` vs `489 nJ`), integer-snapped DCLS synaptic delays (`0–280 ms` 1-bit shift register), recurrent Circular Conv-ALIF (`carry=True`), and a Spiking Hazard Alarm head (`< 1 m`). 3-seed means: `snn_delay` **`mRMSE 1.835 ± 0.005 m` (`−12.5%` vs blob), `HazF1 0.710 (rec 76%)`, `allRMSE 1.076 m`, `341.8 nJ` (`11.1×` cheaper than matched CNN `3,796 nJ`, zero `int8` loss)**; `snn_nodelay` `1.818 ± 0.003 m`, `HazF1 0.720`, `360.1 nJ`; `cnn_delay` `1.780 ± 0.020 m`, `allRMSE 1.266 m`, `HazF1 0.708`, `3,796 nJ`. Closed-loop reflex (`I11v2-CL`, `2,160` MuJoCo eps): hard override reflex hurt both arms vs `Frozen SNN v2` (`58.6%` vs `46.7%` SNN vs `32.1%` blob), while spiking beat matched `blob` by **`+14.6 pts [+9.7, +19.4]`** with `3.2×` fewer false overrides.
+
+## P5_FPGA_int4 — 4-Bit Packing of Prodromakis Memristor-QAT `S*` in Real Vivado 2026.1
+
+**Added:** 2026-12-17 · **Status:** `done → archive/P5_prodromakis_sstar_memristor/fpga_int4/` · **Source:** agent (follow-up to P5)
+
+**Result (2026-12-17, `xc7z020clg400-1 @ 100 MHz` post-route + `xck26 @ 200 MHz` HLS).** Packing `P5`'s 16-level (`int4`) QAT weights (`74.8 KB`, `−50%` vs `F5`'s `int8`) cut post-route BRAM36 tiles **`68.5 → 40.0 / 140` (`−41.6%`, `−28.5` tiles saved)**, closed timing at `WNS = +0.649 ns` (`0` failing endpoints), matched software **`500/500` bit-exact stair frames**, and achieved `0/16` falls (`100%` crossing) on flat/rough/slope and `75%` on 10 cm stairs (`93.8%` overall) in MuJoCo.
+
+## I7 & I7v2 — Climbing-Fiber Spiking Plasticity (`CF-Re-SMA`): Single-Episode Linear vs. Lifelong Nonlinear Faults
+
+**Added:** 2026-12-17 · **Status:** `done → archive/I7_cf_resma/` & `archive/I7v2_lifelong_nonlinear_plasticity/` · **Source:** user (online adaptation upgrades)
+
+**Result (2026-12-17).**
+- **`I7` (`4,320` MuJoCo eps, single-episode linear yaw OOD/reversals):** `CF-Re-SMA` reached `58.2%` on `oor5` (`+19.9 pts` vs `Frozen 38.3%`, `+7.1 pts` vs `ReS-RMA-v2 51.1%`, `0` harm on `none 78.5%`, `19.8–45.2%` write duty), but frozen-weight `V3.1 CL-SNN-G` still won (`66.1%`, `+7.9 pts`).
+- **`I7v2` (`1,500` MuJoCo eps, 60 damaged robots × 5 missions on permanent nonlinear action-dependent fault):** **Proved the exact regime where non-volatile spiking synaptic plasticity beats frozen scalar state!** `CF-Re-SMA-Lifelong` (`H=64` ALIF granule + `64` plastic synapses) reached **`82.9%` (ep 2–5)** — beating `Frozen` by **`+36.3 pts [+30.0, +42.5]`**, `CL-Scalar-Reset` by **`+9.6 pts [+4.2, +15.0]`**, and `CL-Scalar-Persist` by **`+13.3 pts [+7.1, +19.6]`**, cutting early `0–3 s` error **`−49.3%`** across reboots (`0.337 → 0.171 rad/s`), and matching `Tabular-Heur-Persist` (`0.00 pts [−3.75, +3.75]`).
+
+## V3.2 — Zero-Deadzone Post-Correction Spiking Adapter (`CL-SNN-DZ`)
+
+**Added:** 2026-12-17 · **Status:** `done → archive/V3_2_deadzone_snn/` · **Source:** user (online adaptation upgrades)
+
+**Result (2026-12-17, `4,608` MuJoCo eps).** Dead-zone (`±4°`) + spike-sparsity fine-tuning slashed nominal update duty **`10.7×`** (`21.48% → 2.00%`), recovered nominal `none` (`75.0% → 78.5%`, within `−2.08 pts` of `Frozen 80.6%`, CI straddles 0), and won `harm3` outright (**`71.5%`**, beating `CL-Heur-G 66.0%` by **`+5.56 pts [+0.93, +10.65]`** and `CL-SNN-G 68.8%` by **`+2.78 pts [+0.23, +5.32]`**). Trade-off: keeping `V3.1`'s unchanged gate threshold after dead-zone attenuation dropped `duty_y60` `50% → 9.8%` and `OOR5` `65.0% → 40.6%` (fixable by co-calibrating `gate_thr` to the lower noise floor).
+
+## I11v3 — Hazard-Aware Purely-Spiking Navigator Trained on `I8` `MPC-obs`
+
+**Added:** 2026-12-17 · **Status:** `done → archive/I11v3_hazard_aware_snn/` · **Source:** user (online adaptation upgrades)
+
+**Result (2026-12-17, `1,280` MuJoCo eps).** Single-round BC on `76,977` `MPC-obs` frames suffered covariate shift vs 2-round oracle-DAgger `Frozen_SNNv2` (`53.1%`), dropping 105-d `SNNv2_NoForecast` to `38.1%` (`−15.0 pts`). Adding `I11v2`'s binary 32-ray spiking hazard alarm lifted success **`+5.62 pts [−0.94, +12.19]`** (`43.8%`, winning all 4 mover conditions over `NoForecast`) and matched `SNNv2_Blob_Ctrl` (`45.9%`, `−2.19 pts [−9.06, +4.38]`), while trailing `Frozen_SNNv2` (`−9.38 pts`) without closed-loop DAgger rounds.
+
+## I3v2 — Purely-Spiking Quality-Diversity Damage-Recovery Repertoire + Online Spiking Reafference Selector
+
+**Added:** 2026-12-17 · **Status:** `done → archive/I3v2_spiking_qd_damage/` · **Source:** user (online adaptation upgrades, Chatzilygeroudis QD bridge)
+
+**Result (2026-12-17, Isaac Lab GPU training + `256` MuJoCo sim-to-sim eps + side-by-side 3-legged rescue GIF).** Replaces continuous torque-boost heuristics with `{G0: Healthy S*, G1: Spiking Ice, G2: Spiking 3-Legged Dead-RL}` switched online in **`255 ms`** by an onboard Spiking Reafference Selector.
+- **v1 (stock reward):** Cut `dead_RL_000` falls **`56.2%` (`Single_S*`) / `81.2%` (`Heuristic_Boost`) → `0.0%` (`0/16`)** (and `Oracle_QD` cut `ice_012` falls `50.0% → 6.2%`), but parked at `1.0–1.2 m`.
+- **v3 (strictly-positive linear forward-velocity reward):** Broke parking completely on three legs (`dead_rl` trained to `1.17–1.29 m/s`, `0` falls in Isaac Lab). Zero-shot in MuJoCo, `Spiking_QD_Reaff` walked **`4.08 m`** on `dead_RL_000` (**`+2.51 m [+1.42, +3.66]` vs `Single_S* 1.57 m`, `2.6×`!**; `+2.35 m` vs `Heuristic_Boost`) and **`7.41 m`** on `weak_RL_020` (`2.5×` vs `Single_S*`). Honest limits: v3's fast `~1.2 m/s` bound clipped late in 15/16 `dead_RL_000` runs (`94%` late falls — fixable by capping target speed at `0.45 m/s`), and `Spiking_QD_Reaff` mis-triggered `G2` on asymmetric ice slips (`0%` on `ice_012`).
 
 ---
 

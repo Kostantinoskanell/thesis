@@ -1,0 +1,199 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date             : Wed Dec 16 16:59:02 2026
+| Host             : akk-pc1 running 64-bit major release  (build 9200)
+| Command          : report_power -file C:/Users/hapos/p5_int4_build/impl_z7020/power_vectorless.rpt
+| Design           : sstar_int4_core
+| Device           : xc7z020clg400-1
+| Design State     : routed
+| Grade            : commercial
+| Process          : typical
+| Characterization : Production
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+--------------+
+| Total On-Chip Power (W)  | 0.285        |
+| Design Power Budget (W)  | Unspecified* |
+| Power Budget Margin (W)  | NA           |
+| Dynamic (W)              | 0.177        |
+| Device Static (W)        | 0.108        |
+| Effective TJA (C/W)      | 11.5         |
+| Max Ambient (C)          | 81.7         |
+| Junction Temperature (C) | 28.3         |
+| Confidence Level         | Medium       |
+| Setting File             | ---          |
+| Simulation Activity File | ---          |
+| Design Nets Matched      | NA           |
++--------------------------+--------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++--------------------------+-----------+----------+-----------+-----------------+
+| On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
++--------------------------+-----------+----------+-----------+-----------------+
+| Clocks                   |     0.023 |        3 |       --- |             --- |
+| Slice Logic              |     0.039 |    12296 |       --- |             --- |
+|   LUT as Logic           |     0.028 |     4765 |     53200 |            8.96 |
+|   LUT as Distributed RAM |     0.006 |      626 |     17400 |            3.60 |
+|   CARRY4                 |     0.003 |      515 |     13300 |            3.87 |
+|   Register               |     0.002 |     4398 |    106400 |            4.13 |
+|   LUT as Shift Register  |    <0.001 |       18 |     17400 |            0.10 |
+|   F7/F8 Muxes            |    <0.001 |       56 |     53200 |            0.11 |
+|   Others                 |     0.000 |      410 |       --- |             --- |
+| Signals                  |     0.053 |    10833 |       --- |             --- |
+| Block RAM                |     0.037 |       40 |       140 |           28.57 |
+| DSPs                     |     0.025 |       26 |       220 |           11.82 |
+| Static Power             |     0.108 |          |           |                 |
+| Total                    |     0.285 |          |           |                 |
++--------------------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint    |       1.000 |     0.184 |       0.175 |      0.009 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.011 |       0.000 |      0.011 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.004 |       0.002 |      0.002 |       NA    | Unspecified | NA         |
+| MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccpint   |       1.000 |     0.017 |       0.000 |      0.017 |       NA    | Unspecified | NA         |
+| Vccpaux   |       1.800 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
+| Vccpll    |       1.800 |     0.003 |       0.000 |      0.003 |       NA    | Unspecified | NA         |
+| Vcco_ddr  |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco_mio0 |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco_mio1 |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                        | Action                                                                                                     |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                               |                                                                                                            |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |                                                                                                            |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                                                            |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                   |                                                                                                            |
+|                             |            |                                                |                                                                                                            |
+| Overall confidence level    | Medium     |                                                |                                                                                                            |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+------------------------+
+| Ambient Temp (C)      | 25.0                   |
+| ThetaJA (C/W)         | 11.5                   |
+| Airflow (LFM)         | 250                    |
+| Heat Sink             | none                   |
+| ThetaSA (C/W)         | 0.0                    |
+| Board Selection       | medium (10"x10")       |
+| # of Board Layers     | 8to11 (8 to 11 Layers) |
+| Board Temperature (C) | 25.0                   |
++-----------------------+------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++--------+--------+-----------------+
+| Clock  | Domain | Constraint (ns) |
++--------+--------+-----------------+
+| ap_clk | ap_clk |            10.0 |
++--------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++-----------------------------------------------------------------------------------------------+-----------+
+| Name                                                                                          | Power (W) |
++-----------------------------------------------------------------------------------------------+-----------+
+| sstar_int4_core                                                                               |     0.177 |
+|   grp_p_anonymous_namespace_load_fu_104                                                       |     0.005 |
+|   grp_p_anonymous_namespace_step_fu_162                                                       |     0.142 |
+|     Ce_U                                                                                      |     0.002 |
+|     Ve_U                                                                                      |     0.002 |
+|     acc_1_U                                                                                   |     0.001 |
+|     acc_2_U                                                                                   |     0.001 |
+|     acc_3_U                                                                                   |     0.001 |
+|     acc_4_U                                                                                   |     0.001 |
+|     acc_5_U                                                                                   |     0.001 |
+|     acc_6_U                                                                                   |     0.001 |
+|     acc_7_U                                                                                   |     0.001 |
+|     acc_U                                                                                     |     0.001 |
+|     grp_input_stage_fu_546                                                                    |     0.026 |
+|       grp_input_stage_Pipeline_VITIS_LOOP_76_1_fu_54                                          |     0.001 |
+|       grp_input_stage_Pipeline_VITIS_LOOP_83_3_VITIS_LOOP_84_4_fu_90                          |     0.013 |
+|       grp_input_stage_Pipeline_VITIS_LOOP_94_6_VITIS_LOOP_95_7_fu_114                         |     0.012 |
+|     grp_p_anonymous_namespace_lif_tick_256_true_s_fu_674                                      |     0.021 |
+|       grp_p_anonymous_namespace_lif_tick_256_true_Pipeline_VITIS_LOOP_108_1_fu_76             |     0.021 |
+|     grp_p_anonymous_namespace_lif_tick_64_false_s_fu_603                                      |     0.015 |
+|       grp_p_anonymous_namespace_lif_tick_64_false_Pipeline_VITIS_LOOP_108_1_fu_60             |     0.015 |
+|     grp_p_anonymous_namespace_out_acc_fu_722                                                  |     0.010 |
+|       grp_p_anonymous_namespace_out_acc_Pipeline_VITIS_LOOP_87_1_fu_58                        |     0.001 |
+|       grp_p_anonymous_namespace_out_acc_Pipeline_VITIS_LOOP_88_2_VITIS_LOOP_90_3_fu_86        |     0.007 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_151_1_fu_571                           |     0.001 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_155_2_fu_586                           |     0.004 |
+|       mul_25s_24s_49_1_1_U168                                                                 |     0.002 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_192_5_fu_742                           |     0.011 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_200_6_fu_620                           |     0.003 |
+|     grp_p_anonymous_namespace_step_Pipeline_VITIS_LOOP_202_7_fu_638                           |     0.004 |
+|       flow_control_loop_pipe_sequential_init_U                                                |     0.001 |
+|     grp_p_anonymous_namespace_syn_acc_256_32_s_fu_705                                         |     0.005 |
+|       grp_p_anonymous_namespace_syn_acc_256_32_Pipeline_VITIS_LOOP_72_3_VITIS_LOOP_74_4_fu_72 |     0.005 |
+|     grp_p_anonymous_namespace_syn_acc_64_32_s_fu_658                                          |     0.003 |
+|       grp_p_anonymous_namespace_syn_acc_64_32_Pipeline_VITIS_LOOP_72_3_VITIS_LOOP_74_4_fu_72  |     0.002 |
+|     mul_32s_17s_49_2_1_U436                                                                   |     0.002 |
+|   p_anonymous_namespace_THe_U                                                                 |     0.001 |
+|   p_anonymous_namespace_W0_U                                                                  |     0.003 |
+|   p_anonymous_namespace_W1_U                                                                  |     0.006 |
+|   p_anonymous_namespace_W2_U                                                                  |     0.006 |
+|   p_anonymous_namespace_WE_U                                                                  |     0.002 |
+|   p_anonymous_namespace_WO_U                                                                  |     0.001 |
+|   p_anonymous_namespace_WP_U                                                                  |     0.002 |
++-----------------------------------------------------------------------------------------------+-----------+
+
+

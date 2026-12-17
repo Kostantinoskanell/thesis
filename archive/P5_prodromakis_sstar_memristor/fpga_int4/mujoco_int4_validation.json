@@ -1,0 +1,42 @@
+{
+  "flat": {
+    "falls": 0,
+    "n": 16,
+    "fall_pct": 0.0,
+    "cross_pct": 100.0,
+    "mean_prog_m": 5.59
+  },
+  "rough_04": {
+    "falls": 0,
+    "n": 16,
+    "fall_pct": 0.0,
+    "cross_pct": 100.0,
+    "mean_prog_m": 5.61
+  },
+  "slope_up_20": {
+    "falls": 0,
+    "n": 16,
+    "fall_pct": 0.0,
+    "cross_pct": 100.0,
+    "mean_prog_m": 5.47
+  },
+  "stairs_up_10": {
+    "falls": 4,
+    "n": 16,
+    "fall_pct": 25.0,
+    "cross_pct": 75.0,
+    "mean_prog_m": 4.49
+  },
+  "overall": {
+    "falls": 4,
+    "n": 64,
+    "fall_pct": 6.2,
+    "cross_pct": 93.8,
+    "spike_rates_per_tick": [
+      0.038,
+      0.1213,
+      0.1401,
+      0.0956
+    ]
+  }
+}

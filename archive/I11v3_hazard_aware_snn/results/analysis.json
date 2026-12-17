@@ -1,0 +1,143 @@
+{
+  "n_eps_per_arm": 320,
+  "overall": {
+    "Frozen_SNNv2": {
+      "succ": 53.12,
+      "dyn_coll": 46.25,
+      "stat_coll": 0.31
+    },
+    "SNNv2_NoForecast": {
+      "succ": 38.12,
+      "dyn_coll": 52.81,
+      "stat_coll": 8.44
+    },
+    "SNNv2_Blob_Ctrl": {
+      "succ": 45.94,
+      "dyn_coll": 47.81,
+      "stat_coll": 5.94
+    },
+    "SNNv2_I11v2_Spiking": {
+      "succ": 43.75,
+      "dyn_coll": 49.38,
+      "stat_coll": 6.56
+    }
+  },
+  "per_cond": {
+    "Frozen_SNNv2": {
+      "none": {
+        "succ": 73.8,
+        "dyn": 26.2
+      },
+      "fast_movers": {
+        "succ": 40.0,
+        "dyn": 60.0
+      },
+      "pursuer": {
+        "succ": 47.5,
+        "dyn": 52.5
+      },
+      "crowd": {
+        "succ": 51.2,
+        "dyn": 46.2
+      }
+    },
+    "SNNv2_NoForecast": {
+      "none": {
+        "succ": 56.2,
+        "dyn": 35.0
+      },
+      "fast_movers": {
+        "succ": 33.8,
+        "dyn": 61.3
+      },
+      "pursuer": {
+        "succ": 35.0,
+        "dyn": 57.5
+      },
+      "crowd": {
+        "succ": 27.5,
+        "dyn": 57.5
+      }
+    },
+    "SNNv2_Blob_Ctrl": {
+      "none": {
+        "succ": 66.2,
+        "dyn": 26.2
+      },
+      "fast_movers": {
+        "succ": 40.0,
+        "dyn": 56.2
+      },
+      "pursuer": {
+        "succ": 36.2,
+        "dyn": 56.2
+      },
+      "crowd": {
+        "succ": 41.2,
+        "dyn": 52.5
+      }
+    },
+    "SNNv2_I11v2_Spiking": {
+      "none": {
+        "succ": 62.5,
+        "dyn": 30.0
+      },
+      "fast_movers": {
+        "succ": 37.5,
+        "dyn": 57.5
+      },
+      "pursuer": {
+        "succ": 40.0,
+        "dyn": 55.0
+      },
+      "crowd": {
+        "succ": 35.0,
+        "dyn": 55.0
+      }
+    }
+  },
+  "paired": {
+    "I11v2Spk_minus_Frozen_SNNv2_succ": {
+      "pt": -9.38,
+      "ci": [
+        -14.69,
+        -3.75
+      ]
+    },
+    "I11v2Spk_minus_Frozen_SNNv2_dyn": {
+      "pt": 3.12,
+      "ci": [
+        -2.5,
+        8.44
+      ]
+    },
+    "I11v2Spk_minus_SNNv2_NoForecast_succ": {
+      "pt": 5.62,
+      "ci": [
+        -0.94,
+        12.19
+      ]
+    },
+    "I11v2Spk_minus_SNNv2_NoForecast_dyn": {
+      "pt": -3.44,
+      "ci": [
+        -8.44,
+        1.25
+      ]
+    },
+    "I11v2Spk_minus_SNNv2_Blob_Ctrl_succ": {
+      "pt": -2.19,
+      "ci": [
+        -9.06,
+        4.38
+      ]
+    },
+    "I11v2Spk_minus_SNNv2_Blob_Ctrl_dyn": {
+      "pt": 1.56,
+      "ci": [
+        -4.06,
+        7.81
+      ]
+    }
+  }
+}

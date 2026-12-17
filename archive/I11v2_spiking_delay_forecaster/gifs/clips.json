@@ -1,0 +1,24 @@
+[
+  {
+    "gif": "i11v2_crossing_0_none.gif",
+    "cond": "none",
+    "env_seed": 6710000,
+    "t0": 169,
+    "clip_mean_mover_rmse": {
+      "blob": 1.177,
+      "v1_snn": 1.167,
+      "v2_delay": 1.322
+    }
+  },
+  {
+    "gif": "i11v2_crossing_1_pursuer.gif",
+    "cond": "pursuer",
+    "env_seed": 6710000,
+    "t0": 168,
+    "clip_mean_mover_rmse": {
+      "blob": 0.984,
+      "v1_snn": 0.927,
+      "v2_delay": 0.962
+    }
+  }
+]
