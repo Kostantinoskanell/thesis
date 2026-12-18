@@ -6,7 +6,7 @@ End-to-end **spiking neural network (SNN)** control and online adaptation on a r
 - **Proposal:** [`proposal/proposal.tex`](proposal/proposal.tex) · [`proposal/proposal.pdf`](proposal/proposal.pdf)
 - **Master Roadmap:** [`ROADMAP.md`](ROADMAP.md)
 - **Design Decisions & Audit Log:** [`docs/references/sota_decisions.md`](docs/references/sota_decisions.md)
-- **Supervisor Meeting Kit (Dec 2026):** [`docs/meeting_hatzilygeroudis/MEETING_BRIEF_2026-12.md`](docs/meeting_hatzilygeroudis/MEETING_BRIEF_2026-12.md) · [`docs/meeting_hatzilygeroudis/thesis_full_journey.mp4`](docs/meeting_hatzilygeroudis/thesis_full_journey.mp4) · [`media/thesis_journey_short.mp4`](media/thesis_journey_short.mp4)
+- **Supervisor Meeting Kit (Dec 2026):** [`docs/meeting_hatzilygeroudis/MEETING_BRIEF_2026-12.md`](docs/meeting_hatzilygeroudis/MEETING_BRIEF_2026-12.md) · journey videos are kept out of git (local `media/`, see [`docs/VIDEO_COVERAGE.md`](docs/VIDEO_COVERAGE.md))
 - **Thesis Draft Chapters:** [`docs/thesis/README.md`](docs/thesis/README.md) · **Research Diary:** [`docs/THESIS_DIARY.md`](docs/THESIS_DIARY.md)
 
 ---
@@ -25,13 +25,13 @@ Two-layer closed-loop spiking control under full rigid-body physics (MuJoCo Go2,
 
 ## Results at a Glance (Post-Audit, December 2026)
 
-All primary claims are pre-registered, paired across seeds/networks, Holm-Bonferroni corrected, and accompanied by TOST equivalence tests (`±5 pts`) for nulls.
+From the Track 3 audits onward (X1+, V3.x, T1, LC5, I-series) primary claims are pre-registered (locked `PLAN.md` + `PLAN.sha256`), paired across seeds/networks, Holm-corrected, with TOST (`±5 pts`) for nulls. Earlier milestones (M-track, pilots) were not pre-registered; see each archive.
 
 | Track | Milestone(s) | Key Result (Verified) | Honest Caveat / Limit | Archive |
 | :--- | :--- | :--- | :--- | :--- |
 | **Navigator** | `T1`, `T2`, `P2`, `E1` | **`SNN v2`: 80.9% success** (matches MLP `81.3%`), **`881 nJ/decision`** (`2.70×` below dense int8 MLP, `1.37×` below sparse int8 MLP) | `~17%` above an equally sparse 3-bit QNN twin; main failure mode is moving-obstacle collisions (`AV`, `M12`) | [`P2_snn_v2`](archive/P2_snn_v2), [`E1_energy_v2`](archive/E1_energy_v2) |
 | **Classical Plasticity** | `M5`, `P1`, `P3`, `E2b`, `E4`, `E7`, `BL`, `AU` | On strong `SNN v2`, local synaptic rules (R-STDP, e-prop, meta-ES) yield **0/28 gains** on body shifts and fail on unseen shift families; homeostasis (`D30`/`D34`) is protective, not broadly adaptive | `e-prop` retained a real `+10.1 pt` dropout gain only on older weaker nets (`P1`, survives deadlock control `BL`); negative result is well-controlled | [`P3_adaptation`](archive/P3_adaptation), [`E2b_body_shifts`](archive/E2b_body_shifts), [`E7_heldout_family`](archive/E7_heldout_family) |
-| **Memristor Emulation** | `D-A`, `D-A2`, `L9b`, `L9c`, `R5` | **Accumulate-then-write** rescues 16-level memristive learning to **95%** (cancel window cuts writes **37%**); **device-in-the-loop training** cuts noisy 16-level walker falls **69% → 3.0%** | Software NeuroSim-style device models (no physical RRAM crossbar); adaptive-threshold volatile-memristor encoder (`R5`) not yet run | [`DA2_accumulate_write`](archive/DA2_accumulate_write), [`L9c_device_walker`](archive/L9c_device_walker) |
+| **Memristor Emulation** | `D-A`, `D-A2`, `L9b`, `L9c`, `R5` | **Accumulate-then-write** rescues 16-level memristive learning to **95%** (cancel window cuts writes **37%**); **device-in-the-loop training** cuts noisy 16-level walker falls **15.9% → 3.0%** (`L9c`; naive 16-level quantisation alone gave 69% falls, `L9b`) | Software NeuroSim-style device models (no physical RRAM crossbar); adaptive-threshold volatile-memristor encoder (`R5`) not yet run | [`DA2_accumulate_write`](archive/DA2_accumulate_write), [`L9c_device_walker`](archive/L9c_device_walker) |
 | **Reafferent Adaptation** | `RTMA-v2`, `V3.1`, `L-RTMA`, `X1–X3`, `I3` | Open-loop `ReS-RMA-v2`: **`+15.5 pts`** mean over 13 nav shifts (INT8 ≡ float within `±5 pts`). Closed-loop **`V3.1`**: **`+15.2 pts`** on out-of-range `+60°` twists (`oor6`); Safety Monitor v2 (`AUROC 0.92/0.85`) cuts unfixable-fault collisions **`11–12 pts`** | **`X2`/`X3` controls:** hand-designed compensation pathways carry the bulk of the gain; training-free heuristics through the same pathways tie the spiking adapters (`±5 pts` nav, `76.9%` oracle share loco). `V3.1` spiking arm loses `−3.8` on `none`. Dead leg (`I3`) fails to walk. Push reflex (`VSR`, `52.8%` 4-kick) is **exploratory** | [`V3_1_gated_closed_loop`](archive/V3_1_gated_closed_loop), [`X3_nav_heuristic_control`](archive/X3_nav_heuristic_control), [`X2_pathwayA_controls`](archive/X2_pathwayA_controls) |
 | **Flat Spiking Walker** | `L8`, `L9` | `PopSAN` (`T = 2` state carry, `109,688` weights): **`0/420` held-out falls** at **`26.3 nJ/step`** (`4.8×` below int8 MLP student, `43×` below MLP teacher) | Distilled from an MLP teacher; original `L-C` full stack trailed teacher by `−5.9 pts` on dynamic turns | [`L9_mujoco_spiking_walker`](archive/L9_mujoco_spiking_walker), [`LC_full_stack`](archive/LC_full_stack) |
 | **Terrain, Stairs & Full Stack** | `T1`, `T1C`, `LC5` | Perceptive spiking walker **`S*`** (`174,784` weights, `329 nJ/step`): **`96/96` (100%) on 10 cm stairs**, rough ground, `40°` slopes, 15 cm obstacles. **`LC5` full stack (`SNN v2 + S*`, 3,000 paired eps):** **`80.8%` success**, level with MLP teacher (`81.8%`, `−1.0 [−2.7, +0.6]`), `0.1%` falls, **`81.9 µJ/m`** (`0.48×` teacher stack) | `15 cm` stairs up fail in MuJoCo (`39%` Isaac); `S*` has no slip training and fails on `ice μ = 0.15` (`82.7%` falls); `63%` of saving vs. MLP student comes from `187→64` scan compression and `37%` from sparsity | [`T1_terrain_walker`](archive/T1_terrain_walker), [`LC5_terrain_walker_stack`](archive/LC5_terrain_walker_stack) |
@@ -44,8 +44,8 @@ All primary claims are pre-registered, paired across seeds/networks, Holm-Bonfer
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="archive/T1_terrain_walker/t1s/final_clips/t1s_final_5001_S_star_stairs_up_10_first.gif" alt="T1 S_star spiking walker climbing 10 cm stairs"><br>
-<sub><b>T1 S* Spiking Walker:</b> climbs 10 cm stairs in 96/96 held-out episodes at 329 nJ/step (<a href="archive/T1_terrain_walker">archive/T1_terrain_walker</a>).</sub>
+<img src="archive/T1_terrain_walker/t1s/final_gifs/sbs_teacher_vs_Sstar_stairs_up_10.gif" alt="T1 S_star spiking walker climbing 10 cm stairs"><br>
+<sub><b>T1 teacher vs S* spiking walker, side by side:</b> S* climbs 10 cm stairs in 96/96 held-out episodes at 329 nJ/step (<a href="archive/T1_terrain_walker">archive/T1_terrain_walker</a>).</sub>
 </td>
 <td align="center" width="50%">
 <img src="archive/F5_walker_fpga/f5_walk_switch_s0_seed95150.gif" alt="F5 bit-exact integer FPGA walker vs float PyTorch in MuJoCo"><br>
@@ -132,5 +132,5 @@ FPGA C-simulation and synthesis (`F1`–`F5`) use `g++` (WSL2) and AMD Vitis HLS
 ## Current Status & Next Steps (December 2026)
 
 - **Done:** Full-stack spiking control (`SNN v2` + `L9` / `T1 S*`, `LC5`), classical plasticity & Track 3 audits (`X1`–`X3`, `V3.1`, `I3`), memristor device emulation (`D-A`, `D-A2`, `L9c`), and real Vivado synthesis (`F3`–`F5`).
-- **In Progress (`archive/I8–I11`):** Observable-velocity MPC moving-obstacle diagnostic (`I8`), `S*` yaw-wobble analysis (`I9`), **Vivado SAIF activity-annotated power** of `S*` vs. its dense twin (`I10`), and spiking range forecaster (`I11`).
+- **Done (15–17 Dec):** `I8` observable-velocity MPC (CONTINUE: mover velocity is recoverable from the 32-ray LiDAR), `I9` yaw wobble (cause found; no fix met the bar), `I10` SAIF power (event-driven `S*` 4.50× less energy/step than its dense twin, only with clock gating between steps), `I11` forecaster (10.4 % vs best heuristic, 15 % bar not met), plus `I11v2/v3`, `I7/I7v2`, `V3.2`, `P5`, `I3v2` (see each archive; `I3v2` walks further on a dead leg but falls more, 16 runs per cell).
 - **Next Hardware Milestone (`M7'` / `M8`):** Physical board Hardware-in-the-Loop (Ethernet UDP ⇄ MuJoCo) and real rail/board power logging (Zynq-7020 borrow or AMD Kria KV260 + INA260/INA228).

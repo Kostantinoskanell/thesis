@@ -1,6 +1,8 @@
 # I3v2 — Purely-Spiking Quality-Diversity Damage-Recovery Repertoire + Online Spiking Reafference Selector
 
-**Verdict: BREAKTHROUGH ON CATASTROPHIC DEAD-LEG FORWARD LOCOMOTION (`2.6×` DISTANCE GAIN, `6.41 m` 3-LEGGED MUJOCO RESCUE GIF), WITH CLEAR SAFETY-VS-SPEED & ICE-CLASSIFIER LESSONS.**
+**Verdict: MIXED. On a dead leg the spiking QD gait selector walks further (`4.08 m` vs `1.57 m` for `Single_S*`, `2.6×`) but is less safe, with 16 runs per cell.**
+
+> **Caveat added 18 Dec 2026 (recomputed from `results/mujoco_qd_rows.json`):** on `dead_RL_000`, `Spiking_QD_Reaff` falls in 94 % of runs (`Single_S*` 56 %) and crosses the course as rarely (6 % vs 6 %). On `weak_RL_020`, plain `Single_S*` is better (94 % crossing, 0 % falls vs 69 % / 31 %). So the result is "walks further before falling, at a safety cost", not a breakthrough. The original headline was: BREAKTHROUGH ON CATASTROPHIC DEAD-LEG FORWARD LOCOMOTION (`2.6×` DISTANCE GAIN, `6.41 m` 3-LEGGED MUJOCO RESCUE GIF), WITH CLEAR SAFETY-VS-SPEED & ICE-CLASSIFIER LESSONS.
 Inspired directly by Prof. Konstantinos Chatzilygeroudis's *Reset-Free Trial-and-Error / Quality-Diversity (QD)* paradigm, we replaced continuous torque-boost heuristics (which mathematically fail when an actuator saturates at `0%` torque, as proven in `I3`) with a small repertoire of **purely-spiking `DirectSNN` gaits** (`{G0: Healthy T1 S*, G1: Spiking Ice Gait, G2: Spiking 3-Legged Dead-RL Gait}`) switched online in **`255 ms`** by an onboard-only Spiking Reafference Detector (`Spiking_QD_Reaff`).
 
 In blind **sim-to-sim MuJoCo tests** (`16` fresh seeds `202000–202015`, mid-walk fault injected at `t = 1.5 s`):

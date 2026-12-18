@@ -234,8 +234,8 @@ def build_snn_architecture_anim():
 
         xs1 = [96, 232, 370, 506]
         lbls1 = [("Input 105", "32 LiDAR + 64 evt"),
-                 ("ALIF 1 512", "sparse ~12%"),
-                 ("ALIF 2 512", "sparse ~12%"),
+                 ("ALIF 1 512", "sparse ~6%"),
+                 ("ALIF 2 512", "sparse ~3%"),
                  ("Out 4", "F / L / R / B")]
         pts1 = []
         # Determine active nodes pulsing when wave passes each stage
@@ -301,7 +301,7 @@ def build_snn_architecture_anim():
                                  fill=TEAL if active else (16, 22, 32),
                                  outline=TEAL if active else BORDER_DIM, width=1)
             draw_centered(dr, px0 + 28, 108, f"t={tk}/2", F_XS_B, (10, 14, 20) if active else DIM)
-        dr.text((1350, 100), "63% energy saved by 187->64 scan compression", font=F_XS, fill=SUB)
+        dr.text((1350, 100), "scan 187->64: 63% of saving vs MLP", font=F_XS, fill=SUB)
 
         # Top branch: 187 height rays -> 64 LIF scan encoder
         p_scan_in = draw_layer_column(dr, 1236, 162, 246, 5, AMBER)
@@ -354,7 +354,7 @@ def build_snn_architecture_anim():
             ("SNN v2 Navigator (25 Hz)", 317952, 340000, BLUE, "317,952"),
             ("T1 S* Terrain Walker (50 Hz)", 174784, 340000, TEAL, "174,784"),
             ("L9 PopSAN Flat Walker (50 Hz)", 109688, 340000, CYAN, "109,688"),
-            ("Spiking Adapters (ReS-RMA / L-ReS)", 13632, 340000, AMBER, "12.6k / 13.6k  (4% of nav)"),
+            ("Spiking Adapters (ReS-RMA / L-ReS)", 13632, 340000, AMBER, "13,632  (~4% of nav)"),
         ]
         by = 528
         for lbl, val, vmax, col, txt in size_rows:
@@ -403,7 +403,7 @@ def build_fpga_architecture_anim():
         im = Image.new("RGB", (W, H), BG)
         dr = ImageDraw.Draw(im)
 
-        dr.text((22, 12), "FPGA Hardware-in-the-Loop Architecture and Verified Vivado Post-Route Fit", font=F_H1, fill=TEXT)
+        dr.text((22, 12), "FPGA Hardware-in-the-Loop Architecture and Vivado Fit (7020 post-route; full stack + KV260 = estimates)", font=F_H1, fill=TEXT)
         dr.text((1350, 16), "Milestones F3, F4, F5 (no board needed)", font=F_BODY, fill=SUB)
 
         # --- TOP SECTION (y = 50 .. 366): Live Closed-Loop HIL Hardware Block Diagram ---
@@ -486,7 +486,7 @@ def build_fpga_architecture_anim():
         # 2x2 Grid of synthesized IP cores
         cores = [
             (992, 158, 1336, 238, "snn_infer (Nav Core · F4)",
-             "94 BRAM36 · 25 DSP · 7,148 LUT · 173 us", BLUE, True),
+             "94 BRAM36 · 25 DSP · 7,148 LUT · 151 us", BLUE, True),
             (1352, 158, 1682, 238, "plast_engine (Optional F2/F4)",
              "+35 BRAM · +107 DSP · +18.3k LUT", PURPLE, False),
             (992, 248, 1336, 322, "walker_infer (PopSAN · F5)",
@@ -506,13 +506,13 @@ def build_fpga_architecture_anim():
 
         # Left chart: Zynq-7020
         dr.rounded_rectangle([20, 382, 868, 686], radius=12, fill=CARD, outline=BORDER, width=2)
-        dr.text((40, 396), "Zynq-7020 Post-Route Fit (PYNQ-Z2 / ZedBoard · 100 MHz)", font=F_H3, fill=BLUE)
+        dr.text((40, 396), "Zynq-7020 Fit (F4 rows post-route, others est. · 100 MHz)", font=F_H3, fill=BLUE)
         dr.text((40, 420), "Budget: 140 BRAM36 · 220 DSP48 · 53,200 LUT (no URAM)", font=F_XS, fill=SUB)
 
         z7020_rows = [
             ("Nav Inference only (F4)", 67.1, 11.4, 13.4, "FITS", TEAL),
             ("Nav + On-Chip Learning (F4)", 92.1, 60.0, 48.0, "FITS", TEAL),
-            ("Full Inference Stack (F5)", 99.3, 13.6, 34.9, "FITS (139/140)", AMBER),
+            ("Full Inference Stack (F5)", 99.3, 13.6, 34.9, "TIGHT (est.)", AMBER),
             ("Full Stack + Learning", 124.3, 62.3, 69.3, "OVERFLOW", RED),
         ]
         ry = 454
@@ -542,7 +542,7 @@ def build_fpga_architecture_anim():
 
         # Right chart: Kria KV260
         dr.rounded_rectangle([894, 382, 1744, 686], radius=12, fill=CARD, outline=TEAL, width=2)
-        dr.text((914, 396), "AMD Kria KV260 Post-Route Fit (Zynq UltraScale+ K26 · 200 MHz)", font=F_H3, fill=TEAL)
+        dr.text((914, 396), "AMD Kria KV260 Fit (HLS estimates · K26 · 200 MHz)", font=F_H3, fill=TEAL)
         dr.text((914, 420), "Budget: 144 BRAM36 · 64 URAM (6.4x more on-chip SRAM) · 1,248 DSP · 117.1k LUT", font=F_XS, fill=SUB)
 
         k26_rows = [
@@ -606,7 +606,7 @@ def build_closed_loop_v31_anim():
         elif k < 130:
             s = k - 50  # 0..79
             true_fault[k] = 60.0
-            # Open-loop v2 saturates at training ceiling (~34 deg)
+            # Open-loop v2 saturates at training ceiling (~36-39 deg)
             est_open[k] = 34.0 * (1.0 - math.exp(-s / 10.0))
             # Closed-loop V3.1 integrates post-fix error until reaching 60 deg!
             est_v31[k] = 60.0 * (1.0 - math.exp(-s / 14.0))
@@ -691,7 +691,7 @@ def build_closed_loop_v31_anim():
         dr.text((638, 194), "when residual exceeds gate threshold.", font=F_SM, fill=SUB)
         # Live Gate & Estimate pill
         gate_str = "GATE: OPEN (integrating)" if (phase == 2 and residual_pc[fi] > 0.10) else (
-            "GATE: SATURATED" if phase == 3 else "GATE: CLOSED (zero drift)")
+            "GATE: SATURATED" if phase == 3 else "GATE: CLOSED (no updates)")
         g_col = TEAL if phase == 2 else (AMBER if phase == 3 else SUB)
         dr.rounded_rectangle([638, 224, 982, 260], radius=6, fill=(14, 19, 28), outline=g_col, width=1)
         draw_centered(dr, 810, 242, f"{gate_str}  |  e_hat = +{est_v31[fi]:.1f} deg", F_XS_B, g_col)
@@ -764,7 +764,7 @@ def build_closed_loop_v31_anim():
         # --- BOTTOM SECTION (y = 408 .. 686): Live Synchronized Signal Plots ---
         # Left plot: LiDAR Twist Estimate (Open-Loop v2 vs. Closed-Loop V3.1)
         dr.rounded_rectangle([20, 408, 868, 686], radius=12, fill=CARD, outline=BORDER, width=2)
-        dr.text((40, 420), "1. Out-of-Range Twist Tracking: Open-Loop v2 vs. Closed-Loop V3.1", font=F_H3, fill=TEXT)
+        dr.text((40, 420), "1. Out-of-Range Twist: Open-Loop v2 vs. Closed-Loop V3.1 (illustrative)", font=F_H3, fill=TEXT)
 
         px0, py0, px1, py1 = 84, 462, 836, 636
         dr.rectangle([px0, py0, px1, py1], fill=(13, 17, 25), outline=BORDER_DIM, width=1)
@@ -795,7 +795,7 @@ def build_closed_loop_v31_anim():
         draw_glow_dot(dr, last_v31[0], last_v31[1], 4.5, TEAL)
 
         # Legend
-        dr.text((84, 650), "Gold: True twist (+60 deg)    Red: Open-loop v2 (saturates ~34 deg)    Teal: V3.1 closed-loop (+15.2 pts on oor6)",
+        dr.text((84, 650), "Gold: True twist (+60 deg)    Red: Open-loop v2 (sat. ~36-39 deg)    Teal: V3.1 closed-loop (+15.2 pts on oor6)",
                 font=F_XS_B, fill=SUB)
 
         # Right plot: Post-Fix Residual & Safety Monitor Trigger
