@@ -1,0 +1,104 @@
+{
+ "A": {
+  "cond": "dead_RL_000",
+  "seed": 202000,
+  "rule": "first test seed (202000) of dead_RL_000",
+  "logged": {
+   "Single_S*": {
+    "arm": "Single_S*",
+    "cond": "dead_RL_000",
+    "seed": 202000,
+    "fall": 1,
+    "steps": 166,
+    "prog_m": 1.179,
+    "crossed": 0,
+    "final_gait": 0,
+    "switch_step": 84
+   },
+   "Heuristic_Boost": {
+    "arm": "Heuristic_Boost",
+    "cond": "dead_RL_000",
+    "seed": 202000,
+    "fall": 1,
+    "steps": 168,
+    "prog_m": 1.433,
+    "crossed": 0,
+    "final_gait": 0,
+    "switch_step": 85
+   },
+   "Spiking_QD_Reaff": {
+    "arm": "Spiking_QD_Reaff",
+    "cond": "dead_RL_000",
+    "seed": 202000,
+    "fall": 1,
+    "steps": 382,
+    "prog_m": 6.615,
+    "crossed": 0,
+    "final_gait": 2,
+    "switch_step": 84
+   },
+   "Oracle_QD": {
+    "arm": "Oracle_QD",
+    "cond": "dead_RL_000",
+    "seed": 202000,
+    "fall": 1,
+    "steps": 308,
+    "prog_m": 3.564,
+    "crossed": 0,
+    "final_gait": 2,
+    "switch_step": 82
+   }
+  }
+ },
+ "B": {
+  "cond": "weak_RL_020",
+  "seed": 202000,
+  "rule": "first test seed (202000) of weak_RL_020",
+  "logged": {
+   "Single_S*": {
+    "arm": "Single_S*",
+    "cond": "weak_RL_020",
+    "seed": 202000,
+    "fall": 0,
+    "steps": 450,
+    "prog_m": 3.375,
+    "crossed": 1,
+    "final_gait": 0,
+    "switch_step": 96
+   },
+   "Heuristic_Boost": {
+    "arm": "Heuristic_Boost",
+    "cond": "weak_RL_020",
+    "seed": 202000,
+    "fall": 1,
+    "steps": 123,
+    "prog_m": 1.227,
+    "crossed": 0,
+    "final_gait": 0,
+    "switch_step": 115
+   },
+   "Spiking_QD_Reaff": {
+    "arm": "Spiking_QD_Reaff",
+    "cond": "weak_RL_020",
+    "seed": 202000,
+    "fall": 0,
+    "steps": 450,
+    "prog_m": 7.966,
+    "crossed": 1,
+    "final_gait": 2,
+    "switch_step": 96
+   },
+   "Oracle_QD": {
+    "arm": "Oracle_QD",
+    "cond": "weak_RL_020",
+    "seed": 202000,
+    "fall": 0,
+    "steps": 450,
+    "prog_m": 8.159,
+    "crossed": 1,
+    "final_gait": 2,
+    "switch_step": 87
+   }
+  }
+ }
+}

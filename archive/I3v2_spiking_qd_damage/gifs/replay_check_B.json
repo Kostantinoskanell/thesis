@@ -1,0 +1,94 @@
+{
+ "Single_S*": {
+  "match": true,
+  "replay": {
+   "fall": 0,
+   "steps": 450,
+   "prog_m": 3.375,
+   "crossed": 1,
+   "final_gait": 0,
+   "switch_step": 96,
+   "t_end": 9.0
+  },
+  "logged": {
+   "arm": "Single_S*",
+   "cond": "weak_RL_020",
+   "seed": 202000,
+   "fall": 0,
+   "steps": 450,
+   "prog_m": 3.375,
+   "crossed": 1,
+   "final_gait": 0,
+   "switch_step": 96
+  }
+ },
+ "Heuristic_Boost": {
+  "match": true,
+  "replay": {
+   "fall": 1,
+   "steps": 123,
+   "prog_m": 1.227,
+   "crossed": 0,
+   "final_gait": 0,
+   "switch_step": 115,
+   "t_end": 2.46
+  },
+  "logged": {
+   "arm": "Heuristic_Boost",
+   "cond": "weak_RL_020",
+   "seed": 202000,
+   "fall": 1,
+   "steps": 123,
+   "prog_m": 1.227,
+   "crossed": 0,
+   "final_gait": 0,
+   "switch_step": 115
+  }
+ },
+ "Spiking_QD_Reaff": {
+  "match": true,
+  "replay": {
+   "fall": 0,
+   "steps": 450,
+   "prog_m": 7.966,
+   "crossed": 1,
+   "final_gait": 2,
+   "switch_step": 96,
+   "t_end": 9.0
+  },
+  "logged": {
+   "arm": "Spiking_QD_Reaff",
+   "cond": "weak_RL_020",
+   "seed": 202000,
+   "fall": 0,
+   "steps": 450,
+   "prog_m": 7.966,
+   "crossed": 1,
+   "final_gait": 2,
+   "switch_step": 96
+  }
+ },
+ "Oracle_QD": {
+  "match": true,
+  "replay": {
+   "fall": 0,
+   "steps": 450,
+   "prog_m": 8.159,
+   "crossed": 1,
+   "final_gait": 2,
+   "switch_step": 87,
+   "t_end": 9.0
+  },
+  "logged": {
+   "arm": "Oracle_QD",
+   "cond": "weak_RL_020",
+   "seed": 202000,
+   "fall": 0,
+   "steps": 450,
+   "prog_m": 8.159,
+   "crossed": 1,
+   "final_gait": 2,
+   "switch_step": 87
+  }
+ }
+}

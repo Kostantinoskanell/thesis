@@ -1,0 +1,102 @@
+{
+ "Frozen": {
+  "match": true,
+  "replay": {
+   "steps": 202,
+   "reached": 0,
+   "collision": 1,
+   "fell": 0,
+   "t_end": 8.08,
+   "collision_kind": "static"
+  },
+  "logged": {
+   "arm": "Frozen",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 199000,
+   "ep": 1,
+   "env_seed": 19900001,
+   "steps": 202,
+   "reached": 0,
+   "collision": 1,
+   "duty": 0.0,
+   "post_spk": 0.0,
+   "phi_final": 0.0
+  }
+ },
+ "CL-Heur-G": {
+  "match": true,
+  "replay": {
+   "steps": 278,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 11.12,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CL-Heur-G",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 199000,
+   "ep": 1,
+   "env_seed": 19900001,
+   "steps": 278,
+   "reached": 1,
+   "collision": 0,
+   "duty": 0.054,
+   "post_spk": 0.0,
+   "phi_final": 59.92
+  }
+ },
+ "CL-SNN-G": {
+  "match": true,
+  "replay": {
+   "steps": 298,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 11.92,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CL-SNN-G",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 199000,
+   "ep": 1,
+   "env_seed": 19900001,
+   "steps": 298,
+   "reached": 1,
+   "collision": 0,
+   "duty": 0.4631,
+   "post_spk": 0.1271,
+   "phi_final": 56.34
+  }
+ },
+ "CL-SNN-DZ": {
+  "match": true,
+  "replay": {
+   "steps": 199,
+   "reached": 0,
+   "collision": 1,
+   "fell": 0,
+   "t_end": 7.96,
+   "collision_kind": "static"
+  },
+  "logged": {
+   "arm": "CL-SNN-DZ",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 199000,
+   "ep": 1,
+   "env_seed": 19900001,
+   "steps": 199,
+   "reached": 0,
+   "collision": 1,
+   "duty": 0.0,
+   "post_spk": 0.1259,
+   "phi_final": 0.0
+  }
+ }
+}

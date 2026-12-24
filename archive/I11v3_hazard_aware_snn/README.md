@@ -41,3 +41,13 @@ Feeding `I11v2`'s binary 32-ray Spiking Hazard Alarm spikes directly into a warm
 - Script: `scripts/i11v3_hazard_dagger.py`
 - Results: `archive/I11v3_hazard_aware_snn/results/analysis.json`, `train_summary.json`, `i11v3_rows.jsonl`
 - Figure (visually verified): `archive/I11v3_hazard_aware_snn/figures/fig_i11v3_hazard_nav.png`
+
+## Videos
+
+Rendered 18 Dec 2026, frames checked by eye 24 Dec. Episodes were picked by rules written before looking (`gifs/PROGRESS_videos.md`, `gifs/picks.json`). Each panel plays to its real end, and every arm's replay matches its logged row (`gifs/replay_check_*.json`). MP4 copies are local only (`media/new_clips/`).
+
+| Clip | Condition | What is visible |
+|---|---|---|
+| [i11v3_A.gif](gifs/i11v3_A.gif) ([strip](gifs/i11v3_A_strip.png)) | crowd, first test episode | All four arms are hit by a mover. The spiking-alarm arm lasts longest (14.6 s vs about 2.6 s). |
+| [i11v3_B.gif](gifs/i11v3_B.gif) ([strip](gifs/i11v3_B_strip.png)) | pursuer, first test episode | All four arms are hit; the spiking-alarm arm at 10.0 s, the others at about 2.6 s. |
+| [i11v3_L.gif](gifs/i11v3_L.gif) ([strip](gifs/i11v3_L_strip.png)) | no extra movers, first case where `Frozen` succeeds and the alarm arm fails | **Limitation.** `Frozen` reaches the goal; the three retrained arms are hit. |

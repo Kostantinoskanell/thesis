@@ -37,3 +37,13 @@ We upgraded online 3-factor synaptic plasticity (`Re-SMA-v2`, which writes plast
 * Plan & lock: [`PLAN.md`](PLAN.md), [`PLAN.sha256`](PLAN.sha256)
 * Code: [`scripts/i7_cf_resma.py`](../../scripts/i7_cf_resma.py)
 * Raw data & summary: [`results/i7_rows.jsonl`](results/i7_rows.jsonl), [`results/analysis.json`](results/analysis.json), [`figures/fig_i7_cf_resma.png`](figures/fig_i7_cf_resma.png)
+
+## Videos
+
+Rendered 18 Dec 2026, frames checked by eye 24 Dec. Episodes were picked by rules written before looking (`gifs/PROGRESS_videos.md`, `gifs/picks.json`). Each panel plays to its real end, and every arm's replay matches its logged row (`gifs/replay_check_*.json`). MP4 copies are local only (`media/new_clips/`).
+
+| Clip | Condition | What is visible |
+|---|---|---|
+| [i7_A.gif](gifs/i7_A.gif) ([strip](gifs/i7_A_strip.png)) | yaw +60°, first test episode | All five arms reach the goal, including `Frozen`. Shows the correction building up, not a success difference. |
+| [i7_B.gif](gifs/i7_B.gif) ([strip](gifs/i7_B_strip.png)) | yaw ±45° flip, first test episode | All arms reach the goal at about 8 s, before the flip at 12 s, so the reversal is **not** shown. |
+| [i7_L.gif](gifs/i7_L.gif) ([strip](gifs/i7_L_strip.png)) | yaw +60°, first case where `CL-SNN-G` succeeds and `CF-Re-SMA` fails | **Limitation.** `Frozen`, `ReS-RMA-v2` and `CF-Re-SMA` hit an obstacle; both simple state adapters reach the goal. |

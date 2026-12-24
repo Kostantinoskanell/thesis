@@ -1,0 +1,32 @@
+{
+ "exp": "i11v3",
+ "clip": "B",
+ "pick": {
+  "cond": "pursuer",
+  "seed": 201500,
+  "ep": 0,
+  "rule": "first test episode (seed 201500, ep 0) of pursuer"
+ },
+ "arms": [
+  "Frozen_SNNv2",
+  "SNNv2_NoForecast",
+  "SNNv2_Blob_Ctrl",
+  "SNNv2_I11v2_Spiking"
+ ],
+ "frames": 313,
+ "seconds": 12.5,
+ "mp4": "media\\new_clips\\I11v3_hazard_aware_snn\\i11v3_B.mp4",
+ "gif": "archive\\I11v3_hazard_aware_snn\\gifs\\i11v3_B.gif",
+ "gif_cfg": {
+  "speed": 1,
+  "fps": 8,
+  "width": 960,
+  "mb": 2.8
+ },
+ "replay_match": {
+  "Frozen_SNNv2": true,
+  "SNNv2_NoForecast": true,
+  "SNNv2_Blob_Ctrl": true,
+  "SNNv2_I11v2_Spiking": true
+ }
+}

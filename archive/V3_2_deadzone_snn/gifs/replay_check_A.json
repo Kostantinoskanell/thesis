@@ -1,0 +1,102 @@
+{
+ "Frozen": {
+  "match": true,
+  "replay": {
+   "steps": 246,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 9.84,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "Frozen",
+   "cond": "none",
+   "net": 0,
+   "seed": 199000,
+   "ep": 0,
+   "env_seed": 19900000,
+   "steps": 246,
+   "reached": 1,
+   "collision": 0,
+   "duty": 0.0,
+   "post_spk": 0.0,
+   "phi_final": 0.0
+  }
+ },
+ "CL-Heur-G": {
+  "match": true,
+  "replay": {
+   "steps": 240,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 9.6,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CL-Heur-G",
+   "cond": "none",
+   "net": 0,
+   "seed": 199000,
+   "ep": 0,
+   "env_seed": 19900000,
+   "steps": 240,
+   "reached": 1,
+   "collision": 0,
+   "duty": 0.0,
+   "post_spk": 0.0,
+   "phi_final": 0.0
+  }
+ },
+ "CL-SNN-G": {
+  "match": true,
+  "replay": {
+   "steps": 256,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 10.24,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CL-SNN-G",
+   "cond": "none",
+   "net": 0,
+   "seed": 199000,
+   "ep": 0,
+   "env_seed": 19900000,
+   "steps": 256,
+   "reached": 1,
+   "collision": 0,
+   "duty": 0.5547,
+   "post_spk": 0.093,
+   "phi_final": 1.47
+  }
+ },
+ "CL-SNN-DZ": {
+  "match": true,
+  "replay": {
+   "steps": 253,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 10.12,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CL-SNN-DZ",
+   "cond": "none",
+   "net": 0,
+   "seed": 199000,
+   "ep": 0,
+   "env_seed": 19900000,
+   "steps": 253,
+   "reached": 1,
+   "collision": 0,
+   "duty": 0.0,
+   "post_spk": 0.0416,
+   "phi_final": 0.0
+  }
+ }
+}

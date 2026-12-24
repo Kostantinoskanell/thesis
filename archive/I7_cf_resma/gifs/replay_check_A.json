@@ -1,0 +1,132 @@
+{
+ "Frozen": {
+  "match": true,
+  "replay": {
+   "steps": 199,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 7.96,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "Frozen",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 198000,
+   "ep": 0,
+   "env_seed": 19800000,
+   "steps": 199,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "write_duty": 0.0,
+   "phi_final": 0.0,
+   "gr_rate": 0.0
+  }
+ },
+ "ReS-RMA-v2": {
+  "match": true,
+  "replay": {
+   "steps": 202,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 8.08,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 198000,
+   "ep": 0,
+   "env_seed": 19800000,
+   "steps": 202,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "write_duty": 0.0,
+   "phi_final": 0.0,
+   "gr_rate": 0.0
+  }
+ },
+ "CF-Re-SMA": {
+  "match": true,
+  "replay": {
+   "steps": 207,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 8.28,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CF-Re-SMA",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 198000,
+   "ep": 0,
+   "env_seed": 19800000,
+   "steps": 207,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "write_duty": 0.5845,
+   "phi_final": 56.61,
+   "gr_rate": 0.2659
+  }
+ },
+ "CL-Heur-G": {
+  "match": true,
+  "replay": {
+   "steps": 207,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 8.28,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CL-Heur-G",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 198000,
+   "ep": 0,
+   "env_seed": 19800000,
+   "steps": 207,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "write_duty": 0.029,
+   "phi_final": 49.21,
+   "gr_rate": 0.0
+  }
+ },
+ "CL-SNN-G": {
+  "match": true,
+  "replay": {
+   "steps": 207,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 8.28,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CL-SNN-G",
+   "cond": "yaw_p60",
+   "net": 0,
+   "seed": 198000,
+   "ep": 0,
+   "env_seed": 19800000,
+   "steps": 207,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "write_duty": 0.3816,
+   "phi_final": 46.57,
+   "gr_rate": 0.0
+  }
+ }
+}

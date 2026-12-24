@@ -92,6 +92,16 @@ the audited archives (after the 2026-12-08 audit and X1/X2). Video companion (no
 - **14–15 Dec**, T1 terrain walker (test plan locked before the final run): **the spiking walker works on rough ground and stairs.** A normal teacher learned the terrain in Isaac Lab. The first spiking students (PopSAN-style) fell in about two thirds of episodes. A redesigned spiking network (sensor values in as currents, actions read from membrane voltage, a small spiking height-map encoder, no memory carried between decisions) copied the teacher almost as precisely as a normal network. On fresh seeds it climbs 10 cm stairs 96/96 times, never falls on rough ground or slopes, walks down 25 cm stairs, and matches the teacher's limits on every terrain family, at 329 nJ per step (int8 normal student 528). It fails 20 cm stairs and 20 cm gaps, like the teacher. Longer RL fine-tuning made it worse, and the spiking RMA adapter learned nothing (its terrain code collapsed). Videos confirm real climbing.
 - **15 Dec**, checks before the meeting. The terrain walker follows forward, backward and sideways commands like its teacher and almost never falls, but it turns less than asked (T1C). Its true 8-bit integer version walks the same as the float one except on 15 cm stairs (within chance). A fair energy comparison shows spiking sparsity makes it 3× cheaper than the same network run densely. **Under the spiking navigator in MuJoCo (LC5) it reaches the goal 80.8 % of the time, level with the normal teacher walker (81.8 %)**, closing the walker gap that every L9 stack had. It also walks with a weakened leg, but not on ice.
 
+## 16–17 December — seven follow-ups, audited on 24 December
+
+- **Memristor walker (P5):** the terrain walker collapses on memristor-like weights, and a short retraining fixes that (0 of 64 falls at 16 levels). The audit found the price: over 10 s it falls far more on 15 cm stairs (12 of 16 runs, original 0 of 16).
+- **4-bit FPGA core:** 40 memory blocks instead of 68.5, timing met, identical to the software.
+- **Plasticity (I7, I7v2):** learning rules beat a frozen net but lose to a simple state adapter (I7) or exactly tie a 4-entry table (I7v2).
+- **Forecaster (I11v2, I11v3):** ties a dense CNN on the alarm for about 11× less estimated energy. Feeding the alarm to the navigator made it worse overall (−9.4).
+- **Quieter adapter (V3.2):** silent when healthy, but it stops correcting large twists. V3.1 stays.
+- **Dead leg (I3v2):** walks further, falls more. Exploratory only.
+- **Lesson:** every number reproduced; several conclusions did not. Check the claim, not only the table.
+
 ## Review 10 Dec — what to improve next
 1. **[DONE → X3, see above: the pathways carry the gain.]** **Navigation needs its own X2.** ReS-RMA-v2 also acts through hand-designed paths: LiDAR
    un-rotation by the estimated yaw (`RTMAController.act`, "Pathway A") and a Jacobian

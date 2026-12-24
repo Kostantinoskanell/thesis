@@ -44,3 +44,13 @@ Fine-tuning `V3.1`'s post-correction spiking residual estimator with a dedicated
 - Script: `scripts/v32_deadzone_snn.py`
 - Results: `archive/V3_2_deadzone_snn/results/analysis.json`, `train_summary.json`, `v32_rows.jsonl`
 - Figure (visually verified): `archive/V3_2_deadzone_snn/figures/fig_v32_deadzone.png`
+
+## Videos
+
+Rendered 18 Dec 2026, frames checked by eye 24 Dec. Episodes were picked by rules written before looking (`gifs/PROGRESS_videos.md`, `gifs/picks.json`). Each panel plays to its real end, and every arm's replay matches its logged row (`gifs/replay_check_*.json`). MP4 copies are local only (`media/new_clips/`).
+
+| Clip | Condition | What is visible |
+|---|---|---|
+| [v32_A.gif](gifs/v32_A.gif) ([strip](gifs/v32_A_strip.png)) | no shift, first test episode | All arms reach the goal. V3.1 keeps updating without a fault; V3.2 stays quiet. |
+| [v32_B.gif](gifs/v32_B.gif) ([strip](gifs/v32_B_strip.png)) | yaw +75°, first test episode | All arms reach the goal, but V3.2 corrects only about 5° of the 75°. |
+| [v32_L.gif](gifs/v32_L.gif) ([strip](gifs/v32_L_strip.png)) | yaw +60°, first case where V3.1 succeeds and V3.2 fails | **Limitation.** V3.2 never corrects and hits an obstacle, as `Frozen` does; the heuristic and V3.1 reach the goal. |

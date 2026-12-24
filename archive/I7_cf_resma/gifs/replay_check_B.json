@@ -1,0 +1,132 @@
+{
+ "Frozen": {
+  "match": true,
+  "replay": {
+   "steps": 200,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 8.0,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "Frozen",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 198000,
+   "ep": 0,
+   "env_seed": 19800000,
+   "steps": 200,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "write_duty": 0.0,
+   "phi_final": 0.0,
+   "gr_rate": 0.0
+  }
+ },
+ "ReS-RMA-v2": {
+  "match": true,
+  "replay": {
+   "steps": 207,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 8.28,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "ReS-RMA-v2",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 198000,
+   "ep": 0,
+   "env_seed": 19800000,
+   "steps": 207,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "write_duty": 0.0,
+   "phi_final": 0.0,
+   "gr_rate": 0.0
+  }
+ },
+ "CF-Re-SMA": {
+  "match": true,
+  "replay": {
+   "steps": 208,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 8.32,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CF-Re-SMA",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 198000,
+   "ep": 0,
+   "env_seed": 19800000,
+   "steps": 208,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "write_duty": 0.4663,
+   "phi_final": 40.84,
+   "gr_rate": 0.2657
+  }
+ },
+ "CL-Heur-G": {
+  "match": true,
+  "replay": {
+   "steps": 203,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 8.12,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CL-Heur-G",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 198000,
+   "ep": 0,
+   "env_seed": 19800000,
+   "steps": 203,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "write_duty": 0.0296,
+   "phi_final": 36.58,
+   "gr_rate": 0.0
+  }
+ },
+ "CL-SNN-G": {
+  "match": true,
+  "replay": {
+   "steps": 205,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "t_end": 8.2,
+   "collision_kind": null
+  },
+  "logged": {
+   "arm": "CL-SNN-G",
+   "cond": "yaw_flip_45",
+   "net": 0,
+   "seed": 198000,
+   "ep": 0,
+   "env_seed": 19800000,
+   "steps": 205,
+   "reached": 1,
+   "collision": 0,
+   "fell": 0,
+   "write_duty": 0.322,
+   "phi_final": 44.0,
+   "gr_rate": 0.0
+  }
+ }
+}

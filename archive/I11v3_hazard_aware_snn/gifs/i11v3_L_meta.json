@@ -1,0 +1,32 @@
+{
+ "exp": "i11v3",
+ "clip": "L",
+ "pick": {
+  "cond": "none",
+  "seed": 201503,
+  "ep": 0,
+  "rule": "limitation: first episode where Frozen_SNNv2 reached and the spiking-alarm SNN did not"
+ },
+ "arms": [
+  "Frozen_SNNv2",
+  "SNNv2_NoForecast",
+  "SNNv2_Blob_Ctrl",
+  "SNNv2_I11v2_Spiking"
+ ],
+ "frames": 541,
+ "seconds": 21.6,
+ "mp4": "media\\new_clips\\I11v3_hazard_aware_snn\\i11v3_L.mp4",
+ "gif": "archive\\I11v3_hazard_aware_snn\\gifs\\i11v3_L.gif",
+ "gif_cfg": {
+  "speed": 1,
+  "fps": 8,
+  "width": 960,
+  "mb": 5.35
+ },
+ "replay_match": {
+  "Frozen_SNNv2": true,
+  "SNNv2_NoForecast": true,
+  "SNNv2_Blob_Ctrl": true,
+  "SNNv2_I11v2_Spiking": true
+ }
+}

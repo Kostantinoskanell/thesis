@@ -1,0 +1,170 @@
+{
+ "A": {
+  "cond": "crowd",
+  "seed": 201500,
+  "ep": 0,
+  "rule": "first test episode (seed 201500, ep 0) of crowd",
+  "logged": {
+   "Frozen_SNNv2": {
+    "arm": "Frozen_SNNv2",
+    "cond": "crowd",
+    "seed": 201500,
+    "ep": 0,
+    "env_seed": 20150000,
+    "steps": 64,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   },
+   "SNNv2_NoForecast": {
+    "arm": "SNNv2_NoForecast",
+    "cond": "crowd",
+    "seed": 201500,
+    "ep": 0,
+    "env_seed": 20150000,
+    "steps": 63,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   },
+   "SNNv2_Blob_Ctrl": {
+    "arm": "SNNv2_Blob_Ctrl",
+    "cond": "crowd",
+    "seed": 201500,
+    "ep": 0,
+    "env_seed": 20150000,
+    "steps": 64,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   },
+   "SNNv2_I11v2_Spiking": {
+    "arm": "SNNv2_I11v2_Spiking",
+    "cond": "crowd",
+    "seed": 201500,
+    "ep": 0,
+    "env_seed": 20150000,
+    "steps": 364,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   }
+  }
+ },
+ "B": {
+  "cond": "pursuer",
+  "seed": 201500,
+  "ep": 0,
+  "rule": "first test episode (seed 201500, ep 0) of pursuer",
+  "logged": {
+   "Frozen_SNNv2": {
+    "arm": "Frozen_SNNv2",
+    "cond": "pursuer",
+    "seed": 201500,
+    "ep": 0,
+    "env_seed": 20150000,
+    "steps": 64,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   },
+   "SNNv2_NoForecast": {
+    "arm": "SNNv2_NoForecast",
+    "cond": "pursuer",
+    "seed": 201500,
+    "ep": 0,
+    "env_seed": 20150000,
+    "steps": 63,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   },
+   "SNNv2_Blob_Ctrl": {
+    "arm": "SNNv2_Blob_Ctrl",
+    "cond": "pursuer",
+    "seed": 201500,
+    "ep": 0,
+    "env_seed": 20150000,
+    "steps": 64,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   },
+   "SNNv2_I11v2_Spiking": {
+    "arm": "SNNv2_I11v2_Spiking",
+    "cond": "pursuer",
+    "seed": 201500,
+    "ep": 0,
+    "env_seed": 20150000,
+    "steps": 250,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   }
+  }
+ },
+ "L": {
+  "cond": "none",
+  "seed": 201503,
+  "ep": 0,
+  "rule": "limitation: first episode where Frozen_SNNv2 reached and the spiking-alarm SNN did not",
+  "logged": {
+   "Frozen_SNNv2": {
+    "arm": "Frozen_SNNv2",
+    "cond": "none",
+    "seed": 201503,
+    "ep": 0,
+    "env_seed": 20150300,
+    "steps": 279,
+    "reached": 1,
+    "dyn_coll": 0,
+    "stat_coll": 0,
+    "fell": 0
+   },
+   "SNNv2_NoForecast": {
+    "arm": "SNNv2_NoForecast",
+    "cond": "none",
+    "seed": 201503,
+    "ep": 0,
+    "env_seed": 20150300,
+    "steps": 478,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   },
+   "SNNv2_Blob_Ctrl": {
+    "arm": "SNNv2_Blob_Ctrl",
+    "cond": "none",
+    "seed": 201503,
+    "ep": 0,
+    "env_seed": 20150300,
+    "steps": 100,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   },
+   "SNNv2_I11v2_Spiking": {
+    "arm": "SNNv2_I11v2_Spiking",
+    "cond": "none",
+    "seed": 201503,
+    "ep": 0,
+    "env_seed": 20150300,
+    "steps": 97,
+    "reached": 0,
+    "dyn_coll": 1,
+    "stat_coll": 0,
+    "fell": 0
+   }
+  }
+ }
+}

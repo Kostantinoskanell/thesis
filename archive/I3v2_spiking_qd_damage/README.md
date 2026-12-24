@@ -3,6 +3,14 @@
 **Verdict: MIXED. On a dead leg the spiking QD gait selector walks further (`4.08 m` vs `1.57 m` for `Single_S*`, `2.6×`) but is less safe, with 16 runs per cell.**
 
 > **Caveat added 18 Dec 2026 (recomputed from `results/mujoco_qd_rows.json`):** on `dead_RL_000`, `Spiking_QD_Reaff` falls in 94 % of runs (`Single_S*` 56 %) and crosses the course as rarely (6 % vs 6 %). On `weak_RL_020`, plain `Single_S*` is better (94 % crossing, 0 % falls vs 69 % / 31 %). So the result is "walks further before falling, at a safety cost", not a breakthrough. The original headline was: BREAKTHROUGH ON CATASTROPHIC DEAD-LEG FORWARD LOCOMOTION (`2.6×` DISTANCE GAIN, `6.41 m` 3-LEGGED MUJOCO RESCUE GIF), WITH CLEAR SAFETY-VS-SPEED & ICE-CLASSIFIER LESSONS.
+
+> **Audit note, 24 Dec 2026:**
+> - **The selector is not spiking.** `SpikingReafferenceQDSelector` is moving averages plus fixed thresholds; only the gaits are spiking networks.
+> - **It is told where to look.** It compares the rear-left leg with the others, so it cannot detect a fault in another leg. It also uses simulated base velocity.
+> - **The seeds are not fresh.** v1, v2 and v3 were all tested on seeds 202000-202015, and rewards and the slip threshold were changed after seeing those results. Treat v3 as exploratory.
+> - **Plan verdicts:** H1 (< 25 % falls on the dead leg) fails (94 %); H2 (ice) fails; H3 (0 % false switches when healthy) fails (4/16 healthy runs switched).
+> - The oracle uses the same 3-legged gait and gets only 1.99 m (100 % falls), so the 4.08 m depends strongly on when the switch happens.
+
 Inspired directly by Prof. Konstantinos Chatzilygeroudis's *Reset-Free Trial-and-Error / Quality-Diversity (QD)* paradigm, we replaced continuous torque-boost heuristics (which mathematically fail when an actuator saturates at `0%` torque, as proven in `I3`) with a small repertoire of **purely-spiking `DirectSNN` gaits** (`{G0: Healthy T1 S*, G1: Spiking Ice Gait, G2: Spiking 3-Legged Dead-RL Gait}`) switched online in **`255 ms`** by an onboard-only Spiking Reafference Detector (`Spiking_QD_Reaff`).
 
 In blind **sim-to-sim MuJoCo tests** (`16` fresh seeds `202000–202015`, mid-walk fault injected at `t = 1.5 s`):
@@ -47,3 +55,12 @@ In blind **sim-to-sim MuJoCo tests** (`16` fresh seeds `202000–202015`, mid-wa
 - Visually verified media:
   - `archive/I3v2_spiking_qd_damage/figures/fig_i3v2_qd_damage.png`
   - *(Note: the earlier 360-step `seed 202000` GIF was intentionally removed after audit because `seed 202000` fell at step `382` (`7.64 s`), `0.44 s` after the 360-step clip ended, which would have misrepresented the `93.8%` full-horizon fall rate.)*
+
+## Videos
+
+Rendered 18 Dec 2026, frames checked by eye 24 Dec. Episodes were picked by rules written before looking (`gifs/PROGRESS_videos.md`, `gifs/picks.json`). Each panel plays to its real end, and every arm's replay matches its logged row (`gifs/replay_check_*.json`). MP4 copies are local only (`media/new_clips/`).
+
+| Clip | Condition | What is visible |
+|---|---|---|
+| [i3v2_A.gif](gifs/i3v2_A.gif) ([strip](gifs/i3v2_A_strip.png)) | dead rear-left leg, seed 202000 | **All four arms fall.** The gait switcher gets furthest (6.62 m, falls at 7.6 s); 4.08 m is its average. |
+| [i3v2_B.gif](gifs/i3v2_B.gif) ([strip](gifs/i3v2_B_strip.png)) | rear-left leg at 20 %, seed 202000 | Switcher and oracle cover about 8 m; plain `S*` survives but is slow (3.38 m); the boost heuristic falls. |

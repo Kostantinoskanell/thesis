@@ -6,6 +6,10 @@
 
 ![P5 Memristor Rescue](figures/fig_p5_memristor_rescue.png)
 
+> **Audit note, 24 Dec 2026.** All tables below reproduce from the raw episodes. Two limits were missing:
+> 1. **Short, easy test.** Every P5 result uses 6 s runs on four terrains. In a post-hoc 10 s check with ideal weights, the retrained walker falls in **12/16** runs on 15 cm stairs up (original `S*`: 0/16) and **16/16** on 25 cm stairs down (`S*`: 6/16); on 10 cm stairs 3/16 vs 0/16, which could be chance. Retraining bought memristor tolerance at a cost in terrain robustness. See [`audit_2026-12-24/`](audit_2026-12-24/README.md).
+> 2. **Plan verdicts, not stated below.** H1 (unmodified `S*` tolerates `L >= 64`): **not supported** (95-98 % falls). H2 (write-verify alone rescues coarse devices): **not supported in practice** (L16 falls 90.6 -> 71.9 %, L8 unchanged, crossing stays 0 %). H3 (retraining): supported within the 6 s test, one training seed.
+
 ---
 
 ## TL;DR — Three Core Findings

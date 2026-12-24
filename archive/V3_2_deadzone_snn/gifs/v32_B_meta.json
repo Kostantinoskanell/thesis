@@ -1,0 +1,33 @@
+{
+ "exp": "v32",
+ "clip": "B",
+ "pick": {
+  "cond": "yaw_p75",
+  "net": 0,
+  "seed": 199000,
+  "ep": 0,
+  "rule": "largest twist: first eval unit (net 0, seed 199000, ep 0) of yaw_p75"
+ },
+ "arms": [
+  "Frozen",
+  "CL-Heur-G",
+  "CL-SNN-G",
+  "CL-SNN-DZ"
+ ],
+ "frames": 374,
+ "seconds": 15.0,
+ "mp4": "media\\new_clips\\V3_2_deadzone_snn\\v32_B.mp4",
+ "gif": "archive\\V3_2_deadzone_snn\\gifs\\v32_B.gif",
+ "gif_cfg": {
+  "speed": 1,
+  "fps": 8,
+  "width": 960,
+  "mb": 5.04
+ },
+ "replay_match": {
+  "Frozen": true,
+  "CL-Heur-G": true,
+  "CL-SNN-G": true,
+  "CL-SNN-DZ": true
+ }
+}

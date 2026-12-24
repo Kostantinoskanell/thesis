@@ -1,0 +1,35 @@
+{
+ "exp": "i7",
+ "clip": "B",
+ "pick": {
+  "cond": "yaw_flip_45",
+  "net": 0,
+  "seed": 198000,
+  "ep": 0,
+  "rule": "reversal: first eval unit (net 0, seed 198000, ep 0) of yaw_flip_45"
+ },
+ "arms": [
+  "Frozen",
+  "ReS-RMA-v2",
+  "CF-Re-SMA",
+  "CL-Heur-G",
+  "CL-SNN-G"
+ ],
+ "frames": 271,
+ "seconds": 10.8,
+ "mp4": "media\\new_clips\\I7_cf_resma\\i7_B.mp4",
+ "gif": "archive\\I7_cf_resma\\gifs\\i7_B.gif",
+ "gif_cfg": {
+  "speed": 1,
+  "fps": 8,
+  "width": 960,
+  "mb": 3.67
+ },
+ "replay_match": {
+  "Frozen": true,
+  "ReS-RMA-v2": true,
+  "CF-Re-SMA": true,
+  "CL-Heur-G": true,
+  "CL-SNN-G": true
+ }
+}

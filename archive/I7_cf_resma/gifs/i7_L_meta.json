@@ -1,0 +1,35 @@
+{
+ "exp": "i7",
+ "clip": "L",
+ "pick": {
+  "cond": "yaw_p60",
+  "net": 0,
+  "seed": 198006,
+  "ep": 0,
+  "rule": "limitation: first OOR5 unit where CL-SNN-G reached and CF-Re-SMA did not"
+ },
+ "arms": [
+  "Frozen",
+  "ReS-RMA-v2",
+  "CF-Re-SMA",
+  "CL-Heur-G",
+  "CL-SNN-G"
+ ],
+ "frames": 396,
+ "seconds": 15.8,
+ "mp4": "media\\new_clips\\I7_cf_resma\\i7_L.mp4",
+ "gif": "archive\\I7_cf_resma\\gifs\\i7_L.gif",
+ "gif_cfg": {
+  "speed": 1,
+  "fps": 8,
+  "width": 960,
+  "mb": 5.03
+ },
+ "replay_match": {
+  "Frozen": true,
+  "ReS-RMA-v2": true,
+  "CF-Re-SMA": true,
+  "CL-Heur-G": true,
+  "CL-SNN-G": true
+ }
+}

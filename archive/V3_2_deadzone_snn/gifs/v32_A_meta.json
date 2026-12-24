@@ -1,0 +1,33 @@
+{
+ "exp": "v32",
+ "clip": "A",
+ "pick": {
+  "cond": "none",
+  "net": 0,
+  "seed": 199000,
+  "ep": 0,
+  "rule": "nominal: first eval unit (net 0, seed 199000, ep 0) of none"
+ },
+ "arms": [
+  "Frozen",
+  "CL-Heur-G",
+  "CL-SNN-G",
+  "CL-SNN-DZ"
+ ],
+ "frames": 319,
+ "seconds": 12.8,
+ "mp4": "media\\new_clips\\V3_2_deadzone_snn\\v32_A.mp4",
+ "gif": "archive\\V3_2_deadzone_snn\\gifs\\v32_A.gif",
+ "gif_cfg": {
+  "speed": 1,
+  "fps": 8,
+  "width": 960,
+  "mb": 4.98
+ },
+ "replay_match": {
+  "Frozen": true,
+  "CL-Heur-G": true,
+  "CL-SNN-G": true,
+  "CL-SNN-DZ": true
+ }
+}

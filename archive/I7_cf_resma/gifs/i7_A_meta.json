@@ -1,0 +1,35 @@
+{
+ "exp": "i7",
+ "clip": "A",
+ "pick": {
+  "cond": "yaw_p60",
+  "net": 0,
+  "seed": 198000,
+  "ep": 0,
+  "rule": "headline OOD: first eval unit (net 0, seed 198000, ep 0) of yaw_p60"
+ },
+ "arms": [
+  "Frozen",
+  "ReS-RMA-v2",
+  "CF-Re-SMA",
+  "CL-Heur-G",
+  "CL-SNN-G"
+ ],
+ "frames": 270,
+ "seconds": 10.8,
+ "mp4": "media\\new_clips\\I7_cf_resma\\i7_A.mp4",
+ "gif": "archive\\I7_cf_resma\\gifs\\i7_A.gif",
+ "gif_cfg": {
+  "speed": 1,
+  "fps": 8,
+  "width": 960,
+  "mb": 3.78
+ },
+ "replay_match": {
+  "Frozen": true,
+  "ReS-RMA-v2": true,
+  "CF-Re-SMA": true,
+  "CL-Heur-G": true,
+  "CL-SNN-G": true
+ }
+}

@@ -12,12 +12,12 @@ _2026-12-16 · WSL2 RTX 4060 GPU (all 9 models: 3 seeds × `snn_delay`, `snn_nod
 3. **Recurrent Circular Conv-ALIF (`carry = True` across full 25 Hz episodes) + Anti-Hedging Motion Gate + Dedicated Spiking Hazard Alarm Head (`P(y < 1.0 m)`).**
 
 **Headline 3-seed verdict on the 200 fresh test maps (honest, pre-registered scoring):**
-* **Both purely-spiking `I11v2` architectures fix every failure mode of `I11` v1 — and BEAT both the disc blob tracker and the matched dense CNN control on Spiking Hazard Alarm F1/Recall and static-wall preservation, at `10.5–11.1×` lower energy:**
+* **Both spiking `I11v2` networks beat the disc blob tracker. Against the matched dense CNN they tie on hazard F1 (`0.710`/`0.720` vs `0.708`), preserve static walls better (all-ray RMSE), are slightly less accurate on mover rays (`−12.5`/`−13.3 %` vs `−15.1 %`), and use an estimated `10.5–11.1×` less energy** _(wording corrected 24 Dec 2026; it previously said they "beat" the CNN on F1 and "fix every failure mode". H1's 15 % accuracy bar is still missed, and energy is an analytic 45 nm estimate)_**:**
   * **3-seed `snn_delay` (Event-Only + Integer Delays + Recurrent Conv-ALIF):**
     * Mover RMSE @ 1 s: **`1.835 ± 0.005 m`** (**`−12.5 % [11.7, 13.3]`** vs. blob `2.097 m`; seeds `1.842 / 1.830 / 1.834`).
     * Mover MAE @ 1 s (hedging fixed!): **`1.199 m`** (**`−7.2 % [6.1, 8.4]`** vs. blob `1.293 m`).
     * All-Ray RMSE @ 1 s: **`1.076 m`** (`s0 = 1.020`, `s1 = 1.016` = persistence `1.016 m`, `s2 = 1.193`) — vs. `blob 1.379 m` (`+36 %`) and dense `cnn_delay 1.266 m` (`+25 %`).
-    * **Spiking Hazard Alarm (`< 1 m` @ 1 s):** **`F1 = 0.710`, recall `76.3 %`** — crushes `I11` v1 (`0.464 / 33 %`), beats `blob` (`0.652 / 62 %`), and **beats dense `cnn_delay` (`0.708 / 72 %`)**!
+    * **Spiking Hazard Alarm (`< 1 m` @ 1 s):** **`F1 = 0.710`, recall `76.3 %`** — crushes `I11` v1 (`0.464 / 33 %`), beats `blob` (`0.652 / 62 %`), and ties dense `cnn_delay` (`0.708 / 72 %`; CNN seeds span `0.697–0.719`).
     * **`int8` parity (`s0`):** `1.841 m` vs `1.842 m` float, `0.709` HazF1, `347.3 nJ` — **zero quantization degradation**.
     * **Energy (`E1-v2` 45 nm int8, `SC_REGS`):** **`341.8 nJ`** (**`11.1×` cheaper than dense `cnn_delay` `3,796.2 nJ`**, `33 %` cheaper than `I11` v1 `511 nJ`, `25×` cheaper input layer!).
   * **Honest 3-seed ablation (`snn_nodelay` vs. `snn_delay`, H3):**
@@ -56,7 +56,7 @@ _2026-12-16 · WSL2 RTX 4060 GPU (all 9 models: 3 seeds × `snn_delay`, `snn_nod
 ## 2. Pre-Registered Hypothesis Verdicts (`PLAN.md` §3)
 
 1. **H1 (Accuracy without hedging):** **PARTIAL PASS.** Both 3-seed spiking models decisively reverse `I11` v1's hedging (**MAE `−7.2 %` to `−8.6 %`** vs. blob) and preserve static walls (`snn_nodelay`: `1.028×` persistence, **PASS** `≤ 1.05×`; `snn_delay`: `1.059×`, with `s0/s1` at `1.004×/1.000×`), while mover-ray RMSE (`−12.5 %` / `−13.3 %` vs. blob) stays below the `≥ 15 %` bar (only the `3,796 nJ` dense CNN hits `15.1 %`, at `+24.6 %` static-wall corruption).
-2. **H2 (Spiking Hazard Alarm):** **CLEAR PASS.** Both 3-seed spiking models beat `I11` v1 (`0.464`), beat `blob` (`0.652 / 62 %`), and **beat the dense CNN control (`0.708 / 72 %`)** at **`F1 = 0.710` (`76 %` recall) for `snn_delay`** and **`F1 = 0.720` (`77 %` recall) for `snn_nodelay`**.
+2. **H2 (Spiking Hazard Alarm):** **CLEAR PASS.** Both 3-seed spiking models beat `I11` v1 (`0.464`), beat `blob` (`0.652 / 62 %`), and tie the dense CNN control (`0.708 / 72 %`, no significance test was run) at **`F1 = 0.710` (`76 %` recall) for `snn_delay`** and **`F1 = 0.720` (`77 %` recall) for `snn_nodelay`**.
 3. **H3 (Synaptic Delay Ablation):** **NOT SUPPORTED ON ACCURACY (`snn_nodelay` wins by `0.92 % [0.75, 1.10]`), SUPPORTED ON ENERGY (`−5.1 %`).** Recurrent Circular Conv-ALIF (`carry=True`) already supplies temporal memory; snapping DCLS delays to integer taps trims energy slightly (`341.8` vs. `360.1 nJ`) at a small `0.9 %` RMSE cost.
 4. **H4 (Event-Only Energy Win):** **PARTIAL PASS.** Input layer drops **25×** (`489 → 19.5 nJ`, `0` spikes on static walls). Total 3-seed energy is **`341.8 nJ`** (`snn_delay`) / **`360.1 nJ`** (`snn_nodelay`) — **`11.1× / 10.5×` cheaper than matched dense `cnn_delay` (`3,796.2 nJ`)** and `33 %` cheaper than `I11` v1 (`511 nJ`), though above the `< 100 nJ` sub-target due to the 3-layer 32-ray Conv-ALIF's `1.03 M` spatial synapses.
 

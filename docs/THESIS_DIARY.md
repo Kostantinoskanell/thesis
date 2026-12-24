@@ -136,3 +136,17 @@ A chronological, day-by-day record of what we built, what broke, what failed hon
   - **Exploratory (post hoc):** VSR was designed after the first sweep and evaluated on the same seeds. Teacher rows are triplicated across walker seeds. VSR raises pre-push falls in weak-front-leg walking (22.2 % vs 0 %), and its gate fires before the kick there. The "double dissociation" claim is not supported.
 - **Prepared Prof. Hatzilygeroudis Meeting Kit:**
   - Wrote the plain-English study guide & FPGA board selection guide (`docs/meeting_hatzilygeroudis/CHEATSHEET_AND_FPGA_GUIDE.md`), rendered the **1080p Full-Thesis Journey Video** (`docs/meeting_hatzilygeroudis/thesis_full_journey.mp4`, `3 min 49 s`, 18 scenes across all 7 chapters), and compiled this complete research diary.
+
+### **2026-12-16 to 2026-12-17 — Seven Follow-Ups (`P5`, `I7`, `I7v2`, `I11v2`, `I11v3`, `V3.2`, `I3v2`)**
+_(11–16 December, `X3` to `I11`, is covered in `ROADMAP.md` and the archives, not yet in this diary.)_
+- **`P5`:** unmodified `S*` collapses on simulated memristors even at 128 levels; retrained at 16 levels it has 0/64 falls in 6 s runs. A 4-bit core uses 40 instead of 68.5 BRAM36 on the Zynq-7020, bit-exact.
+- **`I7` / `I7v2`:** error-gated plasticity is 7.9 points below the state-only adapter on large yaw shifts, and ties a 4-entry table on an action-dependent steering fault.
+- **`I11v2` / `I11v3`:** the spiking forecaster beats the blob tracker and ties a dense CNN on hazard F1 at about 11× less estimated energy. As a navigator input it gave −9.4 points vs the original navigator.
+- **`V3.2`:** idle updates fall from 21.5 % to 2.0 %, but large-yaw success drops 24.4 points.
+- **`I3v2`:** gait switching on a dead leg covers 4.08 m vs 1.57 m, with 94 % vs 56 % falls.
+
+### **2026-12-24 — Audit of the 16–17 December Work**
+- Recomputed the headline numbers from the raw files; they reproduce. All nine plan hashes match, but plans and results share one commit, so git cannot show the plans came first.
+- Corrected claims: `I7v2` (H2 missed, one shared fault), `I11v2` (ties the CNN, does not beat it), `I3v2` (selector not spiking, test seeds reused), `P5` (6 s test only).
+- New 10 s check on `P5`: the retrained walker falls in 12/16 runs on 15 cm stairs up (original 0/16) and 16/16 on 25 cm stairs down (original 6/16).
+- Added 11 side-by-side clips for `I7`, `I11v3`, `V3.2` and `I3v2`.

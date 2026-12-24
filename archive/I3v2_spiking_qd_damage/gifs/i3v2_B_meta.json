@@ -1,0 +1,31 @@
+{
+ "exp": "i3v2",
+ "clip": "B",
+ "pick": {
+  "cond": "weak_RL_020",
+  "seed": 202000,
+  "rule": "first test seed (202000) of weak_RL_020"
+ },
+ "arms": [
+  "Single_S*",
+  "Heuristic_Boost",
+  "Spiking_QD_Reaff",
+  "Oracle_QD"
+ ],
+ "frames": 289,
+ "seconds": 11.6,
+ "mp4": "media\\new_clips\\I3v2_spiking_qd_damage\\i3v2_B.mp4",
+ "gif": "archive\\I3v2_spiking_qd_damage\\gifs\\i3v2_B.gif",
+ "gif_cfg": {
+  "speed": 2,
+  "fps": 8,
+  "width": 960,
+  "mb": 4.48
+ },
+ "replay_match": {
+  "Single_S*": true,
+  "Heuristic_Boost": true,
+  "Spiking_QD_Reaff": true,
+  "Oracle_QD": true
+ }
+}
